@@ -1,0 +1,264 @@
+# KI-Texte zu Geschäft 23.3458, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233458
+number: '23.3458'
+title:
+  de: Staatsgarantien für Banken an soziale Kriterien knüpfen
+  fr: Lier les garanties d'Etat pour les banques à des critères sociaux
+  it: Associare a criteri sociali le garanzie dello Stato concesse alle banche
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass staatliche Beihilfen an systemrelevante Banken an soziale Massnahmen geknüpft werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung des Bankengesetzes, damit der Bundesrat bei staatlichen Beihilfen an systemrelevante Banken Massnahmen zur Erhaltung von Arbeitsplätzen oder zur Abfederung sozialer Folgen für Angestellte anordnen kann.
+      facts: [f1]
+    - text: Laut Begründung müssten diese Massnahmen verhältnismässig sein, die wirtschaftliche Lage der Bank berücksichtigen und mit Sozialpartnern ausgearbeitet werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion. Laut Bundesrat steht die vorgeschlagene Massnahme nicht im Zusammenhang mit der Stabilität systemrelevanter Banken.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Bankengesetzes.
+      facts: [f1]
+    - text: Der Bundesrat soll soziale Massnahmen fordern, wenn systemrelevante Banken Geld vom Staat bekommen.
+      facts: [f1]
+    - text: Das soll Arbeitsplätze sichern oder Angestellte schützen.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande que les aides d'État aux banques d'importance systémique soient liées à des mesures sociales.
+      facts: [f1]
+    summary:
+    - text: La motion demande une adaptation de la loi sur les banques afin que le Conseil fédéral puisse ordonner des mesures visant à préserver les emplois ou à atténuer les conséquences sociales pour les employés en cas d'aides d'État aux banques d'importance systémique.
+      facts: [f1]
+    - text: Selon le développement, ces mesures devraient être proportionnées, tenir compte de la situation économique de la banque et être élaborées avec les partenaires sociaux.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion. Selon le Conseil fédéral, la mesure proposée n'a aucun lien avec la stabilité des banques d'importance systémique.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une motion veut modifier la loi sur les banques.
+      facts: [f1]
+    - text: Le Conseil fédéral doit exiger des mesures sociales si des banques d'importance systémique reçoivent de l'argent de l'État.
+      facts: [f1]
+    - text: Cela doit protéger les emplois ou les employés.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede di associare a criteri sociali le garanzie dello Stato concesse alle banche di rilevanza sistemica.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge sulle banche affinché il Consiglio federale, in caso di aiuti statali a banche di rilevanza sistemica, possa ordinare misure per preservare i posti di lavoro o limitare le ripercussioni sociali per gli impiegati.
+      facts: [f1]
+    - text: Secondo la motivazione, tali misure dovrebbero essere proporzionali, tenere conto della situazione economica della banca ed essere elaborate con le parti sociali.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione. Secondo il Consiglio federale, la misura proposta non ha alcun legame con la stabilità delle banche di rilevanza sistemica.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare la legge sulle banche.
+      facts: [f1]
+    - text: Il Consiglio federale deve chiedere misure sociali se le banche di rilevanza sistemica ricevono soldi dallo Stato.
+      facts: [f1]
+    - text: Questo serve a salvare i posti di lavoro o proteggere i dipendenti.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Bankengesetzes, damit der Bundesrat bei staatlichen Beihilfen an systemrelevante Banken soziale Massnahmen für Angestellte oder zur Arbeitsplatzerhaltung anordnen kann.
+  quote: Der Bundesrat wird beauftragt, das Bankengesetz (BankG) dahingehend anzupassen, dass er bei Gewährung von direkter oder indirekter staatlicher Beihilfe aus Bundesmitteln an systemrelevante Banken oder ihre Konzernobergesellschaften Massnahmen zur Abfederung der sozialen Folgen für die Angestellten oder zur Erhaltung von Arbeitsplätzen anordnen kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt aus, dass soziale Massnahmen verhältnismässig sein, die wirtschaftliche Lage der Bank berücksichtigen und mit Sozialpartnern ausgearbeitet werden müssen.
+  quote: Diese Massnahmen müssen verhältnismässig sein und die wirtschaftliche Lage der Bank berücksichtigen. Ebenso müssen sie in enger Zusammenarbeit mit den Sozialpartnern ausgearbeitet werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Als Umsetzung wird ein neuer Artikel 10b im Bankengesetz vorgeschlagen, der sich an den bestehenden Regelungen zu Vergütungsmassnahmen orientiert.
+  quote: Für die Umsetzung ist ein neuer Artikel 10b denkbar, der sich am heutigen Artikel 10a BankG orientiert.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat steht die vorgeschlagene Massnahme nicht im Zusammenhang mit der Stabilität oder den Stabilisierungsmassnahmen einer systemrelevanten Bank.
+  quote: Die konkret vorgeschlagene Massnahme steht allerdings in keinem Zusammenhang mit der Stabilität resp. mit den getroffenen Massnahmen zur Stabilisierung einer systemrelevanten Bank.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.9, Richtwert 60
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: vermutlich mehrere Sätze
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 18 Wörter, Ziel 15
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: vermutlich mehrere Sätze
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 83791a3c21b9
+    kindHashes:
+      teaser: 242eeb2c5aca
+      summary: 8535ddaad900
+      summaryEasy: 8ca3e85a0d19
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 13228
+      outputTokens: 2517
+      seconds: 19.5
+      calls: 6
+      chf: 0.015488
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«deve chiedere»: Der deutsche Satz sagt, der Bundesrat soll Massnahmen fordern (im Sinne von anordnen können). Die Übersetzung sagt, er muss Massnahmen fordern, was eine Pflicht statt einer Ermächtigung bedeutet.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:59+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6c835506ba9e9727
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233458
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15268
+    outputTokens: 1626
+    seconds: 23.6
+    calls: 7
+    chf: 0.003704
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«laut ihm»: Der Satz behauptet, der Bundesrat beantrage die Ablehnung, weil die Massnahme nicht im Zusammenhang mit der Stabilität stehe. Das Zitat zur Begründung stammt aber aus der Stellungnahme des Bundesrats, nicht aus dem Antrag des Bundesrats. Der Antrag enthält nur «Ablehnung» ohne Begründung.'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion, da die vorgeschlagene Massnahme laut ihm nicht im Zusammenhang mit der Stabilität systemrelevanter Banken stehe.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

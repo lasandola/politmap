@@ -1,0 +1,237 @@
+# KI-Texte zu Geschäft 23.3591, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233591
+number: '23.3591'
+title:
+  de: Das Neutralitätsrecht braucht ein Update
+  fr: Le droit de la neutralité a besoin d'une mise à jour
+  it: Il diritto della neutralità va aggiornato
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Anpassung der völkerrechtlichen Neutralitätspflichten der Schweiz.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass die Schweiz bei einer Verletzung des Gewaltverbots ohne neutralitätsrechtliche Einschränkungen zugunsten des Opfers handeln kann, auch wenn der UN-Sicherheitsrat blockiert ist.
+      facts: [f1, f2]
+    - text: Laut Bundesrat würde eine einseitige Einschränkung der Pflichten oder eine Kündigung der Haager Abkommen von 1907 als Abkehr von der dauernden Neutralität gewertet.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will die Regeln der Neutralität ändern.
+      facts: [f1]
+    - text: Die Schweiz soll bei einem Verbot von Gewalt ohne Einschränkungen helfen können.
+      facts: [f1]
+    - text: Das soll auch gelten, wenn der UN-Sicherheitsrat blockiert ist.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande une adaptation des obligations de neutralité de la Suisse selon le droit international.
+      facts: [f1]
+    summary:
+    - text: La motion demande que la Suisse puisse agir sans restrictions en faveur de la victime en cas de violation de l'interdiction du recours à la force, même si le Conseil de sécurité de l'ONU est bloqué.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, une limitation unilatérale des obligations ou une dénonciation des Conventions de La Haye de 1907 serait perçue comme un abandon de la neutralité permanente.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut changer les règles de la neutralité.
+      facts: [f1]
+    - text: La Suisse doit pouvoir aider sans restrictions en cas de violence interdite.
+      facts: [f1]
+    - text: Cela doit aussi valoir si le Conseil de sécurité de l'ONU est bloqué.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'adeguamento degli obblighi della Svizzera derivanti dal diritto internazionale della neutralità.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che la Svizzera possa intervenire a favore della vittima senza limitazioni imposte dal diritto della neutralità in caso di violazioni del divieto dell'uso della forza, anche se il Consiglio di sicurezza dell'ONU è bloccato.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale, una limitazione unilaterale degli obblighi o la denuncia delle Convenzioni dell'Aia del 1907 sarebbero interpretate come un abbandono della neutralità permanente.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare le regole della neutralità.
+      facts: [f1]
+    - text: La Svizzera dovrebbe poter aiutare senza limiti in caso di violenza.
+      facts: [f1]
+    - text: Questo deve valere anche se il Consiglio di sicurezza dell'ONU è bloccato.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der völkerrechtlichen Neutralitätspflichten, damit die Schweiz bei einer Verletzung des Gewaltverbots ohne Einschränkungen zugunsten des Opfers handeln kann.
+  quote: Die Pflichten, die sich für die Schweiz aus dem völkerrechtlichen Neutralitätsrecht ergeben, werden so angepasst (z.B. mittels Notifikation, Vertragsanpassung, Neuverhandlung oder Kündigung), dass die Schweiz bei einer Verletzung des völkerrechtlichen Gewaltverbots ohne neutralitätsrechtliche Einschränkungen zugunsten des Opfers agieren kann.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die gewünschte Anpassung soll auch greifen, wenn der UN-Sicherheitsrat blockiert ist, die UN-Generalversammlung jedoch eine Verletzung des Gewaltverbots mit qualifizierter Mehrheit feststellt.
+  quote: Das soll auch dann gelten, wenn der UN-Sicherheitsrat wegen eines (drohenden) Vetos blockiert ist, aber die UN-Generalversammlung mit einer qualifizierten Mehrheit eine Verletzung des völkerrechtlichen Gewaltverbots feststellt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Haager Abkommen von 1907 teilweise überholt seien und keine Perspektive für das 21. Jahrhundert bieten könnten.
+  quote: So entstammen beispielweise die Haager Abkommen von 1907, auf welche in Diskussionen zum Neutralitätsrecht häufig verwiesen wird, gedanklich und konzeptionell dem 19. Jahrhundert. Sie können keine Perspektive für das 21. Jahrhundert bieten.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Schweiz als dauernd neutraler Staat verpflichtet, die Regeln der Haager Abkommen von 1907 bei zwischenstaatlichen Kriegen einzuhalten.
+  quote: Die Schweiz ist als Vertragspartei und als dauernd neutraler Staat verpflichtet, die darin enthaltenen Regeln bei zwischenstaatlichen Kriegen einzuhalten.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass eine einseitige Einschränkung der Neutralitätspflichten oder eine Kündigung der Haager Abkommen als Abkehr von der dauernden Neutralität gewertet würde.
+  quote: Würde die Schweiz ihre neutralitätsrechtlichen Pflichten bei Verletzungen des Gewaltverbots ohne internationale Abstimmung einschränken, würde dies als Abkehr von der dauernden Neutralität verstanden. Gleiches gilt für eine Kündigung der Haager Abkommen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 1f011c6f2cdf
+    kindHashes:
+      teaser: 4169ec9b24ce
+      summary: eda94c5b0315
+      summaryEasy: 8b6b96e9405b
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 8125
+      outputTokens: 1427
+      seconds: 13.8
+      calls: 4
+      chf: 0.009156
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«en cas de violence interdite»: Der deutsche Satz sagt «bei einem Verbot von Gewalt», was eine Regelung meint. Die Übersetzung suggeriert «wenn Gewalt verboten ist», was eine andere Bedeutung hat.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«permanente»: Der deutsche Satz sagt ''dauernden Neutralität'', die Übersetzung fügt ''permanente'' hinzu, was im Deutschen nicht steht. ''Dauernd'' und ''permanent'' sind nicht identisch.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«violenza»: Der deutsche Satz sagt ''bei einem Verbot von Gewalt'', die Übersetzung sagt ''in caso di violenza'' (bei Gewalt). Das ist der gegenteilige Sachverhalt.'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:07+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f79e51c720bed498
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233591
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8777
+    outputTokens: 1663
+    seconds: 19.9
+    calls: 4
+    chf: 0.002421
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

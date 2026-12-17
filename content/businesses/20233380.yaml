@@ -1,0 +1,361 @@
+# KI-Texte zu Geschäft 23.3380, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233380
+number: '23.3380'
+title:
+  de: Arbeitskräftemangel. Was sind unsere Hausaufgaben?
+  fr: Pénurie de main-d'œuvre. Que devons-nous faire?
+  it: Carenza di manodopera. Quali sono i nostri compiti a casa?
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über Massnahmen gegen den Arbeitskräftemangel und zur Zuwanderung.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die notwendigen Massnahmen zur Linderung des Arbeitskräftemangels sowie zur Begrenzung der Zuwanderung.
+      facts: [f1]
+    - text: Der Bundesrat ist bereit, in einem Bericht die Ursachen des Fachkräftemangels sowie die Auswirkungen auf den Unternehmensstandort und den Wohlstand zu untersuchen.
+      facts: [f5]
+    - text: Er beantragt, die Punkte 1 und 2 des Postulates anzunehmen und die Punkte 3 bis 6 abzulehnen.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um Massnahmen gegen den Arbeitskräftemangel.
+      facts: [f1]
+    - text: Auch Massnahmen zur Begrenzung der Zuwanderung sollen darin stehen.
+      facts: [f1]
+    - text: Der Bundesrat will die Ursachen des Fachkräftemangels untersuchen.
+      facts: [f5]
+    - text: Er prüft auch die Folgen für den Wohlstand und den Unternehmensstandort.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur les mesures contre la pénurie de main-d'oeuvre et l'immigration.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les mesures nécessaires pour réduire la pénurie de main-d'oeuvre ainsi que pour contenir l'immigration.
+      facts: [f1]
+    - text: Le Conseil fédéral est prêt à examiner, dans un rapport, les causes de la pénurie de main-d'oeuvre qualifiée ainsi que les conséquences pour la place économique et la prospérité de la Suisse.
+      facts: [f5]
+    - text: Il propose d'accepter les points 1 et 2 du postulat et de rejeter les points 3 à 6.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de mesures contre la pénurie de main-d'oeuvre.
+      facts: [f1]
+    - text: Le rapport doit aussi traiter de la limitation de l'immigration.
+      facts: [f1]
+    - text: Le Conseil fédéral veut examiner les causes de la pénurie de main-d'oeuvre qualifiée.
+      facts: [f5]
+    - text: Il examine aussi les conséquences pour la prospérité et la place économique.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto su misure contro la carenza di manodopera e sull'immigrazione.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulle misure necessarie per alleviare la carenza di manodopera e per limitare l'immigrazione.
+      facts: [f1]
+    - text: Il Consiglio federale è disposto a esaminare in un rapporto le cause della carenza di lavoratori qualificati e gli effetti sulla piazza d'affari e sul benessere.
+      facts: [f5]
+    - text: Propone di accogliere i punti 1 e 2 del postulato e di respingere i punti da 3 a 6.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda misure contro la carenza di manodopera.
+      facts: [f1]
+    - text: Deve contenere anche misure per limitare l'immigrazione.
+      facts: [f1]
+    - text: Il Consiglio federale vuole esaminare le cause della carenza di lavoratori qualificati.
+      facts: [f5]
+    - text: Esamina anche le conseguenze per il benessere e le imprese.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht die notwendigen Massnahmen zur Linderung des Arbeitskräftemangels sowie zur Begrenzung der Zuwanderung darlegen.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht darzulegen, welche Massnahmen nötig sind, damit der Arbeitskräftemangel gelindert werden kann und welche Massnahmen erforderlich sind, um die Zuwanderung in einem erträglichen Mass zu halten.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat ist bereit, in einem Bericht die Ursachen des Fachkräftemangels sowie die Auswirkungen auf den Unternehmensstandort und den Wohlstand zu untersuchen.
+  quote: Der Bundesrat ist aber bereit, in einem weiteren Bericht den Fokus auf die ersten beiden Fragen des Postulanten - Ursachen des Fachkräftemangels sowie Auswirkungen auf den Unternehmensstandort und Wohlstand in der Schweiz - zu legen und genauer zu untersuchen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt, die Punkte 1 und 2 des Postulates anzunehmen und die Punkte 3 bis 6 abzulehnen.
+  quote: Der Bundesrat beantragt die Annahme der Punkte 1 und 2 sowie die Ablehnung der Punkte 3-6 des Postulates.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.2, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: a0c231a2d08d
+    kindHashes:
+      teaser: 25934b650d91
+      summary: 51edd85c2457
+      summaryEasy: 2ee68c93551a
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 7181
+      outputTokens: 1279
+      seconds: 6.2
+      calls: 3
+      chf: 0.008146
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«et l''immigration»: Der deutsche Satz sagt ''zur Zuwanderung'', die Übersetzung sagt ''und die Einwanderung''. Die Zuwanderung (Zuzug) ist nicht dasselbe wie die Einwanderung (längerfristiger Aufenthalt).'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«è disposto a»: Der deutsche Satz sagt nur, der Bundesrat sei bereit zu untersuchen. Die Übersetzung fügt hinzu, dass er dazu bereit ist («è disposto a»), was eine Zustimmungsbereitschaft suggeriert, die im Deutschen nicht steht.'
+      kind: addition
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Im Rahmen des Berichts sollen unter anderem die Ursachen des Mangels, die Auswirkungen auf den Standort Schweiz sowie mögliche politische Massnahmen geprüft werden.
+  quote: 'Dabei hat er insbesondere folgende Aspekte zu prüfen: 1. Welches sind die gewichtigsten Ursachen des Arbeitskräftemangels (Geldpolitik, Demographie, Strukturwandel, Wirtschaftswachstum, Anzahl Jahresarbeitsstunden pro Person, usw.)? 2. Welche Auswirkungen hat der Arbeitskräftemangel sowohl für den Unternehmensstandort Schweiz und dessen Produktivität als auch für den Wohlstand in der Schweiz? 3. Welche politischen Massnahmen (Bund und Kantone) wären angesichts dieser Ausgangslage zu prüfen und vor welchen sollte man sich eher distanzieren?'
+  reason: Zitat hat 545 Zeichen
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Vorstoss fordert die Prüfung von Massnahmen zur besseren Integration von Personen im Land, einer Überprüfung der Drittstaatenkontingente sowie Anpassungen des Arbeitsrechts.
+  quote: 4. Welche Massnahmen wären nötig, um die sich im Land befindenden Personen besser in den Arbeitsmarkt integrieren zu können, damit daneben nicht zusätzlich eine hohe Einwanderung von Arbeitskräften erforderlich ist? 5. Ist die Strategie der Drittstaatenkontingente zu überdenken und wenn ja, in welche Richtung? 6. Passt das heutige Arbeitsrecht noch zur heutigen neuen Arbeitswelt oder sind Anpassungen vorzunehmen und wenn ja, welche?
+  reason: Zitat hat 436 Zeichen
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass im Jahr 2022 über 100 000 Stellen unbesetzt waren und eine fundierte Analyse der Problematik fehle.
+  quote: Der Arbeitskräftemangel hat in der Schweiz im Jahr 2022 einen neuen Höchststand erreicht. So gab es über 100 000 unbesetzte Stellen und auch der Blick in die Zukunft verheisst eine Verschärfung der Situation. Allerdings scheint eine fundierte Analyse der Problematik zu fehlen.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:57+00:00'
+  fields: [title, submittedText, statementOfReasons, response]
+  hash: sha256:2db0dfd856e9f0ba
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233380
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11591
+    outputTokens: 1751
+    seconds: 27.1
+    calls: 4
+    chf: 0.003019
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

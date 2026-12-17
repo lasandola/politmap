@@ -1,0 +1,332 @@
+# KI-Texte zu Geschäft 24.008, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240008
+number: '24.008'
+title:
+  de: Aussenwirtschaftspolitik 2023. Bericht
+  fr: Politique économique extérieure 2023. Rapport
+  it: Politica economica esterna. Rapporto 2023
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat hat den Bericht zur Aussenwirtschaftspolitik 2023 verabschiedet.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat hat am 10. Januar 2024 den Bericht zur Aussenwirtschaftspolitik 2023 verabschiedet.
+      facts: [f1]
+    - text: Die Schweiz setzt in einem von geopolitischen Spannungen geprägten Umfeld auf eine offene und breit aufgestellte Aussenwirtschaftspolitik.
+      facts: [f2]
+    - text: Laut Bundesrat ist die Schweiz wegen ihrer hochspezialisierten Wirtschaft und des kleinen Binnenmarkts stark auf internationale Wertschöpfungsketten angewiesen.
+      facts: [f3]
+    - text: Zur Förderung des Wirtschaftsstandorts wurde per 1. Januar 2024 der Industriezollabbau in Kraft gesetzt.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat hat den Bericht zur Aussenwirtschaftspolitik 2023 verabschiedet.
+      facts: [f1]
+    - text: Die Schweiz will eine offene Wirtschaftspolitik.
+      facts: [f2]
+    - text: Laut Bundesrat braucht die Schweiz internationale Lieferketten.
+      facts: [f3]
+    - text: Am 1. Januar 2024 wurde der Industriezollabbau in Kraft gesetzt.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral a adopté le rapport sur la politique économique extérieure 2023.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral a adopté le rapport sur la politique économique extérieure 2023 le 10 janvier 2024.
+      facts: [f1]
+    - text: Dans un environnement marqué par des tensions géopolitiques, la Suisse mise sur une politique économique extérieure ouverte et diversifiée.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la Suisse est fortement dépendante des chaînes de valeur internationales en raison de son économie très spécialisée et de son petit marché intérieur.
+      facts: [f3]
+    - text: Pour promouvoir sa place économique, la suppression des droits de douane sur les produits industriels est entrée en vigueur le 1er janvier 2024.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral a adopté le rapport sur la politique économique extérieure 2023.
+      facts: [f1]
+    - text: La Suisse veut une politique économique ouverte.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la Suisse a besoin de chaînes de valeur internationales.
+      facts: [f3]
+    - text: La suppression des droits de douane sur les produits industriels est entrée en vigueur le 1er janvier 2024.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale ha adottato il rapporto sulla politica economica esterna 2023.
+      facts: [f1]
+    summary:
+    - text: Il 10 gennaio 2024 il Consiglio federale ha adottato il rapporto sulla politica economica esterna 2023.
+      facts: [f1]
+    - text: In un contesto caratterizzato da tensioni geopolitiche, la Svizzera punta su una politica economica esterna aperta e di ampio respiro.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, a causa della sua economia altamente specializzata e del piccolo mercato interno, la Svizzera dipende fortemente dalle catene del valore internazionali.
+      facts: [f3]
+    - text: Per promuovere la piazza economica svizzera, l'abolizione dei dazi sui prodotti industriali è entrata in vigore il 1° gennaio 2024.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale ha adottato il rapporto sulla politica economica esterna 2023.
+      facts: [f1]
+    - text: La Svizzera vuole una politica economica aperta.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, la Svizzera ha bisogno di catene di approvvigionamento internazionali.
+      facts: [f3]
+    - text: L'abolizione dei dazi sui prodotti industriali è entrata in vigore il 1° gennaio 2024.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat am 10. Januar 2024 den Bericht zur Aussenwirtschaftspolitik 2023 verabschiedet.
+  quote: Der Bundesrat hat am 10. Januar 2024 den Bericht zur Aussenwirtschaftspolitik 2023 verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Schweiz setzt in einem von geopolitischen Spannungen geprägten Umfeld auf eine offene und breit aufgestellte Aussenwirtschaftspolitik.
+  quote: Die Schweiz navigiert in einem von geopolitischen Spannungen geprägten Umfeld. Dazu setzt sie weiter auf eine offene, breit aufgestellte Aussenwirtschaftspolitik.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ist die Schweiz aufgrund ihrer hochspezialisierten Wirtschaft und des kleinen Binnenmarkts stark auf internationale Wertschöpfungsketten angewiesen.
+  quote: Die Schweiz mit ihrer hochspezialisierten Wirtschaft und vergleichsweise kleinem Binnenmarkt ist stark auf die Einbindung in internationale Wertschöpfungsketten angewiesen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Zur Förderung des Wirtschaftsstandorts wurde per 1. Januar 2024 der Industriezollabbau in Kraft gesetzt.
+  quote: Zur Förderung des Wirtschaftsstandorts Schweiz ergreift sie Massnahmen wie den per 1. Januar 2024 in Kraft getretenen Industriezollabbau.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Schweiz strebt stabile Beziehungen zur EU sowie den Abschluss neuer bilateraler und multilateraler Instrumente an.
+  quote: Weiter engagiert sie sich auf internationaler Ebene für stabile Beziehungen zur EU und den Abschluss neuer bilateraler und multilateraler Instrumente.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Begründung führt an, dass die Schweiz auf eine vertikale Industriepolitik zur Förderung einzelner Sektoren verzichtet hat, um Marktverzerrungen und Politikversagen zu vermeiden.
+  quote: Die Schweiz hat in der Vergangenheit erfolgreich auf eine «vertikale Industriepolitik» zur Förderung einzelner Sektoren verzichtet. Zum einen bergen solche Politiken ein hohes Risiko für Marktverzerrungen, Fehlanreize und Politikversagen
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.9, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 296306bffba5
+    kindHashes:
+      teaser: f933fd8f7bd9
+      summary: 87c91770af92
+      summaryEasy: 679aa78c9bad
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 13464
+      outputTokens: 2934
+      seconds: 39.1
+      calls: 6
+      chf: 0.01688
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«Pour promouvoir sa place économique»: Der deutsche Satz nennt keinen Zweck zur Förderung des Wirtschaftsstandorts, sondern stellt nur den Zeitpunkt des Inkrafttretens dar.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«chaînes de valeur internationales»: Der deutsche Satz sagt ''internationale Lieferketten'', nicht ''Wertschöpfungsketten'' oder ''chaînes de valeur''. ''Lieferketten'' und ''Wertschöpfungsketten'' sind unterschiedliche Konzepte.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«Per promuovere la piazza economica svizzera»: Der deutsche Satz nennt keinen Akteur zur Förderung des Wirtschaftsstandorts; die Übersetzung fügt hinzu, dass dies der Zweck der Massnahme sei.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«catene di approvvigionamento»: Der deutsche Satz sagt «Wertschöpfungsketten», die Übersetzung sagt «Lieferketten» (catene di approvvigionamento). Das sind unterschiedliche Konzepte.'
+      kind: subject
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«politique économique»: Der deutsche Satz sagt ''Wirtschaftspolitik'', die Übersetzung sagt ''politique économique'' (Wirtschaftspolitik), aber der deutsche Originalsatz im summaryEasy lautet ''offene Wirtschaftspolitik'', was korrekt übersetzt ist. Kein Befund.'
+      kind: subject
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:31+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:27e30158da788b58
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240008
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16120
+    outputTokens: 1698
+    seconds: 24.7
+    calls: 7
+    chf: 0.003903
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«geschrieben»: Das Zitat sagt ''verabschiedet'', nicht ''geschrieben''. Verabschieden und schreiben sind verschiedene Handlungen.'
+    previous:
+      de.summaryEasy.1: Der Bundesrat hat einen Bericht zur Aussenwirtschaftspolitik 2023 geschrieben.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

@@ -1,0 +1,287 @@
+# KI-Texte zu Geschäft 23.3014, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233014
+number: '23.3014'
+title:
+  de: Nationaler Krebsplan
+  fr: Plan cancer à l'échelle nationale
+  it: Piano nazionale contro il cancro
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat einen nationalen Krebsplan erstellt.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat auf Grundlage der nationalen Strategie gegen Krebs 2014-2020 einen nationalen Krebsplan erarbeitet.
+      facts: [f1]
+    - text: In die Entwicklung sollen der Bund, die Kantone sowie Experten und relevante Organisationen einbezogen werden.
+      facts: [f2]
+    - text: Laut Bundesrat decken einige der heute geltenden allgemeinen nationalen Strategien bereits die wichtigsten Herausforderungen im Bereich der Krebsbekämpfung ab.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion verlangt einen nationalen Krebsplan vom Bundesrat.
+      facts: [f1]
+    - text: Dieser Plan soll auf einer Strategie von 2014 bis 2020 basieren.
+      facts: [f1]
+    - text: Der Bund, die Kantone und Experten sollen mithelfen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral élabore un plan cancer à l'échelle nationale.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral élabore un plan cancer à l'échelle nationale, sur la base de la Stratégie nationale contre le cancer 2014-2020.
+      facts: [f1]
+    - text: La Confédération, les cantons ainsi que des experts et des organisations pertinentes devraient être impliqués dans l'élaboration.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, certaines des stratégies nationales générales actuellement en vigueur couvrent déjà les principaux défis en matière de lutte contre le cancer.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande un plan cancer à l'échelle nationale au Conseil fédéral.
+      facts: [f1]
+    - text: Ce plan doit se baser sur une stratégie de 2014 à 2020.
+      facts: [f1]
+    - text: La Confédération, les cantons et des experts doivent aider.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale allestisca un Piano nazionale contro il cancro.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale elabori un Piano nazionale contro il cancro sulla base della Strategia nazionale contro il cancro 2014-2020.
+      facts: [f1]
+    - text: Nella sua elaborazione dovrebbero essere coinvolti la Confederazione, i Cantoni, esperti e organizzazioni pertinenti.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, alcune delle strategie nazionali generali attualmente vigenti coprono già le principali sfide nel campo della lotta contro il cancro.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede un Piano nazionale contro il cancro al Consiglio federale.
+      facts: [f1]
+    - text: Questo piano deve basarsi su una strategia dal 2014 al 2020.
+      facts: [f1]
+    - text: La Confederazione, i Cantoni ed esperti devono collaborare.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen nationalen Krebsplan auf Grundlage der nationalen Strategie gegen Krebs 2014-2020 erstellen.
+  quote: Der Bundesrat wird beauftragt, einen nationalen Krebsplan auf Basis der nationalen Strategie gegen Krebs 2014-2020 zu erarbeiten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Bei der Entwicklung des Krebsplans sollen der Bund, die Kantone sowie Experten und relevante Organisationen einbezogen werden.
+  quote: In die Entwicklung des Krebsplans sollen der Bund, die Kantone sowie relevante Organisationen, Expertinnen und Experten einbezogen werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung verweist auf eine Resolution der WHO vom Mai 2017, welche die Mitgliedsstaaten zur Entwicklung eines Krebsplans auffordert.
+  quote: Die WHO fordert ihre Mitgliedsstaaten in ihrer Resolution "Cancer prevention and control in the context of an integrated approach" vom Mai 2017 dazu auf, einen Krebsplan zu entwickeln.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung gibt es in der Schweiz seit dem Auslaufen der Nationalen Strategie gegen Krebs im Jahr 2020 keine koordinierte Strategie mehr.
+  quote: Seit die Nationale Strategie gegen Krebs (NSK) 2020 ausgelaufen ist, gibt es in der Schweiz keine koordinierte Strategie gegen Krebs mehr.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat decken bestehende nationale Strategien zur Prävention und zur Qualitätsverbesserung bereits wichtige Herausforderungen der Krebsbekämpfung ab.
+  quote: Zum einen ist diese Entscheidung darauf zurückzuführen, dass einige der heute geltenden allgemeinen nationalen Strategien bereits die wichtigsten Herausforderungen im Bereich der Krebsbekämpfung abdecken.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht aktuell keinen weiteren Koordinationsbedarf auf politischer Ebene.
+  quote: Der Bundesrat ist deshalb der Ansicht, dass über die genannten Aktivitäten und Arbeiten hinaus aktuell kein weiterer Koordinationsbedarf auf politischer Ebene besteht.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: cbda44ec48e7
+    kindHashes:
+      teaser: 73079f7e102d
+      summary: 70e417133694
+      summaryEasy: 9050bf77275d
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12591
+      outputTokens: 2455
+      seconds: 21.8
+      calls: 6
+      chf: 0.01492
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«des experts»: Der deutsche Satz nennt nur Bund und Kantone als Mithelfer, die Übersetzung fügt Experten hinzu.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«ed esperti»: Im deutschen Satz stehen nur Bund und Kantone als Mithelfer, nicht Experten. Die Übersetzung fügt Experten hinzu.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c00858f9ff4a3a50
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233014
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10019'
+    business: 20264050
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16310
+    outputTokens: 1635
+    seconds: 30.6
+    calls: 7
+    chf: 0.003916
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Prävention und zur Qualitätsverbesserung»: Die Stellungnahme des Bundesrats nennt ''allgemeine nationale Strategien'', die ''wichtigsten Herausforderungen im Bereich der Krebsbekämpfung abdecken''. Der Satz spricht von ''Prävention und Qualitätsverbesserung'', was im Zitat nicht steht.'
+    previous:
+      de.summary.3: Laut Bundesrat decken bestehende nationale Strategien zur Prävention und zur Qualitätsverbesserung bereits Herausforderungen der Krebsbekämpfung ab.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

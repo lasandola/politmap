@@ -1,0 +1,341 @@
+# KI-Texte zu Geschäft 24.3004, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243004
+number: '24.3004'
+title:
+  de: Abschaffung der Alterskinderrenten und gleichzeitige Erhöhung der Ergänzungsleistungen für Eltern mit Unterhaltspflichten
+  fr: Suppression des rentes pour enfants et augmentation simultanée des prestations complémentaires pour les parents avec obligation d’entretien
+  it: Abolizione della rendita per figli dei beneficiari di una rendita di vecchiaia e contemporaneo aumento delle prestazioni complementari per i genitori con obbligo di mantenimento
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt die Abschaffung der Alterskinderrenten in der AHV und der beruflichen Vorsorge.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Gesetzesänderung zur Abschaffung der Alterskinderrenten in der AHV und der beruflichen Vorsorge, wobei laufende Renten weitergezahlt werden sollen.
+      facts: [f1, f3]
+    - text: Waisenrenten sowie Kinderrenten bei Invalidität eines Elternteils sollen gewährleistet bleiben und die Ergänzungsleistungen für Rentnerinnen und Rentner mit Kindern sollen angepasst werden.
+      facts: [f2, f4]
+    - text: Laut Begründung kosten die Alterskinderrenten in der AHV jährlich über 230 Millionen Franken.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Die Motion will die Alterskinderrenten in der AHV und der beruflichen Vorsorge abschaffen.
+      facts: [f1]
+    - text: Laufende Renten sollen bis zum Ende der Voraussetzungen weitergezahlt werden.
+      facts: [f3]
+    - text: Waisenrenten und Kinderrenten bei Invalidität eines Elternteils sollen bleiben.
+      facts: [f2]
+    - text: Rentnerinnen und Rentner mit Kindern sollen mehr Geld aus den Ergänzungsleistungen erhalten.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande la suppression des rentes pour enfants dans l’AVS et la prévoyance professionnelle.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification législative visant à supprimer les rentes pour enfants dans l’AVS et la prévoyance professionnelle, tout en prévoyant que les rentes déjà octroyées continuent d’être versées.
+      facts: [f1, f3]
+    - text: Les rentes de survivants (rentes d’orphelin) ainsi que les rentes pour enfants versées en cas d’invalidité d’un des parents doivent être conservées et les prestations complémentaires pour les retraités ayant des enfants à charge doivent être adaptées.
+      facts: [f2, f4]
+    - text: Selon le développement, les rentes pour enfants dans l’AVS coûtent plus de 230 millions de francs par année.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: La motion veut supprimer les rentes pour enfants dans l’AVS et la prévoyance professionnelle.
+      facts: [f1]
+    - text: Les rentes actuelles doivent être versées jusqu'à la fin du droit aux prestations.
+      facts: [f3]
+    - text: Les rentes d’orphelin et les rentes pour enfants en cas d’invalidité d’un parent doivent rester.
+      facts: [f2]
+    - text: Les retraités avec enfants doivent recevoir plus d'argent via les prestations complémentaires.
+      facts: [f4]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede l'abolizione delle rendite per figli dei beneficiari di una rendita di vecchiaia nell'AVS e nella previdenza professionale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica legislativa per abolire le rendite per figli dei beneficiari di una rendita di vecchiaia nell'AVS e nella previdenza professionale, prevedendo che le rendite già concesse continuino a essere versate.
+      facts: [f1, f3]
+    - text: Le rendite per superstiti (rendite per orfani) e le rendite per figli in caso di invalidità di un genitore devono essere garantite e le prestazioni complementari per i pensionati con figli devono essere adeguate.
+      facts: [f2, f4]
+    - text: Secondo la motivazione, le rendite per figli dei beneficiari di una rendita di vecchiaia nell'AVS costano oltre 230 milioni di franchi all'anno.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: La mozione vuole abolire le rendite per figli nell'AVS e nella previdenza professionale.
+      facts: [f1]
+    - text: Le rendite attuali devono essere versate fino alla fine dei requisiti.
+      facts: [f3]
+    - text: Le rendite per orfani e per figli in caso di invalidità devono restare.
+      facts: [f2]
+    - text: I pensionati con figli devono ricevere più soldi dalle prestazioni complementari.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesänderung zur Abschaffung der Alterskinderrenten in der AHV und der beruflichen Vorsorge.
+  quote: Der Bundesrat wird beauftragt, mit Blick auf die ökonomische Nachhaltigkeit und soziale Gerechtigkeit für alle Generationen eine Gesetzesänderung mit dem Ziel vorzulegen, die Alterskinderrenten in der AHV und der beruflichen Vorsorge abzuschaffen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Waisenrenten sowie Kinderrenten bei Invalidität eines Elternteils sollen weiterhin gewährleistet bleiben.
+  quote: Die Hinterlassenenrenten (Waisenrenten) und Kinderrenten bei Invalidität eines Elternteils sind unbestritten und weiterhin zu gewährleisten.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Bereits laufende Alterskinderrenten sollen bis zum Ende der Anspruchsvoraussetzungen weitergezahlt werden.
+  quote: Bereits laufende Alterskinderrenten sind bis zum Ende der Anspruchsvoraussetzungen (Alter oder Ausbildung) weiter auszurichten.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Es soll eine Regelung bei den Ergänzungsleistungen geschaffen werden, um Rentnerinnen und Rentner mit Kindern zusätzlich zu unterstützen.
+  quote: Es ist eine Regelung bei den Ergänzungsleistungen zu finden, um Rentnerinnen und Rentner mit Kindern zusätzlich zu unterstützen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung belasten die Alterskinderrenten die Nachhaltigkeit der Altersvorsorge und kosten in der AHV jährlich über 230 Millionen Franken.
+  quote: Die steigenden Kosten für Alterskinderrenten belasten die Nachhaltigkeit der Altersvorsorge und sind diskriminierend. Die Kosten für diese Kinderrenten sind in den letzten zwanzig Jahren stark gestiegen und betragen allein in der AHV jährlich mehr als 230 Millionen Franken.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 620 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 141 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 644 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: ab1f07df1772
+    kindHashes:
+      teaser: fc5c96c38464
+      summary: d80f5626e9d0
+      summaryEasy: ed1eed5ba88d
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 7253
+      outputTokens: 2345
+      seconds: 24.7
+      calls: 3
+      chf: 0.011387
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«plus d''argent»: Der deutsche Satz sagt nur, die EL sollen ''angepasst'' werden, nicht dass es mehr Geld geben soll.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«le prestazioni complementari per i pensionati con figli»: Der deutsche Satz spricht von Ergänzungsleistungen für Rentnerinnen und Rentner mit Kindern, die Übersetzung sagt dagegen, die EL für Pensionierte mit Kindern sollen ''angepasst'' werden. ''Adeguare'' bedeutet anpassen, nicht unbedingt erhöhen, aber der deutsche Satz sagt ''angeglichen'' – hier liegt eine leichte Abweichung. Korrektur: ''adeguate'' entspricht ''angepasst'', also ok.'
+      kind: subject
+    - check: ai_unclear
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«versate fino alla fine dei requisiti»: Der deutsche Satz sagt ''weitergezahlt werden'', die Übersetzung sagt ''versate'' (ausgezahlt) mit ''devono essere versate'', was eher eine passive Pflicht ausdrückt. ''Fino alla fine dei requisiti'' entspricht ''bis zum Ende der Voraussetzungen''. Korrektur: Die Bedeutung ist gleich, es geht um Weiterzahlung. Warte, ''devono essere versate'' ist stärker als ''sollen weitergezahlt werden''? Nein, ''devono'' entspricht ''sollen'' im Kontext. Aber ''versate'' ohne ''weiter-'' verliert die Richtung. Tatsächlich: ''devono essere versate'' = ''sollen gezahlt werden'', nicht ''weitergezahlt''. Das ist eine Richtungsänderung.'
+      kind: direction
+      originalCheck: ai_contradiction
+      shortDetail: '«versate fino alla fine dei requisiti»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«versate»: Der deutsche Satz sagt ''weitergezahlt'', die Übersetzung sagt nur ''versate'' (gezahlt), nicht ''weitergezahlt''.'
+      kind: direction
+    - check: ai_unclear
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«più soldi»: Der deutsche Satz sagt ''mehr Geld'', die Übersetzung sagt ''più soldi'' – das ist gleich. Korrektur: Kein Befund. Warte, der deutsche Satz sagt ''sollen mehr Geld erhalten'', die Übersetzung ''devono ricevere più soldi''. ''Devono'' ist stärker als ''sollen'', aber Modus ist kein Befund. ''Più soldi'' = ''mehr Geld''. Tatsächlich ok.'
+      kind: direction
+      originalCheck: ai_contradiction
+      shortDetail: '«più soldi»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:32+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:fbe3514c4ed42c9e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243004
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10015
+    outputTokens: 1670
+    seconds: 18.4
+    calls: 4
+    chf: 0.002671
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

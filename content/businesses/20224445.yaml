@@ -1,0 +1,296 @@
+# KI-Texte zu Geschäft 22.4445, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224445
+number: '22.4445'
+title:
+  de: Die Schweizer Familienstiftung stärken. Verbot der Unterhaltsstiftung aufheben
+  fr: Renforcer les fondations de famille suisses en supprimant l'interdiction des fondations d'entretien
+  it: Rafforzare la fondazione svizzera di famiglia. Abrogare il divieto della fondazione di mantenimento
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat das Verbot von Familienunterhaltsstiftungen aufhebt.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine Gesetzesänderung vorlegt, um das Verbot von Familienunterhaltsstiftungen aufzuheben.
+      facts: [f1]
+    - text: Laut Begründung dürfen Familienstiftungen derzeit keine Ausschüttungen zu Unterhaltszwecken vornehmen.
+      facts: [f3]
+    - text: Der Bundesrat hält eine Revision des Stiftungsrechts derzeit für verfrüht, bis die Wechselwirkungen mit der Trustvorlage geklärt sind.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will das Verbot von Familienunterhaltsstiftungen aufheben.
+      facts: [f1]
+    - text: Laut Begründung dürfen Familienstiftungen heute keine Zahlungen für den Unterhalt machen.
+      facts: [f3]
+    - text: Der Bundesrat findet eine Änderung des Gesetzes zurzeit noch zu früh.
+      facts: [f6]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral supprime l'interdiction des fondations d'entretien.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral soumette une modification de la loi afin de supprimer l'interdiction des fondations d'entretien.
+      facts: [f1]
+    - text: Selon le développement, les fondations de famille ne peuvent actuellement pas effectuer de distributions à des fins d'entretien.
+      facts: [f3]
+    - text: Le Conseil fédéral estime qu'une révision du droit des fondations est pour l'instant prématurée, tant que les interactions avec le projet sur le trust ne sont pas clarifiées.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion veut supprimer l'interdiction des fondations d'entretien.
+      facts: [f1]
+    - text: Selon le développement, les fondations de famille ne peuvent pas payer l'entretien aujourd'hui.
+      facts: [f3]
+    - text: Le Conseil fédéral trouve un changement de la loi trop tôt.
+      facts: [f6]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale sopprima il divieto delle fondazioni familiari di mantenimento.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale presenti una modifica legislativa per sopprimere il divieto delle fondazioni familiari di mantenimento.
+      facts: [f1]
+    - text: Secondo la motivazione, attualmente le fondazioni di famiglia non possono effettuare versamenti a fini di mantenimento.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene che una revisione del diritto delle fondazioni sia attualmente prematura, finché non siano chiarite le interazioni con il progetto sul trust.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole sopprimere il divieto delle fondazioni familiari di mantenimento.
+      facts: [f1]
+    - text: Secondo la motivazione, oggi le fondazioni di famiglia non possono fare pagamenti per il mantenimento.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene che una modifica della legge sia ancora prematura.
+      facts: [f6]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird aufgefordert, eine Gesetzesänderung vorzulegen, um das Verbot von Familienunterhaltsstiftungen aufzuheben.
+  quote: Der Bundesrat wird beauftragt, dem Parlament eine Änderung von Artikel 335 ZGB vorzulegen, wonach das Verbot von Familienunterhaltsstiftungen aufgehoben wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass in der Schweiz ein geeignetes Instrument für die familiäre Vermögens- und Nachlassplanung fehle.
+  quote: In der Schweiz fehlt ein taugliches Instrument für die familiäre Vermögens- und Nachlassplanung.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung dürfen Familienstiftungen derzeit keine Ausschüttungen zu Unterhaltszwecken vornehmen.
+  quote: Familienstiftungen dürfen nämlich keine Ausschüttungen zu Unterhaltszwecken vornehmen, sondern nur in bestimmten Situationen (Erziehung, Ausstattung, Unterstützung) Leistungen erbringen (vgl. Art. 335 ZGB).
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, eine zeitliche Befristung der Familienstiftung einzuführen, um eine ewige Vermögensperpetuierung zu verhindern.
+  quote: Denkbar wäre eine zeitliche Befristung der Familienstiftung, um ewige Vermögensperpetuierungen zu unterbinden.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann das Verbot von reinen Unterhaltsstiftungen nicht isoliert, sondern nur im Rahmen einer umfassenden Revision des Stiftungsrechts aufgehoben werden.
+  quote: Dies könne jedoch nur im Rahmen einer umfassenden Revision des Stiftungsrechts vollzogen werden, da das Verbot von reinen Unterhaltsstiftungen nicht isoliert und ohne weitere Anpassungen aufgehoben werden könne.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet eine Revision des Stiftungsrechts derzeit als verfrüht, bis die Wechselwirkungen mit der Trustvorlage geklärt sind.
+  quote: Bis zu einem Entscheid und bis zur Klärung der erwähnten Wechselwirkungen, erscheint das Anstossen einer solchen Revision des Stiftungsrechts deshalb als verfrüht.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.3, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 5304d630b302
+    kindHashes:
+      teaser: b870f3c4b632
+      summary: c31c7c6f10d4
+      summaryEasy: 7dde518270b0
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6515
+      outputTokens: 1341
+      seconds: 12.1
+      calls: 3
+      chf: 0.007932
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«versamenti a fini di mantenimento»: Der deutsche Satz spricht von «Ausschüttungen zu Unterhaltszwecken», die Übersetzung von «versamenti» (Zahlungen/Einzahlungen) bezeichnet aber den umgekehrten Geldfluss.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«fare pagamenti per il mantenimento»: Der deutsche Satz sagt «Zahlungen für den Unterhalt», was Auszahlungen bedeutet; «fare pagamenti» impliziert eher Zahlungen leisten/Einzahlungen tätigen, nicht notwendigerweise Ausschüttungen.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:33+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:70376dff2e7a7969
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224445
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10752
+    outputTokens: 1507
+    seconds: 19.8
+    calls: 4
+    chf: 0.002753
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

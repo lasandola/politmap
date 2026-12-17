@@ -1,0 +1,280 @@
+# KI-Texte zu Geschäft 22.3582, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223582
+number: '22.3582'
+title:
+  de: Eine Zugreise im Sommer des 18. Geburtstags
+  fr: Prendre le rail l'été de ses 18 ans
+  it: Prendere il treno l'estate dei propri 18 anni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt gesetzliche Grundlagen für Gutscheine für Bahnfahrten in Europa für Jugendliche im Sommer ihres 18. Geburtstags.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert gesetzliche Grundlagen für einen Gutschein für kostenlose oder ermässigte Bahnfahrten in Europa für Jugendliche im Sommer ihres 18. Geburtstags.
+      facts: [f1]
+    - text: Laut Begründung soll die Zugreise durch finanzielle Unterstützung attraktiver gestaltet werden.
+      facts: [f2]
+    - text: Der Bundesrat vertritt die Ansicht, dass Gratisangebote kein richtiges Zeichen für einen verantwortungsvollen Umgang mit der Mobilität setzen, und verweist auf die Zuständigkeit der Transportunternehmen für Tarife und Marketing.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert Gutscheine für Jugendliche im Sommer ihres 18. Geburtstags.
+      facts: [f1]
+    - text: Damit sollen Bahnfahrten in Europa kostenlos oder günstiger werden.
+      facts: [f1]
+    - text: Laut Begründung soll das Reisen mit dem Zug so attraktiver werden.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande des bases légales pour des bons de voyage en train en Europe pour les jeunes à 18 ans.
+      facts: [f1]
+    summary:
+    - text: La motion demande des bases légales pour un bon de voyage en train gratuit ou à tarif réduit en Europe pour les jeunes durant l'été de leur 18ème anniversaire.
+      facts: [f1]
+    - text: Selon le développement, le voyage en train doit être rendu plus attractif grâce à un soutien financier.
+      facts: [f2]
+    - text: Le Conseil fédéral est d'avis que les offres gratuites ne donnent pas le bon signal pour un usage responsable de la mobilité et renvoie à la compétence des entreprises de transport pour les tarifs et le marketing.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande des bons pour les jeunes de 18 ans.
+      facts: [f1]
+    - text: Les voyages en train en Europe seraient gratuits ou moins chers.
+      facts: [f1]
+    - text: Selon le développement, le train doit devenir plus attractif.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede basi legali per buoni per viaggi in treno in Europa per i giovani l'estate dei loro 18 anni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede basi legali per un buono per viaggi in treno gratuiti o a tariffa ridotta in Europa per i giovani nell'estate del loro 18° anno di vita.
+      facts: [f1]
+    - text: Secondo la motivazione, il viaggio in treno dovrebbe essere reso più interessante attraverso un sostegno finanziario.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che le offerte gratuite non trasmettano il giusto messaggio a favore di una mobilità responsabile e rimanda alla competenza delle imprese di trasporto per le tariffe e il marketing.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede dei buoni per i giovani nell'estate dei loro 18 anni.
+      facts: [f1]
+    - text: I viaggi in treno in Europa dovrebbero essere gratuiti o più economici.
+      facts: [f1]
+    - text: Secondo la motivazione, così viaggiare in treno diventerebbe più attraente.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert gesetzliche Grundlagen für einen Gutschein für kostenlose oder ermässigte Bahnfahrten in Europa für Jugendliche im Sommer ihres 18. Geburtstags.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen zu schaffen, damit die Jugendlichen im Sommer ihres 18. Geburtstags einen Gutschein für eine kostenlose oder ermässigte Bahnfahrt innerhalb von Europa erhalten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Zugreise als Alternative für Jugendliche durch finanzielle Unterstützung attraktiver gestaltet werden soll.
+  quote: Diese Motion soll die Alternative mit dem Zug für die Jugendlichen attraktiver machen, indem diese bei der Wahl des Fortbewegungsmittels mit einem finanziellen Zustupf unterstützt werden.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Zuständigkeit für Tarife im öffentlichen Verkehr und Marketingmassnahmen bei den Transportunternehmen.
+  quote: Für die Festlegung der Tarife im öffentlichen Verkehr und für Marketingmassnahmen sind gemäss Gesetz die Transportunternehmen zuständig.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass Gratisangebote kein richtiges Zeichen für einen verantwortungsvollen Umgang mit der Mobilität setzen.
+  quote: Zudem ist der Bundesrat der Ansicht, dass Gratisangebote nicht das richtige Zeichen setzen für einen verantwortungsvollen Umgang mit der Mobilität.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: teaser
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 065bd5b2d644
+    kindHashes:
+      teaser: 7e7cab906aaf
+      summary: e2ac4bdd1d7a
+      summaryEasy: bf3db4fa19db
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12831
+      outputTokens: 2676
+      seconds: 24.6
+      calls: 6
+      chf: 0.015727
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«bons pour les jeunes de 18 ans»: Der deutsche Satz sagt «im Sommer ihres 18. Geburtstags», die Übersetzung lässt «Sommer» weg.'
+      kind: omission
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:26+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0e404e1017d73d39
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223582
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17199
+    outputTokens: 2015
+    seconds: 34.1
+    calls: 8
+    chf: 0.004246
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: teaser
+        detail: 'nur de: [''18''], nur it: []'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summary
+        detail: 'nur de: [''18''], nur it: []'
+      sentences: [it.teaser.1, it.summary.1, it.summary.2, it.summary.3, it.summary.4]
+      changedSentences: 2
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [teaser]
+    before:
+    - check: numbers_differ_between_languages
+      lang: it
+      text: teaser
+    previous:
+      teaser:
+      - Eine Motion verlangt gesetzliche Grundlagen für Gutscheine für kostenlose oder ermässigte Bahnfahrten in Europa für 18-Jährige.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6401
+        outputTokens: 425
+        seconds: 6.5
+        calls: 3
+        chf: 0.00145
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6412
+        outputTokens: 1207
+        seconds: 9.5
+        calls: 3
+        chf: 0.007468
+        structuredOutput: json_schema

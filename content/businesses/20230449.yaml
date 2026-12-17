@@ -1,0 +1,283 @@
+# KI-Texte zu Geschäft 23.449, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230449
+number: '23.449'
+title:
+  de: Erhöhung der Anzahl Richterstellen am Bundesverwaltungsgericht
+  fr: Augmentation du nombre de postes de juge au Tribunal administratif fédéral
+  it: Aumento dei posti di giudice presso il Tribunale amministrativo federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass das Bundesverwaltungsgericht höchstens 70 Vollzeitstellen umfasst.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass das Bundesverwaltungsgericht höchstens 70 Vollzeitstellen umfasst.
+      facts: [f1]
+    - text: Nach dem 31. Dezember 2029 sollen pensionierte Richter nicht mehr ersetzt werden, bis die Anzahl wieder auf 65 Vollzeitstellen gesunken ist.
+      facts: [f2]
+    - text: Laut Bundesrat rechtfertigt die Zunahme der Beschwerden im Asylbereich die vorübergehende Erhöhung der Stellen.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will mehr Stellen am Bundesverwaltungsgericht.
+      facts: [f1]
+    - text: Das Gericht soll höchstens 70 Vollzeitstellen haben.
+      facts: [f1]
+    - text: Nach dem 31. Dezember 2029 werden pensionierte Richter nicht mehr ersetzt.
+      facts: [f2]
+    - text: Das gilt, bis es wieder nur 65 Vollzeitstellen gibt.
+      facts: [f2]
+    - text: Laut Bundesrat gibt es im Asylbereich mehr Beschwerden.
+      facts: [f3]
+    - text: Das rechtfertigt die vorübergehende Erhöhung der Stellen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que le Tribunal administratif fédéral comprenne au maximum 70 postes à plein temps.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que le Tribunal administratif fédéral comprenne au maximum 70 postes à plein temps.
+      facts: [f1]
+    - text: Après le 31 décembre 2029, les juges partant à la retraite ne doivent plus être remplacés jusqu'à ce que le nombre redescende à 65 postes à plein temps.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, l'augmentation des recours dans le domaine de l'asile justifie l'augmentation temporaire des postes.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut plus de postes au Tribunal administratif fédéral.
+      facts: [f1]
+    - text: Le tribunal doit avoir au maximum 70 postes à plein temps.
+      facts: [f1]
+    - text: Après le 31 décembre 2029, les juges retraités ne seront plus remplacés.
+      facts: [f2]
+    - text: Cela s'applique jusqu'à ce qu'il n'y ait plus que 65 postes à plein temps.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, il y a plus de recours dans le domaine de l'asile.
+      facts: [f3]
+    - text: Cela justifie l'augmentation temporaire des postes.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che il Tribunale amministrativo federale comprenda al massimo 70 posti a tempo pieno.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che il Tribunale amministrativo federale comprenda al massimo 70 posti a tempo pieno.
+      facts: [f1]
+    - text: Dopo il 31 dicembre 2029 i giudici che andranno in pensione non dovranno più essere sostituiti finché il numero non sarà ridotto a 65 posti a tempo pieno.
+      facts: [f2]
+    - text: Secondo il Consiglio federale l'aumento dei ricorsi nel settore dell'asilo giustifica l'aumento provvisorio dei posti.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole più posti al Tribunale amministrativo federale.
+      facts: [f1]
+    - text: Il tribunale deve avere al massimo 70 posti a tempo pieno.
+      facts: [f1]
+    - text: Dopo il 31 dicembre 2029 i giudici in pensione non saranno sostituiti.
+      facts: [f2]
+    - text: Questo vale finché non ci saranno di nuovo solo 65 posti a tempo pieno.
+      facts: [f2]
+    - text: Secondo il Consiglio federale ci sono più ricorsi nel settore dell'asilo.
+      facts: [f3]
+    - text: Questo giustifica l'aumento provvisorio dei posti.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Vorlage sieht vor, dass das Bundesverwaltungsgericht höchstens 70 Vollzeitstellen umfasst.
+  quote: Die Verordnung der Bundesversammlung vom 17. März 2017 über die Richterstellen am Bundesverwaltungsgericht wird dahingehend geändert, dass das Bundesverwaltungsgericht höchstens 70 Vollzeitstellen umfasst.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Nach dem 31. Dezember 2029 sollen pensionierte Richter nicht mehr ersetzt werden, bis die Anzahl wieder auf 65 Vollzeitstellen gesunken ist.
+  quote: Nach dem 31. Dezember 2029 werden Richterinnen und Richter, die pensioniert werden, nicht ersetzt, bis nur noch 65 Vollzeitstellen besetzt sind.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat rechtfertigt die Zunahme der Beschwerden im Asylbereich die vorübergehende Erhöhung der Stellen.
+  quote: In seiner Stellungnahme hält der Bundesrat fest, dass die starke aktuelle und erwartete Zunahme der Beschwerden im Asylbereich die vorübergehende Erhöhung rechtfertigen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament, die Entwürfe der Kommission für Rechtsfragen des Ständerates anzunehmen.
+  quote: Er beantragt dem Parlament, die beiden Entwürfe der RK-S anzunehmen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 9bec44faa3b8
+    kindHashes:
+      teaser: e759db1f93fb
+      summary: '415299450304'
+      summaryEasy: e6a3678014da
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 8526
+      outputTokens: 1588
+      seconds: 12.5
+      calls: 4
+      chf: 0.00988
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«partant à la retraite»: Der deutsche Satz sagt «pensionierte Richter», nicht «Richter, die in den Ruhestand gehen». Die Übersetzung suggeriert, dass nur noch nicht ersetzt wird, wer ab 2029 in Rente geht, während der Deutsche alle pensionierten Richter meint.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«retraités»: Der deutsche Satz sagt «pensionierte Richter», nicht «Richter im Ruhestand». Die Übersetzung suggeriert, dass nur bereits pensionierte Richter gemeint sind, während der Deutsche alle pensionierten Richter meint.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«non saranno sostituiti»: Der deutsche Satz sagt, dass pensionierte Richter nicht mehr ersetzt werden sollen (Konjunktiv/Imperativ). Die Übersetzung sagt, dass sie nicht ersetzt werden werden (Futur Indikativ), was eine feste Zukunftsaussage ist.'
+      kind: direction
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:47+00:00'
+  fields: [title, initialSituation, submittedText]
+  hash: sha256:709417ccb43fad4e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230449
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8253
+    outputTokens: 1426
+    seconds: 21.7
+    calls: 4
+    chf: 0.002221
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

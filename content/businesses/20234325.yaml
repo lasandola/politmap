@@ -1,0 +1,314 @@
+# KI-Texte zu Geschäft 23.4325, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234325
+number: '23.4325'
+title:
+  de: Qualitätssicherung ohne kantonalen Grenzschutz
+  fr: Mettre fin au protectionnisme cantonal pour garantir des soins de qualité
+  it: Porre fine al protezionismo cantonale per garantire cure di qualità
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Qualitätssicherung ohne kantonalen Grenzschutz.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt eine Qualitätssicherung ohne kantonalen Grenzschutz.
+      facts: [f2]
+    - text: Laut Bundesrat würde dies zu einer zeitlich unbefristeten Bestimmung führen, die ohne Nachweis einer Unterversorgung anwendbar wäre.
+      facts: [f2]
+    - text: Zudem würde die Umsetzung der Zulassungsbeschränkung nach Artikel 55a KVG für die Kantone erschwert.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Die Motion verlangt eine Qualitätssicherung ohne kantonalen Grenzschutz.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dies würde zu einer dauerhaften Regelung führen.
+      facts: [f2]
+    - text: Man müsste dann keine Unterversorgung mehr nachweisen.
+      facts: [f2]
+    - text: Die Kantone könnten Zulassungsbeschränkungen dann schwerer umsetzen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: La motion demande une assurance qualité sans protectionnisme cantonal.
+      facts: [f2]
+    summary:
+    - text: La motion demande une assurance qualité sans protectionnisme cantonal.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, cela conduirait à une disposition illimitée dans le temps, qui serait applicable sans preuve d'une couverture insuffisante.
+      facts: [f2]
+    - text: De plus, la mise en œuvre de la limitation des admissions selon l'art. 55a LAMal serait compliquée pour les cantons.
+      facts: [f3]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: La motion demande une assurance qualité sans protectionnisme cantonal.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que cela mènerait à une règle durable.
+      facts: [f2]
+    - text: On ne devrait plus prouver de couverture insuffisante.
+      facts: [f2]
+    - text: Les cantons auraient plus de mal à appliquer les limitations d'admission.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: La mozione chiede una garanzia di qualità senza protezionismo cantonale.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede una garanzia di qualità senza protezionismo cantonale.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, ciò porterebbe a una disposizione a tempo indeterminato, applicabile senza la prova di una copertura insufficiente.
+      facts: [f2]
+    - text: Inoltre, l'attuazione della limitazione delle ammissioni secondo l'articolo 55a LAMal risulterebbe più complicata per i Cantoni.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: La mozione chiede una garanzia di qualità senza protezionismo cantonale.
+      facts: [f2]
+    - text: Il Consiglio federale dice che ciò porterebbe a una regola permanente.
+      facts: [f2]
+    - text: Non bisognerebbe più provare la copertura insufficiente.
+      facts: [f2]
+    - text: I Cantoni avrebbero più difficoltà ad applicare le limitazioni delle ammissioni.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f2
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Annahme der Motion dazu führen, dass eine zeitlich unbefristete Bestimmung entstünde, die ohne Nachweis einer Unterversorgung anwendbar wäre.
+  quote: Die Annahme der Motion hätte zur Folge, dass die Beschränkungen der heute geltenden Ausnahmebestimmung umgangen würden, da sich daraus eine zeitlich unbefristete Bestimmung ergeben würde, die anwendbar wäre, ohne dass der Nachweis einer Unterversorgung erforderlich wäre.
+- id: f3
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass die Umsetzung der Zulassungsbeschränkung nach Artikel 55a KVG für die Kantone erschwert würde.
+  quote: Auf diese Weise würde die Umsetzung der Zulassungsbeschränkung nach Artikel 55a des Bundesgesetzes über die Krankenversicherung (KVG; SR 832.10) für die Kantone erschwert
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.5, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: '«Ablehnung»: amtlich «Rejet»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 5f4b230fb11c
+    kindHashes:
+      teaser: 4d05696bc702
+      summary: 1912483326bc
+      summaryEasy: c36ca198fb12
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 7008
+      outputTokens: 1398
+      seconds: 8.5
+      calls: 3
+      chf: 0.008399
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«durable»: Der deutsche Satz sagt ''dauerhafte Regelung'', was ''règle permanente'' bedeutet. ''Durable'' bedeutet eher ''nachhaltig'' und fügt eine nicht vorhandene Bedeutungsebene hinzu.'
+      kind: addition
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung von Art. 37 KVG, damit Ärzte in der Grundversorgung mit ausländischem Diplom nach mindestens 10 Jahren Tätigkeit in einem Kanton auch in einem anderen Kanton eine Praxisbewilligung erhalten können.
+  quote: Der Bundesrat wird beauftragt, dem Parlament eine Änderung von Art. 37 des Bundesgesetzes über die Krankenversicherung (KVG) vorzulegen, damit Ärzte und Ärztinnen in der Grundversorgung (Hausarzt- und Kindermedizin, Erwachsenen- und Kinderpsychiatrie) mit ausländischem Diplom, welche mindestens 10 Jahre in einem Kanton tätig waren, auch von einem anderen Kanton eine Praxisbewilligung erhalten können.
+  reason: Zitat hat 403 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:24+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:6f74bc5b976d1378
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234325
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8989
+    outputTokens: 1357
+    seconds: 19.0
+    calls: 4
+    chf: 0.002341
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,373 @@
+# KI-Texte zu Geschäft 23.3677, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233677
+number: '23.3677'
+title:
+  de: Endlich wissen, wie viele (zugelassene oder nicht zugelassene) Motorfahrzeuge sich in der Schweiz befinden!
+  fr: Enfin savoir combien de véhicules automobiles (immatriculés ou non) se trouvent en Suisse!
+  it: Sapere finalmente quante automobili (anche non immatricolate) si trovano in Svizzera!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Erfassung von ausser Verkehr gesetzten, in der Schweiz zugelassenen Fahrzeugen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass die Verordnung über das Informationssystem Verkehrszulassung so geändert wird, dass Daten von ausser Verkehr gesetzten, in der Schweiz zugelassenen Fahrzeugen erfasst werden.
+      facts: [f1]
+    - text: Das Bundesamt für Zoll und Grenzsicherheit (BAZG) sowie Autoverschrottungs- und -verwertungsunternehmen sollen dem Informationssystem Verkehrszulassung Daten über exportierte oder entsorgte Fahrzeuge übermitteln.
+      facts: [f2]
+    - text: Laut Begründung ist die Gesamtzahl der Motorfahrzeuge in der Schweiz derzeit unbekannt, was zu finanziellen Schwierigkeiten bei KMU im Sektor der Autowerkstätten führe.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will mehr Daten über Autos in der Schweiz.
+      facts: [f1]
+    - text: Auch Autos, die nicht mehr im Verkehr sind, sollen erfasst werden.
+      facts: [f1]
+    - text: Das Bundesamt für Zoll und Grenzsicherheit und Verschrottungsfirmen sollen Daten liefern.
+      facts: [f2]
+    - text: Laut Begründung fehlen diese Daten in den Statistiken.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande l'enregistrement des véhicules immatriculés en Suisse et hors circulation.
+      facts: [f1]
+    summary:
+    - text: La motion demande que l'ordonnance sur le système d'information relatif à l'admission à la circulation (OSIAC) soit modifiée afin que les données des véhicules hors circulation immatriculés en Suisse soient enregistrées.
+      facts: [f1]
+    - text: L'Office fédéral de la douane et de la sécurité des frontières (OFDF) ainsi que les entreprises de démolition et de recyclage automobile doivent transmettre au système d'information relatif à l'admission à la circulation les données relatives aux véhicules exportés ou détruits.
+      facts: [f2]
+    - text: Selon le développement, le nombre total de véhicules automobiles en Suisse est actuellement inconnu, ce qui entraînerait des difficultés financières pour les PME du secteur des garages automobiles.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut plus de données sur les voitures en Suisse.
+      facts: [f1]
+    - text: Les voitures hors circulation doivent aussi être enregistrées.
+      facts: [f1]
+    - text: L'Office fédéral de la douane et de la sécurité des frontières et les entreprises de démolition doivent fournir des données.
+      facts: [f2]
+    - text: Selon le développement, ces données manquent dans les statistiques.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede la registrazione dei veicoli fuori circolazione immatricolati in Svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di modificare l'ordinanza concernente il sistema d'informazione sull'ammissione alla circolazione affinché vengano registrati i dati dei veicoli fuori circolazione immatricolati in Svizzera.
+      facts: [f1]
+    - text: L'Ufficio federale della dogana e della sicurezza dei confini (UDSC) e le imprese di demolizione e riciclaggio delle automobili dovrebbero trasmettere al sistema d'informazione sull'ammissione alla circolazione i dati relativi ai veicoli esportati o rottamati.
+      facts: [f2]
+    - text: Secondo la motivazione, il numero totale di veicoli a motore in Svizzera è attualmente sconosciuto, il che causerebbe difficoltà finanziarie per le PMI nel settore delle autofficine.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole più dati sulle auto in Svizzera.
+      facts: [f1]
+    - text: Devono essere registrate anche le auto non più in circolazione.
+      facts: [f1]
+    - text: L'Ufficio federale della dogana e della sicurezza dei confini e le ditte di demolizione devono fornire i dati.
+      facts: [f2]
+    - text: Secondo la motivazione, questi dati mancano nelle statistiche.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Verordnung über das Informationssystem Verkehrszulassung so ändern, dass Daten von ausser Verkehr gesetzten, in der Schweiz zugelassenen Fahrzeugen erfasst werden.
+  quote: 'Der Bundesrat wird beauftragt, die Verordnung über das Informationssystem Verkehrszulassung zu ändern und Folgendes hinzuzufügen: - in Artikel 4 einen Buchstaben d «Daten von ausser Verkehr gesetzten Fahrzeugen, die von den Schweizer Behörden zugelassen wurden. Diese Fahrzeuge werden aus dem Informationssystem Verkehrszulassung (IVZ) gelöscht, wenn sie exportiert oder entsorgt werden»'
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das BAZG sowie Autoverschrottungs- und -verwertungsunternehmen sollen dem IVZ Daten über exportierte oder entsorgte Fahrzeuge übermitteln.
+  quote: in Artikel 5 einen Absatz 7 «Das BAZG sowie die Autoverschrottungs- und -verwertungsunternehmen übermitteln dem IVZ Daten über Fahrzeuge, die exportiert oder entsorgt werden»
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass derzeit nur zugelassene Fahrzeuge statistisch erhoben werden und somit die Gesamtzahl der Motorfahrzeuge in der Schweiz unbekannt ist.
+  quote: Es werden nämlich nur jene Fahrzeuge offiziell statistisch erhoben, die zugelassen sind; nicht zugelassene Fahrzeuge fehlen in den Statistiken.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führt das fehlende Wissen über den Bestand an gebrauchten Fahrzeugen zu finanziellen Schwierigkeiten bei KMU im Sektor der Autowerkstätten.
+  quote: Immer mehr KMU geraten in finanzielle Schwierigkeiten, weil das im Bestand gebrauchter Fahrzeuge eingefrorene Kapital verzinst werden muss und die gebrauchten Fahrzeuge täglich an Wert einbüssen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat haben die kantonalen Umweltämter und das BAFU bereits Kenntnis über die Menge an entsorgten Fahrzeugen durch Meldungen von Entsorgungsunternehmen.
+  quote: Entsorgungsunternehmen müssen die Entgegennahme und die Weiterleitung von solchen Abfällen regelmässig melden (Art. 12 Abs. 3 der Verordnung über den Verkehr mit Abfällen [VeVA; SR 814.610]). Die zuständigen kantonalen Umweltämter und das BAFU haben somit Kenntnis über die Menge an entsorgten Fahrzeugen in der Schweiz.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass die Schliessung der Informationslücke im grenzüberschreitenden Verkehr praktisch nicht durchsetzbar sei, da Grenzübertritte ohne Zollanmeldung erfolgen können.
+  quote: Ein Grenzübertritt kann auch ohne förmliche Zollanmeldung erfolgen. Das Fahrzeug wird dabei nicht systematisch erfasst. Verbleibt ein solches Strassenfahrzeug definitiv im Ausland (z.B. wegen Verkauf oder Verschrottung), bleibt dies unbemerkt.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 632 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 747 Zeichen, Ziel 600
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 20 Wörter, höchstens 18 (Ziel 15)
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 708 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 18 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: fe67831f03ff
+    kindHashes:
+      teaser: 7176e9a6e4c2
+      summary: f30f1c26bcfe
+      summaryEasy: a0a74af4cc28
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 7634
+      outputTokens: 2152
+      seconds: 11.0
+      calls: 3
+      chf: 0.011036
+      structuredOutput: json_schema
+    notes:
+    - check: ai_unclear
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«immatriculés en Suisse et hors circulation»: Der deutsche Satz sagt «in der Schweiz zugelassenen» und «ausser Verkehr gesetzten», die Übersetzung sagt «immatriculés en Suisse et hors circulation» – das ist inhaltlich gleich, aber warte: «immatriculés en Suisse et hors circulation» könnte als «in der Schweiz zugelassene und nicht im Verkehr befindliche» gelesen werden. Tatsächlich ist die Bedeutung identisch. Korrektur: ok.'
+      kind: subject
+      originalCheck: ai_contradiction
+      shortDetail: '«immatriculés en Suisse et hors circulation»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_unclear
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«les entreprises de démolition»: Der deutsche Satz nennt «Verschrottungsfirmen», die Übersetzung sagt «les entreprises de démolition et de recyclage automobile» – warte, nein, der deutsche Satz ist summaryEasy.3: «Das Bundesamt für Zoll und Grenzsicherheit und Verschrottungsfirmen sollen Daten liefern.» Die Übersetzung sagt «L''Office fédéral de la douane et de la sécurité des frontières et les entreprises de démolition doivent fournir des données.» «Verschrottungsfirmen» = «entreprises de démolition», das ist in Ordnung. Korrektur: ok.'
+      kind: actor
+      originalCheck: ai_contradiction
+      shortDetail: '«les entreprises de démolition»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«dei veicoli fuori circolazione immatricolati»: Der deutsche Satz spricht von Fahrzeugen, die «ausser Verkehr gesetzt» UND «in der Schweiz zugelassen» sind. Die Übersetzung sagt «fuori circolazione immatricolati» (ausser Verkehr gesetzt und immatricoliert/ zugelassen), was eine andere Bedeutung hat: «immatricolati» bezieht sich auf die Zulassung, nicht auf den Standort. Der deutsche Satz meint Fahrzeuge, die in der Schweiz zugelassen sind, nicht einfach irgendwo immatricoliert.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«i dati dei veicoli fuori circolazione immatricolati in Svizzera»: Der deutsche Satz spricht von «Daten von ausser Verkehr gesetzten, in der Schweiz zugelassenen Fahrzeugen». Die Übersetzung sagt «dati dei veicoli fuori circolazione immatricolati in Svizzera», was «Fahrzeuge, die ausser Verkehr gesetzt und in der Schweiz zugelassen sind» bedeutet – aber «immatricolati in Svizzera» ist missverständlich und ändert den Bezug: Es klingt, als wären die Fahrzeuge selbst in der Schweiz immatricoliert worden, während der deutsche Satz «in der Schweiz zugelassen» als Eigenschaft des Fahrzeugs meint, das ausser Verkehr gesetzt wurde.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«imprese di demolizione e riciclaggio»: Der deutsche Satz nennt «Autoverschrottungs- und -verwertungsunternehmen». Die Übersetzung sagt «imprese di demolizione e riciclaggio», was «Demontage- und Recyclingunternehmen» bedeutet. Das ist ein anderer Akteur: Demontage ist nicht dasselbe wie Verschrottung.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«ditte di demolizione»: Der deutsche Satz nennt «Verschrottungsfirmen». Die Übersetzung sagt «ditte di demolizione» (Demontagefirmen). Demontage ist nicht dasselbe wie Verschrottung.'
+      kind: actor
+source:
+  snapshot: parl_ws/sr/session_5202/20261211T151450Z
+  downloadedAt: '2026-12-11T15:15:28+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:535979e397de42c3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233677
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    kind: Amt
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: config/glossary.yaml
+    key: bazg
+    version: 0.2.0
+    kind: Amt
+    de:
+      name: Bundesamt für Zoll und Grenzsicherheit
+      abbreviation: BAZG
+    fr:
+      name: Office fédéral de la douane et de la sécurité des frontières
+      abbreviation: OFDF
+    it:
+      name: Ufficio federale della dogana e della sicurezza dei confini
+      abbreviation: UDSC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12129
+    outputTokens: 2098
+    seconds: 24.0
+    calls: 4
+    chf: 0.003265
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

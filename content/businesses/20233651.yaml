@@ -1,0 +1,225 @@
+# KI-Texte zu Geschäft 23.3651, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233651
+number: '23.3651'
+title:
+  de: Gesundheits- und Mutterschutz. Arbeits- und Ruhezeitbestimmungen sollen für alle Arbeitnehmenden in Privathaushalten gelten
+  fr: Protection des travailleurs domestiques. Les dispositions sur la santé, la maternité, la durée du travail et le repos doivent être appliquées
+  it: Disposizioni in materia di salute, maternità, durata del lavoro e del riposo per tutto il personale domestico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Arbeitnehmende in Privathaushalten dem Arbeitsrecht unterstellt werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Arbeitnehmende in Privathaushalten dem Arbeitsrecht unterstellt werden, um denselben Schutz wie andere Berufsgruppen zu erhalten.
+      facts: [f1]
+    - text: Damit soll die Ungleichbehandlung zwischen direkt Angestellten und via Verleihfirmen Angestellten beendet werden.
+      facts: [f2]
+    - text: Laut Bundesrat geniessen Hausangestellte bereits einen umfassenden Schutz durch das privatrechtliche Arbeitsvertragsrecht.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert mehr Schutz für Arbeitnehmende in Privathaushalten.
+      facts: [f1]
+    - text: Sie sollen die gleichen Rechte wie andere Berufsgruppen haben.
+      facts: [f1]
+    - text: Das betrifft zum Beispiel die Ruhezeiten und den Gesundheitsschutz.
+      facts: [f1]
+    - text: Der Bundesrat lehnt diese Forderung ab.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que les travailleurs domestiques soient soumis au droit du travail.
+      facts: [f1]
+    summary:
+    - text: La motion demande que les travailleurs domestiques soient soumis au droit du travail afin de bénéficier de la même protection que les autres catégories professionnelles.
+      facts: [f1]
+    - text: Il s'agit ainsi de mettre fin à l'inégalité de traitement entre les personnes employées directement et celles employées via des entreprises de location de services.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les travailleurs domestiques bénéficient déjà d'une protection complète en vertu du droit privé du contrat de travail.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande plus de protection pour les travailleurs domestiques.
+      facts: [f1]
+    - text: Ils doivent avoir les mêmes droits que les autres professions.
+      facts: [f1]
+    - text: Cela concerne par exemple le repos et la santé.
+      facts: [f1]
+    - text: Le Conseil fédéral rejette cette demande.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che i lavoratori domestici siano assoggettati alla legge sul lavoro.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che i lavoratori domestici siano assoggettati alla legge sul lavoro per ricevere la stessa tutela di altre categorie professionali.
+      facts: [f1]
+    - text: L'obiettivo è porre fine alla disparità di trattamento tra i dipendenti impiegati direttamente e quelli impiegati tramite agenzie di fornitura di personale a prestito.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, il personale domestico gode già di un'ampia tutela in virtù del diritto contrattuale privato.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede più protezione per i lavoratori domestici.
+      facts: [f1]
+    - text: Devono avere gli stessi diritti di altre professioni.
+      facts: [f1]
+    - text: Questo riguarda, per esempio, i riposi e la salute.
+      facts: [f1]
+    - text: Il Consiglio federale respinge questa richiesta.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Arbeitnehmende in Privathaushalten dem Arbeitsrecht unterstellt werden, um denselben Schutz wie andere Berufsgruppen zu erhalten.
+  quote: Arbeitnehmende in Privathaushalten sollen dem Arbeitsrecht unterstellt werden, damit sie dieselben Rechte und denselben Schutz wie andere Berufsgruppen haben, so etwa was den Gesundheits- und Mutterschutz oder die Arbeits- und Ruhezeitbestimmungen angeht.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel ist es, die Ungleichbehandlung zwischen direkt Angestellten und via Verleihfirmen Angestellten zu beenden.
+  quote: Damit soll verhindert werden, dass Unterschiede bestehen, ob es sich um direkt Angestellte und via Verleihfirmen Angestellte handelt, da letztere gemäss Bundesgerichtsurteil dem Arbeitsgesetz unterstellt sind und Kontrollen möglich sind.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Situation von Hausangestellten oft prekär ist und die Einhaltung der Ruhezeiten eine Herausforderung darstellt.
+  quote: Die Situation von Hausangestellten ist häufig prekär, da die Löhne häufig niedrig, die Anstellungsbedingungen schwierig und die Sozialversicherungen lückenhaft. Nur schon die Einhaltung der Ruhezeit ist bei der Arbeit in Haushalten eine anspruchsvolle Angelegenheit.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat geniessen Hausangestellte bereits einen umfassenden Schutz durch das privatrechtliche Arbeitsvertragsrecht.
+  quote: Hausangestellte geniessen auch durch das privatrechtliche Arbeitsvertragsrecht einen umfassenden Schutz nach Art. 319 ff. OR (SR 220) und finden sich ganz generell nicht in einer rechtlich schutzlosen Lage wieder.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt eine Ausweitung der kantonalen Arbeitsinspektionen auf private Haushalte im Bereich Arbeitssicherheit und Gesundheitsschutz ab.
+  quote: Die Ausweitung der Vollzugstätigkeiten der kantonalen Arbeitsinspektionen auf die privaten Haushalte für den Aspekt Arbeitssicherheit und Gesundheitsschutz ist kein anzustrebender Lösungsansatz.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 15ad7b8323fa
+    kindHashes:
+      teaser: 66cdbba3c410
+      summary: 7f790a00bab0
+      summaryEasy: fb416f850ae1
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6361
+      outputTokens: 1309
+      seconds: 6.2
+      calls: 3
+      chf: 0.007744
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:09+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c548301cf1b0327f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233651
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9584
+    outputTokens: 1440
+    seconds: 18.7
+    calls: 4
+    chf: 0.002493
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

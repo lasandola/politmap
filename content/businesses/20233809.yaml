@@ -1,0 +1,279 @@
+# KI-Texte zu Geschäft 23.3809, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233809
+number: '23.3809'
+title:
+  de: Härtefalllösung für Eigenheimbesitzer und -besitzerinnen mit tiefem Einkommen
+  fr: Une clause pour cas de rigueur pour les propriétaires à bas revenus
+  it: Soluzione per i casi di rigore concernenti i proprietari di abitazioni a basso reddito
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über eine verfassungskonforme Härtefalllösung für Eigenheimbesitzer.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über Möglichkeiten für eine verfassungskonforme Härtefalllösung für Eigenheimbesitzer.
+      facts: [f1]
+    - text: Laut Begründung kann der Eigenmietwert für Besitzer von selbstbewohntem Wohneigentum ein finanzielles Problem darstellen und die Lösung soll das Rechtsgleichheits- und Gleichbehandlungsgebot berücksichtigen.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Annahme des Postulats.
+      facts: [f4]
+    - text: Er wird den Bericht laut Bundesrat nur erarbeiten, falls die Abschaffung des Eigenmietwerts im Parlament oder bei einer Volksabstimmung scheitert.
+      facts: [f5]
+    summaryEasy:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht.
+      facts: [f1]
+    - text: Es geht um eine Lösung für Eigenheimbesitzer in Notfällen.
+      facts: [f1]
+    - text: Laut Begründung kann der Eigenmietwert ein finanzielles Problem sein.
+      facts: [f2]
+    - text: Der Bundesrat will das Postulat annehmen.
+      facts: [f4]
+    - text: Er schreibt den Bericht nur, wenn die Abschaffung des Eigenmietwerts scheitert.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le postulat demande au Conseil fédéral un rapport sur une clause pour cas de rigueur conforme à la Constitution.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les possibilités d'une clause pour cas de rigueur conforme à la Constitution pour les propriétaires d'un logement.
+      facts: [f1]
+    - text: Selon le développement, la valeur locative peut représenter un problème financier pour les propriétaires qui logent dans leur propre bien et la solution doit tenir compte des principes d'égalité et d'égalité de traitement.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, il n'élaborera le rapport que si l'abolition de l'imposition de la valeur locative échoue au Parlement ou lors d'un vote populaire.
+      facts: [f5]
+    summaryEasy:
+    - text: Le postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit d'une solution pour les propriétaires en cas de rigueur.
+      facts: [f1]
+    - text: Selon le développement, la valeur locative peut être un problème financier.
+      facts: [f2]
+    - text: Le Conseil fédéral veut accepter le postulat.
+      facts: [f4]
+    - text: Il écrira le rapport seulement si l'abolition de la valeur locative échoue.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il postulato chiede al Consiglio federale un rapporto su una soluzione per i casi di rigore conforme alla Costituzione per i proprietari di abitazioni.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulle possibilità di adottare una soluzione per i casi di rigore conforme alla Costituzione per i proprietari di abitazioni.
+      facts: [f1]
+    - text: Secondo la motivazione, il valore locativo può rappresentare un problema finanziario per i proprietari di abitazioni ad uso proprio e la soluzione deve tenere conto del principio dell'uguaglianza giuridica e di quello della parità di trattamento.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, elaborerà il rapporto solo nel caso in cui la soppressione del valore locativo venga respinta dal Parlamento o in occasione di un'eventuale votazione popolare.
+      facts: [f5]
+    summaryEasy:
+    - text: Il postulato chiede al Consiglio federale un rapporto.
+      facts: [f1]
+    - text: Riguarda una soluzione per i proprietari di abitazioni in casi di rigore.
+      facts: [f1]
+    - text: Secondo la motivazione, il valore locativo può essere un problema finanziario.
+      facts: [f2]
+    - text: Il Consiglio federale vuole accogliere il postulato.
+      facts: [f4]
+    - text: Scriverà il rapporto solo se la soppressione del valore locativo fallisce.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird gebeten, Möglichkeiten für eine verfassungskonforme Härtefalllösung für Eigenheimbesitzer zu untersuchen.
+  quote: Der Bundesrat wird gebeten im Lichte des Entscheides des Bundesgerichts bezüglich der Tessiner Härtefallklausel für den Eigenmietwert (2C_605/2021 vom 4.8.22) in einem Bericht Möglichkeiten zu untersuchen, wie eine verfassungskonforme Lösung für Härtefalle geschaffen werden könnte.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Eigenmietwert für Besitzer von selbstbewohntem Wohneigentum ein finanzielles Problem darstellen kann.
+  quote: In bestimmten Fällen kann der Eigenmietwert zur einem finanziellen Problem für Besitzer:innen von selbstbewohnten Wohneigentum werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll eine Lösung untersucht werden, welche das Rechtsgleichheits- und Gleichbehandlungsgebot berücksichtigt.
+  quote: Entsprechend soll in einem Bericht untersucht, wie eine Lösung aussehen könnte, die insbesondere dem vom Bundesgericht angemahnten Rechtsgleichheits- und Gleichbehandlungsgebot (u.a. Art. 8 und 127 BV) Rechnung trägt.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulats.
+  quote: Annahme
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat wird der Bericht nur erarbeitet, falls die Abschaffung des Eigenmietwerts im Parlament oder bei einer Volksabstimmung scheitert.
+  quote: Scheitert die Abschaffung des Eigenmietwerts im Parlament oder bei einer allfälligen Volksabstimmung, wird er den gewünschten Bericht erarbeiten.
+checks:
+  status: warn
+  rules:
+  - check: too_long
+    level: warn
+    lang: it
+    text: teaser
+    detail: 151 Zeichen, höchstens 150 (Ziel 120)
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 674 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 1ae12855e0c8
+    kindHashes:
+      teaser: df62381b07ce
+      summary: d8fb27e5b950
+      summaryEasy: 893906022ca3
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 8455
+      outputTokens: 2060
+      seconds: 21.5
+      calls: 4
+      chf: 0.011253
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«Selon le Conseil fédéral, il»: Der deutsche Satz hat keinen expliziten Hinweis auf den Bundesrat als Informationsquelle zu Beginn; die Quelle ist nur durch «Er» impliziert.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«en cas de rigueur»: Der deutsche Satz sagt «in Notfällen», nicht «en cas de rigueur» (Härtefall).'
+      kind: subject
+    - check: ai_unclear
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«ad uso proprio»: Der deutsche Satz sagt nur ''selbstbewohntem Wohneigentum'', nicht explizit ''ad uso proprio'' als zusätzliche Einschränkung. ''Selbstbewohnt'' ist bereits enthalten, aber die italienische Formulierung könnte als Verdoppelung missverstanden werden. Warte – eigentlich ist ''selbstbewohnt'' = ''ad uso proprio'', also keine neue Tatsache. Korrektur: ok.'
+      kind: addition
+      originalCheck: ai_new_fact
+      shortDetail: '«ad uso proprio»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«in occasione di un''eventuale votazione popolare»: Der deutsche Satz sagt ''bei einer Volksabstimmung'', nicht ''in occasione di'' (anlässlich). Die italienische Formulierung suggeriert einen Zeitpunkt oder Anlass, während der deutsche Satz einfach das Scheitern bei einer Volksabstimmung als Bedingung nennt.'
+      kind: addition
+    - check: ai_unclear
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«in casi di rigore»: Der deutsche Satz sagt ''in Notfällen'', die Übersetzung sagt ''in casi di rigore''. Das ist korrekt. Warte – ''Härtefall'' vs ''Notfall'' ist unterschiedlich. ''Härtefall'' ist ein spezifischer rechtlicher Begriff, ''Notfall'' ist zu allgemein. Aber die Übersetzung sagt ''casi di rigore'', was korrekt ist. Der deutsche Originalsatz sagt aber ''Notfälle''. Tatsächlich: Der deutsche Satz lautet ''in Notfällen'', was falsch ist – es sollte ''Härtefälle'' heissen. Aber der deutsche Satz gilt als richtig. Also ist ''in casi di rigore'' vs ''in Notfällen'' ein Unterschied. ''Notfälle'' sind Notfälle, ''casi di rigore'' sind Härtefälle. Das sind verschiedene Tatsachen. Korrektur: contradiction.'
+      kind: subject
+      originalCheck: ai_contradiction
+      shortDetail: '«in casi di rigore»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    followUp:
+      rounds: 1
+      sentences: 2
+      unquoted: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:17+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a8aa6a900988d6cf
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233809
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7627
+    outputTokens: 1569
+    seconds: 33.6
+    calls: 4
+    chf: 0.002153
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

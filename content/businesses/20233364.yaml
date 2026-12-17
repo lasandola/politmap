@@ -1,0 +1,249 @@
+# KI-Texte zu Geschäft 23.3364, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233364
+number: '23.3364'
+title:
+  de: Die SNB muss sich an die Bundesverfassung halten
+  fr: La BNS doit respecter la Constitution
+  it: La BNS deve rispettare la Costituzione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Schweizerische Nationalbank die Bundesverfassung einhält.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung des Nationalbankgesetzes und anderer Erlasse, damit die Schweizerische Nationalbank die Bundesverfassung einhält.
+      facts: [f1]
+    - text: Die Begründung verlangt, dass die Schweizerische Nationalbank im Durchschnitt zwei Drittel ihrer Gewinne an die Kantone ausschüttet und die Höhe der Gewinnausschüttungen vier Jahre im Voraus ankündigt.
+      facts: [f2, f3]
+    - text: Laut Bundesrat entspricht die aktuelle Praxis der Gewinnausschüttung den Vorgaben der Verfassung und des Nationalbankgesetzes.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung des Nationalbankgesetzes.
+      facts: [f1]
+    - text: Die Schweizerische Nationalbank soll die Bundesverfassung einhalten.
+      facts: [f1]
+    - text: Laut Begründung soll sie im Durchschnitt zwei Drittel ihrer Gewinne an die Kantone zahlen.
+      facts: [f3]
+    - text: Laut Begründung soll sie die Höhe der Gewinne vier Jahre im Voraus ankündigen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que la Banque nationale suisse respecte la Constitution fédérale.
+      facts: [f1]
+    summary:
+    - text: La motion demande une adaptation de la loi sur la Banque nationale suisse et d'autres textes afin que la Banque nationale suisse respecte la Constitution fédérale.
+      facts: [f1]
+    - text: Selon le développement, la Banque nationale suisse doit distribuer en moyenne deux tiers de ses bénéfices aux cantons et annoncer le montant des distributions de bénéfices quatre ans à l'avance.
+      facts: [f2, f3]
+    - text: Selon le Conseil fédéral, la pratique actuelle de la distribution du bénéfice est conforme aux prescriptions de la Constitution et de la loi sur la Banque nationale suisse.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande une modification de la loi sur la Banque nationale suisse.
+      facts: [f1]
+    - text: La Banque nationale suisse doit respecter la Constitution fédérale.
+      facts: [f1]
+    - text: Selon le développement, elle doit verser en moyenne deux tiers de ses bénéfices aux cantons.
+      facts: [f3]
+    - text: Selon le développement, elle doit annoncer le montant des bénéfices quatre ans à l'avance.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che la Banca nazionale svizzera rispetti la Costituzione federale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un adeguamento della legge sulla Banca nazionale svizzera e di altri atti normativi affinché la Banca nazionale svizzera rispetti la Costituzione federale.
+      facts: [f1]
+    - text: Secondo la motivazione, la Banca nazionale svizzera dovrebbe distribuire in media due terzi dei suoi utili ai Cantoni e annunciare l'importo delle distribuzioni di utili con quattro anni di anticipo.
+      facts: [f2, f3]
+    - text: Secondo il Consiglio federale, l'attuale prassi di distribuzione dell'utile è conforme alle disposizioni della Costituzione e della legge sulla Banca nazionale svizzera.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede una modifica della legge sulla Banca nazionale svizzera.
+      facts: [f1]
+    - text: La Banca nazionale svizzera deve rispettare la Costituzione federale.
+      facts: [f1]
+    - text: Secondo la motivazione, deve versare in media due terzi degli utili ai Cantoni.
+      facts: [f3]
+    - text: Secondo la motivazione, deve annunciare l'importo degli utili con quattro anni di anticipo.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Nationalbankgesetzes und anderer Erlasse, damit die SNB die Bundesverfassung, insbesondere Artikel 99 Absatz 4, einhält.
+  quote: Der Bundesrat wird beauftragt, eine Änderung des Nationalbankgesetzes vorzulegen und alle anderen die SNB betreffenden Erlasse so anzupassen, dass sich die SNB an die Bundesverfassung, insbesondere an Artikel 99 Absatz 4, halten muss.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Es wird vorgeschlagen, dass die SNB die Höhe der Gewinnausschüttungen vier Jahre im Voraus ankündigt.
+  quote: Konkret wird vorgeschlagen, dass die SNB vier Jahre im Voraus ankündigt, wie hoch die Gewinnausschüttungen sein werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung verlangt, dass die SNB im Durchschnitt zwei Drittel ihrer Gewinne an die Kantone ausschüttet.
+  quote: Der Bundesrat soll daher die Gesetzestexte so anpassen, dass die SNB im Durchschnitt 2/3 ihrer Gewinne an die Kantone ausschüttet.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat entspricht die aktuelle Praxis der Gewinnausschüttung der SNB den Vorgaben der Verfassung und des Nationalbankgesetzes.
+  quote: Die geltende Praxis der Gewinnausschüttung der SNB folgt den Bestimmungen der Verfassung und des Nationalbankgesetzes.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.1, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: b0caebb91957
+    kindHashes:
+      teaser: 2e89843c0852
+      summary: 6d30eeb948e9
+      summaryEasy: 118a05795b8e
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6463
+      outputTokens: 1536
+      seconds: 6.7
+      calls: 3
+      chf: 0.008486
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«le montant des bénéfices»: Der deutsche Satz sagt «die Höhe der Gewinne», was «Gewinnausschüttungen» meint. Die Übersetzung sagt «der Betrag der Gewinne», was den Gesamtgewinn der SNB meinen könnte, nicht die auszuschüttende Höhe.'
+      kind: subject
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat erläutert, dass die jährlichen Ausschüttungen nach einer Vereinbarung zwischen dem EFD und der SNB bis zu einem Maximalbetrag von 6 Milliarden Franken abgestuft sind.
+  quote: In der Vereinbarung werden die jährlichen Ausschüttungen nach der Höhe des Bilanzgewinns abgestuft. [...] Mit steigendem Bilanzgewinn erhöht sich die Ausschüttung bis zu einem Maximalbetrag von 6 Mrd. Franken (bei einem Bilanzgewinn von 40 Mrd. oder mehr).
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:56+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a3ee54bbc0a02f96
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233364
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15152
+    outputTokens: 1692
+    seconds: 26.9
+    calls: 5
+    chf: 0.003707
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

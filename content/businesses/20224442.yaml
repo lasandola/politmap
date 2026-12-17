@@ -1,0 +1,306 @@
+# KI-Texte zu Geschäft 22.4442, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224442
+number: '22.4442'
+title:
+  de: Aktionsplan. Diskriminierung junger Mütter (und junger Väter) auf dem Arbeitsmarkt verhindern
+  fr: Un plan d'action pour lutter contre la discrimination des jeunes mères (et des jeunes pères) sur le marché du travail
+  it: Un piano d'azione per prevenire la discriminazione delle giovani madri (e dei giovani padri) sul mercato del lavoro
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat zu prüfen, wie ein Aktionsplan gegen die Diskriminierung junger Eltern erstellt wird.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat zu prüfen, wie ein Aktionsplan zur Verbesserung der Vereinbarkeit von Beruf und Familie sowie zur Verhinderung von Diskriminierungen junger Mütter und Väter auf dem Arbeitsmarkt erarbeitet werden kann.
+      facts: [f1]
+    - text: Laut Begründung gab es in den letzten 10 Jahren mindestens 188 Verfahren nach Gleichstellungsgesetz wegen diskriminierender Kündigungen bei Schwangerschaft oder im Zusammenhang mit der familiären Situation.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f4]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat eine Prüfung für einen Aktionsplan.
+      facts: [f1]
+    - text: Dieser Plan soll die Vereinbarkeit von Beruf und Familie verbessern.
+      facts: [f1]
+    - text: Er soll Diskriminierungen von jungen Müttern und Vätern auf dem Arbeitsmarkt verhindern.
+      facts: [f1]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral d'examiner comment élaborer un plan d'action contre la discrimination des jeunes parents.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner comment élaborer un plan d'action visant à améliorer la conciliation entre vie professionnelle et vie familiale ainsi qu'à prévenir les discriminations des jeunes mères et des jeunes pères sur le marché du travail.
+      facts: [f1]
+    - text: Selon le développement, il y a eu au cours des 10 dernières années au moins 188 procédures en vertu de la loi sur l'égalité suite à des licenciements discriminatoires liés à une grossesse ou à la situation familiale.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f4]
+    summaryEasy:
+    - text: Un postulat demande au Conseil fédéral d'examiner un plan d'action.
+      facts: [f1]
+    - text: Ce plan doit améliorer la conciliation entre travail et famille.
+      facts: [f1]
+    - text: Il doit empêcher la discrimination des jeunes parents au travail.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale di esaminare come elaborare un piano d'azione contro la discriminazione dei giovani genitori.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare come elaborare un piano d'azione per migliorare la conciliabilità tra lavoro e famiglia e per prevenire le discriminazioni delle giovani madri e dei giovani padri sul mercato del lavoro.
+      facts: [f1]
+    - text: Secondo la motivazione, negli ultimi 10 anni ci sono state almeno 188 procedure in virtù della legge federale sulla parità dei sessi a causa di licenziamenti discriminatori legati a una gravidanza o alla situazione familiare.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f4]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale di esaminare un piano d'azione.
+      facts: [f1]
+    - text: Questo piano deve migliorare la conciliabilità tra lavoro e famiglia.
+      facts: [f1]
+    - text: Deve prevenire le discriminazioni di madri e padri giovani sul lavoro.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, wie ein Aktionsplan zur Verbesserung der Vereinbarkeit von Beruf und Familie sowie zur Verhinderung von Diskriminierungen junger Mütter und Väter auf dem Arbeitsmarkt erarbeitet werden kann.
+  quote: Der Bundesrat wird beauftragt zu prüfen wie zusammen mit Fachkreisen und den Sozialpartner*innen ein Aktionsplan erarbeitet werden kann, mit dem Ziel die Vereinbarkeit von Beruf und Familie vor und nach der Geburt zu verbessern, insbesondere Diskriminierungen junger Mütter und Väter auf dem Arbeitsmarkt zu verhindern und eine familienfreundliche Erwerbsarbeitskultur zu schaffen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass diskriminierende Kündigungen bei Schwangerschaft oder im Zusammenhang mit der familiären Situation in den letzten 10 Jahren Gegenstand von mindestens 188 Verfahren nach Gleichstellungsgesetz waren.
+  quote: In den letzten 10 Jahren fanden schweizweit mindestens 188 Verfahren nach Gleichstellungsgesetz statt, welche diskriminierende Kündigungen bei Schwangerschaft oder im Zusammenhang mit der familiären Situation der Betroffenen zum Thema hatten.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: amélior
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 49fc5a0c6145
+    kindHashes:
+      teaser: 2bbb15601c61
+      summary: 770297c57fea
+      summaryEasy: 0ded9957954c
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 13404
+      outputTokens: 2232
+      seconds: 15.1
+      calls: 6
+      chf: 0.014738
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«d''examiner un plan d''action»: Der deutsche Satz verlangt eine Prüfung für einen Aktionsplan, nicht die Prüfung eines bereits bestehenden Plans.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«di esaminare»: Der deutsche Satz sagt ''eine Prüfung für einen Aktionsplan'', die Übersetzung sagt ''di esaminare un piano d''azione'' (einen Aktionsplan prüfen). Die Übersetzung behauptet, der Aktionsplan selbst werde geprüft, nicht die Prüfung für einen Aktionsplan.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat bietet die bestehende gesetzliche Regelung zu Kündigungen während und nach der Schwangerschaft insgesamt einen guten Schutz.
+  quote: In seinen Stellungnahmen zu den Motionen Reynard 19.3058 "Verschärfung der Sanktionen bei Kündigung wegen Mutterschaft oder Schwangerschaft" und Reynard 19.3059 "Kündigungsschutz für Arbeitnehmerinnen. Sperrfrist bei der Rückkehr aus dem Mutterschaftsurlaub verlängern" hat der Bundesrat festgehalten, dass die bestehende gesetzliche Regelung zu Kündigungen während und nach der Schwangerschaft insgesamt einen guten Schutz bietet.
+  reason: Zitat hat 431 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:33+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a139deaec5fce18d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224442
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    kind: Amt
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18458
+    outputTokens: 1529
+    seconds: 23.3
+    calls: 7
+    chf: 0.004303
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«einen Bericht über einen Aktionsplan»: Der Satz sagt ''Bericht über einen Aktionsplan'', das Zitat verlangt aber die Prüfung, wie ein Aktionsplan erarbeitet werden kann, nicht nur einen Bericht darüber.'
+    previous:
+      de.teaser.1: Ein Postulat verlangt vom Bundesrat einen Bericht über einen Aktionsplan gegen die Diskriminierung junger Eltern.
+    changedSentences: 1
+    retranslated: [fr.teaser.1, it.teaser.1]

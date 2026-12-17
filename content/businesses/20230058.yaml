@@ -1,0 +1,306 @@
+# KI-Texte zu Geschäft 23.058, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230058
+number: '23.058'
+title:
+  de: Rechtshilfe in Strafsachen. Abkommen mit der Republik Panama
+  fr: Entraide judiciaire en matière pénale. Accord avec la République du Panama
+  it: Assistenza giudiziaria in materia penale. Trattato con la Repubblica di Panama
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will ein Abkommen über Rechtshilfe in Strafsachen mit der Republik Panama abschliessen.
+      facts: [f1, f2]
+    summary:
+    - text: Der Bundesrat beantragt die Genehmigung eines Rechtshilfevertrages mit Panama, um die Zusammenarbeit bei der Bekämpfung der internationalen Kriminalität zu verstärken.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Die Schweiz und Panama wollen bei Verbrechen enger zusammenarbeiten.
+      facts: [f1]
+    - text: Die beiden Staaten wollen sich gegenseitig bei Strafsachen helfen.
+      facts: [f2]
+    - text: Ein Fokus liegt auf der Bekämpfung von Korruption und Finanzdelikten.
+      facts: [f3]
+    - text: Rechtshilfeersuchen können erstmals elektronisch übermittelt werden.
+      facts: [f5]
+    - text: Das Parlament muss den Vertrag genehmigen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut conclure un accord d'entraide judiciaire en matière pénale avec la République du Panama.
+      facts: [f1, f2]
+    summary:
+    - text: Le Conseil fédéral propose l'approbation d'un traité d'entraide avec le Panama afin de renforcer la coopération dans la lutte contre la criminalité internationale.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: La Suisse et le Panama veulent coopérer plus étroitement contre les crimes.
+      facts: [f1]
+    - text: Les deux États veulent s'entraider en matière pénale.
+      facts: [f2]
+    - text: L'accent est mis sur la lutte contre la corruption et les délits financiers.
+      facts: [f3]
+    - text: Les demandes d'entraide peuvent être transmises électroniquement pour la première fois.
+      facts: [f5]
+    - text: Le Parlement doit approuver le traité.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole concludere un trattato di assistenza giudiziaria in materia penale con la Repubblica di Panama.
+      facts: [f1, f2]
+    summary:
+    - text: Il Consiglio federale propone di approvare un trattato di assistenza giudiziaria con Panama per rafforzare la collaborazione nella lotta alla criminalità internazionale.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Svizzera e Panama vogliono collaborare più strettamente contro i crimini.
+      facts: [f1]
+    - text: I due Stati vogliono aiutarsi a vicenda in materia penale.
+      facts: [f2]
+    - text: L'attenzione è rivolta alla lotta contro la corruzione e i reati finanziari.
+      facts: [f3]
+    - text: Le domande di assistenza giudiziaria possono essere inviate elettronicamente per la prima volta.
+      facts: [f5]
+    - text: Il Parlamento deve approvare il trattato.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Schweiz und Panama beabsichtigen, die Zusammenarbeit bei der Bekämpfung der internationalen Kriminalität zu verstärken.
+  quote: Die Schweiz und Panama wollen bei der Bekämpfung der internationalen Kriminalität enger zusammenarbeiten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Rechtshilfevertrag sieht vor, dass sich beide Staaten bei der Aufdeckung, Verfolgung und Ahndung von Strafsachen gegenseitig weitestgehende Rechtshilfe gewähren.
+  quote: Er verpflichtet die Schweiz und Panama, einander bei der Aufdeckung, der Verfolgung und Ahndung von Strafsachen die weitestgehende Rechtshilfe zu gewähren.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Aufgrund der bedeutenden Finanzplätze beider Länder liegt ein Fokus auf der Bekämpfung von Korruption und Finanzdelikten.
+  quote: Da beide Länder über bedeutende Finanzplätze verfügen, steht die Bekämpfung von Finanzdelikten und der Korruption im Vordergrund.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Vertrag übernimmt wesentliche Grundsätze des Europäischen Rechtshilfeübereinkommens und entspricht der Schweizer Rechtsordnung.
+  quote: Er übernimmt die wichtigsten Grundsätze des Europäischen Rechtshilfeübereinkommens und entspricht den Anforderungen der Schweizer Rechtsordnung.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen ermöglicht erstmals die elektronische Übermittlung von Rechtshilfeersuchen unter bestimmten Sicherheitsvoraussetzungen.
+  quote: Erstmals enthält ein Rechtshilfevertrag eine Bestimmung, welche die elektronische Übermittlung von Rechtshilfeersuchen ermöglicht.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Für das Inkrafttreten des Vertrages in der Schweiz ist die Genehmigung durch das Parlament notwendig.
+  quote: In der Schweiz ist die Genehmigung durch das Parlament erforderlich.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 43.3, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: a310ac2779aa
+    kindHashes:
+      teaser: 5214bfc628eb
+      summary: 372a21f5b334
+      summaryEasy: 227c2dab0f99
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 6136
+      outputTokens: 1012
+      seconds: 6.9
+      calls: 3
+      chf: 0.006718
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:42+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:370526b71002a563
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230058
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20250100
+    kind: Amt
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8557
+    outputTokens: 1162
+    seconds: 21.5
+    calls: 4
+    chf: 0.002176
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

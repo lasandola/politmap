@@ -1,0 +1,168 @@
+# KI-Texte zu Geschäft 23.2026, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20232026
+number: '23.2026'
+title:
+  de: Transparenz über das WHO-Abkommen, WHO CA+ und die Revision der internationalen Gesundheitsvorschriften
+  fr: Transparence sur la convention de l’OMS, le CA+ de l’OMS et la révision du règlement sanitaire international
+  it: Trasparenza e informazione della popolazione sugli accordi dell’OMS CA+ e sulla revisione delle norme sanitarie internazionali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts: {}
+facts:
+- id: f1
+  field: title
+  lang: de
+  statement: Die Petition fordert Transparenz über das WHO-Abkommen, das WHO CA+ sowie die Revision der internationalen Gesundheitsvorschriften.
+  quote: Transparenz über das WHO-Abkommen, WHO CA+ und die Revision der internationalen Gesundheitsvorschriften
+checks:
+  status: fail
+  rules:
+  - check: missing_text
+    level: fail
+    lang: de
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: de
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: de
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: Text fehlt
+  ai: null
+error: nur 1 geprüfte Fakten
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:47+00:00'
+  fields: [title]
+  hash: sha256:7af0a8cd42f81e36
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20232026
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PETITION
+    business: 20262001
+    de:
+      name: Petition
+      abbreviation: Pet.
+    fr:
+      name: Pétition
+      abbreviation: Pét.
+    it:
+      name: Petizione
+      abbreviation: Pet.
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 592
+    outputTokens: 75
+    seconds: 1.6
+    calls: 1
+    chf: 0.000148
+    structuredOutput: json_schema

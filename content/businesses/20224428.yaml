@@ -1,0 +1,285 @@
+# KI-Texte zu Geschäft 22.4428, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224428
+number: '22.4428'
+title:
+  de: Für weniger ungerechte Wegweisungsverfahren
+  fr: Pour des procédures de renvoi moins iniques
+  it: Per procedure di allontanamento meno inique
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass der Bund die Grund- und Menschenrechtskonformität bei Wegweisungsverfahren gewährleistet.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass der Bund die Grund- und Menschenrechtskonformität der Praktiken bei Wegweisungsverfahren gewährleistet, Vorschriften zur Vereinheitlichung der kantonalen Praktiken erlässt und eine ausreichende Ausbildung der kantonalen Polizeikräfte sicherstellt.
+      facts: [f1, f2]
+    - text: Laut Begründung führt die unterschiedliche Umsetzung des Bundesrechts durch die Kantonspolizeien zu einer ungleichen Rechtsanwendung.
+      facts: [f3]
+    - text: Der Bundesrat ist der Ansicht, dass die Anliegen bereits erfüllt sind, und beantragt die Ablehnung der Motion.
+      facts: [f7, f8]
+    summaryEasy:
+    - text: Die Motion verlangt, dass Wegweisungen die Menschenrechte achten.
+      facts: [f1]
+    - text: Der Bund soll Regeln für alle Kantone machen.
+      facts: [f1]
+    - text: Die Polizei in den Kantonen soll gut ausgebildet werden.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dass diese Punkte schon erfüllt sind.
+      facts: [f7]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: La motion demande que la Confédération garantisse la conformité aux droits fondamentaux et humains lors des procédures de renvoi.
+      facts: [f1]
+    summary:
+    - text: La motion demande que la Confédération garantisse la conformité des pratiques aux droits fondamentaux et humains lors des procédures de renvoi, édicte des règles visant à uniformiser les pratiques cantonales et assure une formation suffisante des forces de police cantonales.
+      facts: [f1, f2]
+    - text: Selon le développement, la mise en œuvre différente du droit fédéral par les polices cantonales conduit à une application inégale du droit.
+      facts: [f3]
+    - text: Le Conseil fédéral estime que les préoccupations sont déjà satisfaites et propose le rejet de la motion.
+      facts: [f7, f8]
+    summaryEasy:
+    - text: La motion demande que les renvois respectent les droits humains.
+      facts: [f1]
+    - text: La Confédération doit créer des règles pour tous les cantons.
+      facts: [f1]
+    - text: La police dans les cantons doit être bien formée.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que ces points sont déjà remplis.
+      facts: [f7]
+    - text: Il propose le rejet de la motion.
+      facts: [f8]
+  it:
+    teaser:
+    - text: La mozione chiede che la Confederazione garantisca la conformità ai diritti fondamentali e umani nelle procedure di allontanamento.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che la Confederazione garantisca la conformità delle prassi ai diritti fondamentali e umani nelle procedure di allontanamento, istituisca regole per uniformare le prassi cantonali e assicuri una formazione sufficiente degli agenti di polizia cantonale.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, la diversa applicazione del diritto federale da parte delle polizie cantonali porta a un'applicazione non uniforme del diritto.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene che le richieste siano già adempiute e propone di respingere la mozione.
+      facts: [f7, f8]
+    summaryEasy:
+    - text: La mozione chiede che gli allontanamenti rispettino i diritti umani.
+      facts: [f1]
+    - text: La Confederazione deve creare regole per tutti i Cantoni.
+      facts: [f1]
+    - text: La polizia nei Cantoni deve essere formata bene.
+      facts: [f2]
+    - text: Il Consiglio federale dice che questi punti sono già adempiuti.
+      facts: [f7]
+    - text: Propone di respingere la mozione.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass der Bund die Grund- und Menschenrechtskonformität der Praktiken bei Wegweisungsverfahren gewährleistet und Vorschriften zur Vereinheitlichung der kantonalen Praktiken erlässt.
+  quote: In Sachen Wegweisungsverfahren gewährleistet der Bund, dass die Praktiken der Schweiz grund- und menschenrechtskonform sind. Er erlässt Vorschriften zur Vereinheitlichung der kantonalen Praktiken.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll sicherstellen, dass die Ausbildung der kantonalen Polizeikräfte für Wegweisungen ausreichend ist.
+  quote: Der Bundesrat stellt zudem sicher, dass die Ausbildung der kantonalen Polizeikräfte, die Wegweisungen durchführen müssen, ausreichend ist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass laut der Nationalen Kommission zur Verhütung von Folter (NKVF) die unterschiedliche Umsetzung des Bundesrechts durch die Kantonspolizeien zu einer ungleichen Rechtsanwendung führt.
+  quote: Laut der Nationalen Kommission zur Verhütung von Folter (NKVF) führt diese Situation zu ungleicher Rechtsanwendung, weil jede Kantonspolizei ihr eigenes Verfahren und ihre eigene Auslegung des Bundesrechts umsetzt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die NKVF empfiehlt unter anderem, auf die Fesselung von Eltern vor den Augen ihrer Kinder sowie von stillenden oder werdenden Müttern zu verzichten.
+  quote: |-
+    - Auf die Fesselung von Eltern vor den Augen ihrer Kinder verzichten.
+    - Nie eine stillende oder werdende Mutter fesseln sowie deren grosse Verletzlichkeit erkennen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es seit dem 1. Januar 2009 mit dem Zwangsanwendungsgesetz (ZAG) und der dazugehörigen Verordnung einheitliche Rechtsgrundlagen für den polizeilichen Zwang bei Rückführungen auf dem Luftweg.
+  quote: Bereits per 1. Januar 2009 wurden mit Inkrafttreten des Bundesgesetzes über die Anwendung polizeilichen Zwangs und polizeilicher Massnahmen im Zuständigkeitsbereich des Bundes (Zwangsanwendungsgesetz, ZAG; SR 364) sowie der dazugehörigen Ausführungsverordnung (ZAV; SR 364.3) einheitliche Rechtsgrundlagen für die Anwendung polizeilicher Zwangsmittel bei Rückführungen auf dem Luftweg geschaffen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bund vergütet den Kantonen für die Ausbildung einen Pauschalbetrag von 180 Franken pro Kursteilnehmer und Ausbildungstag.
+  quote: Zur Förderung der Ausbildung vergütet der Bund den Kantonen gemäss Artikel 34 ZAV einen Pauschalbetrag von 180 Franken pro Kursteilnehmerin oder Kursteilnehmer und Ausbildungstag.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass die Anliegen bereits erfüllt sind und kein weiterer Handlungsbedarf besteht.
+  quote: Der Bundesrat ist somit der Ansicht, dass die Anliegen der Motionärin bereits erfüllt sind und aktuell kein weiterer Handlungsbedarf besteht.
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 5848d726c0e9
+    kindHashes:
+      teaser: 570649cb0947
+      summary: c4d87072948f
+      summaryEasy: 21ffd362f487
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6551
+      outputTokens: 1458
+      seconds: 10.4
+      calls: 3
+      chf: 0.008305
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«les droits humains»: Der deutsche Satz sagt «Menschenrechte», die Übersetzung lässt «fondamentaux»/Grundrechte weg.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«doit être bien formée»: Der deutsche Satz sagt «soll gut ausgebildet werden» (Auftrag/Bedürfnis), die Übersetzung sagt «doit être» (Zustand/Pflicht).'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«diritti umani»: Der deutsche Satz sagt «Menschenrechte», die Übersetzung ergänzt «diritti umani», was im Deutschen fehlt. Der deutsche Satz nennt nur «Menschenrechte», nicht «Grund- und Menschenrechte» wie in anderen Sätzen.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:31+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ef5f853da34dc474
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224428
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11650
+    outputTokens: 1934
+    seconds: 28.2
+    calls: 4
+    chf: 0.003104
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

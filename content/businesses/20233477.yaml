@@ -1,0 +1,286 @@
+# KI-Texte zu Geschäft 23.3477, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233477
+number: '23.3477'
+title:
+  de: Höhere Einlagensicherung
+  fr: Pour une meilleure garantie des dépôts
+  it: Garanzia dei depositi più elevata
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die gesetzliche Basis für eine Erhöhung der Einlagensicherung schafft.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die gesetzliche Basis für eine Erhöhung der Einlagensicherung bei Banken und Wertpapierhäusern zu schaffen.
+      facts: [f1]
+    - text: Laut Begründung sei die Schweizer Einlagensicherung im Vergleich zu anderen Ländern relativ kleiner und solle an die ökonomischen Gegebenheiten in der Schweiz angepasst werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat plant eine Analyse des Massnahmenpakets vom März 2023 sowie eine Evaluation der Too-big-to-fail-Regulierung durch das Eidgenössische Finanzdepartement (EFD).
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion verlangt eine höhere Einlagensicherung bei Banken und Wertpapierhäusern.
+      facts: [f1]
+    - text: Laut Begründung ist der Schutz in der Schweiz im Vergleich zu anderen Ländern zu klein.
+      facts: [f2]
+    - text: Laut Begründung soll der Schutz an die wirtschaftliche Lage in der Schweiz angepasst werden.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral crée la base légale pour une augmentation de la garantie des dépôts.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de créer la base légale pour une augmentation de la garantie des dépôts des banques et des maisons de titres.
+      facts: [f1]
+    - text: Selon le développement, la garantie des dépôts suisse serait relativement plus faible par rapport à d'autres pays et devrait être adaptée aux conditions économiques en Suisse.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral prévoit une analyse du train de mesures de mars 2023 ainsi qu'une évaluation de la réglementation too big to fail par le Département fédéral des finances (DFF).
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande une garantie des dépôts plus élevée pour les banques et maisons de titres.
+      facts: [f1]
+    - text: Selon le développement, la protection en Suisse est trop faible par rapport aux autres pays.
+      facts: [f2]
+    - text: Selon le développement, la protection doit être adaptée à la situation économique en Suisse.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale crei la base legale per un aumento della garanzia dei depositi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di creare la base legale per un aumento della garanzia dei depositi delle banche e delle società di intermediazione mobiliare.
+      facts: [f1]
+    - text: Secondo la motivazione, la garanzia dei depositi svizzera sarebbe relativamente più ridotta rispetto ad altri Paesi e dovrebbe essere adeguata al contesto economico prevalente in Svizzera.
+      facts: [f2, f3]
+    - text: Il Consiglio federale prevede un'analisi del pacchetto di misure di marzo 2023 e una valutazione della regolamentazione TBTF da parte del Dipartimento federale delle finanze (DFF).
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede una garanzia dei depositi più elevata per banche e società di intermediazione mobiliare.
+      facts: [f1]
+    - text: Secondo la motivazione, la protezione in Svizzera è troppo piccola rispetto ad altri Paesi.
+      facts: [f2]
+    - text: Secondo la motivazione, la protezione deve essere adeguata alla situazione economica in Svizzera.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die gesetzliche Basis für eine Erhöhung der Einlagensicherung bei Banken und Wertpapierhäusern zu schaffen.
+  quote: Der Bundesart wird beauftragt, die gesetzliche Grundlage für eine substanzielle, der relativen Grösse der Schweizer Volkswirtschaft angemessene, Erhöhung der Banken- und Wertpapierhäuser-Einlagensicherung zu schaffen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Schweizer Einlagensicherung im Vergleich zum verfügbaren Äquivalenzvermögen in anderen Ländern relativ kleiner ist.
+  quote: Das median verfügbare Äquivalenzvermögen ist in den meisten Ländern substanziell tiefer, weshalb die relative Schweizer Einlagensicherung wesentlich kleiner ist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll der Einlagenschutz an die ökonomischen Gegebenheiten in der Schweiz angepasst werden.
+  quote: Deshalb ist es angebracht, den Einlagenschutz an das Niveau der effektiven in der Schweiz herrschenden ökonomischen Gegebenheiten anzupassen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat plant eine Analyse der Umstände des Massnahmenpakets vom März 2023 sowie eine Evaluation der Too-big-to-fail-Regulierung.
+  quote: Das EFD wird - unter Einbezug externer Gutachten - einerseits die Umstände gründlich analysieren, die das Massnahmenpaket vom 16. und 19.3.2023 nötig machten, und andererseits auch die Too-big-to-fail-Regulierung umfassend evaluieren.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: fdace767735e
+    kindHashes:
+      teaser: c743d89bce41
+      summary: 71c349433e3b
+      summaryEasy: 7487daa8f3ea
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6569
+      outputTokens: 1544
+      seconds: 13.7
+      calls: 3
+      chf: 0.008573
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«serait relativement plus faible»: Der deutsche Satz sagt «relativ kleiner», die Übersetzung «relativ schwächer». «Kleiner» bezieht sich auf den Umfang/Betrag, «schwächer» auf die Stärke/Wirksamkeit.'
+      kind: wording
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«trop faible»: Der deutsche Satz sagt «zu klein», die Übersetzung «zu schwach». Zudem impliziert «trop faible» eine Bewertung als unzureichend, während «zu klein» neutraler den Vergleich beschreibt.'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«prevalente»: Der deutsche Satz sagt «ökonomischen Gegebenheiten», nicht «wirtschaftlichen Kontext» oder «prevalente» (vorherrschende). «Prevalente» fügt eine Nuance hinzu, die nicht im Deutschen steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«troppo piccola»: Der deutsche Satz sagt «zu klein», was im Kontext bedeutet, dass der Schutz unzureichend ist. «Troppo piccola» (zu klein) ist stärker als «relativ kleiner» (relativ kleiner) im deutschen Original. Der deutsche Satz sagt «relativ kleiner», nicht «zu klein».'
+      kind: wording
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat möchte im Rahmen eines Berichts prüfen, welche Massnahmen bei der Einlagensicherung von systemrelevanten Banken sinnvoll sind.
+  quote: Dieser Bericht auch mit der Frage auseinandersetzen, welche Massnahmen im Bereich der Einlagensicherung von systemrelevanten Banken angezeigt sind.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:01+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:4f044f51e17180fe
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233477
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20006'
+    business: 20250475
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10384
+    outputTokens: 1609
+    seconds: 22.5
+    calls: 5
+    chf: 0.00272
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

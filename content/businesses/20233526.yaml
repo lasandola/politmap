@@ -1,0 +1,258 @@
+# KI-Texte zu Geschäft 23.3526, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233526
+number: '23.3526'
+title:
+  de: ADHS. Verbesserung der ambulanten Versorgung gefordert
+  fr: TDAH. Les soins ambulatoires doivent être améliorés
+  it: ADHD. L'assistenza ambulatoriale deve migliorare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über Massnahmen für eine zeitnahe ambulante Versorgung bei ADHS.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über Massnahmen zur Gewährleistung einer zeitnahen ambulanten Versorgung für die Diagnostik und Therapie von ADHS-Patienten.
+      facts: [f1]
+    - text: Dabei soll in Absprache mit den Kantonen geprüft werden, ob bessere finanzielle Rahmenbedingungen die Wartezeiten verkürzen und den Fachkräftemangel lindern können.
+      facts: [f2]
+    - text: Laut Begründung müssen insbesondere Kinder und Jugendliche mehrere Monate auf eine fachgerechte Abklärung und Therapie warten.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme des Postulats.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht über die Hilfe bei ADHS.
+      facts: [f1]
+    - text: Patienten sollen schneller eine Untersuchung und Therapie bekommen.
+      facts: [f1]
+    - text: Besonders Kinder und Jugendliche warten laut Begründung mehrere Monate.
+      facts: [f3]
+    - text: Es soll geprüft werden, ob mehr Geld die Wartezeiten verkürzt.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur les mesures pour une prise en charge ambulatoire rapide du TDAH.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les mesures à prendre pour garantir une prise en charge ambulatoire rapide, comprenant le diagnostic et les thérapies, des patients atteints de TDAH.
+      facts: [f1]
+    - text: Il s'agit notamment d'examiner, en concertation avec les cantons, dans quelle mesure une amélioration des conditions financières peut avoir pour effet de raccourcir les temps d'attente et de combler la pénurie de personnel qualifié.
+      facts: [f2]
+    - text: Selon le développement, les enfants et les adolescents doivent notamment attendre plusieurs mois avant de bénéficier d'un diagnostic et d'une thérapie adéquats.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur l'aide pour le TDAH.
+      facts: [f1]
+    - text: Les patients doivent obtenir plus vite un diagnostic et une thérapie.
+      facts: [f1]
+    - text: Selon le développement, les enfants et les jeunes attendent plusieurs mois.
+      facts: [f3]
+    - text: Il faut examiner si plus d'argent réduit les temps d'attente.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulle misure per un'assistenza ambulatoriale tempestiva per l'ADHD.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulle misure per garantire un'assistenza ambulatoriale tempestiva per la diagnosi e la terapia dei pazienti affetti da ADHD.
+      facts: [f1]
+    - text: In questo contesto, d'intesa con i Cantoni, deve essere verificato se migliori condizioni quadro finanziarie possano ridurre i tempi d'attesa e attenuare la carenza di personale qualificato.
+      facts: [f2]
+    - text: Secondo la motivazione, in particolare i bambini e gli adolescenti devono aspettare diversi mesi per un'accertamento e una terapia appropriati.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sull'assistenza per l'ADHD.
+      facts: [f1]
+    - text: I pazienti devono ricevere diagnosi e terapia più velocemente.
+      facts: [f1]
+    - text: Secondo la motivazione, soprattutto i bambini e i giovani aspettano mesi.
+      facts: [f3]
+    - text: Si deve verificare se più soldi riducano i tempi d'attesa.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht Massnahmen zur Gewährleistung einer zeitnahen ambulanten Versorgung für die Diagnostik und Therapie von ADHS-Patienten aufzeigen.
+  quote: Der Bundesrat wird beauftragt, in einen Bericht vorzulegen, welche Massnahmen ergriffen werden müssen, um die zeitnahe ambulante Versorgung der Diagnostik und multimodalen Therapie von ADHS-Patient*innen zu gewährleisten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob bessere finanzielle Rahmenbedingungen die Wartezeiten verkürzen und den Fachkräftemangel lindern können.
+  quote: Insbesondere soll in Absprache mit den Kantonen geprüft werden, inwiefern eine Verbesserung der finanziellen Rahmenbedingungen die momentan unzumutbaren Wartezeiten verkürzen und den Fachkräftemangel entschärfen kann
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass insbesondere Kinder und Jugendliche mehrere Monate auf eine fachgerechte Abklärung und Therapie warten müssen.
+  quote: Aktuell gibt es unzumutbar lange Wartezeiten und gerade Kinder und Jugendliche mit einer ADHS müssen mehrere Monate auf eine fachgerechte Abklärung und Therapie warten.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist der Tarmed nicht mehr zeitgemäss, weshalb die Tarife für die ambulante Versorgung geprüft werden sollten.
+  quote: In der Fachwelt gilt der Tarmed als nicht mehr zeitgemäss und eine deutliche Verbesserung der finanziellen Rahmenbedingungen ist zu prüfen, insbesondere die Tarife für die ambulante Versorgung bezüglich der Höhe und der Limitationen
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat ist bereit, die Situation in einem Bericht zu analysieren und mögliche Massnahmen vorzuschlagen.
+  quote: Der Bundesrat ist jedoch bereit, in einem Bericht die Situation zu analysieren und basierend darauf mögliche Massnahmen vorzuschlagen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulats.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 648 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: c6d2db3f77c1
+    kindHashes:
+      teaser: 9c37048add4f
+      summary: bdb57fe048c8
+      summaryEasy: 25ddf43ebf8d
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6593
+      outputTokens: 1264
+      seconds: 13.6
+      calls: 3
+      chf: 0.007748
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«sull''assistenza per l''ADHD»: Der deutsche Satz sagt «Hilfe bei ADHS», die Übersetzung sagt «assistenza per l''ADHD», was «Versorgung für ADHS» bedeutet und den Bezug ändert.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«mesi»: Der deutsche Satz sagt «mehrere Monate», die Übersetzung sagt nur «mesi» ohne «mehrere».'
+      kind: number
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:04+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:4f4aea4be4def1be
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233526
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8416
+    outputTokens: 1505
+    seconds: 27.1
+    calls: 4
+    chf: 0.002285
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

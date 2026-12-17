@@ -1,0 +1,296 @@
+# KI-Texte zu Geschäft 23.3762, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233762
+number: '23.3762'
+title:
+  de: Evaluation der Fristenregelung
+  fr: IVG. Evaluation du régime du délai
+  it: Valutazione del regime dei termini
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die gesetzliche Regelung zum Schwangerschaftsabbruch in der Schweiz.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht zur Evaluation der gesetzlichen Regelung zum Schwangerschaftsabbruch in der Schweiz.
+      facts: [f1]
+    - text: Laut Begründung soll die Evaluation die Umsetzung der Fristenregelung sowie weiterführender Regelungen im Strafgesetzbuch, die Praktikabilität der Regelung und die Umsetzung in den Kantonen untersuchen.
+      facts: [f2, f4]
+    - text: Laut Begründung soll sich der Bericht unter anderem an den Leitlinien der Weltgesundheitsorganisation WHO von 2022 orientieren.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über den Schwangerschaftsabbruch in der Schweiz.
+      facts: [f1]
+    - text: Laut Begründung soll der Bericht prüfen, wie die Regeln im Strafgesetzbuch funktionieren.
+      facts: [f4]
+    - text: Laut Begründung soll er auch die Umsetzung in den Kantonen untersuchen.
+      facts: [f4]
+    - text: Laut Begründung sollen die Regeln der Weltgesundheitsorganisation WHO von 2022 dabei helfen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur la législation suisse en matière d'interruption de grossesse.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport pour évaluer la législation suisse en matière d'interruption de grossesse.
+      facts: [f1]
+    - text: Selon le développement, l'évaluation doit examiner la mise en œuvre du régime du délai ainsi que d'autres dispositions du Code pénal, la praticabilité de la réglementation et l'application dans les cantons.
+      facts: [f2, f4]
+    - text: Selon le développement, le rapport doit notamment s'orienter sur les lignes directrices de l'Organisation mondiale de la Santé OMS de 2022.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral sur l'interruption de grossesse en Suisse.
+      facts: [f1]
+    - text: Selon le développement, le rapport doit vérifier le fonctionnement des règles du Code pénal.
+      facts: [f4]
+    - text: Selon le développement, il doit aussi examiner l'application dans les cantons.
+      facts: [f4]
+    - text: Selon le développement, les règles de l'Organisation mondiale de la Santé OMS de 2022 doivent aider.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sul disciplinamento legale dell'interruzione della gravidanza in Svizzera.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulla valutazione del disciplinamento legale dell'interruzione della gravidanza in Svizzera.
+      facts: [f1]
+    - text: Secondo la motivazione, la valutazione deve esaminare l'attuazione del regime dei termini e di ulteriori disposizioni nel Codice penale, la praticabilità del disciplinamento e l'attuazione nei Cantoni.
+      facts: [f2, f4]
+    - text: Secondo la motivazione, il rapporto deve orientarsi, tra l'altro, alle linee guida del 2022 dell'Organizzazione mondiale della sanità (OMS).
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale un rapporto sull'interruzione della gravidanza in Svizzera.
+      facts: [f1]
+    - text: Secondo la motivazione, il rapporto deve verificare come funzionano le regole nel Codice penale.
+      facts: [f4]
+    - text: Secondo la motivazione, deve esaminare anche l'attuazione nei Cantoni.
+      facts: [f4]
+    - text: Secondo la motivazione, le linee guida dell'OMS del 2022 devono aiutare in questo.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die gesetzliche Regelung zum Schwangerschaftsabbruch in der Schweiz in einem Bericht evaluieren.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht die in der Schweiz geltende gesetzliche Regelung zum Schwangerschaftsabbruch zu evaluieren.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, dass die Evaluation die Umsetzung der Fristenregelung sowie weiterführender Regelungen im Strafgesetzbuch untersuchen soll.
+  quote: Im Rahmen der Evaluation soll sowohl die Umsetzung der eigentlichen Fristenregelung wie auch die der weiterführenden Regelungen untersucht werden (StGB Art. 118-120).
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Evaluation soll sich unter anderem an den Leitlinien der Weltgesundheitsorganisation WHO von 2022 orientieren.
+  quote: Als Orientierung sollen die Leitlinien der Weltgesundheitsorganisation WHO zum Schwangerschaftsabbruch (SAB) von 2022 dienen, die umfassende Empfehlungen enthalten.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Der Bericht soll die Praktikabilität der Regelung im Strafgesetzbuch sowie die Umsetzung in den Kantonen prüfen.
+  quote: 'Der Bericht soll insbesondere: - Die Praktikabilität der Regelung des Schwangerschaftsabbbruchs im Strafgesetzbuch überprüfen; - Die Umsetzung in den Kantonen untersuchen;'
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.4, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 53.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 5cf5faa91a34
+    kindHashes:
+      teaser: b8dcda5ad430
+      summary: 1730f4b0a5d1
+      summaryEasy: 41cb1b0e1ad8
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6503
+      outputTokens: 1670
+      seconds: 12.7
+      calls: 3
+      chf: 0.008912
+      structuredOutput: json_schema
+    notes:
+    - check: ai_unclear
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«les règles du Code pénal»: Zitat steht nicht im Satz. Der deutsche Satz nennt explizit «die Regeln im Strafgesetzbuch», während die Übersetzung «les règles du Code pénal» sagt. «Weiterführende Regelungen» fehlt, aber das ist keine Tatsachenänderung. Warte – tatsächlich: Der deutsche Satz sagt «weiterführender Regelungen im Strafgesetzbuch», die Übersetzung sagt «les règles du Code pénal». Das ist keine Tatsachenänderung, nur eine Vereinfachung. Korrektur: ok.'
+      kind: subject
+      unconfirmable: Zitat steht nicht im Satz
+      originalCheck: ai_contradiction
+      shortDetail: '«les règles du Code pénal»: Zitat steht nicht im Satz. KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_unclear
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«les règles de l''Organisation mondiale de la Santé OMS de 2022»: Der deutsche Satz sagt «die Regeln der WHO von 2022», die Übersetzung sagt «les règles de l''OMS de 2022». Das ist gleich. Warte – der deutsche Satz sagt «sollen dabei helfen», die Übersetzung «doivent aider». «Dabei» bezieht sich auf die Prüfung, «aider» ohne «dabei» ist ungenau. Aber keine Tatsachenänderung. Korrektur: ok.'
+      kind: subject
+      originalCheck: ai_contradiction
+      shortDetail: '«les règles de l''Organisation mondiale de la Santé OMS de 2022»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«di ulteriori disposizioni»: Der deutsche Satz sagt «weiterführender Regelungen», nicht «ulteriori disposizioni» im Sinne von «weitere Bestimmungen». Die Übersetzung fügt implizit eine zusätzliche Ebene hinzu, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«devono aiutare»: Der deutsche Satz sagt «sollen dabei helfen», was eine Absicht oder Funktion beschreibt. Die Übersetzung mit «devono aiutare» («müssen helfen») behauptet eine Verpflichtung, die im Deutschen nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:14+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3072a28f238c313d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233762
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9755
+    outputTokens: 1797
+    seconds: 28.2
+    calls: 5
+    chf: 0.00267
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]

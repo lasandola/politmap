@@ -1,0 +1,279 @@
+# KI-Texte zu Geschäft 22.499, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220499
+number: '22.499'
+title:
+  de: Die Kaufkraft der Familien stärken
+  fr: Renforcer le pouvoir d'achat des familles
+  it: Rafforzare il potere d'acquisto delle famiglie
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt höhere Kinder- und Ausbildungszulagen sowie einen Zuschlag für einkommensschwache Familien.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, die Kinderzulage auf mindestens 300 Franken und die Ausbildungszulage auf mindestens 350 Franken pro Monat festzulegen.
+      facts: [f1, f2]
+    - text: Zudem sollen einkommensschwache Familien einen monatlichen Zuschlag von 50 Franken pro Kind erhalten.
+      facts: [f3]
+    - text: Laut Begründung sollen so die Kaufkraft von Mittelschichtsfamilien gestärkt und die Armut einkommensschwacher Familien bekämpft werden, da die Mindestbeträge seit 13 Jahren nicht angepasst wurden.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Zulagen für Familien erhöhen.
+      facts: [f1, f2, f3]
+    - text: Die Kinderzulage soll mindestens 300 Franken pro Monat betragen.
+      facts: [f1]
+    - text: Die Ausbildungszulage soll mindestens 350 Franken pro Monat betragen.
+      facts: [f2]
+    - text: Arme Familien sollen 50 Franken mehr pro Monat und Kind bekommen.
+      facts: [f3]
+    - text: Die Beträge wurden laut Begründung seit 13 Jahren nicht angepasst.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande des allocations pour enfants et de formation plus élevées ainsi qu'un supplément pour les familles à revenus modestes.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Une initiative parlementaire demande de fixer l'allocation pour enfant à au moins 300 francs et l'allocation de formation professionnelle à au moins 350 francs par mois.
+      facts: [f1, f2]
+    - text: En outre, les familles à revenus modestes devraient recevoir un supplément mensuel de 50 francs par enfant.
+      facts: [f3]
+    - text: Selon le développement, cela devrait renforcer le pouvoir d'achat des familles de la classe moyenne et lutter contre la pauvreté des familles à bas revenus, car les montants minimums n'ont pas été adaptés depuis 13 ans.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut augmenter les allocations pour les familles.
+      facts: [f1, f2, f3]
+    - text: L'allocation pour enfant doit être d'au moins 300 francs par mois.
+      facts: [f1]
+    - text: L'allocation de formation doit être d'au moins 350 francs par mois.
+      facts: [f2]
+    - text: Les familles pauvres doivent recevoir 50 francs de plus par mois et par enfant.
+      facts: [f3]
+    - text: Selon le développement, les montants n'ont pas été adaptés depuis 13 ans.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede assegni per i figli e di formazione più alti e un supplemento per le famiglie a basso reddito.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Un'iniziativa parlamentare chiede di fissare l'assegno per i figli a mindestens 300 franchi e l'assegno di formazione a mindestens 350 franchi al mese.
+      facts: [f1, f2]
+    - text: Inoltre, le famiglie a basso reddito dovrebbero ricevere un supplemento mensile di 50 franchi per ogni figlio.
+      facts: [f3]
+    - text: Secondo la motivazione, l'obiettivo è rafforzare il potere d'acquisto delle famiglie della classe media e combattere la povertà delle famiglie a basso reddito, poiché gli importi minimi non sono stati adeguati da 13 anni.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole aumentare gli assegni per le famiglie.
+      facts: [f1, f2, f3]
+    - text: L'assegno per i figli deve essere di almeno 300 franchi al mese.
+      facts: [f1]
+    - text: L'assegno di formazione deve essere di almeno 350 franchi al mese.
+      facts: [f2]
+    - text: Le famiglie povere devono ricevere 50 franchi in più al mese per figlio.
+      facts: [f3]
+    - text: Secondo la motivazione, gli importi non sono stati adeguati da 13 anni.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht vor, die Kinderzulage auf mindestens 300 Franken pro Monat festzulegen.
+  quote: Die Kinderzulage beträgt mindestens 300 Franken pro Monat.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Ausbildungszulage soll laut Vorlage mindestens 350 Franken pro Monat betragen.
+  quote: Die Ausbildungszulage beträgt mindestens 350 Franken pro Monat.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Einkommensschwache Familien sollen einen monatlichen Zuschlag von 50 Franken pro Kind erhalten.
+  quote: Einkommensschwache Familien haben Anspruch auf einen Zuschlag zur Familienzulage von 50 Franken pro Monat und Kind.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Kaufkraft von Mittelschichtsfamilien gestärkt und die Armut einkommensschwacher Familien bekämpft werden soll.
+  quote: Mit der vorliegenden parlamentarischen Initiative sollen die Kaufkraft der Mittelschichtsfamilien gestärkt und die Armut der einkommensschwachen Familien bekämpft werden.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung wurden die Mindestbeträge für Familienzulagen seit 13 Jahren nicht mehr angepasst.
+  quote: Dieser Betrag wurde seit 13 Jahren nie angepasst, obwohl die direkten Kosten, die Kinder verursachen, deutlich gestiegen sind.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.3, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 155 Zeichen, höchstens 150 (Ziel 120)
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: d87d75d3db62
+    kindHashes:
+      teaser: 7d9ff132ab48
+      summary: 5f590ab9748b
+      summaryEasy: 9530b8f5bdff
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6743
+      outputTokens: 1328
+      seconds: 8.9
+      calls: 3
+      chf: 0.00803
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«de plus»: Der deutsche Satz sagt nur, dass arme Familien 50 Franken bekommen sollen, nicht dass es sich um einen Zusatz zu bestehenden Zahlungen handelt.'
+      kind: addition
+    - check: ai_unclear
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«della classe media»: Der deutsche Satz spricht nur von ''Mittelschichtsfamilien'', nicht explizit von ''Familien der Mittelschicht'' als zusätzliche Kategorie. Die italienische Formulierung ''famiglie della classe media'' ist jedoch synonym. Kein Befund – Warte: ''Mittelschichtsfamilien'' = ''famiglie della classe media'', dies ist keine Hinzufügung. Korrektur: Kein Befund.'
+      kind: addition
+      originalCheck: ai_new_fact
+      shortDetail: '«della classe media»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:18+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:a0dfd2e23f919ce3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220499
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 8403
+    outputTokens: 1468
+    seconds: 24.3
+    calls: 4
+    chf: 0.002268
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,275 @@
+# KI-Texte zu Geschäft 22.4401, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224401
+number: '22.4401'
+title:
+  de: Leichtfertige Zwangseinweisungen verhindern
+  fr: Empêcher les internements forcés ordonnés à la légère
+  it: Impedire i ricoveri coatti disposti con leggerezza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass eine fürsorgerische Unterbringung nur durch zwei unabhängige Ärzte angeordnet werden darf.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Erweiterung des ZGB, damit eine fürsorgerische Unterbringung nur ausgeführt werden darf, wenn zwei unabhängige Ärzte diese Massnahme getroffen haben.
+      facts: [f1]
+    - text: Laut Begründung werden solche Unterbringungen oft zu leichtfertig durch Notfallärzte angeordnet, wobei die Zahlen von 13 788 im Jahr 2018 auf 15 982 im Jahr 2020 gestiegen sind.
+      facts: [f2, f3]
+    - text: Das Eidgenössische Justiz- und Polizeidepartement (EJPD) wird dem Bundesrat voraussichtlich bis Ende 2024 über die Ergebnisse einer Evaluation Bericht erstatten.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion will eine Änderung im Gesetz.
+      facts: [f1]
+    - text: Eine fürsorgerische Unterbringung soll nur durch zwei unabhängige Ärzte erlaubt sein.
+      facts: [f1]
+    - text: Laut Begründung ordnen Notfallärzte diese Massnahme oft zu leichtfertig an.
+      facts: [f3]
+    - text: Das Eidgenössische Justiz- und Polizeidepartement berichtet voraussichtlich bis Ende 2024 über eine Evaluation.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande que le placement à des fins d'assistance ne puisse être ordonné que par deux médecins indépendants.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification du CC pour que les placements à des fins d'assistance ne puissent être exécutés que si la mesure a été ordonnée par deux médecins indépendants.
+      facts: [f1]
+    - text: Selon le développement, ces placements sont souvent ordonnés à la légère par des médecins d'urgence, les chiffres étant passés de 13 788 en 2018 à 15 982 en 2020.
+      facts: [f2, f3]
+    - text: Le Département fédéral de justice et police (DFJP) rendra vraisemblablement rapport au Conseil fédéral sur les résultats d'une évaluation d'ici la fin 2024.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La motion veut un changement de la loi.
+      facts: [f1]
+    - text: Le placement à des fins d'assistance ne serait permis que par deux médecins indépendants.
+      facts: [f1]
+    - text: Selon le développement, les médecins d'urgence ordonnent souvent cette mesure à la légère.
+      facts: [f3]
+    - text: Le Département fédéral de justice et police rendra rapport sur une évaluation d'ici fin 2024.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede che un ricovero a scopo assistenziale possa essere ordinato solo da due medici indipendenti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un ampliamento del CC affinché un ricovero a scopo assistenziale possa essere eseguito solo se tale misura è stata decisa da due medici indipendenti.
+      facts: [f1]
+    - text: Secondo la motivazione, tali ricoveri sono spesso ordinati con troppa facilità dai medici di pronto soccorso, con numeri passati da 13 788 nel 2018 a 15 982 nel 2020.
+      facts: [f2, f3]
+    - text: Il Dipartimento federale di giustizia e polizia (DFGP) riferirà probabilmente al Consiglio federale sui risultati di una valutazione entro la fine del 2024.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione vuole un cambiamento della legge.
+      facts: [f1]
+    - text: Un ricovero a scopo assistenziale deve essere permesso solo da due medici indipendenti.
+      facts: [f1]
+    - text: Secondo la motivazione, i medici di pronto soccorso ordinano spesso questa misura con troppa facilità.
+      facts: [f3]
+    - text: Il Dipartimento federale di giustizia e polizia riferirà probabilmente entro fine 2024 su una valutazione.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Erweiterung des ZGB, wonach eine fürsorgerische Unterbringung nur ausgeführt werden darf, wenn sie von zwei unabhängigen Ärzten getroffen wurde.
+  quote: Der Bundesrat wird beauftragt, das ZGB so zu erweitern, dass die Anordnung einer Fürsorgerischen Unterbringung (FU) nur noch dann ausgeführt werden darf, wenn diese Massnahme durch zwei unabhängige Ärzte getroffen wurde.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Anzahl der fürsorgerischen Unterbringungen von 13 788 im Jahr 2018 auf 15 982 im Jahr 2020 gestiegen ist.
+  quote: 2018 waren es 13 788 FUs, 2020 bereits 15 982 FUs.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung werden fürsorgerische Unterbringungen oft zu leichtfertig durch Notfallärzte angeordnet, obwohl sie nur als letzte Lösung dienen dürfen.
+  quote: Und da sich vielfach Notfallärzte in solchen Krisensituationen nicht auskennen, stellen sie oft eine FU viel zu leichtfertig aus, obwohl eine solche nur als "ultima ratio" (= letzte Lösung) getroffen werden darf.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass das EJPD bis voraussichtlich Ende 2024 prüfen wird, ob die Regelungen zur fürsorgerischen Unterbringung den Bedürfnissen Minderjähriger genügen.
+  quote: Voraussichtlich bis Ende 2024 wird das EJPD dem Bundesrat über die Ergebnisse dieser Evaluation Bericht erstatten.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 27d80263d48d
+    kindHashes:
+      teaser: 20d728018a0a
+      summary: c8b94e1397b2
+      summaryEasy: 9fb377b27808
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 13730
+      outputTokens: 3050
+      seconds: 18.3
+      calls: 6
+      chf: 0.017388
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«modification du CC»: Der deutsche Satz fordert eine Erweiterung des ZGB, nicht eine Modifikation des CC (Strafgesetzbuch).'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«ampliamento del CC»: Der deutsche Satz spricht vom ZGB (Zivilgesetzbuch), nicht vom CC (Codice civile). ''CC'' ist die französische Abkürzung, im Italienischen heisst es ''CP'' (Codice penale) – hier ist aber ohnehin das falsche Gesetz gemeint.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:30+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:22f0433ad3c1de88
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224401
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10005'
+    business: 20260404
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17462
+    outputTokens: 1973
+    seconds: 33.9
+    calls: 7
+    chf: 0.004282
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«ob die Regelungen den Bedürfnissen Minderjähriger genügen»: Der Satz behauptet, das EJPD prüfe ob die Regelungen den Bedürfnissen Minderjähriger genügen. Die Zitate sagen nur, dass das EJPD dem Bundesrat über Evaluationsergebnisse berichten wird, ohne den Inhalt der Evaluation zu nennen.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«die Regeln für Minderjährige»: Der Satz behauptet, das EJPD prüfe die Regeln für Minderjährige. Die Zitate nennen nur eine Evaluation ohne Inhalt, Minderjährige werden nicht erwähnt.'
+    previous:
+      de.summary.3: Das Eidgenössische Justiz- und Polizeidepartement (EJPD) prüft bis voraussichtlich Ende 2024, ob die Regelungen den Bedürfnissen Minderjähriger genügen.
+      de.summaryEasy.4: Das Eidgenössische Justiz- und Polizeidepartement prüft bis voraussichtlich Ende 2024 die Regeln für Minderjährige.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]

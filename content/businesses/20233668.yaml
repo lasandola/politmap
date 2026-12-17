@@ -1,0 +1,380 @@
+# KI-Texte zu Geschäft 23.3668, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233668
+number: '23.3668'
+title:
+  de: Redundanz und Zuverlässigkeit auf der Eisenbahnachse Lausanne–Genf
+  fr: Redondance et fiabilité pour l'axe ferroviaire Lausanne-Genève
+  it: Ridondanza e affidabilità per l'asse ferroviario Losanna-Ginevra
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Massnahmen zur Steigerung der Redundanz und Kapazität der Bahnlinie Lausanne–Genf.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat Massnahmen zur Steigerung der Redundanz und Kapazität der Bahnlinie Lausanne–Genf festlegt, diese in Ausbauprogramme integriert und Kredite bereitstellt.
+      facts: [f1]
+    - text: Laut Begründung ist ein zuverlässiger Betrieb trotz Wartungsarbeiten oder Unterbrechungen sowie eine höhere Transportkapazität das Ziel.
+      facts: [f4]
+    - text: Gemäss Begründung sollen hierfür insbesondere zusätzliche Gleise, eine neue Strecke oder die Optimierung der Infrastruktur geplant werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert mehr Kapazität auf der Bahnlinie Lausanne–Genf.
+      facts: [f1]
+    - text: Laut Begründung soll der Betrieb auch bei Unterbrechungen zuverlässig sein.
+      facts: [f4]
+    - text: Laut Begründung sollen dafür zum Beispiel neue Gleise geplant werden.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande des mesures pour augmenter la redondance et la capacité de la ligne ferroviaire Lausanne-Genève.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral définisse des mesures pour augmenter la redondance et la capacité de la ligne ferroviaire Lausanne-Genève, qu'il les intègre aux programmes d'aménagement et qu'il prévoie les crédits nécessaires.
+      facts: [f1]
+    - text: Selon le développement, l'objectif est d'assurer un service fiable malgré les travaux d'entretien ou les interruptions, ainsi qu'une capacité de transport plus élevée.
+      facts: [f4]
+    - text: Selon le développement, la construction de voies supplémentaires, d'une nouvelle ligne ou l'optimisation des infrastructures doivent notamment être planifiées à cet effet.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande plus de capacité sur la ligne ferroviaire Lausanne-Genève.
+      facts: [f1]
+    - text: Selon le développement, le service doit rester fiable même lors d'interruptions.
+      facts: [f4]
+    - text: Selon le développement, de nouvelles voies doivent être planifiées pour cela.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede misure per aumentare la ridondanza e la capacità della linea ferroviaria Losanna-Ginevra.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale definisca le misure per aumentare la ridondanza e la capacità della linea ferroviaria Losanna-Ginevra, le integri nei programmi d'ampliamento e preveda i crediti necessari.
+      facts: [f1]
+    - text: Secondo la motivazione, l'obiettivo è un esercizio affidabile nonostante i lavori di manutenzione o le interruzioni, nonché una maggiore capacità di trasporto.
+      facts: [f4]
+    - text: Secondo la motivazione, a tale scopo dovrebbero essere pianificati in particolare binari aggiuntivi, una nuova linea o l'ottimizzazione delle infrastrutture.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede più capacità sulla linea ferroviaria Losanna-Ginevra.
+      facts: [f1]
+    - text: Secondo la motivazione, l'esercizio deve essere affidabile anche in caso di interruzioni.
+      facts: [f4]
+    - text: Secondo la motivazione, per fare ciò dovrebbero essere pianificati ad esempio nuovi binari.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Massnahmen zur Steigerung der Redundanz und Kapazität der Bahnlinie Lausanne–Genf festlegen, diese in Ausbauprogramme integrieren und Kredite bereitstellen.
+  quote: Der Bundesrat wird beauftragt, im Rahmen des Berichts zum Stand der Ausbauprogramme für die Bahninfrastruktur und zur Perspektive BAHN 2050 Massnahmen zur Erhöhung der Redundanz und der Kapazität der Bahnlinie zwischen Lausanne und Genf festzulegen, die Massnahmen in die Ausbauprogramme zu integrieren und die nötigen Kredite bereitzustellen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass es für die Strecke von nationaler Bedeutung zwischen Lausanne und Genf keine Notfalllösung bei Unterbrechungen gibt.
+  quote: Neben der Verbindung Lugano–Chiasso ist es die einzige Strecke von nationaler Bedeutung, für die es keine Notfalllösung gibt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Zur Erhöhung der Redundanz sollen insbesondere zusätzliche Gleise, eine neue Strecke oder die Optimierung der Infrastruktur geplant werden.
+  quote: Dafür sollen insbesondere zusätzliche Gleise oder sogar eine neue Strecke und die Optimierung der bestehenden Infrastruktur geplant werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Ziel ist die Steigerung der Transportkapazität auf der Achse Genf–Lausanne sowie die Gewährleistung eines zuverlässigen Betriebs trotz Wartungsarbeiten oder Unterbrechungen.
+  quote: Ziel ist, die Transportkapazität auf der Achse Genf–Lausanne zu erhöhen sowie einen zuverlässigen Betrieb in Richtung der übrigen Schweiz und die Beförderung von Reisenden und Fracht trotz Verkehrsunterbrechungen und Wartungsarbeiten zu gewährleisten.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurde bereits eine Prospektiv-Studie mit Vorschlägen zur Verdoppelung der Spuren der bestehenden Bahnlinie durchgeführt.
+  quote: Im Zusammenhang mit dem Ausbau der Achse Lausanne–Genf wurde eine Prospektiv-Studie durchgeführt, die konkrete Vorschläge für die Verdoppelung der Spuren der bestehenden Bahnlinie enthält.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hat beantragt, eine erste Etappe einer neuen Linie zwischen Morges und Perroy zu realisieren.
+  quote: Der Bundesrat hat am 16. August 2023 im Rahmen seiner Botschaft zum Bericht zum Stand der Ausbauprogramme der Bahninfrastruktur beantragt, eine erste Etappe der neuen Linie zwischen Morges und Perroy zu realisieren.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 626 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 5ea8d7c12fa7
+    kindHashes:
+      teaser: 516dcd223542
+      summary: d05725619407
+      summaryEasy: 88d0020aa0ef
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 8923
+      outputTokens: 1308
+      seconds: 6.8
+      calls: 4
+      chf: 0.009278
+      structuredOutput: json_schema
+    followUp:
+      rounds: 1
+      sentences: 2
+      unquoted: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:09+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7d1a8704b6bd415d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233668
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661012'
+    business: 20220310
+    de:
+      name: Luzern
+      abbreviation: LU
+    fr:
+      name: Lucerne
+      abbreviation: LU
+    it:
+      name: Lucerna
+      abbreviation: LU
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12406
+    outputTokens: 1913
+    seconds: 29.4
+    calls: 5
+    chf: 0.003246
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]

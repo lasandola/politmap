@@ -1,0 +1,229 @@
+# KI-Texte zu Geschäft 22.4364, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224364
+number: '22.4364'
+title:
+  de: Energiezulage für einkommensschwache Haushalte
+  fr: Allocation énergétique en faveur des ménages à bas revenus
+  it: Indennità contro il caro energia per le economie domestiche a basso reddito
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Energiezulage für einkommensschwache Haushalte.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, eine Vorlage für eine Energiezulage für Working Poor oder einkommensschwache Haushalte auszuarbeiten, um Mehrkosten bei der Heiz- und Nebenkostenabrechnung zu kompensieren.
+      facts: [f1, f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert eine Energiezulage für arme Haushalte.
+      facts: [f1]
+    - text: Das Geld soll höhere Kosten für Heizung und Nebenkosten decken.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+    - text: Laut Bundesrat sind Kantone und Gemeinden für die soziale Hilfe zuständig.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande une allocation énergétique en faveur des ménages à bas revenus.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral d'élaborer un projet prévoyant une allocation énergétique en faveur des travailleurs pauvres et des ménages à bas revenus, afin de compenser l'augmentation des frais de chauffage et des charges.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande une allocation énergétique pour les ménages pauvres.
+      facts: [f1]
+    - text: L'argent doit couvrir les frais de chauffage et les charges plus élevés.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, les cantons et les communes sont responsables de l'aide sociale.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede un'indennità contro il caro energia per le economie domestiche a basso reddito.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di elaborare un progetto per un'indennità contro il caro energia per i working poor o le economie domestiche a basso reddito, al fine di compensare i costi aggiuntivi per il riscaldamento e le spese accessorie.
+      facts: [f1, f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede un'indennità contro il caro energia per le famiglie povere.
+      facts: [f1]
+    - text: Il denaro deve coprire i costi più alti di riscaldamento e spese accessorie.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, l'aiuto sociale spetta a Cantoni e Comuni.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine Vorlage für eine Energiezulage für Working Poor oder einkommensschwache Haushalte auszuarbeiten.
+  quote: Der Bundesrat wird beauftragt, eine Vorlage auszuarbeiten, die eine Energiezulage für Working Poor bzw. einkommensschwache Haushalte (wie Bezüger*innen von Prämienverbilligungen) vorsieht.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Zweck der Energiezulage ist die Kompensation von Mehrkosten bei der Heiz- und Nebenkostenabrechnung aufgrund steigender Energiepreise.
+  quote: Die Energiezulage soll ihnen die Mehrkosten kompensieren, die wegen steigenden Energiepreisen bei der Heiz- und Nebenkostenabrechnung anfallen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Mieter von Wohnungen mit fossilen Brennstoffen mit jährlichen Nachzahlungen von 1200 Franken oder mehr rechnen könnten.
+  quote: Mieter*innen von Wohnungen, die mit fossilen Brennstoffen geheizt werden, müssen nach Berechnungen des Mieter*innen-Verbandes in der Heiz- und Nebenkostenabrechnung mit Nachzahlungen von jährlich bis zu 1200 Franken oder mehr rechnen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat rechtfertigen weder die Inflation noch die Wirtschaftslage ausserordentliche Massnahmen.
+  quote: Er kam am 2. November 2022 im Rahmen einer Aussprache zum Schluss, dass weder die Wirtschaftslage noch die Inflation ausserordentliche Massnahmen rechtfertigen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass die Zuständigkeit für die weitere soziale Abfederung von Haushalten bei den Kantonen und Gemeinden liegt.
+  quote: Für die weitere soziale Abfederung von Haushalten liegt die Zuständigkeit bei Kantonen und Gemeinden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: d174fe027593
+    kindHashes:
+      teaser: 504b3611d865
+      summary: 369ce4cfcb31
+      summaryEasy: e3145dff7973
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 5831
+      outputTokens: 1009
+      seconds: 7.4
+      calls: 3
+      chf: 0.006526
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«travailleurs pauvres et des»: Der deutsche Satz nennt «Working Poor» als Alternative zu «einkommensschwache Haushalte», nicht als zusätzliche Gruppe. Die Übersetzung fügt eine weitere Zielgruppe hinzu.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:29+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7e409a37465b41f6
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224364
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11919
+    outputTokens: 1346
+    seconds: 20.9
+    calls: 5
+    chf: 0.002922
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

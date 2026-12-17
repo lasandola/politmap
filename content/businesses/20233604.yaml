@@ -1,0 +1,297 @@
+# KI-Texte zu Geschäft 23.3604, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233604
+number: '23.3604'
+title:
+  de: Bessere Absicherung von Freizügigkeits- und Säule-3a-Guthaben
+  fr: Améliorer la protection des avoirs de libre passage et du pilier 3a
+  it: Migliorare la protezione degli averi di libero passaggio e del pilastro 3a
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine bessere Absicherung von Freizügigkeits- und Säule-3a-Guthaben.
+      facts: [f1, f4]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Grenze der konkursrechtlichen Privilegierung von 100 000 Schweizer Franken aufhebt.
+      facts: [f1]
+    - text: Zudem soll ein Mechanismus zur Tragung oder Verteilung der Sanierungs- oder Liquidationskosten betroffener Vorsorgestiftungen geschaffen werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will den Schutz von Vorsorgegeldern verbessern.
+      facts: [f1, f4]
+    - text: Laut Begründung sind maximal 100 000 Schweizer Franken pro Person geschützt.
+      facts: [f5]
+    - text: Die Motion verlangt, diese Grenze aufzuheben.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande une meilleure protection des avoirs de libre passage et du pilier 3a, selon le développement.
+      facts: [f1, f4]
+    summary:
+    - text: La motion demande que le Conseil fédéral abroge la limite de 100 000 francs suisses du privilège de créance prévu par le droit des faillites.
+      facts: [f1]
+    - text: En outre, un mécanisme doit être créé pour couvrir ou répartir les coûts d'assainissement ou de liquidation des fondations de prévoyance concernées.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut améliorer la protection des avoirs de prévoyance.
+      facts: [f1, f4]
+    - text: Selon le développement, maximum 100 000 francs suisses par personne sont protégés.
+      facts: [f5]
+    - text: La motion demande de supprimer cette limite.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede una migliore protezione degli averi di libero passaggio e del pilastro 3a.
+      facts: [f1, f4]
+    summary:
+    - text: La mozione chiede che il Consiglio federale abolisca il limite di 100 000 franchi svizzeri per il privilegio nel fallimento.
+      facts: [f1]
+    - text: Inoltre deve essere creato un meccanismo per l'assunzione o la ripartizione dei costi di risanamento o di liquidazione delle fondazioni di previdenza interessate.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole migliorare la protezione dei fondi di previdenza.
+      facts: [f1, f4]
+    - text: Secondo la motivazione, sono protetti al massimo 100 000 franchi svizzeri per persona.
+      facts: [f5]
+    - text: La mozione chiede di abolire questo limite.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine Gesetzesänderung ausarbeiten, um die Grenze der konkursrechtlichen Privilegierung von 100 000 Schweizer Franken in Artikel 37a Absatz 5 aufzuheben.
+  quote: Der Bundesrat wird beauftragt, eine Gesetzesänderung auszuarbeiten, bei der die Limite der konkursrechtlichen Privilegierung auf nur 100 000 Schweizer Franken in Artikel 37a Absatz 5 aufgehoben werden soll.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Vorlage sieht vor, dass die Auszahlung von Vorsorgeguthaben an Stiftungen ausserhalb der Kollokation erfolgt, sofern die Auszahlung aller gesicherten Einlagen gewährleistet ist.
+  quote: Die Änderung soll auch vorsehen, dass die Auszahlung der Vorsorgeguthaben an die Vorsorgestiftungen ausserhalb der Kollokation erfolgt, nachdem sichergestellt ist, dass alle gesicherten Einlagen ausbezahlt werden können.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es soll ein Mechanismus zur Tragung oder Verteilung der Sanierungs- oder Liquidationskosten betroffener Vorsorgestiftungen geschaffen werden.
+  quote: Ferner ist ein Mechanismus vorzusehen, wie die Sanierungs- oder Liquidationskosten der betroffenen Vorsorgestiftungen getragen oder verteilt werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung belaufen sich die Vorsorgeguthaben bei Freizügigkeitsstiftungen auf rund 35 Milliarden und bei Säule 3a-Stiftungen auf rund 91 Milliarden Schweizer Franken.
+  quote: Die Summe der Vorsorgeguthaben beläuft sich gemäss Sozialversicherungsstatistik 2022 bei Freizügigkeitsstiftungen auf rund 35 Milliarden und bei Säule 3a-Stiftungen auf rund 91 Milliarden Schweizer Franken
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass derzeit maximal 100 000 Schweizer Franken pro Vorsorgenehmer und Stiftung als konkursrechtlich privilegiert gelten.
+  quote: Gemäss Artikel 37a Absatz 5 BankG i.V.m. Artikel 42d Absatz 3 BankV gelten jedoch maximal 100 000 Schweizer Franken pro Vorsorgenehmer und Stiftung als konkursrechtlich privilegiert (2. Konkursklasse).
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: c96573b42738
+    kindHashes:
+      teaser: 8bd66e79291e
+      summary: 981402d0f7ac
+      summaryEasy: a10b5306c167
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6407
+      outputTokens: 1128
+      seconds: 5.7
+      calls: 3
+      chf: 0.007228
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«selon le développement»: Der deutsche Satz enthält keinen Hinweis auf die Begründung. Die Übersetzung fügt hinzu, dass dies laut Begründung («selon le développement») so sei.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz enthält keinen Hinweis auf die Begründung. Die Übersetzung fügt hinzu, dass dies laut Begründung («Selon le développement») so sei.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:08+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e39016f4dd79794e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233604
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12539
+    outputTokens: 1658
+    seconds: 38.5
+    calls: 5
+    chf: 0.003171
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,249 @@
+# KI-Texte zu Geschäft 23.3204, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233204
+number: '23.3204'
+title:
+  de: Modernisierung des Lohnschutzes. Autonomer Nachvollzug europäischer Entwicklungen
+  fr: Moderniser et reprendre de manière autonome les évolutions européennes en matière de protection des salaires
+  it: Modernizzare la protezione dei salari. Attuazione autonoma degli sviluppi dell'UE
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über Massnahmen zur Erhöhung der Abdeckung durch Gesamtarbeitsverträge.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über Massnahmen zur Erhöhung der Abdeckung des Schweizer Arbeitsmarkts durch Gesamtarbeitsverträge.
+      facts: [f1]
+    - text: Laut Begründung sei die Schweizer Abdeckung von rund 50 Prozent im internationalen Vergleich ein unterdurchschnittlicher Wert.
+      facts: [f3]
+    - text: Der Bundesrat gibt an, dass es aktuell keine Bestrebungen gebe, den Abdeckungsgrad direkt zu beeinflussen, und beantragt die Ablehnung des Postulates.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Das Postulat fordert einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um Massnahmen für mehr Gesamtarbeitsverträge auf dem Arbeitsmarkt.
+      facts: [f1]
+    - text: Laut Begründung ist die Abdeckung von rund 50 Prozent im internationalen Vergleich unterdurchschnittlich.
+      facts: [f3]
+    - text: Der Bundesrat will den Grad der Abdeckung aktuell nicht direkt beeinflussen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le postulat demande au Conseil fédéral un rapport sur des mesures pour augmenter la couverture par des CCT.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur des mesures pour augmenter le taux de couverture du marché du travail suisse par des conventions collectives de travail (CCT).
+      facts: [f1]
+    - text: Selon le développement, le taux de couverture suisse d'environ 50 % serait une valeur inférieure à la moyenne en comparaison internationale.
+      facts: [f3]
+    - text: Le Conseil fédéral indique qu'il n'y a actuellement pas d'efforts pour influer directement sur le taux de couverture et propose le rejet du postulat.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Le postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de mesures pour plus de CCT sur le marché du travail.
+      facts: [f1]
+    - text: Selon le développement, la couverture d'environ 50 % est inférieure à la moyenne internationale.
+      facts: [f3]
+    - text: Le Conseil fédéral ne veut pas influer directement sur le taux de couverture.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulle misure per aumentare la copertura dei contratti collettivi di lavoro.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulle misure per aumentare la copertura del mercato del lavoro svizzero mediante contratti collettivi di lavoro.
+      facts: [f1]
+    - text: Secondo la motivazione, la copertura svizzera di circa il 50 per cento sarebbe un valore inferiore alla media nel confronto internazionale.
+      facts: [f3]
+    - text: Il Consiglio federale indica che attualmente non vi sono tendenze a influenzare direttamente il grado di copertura e propone di respingere il postulato.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Il postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda misure per avere più contratti collettivi di lavoro.
+      facts: [f1]
+    - text: Secondo la motivazione, la copertura di circa il 50 per cento è inferiore alla media internazionale.
+      facts: [f3]
+    - text: Il Consiglio federale non vuole influenzare direttamente il grado di copertura.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird aufgefordert, in einem Bericht Massnahmen zur Erhöhung der Abdeckung des Schweizer Arbeitsmarkts durch Gesamtarbeitsverträge darzulegen.
+  quote: Der Bundesrat wird deshalb aufgefordert, in einem Bericht darzulegen, mit welchen Massnahmen die Abdeckung des Schweizer Arbeitsmarkts durch Gesamtarbeitsverträge erhöht werden kann.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Schweizer GAV-Abdeckung von rund 50 Prozent im internationalen Vergleich ein unterdurchschnittlicher Wert sei.
+  quote: Im internationalen Vergleich ist die Schweizer GAV-Abdeckung von rund 50 Prozent ein unterdurchschnittlicher Wert.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es aktuell keine Bestrebungen, den GAV-Abdeckungsgrad direkt zu beeinflussen.
+  quote: Es gibt deshalb von Seiten des Bundesrates aktuell keine Bestrebungen, den GAV-Abdeckungsgrad direkt zu beeinflussen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: b96bb2a6d7ef
+    kindHashes:
+      teaser: 5de14bfb4a5f
+      summary: 7ca997cb79cc
+      summaryEasy: 25433dcd8bba
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 14105
+      outputTokens: 2795
+      seconds: 29.1
+      calls: 7
+      chf: 0.016848
+      structuredOutput: json_schema
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Im Rahmen des Postulats sollen unter anderem Erleichterungen bei der Allgemeinverbindlichkeitserklärung von GAVs sowie ein obligatorischer Steuerabzug für Gewerkschafts-Mitgliederbeiträge geprüft werden.
+  quote: |-
+    Folgende Instrumente sollen dabei geprüft werden:
+    - Erleichterungen bei der Allgemeinverbindlichkeitserklärung von GAVs durch eine wirksame Reduktion des Arbeitgeberquorums
+    - Erleichterungen bei der Allgemeinverbindlichkeitserklärung von GAVs bei öffentlichem Interesse (Lohndruck, -dumping, geschlechterspezifische Lohndiskriminierung oder ein sozialpolitisch untragbares Lohnniveau) auf Antrag der Vertragsparteien, der tripartiten Kommissionen sowie der kantonalen Departemente
+    - Möglichkeit zur Verpflichtung zu Verhandlungen durch Bund und Kantone z.H. der Sozialpartner inkl. NAV bei ausbleibendem Verhandlungsergebnis
+    - Besserer Schutz der Personalvertretungen vor Kündigungen und Repressionen
+    - Erhöhung des Organisationsgrad mittels obligatorischen Steuerabzugs für Gewerkschafts-Mitgliederbeiträge bei Kantonen und Bund
+  reason: Zitat hat 829 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:51+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:082d3db45249bbdf
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233204
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17707
+    outputTokens: 1824
+    seconds: 34.4
+    calls: 7
+    chf: 0.004271
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«im Ausland niedrig»: Das Zitat der Begründung sagt «im internationalen Vergleich» und «unterdurchschnittlicher Wert», nicht «im Ausland» und «niedrig».'
+    previous:
+      de.summaryEasy.3: Laut Begründung ist die Abdeckung von rund 50 Prozent im Ausland niedrig.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

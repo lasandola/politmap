@@ -1,0 +1,253 @@
+# KI-Texte zu Geschäft 23.4237, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234237
+number: '23.4237'
+title:
+  de: Mietzinstransparenz für neue Mietverträge schaffen
+  fr: Pour des loyers plus transparents lors de la conclusion de nouveaux contrats de bail
+  it: Maggiore trasparenza nei nuovi contratti di locazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass bei Mietverträgen der Mietzins der letzten zwei Jahre angegeben werden muss.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung des Obligationenrechts, damit bei Mietverträgen der Mietzins der letzten zwei Jahre aufgeführt werden muss.
+      facts: [f1]
+    - text: Laut Begründung benötigen Mieter Informationen zur Vormiete, um missbräuchliche Mietzinserhöhungen anfechten zu können.
+      facts: [f2]
+    - text: Der Bundesrat hält fest, dass diese Massnahme die Mietzinstransparenz verbessert und die Rechtssicherheit erhöht.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung im Gesetz.
+      facts: [f1]
+    - text: Bei neuen Mietverträgen soll der Mietzins der letzten zwei Jahre stehen.
+      facts: [f1]
+    - text: Laut Begründung hilft das Mietern, zu prüfen, ob der Preis zu hoch ist.
+      facts: [f2]
+    - text: Der Bundesrat will, dass diese Forderung angenommen wird.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que le loyer des deux dernières années soit indiqué lors de la conclusion de contrats de bail.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification du code des obligations afin que le loyer des deux dernières années doive être indiqué lors de la conclusion de contrats de bail.
+      facts: [f1]
+    - text: Selon le développement, les locataires ont besoin d'informations sur le loyer précédent pour pouvoir contester des hausses de loyer abusives.
+      facts: [f2]
+    - text: Le Conseil fédéral constate que cette mesure améliore la transparence des loyers et renforce la sécurité juridique.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut un changement dans la loi.
+      facts: [f1]
+    - text: Le loyer des deux dernières années doit figurer dans les nouveaux contrats de bail.
+      facts: [f1]
+    - text: Selon le développement, cela aide les locataires à vérifier si le prix est trop élevé.
+      facts: [f2]
+    - text: Le Conseil fédéral veut que cette demande soit acceptée.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che nei contratti di locazione sia indicato il canone di locazione degli ultimi due anni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica del Codice delle obbligazioni affinché nei contratti di locazione debba essere indicato il canone di locazione degli ultimi due anni.
+      facts: [f1]
+    - text: Secondo la motivazione, i locatari necessitano di informazioni sulla locazione precedente per poter contestare gli aumenti abusivi del canone di locazione.
+      facts: [f2]
+    - text: Il Consiglio federale constata che questa misura migliora la trasparenza degli affitti e aumenta la certezza del diritto.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole un cambiamento nella legge.
+      facts: [f1]
+    - text: Nei nuovi contratti di locazione deve esserci il canone degli ultimi due anni.
+      facts: [f1]
+    - text: Secondo la motivazione, questo aiuta i locatari a verificare se il prezzo è troppo alto.
+      facts: [f2]
+    - text: Il Consiglio federale vuole che questa richiesta sia accolta.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Obligationenrechts, damit bei Mietverträgen der Mietzins der letzten zwei Jahre angegeben werden muss.
+  quote: Der Bundesrat wird beauftragt, das Obligationenrecht insofern anzupassen, dass bei einem Mietvertrag der Mietzins aus den vergangenen Vertragsverhältnissen der letzten 2 Jahre aufgeführt werden muss.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Mieter Informationen zur Vormiete benötigen, um missbräuchliche Mietzinserhöhungen anfechten zu können.
+  quote: Sollte eine Mietzinserhöhung aber missbräuchlich sein, muss sie innerhalb von 30 Tagen nach Mietantritt angefochten werden. So ist eine Erhöhung um mindestens 10% missbräuchlich. Dafür sind die Mieter:innen aber auf Informationen zur Vormiete angewiesen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat trägt eine Formularpflicht bei neuen Mietverträgen zur Verbesserung der Mietzinstransparenz bei und erhöht die Rechtssicherheit.
+  quote: Diese Massnahme trägt zur Verbesserung der Mietzinstransparenz bei der Wiedervermietung von Wohnungen bei und erhöht die Rechtssicherheit für beide Mietparteien.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass in fünf Kantonen bereits eine vollständige Formularpflicht besteht.
+  quote: In fünf Kantonen (BS, GE, LU, ZG, ZH) besteht gegenwärtig eine vollständige, in zwei (NE, VD) eine teilweise Formularpflicht.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: verbessert
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: amélior, renforc
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 813822fddcc7
+    kindHashes:
+      teaser: afafdec65c90
+      summary: 442940136fca
+      summaryEasy: 6d135055e977
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12676
+      outputTokens: 3292
+      seconds: 16.5
+      calls: 6
+      chf: 0.017482
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:22+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3563ed71dd206a1e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234237
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16332
+    outputTokens: 1556
+    seconds: 31.2
+    calls: 8
+    chf: 0.003889
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Formularpflicht»: Der Satz sagt, der Bundesrat halte fest, dass eine Formularpflicht die Mietzinstransparenz verbessert und die Rechtssicherheit erhöht. Das Zitat aus der Stellungnahme des Bundesrats spricht von «Diese Massnahme», nicht von einer «Formularpflicht». Eine Formularpflicht wird in den Zitaten nicht erwähnt.'
+    previous:
+      de.summary.3: Der Bundesrat hält fest, dass eine Formularpflicht die Mietzinstransparenz verbessert und die Rechtssicherheit erhöht.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

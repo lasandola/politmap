@@ -1,0 +1,247 @@
+# KI-Texte zu Geschäft 22.3554, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223554
+number: '22.3554'
+title:
+  de: Attraktives ÖV-Angebot für Familien
+  fr: Offre attractive en transports publics pour les familles
+  it: Offerte dei TP allettanti per famiglie
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Änderung des Personenbeförderungsgesetzes für attraktive Angebote für Familien.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Personenbeförderungsgesetzes, um attraktive Angebote für Familien zu schaffen.
+      facts: [f1]
+    - text: Laut Begründung sollen Familien finanziell entlastet und umweltfreundliche Verkehrsmittel gefördert werden.
+      facts: [f2]
+    - text: Der Bundesrat hält eine Gesetzesänderung für nicht nötig, da die Tarifhoheit bei den Transportunternehmen liege.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Personenbeförderungsgesetzes.
+      facts: [f1]
+    - text: Das soll attraktive Angebote für Familien schaffen.
+      facts: [f1]
+    - text: Laut Begründung soll das Familien finanziell entlasten.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande une modification de la loi sur le transport de voyageurs pour des offres attractives pour les familles.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la loi sur le transport de voyageurs afin de créer des offres attractives pour les familles.
+      facts: [f1]
+    - text: Selon le développement, les familles doivent être soulagées financièrement et les moyens de transport respectueux de l'environnement encouragés.
+      facts: [f2]
+    - text: Le Conseil fédéral estime qu'une modification de la loi n'est pas nécessaire, car la souveraineté tarifaire appartient aux entreprises de transport.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut modifier la loi sur le transport de voyageurs.
+      facts: [f1]
+    - text: Cela doit créer des offres attractives pour les familles.
+      facts: [f1]
+    - text: Selon le développement, cela doit soulager financièrement les familles.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di modificare la legge sul trasporto di viaggiatori per offrire tariffe vantaggiose alle famiglie.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di modificare la legge sul trasporto di viaggiatori affinché vengano create offerte allettanti per le famiglie.
+      facts: [f1]
+    - text: Secondo la motivazione, l'obiettivo è alleggerire le finanze delle famiglie e incentivare l'uso di mezzi di trasporto ecologici.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che una modifica di legge non sia necessaria, poiché la sovranità tariffale spetta alle imprese di trasporto.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare la legge sul trasporto di viaggiatori.
+      facts: [f1]
+    - text: L'obiettivo sono offerte vantaggiose per le famiglie.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò deve aiutare economicamente le famiglie.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Personenbeförderungsgesetzes, um attraktive Angebote für Familien zu schaffen.
+  quote: Der Bundesrat wird beauftragt, das Personenbeförderungsgesetz so zu ändern, dass attraktive Angebote für Familien geschaffen werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Gesetzesänderung Familien finanziell entlasten und die Nutzung umweltfreundlicher Verkehrsmittel fördern soll.
+  quote: Diese Massnahme würde Familien finanziell entlasten und sie gleichzeitig dazu ermutigen, umweltfreundlichere Verkehrsmittel zu benutzen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Tarifhoheit bei den Transportunternehmen, welche bereits verschiedene Ermässigungen für Familien anbieten.
+  quote: Die Tarifhoheit liegt bei den Transportunternehmen. Dazu gehört auch, dass die Transportunternehmen attraktive Angebote für Familien anbieten.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hält eine Gesetzesänderung für nicht nötig, da Transportunternehmen auf Basis bestehender Grundlagen weitere Massnahmen ergreifen können.
+  quote: Eine von den Motionären geforderte Gesetzesänderung ist nicht nötig, da die Tarifhoheit bei den Transportunternehmen liegt. Diese können mit den bestehenden Gesetzesgrundlagen weitere Massnahmen für Familien ergreifen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 36.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: bd3cdd8bd0c1
+    kindHashes:
+      teaser: a22ed2ac0982
+      summary: cc90364bc000
+      summaryEasy: 70e8d15e47c3
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6224
+      outputTokens: 1077
+      seconds: 10.3
+      calls: 3
+      chf: 0.006965
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:24+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5be7c2b011ea6d71
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223554
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20002'
+    business: 20263854
+    de:
+      name: Sozialdemokratische Fraktion
+      abbreviation: Fraktion S
+    fr:
+      name: Groupe socialiste
+      abbreviation: Groupe S
+    it:
+      name: Gruppo socialista
+      abbreviation: Gruppo S
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10649
+    outputTokens: 1267
+    seconds: 22.4
+    calls: 5
+    chf: 0.002637
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

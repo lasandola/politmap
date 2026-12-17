@@ -1,0 +1,319 @@
+# KI-Texte zu Geschäft 23.050, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230050
+number: '23.050'
+title:
+  de: Familienzulagengesetz. Änderung (Einführung eines vollen Lastenausgleichs)
+  fr: Loi sur les allocations familiales. Modification (Introduction d’une compensation intégrale des charges)
+  it: Legge sugli assegni familiari. Modifica (Introduzione di una perequazione completa degli oneri)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will, dass alle Arbeitgeber und Selbstständigerwerbenden die Familienzulagen zu gleichen Teilen finanzieren.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will, dass alle Arbeitgeber und Selbstständigerwerbenden die Familienzulagen zu gleichen Teilen finanzieren.
+      facts: [f1]
+    - text: Kantone ohne oder mit teilweisem Lastenausgleich sollen diesen innerhalb von zwei Jahren nach Inkrafttreten voll einführen.
+      facts: [f2]
+    - text: Laut Bundesrat ist durch die Revision eine zusätzliche jährliche Umverteilung der Lasten von etwa 108 Millionen Franken zu erwarten.
+      facts: [f3]
+    - text: Nach der vollständigen Einführung in allen Kantonen wird die gesamte Umverteilung auf 419 Millionen Franken pro Jahr geschätzt.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat will eine neue Regel für Familienzulagen.
+      facts: [f1]
+    - text: Alle Arbeitgeber und Selbstständigen sollen diese zu gleichen Teilen bezahlen.
+      facts: [f1]
+    - text: Einige Kantone müssen dies innerhalb von zwei Jahren umsetzen.
+      facts: [f2]
+    - text: Laut Bundesrat werden so jährlich etwa 108 Millionen Franken umverteilt.
+      facts: [f3]
+    - text: Später wird die gesamte Umverteilung auf 419 Millionen Franken pro Jahr geschätzt.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut que tous les employeurs et indépendants financent les allocations familiales à parts égales.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut que tous les employeurs et indépendants financent les allocations familiales à parts égales.
+      facts: [f1]
+    - text: Les cantons sans compensation des charges ou avec une compensation partielle doivent introduire une compensation intégrale dans les deux ans suivant l'entrée en vigueur.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la révision devrait entraîner une redistribution supplémentaire des charges d'environ 108 millions de francs par an.
+      facts: [f3]
+    - text: Après l'introduction complète dans tous les cantons, la redistribution totale est estimée à 419 millions de francs par an.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut une nouvelle règle pour les allocations familiales.
+      facts: [f1]
+    - text: Tous les employeurs et indépendants doivent les payer à parts égales.
+      facts: [f1]
+    - text: Certains cantons doivent appliquer cela d'ici deux ans.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, environ 108 millions de francs seront redistribués par an.
+      facts: [f3]
+    - text: Plus tard, la redistribution totale sera estimée à 419 millions de francs par an.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole che tutti i datori di lavoro e i lavoratori indipendenti finanzino gli assegni familiari in parti uguali.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole che tutti i datori di lavoro e i lavoratori indipendenti finanzino gli assegni familiari in parti uguali.
+      facts: [f1]
+    - text: I Cantoni senza perequazione degli oneri o con una perequazione parziale devono introdurre una perequazione completa entro due anni dall'entrata in vigore.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, la revisione dovrebbe generare una ridistribuzione supplementare degli oneri di circa 108 milioni di franchi all'anno.
+      facts: [f3]
+    - text: Dopo l'introduzione completa in tutti i Cantoni, la ridistribuzione complessiva è stimata a 419 milioni di franchi all'anno.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole una nuova regola per gli assegni familiari.
+      facts: [f1]
+    - text: Tutti i datori di lavoro e i lavoratori indipendenti devono pagare in parti uguali.
+      facts: [f1]
+    - text: Alcuni Cantoni devono attuare ciò entro due anni.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, ogni anno verranno ridistribuiti circa 108 milioni di franchi.
+      facts: [f3]
+    - text: In seguito, la ridistribuzione totale sarà stimata a 419 milioni di franchi all'anno.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Familienzulagen sollen durch alle Arbeitgeber und Selbstständigerwerbenden zu gleichen Teilen finanziert werden.
+  quote: Die Familienzulagen sollen von allen Arbeitgebern und Selbstständigerwerbenden zu gleichen Teilen finanziert werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat verpflichtet Kantone ohne oder mit teilweisem Lastenausgleich, innerhalb von zwei Jahren nach Inkrafttreten einen vollen Lastenausgleich einzuführen.
+  quote: Das geänderte Familienzulagengesetz verpflichtet diejenigen Kantone, die keinen oder nur einen teilweisen Lastenausgleich kennen, innerhalb von zwei Jahren nach Inkrafttreten einen vollen Lastenausgleich für die Finanzierung der Familienzulagen für Arbeitnehmende und Selbstständigerwerbende einzuführen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ist durch die Revision eine zusätzliche jährliche Umverteilung der Lasten von etwa 108 Millionen Franken zu erwarten.
+  quote: Durch die Gesetzesrevision ist schweizweit mit einer zusätzlichen Umverteilung der Lasten zwischen den FAK in der Grössenordnung von rund 108 Millionen Franken pro Jahr zu rechnen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Nach der vollständigen Einführung in allen Kantonen wird die gesamte Umverteilung auf 419 Millionen Franken pro Jahr geschätzt.
+  quote: Nach Einführung eines vollen Lastenausgleichs in allen Kantonen wird die Umverteilung auf insgesamt 419 Millionen Franken pro Jahr geschätzt, bei gesamthaft ausgerichteten Leistungen von rund 6 Milliarden Franken.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: eaaa714d072a
+    kindHashes:
+      teaser: df89b638e222
+      summary: bdb9283b1c13
+      summaryEasy: 6f54868eee59
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 8682
+      outputTokens: 2122
+      seconds: 18.7
+      calls: 4
+      chf: 0.011575
+      structuredOutput: json_schema
+    notes:
+    - check: ai_unclear
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Certains cantons»: Der deutsche Satz sagt ''Einige Kantone müssen'', was ''müssen'' bedeutet. Die Übersetzung sagt ''doivent'', was ebenfalls ''müssen'' bedeutet. Beide sind gleich. Warte, ich prüfe nochmals: Der deutsche Satz sagt ''müssen'', die französische Übersetzung sagt ''doivent'' – beides bedeutet Zwang. Aber ''Certains'' und ''Einige'' sind gleich. Tatsächlich ist dies ok.'
+      kind: subject
+      originalCheck: ai_contradiction
+      shortDetail: '«Certains cantons»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«i lavoratori indipendenti»: Der deutsche Satz sagt «Selbstständige», nicht «lavoratori indipendenti» (unabhängige Arbeitnehmer). «Selbstständige» sind nicht dasselbe wie «lavoratori indipendenti».'
+      kind: actor
+    dismissed:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Alcuni Cantoni»: Der deutsche Satz sagt «Einige Kantone müssen», die Übersetzung sagt «Alcuni Cantoni devono» – aber im Deutschen steht «müssen dies umsetzen» implizit für die Einführung des vollständigen Lastenausgleichs, während «Alcuni» im Italienischen «einige» bedeutet. Der deutsche Satz sagt jedoch nicht explizit, welche Kantone, sondern «Einige Kantone» als Subjekt. Korrektur: Beide sagen «einige Kantone». Kein Befund. Warte: Der deutsche Satz ist «Einige Kantone müssen dies innerhalb von zwei Jahren umsetzen» – «dies» bezieht sich auf die vollständige Einführung. Die Übersetzung sagt «Alcuni Cantoni devono attuare ciò entro due anni» – «ciò» entspricht «dies». Kein Befund.'
+      kind: actor
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:40+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:872445898f166d66
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230050
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8928
+    outputTokens: 1492
+    seconds: 20.1
+    calls: 4
+    chf: 0.002382
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

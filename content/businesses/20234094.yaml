@@ -1,0 +1,295 @@
+# KI-Texte zu Geschäft 23.4094, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234094
+number: '23.4094'
+title:
+  de: Inländisches Arbeitskräftepotenzial ausschöpfen. Die Rolle der Teilzeitarbeit
+  fr: Temps partiel et exploitation du potentiel de la main-d'oeuvre résidant en Suisse
+  it: Lavoro a tempo parziale e sfruttamento del potenziale di forza lavoro nazionale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Auswirkungen von Teilzeitpensen auf das Arbeitskräftepotenzial.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Auswirkungen der Zunahme von Teilzeitpensen auf das inländische Arbeitskräftepotenzial.
+      facts: [f1]
+    - text: Dabei sollen Massnahmen zur Förderung höherer Arbeitspensen für Personen ohne familiäre Versorgungs- oder Unterstützungsaufgaben geprüft werden.
+      facts: [f2]
+    - text: Laut Begründung führt Teilzeitarbeit bei Personen ohne familiäre Aufgaben zu geringeren Steuereinnahmen und Mindereinnahmen bei den Sozialversicherungen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht.
+      facts: [f1]
+    - text: Es geht um die Auswirkungen von Teilzeitarbeit auf das Arbeitskräftepotenzial.
+      facts: [f1]
+    - text: Der Bericht soll Massnahmen prüfen.
+      facts: [f2]
+    - text: Es geht um höhere Arbeitspensen für Personen ohne familiäre Aufgaben.
+      facts: [f2]
+    - text: Laut Begründung sinken dadurch die Einnahmen bei Steuern und Sozialversicherungen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur les effets du temps partiel sur le potentiel de la main-d'œuvre.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les effets de l’augmentation du temps partiel sur le potentiel de la main-d’œuvre résidant en Suisse.
+      facts: [f1]
+    - text: Des mesures visant à favoriser un taux d’activité plus élevé pour les personnes n’ayant pas de tâches d’assistance ou de soutien au sein de leur famille doivent être examinées.
+      facts: [f2]
+    - text: Selon le développement, le travail à temps partiel chez les personnes sans tâches familiales entraîne une diminution des recettes fiscales et des recettes des assurances sociales.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit des effets du temps partiel sur le potentiel de la main-d'œuvre.
+      facts: [f1]
+    - text: Le rapport doit examiner des mesures.
+      facts: [f2]
+    - text: Il s'agit d'un taux d'activité plus élevé pour les personnes sans tâches familiales.
+      facts: [f2]
+    - text: Selon le développement, les recettes des impôts et des assurances sociales baissent.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sugli effetti del lavoro a tempo parziale sul potenziale di forza lavoro.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sugli effetti della tendenza all'aumento del lavoro a tempo parziale sul potenziale di forza lavoro nazionale.
+      facts: [f1]
+    - text: In tale contesto devono essere esaminate misure per favorire un grado di occupazione più elevato per le persone che non assolvono a compiti di assistenza o sostegno ai loro familiari.
+      facts: [f2]
+    - text: Secondo la motivazione, il lavoro a tempo parziale per le persone senza compiti familiari comporta minori entrate fiscali e minori entrate per le assicurazioni sociali.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale un rapporto.
+      facts: [f1]
+    - text: Riguarda gli effetti del lavoro a tempo parziale sul potenziale di forza lavoro.
+      facts: [f1]
+    - text: Il rapporto deve esaminare delle misure.
+      facts: [f2]
+    - text: Si tratta di gradi di occupazione più elevati per chi non ha compiti familiari.
+      facts: [f2]
+    - text: Secondo la motivazione, così diminuiscono le entrate di tasse e assicurazioni sociali.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht die Auswirkungen der Zunahme von Teilzeitpensen auf das inländische Arbeitskräftepotenzial analysieren.
+  quote: Der Bundesrat wird gebeten, in einem Bericht aufzuzeigen, welche Auswirkungen die Entwicklung zu mehr Teilzeitpensen auf die Ausschöpfung des inländischen Arbeitskräftepotenzials hat
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es sollen Massnahmen zur Förderung höherer Arbeitspensen für Personen ohne familiäre Versorgungs- oder Unterstützungsaufgaben geprüft werden.
+  quote: mit welchen Massnahmen höhere Arbeitspensen bei Personen ohne familiäre Versorgungs- bzw. Unterstützungsaufgaben gefördert werden können
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Teilzeitarbeit bei Personen ohne familiäre Aufgaben zu geringeren Steuereinnahmen und Mindereinnahmen bei den Sozialversicherungen führt.
+  quote: Diese "freiwillige" Teilzeitarbeit führt zu einer Verringerung des Arbeitsvolumens, zu Ausfällen bei den direkten Steuern, zu Mindereinnahmen bei den über Lohnbeiträge finanzierten Sozialversicherungen
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung regt an, eine Korrelation zwischen freiwilliger Teilzeitarbeit, dem Bildungsniveau und dem erzielbaren Vollzeiteinkommen zu untersuchen.
+  quote: Interessant ist auch die Beantwortung der Frage, ob zwischen "freiwilliger" Teilzeitarbeit und der Höhe des erzielbaren Einkommens für ein Vollzeitpensum sowie dem Bildungsniveau eine Korrelation besteht
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Der Bundesrat beantragt die Annahme des Postulates.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 132b3a0f0037
+    kindHashes:
+      teaser: 5f316aab6dc8
+      summary: b470df957d2f
+      summaryEasy: 6847245ca514
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6921
+      outputTokens: 1607
+      seconds: 15.3
+      calls: 3
+      chf: 0.008974
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«du temps partiel»: Der deutsche Satz sagt «Teilzeitarbeit», die Übersetzung sagt «temps partiel» (Teilzeitpensen). Der deutsche Satz enthält nicht «Pensen», sondern allgemein «Arbeit».'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Le rapport»: Der deutsche Satz sagt, der Bericht soll Massnahmen prüfen, ohne dass klar ist, welcher Bericht gemeint ist. Die Übersetzung fügt «Le rapport» als bestimmten Artikel hinzu, was eine spezifische Referenz behauptet, die im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«baissent»: Der deutsche Satz sagt «sinken dadurch», die Übersetzung sagt «baissent» ohne «dadurch». Die Übersetzung behauptet eine allgemeine Tatsache, während der deutsche Satz eine kausale Verknüpfung zu Teilzeitarbeit herstellt. Die Übersetzung lässt das kausale Element aus, was eine andere Tatsachebehauptung ergibt.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«non assolvono a compiti di assistenza o sostegno ai loro familiari»: Der deutsche Satz spricht von Personen ''ohne familiäre Versorgungs- oder Unterstützungsaufgaben'', die Übersetzung sagt ''non assolvono'' (nicht ausführen), was eine Verneinung hinzufügt und das Gegenteil meint.'
+      kind: negation
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:20+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d27e156ce3907d89
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234094
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8628
+    outputTokens: 1508
+    seconds: 27.3
+    calls: 4
+    chf: 0.002329
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

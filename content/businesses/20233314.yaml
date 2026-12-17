@@ -1,0 +1,246 @@
+# KI-Texte zu Geschäft 23.3314, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233314
+number: '23.3314'
+title:
+  de: Schuldenerlass für die Ukraine
+  fr: Annuler la dette ukrainienne
+  it: Condono del debito per l'Ucraina
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Evaluation über einen möglichen Schuldenerlass zugunsten der Ukraine.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat eine Evaluation über einen möglichen Schuldenerlass zugunsten der Ukraine.
+      facts: [f1]
+    - text: Die Evaluation soll aufzeigen, wie sich die Schweiz strategisch und politisch in internationalen Gremien dafür einsetzen kann.
+      facts: [f2]
+    - text: Laut Bundesrat hat die Ukraine gegenüber der Schweiz derzeit keine Schulden.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht über einen möglichen Schuldenerlass für die Ukraine.
+      facts: [f1]
+    - text: Der Bericht soll zeigen, wie die Schweiz sich in internationalen Gruppen dafür einsetzen kann.
+      facts: [f2]
+    - text: Laut Bundesrat hat die Ukraine zurzeit keine Schulden bei der Schweiz.
+      facts: [f4]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral d'évaluer la possibilité d'une remise de dette à l'Ukraine.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'évaluer la possibilité d'une remise de dette à l'Ukraine.
+      facts: [f1]
+    - text: L'évaluation doit montrer comment la Suisse peut s'engager stratégiquement et politiquement au sein des instances internationales.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, l'Ukraine n'a actuellement pas de dette envers la Suisse.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur une possible remise de dette pour l'Ukraine.
+      facts: [f1]
+    - text: Le rapport doit montrer comment la Suisse peut s'engager dans des groupes internationaux.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, l'Ukraine n'a pas de dettes envers la Suisse.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale una valutazione su un eventuale condono del debito a favore dell'Ucraina.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale una valutazione su un eventuale condono del debito a favore dell'Ucraina.
+      facts: [f1]
+    - text: La valutazione deve mostrare come la Svizzera possa impegnarsi strategicamente e politicamente in seno agli organismi internazionali.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, l'Ucraina non ha attualmente debiti nei confronti della Svizzera.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto su un eventuale condono del debito per l'Ucraina.
+      facts: [f1]
+    - text: Il rapporto deve mostrare come la Svizzera possa impegnarsi in gruppi internazionali.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, l'Ucraina non ha debiti con la Svizzera.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine Evaluation über einen möglichen Schuldenerlass zugunsten der Ukraine verfassen.
+  quote: Der Bundesrat wird beauftragt, eine Evaluation über einen möglichen Schuldenerlass zugunsten der Ukraine zu verfassen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Evaluation soll aufzeigen, wie sich die Schweiz strategisch und politisch in internationalen Gremien für einen Schuldenerlass einsetzen kann.
+  quote: lm Bericht legt er dar, wie die Schweiz sich in den zuständigen internationalen Gremien strategisch und politisch für einen Schuldenerlass zugunsten der Ukraine einsetzen kann.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Ukraine aufgrund von Kriegsausgaben eine steigende Staatsverschuldung aufweist.
+  quote: Hinzu kommt, dass die Ukraine sich aufgrund der exorbitanten Kriegsausgaben laufend weiter verschuldet. Zwangsläufig steigt auch die Staatsverschuldung weiter.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat hat die Ukraine gegenüber der Schweiz derzeit keine Schulden.
+  quote: Die Ukraine hat gegenüber der Schweiz zurzeit keine Schulden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass die Gruppe der bilateralen Ukrainegläubiger des Pariser Klubs ein Schuldenmoratorium bis 2027 beschlossen hat.
+  quote: Als Teil des flankierenden Pakets für das IWF-Programm hat die sogenannte Gruppe der bilateralen Ukrainegläubiger des Pariser Klubs am 24. März 2023 entsprechend ein Schuldenmoratorium bis 2027 beschlossen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: eca630e59026
+    kindHashes:
+      teaser: b3dcaa64e38f
+      summary: c2bb80c4b218
+      summaryEasy: 3d4001f89115
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5835
+      outputTokens: 1595
+      seconds: 16.7
+      calls: 3
+      chf: 0.008286
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«au sein des instances internationales»: Der deutsche Satz sagt «in internationalen Gremien dafür», nicht «au sein des instances internationales». Die Übersetzung lässt «dafür» weg, was die strategische Einsetzung für den Schuldenerlass meint.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«dans des groupes internationaux»: Der deutsche Satz sagt «in internationalen Gruppen dafür», nicht «dans des groupes internationaux». Die Übersetzung lässt «dafür» weg, was die Einsetzung für den Schuldenerlass meint.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«in seno agli organismi internazionali»: Der deutsche Satz sagt «in internationalen Gremien», nicht «in internationalen Organisationen». «Gremien» und «Organismen» sind nicht identisch.'
+      kind: addition
+    - check: ai_unclear
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«rapporto»: Der deutsche Satz verlangt einen «Bericht», die Übersetzung sagt «rapporto»/Bericht. «Evaluation» und «Bericht» sind verschiedene Begriffe. Der deutsche Originalsatz in summary.1 und teaser.1 sagt «Evaluation», der summaryEasy-Satz sagt «Bericht» – das ist ein beabsichtigter Unterschied im Deutschen, der im Italienischen verloren geht. Warte: Der deutsche Satz für summaryEasy.1 lautet tatsächlich «Bericht», nicht «Evaluation». Also ist «rapporto» korrekt. Korrektur: ok.'
+      kind: wording
+      originalCheck: ai_contradiction
+      shortDetail: '«rapporto»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«in gruppi internazionali»: Der deutsche Satz sagt «in internationalen Gruppen dafür einsetzen kann», die Übersetzung lässt «dafür» («per questo») weg. Die Richtung des Engagements fehlt.'
+      kind: omission
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:54+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b5936f4fc1c0c6f3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233314
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9374
+    outputTokens: 1328
+    seconds: 20.4
+    calls: 4
+    chf: 0.002406
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

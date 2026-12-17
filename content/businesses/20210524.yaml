@@ -1,0 +1,324 @@
+# KI-Texte zu Geschäft 21.524, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20210524
+number: '21.524'
+title:
+  de: Verbot der öffentlichen Verwendung von extremistischen, gewaltverherrlichenden und rassistischen Symbolen
+  fr: Interdiction d'utiliser en public des symboles extrémistes, racistes ou faisant l'apologie de la violence
+  it: Divieto dell'utilizzo pubblico di simboli che esaltano i movimenti estremisti istigando alla violenza e alla discriminazione razziale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt ein Verbot der öffentlichen Verwendung von extremistischen Symbolen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt die Anpassung gesetzlicher Grundlagen, um die öffentliche Verwendung von Propagandamitteln des Nationalsozialismus oder bestimmter Vereinigungen unter Strafe zu stellen.
+      facts: [f1]
+    - text: Das Verbot soll sich insbesondere gegen der Allgemeinheit gut bekannte Symbole wie das Hakenkreuz richten.
+      facts: [f2]
+    - text: Laut Begründung bestraft die Schweiz die öffentliche Verwendung von Hakenkreuzen, dem Hitlergruss und Ku-Klux-Klan-Symbolik nicht.
+      facts: [f3]
+    - text: Die Kommission spricht sich für eine zügige Umsetzung eines Verbots nationalsozialistischer Symbole aus.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Gesetze ändern.
+      facts: [f1]
+    - text: Die öffentliche Nutzung von Propagandamitteln des Nationalsozialismus soll bestraft werden.
+      facts: [f1]
+    - text: Das gilt besonders für bekannte Zeichen wie das Hakenkreuz.
+      facts: [f2]
+    - text: Laut Begründung bestraft die Schweiz solche Zeichen heute nicht.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande l'interdiction de l'utilisation publique de symboles extrémistes.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande l'adaptation des bases légales afin de pénaliser l'utilisation publique de moyens de propagande du national-socialisme ou de certaines organisations.
+      facts: [f1]
+    - text: L'interdiction doit viser notamment des symboles connus de tous, comme la croix gammée.
+      facts: [f2]
+    - text: Selon le développement, la Suisse ne punit pas l'utilisation publique de croix gammées, du salut hitlérien et de la symbolique du Ku Klux Klan.
+      facts: [f3]
+    - text: La commission se prononce en faveur d'une mise en œuvre rapide de l'interdiction des symboles nazis.
+      facts: [f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut changer les lois.
+      facts: [f1]
+    - text: L'usage public de propagande national-socialiste doit être puni.
+      facts: [f1]
+    - text: Cela concerne surtout des signes connus comme la croix gammée.
+      facts: [f2]
+    - text: Selon le développement, la Suisse ne punit pas ces signes aujourd'hui.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede il divieto dell'utilizzo pubblico di simboli estremisti.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede la modifica delle basi legali affinché l'utilizzo pubblico di mezzi di propaganda del nazionalsocialismo o di determinate associazioni sia punito.
+      facts: [f1]
+    - text: Il divieto deve rivolgersi in particolare a simboli ben noti al pubblico come la croce uncinata.
+      facts: [f2]
+    - text: Secondo la motivazione, la Svizzera non punisce l'utilizzo pubblico di croci uncinate, del saluto nazista e di simboli del Ku-Klux-Klan.
+      facts: [f3]
+    - text: La Commissione si esprime a favore di una rapida attuazione di un divieto di simboli nazionalsocialisti.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare le leggi.
+      facts: [f1]
+    - text: L'uso pubblico di propaganda nazionalsocialista deve essere punito.
+      facts: [f1]
+    - text: Questo vale soprattutto per segni noti come la croce uncinata.
+      facts: [f2]
+    - text: Secondo la motivazione, la Svizzera oggi non punisce tali segni.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Vorlage fordert die Anpassung gesetzlicher Grundlagen, um die öffentliche Verwendung von Propagandamitteln des Nationalsozialismus oder bestimmter Vereinigungen unter Strafe zu stellen.
+  quote: Es sollen die gesetzlichen Grundlagen angepasst werden, um die öffentliche Verwendung von Propagandamitteln, insbesondere des Nationalsozialismus oder einer Vereinigung, die auf die systematische Herabsetzung oder Verleumdung von Angehörigen einer Rasse, Ethnie oder Religion gerichtet ist, unter Strafe zu stellen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das Verbot soll sich insbesondere gegen Symbole richten, die der Allgemeinheit bekannt sind, wie beispielsweise das Hakenkreuz.
+  quote: Das Verbot richtet sich gegen der Allgemeinheit gut bekannten Symbole wie etwa das Hakenkreuz.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Schweiz im Gegensatz zu vielen anderen Ländern die öffentliche Verwendung von Hakenkreuzen, dem Hitlergruss und Ku-Klux-Klan-Symbolik nicht bestraft.
+  quote: Die Schweiz bestraft als eines von wenigen Ländern die öffentliche Verwendung von Hakenkreuzen, Hitlergruss und Ku-Klux-Klan-Symbolik nicht.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung wird die öffentliche Zurschaustellung bekannter nationalsozialistischer Symbole als Werbung für eine demokratiefeindliche Ideologie gewertet.
+  quote: Mit der öffentlichen Zurschaustellung bekannter nationalsozialistischer Symbole wie dem Hakenkreuz, um die eigene rechtsextreme Gesinnung zu präsentieren, wird unweigerlich auch für diese demokratiefeindliche Ideologie geworben.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für Rechtsfragen des Nationalrates spricht sich für eine zügige Umsetzung eines Verbots nationalsozialistischer Symbole aus.
+  quote: Die Kommission spricht sich für eine zügige Umsetzung eines Verbots der Verwendung von nationalsozialistischen Symbolen aus.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 40.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 3dec195299cc
+    kindHashes:
+      teaser: 7faf62e5d08a
+      summary: 97cde632ca67
+      summaryEasy: b7bb8b469b80
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 13767
+      outputTokens: 2865
+      seconds: 20.7
+      calls: 6
+      chf: 0.016855
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«nazis»: Der deutsche Satz spricht von ''nationalsozialistischer Symbolik'', die Übersetzung fügt explizit ''nazis'' hinzu, was eine zusätzliche Tatsachenbehauptung ist.'
+      kind: addition
+    dismissed:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«La Commissione»: Der deutsche Satz nennt keine Kommission, sondern spricht allgemein von der Kommission. Die Übersetzung gibt keine spezifische Kommission an, aber der deutsche Satz sagt nur ''Die Kommission'' ohne weitere Spezifikation. Warte – der deutsche Satz lautet ''Die Kommission'', was einer bestimmten Kommission entsprechen könnte. Tatsächlich: Der deutsche Satz hat ''Die Kommission'', die Übersetzung hat ''La Commissione''. Das ist gleichwertig. Aber: Der deutsche Originalsatz im Kontext könnte eine bestimmte Kommission meinen. Nein, der deutsche Satz steht so isoliert. Korrektur: Der deutsche Satz lautet ''Die Kommission spricht sich für eine zügige Umsetzung eines Verbots nationalsozialistischer Symbole aus.'' Die Übersetzung sagt ''La Commissione si esprime a favore di una rapida attuazione di un divieto di simboli nazionalsocialisti.'' Das ist inhaltlich gleich. Aber: ''nazionalsocialisti'' statt ''nazionalsozialistischer'' – das ist nur Stil. Ok, kein Befund. Nein, warte: Der deutsche Satz in den amtlichen Angaben steht nicht so. Ich muss nur den gegebenen deutschen Satz prüfen. Der gegebene deutsche Satz ist: ''Die Kommission spricht sich für eine zügige Umsetzung eines Verbots nationalsozialistischer Symbole aus.'' Die Übersetzung sagt dasselbe. verdict: ok.'
+      kind: actor
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «verdict: ok»'
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:17+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:1b56e78f0354579e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20210524
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18035
+    outputTokens: 1763
+    seconds: 24.1
+    calls: 7
+    chf: 0.004312
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«der Allgemeinheit bekannte Symbole»: Der Satz sagt «der Allgemeinheit bekannte Symbole», das Zitat sagt «der Allgemeinheit gut bekannten Symbole». Das «gut» fehlt, was eine Abschwächung darstellt.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«des Nationalrates (RK-N)»: Der Satz ergänzt «des Nationalrates (RK-N)», das Zitat aus der Ausgangslage nennt nur «Die Kommission». Die Zuschreibung zur RK-N ist eine neue Tatsache, die nicht im Zitat steht.'
+    previous:
+      de.summary.2: Das Verbot soll sich insbesondere gegen der Allgemeinheit bekannte Symbole wie das Hakenkreuz richten.
+      de.summary.4: Die Kommission für Rechtsfragen des Nationalrates (RK-N) spricht sich für eine zügige Umsetzung eines Verbots nationalsozialistischer Symbole aus.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summary.4, it.summary.2, it.summary.4]

@@ -1,0 +1,284 @@
+# KI-Texte zu Geschäft 23.3340, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233340
+number: '23.3340'
+title:
+  de: Wissenschaftliche Studie zu allfällig übersetzten Mieten
+  fr: Faire réaliser une étude scientifique sur les loyers excessifs
+  it: Commissionare uno studio scientifico sulle pigioni eccessive
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine wissenschaftliche Studie über das Ausmass und die Auswirkungen übersetzter Mieten.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, eine wissenschaftliche Studie über das Ausmass und die volkswirtschaftlichen Auswirkungen übersetzter Mieten in Auftrag zu geben.
+      facts: [f1]
+    - text: Laut Bundesrat gelten Mietzinse in der Regel als missbräuchlich, wenn damit ein übersetzter Ertrag erzielt wird.
+      facts: [f3]
+    - text: Der Bundesrat erachtet eine solche Studie nicht als zielführend, da die Berechnung des Ertrags laut bundesgerichtlicher Rechtsprechung individuell für das einzelne Mietobjekt erfolgen muss.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion verlangt eine wissenschaftliche Studie über übersetzte Mieten.
+      facts: [f1]
+    - text: Die Studie soll das Ausmass und die Auswirkungen zeigen.
+      facts: [f1]
+    - text: Der Bundesrat sagt, dass Mietzinse oft missbräuchlich sind, wenn sie einen übersetzten Ertrag bringen.
+      facts: [f3]
+    - text: Er hält eine Studie nicht für sinnvoll.
+      facts: [f5]
+    - text: Der Grund ist, dass die Berechnung für jedes Mietobjekt einzeln erfolgen muss.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande une étude scientifique sur l'ampleur et les effets des loyers excessifs.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de faire réaliser une étude scientifique sur l'ampleur et les conséquences économiques des loyers excessifs.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, les loyers sont en règle générale considérés comme abusifs lorsqu'ils permettent d'obtenir un rendement excessif.
+      facts: [f3]
+    - text: Le Conseil fédéral considère qu'une telle étude ne serait pas judicieuse, car le calcul du rendement doit être effectué individuellement pour chaque objet loué selon la jurisprudence du Tribunal fédéral.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande une étude scientifique sur les loyers excessifs.
+      facts: [f1]
+    - text: L'étude doit montrer l'ampleur et les effets.
+      facts: [f1]
+    - text: Le Conseil fédéral dit que les loyers sont souvent abusifs s'ils donnent un rendement excessif.
+      facts: [f3]
+    - text: Il ne juge pas une étude utile.
+      facts: [f5]
+    - text: Le calcul doit être fait pour chaque objet loué.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede uno studio scientifico sull'entità e sulle conseguenze delle pigioni eccessive.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di commissionare uno studio scientifico sull'entità e sulle ripercussioni economiche delle pigioni eccessive.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, le pigioni sono in genere considerate abusive quando con esse si ottiene un reddito sproporzionato.
+      facts: [f3]
+    - text: Il Consiglio federale non ritiene che uno studio di questo tipo sia opportuno, poiché il calcolo del reddito deve essere effettuato per il singolo immobile locato secondo la giurisprudenza del Tribunale federale.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede uno studio scientifico sulle pigioni eccessive.
+      facts: [f1]
+    - text: Lo studio deve mostrare l'entità e le conseguenze.
+      facts: [f1]
+    - text: Il Consiglio federale dice che le pigioni sono spesso abusive se portano un reddito sproporzionato.
+      facts: [f3]
+    - text: Non ritiene che uno studio sia sensato.
+      facts: [f5]
+    - text: Il motivo è che il calcolo deve essere fatto per ogni singolo immobile.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine wissenschaftliche Studie über das Ausmass und die volkswirtschaftlichen Auswirkungen übersetzter Mieten in Auftrag zu geben.
+  quote: Der Bundesrat wird beauftragt, umgehend eine wissenschaftliche Studie in Auftrag zu geben, die das Ausmass der übersetzten Mieten aufzeigt und die volkswirtschaftlichen Auswirkungen beleuchtet
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass effektive Renditen oft deutlich über den maximal erlaubten Werten liegen und Mietpreise laut Studien massiv zu hoch seien.
+  quote: In Realität betragen die effektiven Renditen aber nicht die maximal erlaubten, sondern oft werden betriebswirtschaftliche Renditen in zweistelliger Höhe erzielt.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat gelten Mietzinse in der Regel als missbräuchlich, wenn damit ein übersetzter Ertrag erzielt wird.
+  quote: Mietzinse gelten in der Regel als missbräuchlich, wenn damit ein übersetzter Ertrag erzielt wird.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hält fest, dass die Berechnung des Ertrags nach bundesgerichtlicher Rechtsprechung individuell für das einzelne Mietobjekt erfolgen muss.
+  quote: Diese Berechnung ist nach bundesgerichtlicher Rechtsprechung individuell, d.h. bezogen auf das einzelne Mietobjekt, vorzunehmen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet eine solche Studie nicht als zielführend, da aggregierte Daten an die Grenzen der gesetzlich geforderten Einzelfallbetrachtung stossen.
+  quote: Ein Studienansatz mit aggregierten Daten stösst hingegen an die Grenzen der Einzelfallbetrachtung, welche das Bundesgericht vorgibt. Aus diesen Gründen erachtet der Bundesrat eine derartige Studie nicht als zielführend.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: sinnvoll
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: judicieu
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: sensat
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: d1ef20aa5f90
+    kindHashes:
+      teaser: 93a74ce6fd85
+      summary: 520758a03268
+      summaryEasy: 14c4918a46e9
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6736
+      outputTokens: 2093
+      seconds: 13.0
+      calls: 3
+      chf: 0.010321
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«souvent»: Der deutsche Satz sagt «in der Regel» (regelmässig, normalerweise), die Übersetzung sagt «souvent» (oft). Das ist ein Bedeutungsunterschied: «in der Regel» bedeutet typischerweise/standardmässig, «souvent» bedeutet häufig aber nicht notwendigerweise als Regel.'
+      kind: wording
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Le calcul doit être fait»: Der deutsche Satz gibt als Grund an, dass die Berechnung einzeln erfolgen muss. Die Übersetzung lässt den Grund «Der Grund ist, dass» weg und stellt es als eigenständige Feststellung dar, nicht als Begründung für die vorherige Aussage.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«sproporzionato»: Der deutsche Satz sagt «übersetzter Ertrag», nicht «sproporzionato» (unverhältnismässig/disproportioniert). «Übersetzt» ist ein fester Rechtsbegriff für Mietzinse, die über dem Referenzzinssatz liegen, nicht ein allgemeines Unverhältnismässigkeitsmerkmal.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«spesso»: Der deutsche Satz sagt «in der Regel» (in generale/regelmässig), nicht «spesso» (oft/häufig). «In der Regel» bedeutet eine Regel mit Ausnahmen, «spesso» bedeutet hohe Häufigkeit ohne normativen Charakter.'
+      kind: wording
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«car le calcul du rendement doit être effectué individuellement»: Der deutsche Satz nennt als Grund nur die individuelle Berechnung des Ertrags. Die Übersetzung fügt hinzu, dass dies der Grund für die Nicht-Zielführendheit der Studie ist, was im Deutschen als «da» bereits logisch impliziert ist, aber «car» macht dies expliziter. Jedoch: Die eigentliche Abweichung ist, dass der deutsche Satz «laut bundesgerichtlicher Rechtsprechung» enthält, was in der Übersetzung fehlt – aber das wäre «omission». Tatsächlich ist die Übersetzung «selon la jurisprudence du Tribunal fédéral» vorhanden. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:56+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0a7c3b0ce52fecb4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233340
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10505
+    outputTokens: 1624
+    seconds: 22.3
+    calls: 4
+    chf: 0.002751
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

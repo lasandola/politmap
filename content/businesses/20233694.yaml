@@ -1,0 +1,299 @@
+# KI-Texte zu Geschäft 23.3694, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233694
+number: '23.3694'
+title:
+  de: Obligatorische Sprachförderung an Berufsschulen
+  fr: Enseignement obligatoire des langues dans les écoles professionnelles
+  it: Promozione linguistica obbligatoria nelle scuole professionali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die verbindliche Integration von Sprachen in alle Berufslehrpläne.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht darüber, wie die verbindliche Integration einer Fremd- oder Landessprache in alle Berufslehrpläne erfolgen kann.
+      facts: [f1]
+    - text: Laut Begründung fehlt der Sprachunterricht in vielen gewerblichen und technischen Berufen, was den Zugang zur Berufsmaturitätsschule erschweren kann.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um eine Pflicht für Sprachen in allen Berufslehrplänen.
+      facts: [f1]
+    - text: Lernende sollen ihr Sprachniveau der Sekundarstufe I behalten.
+      facts: [f2]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur l'intégration obligatoire des langues dans tous les plans de formation.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'établir un rapport sur la manière dont l'intégration obligatoire d'une langue étrangère ou d'une deuxième langue nationale peut être réalisée dans tous les plans de formation.
+      facts: [f1]
+    - text: Selon le développement, l'enseignement des langues fait défaut dans nombre de professions industrielles et techniques, ce qui peut rendre l'accès à une école de maturité professionnelle plus difficile.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit d'une obligation pour les langues dans tous les plans de formation.
+      facts: [f1]
+    - text: Les apprentis doivent garder leur niveau de langue du degré secondaire I.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sull'integrazione obbligatoria delle lingue in tutti i piani di formazione.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto su come possa avvenire l'integrazione obbligatoria di una lingua straniera o di una seconda lingua nazionale in tutti i piani di formazione.
+      facts: [f1]
+    - text: Secondo la motivazione, l'insegnamento linguistico manca in molte professioni tecniche e artigianali, il che può rendere più difficile l'accesso alla maturità professionale.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda l'obbligo di lingue in tutti i piani di formazione.
+      facts: [f1]
+    - text: Gli apprendisti devono mantenere il livello linguistico del secondario I.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht darüber erstellen, wie die verbindliche Integration einer Fremd- oder Landessprache in alle Berufslehrpläne erfolgen kann.
+  quote: Der Bundesrat wird beauftragt einen Bericht zu erstellen, wie die Förderung einer Fremdsprache, bzw. einer zusätzlichen Landessprache verbindlich in die Lehrpläne aller Berufe einbezogen werden kann
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel ist es, dass Lernende das Sprachniveau der Sekundarstufe I beibehalten und den Anschluss an weitere Ausbildungen wahren.
+  quote: so dass die Lernenden mindesten das Sprachniveau der Sekundarstufe I behalten und den Anschluss an weiterführende Ausbildungen nicht verlieren.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass in vielen gewerblichen und technischen Berufen der Unterricht einer Fremd- oder Landessprache vollständig fehlt.
+  quote: Die Lehrpläne vieler gewerblicher und technischer Berufe verzichten sogar vollständig auf den Unterricht einer Fremd- oder zusätzlichen Landessprache.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung erschwert das Fehlen der Sprachförderung den Zugang zur Berufsmaturitätsschule BM II.
+  quote: Doch den Berufslernenden wird der Anschluss an eine Berufsmaturitätsschule erschwert oder gar verunmöglicht, wenn die Sprachförderung wegfällt.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat entscheiden primär die Trägerschaften, ob und für welche Kompetenzen eine Fremdsprache integriert wird.
+  quote: Es obliegt primär den Trägerschaften zu entscheiden, ob und für welche Handlungskompetenzen eine Fremdsprache integriert werden soll
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass ein erneuter Bericht keinen Mehrwert bietet, da sich die Verbundpartner der Thematik bereits angenommen haben.
+  quote: Der Bundesrat ist der Ansicht, dass sich die Verbundpartner im Rahmen ihrer Zuständigkeiten der Thematik bereits umfassend angenommen haben und ein erneuter Bericht keinen Mehrwert bietet.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 2c1f01330c10
+    kindHashes:
+      teaser: 7dfd72af9a59
+      summary: 6da6c98daafa
+      summaryEasy: 6f15aa7b1704
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 8216
+      outputTokens: 1176
+      seconds: 7.7
+      calls: 4
+      chf: 0.008458
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung sagt «Selon le développement». Im Französischen ist «développement» die amtliche Bezeichnung für die Begründung eines Vorstosses, daher kein Befund.'
+      kind: actor
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:11+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:064e5ddba414bc89
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233694
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121103'
+    business: 20260032
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Bildung, Forschung und Innovation
+      abbreviation: SBFI
+    fr:
+      name: Secrétariat d'État à la formation, à la recherche et à l'innovation
+      abbreviation: SEFRI
+    it:
+      name: Segreteria di Stato per la formazione, la ricerca e l’innovazione
+      abbreviation: SEFRI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10550
+    outputTokens: 1567
+    seconds: 31.6
+    calls: 4
+    chf: 0.002737
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,368 @@
+# KI-Texte zu Geschäft 22.3562, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223562
+number: '22.3562'
+title:
+  de: KVG. Ein Pilotprojekt zur Übernahme der Kosten von medizinischen Leistungen, die in Nachbarländern erbracht werden
+  fr: LAMal. Un projet pilote visant à rembourser les prestations médicales fournies dans les pays voisins
+  it: LAMal. Un progetto pilota per la remunerazione delle prestazioni mediche fornite nei Paesi limitrofi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein Pilotprojekt zur Kostenübernahme von medizinischen Leistungen in Nachbarländern.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert ein Pilotprojekt zur Kostenübernahme von medizinischen Leistungen in Nachbarländern, wodurch das Territorialitätsprinzip aufgehoben würde.
+      facts: [f1]
+    - text: Laut Begründung seien bestimmte Leistungen, wie etwa Generika, in Nachbarländern deutlich günstiger.
+      facts: [f2]
+    - text: Das Eidgenössische Departement des Innern (EDI) besitzt keine gesetzliche Grundlage, um selbst Schritte zur Durchführung eines Pilotprojekts zu unternehmen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert ein Pilotprojekt.
+      facts: [f1]
+    - text: Dabei sollen Kosten für medizinische Leistungen in Nachbarländern übernommen werden.
+      facts: [f1]
+    - text: Laut Begründung sind manche Leistungen dort günstiger.
+      facts: [f2]
+    - text: Das Eidgenössische Departement des Innern hat keine gesetzliche Grundlage für ein eigenes Projekt.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande un projet pilote pour le remboursement de prestations médicales dans les pays voisins.
+      facts: [f1]
+    summary:
+    - text: La motion demande un projet pilote pour la prise en charge des coûts de prestations médicales dans les pays voisins, ce qui supprimerait le principe de territorialité.
+      facts: [f1]
+    - text: Selon le développement, certaines prestations, comme les génériques, seraient nettement moins chères dans les pays voisins.
+      facts: [f2]
+    - text: Le Département fédéral de l'intérieur (DFI) ne dispose d'aucune base légale pour entreprendre lui-même des démarches en vue de mettre en œuvre un projet pilote.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un projet pilote.
+      facts: [f1]
+    - text: Il s'agit de payer des prestations médicales dans les pays voisins.
+      facts: [f1]
+    - text: Selon le développement, certaines prestations y sont moins chères.
+      facts: [f2]
+    - text: Le Département fédéral de l'intérieur n'a pas de base légale pour un projet propre.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede un progetto pilota per l'assunzione dei costi di prestazioni mediche nei Paesi limitrofi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un progetto pilota per l'assunzione dei costi di prestazioni mediche nei Paesi limitrofi, con l'abrogazione del principio di territorialità.
+      facts: [f1]
+    - text: Secondo la motivazione, determinate prestazioni, come ad esempio i generici, sarebbero decisamente più economiche nei Paesi limitrofi.
+      facts: [f2]
+    - text: Il Dipartimento federale dell'interno (DFI) non possiede alcuna base legale per intraprendere autonomamente i passi necessari per attuare un progetto pilota.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un progetto pilota.
+      facts: [f1]
+    - text: Si vogliono coprire i costi di cure mediche nei Paesi vicini.
+      facts: [f1]
+    - text: Secondo la motivazione, alcune prestazioni costano meno lì.
+      facts: [f2]
+    - text: Il Dipartimento federale dell'interno non ha basi legali per un proprio progetto.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Umsetzung eines Pilotprojekts zur Kostenübernahme von medizinischen Leistungen in Nachbarländern, wodurch das Territorialitätsprinzip aufgehoben würde.
+  quote: Ziel des Pilotprojekts soll es sein, die Kosteneffizienz zu testen und zu bewerten, wenn die Kosten von medizinischen Leistungen in Nachbarländern übernommen werden und damit das Territorialitätsprinzip aufgehoben wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass bestimmte medizinische Leistungen, wie etwa Generika, in Nachbarländern deutlich günstiger seien.
+  quote: Es ist allgemein bekannt, dass bestimmte medizinische Leistungen in den Nachbarländern zu weitaus günstigeren Preisen erbracht werden, wofür es nicht unbedingt objektive Erklärungen gibt. Dies ist zum Beispiel im Bereich der Generika der Fall.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat sollen innovative Pilotprojekte zur Kosteneinsparung durch Kantone, Tarifpartner und Patientenorganisationen eingereicht werden.
+  quote: Das Ziel des Artikels über die Pilotprojekte ist es, den Kantonen, Tarifpartnern und Patientenorganisationen die Möglichkeit zu geben, ausserhalb des gesetzlichen Rahmens des KVG innovative Pilotprojekte durchzuführen, die zu Kosteneinsparungen führen.
+- id: f4
+  field: response
+  lang: de
+  statement: Gemäss Bundesrat muss die Finanzierung solcher Projekte durch die Bewilligungsinhabern sichergestellt werden, ohne Beteiligung des Bundes.
+  quote: Die Finanzierung des Projekts muss von den Bewilligungsinhabern sichergestellt werden. Vom Bund können keine Beteiligungen oder Subventionen erwartet werden
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass das EDI keine gesetzliche Grundlage besitzt, um selbst Schritte zur Durchführung eines Pilotprojekts zu unternehmen.
+  quote: Ein Gesuch zur Genehmigung eines Pilotprojekts kann auf freiwilliger Basis eingereicht werden. Das EDI hat deshalb keine gesetzliche Grundlage, selber Schritte zu unternehmen, um ein Pilotprojekt durchzuführen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: deutlich
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 35.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nettement
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: defc45848ed9
+    kindHashes:
+      teaser: 9cb0c701e358
+      summary: 8a1e632d1e71
+      summaryEasy: 4c8af0194ec1
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 22407
+      outputTokens: 3974
+      seconds: 25.8
+      calls: 10
+      chf: 0.025366
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«seraient»: Der deutsche Satz hat "seien" (Konjunktiv I als Wiedergabe einer Behauptung), die Übersetzung hat "seraient" (Konditional), was eine zusätzliche Vermutung oder Irrealität einführt, die im Deutschen nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:25+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:519320fb0ae036e3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223562
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 26509
+    outputTokens: 2698
+    seconds: 43.3
+    calls: 10
+    chf: 0.006381
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Das Eidgenössische Departement des Innern (EDI) besitze»: Das Zitat stammt aus der Stellungnahme des Bundesrats, nicht vom EDI selbst. Die Zuschreibung an das EDI als Aussagenden ist falsch.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Das Eidgenössische Departement des Innern sagt»: Das Zitat stammt aus der Stellungnahme des Bundesrats, nicht vom EDI selbst. Die Zuschreibung ''Das Eidgenössische Departement des Innern sagt'' ist falsch.'
+    previous:
+      de.summary.3: Das Eidgenössische Departement des Innern (EDI) besitze keine gesetzliche Grundlage, selbst Schritte zur Durchführung eines solchen Projekts zu unternehmen.
+      de.summaryEasy.4: Das Eidgenössische Departement des Innern sagt, es habe keine gesetzliche Grundlage dafür.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Die Motion fordert ein Pilotprojekt zur Kostenübernahme von medizinischen Leistungen in Nachbarländern, wodurch das Territorialitätsprinzip aufgehoben würde.
+      - Laut Begründung seien bestimmte Leistungen, wie etwa Generika, in Nachbarländern deutlich günstiger.
+      - Gemäss Bundesrat besitze das Eidgenössische Departement des Innern (EDI) keine gesetzliche Grundlage, selbst Schritte zur Durchführung eines solchen Projekts zu unternehmen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion fordert ein Pilotprojekt.
+      - Dabei sollen Kosten für medizinische Leistungen in Nachbarländern übernommen werden.
+      - Laut Begründung sind manche Leistungen dort günstiger.
+      - Gemäss Bundesrat hat das Eidgenössische Departement des Innern keine gesetzliche Grundlage dafür.
+      - Der Bundesrat will die Motion ablehnen.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8485
+        outputTokens: 856
+        seconds: 14.0
+        calls: 3
+        chf: 0.002039
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6836
+        outputTokens: 1162
+        seconds: 7.1
+        calls: 3
+        chf: 0.007588
+        structuredOutput: json_schema

@@ -1,0 +1,290 @@
+# KI-Texte zu Geschäft 23.4350, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234350
+number: '23.4350'
+title:
+  de: Schaffung eines Fonds für den Wiederaufbau der Ukraine
+  fr: Création d’un fonds pour la reconstruction de l’Ukraine
+  it: Istituzione di un fondo per la ricostruzione dell’Ucraina
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat einen Fonds für den Wiederaufbau der Ukraine einrichtet.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Schaffung eines Fonds für den Wiederaufbau der Ukraine, dessen Höhe sich an einem internationalen Vergleich orientieren soll.
+      facts: [f1, f3]
+    - text: Die gesetzlichen Grundlagen sollen so gestaltet werden, dass die Beträge ausserordentlich verbucht werden und das ordentliche Budget der Internationalen Zusammenarbeit nicht belasten.
+      facts: [f2]
+    - text: Laut Bundesrat sind die Voraussetzungen für eine ausserordentliche Finanzierung gemäss Finanzhaushaltsgesetz nicht erfüllt.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion verlangt einen Fonds für den Wiederaufbau der Ukraine.
+      facts: [f1]
+    - text: Die Höhe des Geldes soll im internationalen Vergleich angemessen sein.
+      facts: [f3]
+    - text: Das Geld soll nicht aus dem normalen Budget für die Internationale Zusammenarbeit kommen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral crée un fonds pour la reconstruction de l’Ukraine.
+      facts: [f1]
+    summary:
+    - text: La motion demande la création d’un fonds pour la reconstruction de l’Ukraine, dont le montant doit s’orienter sur une comparaison internationale.
+      facts: [f1, f3]
+    - text: Les bases légales doivent être conçues de manière à ce que les montants soient comptabilisés à titre extraordinaire et ne pèsent pas sur le budget ordinaire de la coopération internationale.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les conditions d’un financement extraordinaire selon la loi sur les finances de la Confédération ne sont pas remplies.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande un fonds pour la reconstruction de l’Ukraine.
+      facts: [f1]
+    - text: Le montant doit être adéquat par rapport à l'international.
+      facts: [f3]
+    - text: L'argent ne doit pas venir du budget ordinaire de la coopération internationale.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale istituisca un fondo per la ricostruzione dell’Ucraina.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede la creazione di un fondo per la ricostruzione dell’Ucraina, il cui importo deve basarsi su un confronto internazionale.
+      facts: [f1, f3]
+    - text: Le basi giuridiche devono essere concepite in modo tale che gli importi siano contabilizzati come voce straordinaria e non gravino sul bilancio ordinario della cooperazione internazionale.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, non sono soddisfatte le condizioni per un finanziamento eccezionale ai sensi della legge sulle finanze della Confederazione.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede un fondo per la ricostruzione dell’Ucraina.
+      facts: [f1]
+    - text: L’importo deve essere adeguato al confronto internazionale.
+      facts: [f3]
+    - text: Il denaro non deve provenire dal budget ordinario della cooperazione internazionale.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, einen Fonds für den Wiederaufbau der Ukraine einzurichten.
+  quote: Der Bundesrat wird beauftragt, einen Fonds zugunsten des Wiederaufbaus der Ukraine zu schaffen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die gesetzlichen Grundlagen sollen so gestaltet werden, dass die Beträge ausserordentlich verbucht werden und das ordentliche Budget der Internationalen Zusammenarbeit nicht belasten.
+  quote: Die entsprechenden gesetzlichen Grundlagen sind so zu gestalten, dass der zur Verfügung gestellte Betrag ausserordentlich verbucht werden kann und nicht zu Lasten des ordentlichen Budgets der Internationalen Zusammenarbeit geht.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Höhe des Betrags soll sich an einem internationalen Vergleich orientieren.
+  quote: Die Höhe des eingelegten Betrags orientiert sich an der Angemessenheit im internationalen Vergleich.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass neue Finanzierungsquellen geprüft werden müssen, um die Unterstützung in anderen Krisenregionen nicht zu schmälern.
+  quote: Es darf aber nicht sein, dass die Speisung des Fonds einfach aus Geldern des jetzigen ordentlichen Budgets der Internationalen Zusammenarbeit erfolgen. Damit würde die dringend notwendige Unterstützung von Menschen in anderen Krisenregionen massiv geschmälert
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, im Rahmen der IZA-Strategie 2025-28 etwa 1,5 Milliarden Franken für die Ukraine und die Region zu reservieren.
+  quote: Im Rahmen der nächsten IZA-Strategie 2025-28 hat der Bundesrat hat vorgesehen, rund 1,5 Milliarden Franken für die Ukraine und die Region zu reservieren.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die Voraussetzungen für eine ausserordentliche Finanzierung gemäss Finanzhaushaltsgesetz nicht erfüllt.
+  quote: Die Voraussetzungen für eine ausserordentliche Finanzierung gemäss Art. 15 Abs. 1 des Finanzhaushaltsgesetzes (SR 611.0) sind nicht gegeben.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.5, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 74de54a591c9
+    kindHashes:
+      teaser: 9eb8f778d863
+      summary: fcaef423ed90
+      summaryEasy: 94528d19ea50
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6442
+      outputTokens: 1327
+      seconds: 13.0
+      calls: 3
+      chf: 0.007846
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«ne doit pas venir du budget ordinaire»: Der deutsche Satz sagt, das Geld soll nicht aus dem normalen Budget kommen. Die Übersetzung behauptet, es dürfe nicht davon kommen (''ne doit pas venir''), was stärker ist als ''soll nicht''.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:30+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e790ec2f0dbdaa4d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234350
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10002'
+    business: 20253958
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9504
+    outputTokens: 1499
+    seconds: 15.7
+    calls: 4
+    chf: 0.0025
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

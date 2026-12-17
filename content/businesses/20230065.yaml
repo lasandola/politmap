@@ -1,0 +1,285 @@
+# KI-Texte zu Geschäft 23.065, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230065
+number: '23.065'
+title:
+  de: Einführung des Trusts in die schweizerische Rechtsordnung. Bericht des Bundesrates zur Abschreibung der Motion 18.3383
+  fr: Introduction du trust dans l'ordre juridique suisse. Rapport du Conseil fédéral sur le classement de la motion 18.3383
+  it: Introduzione del trust nell'ordinamento giuridico svizzero. Rapporto del Consiglio federale concernente lo stralcio dal ruolo della mozione 18.3383
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will auf die Einführung eines Schweizer Trusts im Obligationenrecht verzichten.
+      facts: [f2, f5]
+    summary:
+    - text: Der Bundesrat wurde mit der Motion 18.3383 beauftragt, einen Schweizer Trust im Obligationenrecht zu schaffen, um die Nutzung ausländischer Instrumente zur Vermögensverwaltung und Nachlassplanung zu vermeiden.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Ein Trust hilft bei der Planung von Erben und der Verwaltung von Vermögen.
+      facts: [f1]
+    - text: Das Parlament wollte einen solchen Trust für die Schweiz.
+      facts: [f2]
+    - text: Laut Bundesrat gibt es dafür keinen politischen Konsens.
+      facts: [f3]
+    - text: Der Bundesrat beantragt deshalb, das Vorhaben abzuschreiben.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut renoncer à l'introduction d'un trust suisse dans le code des obligations.
+      facts: [f2, f5]
+    summary:
+    - text: Le Conseil fédéral a été chargé par la motion 18.3383 d'instaurer le trust suisse dans le code des obligations afin d'éviter le recours à des instruments étrangers pour la gestion du patrimoine et la planification successorale.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Un trust aide à planifier les successions et à gérer des patrimoines.
+      facts: [f1]
+    - text: Le Parlement voulait un tel trust pour la Suisse.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, il n'y a pas de consensus politique pour cela.
+      facts: [f3]
+    - text: Le Conseil fédéral propose donc de classer le projet.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole rinunciare all'introduzione di un trust svizzero nel Codice delle obbligazioni.
+      facts: [f2, f5]
+    summary:
+    - text: Con la mozione 18.3383, il Consiglio federale era stato incaricato di creare un trust svizzero nel Codice delle obbligazioni per evitare l'utilizzo di strumenti stranieri per la gestione del patrimonio e la pianificazione successoria.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Un trust aiuta a pianificare l'eredità e a gestire il patrimonio.
+      facts: [f1]
+    - text: Il Parlamento voleva un trust di questo tipo per la Svizzera.
+      facts: [f2]
+    - text: Secondo il Consiglio federale non esiste un consenso politico al riguardo.
+      facts: [f3]
+    - text: Il Consiglio federale propone quindi di stralciare il progetto.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Trust ist ein Instrument aus dem angelsächsischen Recht, das zur Nachlassplanung, Vermögensübertragung sowie zur Verwaltung oder Sicherung von Vermögen genutzt wird.
+  quote: Der Trust ist ein flexibles Instrument, das ursprünglich aus dem angelsächsischen Recht stammt. Im familiären Kontext wird der Trust häufig zur Nachlassplanung und Übertragung von Vermögen über mehrere Generationen eingesetzt. Daneben werden Trusts im Wirtschaftsleben auch zur Erhaltung, Verwaltung oder Sicherung von Vermögen verwendet
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Mit der Motion 18.3383 wurde der Bundesrat beauftragt, einen Schweizer Trust im Obligationenrecht zu schaffen.
+  quote: Damit die Akteure in der Schweiz nicht auf ausländische Trusts ausweichen müssen, hat das Parlament den Bundesrat mit der Motion 18.3383 beauftragt, im Obligationenrecht einen Schweizer Trust zu schaffen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat gibt es derzeit keinen ausreichenden politischen Konsens für die Einführung eines Trusts nach Schweizer Recht.
+  quote: Es besteht derzeit kein ausreichender politischer Konsens für die Einführung eines Trusts nach Schweizer Recht.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Mehrheit der Vernehmlassungsteilnehmenden lehnte die vom Bundesrat vorgeschlagenen steuerrechtlichen Regelungen ab.
+  quote: Die Mehrheit der Vernehmlassungsteilnehmenden kritisiert die vom Bundesrat vorgeschlagene Regelung indes und fordert primär die Weiterführung der bisherigen Praxis zur Besteuerung von Trusts.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament die Abschreibung der Motion und verzichtet auf die Ausarbeitung einer Botschaft.
+  quote: Der Bundesrat verzichtet daher auf die Ausarbeitung einer Botschaft und beantragt dem Parlament die Abschreibung der Motion.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 572ce88a8351
+    kindHashes:
+      teaser: f74e0ae6ca77
+      summary: 8abc6d919545
+      summaryEasy: 04377ae6d105
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 6285
+      outputTokens: 757
+      seconds: 4.9
+      calls: 3
+      chf: 0.006042
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:43+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:7e51ffd3c87821bf
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230065
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20250100
+    kind: Amt
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8430
+    outputTokens: 1118
+    seconds: 22.9
+    calls: 4
+    chf: 0.002133
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

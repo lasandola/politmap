@@ -1,0 +1,228 @@
+# KI-Texte zu Geschäft 23.3471, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233471
+number: '23.3471'
+title:
+  de: Ausschluss der steuerlichen Verrechnung von Verlustvorträgen bei staatlicher Unterstützung
+  fr: Comptabilisation fiscale des reports de pertes. Exclusion en cas d'aides publiques
+  it: Esclusione dalla compensazione fiscale di riporti di perdite in caso di sostegno statale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt den Ausschluss der steuerlichen Verlustverrechnung bei staatlicher Unterstützung.
+      facts: [f2, f3]
+    summary:
+    - text: Die Motion verlangt, dass staatlich unterstützte Unternehmen von der steuerlichen Verlustverrechnung ausgeschlossen werden, auch wenn sie durch eine Fusion untergehen.
+      facts: [f2]
+    - text: Zudem sollen während der staatlichen Unterstützung Bonuszahlungen, Dividenden und Tantiemen untersagt werden.
+      facts: [f3]
+    - text: Laut Bundesrat könnte ein Ausschluss der Verlustverrechnung die stabilisierende Wirkung staatlicher Unterstützung gefährden und das finanzielle Risiko für das Gemeinwesen erhöhen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert neue Regeln für Firmen mit staatlicher Hilfe.
+      facts: [f2, f3]
+    - text: Diese Firmen sollen keine Verluste aus der Vergangenheit von den Steuern abziehen dürfen.
+      facts: [f2]
+    - text: Das gilt auch bei einer Fusion.
+      facts: [f2]
+    - text: Zudem sollen keine Boni, Dividenden und Tantiemen gezahlt werden.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande l'exclusion de la comptabilisation fiscale des reports de pertes en cas d'aides publiques.
+      facts: [f2, f3]
+    summary:
+    - text: La motion demande que les entreprises bénéficiant d'aides publiques soient exclues de la comptabilisation fiscale des reports de pertes, même si elles disparaissent du fait d'une fusion.
+      facts: [f2]
+    - text: En outre, le versement de bonus, de dividendes et de tantièmes devrait être interdit pendant la durée du soutien de l'État.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, une exclusion du report des pertes pourrait compromettre l'effet stabilisateur des aides publiques et augmenter le risque financier pour la collectivité publique.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande de nouvelles règles pour les entreprises aidées par l'État.
+      facts: [f2, f3]
+    - text: Ces entreprises ne devraient plus pouvoir déduire leurs pertes passées des impôts.
+      facts: [f2]
+    - text: Cela s'applique aussi en cas de fusion.
+      facts: [f2]
+    - text: De plus, aucun bonus, dividende ou tantième ne doit être versé.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'esclusione dalla compensazione fiscale di riporti di perdite in caso di sostegno statale.
+      facts: [f2, f3]
+    summary:
+    - text: La mozione chiede che le imprese sostenute dallo Stato siano escluse dalla compensazione fiscale di riporti di perdite, anche se falliscono a seguito di una fusione.
+      facts: [f2]
+    - text: Inoltre, durante il sostegno statale, dovrebbero essere vietate la distribuzione di bonus, dividendi e tantièmes.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, un'esclusione dalla compensazione delle perdite potrebbe mettere a repentaglio l'effetto stabilizzante del sostegno statale e aumentare il rischio finanziario per la collettività pubblica.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede nuove regole per le imprese che ricevono aiuti statali.
+      facts: [f2, f3]
+    - text: Queste imprese non dovrebbero poter dedurre le perdite passate dalle imposte.
+      facts: [f2]
+    - text: Ciò vale anche in caso di fusione.
+      facts: [f2]
+    - text: Inoltre non dovrebbero essere pagati bonus, dividendi e tantièmes.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Auch staatlich unterstützte Unternehmen, die durch eine Fusion untergehen, sollen von der Verlustverrechnung ausgeschlossen werden.
+  quote: Ebenfalls von der Verlustverrechnung auszuschliessen sind vom Staat unterstützte Unternehmen, die durch Fusion untergehen oder untergegangen sind.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Während der staatlichen Unterstützung sollen Bonuszahlungen, Dividenden und Tantiemen untersagt werden.
+  quote: Während der Dauer der staatlichen Unterstützung ist die Auszahlung von Bonuszahlungen, Dividenden und Tantiemen ausgeschlossen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Verlustvorträge primär zur Stabilisierung von Kleinbetrieben gedacht seien und nicht für Firmen, die gleichzeitig hohe Boni und Dividenden ausschütten.
+  quote: Das Instrument der Verlustvorträge wurde eingeführt, um vor allem Kleinbetrieben in kritischen Zeiten zu helfen bzw. um sie wieder zu stabilisieren. Sicher nicht für Firmen, die Vorlustvorträge geltend machen und in der gleichen Zeit Boni und Dividenden in Milliardenhöhe ausschütten.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnte ein Ausschluss der steuerlichen Verlustverrechnung die stabilisierende Wirkung staatlicher Unterstützung gefährden und das finanzielle Risiko für das Gemeinwesen erhöhen.
+  quote: Stünde es Unternehmen, die staatliche Unterstützung beziehen, nicht zur Verfügung, könnte dies die beabsichtigte stabilisierende Wirkung einer staatlichen Unterstützung gefährden und damit auch das finanzielle Risiko für das Gemeinwesen erhöhen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 45d658a267d8
+    kindHashes:
+      teaser: 4f6e0a7f4c86
+      summary: ea0c85af017c
+      summaryEasy: 1e544ce73dd0
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6439
+      outputTokens: 1388
+      seconds: 8.2
+      calls: 3
+      chf: 0.008027
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Gesetzesänderungen, um Unternehmen, die staatliche Hilfe zur Vermeidung eines Konkurses oder einer Liquidation erhalten haben, von der steuerlichen Verrechnung von Verlustvorträgen auszuschliessen.
+  quote: Der Bundesrat wird beauftragt, das OR, das Bundesgesetz über die direkte Bundessteuer und das Steuerharmonisierungsgesetz dahingehend zu ändern, dass Unternehmen, die staatliche Hilfe von Bund oder Kantonen - zur Verhinderung eines Konkurses, einer Liquidation oder einer anderen Form einer Unternehmensauflösung - erhalten haben, von der Möglichkeit zur steuerlichen Verrechnung von Verlustvorträgen ausgeschlossen sind.
+  reason: Zitat hat 421 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:00+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5da413b163c3b0c1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233471
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9013
+    outputTokens: 1619
+    seconds: 19.8
+    calls: 4
+    chf: 0.00245
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

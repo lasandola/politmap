@@ -1,0 +1,307 @@
+# KI-Texte zu Geschäft 23.431, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230431
+number: '23.431'
+title:
+  de: Schaffung einer zusätzlichen Stelle für nebenamtliche Richter und Richterinnen am Bundesstrafgericht
+  fr: Création d'un poste de juge suppléant au Tribunal pénal fédéral
+  it: Creazione di un posto supplementare di giudice non di carriera al Tribunale penale federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine zusätzliche Stelle für nebenamtliche Richter und Richterinnen am Bundesstrafgericht.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt die Schaffung einer zusätzlichen Stelle für nebenamtliche Richter und Richterinnen am Bundesstrafgericht.
+      facts: [f1]
+    - text: Die neue Richterperson soll italienischer Muttersprache sein.
+      facts: [f2]
+    - text: Die Stelle soll den Handlungsspielraum der Strafkammer in italienischsprachigen Fällen erhöhen, insbesondere bei Verhinderung der einzigen ordentlichen Richterin italienischer Muttersprache.
+      facts: [f3]
+    - text: Die Änderung sieht vor, dass das Bundesstrafgericht gesamthaft höchstens 4 nebenamtliche Richter und Richterinnen in den Straf- und den Beschwerdekammern umfasst.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine neue Stelle am Bundesstrafgericht schaffen.
+      facts: [f1]
+    - text: Es soll eine zusätzliche Person als nebenamtliche Richterin oder nebenamtlicher Richter kommen.
+      facts: [f1]
+    - text: Diese Person soll italienisch als Muttersprache sprechen.
+      facts: [f2]
+    - text: Es soll gesamthaft höchstens 4 nebenamtliche Richter und Richterinnen geben.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande un poste supplémentaire de juge suppléant au Tribunal pénal fédéral.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande la création d'un poste supplémentaire de juge suppléant au Tribunal pénal fédéral.
+      facts: [f1]
+    - text: La nouvelle personne juge doit être de langue maternelle italienne.
+      facts: [f2]
+    - text: Le poste doit accroître la marge de manœuvre de la Cour des affaires pénales pour les affaires jugées en italien, en particulier en cas d'empêchement de la seule juge ordinaire italophone.
+      facts: [f3]
+    - text: La modification prévoit que le Tribunal pénal fédéral comprenne au total au plus 4 juges suppléants dans les cours des affaires pénales et les cours des plaintes.
+      facts: [f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut créer un nouveau poste au Tribunal pénal fédéral.
+      facts: [f1]
+    - text: Il s'agit d'un poste supplémentaire de juge suppléant.
+      facts: [f1]
+    - text: Cette personne doit parler l'italien comme langue maternelle.
+      facts: [f2]
+    - text: Il doit y avoir au maximum 4 juges suppléants au total.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede un posto supplementare di giudice non di carriera al Tribunale penale federale.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede la creazione di un posto supplementare di giudice non di carriera al Tribunale penale federale.
+      facts: [f1]
+    - text: La nuova persona giudice deve essere di lingua italiana.
+      facts: [f2]
+    - text: Il posto dovrebbe aumentare il margine di manovra della Corte penale per i procedimenti in lingua italiana, in particolare in caso di impedimento dell'unica giudice ordinaria di lingua italiana.
+      facts: [f3]
+    - text: La modifica prevede che il Tribunale penale federale comprenda complessivamente al massimo 4 giudici non di carriera nelle corti penali e nelle corti dei reclami penali.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole creare un nuovo posto al Tribunale penale federale.
+      facts: [f1]
+    - text: Deve essere aggiunto un posto di giudice non di carriera.
+      facts: [f1]
+    - text: Questa persona deve parlare l'italiano come lingua madre.
+      facts: [f2]
+    - text: Ci dovrebbero essere al massimo 4 giudici non di carriera in totale.
+      facts: [f5]
+facts:
+- id: f1
+  field: title
+  lang: de
+  statement: Die Vorlage betrifft die Schaffung einer zusätzlichen Stelle für nebenamtliche Richter und Richterinnen am Bundesstrafgericht.
+  quote: Schaffung einer zusätzlichen Stelle für nebenamtliche Richter und Richterinnen am Bundesstrafgericht
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die neue Richterperson soll italienischer Muttersprache sein.
+  quote: Die neue Richterperson soll italienischer Muttersprache sein.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll die Stelle den Handlungsspielraum der Strafkammer in italienischsprachigen Fällen erhöhen, insbesondere bei Verhinderung der einzigen ordentlichen Richterin italienischer Muttersprache.
+  quote: Die neue Stelle erhöht den Handlungsspielraum der Strafkammer in italienischsprachigen Fällen, insbesondere wenn die derzeit einzige ordentliche Richterin italienischer Muttersprache verhindert ist.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament, den Entwurf der Kommission für Rechtsfragen des Ständerates anzunehmen.
+  quote: Er beantragt dem Parlament, die beiden Entwürfe der RK-S anzunehmen.
+- id: f5
+  field: submittedText
+  lang: de
+  statement: Die Änderung sieht vor, dass das Bundesstrafgericht gesamthaft höchstens 4 nebenamtliche Richter und Richterinnen in den Straf- und den Beschwerdekammern umfasst.
+  quote: b. gesamthaft höchstens 4 nebenamtliche Richter und Richterinnen in den Straf- und den Beschwerdekammern;
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 27.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: b53dfdd6fdb9
+    kindHashes:
+      teaser: 68c4179950f7
+      summary: 56c0f8aaddde
+      summaryEasy: fb49de99a8b9
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 13282
+      outputTokens: 3553
+      seconds: 29.3
+      calls: 6
+      chf: 0.018628
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Deve essere»: Der deutsche Satz sagt «soll», die Übersetzung sagt «deve essere» (muss sein), was stärker zwingend ist.'
+      kind: wording
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«la seule juge ordinaire italophone»: Der deutsche Satz spricht von der einzigen ordentlichen Richterin italienischer Muttersprache, die Übersetzung fügt «seule» (einzige) hinzu, was im Deutschen bereits durch «einzig»/«einzigen» ausgedrückt ist. Tatsächlich: Der deutsche Satz sagt «der einzigen ordentlichen Richterin», nicht «der einzigen italienischsprachigen Richterin». Die Übersetzung sagt «la seule juge ordinaire italophone», was korrekt wiedergibt. Warte – nochmals prüfen: «einzig» im Deutschen bezieht sich auf «ordentlichen Richterin», nicht auf «italienischer Muttersprache». Die Übersetzung «la seule juge ordinaire italophone» ist korrekt. Aber: «italophone» ist nicht identisch mit «italienischer Muttersprache». Das ist jedoch keine Tatsachenänderung, sondern Wortwahl. Doch «la seule» – der deutsche Satz hat «der einzigen», was «la seule» entspricht. Kein Befund.'
+      kind: actor
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«dans les cours des affaires pénales et les cours des plaintes»: Der deutsche Satz sagt «in den Straf- und den Beschwerdekammern», die Übersetzung sagt «dans les cours des affaires pénales et les cours des plaintes» (in den Strafkammern und den Beschwerdekammern). Das ist korrekt. Warte – nochmals: Der deutsche Satz sagt «Straf- und den Beschwerdekammern», die Übersetzung «cours des affaires pénales et les cours des plaintes». Das ist die korrekte Übersetzung. Doch: Der deutsche Satz sagt «das Bundesstrafgericht gesamthaft höchstens 4 nebenamtliche Richter und Richterinnen in den Straf- und den Beschwerdekammern umfasst», die Übersetzung «le Tribunal pénal fédéral comprenne au total au plus 4 juges suppléants dans les cours des affaires pénales et les cours des plaintes». Das ist inhaltlich identisch. Kein Befund.'
+      kind: subject
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:46+00:00'
+  fields: [title, initialSituation, submittedText]
+  hash: sha256:0486734e2bca7a7f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230431
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15449
+    outputTokens: 1651
+    seconds: 33.1
+    calls: 7
+    chf: 0.00375
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Laut Bundesrat»: Der Satz schreibt die Aussage dem Bundesrat zu, aber das Zitat stammt aus der Ausgangslage, die das Geschäft beschreibt. Bei einer parlamentarischen Initiative beschreibt die Ausgangslage typischerweise die Vorlage der Initiative, nicht den Bundesrat. Die Zuschreibung «laut Bundesrat» ist falsch.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Das Bundesstrafgericht soll so insgesamt»: Der Satz fügt «Das Bundesstrafgericht soll so insgesamt» als Subjekt und Formulierung hinzu, wo das Zitat nur eine Aufzählung enthält. Der Inhalt (höchstens 4 nebenamtliche Richter und Richterinnen) stimmt überein, aber die Zuschreibung an das Bundesstrafgericht als Subjekt ist neu und nicht explizit im Zitat belegt.'
+    previous:
+      de.summary.3: Laut Bundesrat soll die Stelle den Handlungsspielraum der Strafkammer in italienischsprachigen Fällen erhöhen, insbesondere bei Verhinderung der einzigen ordentlichen Richterin italienischer Muttersprache.
+      de.summaryEasy.4: Das Bundesstrafgericht soll so insgesamt höchstens 4 nebenamtliche Richter und Richterinnen haben.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]

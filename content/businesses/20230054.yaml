@@ -1,0 +1,308 @@
+# KI-Texte zu Geschäft 23.054, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230054
+number: '23.054'
+title:
+  de: Erneuerung der strassenseitigen Autoverlade-Infrastruktur. Zusatzkredit
+  fr: Renouvellement de l’infrastructure routière destinée au chargement des automobiles. Crédit additionnel
+  it: Rinnovo dell’infrastruttura stradale per il carico di autoveicoli. Credito aggiuntivo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die strassenseitige Autoverlade-Infrastruktur mit weiteren 40 Millionen Franken unterstützen.
+      facts: [f1, f2]
+    summary:
+    - text: Der Bundesrat beantragt, den Kredit für Investitionen in die strassenseitige Infrastruktur um 40 Millionen Franken aufzustocken.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Der Bundesrat will mehr Geld für den Autoverlad geben.
+      facts: [f1]
+    - text: Es geht um 40 Millionen Franken für die Anlagen.
+      facts: [f1, f2]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut soutenir l'infrastructure routière destinée au chargement des automobiles avec 40 millions de francs supplémentaires.
+      facts: [f1, f2]
+    summary:
+    - text: Le Conseil fédéral propose d'augmenter de 40 millions de francs le crédit pour les investissements dans l'infrastructure routière.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut donner plus d'argent pour le chargement des automobiles.
+      facts: [f1]
+    - text: Il s'agit de 40 millions de francs pour les installations.
+      facts: [f1, f2]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole sostenere l'infrastruttura stradale per il carico di autoveicoli con ulteriori 40 milioni di franchi.
+      facts: [f1, f2]
+    summary:
+    - text: Il Consiglio federale propone di aumentare di 40 milioni di franchi il credito per gli investimenti nell'infrastruttura stradale.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole dare più soldi per il carico di autoveicoli.
+      facts: [f1]
+    - text: Si tratta di 40 milioni di franchi per gli impianti.
+      facts: [f1, f2]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Autoverlade-Anlagen von nationaler Bedeutung mit zusätzlichen 40 Millionen Franken zu unterstützen.
+  quote: Der Bundesrat hat beschlossen, die Autoverlade-Anlagen von nationaler Bedeutung mit weiteren 40 Millionen Franken zu unterstützen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die zusätzlichen Mittel sollen für Investitionen in die strassenseitige Infrastruktur am Lötschberg-, Furka- und Vereina-Tunnel verwendet werden.
+  quote: Er hat beschlossen, den 2018 vom Parlament beschlossenen Kredit von 60 Millionen Franken für weitere Investitionen in die strassenseitige Infrastruktur um 40 Millionen Franken aufzustocken.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen die Bahnen das Rollmaterial für die Autoverlade künftig über Bankkredite finanzieren.
+  quote: Die Bahnen sollen das Rollmaterial für die Autoverlade künftig über Bankkredite finanzieren, wie dies zum Beispiel im regionalen Personenverkehr bereits der Fall ist.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bund kann Abgeltungen leisten, sofern ungedeckte Betriebskosten zu erwarten sind und Preiserhöhungen ausgeschöpft wurden.
+  quote: Sofern für den Betrieb von Autoverlade-Anlagen ungedeckte Kosten zu erwarten und die Möglichkeiten für Preiserhöhungen ausgeschöpft sind, kann der Bund Abgeltungen leisten.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Autoverlad durch den Simplon wird weiterhin durch den Kanton Wallis bestellt und finanziert.
+  quote: Der Autoverlad durch den Simplon, der die ganzjährig offen gehaltene Passstrasse ergänzt, ist weiterhin durch den Kanton Wallis zu bestellen und finanzieren.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 141 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: d628207b644a
+    kindHashes:
+      teaser: 32fc8678638f
+      summary: cd2a370f1b88
+      summaryEasy: 7791c9d677e1
+    sentences: 12
+    findings: []
+    usage:
+      inputTokens: 11984
+      outputTokens: 1501
+      seconds: 16.5
+      calls: 6
+      chf: 0.011693
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«infrastructure routière»: Der deutsche Satz sagt «strassenseitige Infrastruktur», die Übersetzung lässt «strassenseitige» weg und spricht allgemein von «infrastructure routière».'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«les installations»: Der deutsche Satz sagt «die Anlagen» im Kontext des Autoverlads, die Übersetzung mit «les installations» ist zu allgemein und verliert den Bezug zur strassenseitigen Autoverlade-Infrastruktur.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5202/20261211T151450Z
+  downloadedAt: '2026-12-11T15:15:23+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:e1b583c3d71f1168
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230054
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17981
+    outputTokens: 1444
+    seconds: 24.2
+    calls: 8
+    chf: 0.004174
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«am Lötschberg-, Furka- und Vereina-Tunnel»: Die Zitate nennen nicht die drei Tunnelnamen (Lötschberg, Furka, Vereina); diese Information steht weder in den Zitaten noch in den amtlichen Angaben.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«an drei Tunneln»: Die Zitate bestätigen die 40 Millionen Franken für Autoverlade-Anlagen, aber die drei Tunnel werden in den Zitaten nicht genannt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Lötschberg-, den Furka- und den Vereina-Tunnel»: Die drei Tunnelnamen werden in keinem Zitat und in keiner amtlichen Angabe genannt.'
+    previous:
+      de.summary.1: Der Bundesrat beantragt, den Kredit für Investitionen in die strassenseitige Infrastruktur am Lötschberg-, Furka- und Vereina-Tunnel um 40 Millionen Franken aufzustocken.
+      de.summaryEasy.2: Es geht um 40 Millionen Franken für Anlagen an drei Tunneln.
+      de.summaryEasy.3: Das betrifft den Lötschberg-, den Furka- und den Vereina-Tunnel.
+    changedSentences: 3
+    retranslated: [fr.summary.1, fr.summaryEasy.2, it.summary.1, it.summaryEasy.2]

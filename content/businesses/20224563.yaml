@@ -1,0 +1,299 @@
+# KI-Texte zu Geschäft 22.4563, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224563
+number: '22.4563'
+title:
+  de: Eindämmung unfairer Konkurrenz durch Bundesbetriebe
+  fr: Limiter la concurrence déloyale de la part des entreprises fédérales
+  it: Limitare la concorrenza sleale da parte delle imprese federali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine präzise Umschreibung der Grundversorgung und ein Verbot von Quersubventionierungen durch Bundesbetriebe.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Vorlage, welche die Leistungen der Grundversorgung für bundesnahe und bundeseigene Unternehmen präzise umschreibt und Quersubventionierungen aus dem Monopolbereich untersagt.
+      facts: [f1]
+    - text: Laut Begründung stellen diese Unternehmen eine unfaire Konkurrenz für die Privatwirtschaft dar, da die Trennung zwischen Monopol- und Wettbewerbsbereich oft unklar sei.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Die Motion fordert neue Regeln für Unternehmen des Bundes.
+      facts: [f1]
+    - text: Die Leistungen der Grundversorgung sollen genau beschrieben werden.
+      facts: [f1]
+    - text: Geld aus dem Monopolbereich darf nicht für Wettbewerbsbereiche genutzt werden.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: La motion demande une définition précise du service universel et l'interdiction des subventions croisées par les entreprises fédérales.
+      facts: [f1]
+    summary:
+    - text: La motion demande un projet qui définisse précisément les prestations du service universel pour les entreprises liées ou appartenant à la Confédération et interdise les subventions croisées provenant du domaine du monopole.
+      facts: [f1]
+    - text: Selon le développement, ces entreprises représentent une concurrence déloyale pour l'économie privée, car la séparation entre le domaine du monopole et le domaine ouvert à la concurrence est souvent floue.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: La motion demande de nouvelles règles pour les entreprises du Bund.
+      facts: [f1]
+    - text: Le service universel doit être décrit précisément.
+      facts: [f1]
+    - text: L'argent du monopole ne doit pas servir pour la concurrence.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: La mozione chiede una descrizione precisa del servizio universale e il divieto di sovvenzioni trasversali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un progetto che descriva con precisione le prestazioni del servizio universale per le imprese di proprietà della Confederazione o a essa vicine e che vieti le sovvenzioni trasversali dall'ambito del monopolio.
+      facts: [f1]
+    - text: Secondo la motivazione, queste imprese rappresentano una concorrenza sleale per l'economia privata, poiché la separazione tra l'ambito del monopolio e quello della concorrenza sia spesso poco chiara.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: La mozione chiede nuove regole per le imprese della Confederazione.
+      facts: [f1]
+    - text: Le prestazioni del servizio universale devono essere descritte esattamente.
+      facts: [f1]
+    - text: Il denaro del monopolio non deve servire per la concorrenza.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Vorlage, die für bundesnahe und bundeseigene Unternehmen die Leistungen der Grundversorgung präzise umschreibt und Quersubventionierungen aus dem Monopolbereich untersagt.
+  quote: die im Rahmen der Grundversorgung zu erbringenden Leistungen und Aktivitäten in einem Zweckartikel präzis umschreibt und ein Verbot der Subventionierung aus dem Monopolbereich zugunsten der Wettbewerbsbereiche vorsieht (Verbot der Quersubventionierung)
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass bundesnahe Unternehmen eine unfaire Konkurrenz für die Privatwirtschaft darstellen, da die Trennung zwischen Monopol- und Wettbewerbsbereich oft unklar ist.
+  quote: Diese Unternehmen stellen eine unfaire Konkurrenz für die Privatwirtschaft dar, denn die Abgrenzung zwischen dem Monopol- bzw. Grundversorgungsbereich und dem Wettbewerbsbereich ist bei bundesnahen Unternehmen oftmals nicht klar geregelt
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat deckt sich das Anliegen der Motion im Kern mit zwei bereits angenommenen Vorstössen zur Eindämmung von Wettbewerbsverzerrungen durch Staatsunternehmen.
+  quote: Das Anliegen betreffend die "Eindämmung von unfairer Konkurrenz durch Bundesbetriebe" der vorliegenden Motion deckt sich im Kern mit den Anliegen der beiden überwiesenen Vorstösse.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: d465d480473d
+    kindHashes:
+      teaser: 5b7e6ef626d8
+      summary: b469a5cafec1
+      summaryEasy: cd8b0dd68692
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6618
+      outputTokens: 1153
+      seconds: 4.9
+      calls: 3
+      chf: 0.00743
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«del servizio universale»: Der deutsche Satz nennt keine Einschränkung «für bundesnahe und bundeseigene Unternehmen», die in der Übersetzung fehlt.'
+      kind: omission
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Vorlage soll zudem höhere Transparenzanforderungen sowie verstärkte Compliance- und Audit-Massnahmen vorsehen.
+  quote: erhöhte Anforderungen an die Transparenz vorsieht (Geldflüsse/ Beteiligungen / Zweckbindung der Geschäftserträge/ buchhalterische Trennung, usw.); verstärkte Compliance- und Audit-Massnahmen festlegt, um den Zweckartikel wirkungsvoll umzusetzen.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:37+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:48a6935745ff5110
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224563
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9337
+    outputTokens: 1338
+    seconds: 17.2
+    calls: 4
+    chf: 0.002403
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

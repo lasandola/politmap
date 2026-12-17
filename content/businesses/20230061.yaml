@@ -1,0 +1,296 @@
+# KI-Texte zu Geschäft 23.061, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230061
+number: '23.061'
+title:
+  de: Revision EPDG (Übergangsfinanzierung und Einwilligung)
+  fr: Révision LDEP (Financement transitoire et consentement)
+  it: Revisione LCIP (Finanziamento transitorio e consenso)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das elektronische Patientendossier weiterentwickeln und dessen Verbreitung fördern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will das elektronische Patientendossier (EPD) weiterentwickeln und dessen Verbreitung fördern.
+      facts: [f1]
+    - text: Hierfür sieht er eine Übergangsfinanzierung für die EPD-Anbieter vor, wobei der Bund pro eröffnetes EPD maximal 30 Franken beisteuern kann, sofern die Kantone sich in mindestens gleichem Umfang beteiligen.
+      facts: [f2, f3]
+    - text: Für diese Finanzhilfen ist ein Rahmen von 30 Millionen Franken geplant, unter Vorbehalt der Finanzsituation des Bundes.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat will das elektronische Patientendossier weiterentwickeln.
+      facts: [f1]
+    - text: Er will die Verbreitung fördern.
+      facts: [f1]
+    - text: Dafür gibt es eine Übergangsfinanzierung für die Anbieter.
+      facts: [f2]
+    - text: Der Bund kann pro Dossier maximal 30 Franken zahlen.
+      facts: [f3]
+    - text: Die Kantone müssen mindestens den gleichen Betrag zahlen.
+      facts: [f3]
+    - text: Der Bund plant dafür einen Rahmen von 30 Millionen Franken.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut continuer à développer le dossier électronique du patient et promouvoir sa diffusion.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut continuer à développer le dossier électronique du patient (DEP) et promouvoir sa diffusion.
+      facts: [f1]
+    - text: À cet effet, il prévoit un financement transitoire pour les fournisseurs de DEP, pour lequel la Confédération peut contribuer à hauteur de 30 francs maximum par DEP ouvert, à condition que les cantons participent dans une mesure au moins équivalente.
+      facts: [f2, f3]
+    - text: Une enveloppe budgétaire de 30 millions de francs est prévue pour ces aides financières, sous réserve de la situation financière de la Confédération.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut continuer à développer le dossier électronique du patient.
+      facts: [f1]
+    - text: Il veut promouvoir sa diffusion.
+      facts: [f1]
+    - text: Il y a pour cela un financement transitoire pour les fournisseurs.
+      facts: [f2]
+    - text: La Confédération peut payer 30 francs maximum par dossier.
+      facts: [f3]
+    - text: Les cantons doivent payer au moins le même montant.
+      facts: [f3]
+    - text: La Confédération prévoit un cadre de 30 millions de francs pour cela.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole sviluppare ulteriormente la cartella informatizzata del paziente e promuoverne la diffusione.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole sviluppare ulteriormente la cartella informatizzata del paziente (CIP) e promuoverne la diffusione.
+      facts: [f1]
+    - text: A tale scopo prevede un finanziamento transitorio per gli offerenti della CIP, per il quale la Confederazione può contribuire con un massimo di 30 franchi per ciascuna CIP aperta, a condizione che i Cantoni partecipino in misura almeno uguale.
+      facts: [f2, f3]
+    - text: Per questi aiuti finanziari è previsto un limite di spesa di 30 milioni di franchi, fatta salva la situazione finanziaria della Confederazione.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole sviluppare ulteriormente la cartella informatizzata del paziente.
+      facts: [f1]
+    - text: Vuole promuoverne la diffusione.
+      facts: [f1]
+    - text: A tale scopo c'è un finanziamento transitorio per gli offerenti.
+      facts: [f2]
+    - text: La Confederazione può pagare al massimo 30 franchi per dossier.
+      facts: [f3]
+    - text: I Cantoni devono pagare almeno lo stesso importo.
+      facts: [f3]
+    - text: La Confederazione prevede per questo un limite di 30 milioni di franchi.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, das elektronische Patientendossier (EPD) weiterzuentwickeln und dessen Verbreitung zu fördern.
+  quote: Der Bundesrat will das elektronische Patientendossier (EPD) weiterentwickeln und dessen Verbreitung vorantreiben.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Um die Verbreitung voranzutreiben, sieht der Bundesrat eine Übergangsfinanzierung für die EPD-Anbieter vor.
+  quote: Um die Verbreitung des EPD aber schon vorher voranzutreiben, sieht der Bundesrat mit einer separaten Vorlage eine Übergangsfinanzierung für die Stammgemeinschaften, also die EPD-Anbieter, vor.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bund kann für jedes eröffnete EPD maximal 30 Franken beisteuern, sofern die Kantone sich in mindestens gleichem Umfang beteiligen.
+  quote: Der Bund kann pro eröffnetes EPD einen Betrag von maximal 30 Franken sprechen. Diese Finanzhilfen sind an eine Beteiligung in mindestens gleichem Umfang durch die Kantone gebunden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Für die Finanzhilfen des Bundes ist ein Rahmen von 30 Millionen Franken geplant.
+  quote: Für die Finanzhilfen des Bundes ist ein Zahlungsrahmen von 30 Millionen Franken vorgesehenen, unter Vorbehalt der Finanzsituation des Bundes.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut dem Entwurf zur umfassenden Gesetzesrevision soll für Personen mit Wohnsitz in der Schweiz und obligatorischer Kranken- oder Militärversicherung automatisch und kostenlos ein EPD eröffnet werden.
+  quote: Der Entwurf zur umfassenden Gesetzesrevision sieht vor, dass für alle Personen, die in der Schweiz wohnen und obligatorisch kranken- oder militärversichert sind, automatisch und kostenlos ein EPD eröffnet wird.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Im Rahmen der umfassenden Revision soll der Bund die inhaltliche Koordination und Finanzierung der Weiterentwicklung des EPD übernehmen.
+  quote: Künftig soll der Bund die Weiterentwicklung des EPD inhaltlich koordinieren und finanzieren.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 2d0070c2f746
+    kindHashes:
+      teaser: aeba3035c3e7
+      summary: 847eb726d365
+      summaryEasy: eb2edcf65322
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6921
+      outputTokens: 1223
+      seconds: 9.2
+      calls: 3
+      chf: 0.007822
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:43+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:f9353d5fe7b1cea9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230061
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9584
+    outputTokens: 1557
+    seconds: 24.3
+    calls: 4
+    chf: 0.00254
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

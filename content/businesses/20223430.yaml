@@ -1,0 +1,217 @@
+# KI-Texte zu Geschäft 22.3430, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223430
+number: '22.3430'
+title:
+  de: Suffizienz und Effizienz. Impulsprogramm für Energiesparmassnahmen
+  fr: Sobriété et efficience. Programme d'impulsion pour les économies d'énergie
+  it: Sobrietà ed efficienza. Programma d'impulso per il risparmio energetico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein Impulsprogramm für Energieeffizienz und -suffizienz zur Einsparung von Strom.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, gemeinsam mit den Kantonen ein Impulsprogramm für Energieeffizienz und -suffizienz zu starten, um bis 2030 jährlich 4 TWh und bis 2040 jährlich 12 TWh Strom einzusparen.
+      facts: [f1, f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert ein Programm zum Sparen von Strom.
+      facts: [f1]
+    - text: Das Programm soll bis 2030 jedes Jahr 4 TWh Strom sparen.
+      facts: [f2]
+    - text: Bis 2040 sollen es 12 TWh pro Jahr sein.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande un programme d'impulsion pour l'efficience et la sobriété énergétiques afin d'économiser du courant.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de lancer, en collaboration avec les cantons, un programme d'impulsion pour l'efficience et la sobriété énergétiques afin d'économiser 4 TWh de courant par an d'ici 2030 et 12 TWh par an d'ici 2040.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un programme pour économiser du courant.
+      facts: [f1]
+    - text: Le programme doit économiser 4 TWh de courant par an d'ici 2030.
+      facts: [f2]
+    - text: D'ici 2040, l'objectif est de 12 TWh par an.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede un programma d'impulso per l'efficienza e la sobrietà energetica per risparmiare elettricità.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di lanciare, in collaborazione con i Cantoni, un programma d'impulso per l'efficienza e la sobrietà energetica, al fine di risparmiare 4 TWh di elettricità all'anno entro il 2030 e 12 TWh all'anno entro il 2040.
+      facts: [f1, f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un programma per risparmiare elettricità.
+      facts: [f1]
+    - text: Il programma deve risparmiare 4 TWh di elettricità all'anno entro il 2030.
+      facts: [f2]
+    - text: Entro il 2040 l'obiettivo è di 12 TWh all'anno.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, gemeinsam mit den Kantonen ein Impulsprogramm für Energieeffizienz und -suffizienz zu starten.
+  quote: Der Bundesrat wird beauftragt, in Zusammenarbeit mit den Kantonen ein ambitioniertes Impulsprogramm im Bereich der Energieeffizienz und -suffizienz zu lancieren.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das Programm soll eine jährliche Stromeinsparung von 4 TWh bis 2030 und 12 TWh bis 2040 erreichen.
+  quote: Ziel des Programms soll sein, bis 2030 pro Jahr 4 TWh und danach weitere 8 TWh Strom jährlich einzusparen, um bis 2040 eine jährliche Energieeinsparung von 12 TWh zu erreichen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Neben effizienteren Systemen soll auch das Prinzip der Suffizienz durch Anpassungen des Lebenswandels und gesellschaftliche Veränderungen integriert werden.
+  quote: Er wird auch aufgefordert, das Prinzip der Suffizienz in die erwähnten Programme aufzunehmen, um den nationalen Verbrauch pro Jahr von rund 60 TWh Strom um 12 TWh zu reduzieren.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde das Einsparziel der Motion einen Rückgang des heutigen Stromverbrauchs der Schweiz um über 7 Prozent bis 2030 bzw. 20 Prozent bis 2040 bedeuten.
+  quote: Das Ziel der Motion, mit einem Impulsprogramm gegenüber heute im Jahr 2030 4 TWh und im Jahr 2040 12 TWh Strom einzusparen, entspricht einem Rückgang von über 7 Prozent bzw. 20 Prozent des heutigen Stromverbrauchs der Schweiz.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass ihm die rechtlichen Kompetenzen für die zur Zielerreichung notwendigen Massnahmen in der Raumplanung und bei Gebäuden fehlen.
+  quote: Der Bund verfügt nicht über die rechtlichen Kompetenzen für Massnahmen, die für Erreichung des Ziels der Motion nötig wären. Massnahmen in Gebäuden und der Raumplanung liegen vor allem in der Zuständigkeit der Kantone.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 71f44f13e865
+    kindHashes:
+      teaser: 2c9274ffae81
+      summary: 473b3d08b8d5
+      summaryEasy: 1cff397334d2
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 5960
+      outputTokens: 878
+      seconds: 3.7
+      calls: 3
+      chf: 0.00621
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:18+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:880dc4e927aff28b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223430
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12064
+    outputTokens: 1506
+    seconds: 21.9
+    calls: 5
+    chf: 0.003015
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

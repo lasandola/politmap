@@ -1,0 +1,268 @@
+# KI-Texte zu Geschäft 23.3483, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233483
+number: '23.3483'
+title:
+  de: Abgeltung der impliziten Staatsgarantie durch systemrelevante Banken
+  fr: Prévoir une rémunération de la garantie implicite de l'Etat par les banques d'importance systémique
+  it: Indennizzo delle garanzie implicite dello Stato da parte delle banche di rilevanza sistemica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt rechtliche Grundlagen für eine finanzielle Abgeltung der impliziten Staatsgarantie für systemrelevante Banken.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat dem Parlament die rechtlichen Grundlagen für eine finanzielle Abgeltung der impliziten Staatsgarantie für systemrelevante Banken vorlegt.
+      facts: [f1]
+    - text: Laut Begründung zahlen diese Banken derzeit keine Abgeltung, im Gegensatz zu den meisten Kantonalbanken.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Zahlung von systemrelevanten Banken.
+      facts: [f1]
+    - text: Diese Banken nutzen eine implizite Staatsgarantie.
+      facts: [f1]
+    - text: Laut Begründung zahlen sie dafür zurzeit kein Geld.
+      facts: [f3]
+    - text: Laut Begründung zahlen die meisten Kantonalbanken jedoch.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande des bases légales pour la rémunération de la garantie implicite de l'État pour les banques d'importance systémique.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral soumette au Parlement les bases légales pour la rémunération de la garantie implicite de l'État pour les banques d'importance systémique.
+      facts: [f1]
+    - text: Selon le développement, ces banques ne versent actuellement aucune rémunération, contrairement à la plupart des banques cantonales.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un paiement des banques d'importance systémique.
+      facts: [f1]
+    - text: Ces banques utilisent une garantie implicite de l'État.
+      facts: [f1]
+    - text: Selon le développement, elles ne paient rien pour cela actuellement.
+      facts: [f3]
+    - text: Selon le développement, la plupart des banques cantonales paient toutefois.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede basi legali per un indennizzo finanziario della garanzia implicita dello Stato per le banche di rilevanza sistemica.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale sottoponga al Parlamento le basi legali per un indennizzo finanziario della garanzia implicita dello Stato per le banche di rilevanza sistemica.
+      facts: [f1]
+    - text: Secondo la motivazione, queste banche attualmente non versano alcun indennizzo, a differenza della maggior parte delle banche cantonali.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un pagamento dalle banche di rilevanza sistemica.
+      facts: [f1]
+    - text: Queste banche beneficiano di una garanzia implicita dello Stato.
+      facts: [f1]
+    - text: Secondo la motivazione, attualmente non pagano nulla per questo.
+      facts: [f3]
+    - text: Secondo la motivazione, la maggior parte delle banche cantonali invece paga.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll dem Parlament die rechtlichen Grundlagen für eine finanzielle Abgeltung der impliziten Staatsgarantie für systemrelevante Banken vorlegen.
+  quote: Der Bundesrat wird beauftragt, dem Parlament die rechtlichen Grundlagen für die finanzielle Abgeltung der impliziten Staatsgarantie, welche die systemrelevanten Banken geniessen, zu unterbreiten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung gelten Banken als systemrelevant, wenn ihr Ausfall die Schweizer Volkswirtschaft und das Finanzsystem erheblich schädigen würde.
+  quote: Gemäss der Eidgenössischen Finanzmarktaufsicht FINMA gilt eine Bank als systemrelevant, wenn ihr Ausfall die Schweizer Volkswirtschaft und das schweizerische Finanzsystem erheblich schädigen würde.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass systemrelevante Banken im Gegensatz zu den meisten Kantonalbanken derzeit keine Abgeltung für die implizite Staatsgarantie zahlen.
+  quote: Für diese implizite Staatsgarantie zahlen die systemrelevanten Banken allerdings keine Abgeltung - ganz im Gegensatz zu den meisten Kantonalbanken, die den Kantonen für die Staatsgarantie jährlich viel Geld abliefern.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, die Too-big-to-fail-Regulierung umfassend zu evaluieren und die Ergebnisse innerhalb eines Jahres dem Parlament zu unterbreiten.
+  quote: Das EFD wird - unter Einbezug externer Gutachten - einerseits die Umstände gründlich analysieren, die das Massnahmenpaket vom 16. und 19.3.2023 nötig machten, und andererseits auch die Too-big-to-fail-Regulierung umfassend evaluieren.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann er sich aktuell nicht zu konkreten Massnahmen bezüglich einer Abgeltung der impliziten Staatsgarantie verpflichten.
+  quote: Daher kann sich der Bundesrat zum aktuellen Zeitpunkt nicht zu konkreten Massnahmen in diesem Bereich verpflichten.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 134 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: a501795d26ff
+    kindHashes:
+      teaser: d9d88b45a862
+      summary: 337c9263d205
+      summaryEasy: cc3211242e23
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6259
+      outputTokens: 1268
+      seconds: 8.6
+      calls: 3
+      chf: 0.007559
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:02+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6f632e76d3e4d2a1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233483
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: finma
+    version: 0.2.0
+    kind: Aufsicht
+    de:
+      name: Eidgenössische Finanzmarktaufsicht
+      abbreviation: FINMA
+    fr:
+      name: Autorité fédérale de surveillance des marchés financiers
+      abbreviation: FINMA
+    it:
+      name: Autorità federale di vigilanza sui mercati finanziari
+      abbreviation: FINMA
+  usage:
+    inputTokens: 10747
+    outputTokens: 1493
+    seconds: 20.3
+    calls: 5
+    chf: 0.002747
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

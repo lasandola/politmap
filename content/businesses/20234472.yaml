@@ -1,0 +1,273 @@
+# KI-Texte zu Geschäft 23.4472, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234472
+number: '23.4472'
+title:
+  de: Schutz der Schweizer Landesgrenzen
+  fr: Protection des frontières nationales
+  it: Protezione delle frontiere nazionali svizzere
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt systematische Kontrollen von einreisenden Personen an der Schweizer Landesgrenze.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert systematische Kontrollen von einreisenden Personen an der Schweizer Landesgrenze und die Verweigerung der Einreise für Personen ohne gültigen Aufenthaltstitel oder Einreiseberechtigung.
+      facts: [f1, f2]
+    - text: Laut Begründung stieg die Zahl der illegalen Aufenthalte von weniger als 19'000 im Jahr 2021 auf 52 000 im Jahr 2022.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da die Voraussetzungen für Binnengrenzkontrollen nach Artikel 25 Schengener Grenzkodex derzeit nicht gegeben seien und systematische Kontrollen starke Auswirkungen auf die Grenzregionen hätten.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: Eine Motion fordert systematische Kontrollen an der Schweizer Landesgrenze.
+      facts: [f1]
+    - text: Personen ohne gültigen Aufenthaltstitel sollen nicht einreisen dürfen.
+      facts: [f2]
+    - text: Laut Begründung gab es im Jahr 2022 52 000 illegale Aufenthalte.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande des contrôles systématiques des personnes entrant à la frontière suisse.
+      facts: [f1]
+    summary:
+    - text: La motion demande des contrôles systématiques des personnes entrant à la frontière suisse et le refus d'entrée aux personnes ne disposant pas d'un titre de séjour valable ou d'une autre autorisation d'entrée.
+      facts: [f1, f2]
+    - text: Selon le développement, le nombre de séjours illégaux est passé de moins de 19 000 en 2021 à 52 000 en 2022.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion, car les conditions pour des contrôles aux frontières intérieures selon l'art. 25 du code frontières Schengen ne sont pas réunies actuellement et des contrôles systématiques auraient des répercussions considérables sur les régions frontalières.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: Une motion demande des contrôles systématiques à la frontière suisse.
+      facts: [f1]
+    - text: Les personnes sans titre de séjour valable ne doivent pas entrer.
+      facts: [f2]
+    - text: Selon le développement, il y avait 52 000 séjours illégaux en 2022.
+      facts: [f3]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede controlli sistematici delle persone che entrano alla frontiera nazionale svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede controlli sistematici delle persone che entrano alla frontiera nazionale svizzera e il rifiuto dell’entrata per le persone che non dispongono di un titolo di soggiorno valido o di un’altra autorizzazione d’entrata.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, il numero di soggiorni illegali è passato da poco meno di 19 000 nel 2021 a 52 000 nel 2022.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché le condizioni per l’introduzione di controlli alle frontiere interne in virtù dell’articolo 25 del codice frontiere Schengen non siano attualmente adempiute e controlli sistematici avrebbero forti ripercussioni per le regioni di confine.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: Una mozione chiede controlli sistematici alla frontiera nazionale svizzera.
+      facts: [f1]
+    - text: Le persone senza un titolo di soggiorno valido non devono poter entrare.
+      facts: [f2]
+    - text: Secondo la motivazione, nel 2022 c'erano 52 000 soggiorni illegali.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert systematische Kontrollen von einreisenden Personen an der Schweizer Landesgrenze.
+  quote: Einreisende Personen werden an der Schweizer Landesgrenze systematisch kontrolliert.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Personen ohne gültigen Aufenthaltstitel oder Einreiseberechtigung soll die Einreise verweigert werden.
+  quote: Personen ohne gültigen Aufenthaltstitel oder anderweitiger Einreiseberechtigung wird keine Einreise gewährt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Zahl der illegalen Aufenthalte von weniger als 19'000 im Jahr 2021 auf 52 000 im Jahr 2022 gestiegen ist.
+  quote: Während im Jahr 2021 etwas weniger als 19'000 illegale Aufenthalte gezählt wurden, stieg die Zahl im Jahr 2022 auf 52 000.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die Voraussetzungen für die Einführung von Binnengrenzkontrollen nach Artikel 25 Schengener Grenzkodex derzeit nicht gegeben.
+  quote: ist er nach wie vor der Auffassung, dass die Voraussetzungen für die Einführung von Binnengrenzkontrollen nach Artikel 25 Schengener Grenzkodex für die Schweiz heute nicht gegeben sind.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass systematische Kontrollen aufgrund der hohen Zahl täglicher Grenzübertritte starke Auswirkungen auf die Grenzregionen hätten.
+  quote: Die Erhöhung der Kontrolldichte und die Einführung von Binnengrenzkontrollen bis hin zu systematischen beziehungsweise vollständigen Kontrollen hätten angesichts der mehreren hunderttausend Grenzübertritte pro Tag starke Auswirkungen auf die Grenzregionen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 611 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 650 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 30a6eb5bf845
+    kindHashes:
+      teaser: d79094280621
+      summary: 9ce479189298
+      summaryEasy: e84e4bc045f3
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6591
+      outputTokens: 1379
+      seconds: 12.0
+      calls: 3
+      chf: 0.008092
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«ne doivent pas entrer»: Der deutsche Satz sagt, Personen sollen nicht einreisen dürfen (Verbot), während die Übersetzung sagt, sie dürfen nicht einreisen (Fähigkeit/Ausschluss). «Ne doivent pas entrer» ist ein Verbot, aber «sollen nicht einreisen dürfen» bedeutet, das Einreiseverbot soll gelten, was im Französischen mit «ne devraient pas être autorisées à entrer» besser wiedergegeben wäre.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«poco meno di 19 000»: Der deutsche Satz sagt «weniger als 19''000», die Übersetzung sagt «poco meno di» (etwas weniger als/wenig weniger als), was eine andere Nuance ist.'
+      kind: number
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«in virtù dell''articolo 25 del codice frontiere Schengen»: Der deutsche Satz sagt «nach Artikel 25 Schengener Grenzkodex», die Übersetzung fügt «in virtù di» (kraft, aufgrund von) hinzu, was eine zusätzliche kausale Bedeutung suggeriert, die im Deutschen nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:31+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7bf40610a0caf116
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234472
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20004'
+    business: 20254588
+    de:
+      name: Fraktion der Schweizerischen Volkspartei
+      abbreviation: Fraktion V
+    fr:
+      name: Groupe de l'Union démocratique du Centre
+      abbreviation: Groupe V
+    it:
+      name: Gruppo dell'Unione democratica di Centro
+      abbreviation: Gruppo V
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bazg
+    version: 0.2.0
+    kind: Amt
+    de:
+      name: Bundesamt für Zoll und Grenzsicherheit
+      abbreviation: BAZG
+    fr:
+      name: Office fédéral de la douane et de la sécurité des frontières
+      abbreviation: OFDF
+    it:
+      name: Ufficio federale della dogana e della sicurezza dei confini
+      abbreviation: UDSC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9371
+    outputTokens: 1557
+    seconds: 25.9
+    calls: 4
+    chf: 0.002497
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

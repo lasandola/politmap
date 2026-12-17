@@ -1,0 +1,250 @@
+# KI-Texte zu Geschäft 22.3553, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223553
+number: '22.3553'
+title:
+  de: Chance für eine ÖV-Offensive nutzen. Halbtaxabonnement für 100 Franken
+  fr: Promouvoir les transports publics. Demi-tarif à 100 francs
+  it: Cogliere l'occasione per lanciare un'offensiva TP. Il metà-prezzo a 100 franchi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass das Halbtax-Abonnement im öffentlichen Verkehr künftig für 100 Franken pro Jahr erhältlich ist.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass das Halbtax-Abonnement im öffentlichen Verkehr künftig für 100 Franken pro Jahr erhältlich sein soll, wobei der Preis periodisch an die Teuerung angepasst werden kann.
+      facts: [f1, f2]
+    - text: Laut Bundesrat liegt die Tarifhoheit bei den Transportunternehmen und der aktuelle Preis sei gerechtfertigt.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert ein Halbtax-Abonnement für 100 Franken pro Jahr.
+      facts: [f1]
+    - text: Der Preis soll sich bei einer Teuerung anpassen können.
+      facts: [f2]
+    - text: Der Bundesrat findet den heutigen Preis gerechtfertigt.
+      facts: [f5]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que l'abonnement demi-tarif soit désormais disponible pour 100 francs par an.
+      facts: [f1]
+    summary:
+    - text: La motion demande que l'abonnement demi-tarif soit désormais disponible pour 100 francs par an, le prix pouvant être périodiquement adapté au renchérissement.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, la souveraineté tarifaire appartient aux entreprises de transport et le prix actuel est justifié.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un abonnement demi-tarif pour 100 francs par an.
+      facts: [f1]
+    - text: Le prix doit pouvoir s'adapter en cas de renchérissement.
+      facts: [f2]
+    - text: Le Conseil fédéral juge le prix actuel justifié.
+      facts: [f5]
+    - text: Il propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che l'abbonamento metà-prezzo nei trasporti pubblici costi in futuro 100 franchi all'anno.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che l'abbonamento metà-prezzo nei trasporti pubblici sia in futuro disponibile a 100 franchi all'anno, con un prezzo che possa essere periodicamente adeguato al rincaro.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale, la sovranità tariffale spetta alle imprese di trasporto e l'attuale prezzo è giustificato.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede l'abbonamento metà-prezzo a 100 franchi all'anno.
+      facts: [f1]
+    - text: Il prezzo deve poter essere adeguato al rincaro.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene giustificato il prezzo attuale.
+      facts: [f5]
+    - text: Propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass das Halbtax-Abonnement im öffentlichen Verkehr künftig für 100 Franken pro Jahr erhältlich sein soll.
+  quote: Der Bundesrat wird beauftragt die nötigen Massnahmen zu ergreifen, damit das Halbtax-Abonnement im öffentlichen Verkehr in Zukunft für 100 Franken pro Jahr erworben werden kann.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird vorgeschlagen, dass der Preis des Abonnements periodisch an die Teuerung angepasst werden kann.
+  quote: Der Preis kann periodisch der Teuerung angepasst werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Senkung des Preises die Attraktivität des öffentlichen Verkehrs gegenüber dem motorisierten Individualverkehr steigern soll.
+  quote: Dazu braucht es eine spürbare Verbesserung der relativen Preise zwischen motorisiertem Individualverkehr und dem öV.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Tarifhoheit bei den Transportunternehmen.
+  quote: Die Tarifhoheit liegt bei den Transportunternehmen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält den aktuellen Preis des Halbtaxabos für gerechtfertigt, da sich Qualität und Quantität des Angebots seit 1987 stark verbessert haben.
+  quote: Der Bundesrat erachtet deshalb den heutigen Preis des Halbtaxabos als gerechtfertigt.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 6a6aa7290a7b
+    kindHashes:
+      teaser: 44201714ff53
+      summary: 95a94818e4cf
+      summaryEasy: 5b72e28b3d3a
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6149
+      outputTokens: 1256
+      seconds: 9.7
+      calls: 3
+      chf: 0.007457
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«un abonnement demi-tarif»: Der deutsche Satz sagt, die Motion fordere ein Halbtax-Abonnement für 100 Franken, nicht dass sie ein solches Abonnement verlange. Die Übersetzung suggeriert, die Motion sei bereits ein Abonnement.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:24+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2698be7a3705344b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223553
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: authors.organ
+    key: '20002'
+    business: 20263854
+    de:
+      name: Sozialdemokratische Fraktion
+      abbreviation: Fraktion S
+    fr:
+      name: Groupe socialiste
+      abbreviation: Groupe S
+    it:
+      name: Gruppo socialista
+      abbreviation: Gruppo S
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8766
+    outputTokens: 1228
+    seconds: 18.5
+    calls: 4
+    chf: 0.002244
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

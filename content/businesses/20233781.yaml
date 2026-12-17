@@ -1,0 +1,226 @@
+# KI-Texte zu Geschäft 23.3781, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233781
+number: '23.3781'
+title:
+  de: Wohnungsnot, Wohnungskündigungen und Obdachlosigkeit. Es braucht eine nationale Strategie
+  fr: Crise du logement, évacuations de locataires et sans-abrisme. Pour une stratégie nationale
+  it: Crisi dell'alloggio, sfratto di inquilini e fenomeno dei senzatetto. Per una strategia nazionale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über Wohnungskündigungen und Massnahmen gegen Obdachlosigkeit.
+      facts: [f1, f2]
+    summary:
+    - text: Das Postulat fordert vom Bundesrat einen Bericht über das Ausmass und die Umstände von Wohnungskündigungen sowie über Massnahmen zur Unterstützung der betroffenen Mieter.
+      facts: [f1]
+    - text: Ziel ist es, das Risiko zunehmender Obdachlosigkeit einzuschätzen und Strategien zur Verhinderung aufzuzeigen.
+      facts: [f2]
+    - text: Laut Bundesrat sind die Kantone, Städte und Gemeinden für die Bekämpfung und Verhinderung von Obdachlosigkeit zuständig.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f4]
+    summaryEasy:
+    - text: Das Postulat verlangt einen Bericht über Wohnungskündigungen.
+      facts: [f1]
+    - text: Der Bericht soll zeigen, wie viele Menschen ihre Wohnung verlieren.
+      facts: [f1]
+    - text: Er soll Strategien gegen Obdachlosigkeit aufzeigen.
+      facts: [f2]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les évacuations de locataires et la lutte contre le sans-abrisme.
+      facts: [f1, f2]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur l'ampleur et les circonstances des évacuations de locataires ainsi que sur les mesures de soutien aux locataires concernés.
+      facts: [f1]
+    - text: L'objectif est d'apprécier le risque d'augmentation du sans-abrisme et d'esquisser des stratégies pour l'empêcher.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les cantons, les villes et les communes sont responsables de la prévention et de la lutte contre le sans-abrisme.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f4]
+    summaryEasy:
+    - text: Le postulat demande un rapport sur les évacuations de locataires.
+      facts: [f1]
+    - text: Le rapport doit montrer combien de personnes perdent leur logement.
+      facts: [f1]
+    - text: Il doit proposer des stratégies contre le sans-abrisme.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il postulato chiede al Consiglio federale un rapporto sugli sfratti e sulle misure contro i senzatetto.
+      facts: [f1, f2]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulla portata e sulle circostanze degli sfratti, nonché sulle misure di sostegno agli inquilini interessati.
+      facts: [f1]
+    - text: L'obiettivo è valutare il rischio di un aumento del fenomeno dei senzatetto e delineare strategie per impedirlo.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, la competenza in merito alla lotta e alla prevenzione del problema dei senzatetto spetta ai Cantoni, alle città e ai Comuni.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f4]
+    summaryEasy:
+    - text: Il postulato chiede un rapporto sugli sfratti.
+      facts: [f1]
+    - text: Il rapporto deve mostrare quante persone perdono la casa.
+      facts: [f1]
+    - text: Deve indicare strategie contro i senzatetto.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Postulat fordert vom Bundesrat einen Bericht über das Ausmass und die Umstände von Wohnungskündigungen sowie über Massnahmen zur Unterstützung der betroffenen Mieter.
+  quote: Mit diesem Postulat wird der Bundesrat beauftragt, einen Bericht über das Ausmass und die Umstände der Wohnungskündigungen sowie über die Massnahmen zur Unterstützung der betroffenen Mieterinnen und Mieter und deren Wirksamkeit zu erstellen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel des Berichts soll es sein, das Risiko zunehmender Obdachlosigkeit einzuschätzen und Strategien zur Verhinderung dieser Entwicklung aufzuzeigen.
+  quote: Mit dem Bericht soll das Risiko einer zunehmenden Obdachlosigkeit oder von sehr prekären Situationen infolge von Wohnungsverlust eingeschätzt und Strategien zur Verhinderung dieser Entwicklung sollen aufgezeigt werden.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Begründung führt an, dass das Obligationenrecht Kündigungen bei Zahlungsverzug ohne Rücksicht auf die soziale Situation der Mieter erlaube.
+  quote: Bei Zahlungsverzug erlaubt das Obligationenrecht der Vermieterin oder dem Vermieter, den Mietvertrag zu kündigen, ohne Rücksicht auf den Grund des Zahlungsausfalls, die Missbräuchlichkeit der Miete (die eine Entschädigung ermöglichen sollte) und die soziale Situation der Mieterin oder des Mieters.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist das Mieterausweisungsverfahren grundsätzlich im kantonalen Recht geregelt und der Bund kann hier nur wenig Einfluss nehmen.
+  quote: Das Mieterausweisungsverfahren ist grundsätzlich im kantonalen Recht geregelt. Der Bund kann in diesem Bereich nur wenig Einfluss nehmen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass die Kantone, Städte und Gemeinden für die Bekämpfung und Verhinderung von Obdachlosigkeit zuständig sind.
+  quote: Wie der Bundesrat in seiner Stellungnahme zum Postulat 22.4349 bereits festgestellt hat, sind grundsätzlich die Kantone, Städte und Gemeinden für die Bekämpfung und Verhinderung von Obdachlosigkeit zuständig.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 29a7088109dc
+    kindHashes:
+      teaser: e6d718e72ccc
+      summary: 20e07ab594ec
+      summaryEasy: 9cc2e4100dd2
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6466
+      outputTokens: 1104
+      seconds: 9.1
+      calls: 3
+      chf: 0.007192
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:15+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:d72facbc92375bce
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233781
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121027'
+    business: 20250065
+    kind: Amt
+    de:
+      name: Bundesamt für Wohnungswesen
+      abbreviation: BWO
+    fr:
+      name: Office fédéral du logement
+      abbreviation: OFL
+    it:
+      name: Ufficio federale delle abitazioni
+      abbreviation: UFAB
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9555
+    outputTokens: 1481
+    seconds: 26.6
+    calls: 4
+    chf: 0.002503
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

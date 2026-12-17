@@ -1,0 +1,264 @@
+# KI-Texte zu Geschäft 23.3751, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233751
+number: '23.3751'
+title:
+  de: Die Wirkungen von Gesetzentwürfen müssen für Nutzerinnen und Nutzer transparent sein
+  fr: Les effets des projets législatifs doivent être transparents pour les usagers
+  it: Gli effetti dei progetti legislativi devono essere trasparenti per gli utenti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Folgen von Gesetzentwürfen für Nutzer und Konsumenten transparent gemacht werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung der Richtlinien des Bundesrates für die Regulierungsfolgenabschätzung, um die Auswirkungen von Rechtsetzungsvorhaben auf Nutzer und Konsumenten ausdrücklich zu erwähnen.
+      facts: [f1]
+    - text: Laut Bundesrat sind diese Auswirkungen bereits in den bestehenden Richtlinien erfasst und werden untersucht.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für Gesetzentwürfe.
+      facts: [f1]
+    - text: Die Folgen für Nutzer und Konsumenten sollen klar benannt werden.
+      facts: [f1]
+    - text: Der Bundesrat sagt, dass diese Folgen schon geprüft werden.
+      facts: [f3, f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que les effets des projets législatifs pour les usagers et les consommateurs soient transparents.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification des Directives du Conseil fédéral concernant l'analyse d'impact de la réglementation afin d'y mentionner expressément les effets des projets législatifs pour les usagers et les consommateurs.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, ces effets sont déjà pris en compte et examinés dans les directives existantes.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut de nouvelles règles pour les projets législatifs.
+      facts: [f1]
+    - text: Les effets pour les usagers et les consommateurs doivent être clairs.
+      facts: [f1]
+    - text: Le Conseil fédéral dit que ces effets sont déjà examinés.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che gli effetti dei progetti legislativi per gli utenti e i consumatori siano trasparenti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica delle Direttive del Consiglio federale per l’analisi d’impatto della regolamentazione per menzionare espressamente gli effetti dei progetti legislativi sugli utenti e sui consumatori.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, tali effetti sono già contenuti nelle direttive esistenti e vengono esaminati.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per i progetti legislativi.
+      facts: [f1]
+    - text: Gli effetti per utenti e consumatori devono essere chiari.
+      facts: [f1]
+    - text: Il Consiglio federale dice che questi effetti sono già esaminati.
+      facts: [f3, f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung der RFA-Richtlinien des Bundesrates, um die Folgen von Rechtsetzungsvorhaben für Nutzer und Konsumenten ausdrücklich zu erwähnen.
+  quote: Ziffer 1.3 Absatz 1 der Richtlinien des Bundesrates für die Regulierungsfolgenabschätzung bei Rechtsetzungsvorhaben des Bundes (RFA-Richtlinien) ist so zu ändern, dass auch die Folgen von Rechtsetzungsvorhaben auf Nutzerinnen und Nutzer sowie auf Konsumentinnen und Konsumenten die (natürliche und juristische Personen) berücksichtigt und ausdrücklich erwähnt werden müssen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass bei Vorhaben, die zu Mehrkosten für Nutzer führen, die Vorteile aufgezeigt werden müssen oder die Kosten sinken sollten, wenn Verwaltungen Einsparungen erzielen.
+  quote: Bei Rechtsetzungsvorhaben, die bei den Nutzerinnen und Nutzern zu zusätzlichen Kosten führen, ist darauf hinzuweisen und es sind die Vorteile aufzuzeigen, die ihnen im Gegenzug erwachsen. Gibt es keine Vorteile, ist von einer Erhöhung der Kosten abzusehen, ja, die Kosten müssen sogar sinken, wenn die öffentlichen Verwaltungen Einsparungen erzielen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden im Rahmen der RFA bereits die Auswirkungen auf betroffene Akteure wie Unternehmen und Konsumenten sowie die Gesamtwirtschaft untersucht.
+  quote: Im Rahmen der RFA werden insbesondere die Auswirkungen von Rechtssetzungsvorhaben auf die betroffenen Akteure sowie auf die Gesamtwirtschaft untersucht.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass die Auswirkungen auf Nutzer und Konsumenten bereits in den bestehenden RFA-Richtlinien erfasst sind.
+  quote: Die Auswirkungen auf Nutzer und Konsumenten sind in den RFA-Richtlinien mit dem Prüfpunkt 3 in Ziffer 2 Absatz 1 erfasst und im RFA-Handbuch konkretisiert.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: klar
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: ee23e1418063
+    kindHashes:
+      teaser: d9849d4bc9ec
+      summary: ff372c9bfc64
+      summaryEasy: e40fab137822
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6616
+      outputTokens: 1148
+      seconds: 8.4
+      calls: 3
+      chf: 0.007414
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«de nouvelles règles»: Der deutsche Satz sagt nicht, dass es um neue Regeln geht, sondern allgemein um Regeln.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«nuove regole»: Der deutsche Satz sagt nicht "neue Regeln", sondern eine Änderung der bestehenden Richtlinien. Es geht um eine Modifikation, nicht um neue Regeln generell.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:13+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ae9e21cccacfc402
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233751
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9163
+    outputTokens: 1454
+    seconds: 25.7
+    calls: 4
+    chf: 0.002414
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

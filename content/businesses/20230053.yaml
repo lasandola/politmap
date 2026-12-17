@@ -1,0 +1,262 @@
+# KI-Texte zu Geschäft 23.053, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230053
+number: '23.053'
+title:
+  de: Weiterentwicklung des Schengen-Besitzstands (Überwachungsmechanismus)
+  fr: Développement de l’acquis de Schengen (mécanisme d’évaluation)
+  it: Sviluppo dell’acquis di Schengen
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die EU-Verordnung 2022/922 zur Schengen-Evaluierung übernehmen.
+      facts: [f4]
+    summary:
+    - text: Der Bundesrat beantragt die Genehmigung des Notenaustausches zwischen der Schweiz und der EU zur Übernahme der Verordnung (EU) 2022/922.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat will eine neue EU-Regel übernehmen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut reprendre le règlement (UE) 2022/922 sur l'évaluation de Schengen.
+      facts: [f4]
+    summary:
+    - text: Le Conseil fédéral propose l'approbation de l'échange de notes entre la Suisse et l'UE concernant la reprise du règlement (UE) 2022/922.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut reprendre une nouvelle règle de l'UE.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole recepire il regolamento UE 2022/922 sulla valutazione dell'acquis di Schengen.
+      facts: [f4]
+    summary:
+    - text: Il Consiglio federale propone di approvare lo scambio di note tra la Svizzera e l'UE relativo al recepimento del regolamento (UE) 2022/922.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole recepire una nuova regola UE.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Ziel der Übernahme der EU-Verordnung ist eine einheitliche Rechtsanwendung in allen Schengen-Staaten durch ein effizienteres Evaluierungsverfahren.
+  quote: Die Überprüfung des Schengen-Besitzstandes soll effizienter und wirksamer werden, dank einem revidierten Evaluierungsverfahren. Ziel ist eine einheitliche Rechtsanwendung in sämtlichen Schengen-Staaten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die neue Verordnung (EU) 2022/922 sieht Massnahmen zur Beschleunigung, Flexibilisierung und gezielteren Nutzung von Prüfinstrumenten vor.
+  quote: Die wichtigsten Neuerungen umfassen Massnahmen zur Beschleunigung des Verfahrens, zur Flexibilisierung sowie zur gezielten Nutzung der zur Verfügung stehenden Prüfinstrumente.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Schweiz ist im Rahmen des Schengen-Assoziierungsabkommens grundsätzlich zur Übernahme aller Weiterentwicklungen des Schengen-Besitzstandes verpflichtet.
+  quote: Die Schweiz hat sich im Rahmen des Schengen-Assoziierungsabkommens gegenüber der EU grundsätzlich zur Übernahme aller Weiterentwicklungen des Schengen-Besitzstandes verpflichtet.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat die Botschaft zur Genehmigung des Notenaustausches zwischen der Schweiz und der EU verabschiedet.
+  quote: Der Bundesrat hat an seiner Sitzung vom 21. Juni 2023 die Ergebnisse der Vernehmlassung zur Übernahme der Verordnung (EU) 2022/922 zur Schengen-Evaluierung zur Kenntnis genommen und die Botschaft zur Genehmigung des Notenaustausches zwischen der Schweiz und der EU verabschiedet.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Das Genehmigungsverfahren muss bis zum 16. Juni 2024 abgeschlossen sein.
+  quote: Die Schweiz verfügt über eine Frist von maximal 2 Jahren (ein allfälliges Referendum eingerechnet), um das Genehmigungsverfahren abzuschliessen. Die Frist läuft am 16. Juni 2024 ab.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.6, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: d13c0f7cf1c5
+    kindHashes:
+      teaser: 9e65fa95094a
+      summary: f5bceac8fabd
+      summaryEasy: f258926fd4dc
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 5409
+      outputTokens: 382
+      seconds: 4.4
+      calls: 3
+      chf: 0.004391
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:40+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:d5eec042f2053b7c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230053
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8424
+    outputTokens: 898
+    seconds: 14.4
+    calls: 4
+    chf: 0.002044
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

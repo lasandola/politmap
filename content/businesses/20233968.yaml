@@ -1,0 +1,270 @@
+# KI-Texte zu Geschäft 23.3968, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233968
+number: '23.3968'
+title:
+  de: Schutzstatus S. Zugang zum Arbeitsmarkt erleichtern
+  fr: Statut de protection S. Faciliter l'accès au marché du travail
+  it: Statuto di protezione S. Agevolare l'accesso al mercato del lavoro
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, den Zugang zum Arbeitsmarkt für Personen mit Schutzstatus S zu erleichtern.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung der rechtlichen Grundlagen, um den Arbeitsmarktzugang für Personen mit Schutzstatus S zu erleichtern.
+      facts: [f1]
+    - text: Die Bewilligungspflicht für Arbeitsverhältnisse soll durch eine Meldepflicht ersetzt werden.
+      facts: [f2]
+    - text: Laut Begründung sollen so administrative Hürden bei der Anstellung abgebaut werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will den Zugang zur Arbeit für Personen mit Schutzstatus S erleichtern.
+      facts: [f1]
+    - text: Laut Begründung braucht es bisher eine Bewilligung für die Arbeit.
+      facts: [f4]
+    - text: Die Motion fordert, dass man die Arbeit nur noch melden muss.
+      facts: [f2]
+    - text: Der Bundesrat ist mit dieser Forderung einverstanden.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande de faciliter l'accès au marché du travail pour les personnes bénéficiant du statut de protection S.
+      facts: [f1]
+    summary:
+    - text: La motion demande une adaptation des bases légales afin de faciliter l'accès au marché du travail pour les personnes bénéficiant du statut de protection S.
+      facts: [f1]
+    - text: L'obligation d'autorisation pour les rapports de travail doit être remplacée par un devoir d'annonce.
+      facts: [f2]
+    - text: Selon le développement, cela doit permettre de réduire les obstacles administratifs lors de l'engagement.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut faciliter l'accès au travail pour les personnes avec le statut S.
+      facts: [f1]
+    - text: Selon le développement, il faut jusqu'ici une autorisation pour travailler.
+      facts: [f4]
+    - text: La motion demande de devoir seulement annoncer le travail.
+      facts: [f2]
+    - text: Le Conseil fédéral est d'accord avec cette demande.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di agevolare l'accesso al mercato del lavoro per le persone con statuto di protezione S.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un adeguamento delle basi legali per agevolare l'accesso al mercato del lavoro per le persone con statuto di protezione S.
+      facts: [f1]
+    - text: L'obbligo di autorizzazione per i contratti di lavoro deve essere sostituito da un obbligo di notifica.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò dovrebbe abbattere gli ostacoli amministrativi all'assunzione.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole agevolare l'accesso al lavoro per chi ha lo statuto S.
+      facts: [f1]
+    - text: Secondo la motivazione, finora serve un'autorizzazione per lavorare.
+      facts: [f4]
+    - text: La mozione chiede che il lavoro debba essere solo notificato.
+      facts: [f2]
+    - text: Il Consiglio federale è d'accordo con questa richiesta.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der rechtlichen Grundlagen, um den Arbeitsmarktzugang für Personen mit Schutzstatus S zu erleichtern.
+  quote: Der Bundesrat wird beauftragt, die rechtlichen Grundlagen dahingehend anzupassen, dass der Zugang zum Arbeitsmarkt für Personen mit Schutzstatus S durch die folgende Änderung erleichtert wird
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Konkret soll die Bewilligungspflicht für Arbeitsverhältnisse bei Personen mit Schutzstatus S durch eine Meldepflicht ersetzt werden.
+  quote: Die Bewilligungspflicht von Arbeitsverhältnissen für Personen mit Schutzstatus S soll in eine Meldepflicht umgewandelt werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass administrative Hürden bei der Anstellung von Personen aus dem Asyl- und Härtefallbereich abgebaut werden sollen.
+  quote: Die Hürden für eine Arbeitstätigkeit für Personen mit Schutzstatus S sollen durch die Beseitigung von administrativen Hürden bei der Anstellung von Personen aus dem Asyl- und Härtefallbereich abgebaut werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung besteht für Personen mit Schutzstatus S aktuell eine Bewilligungspflicht für Erwerbstätigkeiten sowie für Stellenwechsel.
+  quote: Im Unterschied zur vorläufigen Aufnahme besteht für Personen mit Schutzstatus S eine Bewilligungspflicht für die Aufnahme einer selbständigen oder unselbständigen Erwerbstätigkeit sowie für den Stellenwechsel.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 91aa74ced54b
+    kindHashes:
+      teaser: 144d1dd8202a
+      summary: a875983d34ba
+      summaryEasy: '701857601791'
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6407
+      outputTokens: 1084
+      seconds: 7.2
+      calls: 3
+      chf: 0.007096
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5202/20261211T151450Z
+  downloadedAt: '2026-12-11T15:15:29+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:00ae30c11ab01d94
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233968
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10011'
+    business: 20264063
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9641
+    outputTokens: 1339
+    seconds: 22.4
+    calls: 5
+    chf: 0.002464
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

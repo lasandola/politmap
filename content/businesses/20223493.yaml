@@ -1,0 +1,292 @@
+# KI-Texte zu Geschäft 22.3493, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223493
+number: '22.3493'
+title:
+  de: Reduzieren wir die Geschwindigkeit auf der Autobahn, um unsere Abhängigkeit von fossilen Energien zu verringern!
+  fr: Pour limiter notre dépendance aux énergies fossiles, réduisons la vitesse sur l'autoroute!
+  it: Riduciamo la velocità in autostrada per limitare la nostra dipendenza dai combustibili fossili!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Höchstgeschwindigkeit auf Schweizer Autobahnen auf 100 km/h begrenzt wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die Höchstgeschwindigkeit auf Schweizer Autobahnen auf 100 km/h zu begrenzen.
+      facts: [f1]
+    - text: Laut Begründung soll dies den Treibstoffverbrauch pro Kilometer senken und die Abhängigkeit von fossilen Energieträgern verringern.
+      facts: [f2, f3]
+    - text: Laut Bundesrat hätte die Massnahme kurzfristig kaum Einfluss auf die Unabhängigkeit der Schweiz von russischen Rohstoffen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion verlangt eine neue Höchstgeschwindigkeit auf Autobahnen.
+      facts: [f1]
+    - text: Die Geschwindigkeit soll auf 100 km/h begrenzt werden.
+      facts: [f1]
+    - text: Laut Begründung soll das den Treibstoffverbrauch senken.
+      facts: [f3]
+    - text: Laut Begründung soll die Schweiz weniger fossile Energien brauchen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande de limiter la vitesse maximale sur les autoroutes suisses à 100 km/h.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de limiter la vitesse maximale sur les autoroutes en Suisse à 100 km/h.
+      facts: [f1]
+    - text: Selon le développement, cela devrait réduire la consommation de carburant par kilomètre et diminuer la dépendance aux énergies fossiles.
+      facts: [f2, f3]
+    - text: Selon le Conseil fédéral, la mesure n'aurait guère d'impact à court terme sur l'indépendance de la Suisse vis-à-vis des matières premières russes.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande une nouvelle vitesse maximale sur les autoroutes.
+      facts: [f1]
+    - text: La vitesse doit être limitée à 100 km/h.
+      facts: [f1]
+    - text: Selon le développement, cela doit réduire la consommation de carburant.
+      facts: [f3]
+    - text: Selon le développement, la Suisse doit moins utiliser d'énergies fossiles.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di limitare la velocità massima sulle autostrade svizzere a 100 km/h.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di limitare la velocità massima sulle autostrade svizzere a 100 km/h.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò dovrebbe ridurre il consumo di carburante per chilometro e diminuire la dipendenza dai combustibili fossili.
+      facts: [f2, f3]
+    - text: Secondo il Consiglio federale, la misura avrebbe a breve termine scarso effetto sull'indipendenza della Svizzera dalle materie prime russe.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede un nuovo limite di velocità sulle autostrade.
+      facts: [f1]
+    - text: La velocità deve essere limitata a 100 km/h.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò deve ridurre il consumo di carburante.
+      facts: [f3]
+    - text: Secondo la motivazione, la Svizzera deve usare meno energie fossili.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Höchstgeschwindigkeit auf Schweizer Autobahnen auf 100 km/h zu begrenzen.
+  quote: Der Bundesrat wird beauftragt, die erforderlichen Rechtsgrundlagen anzupassen und zweckdienliche Massnahmen zu treffen, um die Höchstgeschwindigkeit auf den Autobahnen in der Schweiz auf 100 km/h zu beschränken.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Senkung der Höchstgeschwindigkeit die Abhängigkeit von fossilen Energieträgern verringern soll.
+  quote: Eine Verringerung des Verbrauchs fossiler Energien ist somit nicht mehr nur für die Zukunft unseres Planeten entscheidend, sondern auch eine Frage des Friedens und des geopolitischen Gleichgewichts.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führt eine Reduzierung der Geschwindigkeit zu einem geringeren Treibstoffverbrauch pro Kilometer.
+  quote: Eine Reduzierung der Höchstgeschwindigkeit führt zu einem Effizienzgewinn und dadurch zu einem geringeren Treibstoffverbrauch pro Kilometer.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat hätte die Massnahme kurzfristig kaum Einfluss auf die Unabhängigkeit der Schweiz von russischen Rohstoffen.
+  quote: Da Russland für die Schweiz aber kein bedeutender Lieferant für Erdölprodukte ist, hat diese Massnahmen kurzfristig kaum Einfluss auf die Unabhängigkeit der Schweiz von russischen Rohstoffen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: df55eb6fe83c
+    kindHashes:
+      teaser: a5c0f4f0d08d
+      summary: af17e80cb5e4
+      summaryEasy: d6fd3aa92c76
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 19452
+      outputTokens: 4145
+      seconds: 19.8
+      calls: 9
+      chf: 0.024106
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«la Suisse doit moins utiliser»: Der deutsche Satz sagt, die Schweiz soll weniger fossile Energien brauchen. Die Übersetzung fügt hinzu, dass die Schweiz selbst weniger nutzen soll, was im Deutschen nicht explizit steht. Nein, das ist falsch. Der deutsche Satz sagt ''die Schweiz soll weniger fossile Energien brauchen'', was dasselbe ist. Korrektur: ok.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:22+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:45fedf1068d2602b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223493
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 26928
+    outputTokens: 2282
+    seconds: 39.8
+    calls: 11
+    chf: 0.006298
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«russischen Rohstoffen»: Das Zitat aus der Stellungnahme des Bundesrats sagt ''Erdölprodukte'', nicht ''Rohstoffe'' allgemein, und ''bedeutender Lieferant'', nicht ''kein Lieferant''.'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion, da die Massnahme kurzfristig kaum Einfluss auf die Unabhängigkeit der Schweiz von russischen Rohstoffen hätte.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Die Motion fordert den Bundesrat auf, die Höchstgeschwindigkeit auf Schweizer Autobahnen auf 100 km/h zu begrenzen.
+      - Laut Begründung soll dies den Treibstoffverbrauch pro Kilometer senken und die Abhängigkeit von fossilen Energieträgern verringern.
+      - Der Bundesrat beantragt die Ablehnung der Motion, da die Massnahme kurzfristig kaum Einfluss auf die Unabhängigkeit der Schweiz von russischen Erdölprodukten hätte.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7759
+        outputTokens: 652
+        seconds: 12.8
+        calls: 3
+        chf: 0.001813
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6519
+        outputTokens: 1400
+        seconds: 5.9
+        calls: 3
+        chf: 0.008111
+        structuredOutput: json_schema

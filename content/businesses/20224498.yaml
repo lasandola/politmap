@@ -1,0 +1,235 @@
+# KI-Texte zu Geschäft 22.4498, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224498
+number: '22.4498'
+title:
+  de: Rückkehrorientierten Schutzstatus stärken
+  fr: Pour un statut S réellement axé sur le retour
+  it: Per uno statuto S realmente incentrato sul ritorno
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass nach der Aufhebung des Schutzstatus S ein Asylverfahren ausgeschlossen wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Asylgesetzes, um bei Aufhebung des Schutzstatus S das Verfahren nach Artikel 29ff AsylG auszuschliessen.
+      facts: [f1]
+    - text: Laut Begründung fallen bei Aufhebung des Schutzstatus S die Schutzgründe ohnehin weg.
+      facts: [f2]
+    - text: Der Bundesrat hält fest, dass ein solcher Ausschluss nicht mit der Bundesverfassung und dem Völkerrecht vereinbar ist.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung im Asylgesetz.
+      facts: [f1]
+    - text: Wer den Schutzstatus S verliert, soll kein Asylverfahren mehr starten dürfen.
+      facts: [f1]
+    - text: Der Bundesrat sagt, dass dies gegen die Bundesverfassung und das Völkerrecht verstösst.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande d'exclure la procédure d'asile après la levée du statut de protection S.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la loi sur l'asile afin d'exclure la procédure prévue aux articles 29 ss LAsi en cas de levée du statut de protection S.
+      facts: [f1]
+    - text: Selon le développement, les motifs de protection ne sont plus d'actualité lors de la levée du statut de protection S.
+      facts: [f2]
+    - text: Le Conseil fédéral souligne qu'une telle exclusion n'est compatible ni avec la Constitution fédérale ni avec le droit international.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut modifier la loi sur l'asile.
+      facts: [f1]
+    - text: L'accès à l'asile serait interdit après la levée du statut S.
+      facts: [f1]
+    - text: Le Conseil fédéral dit que cela viole la Constitution et le droit international.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che, dopo l'abrogazione dello statuto S, sia esclusa una procedura d'asilo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge sull'asilo per escludere, in caso di abrogazione dello statuto S, la procedura di cui agli articoli 29 segg. LAsi.
+      facts: [f1]
+    - text: Secondo la motivazione, in caso di abrogazione dello statuto S, i motivi di protezione non sono comunque più di attualità.
+      facts: [f2]
+    - text: Il Consiglio federale rileva che un tale escludere non è compatibile né con la Costituzione federale né con il diritto internazionale.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole una modifica della legge sull'asilo.
+      facts: [f1]
+    - text: Chi perde lo statuto S non deve poter avviare una procedura d'asilo.
+      facts: [f1]
+    - text: Il Consiglio federale dice che ciò viola la Costituzione federale e il diritto internazionale.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Asylgesetzes, um bei Aufhebung des Schutzstatus S das Verfahren nach Artikel 29ff AsylG auszuschliessen.
+  quote: Der Bundesrat wird beauftragt, das Asylgesetz und insbesondere Artikel 76 Absatz 2 und Absatz 3 AsylG so zu ändern, dass bei Aufhebung des Schutzstatus S das Verfahren nach Artikel 29ff AsylG ausgeschlossen ist und damit die Rückkehr gestärkt und gefördert wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Recht, ein Asylgesuch zu stellen, nach Aufhebung des Schutzstatus S aufgehoben werden soll, da die Schutzgründe dann ohnehin wegfallen.
+  quote: Zudem fallen bei Aufhebung des Schutzstatus S die Schutzgründe ohnehin weg. Deshalb soll nach Aufhebung des Schutzstatus S das allgemeine Recht, ein Asylgesuch zu stellen, aufgehoben werden.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind das Recht auf ein Asylgesuch und das Non-Refoulement-Gebot durch nationales Recht und Völkerrecht garantiert und müssen auch bei Aufhebung des Schutzstatus S beachtet werden.
+  quote: Das Recht, ein Asylgesuch zu stellen, sowie die Einhaltung des Non-Refoulement-Gebots sind Kernelemente der Schweizer Asylpolitik und werden sowohl vom Völkerrecht als auch vom nationalen Recht garantiert. Sie sind auch bei der Aufhebung des Schutzstatus S zwingend zu beachten.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hält fest, dass ein Ausschluss von Asylverfahren nach Aufhebung des Schutzstatus S nicht mit der Bundesverfassung und dem Völkerrecht vereinbar ist.
+  quote: Der Vorschlag des Motionärs, wonach nach Aufhebung des Schutzstatus S Asylverfahren ausgeschlossen werden, ist somit weder mit der Bundesverfassung noch mit dem Völkerrecht vereinbar.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: bec73f012a0e
+    kindHashes:
+      teaser: 954f26cf3dcb
+      summary: 958118b2e9f0
+      summaryEasy: ec968bea5dd6
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6304
+      outputTokens: 1267
+      seconds: 6.7
+      calls: 3
+      chf: 0.007583
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «Laut Begründung», nicht «Secondo la motivazione». Die Begriffsliste bestimmt für das Französische «développement» und für das Italienische «motivazione» als amtliche Bezeichnung, aber der deutsche Satz verwendet explizit «Begründung». Die Übersetzung ändert die Zuschreibung von «Begründung» auf «motivazione».'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«viola»: Der deutsche Satz sagt «verstösst», was «widerspricht/verletzt» bedeutet. «Viola» bedeutet «verletzt/bricht», was stärker ist als «verstösst». Der Bundesrat sagt, der Ausschluss sei «nicht vereinbar», nicht dass er «verletzt».'
+      kind: wording
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:34+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:05cda9f0f67d2382
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224498
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260048
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8976
+    outputTokens: 1451
+    seconds: 19.3
+    calls: 4
+    chf: 0.002376
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

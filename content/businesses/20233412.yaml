@@ -1,0 +1,290 @@
+# KI-Texte zu Geschäft 23.3412, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233412
+number: '23.3412'
+title:
+  de: Robuste Rassen für eine resiliente Landwirtschaft
+  fr: Des races robustes pour une agriculture résiliente
+  it: Razze robuste per un'agricoltura resiliente
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bund die Zucht, Erforschung und Anwendung robuster, älterer Nutztierrassen mehr fördert.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine verstärkte Unterstützung gefährdeter Nutztierrassen mit Schweizer Ursprung sowie mehr Ressourcen für deren Zucht, Erforschung und Anwendung.
+      facts: [f1, f3]
+    - text: Laut Begründung bieten standortangepasste Rassen eine Chance für eine resilientere und tiergerechtere Landwirtschaft.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will mehr Hilfe für alte Nutztierrassen aus der Schweiz.
+      facts: [f1, f3]
+    - text: Der Bund soll die Zucht und Forschung dieser Tiere mehr fördern.
+      facts: [f1]
+    - text: Laut Begründung sind diese Tiere eine Chance für eine bessere Landwirtschaft.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que la Confédération encourage davantage l'élevage, la recherche et l'utilisation de races d'animaux de rente robustes et anciennes.
+      facts: [f1]
+    summary:
+    - text: La motion demande un soutien accru aux races d'animaux de rente menacées d'origine suisse ainsi que davantage de ressources pour leur élevage, leur recherche et leur utilisation.
+      facts: [f1, f3]
+    - text: Selon le développement, des races adaptées aux conditions locales offriraient une chance pour une agriculture plus résiliente et plus respectueuse des animaux.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion veut plus d'aide pour les anciennes races d'animaux de rente de Suisse.
+      facts: [f1, f3]
+    - text: La Confédération doit plus encourager l'élevage et la recherche sur ces animaux.
+      facts: [f1]
+    - text: Selon le développement, ces animaux sont une chance pour une meilleure agriculture.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che la Confederazione promuova maggiormente l'allevamento, la ricerca e l'uso di razze di animali da reddito più vecchie e robuste.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un maggiore sostegno alle razze di animali da reddito di origine svizzera minacciate, nonché più risorse per il loro allevamento, la loro ricerca e il loro utilizzo.
+      facts: [f1, f3]
+    - text: Secondo la motivazione, le razze adeguate alle condizioni locali offrono un'opportunità per un'agricoltura più resiliente e rispettosa degli animali.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole più aiuto per le vecchie razze di animali da reddito della Svizzera.
+      facts: [f1, f3]
+    - text: La Confederazione deve promuovere di più l'allevamento e la ricerca di questi animali.
+      facts: [f1]
+    - text: Secondo la motivazione, questi animali sono un'opportunità per un'agricoltura migliore.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bund soll die Zucht, Erforschung und Anwendung robuster, älterer Nutztierrassen durch mehr Ressourcen fördern.
+  quote: Der Bund wird beauftragt, durch vermehrte Bereitstellung von Ressourcen im Bereich Tierzucht die Zucht, Erforschung und Anwendung robuster, älterer Nutztierrassen zu fördern.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass standortangepasste Nutztierrassen eine Chance für eine resilientere und tiergerechtere Landwirtschaft bieten.
+  quote: Die gezielte Züchtung und Anwendung robuster Nutztierrassen, welche an lokale Umweltbedingungen angepasst sind, eine hohe Nährstoffnutzungseffizienz und gutes Resistenzprofil aufweisen, bieten eine grosse Chance für die Weiterentwicklung einer resilienten und möglichst standort- und tiergerechten Landwirtschaft.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen gefährdete Nutztierrassen mit Schweizer Ursprung verstärkt unterstützt werden.
+  quote: Der Bund wird daher aufgefordert, Massnahmen zur Erhaltung und Förderung gefährdeter Nutztierrassen mit Schweizer Ursprung verstärkt zu unterstützen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat lässt sich wissenschaftlich nicht belegen, dass traditionelle Nutztierrassen robuster oder effizienter in der Nährstoffnutzung sind.
+  quote: Die Annahme, dass traditionelle Nutztierrassen robuster und bezogen auf die Nährstoffnutzung effizienter sind als andere Rassen, kann wissenschaftlich nicht belegt werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Für die Unterstützung gefährdeter Nutztierrassen über den Tierzuchtkredit stehen jährlich 4 Millionen Franken zur Verfügung.
+  quote: Seit der Einführung von Beiträgen zur Erhaltung von Schweizer Rassen mit kritischem oder gefährdetem Status per 1. Januar 2023 bietet die Tierzuchtverordnung (TZV; SR 916.310) die Möglichkeit gefährdete Nutztierrassen über den Tierzuchtkredit zu unterstützen. Für diese Massnahmen stehen jährlich 4 Millionen Franken zur Verfügung.
+- id: f6
+  field: response
+  lang: de
+  statement: Für Projekte zur Erhaltung Schweizer Rassen und Forschungsprojekte über tiergenetische Ressourcen können Mittel von 1 Million Franken gewährt werden.
+  quote: Weiter besteht die Möglichkeit über die TZV Projekte zur Erhaltung der Schweizer Rassen und Forschungsprojekte über tiergenetische Ressourcen zu fördern. Dafür können Mittel im Umfang von 1 Million Franken gewährt werden.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 151 Zeichen, höchstens 150 (Ziel 120)
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 150 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 3f683a82655b
+    kindHashes:
+      teaser: 65d14470c5ce
+      summary: be7b84949773
+      summaryEasy: 759086951b60
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6361
+      outputTokens: 1453
+      seconds: 10.1
+      calls: 3
+      chf: 0.008176
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«d''origine suisse»: Der deutsche Satz sagt nur «Schweizer Ursprung», nicht «von schweizerischem Ursprung». Im Deutschen ist «Schweizer Ursprung» eine Eigenschaft der Rassen, im Französischen wird «d''origine suisse» explizit als Herkunftsangabe hinzugefügt, was im Deutschen nicht steht. Die Rassen sind gefährdet, nicht die Herkunft. Die Formulierung «d''origine suisse» ist eine Zusatzinformation, die im Deutschen nicht explizit als solche formuliert ist.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«ces animaux»: Der deutsche Satz sagt, «diese Tiere» seien eine Chance, meint aber die Rassen (im Plural). Die Übersetzung mit «ces animaux» ist ungenau, da «ces animaux» im Kontext auf die einzelnen Tiere verweisen könnte, während der deutsche Satz «diese Tiere» als Synonym für die Rassen meint. Zudem fehlt «tiergerechter» und «resilienter» im Französischen, stattdessen nur «meilleure». Der deutsche Satz sagt «bessere Landwirtschaft» nicht allgemein, sondern spezifisch «resilientere und tiergerechtere Landwirtschaft».'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«un''agricoltura migliore»: Der deutsche Satz sagt «bessere Landwirtschaft» nicht; er nennt «resilientere und tiergerechtere Landwirtschaft». «Migliore» ist eine allgemeine Verbesserung, nicht die spezifischen Aspekte Resilienz und Tiergerechtigkeit.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:58+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a73300ffef6dbf43
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233412
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121013'
+    business: 20250079
+    kind: Amt
+    de:
+      name: Bundesamt für Landwirtschaft
+      abbreviation: BLW
+    fr:
+      name: Office fédéral de l'agriculture
+      abbreviation: OFAG
+    it:
+      name: Ufficio federale dell'agricoltura
+      abbreviation: UFAG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10196
+    outputTokens: 1682
+    seconds: 24.6
+    calls: 4
+    chf: 0.002712
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

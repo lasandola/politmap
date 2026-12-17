@@ -1,0 +1,333 @@
+# KI-Texte zu Geschäft 23.3478, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233478
+number: '23.3478'
+title:
+  de: Ein Trennbankensystem für systemrelevante Banken
+  fr: Banques d'importance systémique. Séparer les activités bancaires
+  it: Un sistema bancario separato per le banche di rilevanza sistemica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einführung eines Trennbankensystems für systemrelevante Banken in der Schweiz.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die Einführung eines Trennbankensystems für systemrelevante Banken einzuleiten, um das risikoreiche Investmentbanking von Geschäftsbanken zu entflechten.
+      facts: [f1, f2]
+    - text: Laut Begründung soll in einem Bericht geprüft werden, wie ein solches System im Bankbetrieb sowie in Krisensituationen wirken würde.
+      facts: [f3]
+    - text: Das Eidgenössische Finanzdepartement (EFD) wird die Too-big-to-fail-Regulierung evaluieren; der Bundesrat will die Frage nach einem Trennbankensystem innerhalb eines Jahres dem Parlament vorlegen.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert ein Trennbankensystem für systemrelevante Banken in der Schweiz.
+      facts: [f1]
+    - text: Laut Begründung kann so das risikoreiche Investmentbanking von Geschäftsbanken getrennt werden.
+      facts: [f2]
+    - text: Laut Begründung soll ein Bericht prüfen, wie dieses System wirkt.
+      facts: [f3]
+    - text: Der Bundesrat will die Regeln für grosse Banken prüfen.
+      facts: [f4]
+    - text: Er will dem Parlament innerhalb eines Jahres eine Antwort zum Trennbankensystem geben.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande l'introduction d'un système de séparation des activités bancaires pour les banques d'importance systémique en Suisse.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral d'instaurer un système de séparation des activités bancaires pour les banques d'importance systémique afin de séparer les activités bancaires d'investissement à haut risque des banques commerciales.
+      facts: [f1, f2]
+    - text: Selon le développement, un rapport doit examiner comment un tel système agirait dans le fonctionnement bancaire ainsi que dans des situations de crise.
+      facts: [f3]
+    - text: Le Département fédéral des finances (DFF) évaluera la réglementation too big to fail; le Conseil fédéral veut soumettre la question d'un système de séparation des activités bancaires au Parlement d'ici un an.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un système de séparation des activités bancaires pour les banques d'importance systémique en Suisse.
+      facts: [f1]
+    - text: Selon le développement, cela permet de séparer les activités bancaires d'investissement risquées des banques commerciales.
+      facts: [f2]
+    - text: Selon le développement, un rapport doit examiner l'effet de ce système.
+      facts: [f3]
+    - text: Le Conseil fédéral veut examiner les règles pour les grandes banques.
+      facts: [f4]
+    - text: Il veut donner une réponse au Parlement d'ici un an sur ce système.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'introduzione di un sistema bancario separato per le banche di rilevanza sistemica in Svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di avviare l'introduzione di un sistema bancario separato per le banche di rilevanza sistemica, al fine di scorporare le attività di investimento ad alto rischio dalla banca d'affari.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, in un rapporto dovrebbe essere esaminato come un tale sistema agirebbe nella gestione bancaria ordinaria e in situazioni di crisi.
+      facts: [f3]
+    - text: Il Dipartimento federale delle finanze (DFF) valuterà la regolamentazione TBTF; il Consiglio federale intende sottoporre al Parlamento la questione di un sistema bancario separato entro un anno.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un sistema bancario separato per le banche di rilevanza sistemica in Svizzera.
+      facts: [f1]
+    - text: Secondo la motivazione, così l'investment banking rischioso può essere separato dalle banche d'affari.
+      facts: [f2]
+    - text: Secondo la motivazione, un rapporto deve esaminare come funziona questo sistema.
+      facts: [f3]
+    - text: Il Consiglio federale vuole esaminare le regole per le grandi banche.
+      facts: [f4]
+    - text: Vuole dare al Parlamento una risposta sul sistema bancario separato entro un anno.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Einführung eines Trennbankensystems für systemrelevante Banken in der Schweiz einzuleiten.
+  quote: Der Bundesrat wird beauftragt, die notwendigen Schritte zur Einführung eines Trennbankensystems für systemrelevanten Banken in der Schweiz einzuleiten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Trennbankensystem eine Entflechtung des risikoreichen Investmentbankings von Geschäftsbanken bewirken kann.
+  quote: Das Trennbankensystem, wie es die USA von 1933 bis 1999 kannte, kann zu einer Entflechtung des risikoreichen Investmentbankings von Geschäftsbanken führen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: In einem Bericht soll geprüft werden, wie ein Trennbankensystem im Bankbetrieb sowie in Krisensituationen wirken würde und welche Umsetzungsschritte nötig wären.
+  quote: In einem Bericht soll deshalb geprüft und dargelegt werden, wie ein Trennbankensystem im täglichen Bankbetrieb und in einer Krisensituation wirken würde, welche Gestaltungsmöglichkeiten sich anbieten und welche Schritte für deren Umsetzung notwendig wären.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll die Too-big-to-fail-Regulierung umfassend evaluiert und die Umstände der Massnahmen vom März 2023 analysiert werden.
+  quote: Das EFD wird - unter Einbezug externer Gutachten - einerseits die Umstände gründlich analysieren, die das Massnahmenpaket vom 16. und 19.3.2023 nötig machten, und andererseits auch die Too-big-to-fail-Regulierung umfassend evaluieren.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, die Ergebnisse sowie eine Auseinandersetzung mit der Frage nach einem Trennbankensystem innerhalb eines Jahres dem Parlament vorzulegen.
+  quote: Die Ergebnisse sollen dem Parlament innert Jahresfrist im Rahmen des nächsten Berichts des Bundesrats zu den systemrelevanten Banken gemäss Artikel 52 Bankengesetz unterbreitet werden. Dieser Bericht wird sich auch vertieft mit der Frage auseinandersetzen, ob Massnahmen im Bereich eines Trennbankensystems angezeigt sind.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 646 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 17 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 629 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 554014b5ef0d
+    kindHashes:
+      teaser: c969d0f3ec07
+      summary: 2c85b35a852b
+      summaryEasy: 35ff731ff78a
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 16184
+      outputTokens: 3274
+      seconds: 17.2
+      calls: 7
+      chf: 0.019532
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«le grandi banche»: Der deutsche Satz sagt ''grosse Banken'', nicht ''grosse Banken'' als spezifische Kategorie. ''Grandes banques'' suggeriert eine offizielle Kategorie, die im Deutschen nicht steht.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:02+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0a5f8790fe03b68b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233478
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20006'
+    business: 20250475
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20851
+    outputTokens: 2335
+    seconds: 34.5
+    calls: 9
+    chf: 0.005104
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 4
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [it.summaryEasy.4]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat plant»: Die Zitate stammen aus der Stellungnahme des Bundesrats, nicht aus einem Plan des Bundesrats. Das EFD, nicht der Bundesrat selbst, wird die Analyse und Evaluation durchführen. Der Satz schreibt dem Bundesrat direkt eine Planung zu, die dem EFD zugewiesen ist.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«soll getrennt werden»: Zitat steht nicht im Satz. Das Zitat aus der Begründung sagt, das Trennbankensystem ''kann zu einer Entflechtung ... führen'', nicht ''soll ... getrennt werden''. Der Satz behauptet einen Sollensanspruch, das Zitat nennt eine Möglichkeit.'
+    previous:
+      de.summary.3: Der Bundesrat plant, die Too-big-to-fail-Regulierung zu evaluieren und die Frage nach einem Trennbankensystem innerhalb eines Jahres dem Parlament vorzulegen.
+      de.summaryEasy.2: Laut Begründung soll das risikoreiche Investmentbanking von Geschäftsbanken getrennt werden.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.2, it.summary.3, it.summaryEasy.2]

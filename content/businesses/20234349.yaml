@@ -1,0 +1,302 @@
+# KI-Texte zu Geschäft 23.4349, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234349
+number: '23.4349'
+title:
+  de: Ressourcenüberprüfung beim Fedpol
+  fr: Examen des ressources de Fedpol
+  it: Verifica delle risorse di Fedpol
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine externe Prüfung der Ressourcensituation beim Bundesamt für Polizei.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat, die Ressourcensituation des Bundesamtes für Polizei (fedpol) extern prüfen zu lassen.
+      facts: [f1]
+    - text: Dabei soll geprüft werden, ob der bewilligte Personalbestand für den gesetzlichen Auftrag ausreicht und ob bei Mangel interne Umstrukturierungen helfen könnten.
+      facts: [f2, f3]
+    - text: Laut Begründung waren Ende 2022 von 966 Vollzeitäquivalenten beim fedpol nur 136 für Ermittlungsarbeiten zuständig.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates, da der Ressourceneinsatz bereits mehrfach überprüft wurde.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Ein Postulat verlangt eine Prüfung beim Bundesamt für Polizei.
+      facts: [f1]
+    - text: Es soll geprüft werden, ob es genug Personal für die Aufgaben gibt.
+      facts: [f2]
+    - text: Bei zu wenig Personal soll eine neue interne Ordnung geprüft werden.
+      facts: [f3]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un examen externe des ressources de l'Office fédéral de la police.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral de faire examiner par un tiers la situation des ressources de l'Office fédéral de la police (fedpol).
+      facts: [f1]
+    - text: Il s'agit de vérifier si l'effectif autorisé suffit pour accomplir le mandat légal et si des restructurations internes pourraient aider en cas de manque.
+      facts: [f2, f3]
+    - text: Selon le développement, sur 966 équivalents plein temps à fedpol fin 2022, seuls 136 étaient affectés au travail d'investigation.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat, car l'utilisation des ressources a déjà été examinée à plusieurs reprises.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Un postulat demande un examen à l'Office fédéral de la police.
+      facts: [f1]
+    - text: Il faut vérifier s'il y a assez de personnel pour les tâches.
+      facts: [f2]
+    - text: En cas de manque, une nouvelle organisation interne doit être examinée.
+      facts: [f3]
+    - text: Le Conseil fédéral propose de rejeter le postulat.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale una verifica esterna delle risorse dell'Ufficio federale di polizia.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di sottoporre a una verifica esterna la situazione delle risorse dell'Ufficio federale di polizia (fedpol).
+      facts: [f1]
+    - text: In particolare si deve verificare se l'effettivo del personale approvato sia sufficiente per il mandato legale e se, in caso di carenza, possano aiutare riorganizzazioni interne.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, alla fine del 2022, dei 966 equivalenti a tempo pieno di fedpol, soltanto 136 erano responsabili del lavoro investigativo.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato, poiché l'impiego delle risorse è già stato verificato più volte.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Un postulato chiede una verifica all'Ufficio federale di polizia.
+      facts: [f1]
+    - text: Si deve verificare se c'è abbastanza personale per i compiti.
+      facts: [f2]
+    - text: Se il personale è insufficiente, serve una nuova organizzazione interna.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Ressourcensituation des Bundesamtes für Polizei (fedpol) einer externen Prüfung unterziehen.
+  quote: Der Bundesrat wird beauftragt, die Ressourcensituation des Bundesamtes für Polizei (fedpol) einer externen Prüfung zu unterziehen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob der bewilligte Personalbestand ausreicht, um den gesetzlichen Auftrag zu erfüllen.
+  quote: Insbesondere ist zu prüfen, ob der vom Parlament im Rahmen der jährlichen Budgetprüfung bewilligte Personalbestand ausreicht, damit fedpol seinen gesetzlichen Auftrag erfüllen kann.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Bei Personalmangel soll geprüft werden, ob durch interne Umstrukturierungen Personal für unterbesetzte Dienststellen freigesetzt werden kann.
+  quote: Kommt die beauftragte Prüfstelle zu dem Schluss, dass fedpol seine Aufgabe aufgrund von Personalmangel nicht erfüllen kann, ist zu prüfen, inwieweit durch eine interne Umstrukturierung genügend Personal für die unterbesetzten Dienststellen freigesetzt werden könnte.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Ende 2022 von 966 Vollzeitäquivalenten beim fedpol nur 136 für Ermittlungsarbeiten zuständig waren.
+  quote: Von den 966 Vollzeitäquivalenten, welche fedpol Ende 2022 zur Verfügung standen, sind lediglich deren 136 für Ermittlungsarbeiten zuständig.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat hat fedpol neben der Bekämpfung von Schwerstkriminalität drei weitere Missionen zu erfüllen.
+  quote: 'Fedpol hat drei weitere Missionen zu erfüllen: i) Schutz von Personen und Gebäuden in der Verwantwortung des Bundes, ii) Steuerung der nationalen und internationalen Polizeikooperation sowie iii) Entwicklung und Betrieb nationaler Informationssysteme und Kompetenzzentren.'
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung damit, dass eine weitere Evaluation wenig zielführend sei, da der Ressourceneinsatz bereits mehrfach überprüft wurde.
+  quote: Vor dem Hintergrund, dass fedpol in den vergangenen Jahren den Ressourceneinsatz mehrfacht überprüft und angepasst hat, ist eine weitere Evaluation wenig zielführend.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 52eb570010e5
+    kindHashes:
+      teaser: 74021fc20cc6
+      summary: 00c6ac195d36
+      summaryEasy: 3b85aeadf241
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6789
+      outputTokens: 1380
+      seconds: 13.2
+      calls: 3
+      chf: 0.008213
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«à l''Office fédéral de la police»: Der deutsche Satz sagt nicht, dass die Prüfung beim fedpol durchgeführt wird, sondern nur allgemein eine Prüfung verlangt. Der Zusatz ''beim'' fehlt im Deutschen.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«doit être examinée»: Der deutsche Satz sagt ''soll geprüft werden'', was eine Absicht ausdrückt. Die französische Übersetzung mit ''doit être examinée'' ist stilistisch akzeptabel und entspricht dem Modus-Wechsel gemäss Anweisungen.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«chiede una verifica all''Ufficio federale di polizia»: Der deutsche Satz sagt, das Postulat verlange eine Prüfung beim Bundesamt für Polizei, nicht von ihm. Die Übersetzung lässt den Adressaten (Bundesrat) aus und sagt, fedpol solle geprüft werden.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«serve una nuova organizzazione interna»: Der deutsche Satz sagt, es soll eine neue interne Ordnung geprüft werden. Die Übersetzung sagt, eine neue interne Organisation sei nötig.'
+      kind: proposal
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:29+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c2f311f78dceff12
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234349
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10002'
+    business: 20253958
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121016'
+    business: 20240086
+    kind: Amt
+    abbreviationAsName: true
+    de:
+      name: Bundesamt für Polizei
+      abbreviation: fedpol
+    fr:
+      name: Office fédéral de la police
+      abbreviation: fedpol
+    it:
+      name: Ufficio federale di polizia
+      abbreviation: fedpol
+  - field: config/glossary.yaml
+    key: bundesanwaltschaft
+    version: 0.2.0
+    kind: Behörde
+    ambiguousAbbreviation: [de]
+    de:
+      name: Bundesanwaltschaft
+      abbreviation: BA
+    fr:
+      name: Ministère public de la Confédération
+      abbreviation: MPC
+    it:
+      name: Ministero pubblico della Confederazione
+      abbreviation: MPC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9697
+    outputTokens: 1629
+    seconds: 16.2
+    calls: 4
+    chf: 0.002591
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

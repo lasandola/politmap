@@ -1,0 +1,281 @@
+# KI-Texte zu Geschäft 23.3792, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233792
+number: '23.3792'
+title:
+  de: Grundstückgewinne zugunsten des preisgünstigen Wohnungsbaus verwenden
+  fr: Utiliser les gains immobiliers pour l'encouragement de la construction de logements abordables
+  it: Utilizzare gli utili da sostanza immobiliare per promuovere la costruzione di abitazioni a prezzi moderati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einführung einer Grundstückgewinnsteuer auf Bundesebene.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, eine Verfassungsänderung für eine Grundstückgewinnsteuer auf Bundesebene vorzulegen.
+      facts: [f1]
+    - text: Die Steuer soll einen minimalen Steuersatz, einen höheren Satz bei kurzer Besitzdauer sowie eine Teilzweckbindung für preisgünstigen und gemeinnützigen Wohnungsbau vorsehen, während der Rest an die Kantone und Gemeinden zurückfliesst.
+      facts: [f2, f3]
+    - text: Laut Bundesrat würde eine Teilzweckbindung den finanziellen Spielraum der Kantone einschränken.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will eine neue Steuer auf Grundstückgewinne beim Bund.
+      facts: [f1]
+    - text: Ein Teil des Geldes soll für preisgünstigen Wohnungsbau genutzt werden.
+      facts: [f2]
+    - text: Der Rest des Geldes soll an Kantone und Gemeinden gehen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande l'introduction d'un impôt sur les gains immobiliers au niveau fédéral.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de soumettre une modification de la Constitution prévoyant la perception d'un impôt sur les gains immobiliers au niveau fédéral.
+      facts: [f1]
+    - text: L'impôt devrait prévoir un taux d'imposition minimal, un taux plus élevé en cas de possession de courte durée ainsi qu'une affectation partielle du produit à l'encouragement de la construction de logements abordables ou d'utilité publique, tandis que le reste serait restitué aux cantons et aux communes.
+      facts: [f2, f3]
+    - text: Selon le Conseil fédéral, une affectation partielle limiterait la marge de manœuvre budgétaire des cantons.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut un nouvel impôt fédéral sur les gains immobiliers.
+      facts: [f1]
+    - text: Une partie de l'argent doit servir aux logements abordables.
+      facts: [f2]
+    - text: Le reste de l'argent doit aller aux cantons et communes.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede l'introduzione di un'imposta sugli utili da sostanza immobiliare a livello federale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di sottoporre una modifica della Costituzione per un'imposta sugli utili da sostanza immobiliare a livello federale.
+      facts: [f1]
+    - text: L'imposta dovrebbe prevedere un'aliquota d'imposta minima, un'aliquota più elevata in caso di breve durata della proprietà e una destinazione parzialmente vincolata per la costruzione di abitazioni a prezzi moderati e a scopi di utilità pubblica, mentre la parte rimanente fluirebbe verso i Cantoni e i Comuni.
+      facts: [f2, f3]
+    - text: Secondo il Consiglio federale, una destinazione parzialmente vincolata limiterebbe il margine di manovra finanziario dei Cantoni.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede una nuova imposta sugli utili da sostanza immobiliare a livello federale.
+      facts: [f1]
+    - text: Parte dei soldi servirebbe per case a prezzi moderati.
+      facts: [f2]
+    - text: Il resto dei soldi andrebbe a Cantoni e Comuni.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine Verfassungsänderung vorzulegen, um eine Grundstückgewinnsteuer auf Bundesebene einzuführen.
+  quote: Der Bundesrat wird beauftragt, der Bundesversammlung eine Änderung der Verfassung vorzulegen, um auf Bundesebene eine Grundstückgewinnsteuer zu erheben.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die geforderte Steuer soll einen minimalen Steuersatz, einen höheren Satz bei kurzer Besitzdauer sowie eine Teilzweckbindung für preisgünstigen und gemeinnützigen Wohnungsbau vorsehen.
+  quote: |-
+    Es sollen dabei namentlich festgelegt werden:
+    - Ein minimaler Steuersatz
+    - Ein höherer Steuersatz bei kurzer Besitzdauer
+    - Eine Teilzweckbindung zu Gunsten des preisgünstigen und gemeinnützigen Wohnungsbaus
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Rest der Steuereinnahmen soll an die Kantone und Gemeinden zurückverteilt werden, in denen sich das Objekt befindet.
+  quote: Die Rückverteilung des übrigen Teils an die Kantone und Gemeinden, in denen das Steuerobjekt liegt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine nationale Steuer die Steuersätze landesweit harmonisieren würde.
+  quote: Die Steuersätze werden harmonisiert und gelten landesweit
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Teilzweckbindung der Erträge den finanziellen Spielraum der Kantone einschränken und Reaktionen auf lokale Herausforderungen erschweren.
+  quote: Eine wie von der Motion geforderte Teilzweckbindung der Steuererträge zu Gunsten des preisgünstigen und gemeinnützigen Wohnungsbaus würde den finanziellen Spielraum der Kantone einschränken und damit eine gezielte Reaktion auf ihre jeweiligen Herausforderungen – beispielsweise bei der Wohnraumsituation – erschweren.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 628 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 653 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 946de5787ffc
+    kindHashes:
+      teaser: 9553faf79506
+      summary: a5fd6e6d896a
+      summaryEasy: bb4806c22180
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6426
+      outputTokens: 1402
+      seconds: 8.0
+      calls: 3
+      chf: 0.008062
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«restitué»: Der deutsche Satz sagt, der Rest ''fliesst zurück'', die Übersetzung sagt ''serait restitué'' (würde zurückgegeben). ''Restituer'' impliziert eine aktive Rückgabe, während ''zurückfliessen'' einen natürlichen Fluss bedeutet. Die Begriffsliste enthält keine amtliche Festlegung hierzu.'
+      kind: direction
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«limiterait la marge de manœuvre budgétaire»: Der deutsche Satz sagt nur, die Teilzweckbindung würde den ''finanziellen Spielraum'' einschränken. Die Übersetzung fügt ''budgétaire'' (Haushalts-) hinzu, was eine spezifischere Einschränkung auf den Haushalt behauptet, die im Deutschen nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b23b3d4450b74f9c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233792
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13039
+    outputTokens: 1562
+    seconds: 24.4
+    calls: 5
+    chf: 0.003233
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 1
+        detail: 'Deutsches Wort in der Übersetzung: Bund'
+      sentences: [it.summaryEasy.1]
+      changedSentences: 1

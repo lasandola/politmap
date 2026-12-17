@@ -1,0 +1,256 @@
+# KI-Texte zu Geschäft 23.4401, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234401
+number: '23.4401'
+title:
+  de: Kein Asyl für Staatsbürger aus Europaratsstaaten
+  fr: Refuser l'asile aux citoyens des pays du Conseil de l'Europe
+  it: Rifiutare l’asilo ai cittadini di Paesi del Consiglio d’Europa
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Staatsbürger aus Europaratsstaaten kein Asyl mehr in der Schweiz erhalten.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Massnahmen, damit Personen aus Europaratsstaaten kein Asyl mehr in der Schweiz erhalten können.
+      facts: [f1]
+    - text: Laut Begründung sollten diese Personen systematisch vom Asylprozess ausgeschlossen werden, da diese Staaten international als Rechtsstaaten gelten.
+      facts: [f2]
+    - text: Der Bundesrat weist darauf hin, dass nicht alle Mitgliedstaaten des Europarats als verfolgungssichere Staaten betrachtet werden können.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert, dass Menschen aus Europaratsstaaten kein Asyl in der Schweiz mehr bekommen.
+      facts: [f1]
+    - text: Die Begründung sagt, dass diese Staaten international als Rechtsstaaten gelten.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dass nicht alle diese Staaten sicher vor Verfolgung sind.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que les citoyens des pays du Conseil de l'Europe n'obtiennent plus l'asile en Suisse.
+      facts: [f1]
+    summary:
+    - text: La motion demande des mesures pour que les personnes provenant d'États membres du Conseil de l'Europe ne puissent plus obtenir l'asile en Suisse.
+      facts: [f1]
+    - text: Selon le développement, ces personnes devraient être systématiquement exclues de la procédure d'asile, car ces États sont considérés au niveau international comme des États régis par le droit.
+      facts: [f2]
+    - text: Le Conseil fédéral souligne que tous les États membres du Conseil de l'Europe ne peuvent pas être considérés comme des pays exempts de persécutions.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande que les personnes des pays du Conseil de l'Europe n'aient plus l'asile en Suisse.
+      facts: [f1]
+    - text: Selon le développement, ces États sont considérés comme des États de droit au niveau international.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que tous ces États ne sont pas sûrs.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che i cittadini di Paesi del Consiglio d’Europa non ricevano più l’asilo in Svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede l'adozione di provvedimenti affinché le persone provenienti da Stati membri del Consiglio d’Europa non possano più ottenere asilo in Svizzera.
+      facts: [f1]
+    - text: Secondo la motivazione, queste persone dovrebbero essere sistematicamente escluse dalla procedura d’asilo, poiché questi Stati sono considerati a livello internazionale come Stati di diritto.
+      facts: [f2]
+    - text: Il Consiglio federale fa presente che non tutti gli Stati membri del Consiglio d’Europa possono essere considerati Stati sicuri da persecuzione.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede che le persone dei Paesi del Consiglio d’Europa non ricevano più l’asilo.
+      facts: [f1]
+    - text: Secondo la motivazione, questi Stati sono considerati a livello internazionale come Stati di diritto.
+      facts: [f2]
+    - text: Il Consiglio federale dice che non tutti questi Stati sono sicuri dalle persecuzioni.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Massnahmen, damit Staatsbürger aus Europaratsstaaten kein Asyl mehr in der Schweiz erhalten.
+  quote: Der Bundesrat wird beauftragt Massnahmen zu ergreifen, dass Personen aus Europaratsstaaten kein Asyl mehr in der Schweiz erhalten können.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Personen aus Europaratsstaaten systematisch vom Asylprozess ausgeschlossen werden sollten, da diese Staaten international als Rechtsstaaten gelten.
+  quote: Deshalb sind etablierte Standards der Rechtsstaatlichkeit, gemäss internationalem Verständnis, anzuwenden und Personen aus den Europaratsstaaten vom Asylprozess systematisch auszuschliessen
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden Staaten, in denen Sicherheit vor Verfolgung besteht, als sichere Heimat- oder Herkunftsstaaten bezeichnet.
+  quote: Gemäss Artikel 6a Absatz 2 Buchstabe a des Asylgesetzes (AsylG; SR 142.31) bezeichnet der Bundesrat Staaten, in denen nach seinen Feststellungen Sicherheit vor Verfolgung besteht, als sichere Heimat- oder Herkunftsstaaten.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass nicht alle Mitgliedstaaten des Europarats als verfolgungssichere Staaten betrachtet werden können.
+  quote: Da nicht alle Mitgliedstaaten des Europarats als verfolgungssichere Staaten nach schweizerischem Asylrecht betrachtet werden können und jedes Asylgesuch individuell geprüft werden muss, beantragt der Bundesrat die Ablehnung der Motion.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 3c2b3bd1176f
+    kindHashes:
+      teaser: e7c6fe2c6092
+      summary: d91c540718ad
+      summaryEasy: d9b9e960e568
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 8017
+      outputTokens: 1359
+      seconds: 10.9
+      calls: 4
+      chf: 0.008887
+      structuredOutput: json_schema
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:30+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:964f0395fd796416
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234401
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260048
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9835
+    outputTokens: 1401
+    seconds: 16.6
+    calls: 4
+    chf: 0.002527
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

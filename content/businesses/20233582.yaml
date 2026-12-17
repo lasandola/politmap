@@ -1,0 +1,315 @@
+# KI-Texte zu Geschäft 23.3582, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233582
+number: '23.3582'
+title:
+  de: Digitale Barrierefreiheit im Privatsektor
+  fr: Accessibilité numérique dans le secteur privé
+  it: Accessibilità digitale nel settore privato
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt verbindliche Grundlagen zur digitalen Barrierefreiheit im Privatsektor.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat dem Parlament eine Vorlage für verbindliche Grundlagen zur digitalen Barrierefreiheit von IKT-Produkten und -Dienstleistungen im Privatsektor vorlegt.
+      facts: [f1]
+    - text: Ziel ist die Gleichberechtigung von Menschen mit Behinderungen beim Zugang zu Informations- und Kommunikationstechnologien gemäss der UNO-Behindertenrechtskonvention.
+      facts: [f2]
+    - text: Laut Begründung gibt es für private Dienstleister derzeit keine Vorgaben zur Barrierefreiheit digitaler Angebote.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert neue Regeln für die digitale Barrierefreiheit im Privatsektor.
+      facts: [f1]
+    - text: Menschen mit Behinderungen sollen einen gleichberechtigten Zugang zu digitalen Technologien haben.
+      facts: [f2]
+    - text: Laut Begründung gibt es für private Anbieter aktuell keine Vorgaben.
+      facts: [f3]
+    - text: Der Bundesrat ist für die Annahme der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande des bases contraignantes pour l'accessibilité numérique dans le secteur privé.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral présente au Parlement un projet de bases contraignantes pour l'accessibilité numérique des produits et services de TIC dans le secteur privé.
+      facts: [f1]
+    - text: L'objectif est l'égalité des chances pour les personnes handicapées concernant l'accès aux technologies de l'information et de la communication, conformément à la Convention relative aux droits des personnes handicapées de l'ONU.
+      facts: [f2]
+    - text: Selon le développement, il n'existe actuellement aucune prescription en matière d'accessibilité des offres numériques pour les prestataires de services privés.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande de nouvelles règles pour l'accessibilité numérique dans le secteur privé.
+      facts: [f1]
+    - text: Les personnes handicapées doivent avoir un accès égal aux technologies numériques.
+      facts: [f2]
+    - text: Selon le développement, il n'y a pas de règles pour les prestataires privés.
+      facts: [f3]
+    - text: Le Conseil fédéral est favorable à l'adoption de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede basi vincolanti per l'accessibilità digitale nel settore privato.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale sottoponga al Parlamento un progetto per la definizione di basi vincolanti volte ad assicurare nel settore privato l'accessibilità digitale di prodotti e prestazioni delle tecnologie dell’informazione e della comunicazione (TIC).
+      facts: [f1]
+    - text: L’obiettivo è l’uguaglianza di opportunità per le persone con disabilità nell’accesso alle tecnologie dell’informazione e della comunicazione, come sancito dalla Convenzione dell’ONU sui diritti delle persone con disabilità.
+      facts: [f2]
+    - text: Secondo la motivazione, per i fornitori di prestazioni privati non vi sono attualmente prescrizioni sull’accessibilità delle offerte digitali.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede nuove regole per l’accessibilità digitale nel settore privato.
+      facts: [f1]
+    - text: Le persone con disabilità devono avere un accesso uguale alle tecnologie digitali.
+      facts: [f2]
+    - text: Secondo la motivazione, attualmente non ci sono regole per i fornitori privati.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll dem Parlament eine Vorlage für verbindliche Grundlagen zur digitalen Barrierefreiheit von IKT-Produkten und -Dienstleistungen im Privatsektor vorlegen.
+  quote: Der Bundesrat wird beauftragt, dem Parlament eine Vorlage im Rahmen der Verhältnismässigkeit für verbindliche Grundlagen zur Sicherstellung der digitalen Barrierefreiheit von IKT-Produkten und -Dienstleistungen im Privatsektor zu unterbreiten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel ist die Gleichberechtigung von Menschen mit Behinderungen beim Zugang zu Informations- und Kommunikationstechnologien gemäss der UNO-Behindertenrechtskonvention.
+  quote: Dadurch soll ermöglicht werden, dass Menschen mit Behinderungen gleichberechtigte Möglichkeiten im Zugang und in der Benutzung von Informations- und Kommunikationstechnologien und -systemen erhalten, wie es in der von der Schweiz ratifizierten UNO-Behindertenrechtskonvention (UNO-BRK) festgeschrieben ist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass für private Dienstleister derzeit keine Vorgaben zur Barrierefreiheit digitaler Angebote bestehen.
+  quote: Für private Dienstleister gibt es keine entsprechenden Vorgaben. So kommt es leider noch häufig vor, dass auch stark frequentierte digitale Websites und Apps nicht oder nur mangelhaft barrierefrei zugänglich sind.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Es soll geprüft werden, ob europäische Normen zur Barrierefreiheit auch für die Schweiz herangezogen werden können.
+  quote: Es ist zu prüfen, inwiefern die europäischen Normen auch für die Schweiz herangezogen werden können.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll eine Teilrevision des Bundesgesetzes über die Beseitigung von Benachteiligungen von Menschen mit Behinderungen insbesondere den Zugang zu öffentlichen Leistungen ermöglichen.
+  quote: Die Revision des BehiG soll insbesondere Menschen mit Behinderungen den Zugang zu Leistungen ermöglichen, die für die Öffentlichkeit bestimmt sind.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 624 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 697 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 7c5fea80fb55
+    kindHashes:
+      teaser: 21ba0fed7d30
+      summary: f0d02699fb31
+      summaryEasy: a1cde969563f
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 22634
+      outputTokens: 5931
+      seconds: 39.3
+      calls: 11
+      chf: 0.031373
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«come sancito dalla Convenzione dell''ONU sui diritti delle persone con disabilità»: Der deutsche Satz sagt «gemäss der UNO-Behindertenrechtskonvention», was eine Bezugnahme auf die Konvention als Grundlage bedeutet. Die Übersetzung mit «come sancito» («wie verkündet/festgelegt») fügt eine Aussage über die Verbindlichkeit oder Festlegung durch die Konvention hinzu, die im Deutschen nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:06+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:fb98f54d97a5492f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233582
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 22961
+    outputTokens: 2835
+    seconds: 37.2
+    calls: 10
+    chf: 0.005726
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Teilrevision»: Das Zitat spricht von ''Revision des BehiG'', nicht von ''Teilrevision''. Es ist unklar, ob es sich um eine Teil- oder Totalrevision handelt. Der Satz behauptet eine Teilrevision, was im Zitat nicht steht.'
+    previous:
+      de.summary.3: Laut Bundesrat soll eine Teilrevision des Bundesgesetzes über die Beseitigung von Benachteiligungen von Menschen mit Behinderungen insbesondere den Zugang zu öffentlichen Leistungen ermöglichen.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summary:
+      - Die Motion verlangt, dass der Bundesrat dem Parlament eine Vorlage für verbindliche Grundlagen zur digitalen Barrierefreiheit von IKT-Produkten und -Dienstleistungen im Privatsektor vorlegt.
+      - Ziel ist die Gleichberechtigung von Menschen mit Behinderungen beim Zugang zu Informations- und Kommunikationstechnologien gemäss der UNO-Behindertenrechtskonvention.
+      - Laut Bundesrat soll eine Revision des Bundesgesetzes über die Beseitigung von Benachteiligungen von Menschen mit Behinderungen insbesondere den Zugang zu öffentlichen Leistungen ermöglichen.
+      - Der Bundesrat beantragt die Annahme der Motion.
+      summaryEasy:
+      - Eine Motion fordert Regeln für die digitale Barrierefreiheit im Privatsektor.
+      - Menschen mit Behinderungen sollen gleichen Zugang zu digitalen Diensten haben.
+      - Der Bundesrat will ein Gesetz ändern.
+      - Damit sollen Menschen mit Behinderungen besser an öffentliche Leistungen gelangen.
+      - Der Bundesrat ist für die Annahme der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7564
+        outputTokens: 1018
+        seconds: 12.7
+        calls: 3
+        chf: 0.00192
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6448
+        outputTokens: 1315
+        seconds: 6.2
+        calls: 3
+        chf: 0.007814
+        structuredOutput: json_schema

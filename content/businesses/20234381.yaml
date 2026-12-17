@@ -1,0 +1,394 @@
+# KI-Texte zu Geschäft 23.4381, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234381
+number: '23.4381'
+title:
+  de: Vortrittsberechtigte Fahrzeuge. Sirenen in der Nacht schaden der Gesundheit der Bevölkerung
+  fr: Véhicules prioritaires. Durant la nuit, les sirènes nuisent à la santé de la population
+  it: 'Veicoli di emergenza: le sirene di notte sono dannose per la salute pubblica'
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat gesundheitliche Beeinträchtigungen durch Sirenen in der Nacht berücksichtigt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, die Pflicht zur gemeinsamen Verwendung von Wechselklanghorn und Blaulicht für den Vortritt zwischen 22 Uhr und 6 Uhr aufzuheben.
+      facts: [f2]
+    - text: Laut Bundesrat würde eine nationale Vorschrift, die nachts nur Blaulicht für den besonderen Vortritt vorsieht, dem internationalen Recht widersprechen und das Unfallrisiko beim Befahren von Kreuzungen signifikant erhöhen.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung der Verkehrsregeln.
+      facts: [f1]
+    - text: Sirenen von Einsatzfahrzeugen sollen nachts weniger stören.
+      facts: [f1]
+    - text: Laut Begründung soll das Horn von 22 bis 6 Uhr nicht mehr Pflicht sein.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral tienne compte des atteintes à la santé causées par les sirènes la nuit.
+      facts: [f1]
+    summary:
+    - text: Selon le développement, la motion demande de supprimer l'obligation d'utiliser conjointement l'avertisseur à deux sons alternés et le feu bleu pour obtenir la priorité entre 22h00 et 06h00.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, une disposition nationale prévoyant l'utilisation du seul feu bleu pour le droit spécial de priorité durant la nuit serait contraire au droit international et augmenterait significativement le risque d'accident lors du franchissement de carrefours.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un changement des règles de circulation.
+      facts: [f1]
+    - text: Les sirènes des véhicules d'intervention doivent moins déranger la nuit.
+      facts: [f1]
+    - text: Selon le développement, l'avertisseur ne doit plus être obligatoire de 22h00 à 06h00.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale tenga conto dei danni alla salute causati dalle sirene di notte.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di abolire l'obbligo di utilizzare contemporaneamente l'avvisatore a suoni alternati e la luce blu per il diritto di precedenza tra le 22 e le 6.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, una norma nazionale che prevedesse di notte solo la luce blu per il diritto di precedenza straordinario contraddirebbe il diritto internazionale e aumenterebbe significativamente il rischio di incidenti agli incroci.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare le regole della circolazione.
+      facts: [f1]
+    - text: Le sirene dei veicoli di emergenza devono disturbare meno di notte.
+      facts: [f1]
+    - text: Secondo la motivazione, il clacson non deve essere più obbligatorio dalle 22 alle 6.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Verkehrsregelnverordnung anpassen, um gesundheitliche Beeinträchtigungen durch Sirenen von vortrittsberechtigten Fahrzeugen während der Schlafenszeit zu berücksichtigen.
+  quote: Der Bundesrat wird beauftragt, die Verkehrsregelnverordnung (VRV) so anzupassen, dass die gesundheitlichen Beeinträchtigungen berücksichtigt werden, verursacht durch die Sirenen von vortrittsberechtigten Fahrzeugen, die während der Schlafenszeit der Bevölkerung eingeschaltet werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung fordert, die Pflicht zur gemeinsamen Verwendung von Wechselklanghorn und Blaulicht für den Vortritt zwischen 22 Uhr und 6 Uhr aufzuheben.
+  quote: wird der Bundesrat beauftragt, Artikel 16 Absatz 1 VRV so anzupassen, dass die Pflicht, das Wechselklanghorn und das Blaulicht gemeinsam zu verwenden, um bei dringlichen Fahrten den Vortritt zu erhalten, während bestimmter Nachtstunden, genauer gesagt von 22 Uhr bis 6 Uhr, aufgehoben wird
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat darf seit 2019 nachts das Blaulicht ohne Wechselklanghorn verwendet werden, sofern die Fahrzeugführenden nicht wesentlich von den Verkehrsregeln abweichen und kein besonderes Vortrittsrecht beanspruchen.
+  quote: Seit 2019 sieht das Bundesrecht in Artikel 16 Absatz 4 der Verkehrsregelnverordnung (VRV; SR 741.11) vor, dass bei dringlichen Dienstfahrten in der Nacht das Blaulicht ohne Wechsel-klanghorn verwendet werden darf. Dies, solange die Fahrzeugführenden nicht wesentlich von den Verkehrsregeln abweichen und ihr besonderes Vortrittsrecht nicht beanspruchen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass die ausschliessliche Verwendung von Blaulicht beim Befahren von Kreuzungen das Unfallrisiko signifikant erhöhen würde.
+  quote: Würde hier ausschliesslich Blau-licht verwendet, wäre das Unfallrisiko signifikant erhöht.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine nationale Vorschrift, die nachts nur Blaulicht für den besonderen Vortritt vorsieht, dem internationalen Recht widersprechen.
+  quote: Eine nationale Vor-schrift, wonach nachts Blaulicht allein für den besonderen Vortritt genügen würde, stünde im Widerspruch zum internationalen Recht.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 0'
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 'Zahl ohne Beleg: 0'
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summary
+    detail: 'nur de: [], nur fr: [''0'']'
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: 'nur de: [], nur fr: [''0'']'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: fa66f8679318
+    kindHashes:
+      teaser: 512c92731954
+      summary: fee551ed456e
+      summaryEasy: '430070300803'
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 13596
+      outputTokens: 3008
+      seconds: 35.3
+      calls: 6
+      chf: 0.017182
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «Laut Begründung», nicht «laut Motivierung». Die Begründung eines Vorstosses heisst im Italienischen amtlich «motivazione», aber hier steht im Deutschen «Begründung», nicht «Motion» oder «Motivierung». Die Übersetzung ändert die Quelle der Angabe.'
+      kind: actor
+source:
+  snapshot: parl_ws/sr/session_5202/20261211T151450Z
+  downloadedAt: '2026-12-11T15:15:31+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3356d9a2ff412b35
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234381
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 34711
+    outputTokens: 4362
+    seconds: 51.1
+    calls: 12
+    chf: 0.008687
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 1
+        detail: 'Zahl ohne Beleg: 0'
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 3
+        detail: 'Zahl ohne Beleg: 0'
+      - check: number_not_in_quotes
+        level: fail
+        lang: it
+        text: summary
+        sentence: 1
+        detail: 'Zahl ohne Beleg: 22.00, 6.00'
+      - check: number_not_in_quotes
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 3
+        detail: 'Zahl ohne Beleg: 22.00, 6.00'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [], nur fr: [''0'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summary
+        detail: 'nur de: [''22'', ''6''], nur it: [''22.00'', ''6.00'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [], nur fr: [''0'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summaryEasy
+        detail: 'nur de: [''22'', ''6''], nur it: [''22.00'', ''6.00'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, it.summary.1, it.summary.2, it.summary.3, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4]
+      changedSentences: 4
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: number_not_in_quotes
+      lang: fr
+      text: summary
+      sentence: 1
+    - check: number_not_in_quotes
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summary
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summaryEasy
+    previous:
+      summary:
+      - Die Motion fordert, die Pflicht zur gemeinsamen Verwendung von Wechselklanghorn und Blaulicht für den Vortritt zwischen 22 Uhr und 6 Uhr aufzuheben.
+      - Laut Bundesrat würde eine nationale Vorschrift, die nachts nur Blaulicht für den besonderen Vortritt vorsieht, dem internationalen Recht widersprechen und das Unfallrisiko beim Befahren von Kreuzungen signifikant erhöhen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion fordert eine Änderung der Verkehrsregeln.
+      - Sirenen von Einsatzfahrzeugen sollen nachts weniger stören.
+      - Laut Begründung soll das Horn von 22 bis 6 Uhr nicht mehr Pflicht sein.
+      - Der Bundesrat will die Motion ablehnen.
+    translationCorrection:
+      before:
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 2
+        detail: 'Zahl ohne Beleg: 0'
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 3
+        detail: 'Zahl ohne Beleg: 0'
+      - check: number_not_in_quotes
+        level: fail
+        lang: it
+        text: summary
+        sentence: 2
+        detail: 'Zahl ohne Beleg: 22.00, 6.00'
+      - check: number_not_in_quotes
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 3
+        detail: 'Zahl ohne Beleg: 22.00, 6.00'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [], nur fr: [''0'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summary
+        detail: 'nur de: [''22'', ''6''], nur it: [''22.00'', ''6.00'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [], nur fr: [''0'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summaryEasy
+        detail: 'nur de: [''22'', ''6''], nur it: [''22.00'', ''6.00'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summary.4, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5, it.summary.1, it.summary.2, it.summary.3, it.summary.4, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5]
+      changedSentences: 4
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 15749
+        outputTokens: 2057
+        seconds: 23.6
+        calls: 5
+        chf: 0.003973
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 7141
+        outputTokens: 1815
+        seconds: 17.7
+        calls: 3
+        chf: 0.00973
+        structuredOutput: json_schema

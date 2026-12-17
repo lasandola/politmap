@@ -1,0 +1,285 @@
+# KI-Texte zu Geschäft 22.3454, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223454
+number: '22.3454'
+title:
+  de: Das Bundesamt für Kultur soll kulturelle Dachorganisationen unterstützen können
+  fr: Permettre à nouveau à l'OFC de soutenir les organisations faîtières du domaine culturel
+  it: L'Ufficio federale della cultura deve poter sostenere le organizzazioni culturali mantello
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass das Bundesamt für Kultur kulturelle Dachorganisationen künftig wieder finanziell unterstützen kann.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass das Bundesamt für Kultur (BAK) kulturelle Dachorganisationen künftig wieder finanziell unterstützen kann.
+      facts: [f1]
+    - text: Laut Begründung sei eine Finanzierung allein durch Mitgliederbeiträge nicht möglich, da viele Mitgliedsverbände klein seien.
+      facts: [f2]
+    - text: Der Bundesrat führt aus, dass eine Unterstützung gemäss dem Kulturförderungsgesetz grundsätzlich bereits möglich sei.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert die finanzielle Unterstützung von kulturellen Dachorganisationen.
+      facts: [f1]
+    - text: Das Bundesamt für Kultur soll diese Organisationen finanziell unterstützen.
+      facts: [f1]
+    - text: Laut Begründung haben viele kleine Verbände zu wenig Geld für Beiträge.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que l'OFC puisse à nouveau soutenir financièrement les organisations faîtières culturelles.
+      facts: [f1]
+    summary:
+    - text: La motion demande que l'Office fédéral de la culture (OFC) puisse à nouveau soutenir financièrement les organisations faîtières culturelles.
+      facts: [f1]
+    - text: Selon le développement, un financement uniquement par les cotisations des membres ne serait pas possible car beaucoup d'associations membres sont petites.
+      facts: [f2]
+    - text: Le Conseil fédéral explique qu'un soutien est en principe déjà possible selon la Loi sur l'encouragement de la culture.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande le soutien financier d'organisations faîtières du domaine culturel.
+      facts: [f1]
+    - text: L'Office fédéral de la culture doit soutenir ces organisations financièrement.
+      facts: [f1]
+    - text: Selon le développement, beaucoup de petites associations ont trop peu d'argent.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che l'Ufficio federale della cultura possa di nuovo sostenere finanziariamente le organizzazioni culturali mantello.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che l'Ufficio federale della cultura (UFC) possa di nuovo sostenere finanziariamente le organizzazioni culturali mantello.
+      facts: [f1]
+    - text: Secondo la motivazione, un finanziamento basato solo sui contributi dei membri non sarebbe possibile, poiché molte associazioni affiliate sono piccole.
+      facts: [f2]
+    - text: Il Consiglio federale spiega che un sostegno è in linea di principio già possibile secondo la legge sulla promozione della cultura.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede il sostegno finanziario alle organizzazioni culturali mantello.
+      facts: [f1]
+    - text: L'Ufficio federale della cultura deve sostenerle finanziariamente.
+      facts: [f1]
+    - text: Secondo la motivazione, molte piccole associazioni hanno troppi pochi soldi.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass das Bundesamt für Kultur kulturelle Dachorganisationen künftig wieder finanziell unterstützen kann.
+  quote: Der Bundesrat wird beauftragt, die erforderlichen Anpassungen zu veranlassen, damit das Bundesamt für Kultur die Möglichkeit hat, künftig auch wieder kulturelle Dachorganisationen in ihrer Arbeit finanziell zu unterstützen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist eine Finanzierung von Dachorganisationen allein durch Mitgliederbeiträge nicht möglich, da viele Mitgliedsverbände klein sind.
+  quote: Aber sie nur mit Mitgliederbeiträgen zu finanzieren, ist nicht möglich, da die meisten Mitgliedsverbände klein sind und nur über sehr beschränkte finanzielle Mittel verfügen.
+- id: f3
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass Dachorganisationen gemäss dem Kulturförderungsgesetz grundsätzlich bereits unterstützt werden können.
+  quote: Da Dachorganisationen grundsätzlich auch ohne eine Änderung des KFG unterstützt werden können, beantragt der Bundesrat die Ablehnung der Motion.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat wäre für eine Unterstützung von Dachorganisationen lediglich eine Anpassung von Artikel 6 Absatz 4 der Kulturförderungsverordnung nötig.
+  quote: Eine Unterstützung von Dachorganisationen erfordert einzig eine Anpassung von Artikel 6 Absatz 4 der Kulturförderungsverordnung (SR 442.11).
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 34.5, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 49.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.1, Richtwert 60
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «OFC»'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «OFC» statt Vollname'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 7e316b23f42e
+    kindHashes:
+      teaser: 5a5377fe0af8
+      summary: 3d792da4a1dc
+      summaryEasy: ba4d3c62de05
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 13914
+      outputTokens: 2818
+      seconds: 17.8
+      calls: 7
+      chf: 0.016802
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Une motion demande le soutien»: Der deutsche Satz sagt nicht, dass die Motion den Support ''fordert'' (verlangt), sondern nur, dass sie die finanzielle Unterstützung zum Gegenstand hat. ''Demande'' impliziert einen konkreten Antrag/Aufforderung, der im Deutschen nicht explizit steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«trop peu d''argent»: Der deutsche Satz sagt, die Verbände haben zu wenig Geld für Beiträge. Die Übersetzung lässt ''für Beiträge'' weg und behauptet allgemein ''zu wenig Geld'', was einen anderen Sachverhalt darstellt.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«troppi pochi soldi»: Der deutsche Satz sagt, die Verbände haben zu wenig Geld für Beiträge, nicht allgemein zu wenig Geld. Die Übersetzung lässt den Bezug zu Beiträgen fallen.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:20+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:cfb1d9979279c65a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223454
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121011'
+    business: 20240027
+    kind: Amt
+    de:
+      name: Bundesamt für Kultur
+      abbreviation: BAK
+    fr:
+      name: Office fédéral de la culture
+      abbreviation: OFC
+    it:
+      name: Ufficio federale della cultura
+      abbreviation: UFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16645
+    outputTokens: 1402
+    seconds: 25.1
+    calls: 7
+    chf: 0.00389
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«mehr Geld»: Der Satz behauptet ''mehr Geld'', das Zitat spricht von der Möglichkeit zur finanziellen Unterstützung, nicht von einer Geldmenge oder Erhöhung.'
+    previous:
+      de.summaryEasy.1: Eine Motion fordert mehr Geld für kulturelle Dachorganisationen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

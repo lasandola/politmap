@@ -1,0 +1,250 @@
+# KI-Texte zu Geschäft 22.3458, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223458
+number: '22.3458'
+title:
+  de: Autofreie Sonntage
+  fr: Dimanches sans voitures
+  it: Domeniche senz'auto
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass öffentliche Plätze und Strassen viermal jährlich ohne privaten Motorfahrzeugverkehr genutzt werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die gesetzlichen Grundlagen anpasst, damit öffentliche Plätze und Strassen inklusive Nationalstrassen viermal jährlich ohne privaten Motorfahrzeugverkehr genutzt werden können.
+      facts: [f1]
+    - text: Laut Begründung soll die Bevölkerung so für eine Mobilität ohne fossile Energieträger sensibilisiert werden, da der Verkehrssektor für etwa 30 Prozent des Endenergieverbrauchs verantwortlich ist.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will autofreie Tage.
+      facts: [f1]
+    - text: Öffentliche Plätze und Strassen sollen viermal im Jahr ohne private Autos sein.
+      facts: [f1]
+    - text: Laut Begründung soll dies die Menschen für eine Mobilität ohne fossile Energien sensibilisieren.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande que les places et rues publiques soient utilisées quatre fois par an sans trafic motorisé privé.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral adapte les bases légales de sorte que, quatre jours par an, la population puisse librement disposer de toutes les places et voies publiques, routes nationales comprises, qui seront fermées au trafic motorisé privé.
+      facts: [f1]
+    - text: Selon le développement, la population doit ainsi être sensibilisée à une mobilité sans énergies fossiles, car le secteur des transports représente environ 30 % de la consommation finale d'énergie.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion veut des jours sans voiture.
+      facts: [f1]
+    - text: Les places et rues publiques seraient sans voitures privées quatre fois par an.
+      facts: [f1]
+    - text: Selon le développement, cela doit sensibiliser les gens à une mobilité sans énergies fossiles.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che piazze e strade pubbliche siano utilizzate quattro volte l'anno senza traffico motorizzato privato.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale adegui le basi giuridiche affinché piazze e strade pubbliche, incluse le strade nazionali, possano essere utilizzate quattro volte l'anno senza traffico motorizzato privato.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò dovrebbe sensibilizzare la popolazione verso una mobilità senza combustibili fossili, poiché il settore dei trasporti è responsabile di circa il 30 per cento del consumo finale di energia.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede giornate senza auto.
+      facts: [f1]
+    - text: Piazze e strade pubbliche dovrebbero essere senza auto private quattro volte l'anno.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò deve sensibilizzare le persone a una mobilità senza energie fossili.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die gesetzlichen Grundlagen so anpassen, dass öffentliche Plätze und Strassen inklusive Nationalstrassen an bestimmten Tagen viermal jährlich ohne privaten Motorfahrzeugverkehr genutzt werden können.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen anzupassen, damit an gewissen Tagen alle öffentlichen Plätze und Strassen inklusive Nationalstrassen der Bevölkerung zum freien Gemeingebrauch ohne privaten Motorfahrzeugverkehr gewidmet sind. Solche Tage sollen viermal pro Jahr durchgeführt werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Verkehrssektor für etwa 30 Prozent des Endenergieverbrauchs verantwortlich ist.
+  quote: Der Verkehrssektor ist für rund 30 Prozent des Endenergieverbrauches verantwortlich und stellt einen Hauptbestandteil der Schweizer Abhängigkeit von fossilen Energien dar.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung soll die Bevölkerung durch autofreie Tage für eine Mobilität ohne fossile Energieträger sensibilisiert werden.
+  quote: Indem an gewissen Tagen der öffentliche Raum bewusst für andere Verkehrsträger frei bleibt, kann die Bevölkerung für fossilfreie Mobilität sensibilisiert werden.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 54f0a18c08d6
+    kindHashes:
+      teaser: d7bd53ec931d
+      summary: 1f8967daba02
+      summaryEasy: 00a7cf8ac05c
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 12734
+      outputTokens: 2470
+      seconds: 13.1
+      calls: 6
+      chf: 0.01505
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«quatre jours par an»: Der deutsche Satz sagt ''viermal jährlich'', die Übersetzung sagt ''quatre jours par an'' (vier Tage pro Jahr). Das ist eine andere Aussage.'
+      kind: date
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:21+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:8d61539ae066d8c0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223458
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121006'
+    business: 20260052
+    kind: Amt
+    de:
+      name: Bundesamt für Energie
+      abbreviation: BFE
+    fr:
+      name: Office fédéral de l'énergie
+      abbreviation: OFEN
+    it:
+      name: Ufficio federale dell'energia
+      abbreviation: UFE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17299
+    outputTokens: 1364
+    seconds: 23.5
+    calls: 8
+    chf: 0.004005
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Sonntage»: Der Satz verkürzt die Motion auf ''autofreie Sonntage'', aber das Zitat nennt ''gewisse Tage'', nicht ''Sonntage''. ''Sonntage'' ist eine neue, nicht belegte Tatsache.'
+    previous:
+      de.summaryEasy.1: Eine Motion will autofreie Sonntage.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

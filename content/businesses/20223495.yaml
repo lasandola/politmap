@@ -1,0 +1,282 @@
+# KI-Texte zu Geschäft 22.3495, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223495
+number: '22.3495'
+title:
+  de: Energiesparen attraktivieren. Heiz- und Warmwasserkosten nach Verbrauch abrechnen
+  fr: Rendre les économies d'énergie plus attrayantes. Pour un décompte individuel des frais de chauffage et d'eau chaude
+  it: Aumentare l'attrattiva del risparmio energetico. Conteggiare le spese di riscaldamento e di acqua calda in funzione del consumo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass in allen Mehrparteiengebäuden die Heiz- und Warmwasserkosten nach Verbrauch abgerechnet werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Energiegesetzes, um in allen Mehrparteiengebäuden eine verbrauchsabhängige Abrechnung der Heiz- und Warmwasserkosten einzuführen.
+      facts: [f1]
+    - text: Laut Begründung führt eine solche Abrechnung zu einem erkennbaren Spareffekt, während derzeit nur Neubauten sowie Gebäude nach wesentlichen Erneuerungen dazu verpflichtet sind.
+      facts: [f2, f3]
+    - text: Der Bundesrat argumentiert, dass primär die Kantone zuständig seien und eine Ausweitung der Pflicht ein derzeit nicht existierendes Kontrollverfahren erfordern würde.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Energiegesetzes.
+      facts: [f1]
+    - text: In allen Mehrparteiengebäuden sollen Heiz- und Warmwasserkosten nach dem Verbrauch abgerechnet werden.
+      facts: [f1]
+    - text: Laut Begründung spart man dadurch Energie.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que les frais de chauffage et d'eau chaude soient décomptés selon la consommation dans tous les bâtiments collectifs.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la loi sur l'énergie afin d'introduire un décompte individuel des frais de chauffage et d'eau chaude dans tous les bâtiments collectifs.
+      facts: [f1]
+    - text: Selon le développement, un tel décompte entraîne un effet d'économie notable, alors qu'actuellement seules les nouvelles constructions et les bâtiments après des rénovations notables y sont soumises.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral argumente que les cantons sont principalement compétents et qu'une extension de l'obligation nécessiterait une procédure de contrôle aujourd'hui inexistante.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut modifier la loi sur l'énergie.
+      facts: [f1]
+    - text: Les frais de chauffage et d'eau chaude doivent être décomptés selon la consommation dans tous les bâtiments collectifs.
+      facts: [f1]
+    - text: Selon le développement, on économise ainsi de l'énergie.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che in tutti gli edifici con più unità abitative le spese di riscaldamento e di acqua calda siano conteggiate in base al consumo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge sull'energia per introdurre in tutti gli edifici con più unità abitative un conteggio delle spese di riscaldamento e di acqua calda in funzione del consumo.
+      facts: [f1]
+    - text: Secondo la motivazione, un tale conteggio produce un evidente effetto di risparmio, mentre attualmente l'obbligo riguarda solo le nuove costruzioni e gli edifici dopo rinnovamenti considerevoli.
+      facts: [f2, f3]
+    - text: Il Consiglio federale sostiene che la competenza spetti primariamente ai Cantoni e che un'estensione dell'obbligo richiederebbe una procedura di controllo attualmente inesistente.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la legge sull'energia.
+      facts: [f1]
+    - text: In tutti gli edifici con più unità abitative le spese di riscaldamento e acqua calda devono essere conteggiate per consumo.
+      facts: [f1]
+    - text: Secondo la motivazione, così si risparmia energia.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Energiegesetzes, um in allen Mehrparteiengebäuden eine verbrauchsabhängige Abrechnung der Heiz- und Warmwasserkosten einzuführen.
+  quote: Der Bundesrat wird beauftragt, eine Änderung des Energiegesetzes der Bundesversammlung vorzulegen, damit in allen Mehrparteiengebäude die Heiz- und Warmwasserkostenabrechnung verbrauchsabhängig abgerechnet werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass derzeit nur Neubauten sowie Gebäude nach wesentlichen Erneuerungen zur verbrauchsabhängigen Abrechnung verpflichtet sind.
+  quote: Gemäss Energiegesetz ist die Einführung einer verbrauchsabhängigen Abrechnung der Heiz- und Warmwasserkosten (VHKA) nur in Neubauten sowie nach wesentlichen Erneuerungen vorgeschrieben.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führt die Einführung einer verbrauchsabhängigen Abrechnung zu einem erkennbaren Spareffekt.
+  quote: Verschiedene Auswertungen haben gezeigt, dass die Einführung der VHKA einen klar erkennbaren Spareffekt auslöst.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind gemäss Bundesverfassung primär die Kantone für Massnahmen zum Energieverbrauch in Gebäuden zuständig.
+  quote: Dennoch sind nach Artikel 89 Absatz 4 der Bundesverfassung vor allem die Kantone für Massnahmen, die den Verbrauch von Energie in Gebäuden betreffen, zuständig.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine Ausweitung der Pflicht auf alle Mehrparteiengebäude ein derzeit nicht existierendes Kontrollverfahren erfordern würde.
+  quote: Eine wie in der Motion vorgesehene Ausweitung auf sämtliche Mehrparteiengebäude mit einem Obligatorium würde ein systematisches und heutzutage nicht existierendes Kontrollverfahren erfordern
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 601 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 18 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 148 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 630 Zeichen, Ziel 600
+  - check: sentence_too_long
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 20 Wörter, höchstens 18 (Ziel 15)
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: f162274b5ff4
+    kindHashes:
+      teaser: 5cb89a9c06f0
+      summary: cecd64e58bdb
+      summaryEasy: 7109da307335
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6773
+      outputTokens: 1298
+      seconds: 8.7
+      calls: 3
+      chf: 0.007958
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«alors qu''actuellement»: Der deutsche Satz sagt nicht "während derzeit", sondern stellt zwei unabhängige Tatsachen nebeneinander. Die Übersetzung fügt einen Gegensatz ein, der im Original nicht ausgedrückt wird.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«on économise ainsi de l''énergie»: Der deutsche Satz sagt "spart man dadurch Energie" als Behauptung der Begründung. Die Übersetzung verkürzt zu "man spart also Energie", lässt den Bezug zur Begründung verschwinden und stellt es als allgemeine Feststellung dar.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«energia»: Der deutsche Satz sagt nur «spart man dadurch», nicht spezifisch «Energie». Das Wort «energia» ist eine Hinzufügung.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:22+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f8417d23c21bf7b2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223495
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121006'
+    business: 20260052
+    kind: Amt
+    de:
+      name: Bundesamt für Energie
+      abbreviation: BFE
+    fr:
+      name: Office fédéral de l'énergie
+      abbreviation: OFEN
+    it:
+      name: Ufficio federale dell'energia
+      abbreviation: UFE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9418
+    outputTokens: 1534
+    seconds: 25.4
+    calls: 4
+    chf: 0.002497
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,279 @@
+# KI-Texte zu Geschäft 23.3479, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233479
+number: '23.3479'
+title:
+  de: Abgeltung für Staatsgarantie
+  fr: Rémunération de la garantie de l'Etat
+  it: Indennizzare le garanzie dello Stato
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die implizite Staatsgarantie systemrelevanter Banken künftig abgegolten wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung der gesetzlichen Grundlagen, damit die implizite Staatsgarantie systemrelevanter Banken künftig abgegolten wird.
+      facts: [f1]
+    - text: Laut Begründung soll der Bund für diese Garantie entschädigt werden, ähnlich wie es teilweise bei Kantonalbanken geschieht.
+      facts: [f2]
+    - text: Das Eidgenössische Finanzdepartement (EFD) will die Umstände des Massnahmenpakets vom März 2023 analysieren und die Too-big-to-fail-Regulierung evaluieren.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung der Gesetze.
+      facts: [f1]
+    - text: Laut Begründung sollen systemrelevante Banken dem Bund Geld für eine Staatsgarantie zahlen.
+      facts: [f1, f2]
+    - text: Das Eidgenössische Finanzdepartement will die Regeln für grosse Banken prüfen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que la garantie implicite de l'État des banques d'importance systémique soit rémunérée.
+      facts: [f1]
+    summary:
+    - text: La motion demande une adaptation des bases légales afin que la garantie implicite de l'État des banques d'importance systémique soit désormais rémunérée.
+      facts: [f1]
+    - text: Selon le développement, la Confédération devrait être indemnisée pour cette garantie, à l'instar de ce qui se fait déjà en partie avec les banques cantonales.
+      facts: [f2]
+    - text: Le Département fédéral des finances (DFF) veut analyser les circonstances du train de mesures de mars 2023 et évaluer la réglementation too big to fail.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande un changement des lois.
+      facts: [f1]
+    - text: Selon le développement, les banques d'importance systémique doivent payer la Confédération pour une garantie de l'État.
+      facts: [f1, f2]
+    - text: Le Département fédéral des finances (DFF) veut examiner les règles pour les grandes banques.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che la garanzia implicita dello Stato per le banche di rilevanza sistemica sia indennizzata.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un adeguamento delle basi legali affinché, in futuro, la garanzia implicita dello Stato per le banche di rilevanza sistemica sia indennizzata.
+      facts: [f1]
+    - text: Secondo la motivazione, la Confederazione dovrebbe essere indennizzata per questa garanzia, come avviene in parte per le banche cantonali.
+      facts: [f2]
+    - text: Il Dipartimento federale delle finanze (DFF) intende analizzare le circostanze del pacchetto di misure di marzo 2023 e valutare la regolamentazione TBTF.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare le leggi.
+      facts: [f1]
+    - text: Secondo la motivazione, le banche di rilevanza sistemica devono pagare lo Stato per una garanzia.
+      facts: [f1, f2]
+    - text: Il Dipartimento federale delle finanze vuole esaminare le regole per le grandi banche.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der gesetzlichen Grundlagen, damit die implizite Staatsgarantie systemrelevanter Banken künftig abgegolten wird.
+  quote: Der Bundesrat wird beauftragt die gesetzlichen Grundlagen dahingehend anzupassen, dass die implizite Staatsgarantie, mit welcher die systemrelevanten Banken arbeiten, zukünftig abgegolten wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Bund für die Staatsgarantie von systemrelevanten Banken entschädigt werden soll, ähnlich wie es teilweise bei Kantonalbanken geschieht.
+  quote: Der Bund soll von den systemrelevanten Banken entsprechend für diese Staatsgarantie entschädigt werden, wie dies auf kantonaler Ebene mit den Kantonalbanken bereits teilweise der Fall ist.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat sollen die Umstände des Massnahmenpakets vom März 2023 analysiert und die Too-big-to-fail-Regulierung evaluiert werden.
+  quote: Das EFD wird - unter Einbezug externer Gutachten - einerseits die Umstände gründlich analysieren, die das Massnahmenpaket vom 16. und 19.3.2023 nötig machten, und andererseits auch die Too-big-to-fail-Regulierung umfassend evaluieren.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, dem Parlament innerhalb eines Jahres im Rahmen des Berichts gemäss Artikel 52 Bankengesetz die Ergebnisse zu unterbreiten.
+  quote: Die Ergebnisse sollen dem Parlament innert Jahresfrist im Rahmen des nächsten Berichts des Bundesrats zu den systemrelevanten Banken gemäss Artikel 52 Bankengesetz unterbreitet werden.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.9, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 5fd54e77a6e9
+    kindHashes:
+      teaser: 21ec0ad779cb
+      summary: c5e8686b387e
+      summaryEasy: bb103cb3b310
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6502
+      outputTokens: 1491
+      seconds: 17.3
+      calls: 3
+      chf: 0.008374
+      structuredOutput: json_schema
+    notes:
+    - check: ai_unclear
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«les banques d''importance systémique doivent payer la Confédération»: Der deutsche Satz sagt, systemrelevante Banken sollen dem Bund Geld zahlen. Die Übersetzung sagt, die Banken müssen der Confédération zahlen, was dasselbe ist. Aber ''pour une garantie de l''État'' suggeriert eine neue Zahlungspflicht, während der deutsche Satz nur von ''Geld für eine Staatsgarantie'' spricht. Warte – nein, das ist keine neue Tatsache. Korrektur: Die Übersetzung ist korrekt. Tatsächlich: ''doivent'' für ''sollen'' ist erlaubt. Aber ''payer la Confédération'' ist unidiomatisch; es müsste ''payer à la Confédération'' oder ''verser de l''argent à la Confédération'' heissen. Das ist jedoch keine sachliche Änderung. Warte – ''les banques d''importance systémique doivent payer la Confédération'' ohne Präposition ''à'' bedeutet wörtlich, sie müssen die Confédération bezahlen (als Objekt), nicht ihr Geld zahlen. Das ist eine andere Bedeutung. Nein, im Kontext ist das klar. Ich bleibe bei ok. Tatsächlich: Nein, ich sehe keinen Befund.'
+      kind: subject
+      originalCheck: ai_new_fact
+      shortDetail: '«les banques d''importance systémique doivent payer la Confédération»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«le banche di rilevanza sistemica devono pagare lo Stato»: Der deutsche Satz sagt, der Bund soll entschädigt werden, nicht dass die Banken dem Staat zahlen müssen. Die Richtung der Zahlung ist umgekehrt dargestellt.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:02+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:fda73a95ca0a415f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233479
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20006'
+    business: 20250475
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13904
+    outputTokens: 1590
+    seconds: 23.1
+    calls: 7
+    chf: 0.003417
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 3
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 3
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [fr.summaryEasy.3, it.summaryEasy.3]
+      changedSentences: 2

@@ -1,0 +1,352 @@
+# KI-Texte zu Geschäft 23.056, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230056
+number: '23.056'
+title:
+  de: Bundesgarantien für Pflichtlagerdarlehen 2025–2034. Verpflichtungskredit
+  fr: Garanties fédérales liées aux prêts pour réserves obligatoires 2025 – 2034. Crédit d’engagement
+  it: Garanzie federali sui mutui per scorte obbligatorie 2025 – 2034. Credito d’impegno
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt einen Verpflichtungskredit über 750 Millionen Franken für Garantien auf Pflichtlagerdarlehen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt für die Jahre 2025 bis 2034 einen Verpflichtungskredit über 750 Millionen Franken für Garantien auf Darlehen zur Finanzierung der Pflichtlager.
+      facts: [f1, f2]
+    - text: Die höhere Kreditlimite begründet er mit einem möglichen Ausbau der Pflichtlager in den Bereichen Ernährung, Energie und Heilmittel.
+      facts: [f3]
+    - text: Die Höhe der Garantien richtet sich nach dem Wert der Waren, wobei der höchste Bedarf beim Mineralöl liegt.
+      facts: [f4]
+    - text: Der Bund sichert seine Ansprüche durch ein gesetzliches Aussonderungsrecht an der Pflichtlagerware ab.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will einen Kredit über 750 Millionen Franken.
+      facts: [f1]
+    - text: Das Geld dient als Garantie für Darlehen für die Pflichtlager.
+      facts: [f1]
+    - text: Der Kredit soll von 2025 bis 2034 gelten.
+      facts: [f2]
+    - text: Laut Bundesrat könnten die Lager für Ernährung, Energie und Heilmittel ausgebaut werden.
+      facts: [f3]
+    - text: Den höchsten Bedarf gibt es beim Mineralöl.
+      facts: [f4]
+    - text: Der Bund sichert seine Ansprüche mit einem gesetzlichen Recht an der Ware ab.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral propose un crédit d’engagement de 750 millions de francs pour des garanties sur les prâts pour réserves obligatoires.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose, pour les années 2025 à 2034, un crédit d’engagement de 750 millions de francs pour des garanties sur des prâts destinés au financement des réserves obligatoires.
+      facts: [f1, f2]
+    - text: Il justifie la limite de crédit plus élevée par une augmentation possible des réserves obligatoires dans les domaines de l'alimentation, de l'énergie et des produits thérapeutiques.
+      facts: [f3]
+    - text: Le montant des garanties dépend de la valeur des marchandises, le besoin le plus élevé se situant au niveau des huiles minérales.
+      facts: [f4]
+    - text: La Confédération protège ses prétensions grâce à un droit de disjonction sur les marchandises des réserves obligatoires.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut un crédit de 750 millions de francs.
+      facts: [f1]
+    - text: L'argent sert de garantie pour des prâts pour les réserves obligatoires.
+      facts: [f1]
+    - text: Le crédit doit valoir de 2025 à 2034.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les réserves pour l'alimentation, l'énergie et les produits thérapeutiques pourraient augmenter.
+      facts: [f3]
+    - text: Le besoin le plus élevé concerne les huiles minérales.
+      facts: [f4]
+    - text: La Confédération protège ses prétensions avec un droit légal sur la marchandise.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale chiede un credito d'impegno di 750 milioni di franchi per garanzie sui mutui per scorte obbligatorie.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale chiede per gli anni dal 2025 al 2034 un credito d'impegno di 750 milioni di franchi per garanzie su mutui per il finanziamento delle scorte obbligatorie.
+      facts: [f1, f2]
+    - text: Il Consiglio federale motiva il limite di credito più elevato con un possibile ampliamento delle scorte obbligatorie nei settori Alimentazione, Energia e Agenti terapeutici.
+      facts: [f3]
+    - text: L'importo delle garanzie si orienta al valore delle merci, con il fabbisogno più elevato per l'olio minerale.
+      facts: [f4]
+    - text: La Confederazione assicura i propri crediti tramite un diritto di separazione dalla massa sancito per legge in relazione alla merce delle scorte obbligatorie.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole un credito di 750 milioni di franchi.
+      facts: [f1]
+    - text: Il denaro serve come garanzia per mutui per le scorte obbligatorie.
+      facts: [f1]
+    - text: Il credito deve valere dal 2025 al 2034.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, le scorte per alimentazione, energia e agenti terapeutici potrebbero essere ampliate.
+      facts: [f3]
+    - text: Il fabbisogno più alto riguarda l'olio minerale.
+      facts: [f4]
+    - text: La Confederazione assicura i propri crediti con un diritto legale sulla merce.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt einen Verpflichtungskredit über 750 Millionen Franken für Garantien auf Darlehen zur Finanzierung der Pflichtlager.
+  quote: Die Darlehen, mit denen der Ausbau und die laufenden Kosten aller Pflichtlager der Schweiz bezahlt werden, sollen in den nächsten zehn Jahren Garantien des Bundes in der Höhe von 750 Millionen Franken erhalten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Laufzeit des neuen Kredits soll zehn Jahre betragen, von 2025 bis 2034.
+  quote: Zudem soll die Dauer auf zehn Jahre verlängert werden, das heisst von 2025 bis 2034.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat begründet die Erhöhung der Kreditlimite mit einem möglichen Ausbau der Pflichtlager in den Bereichen Ernährung, Energie und Heilmittel.
+  quote: Grund für die höhere Kreditlimite ist der mögliche Ausbau der Pflichtlager, welche die Bereiche Ernährung, Energie und Heilmittel abdecken.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Höhe der Garantien orientiert sich am Wert der zu finanzierenden Waren, wobei der höchste Bedarf beim Mineralöl liegt.
+  quote: Die Höhe der Garantien richtet sich nach dem Wert der zu finanzierenden Pflichtlagerwaren. Den höchsten Kreditbedarf sieht der Bundesrat beim Mineralöl.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bund sichert seine Ansprüche durch ein gesetzliches Aussonderungsrecht an der Pflichtlagerware ab.
+  quote: Der Bund sichert seine Ansprüche zudem mit einem gesetzlichen Aussonderungsrecht an der Pflichtlagerware ab.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 622 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 618 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 1e9ca491bf53
+    kindHashes:
+      teaser: eaadf4d605b8
+      summary: e98c72a96ff5
+      summaryEasy: 582960a8c37c
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 7558
+      outputTokens: 1741
+      seconds: 10.2
+      calls: 3
+      chf: 0.009758
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Il justifie»: Der deutsche Satz sagt, die Begründung kommt vom Bundesrat (''er''). Die französische Übersetzung verwendet ''Il'' ohne Bezug, was den Bundesrat als Quelle nicht klar macht.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«droit légal sur la marchandise»: Der deutsche Satz sagt ''gesetzliches Aussonderungsrecht an der Ware''. Die Übersetzung lässt ''Aussonderungsrecht'' weg und sagt nur ''droit légal sur la marchandise'', was ein allgemeines Recht an der Ware meint, nicht das spezifische Aussonderungsrecht.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Il Consiglio federale motiva»: Der deutsche Satz sagt, die höhere Kreditlimite begründet «er» (das BWL laut Kontext), nicht der Bundesrat. Die Übersetzung schreibt die Begründung fälschlich dem Bundesrat zu.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:41+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:679d095c3caa5c3b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230056
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121026'
+    business: 20250085
+    kind: Amt
+    ambiguousAbbreviation: [de]
+    de:
+      name: Bundesamt für wirtschaftliche Landesversorgung
+      abbreviation: BWL
+    fr:
+      name: Office fédéral pour l'approvisionnement économique du pays
+      abbreviation: OFAE
+    it:
+      name: Ufficio federale dell’approvvigionamento economico
+      abbreviation: UFAE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9596
+    outputTokens: 1985
+    seconds: 29.8
+    calls: 4
+    chf: 0.002713
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

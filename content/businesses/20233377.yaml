@@ -1,0 +1,321 @@
+# KI-Texte zu Geschäft 23.3377, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233377
+number: '23.3377'
+title:
+  de: Bezahlbaren Wohnraum schaffen mit besserer Nutzung bestehender Gebäude
+  fr: Des logements abordables grâce à une meilleure utilisation des bâtiments existants
+  it: Creare abitazioni a prezzi accessibili migliorando l'utilizzo degli edifici esistenti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Förderung der effizienten Nutzung von Wohnraum.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat eine Untersuchung zur Förderung der effizienten Wohnraumnutzung, um die Knappheit bezahlbarer Wohnungen zu bekämpfen.
+      facts: [f1]
+    - text: Zu prüfen seien unter anderem ein Recht auf Wohnungstausch ohne Mieterhöhung, Mindestbelegungen bei Neubauten im urbanen Raum, die Berücksichtigung der Belegung bei Neuvergaben sowie die Einschränkung von Zweitwohnungen in urbanen Zentren.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f8]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Nutzung von Wohnraum.
+      facts: [f1]
+    - text: Es geht darum, bezahlbare Wohnungen zu schaffen.
+      facts: [f1]
+    - text: Geprüft werden soll ein Wohnungstausch ohne höhere Miete.
+      facts: [f2]
+    - text: Auch Mindestbelegungen bei neuen Bauten in Städten sollen geprüft werden.
+      facts: [f2]
+    - text: Zudem geht es um die Belegung bei Neuvergaben und weniger Zweitwohnungen in Städten.
+      facts: [f3]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur la promotion d'une utilisation efficace des logements.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'étudier la promotion d'une utilisation efficace des logements afin de lutter contre la pénurie de logements abordables.
+      facts: [f1]
+    - text: Il s'agit d'examiner notamment un droit à l'échange de logements sans augmentation de loyer, une occupation minimale pour les nouvelles constructions en zone urbaine, la prise en compte de l'occupation pour les nouvelles locations ainsi que la limitation des résidences secondaires dans les centres urbains.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f8]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral sur l'utilisation des logements.
+      facts: [f1]
+    - text: Le but est de créer des logements abordables.
+      facts: [f1]
+    - text: Un échange de logements sans hausse de loyer doit être examiné.
+      facts: [f2]
+    - text: Une occupation minimale pour les nouveaux bâtiments en ville doit être examinée.
+      facts: [f2]
+    - text: Il s'agit aussi de l'occupation lors des nouvelles locations et de moins de résidences secondaires en ville.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla promozione dell'uso efficiente degli alloggi.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un'indagine sulla promozione dell'uso efficiente degli alloggi per contrastare la carenza di abitazioni a prezzi accessibili.
+      facts: [f1]
+    - text: Andrebbero esaminati, tra l'altro, il diritto di cambiare casa o appartamento senza dover pagare un affitto più caro, l'occupazione minima per i nuovi edifici nelle aree urbane, la considerazione dell'occupazione per l'assegnazione di nuovi alloggi e la limitazione delle abitazioni secondarie nei centri urbani.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f8]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale un rapporto sull'uso degli alloggi.
+      facts: [f1]
+    - text: L'obiettivo è creare abitazioni a prezzi accessibili.
+      facts: [f1]
+    - text: Si vuole esaminare il cambio di casa senza un affitto più caro.
+      facts: [f2]
+    - text: Vanno esaminate anche l'occupazione minima per i nuovi edifici nelle città.
+      facts: [f2]
+    - text: Si tratta anche dell'occupazione per i nuovi alloggi e di meno abitazioni secondarie nelle città.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll untersuchen, wie die effiziente Nutzung von Wohnraum gefördert werden kann, um die Knappheit bezahlbarer Wohnungen zu bekämpfen.
+  quote: Der Bundesrat wird beauftragt zu untersuchen wie in Anbetracht der Knappheit bezahlbarer Wohnungen die effiziente Nutzung des Wohnraums gefördert werden kann
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Zu prüfende Massnahmen umfassen unter anderem ein Recht auf Wohnungstausch ohne Mieterhöhung sowie Mindestbelegungen bei Neubauten im urbanen Raum.
+  quote: |-
+    welchen Beitrag hierbei insbesondere folgende Massnahmen leisten können:
+    1. Recht auf Wohnungstausch ohne Mieterhöhung, wenn dadurch Belegung verbessert wird,
+    2. Mindestbelegung als Auflage für Neubauten im urbanen Raum
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Das Postulat schlägt zudem die Berücksichtigung der Belegung bei Neuvergaben sowie die Einschränkung von Zweitwohnungen in urbanen Zentren vor.
+  quote: |-
+    3. Berücksichtigung von Belegung bei der Neuvergabe von Wohnungen,
+    4. Einschränkung von Zweitwohnungen in urbanen Zentren
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Belegung von Wohnungen seit 1970 von 2,9 auf 2,2 Personen pro Wohnung gesunken ist.
+  quote: Gemäss BFS hat die Belegung der Wohnungen seit 1970 von 2,9 auf 2,2 Personen pro Wohnung abgenommen
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung gibt es schätzungsweise 100 000 Zweitwohnungen in den zehn grössten Städten.
+  quote: Zudem gibt es 100 000 Zweitwohnungen in den zehn grössten Städten.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Mindestbelegungsvorschrift einen starken Eingriff in die Eigentumsrechte darstellen und die Attraktivität der Erstellung von Wohnraum negativ beeinflussen.
+  quote: Eine Mindestbelegungsvorschrift als Auflage für Bauvorhaben und bei der Neuvergabe von Wohnungen würde einen starken Eingriff in die Eigentumsrechte darstellen und zu Mehraufwand bei der Vermietung führen. Dies würde sich negativ auf die Attraktivität der Erstellung von Wohnraum auswirken
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat hält fest, dass bereits das Zweitwohnungsgesetzes (ZWG) eine schweizweit anwendbare Vorschrift zur Einschränkung von Zweitwohnungen enthält.
+  quote: Es besteht also bereits jetzt eine schweizweit anwendbare Vorschrift, welche die Einschränkung von Zweitwohnungen zum Inhalt hat.
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.8, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 17 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 21008f3bc445
+    kindHashes:
+      teaser: 6fc932d4b555
+      summary: 9f445d255770
+      summaryEasy: a561061c4f10
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 7076
+      outputTokens: 1811
+      seconds: 10.8
+      calls: 3
+      chf: 0.009679
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«limitation des résidences secondaires»: Der deutsche Satz sagt ''Einschränkung von Zweitwohnungen'', die Übersetzung sagt ''limitation'', was strenger klingt als ''Einschränkung''. Tatsächlich ist ''limitation'' im Kontext akzeptabel, aber ''Einschränkung'' bedeutet eher ''restriction'' als ''limitation''. Nein, ''limitation'' ist eine akzeptable Übersetzung für ''Einschränkung''. Korrektur: ok.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«il diritto di cambiare casa o appartamento»: Der deutsche Satz sagt «Wohnungstausch», nicht ein allgemeines Recht auf Umzug. Die italienische Übersetzung spricht von einem Recht, Wohnung zu wechseln, was ein anderer Gegenstand ist.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«il cambio di casa»: Der deutsche Satz sagt «Wohnungstausch», die Übersetzung «cambio di casa» (Umzug/Wohnungswechsel). Das ist ein anderer Gegenstand als Tausch.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:57+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:cf16235966be65cd
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233377
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20006'
+    business: 20250475
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    kind: Amt
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: drafts.competentOffices.office
+    key: '1121027'
+    business: 20250065
+    kind: Amt
+    de:
+      name: Bundesamt für Wohnungswesen
+      abbreviation: BWO
+    fr:
+      name: Office fédéral du logement
+      abbreviation: OFL
+    it:
+      name: Ufficio federale delle abitazioni
+      abbreviation: UFAB
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11367
+    outputTokens: 2002
+    seconds: 27.5
+    calls: 4
+    chf: 0.003074
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

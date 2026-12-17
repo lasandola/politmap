@@ -1,0 +1,314 @@
+# KI-Texte zu Geschäft 23.3261, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233261
+number: '23.3261'
+title:
+  de: Nationaler Aktionsplan für eine Weiterbildungsoffensive für Erwachsene mit tiefem Bildungsstand, prekärem Arbeitsmarktstatus und niedriger beruflicher Stellung
+  fr: Encourager la formation continue auprès des adultes ayant un niveau de formation faible, un statut précaire sur le marché du travail ou un emploi subalterne
+  it: Piano d'azione nazionale per un'offensiva di formazione continua a favore degli adulti con uno scarso livello d'istruzione, un lavoro precario e una posizione professionale modesta
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über einen nationalen Aktionsplan für eine Weiterbildungsoffensive.
+      facts: [f2]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über einen nationalen Aktionsplan für eine Weiterbildungsoffensive für Erwachsene mit tiefem Bildungsstand, prekärem Arbeitsmarktstatus und niedriger beruflicher Stellung. Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f2, f5]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Plan für die Weiterbildung von Erwachsenen.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Selon le développement, un postulat demande au Conseil fédéral un rapport sur un plan d'action national pour une offensive de formation continue.
+      facts: [f2]
+    summary:
+    - text: Selon le développement, le postulat demande au Conseil fédéral un rapport sur un plan d'action national pour une offensive de formation continue pour les adultes ayant un niveau de formation faible, un statut précaire sur le marché du travail ou un emploi subalterne. Le Conseil fédéral propose le rejet du postulat.
+      facts: [f2, f5]
+    summaryEasy:
+    - text: Selon le développement, un postulat demande un plan pour la formation continue des adultes.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto su un piano d'azione nazionale per un'offensiva di formazione continua.
+      facts: [f2]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto su un piano d'azione nazionale per un'offensiva di formazione continua a favore degli adulti con uno scarso livello d'istruzione, un lavoro precario e una posizione professionale modesta. Il Consiglio federale propone di respingere il postulato.
+      facts: [f2, f5]
+    summaryEasy:
+    - text: Un postulato chiede un piano per la formazione continua degli adulti.
+      facts: [f2]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass in der Schweiz 800 000 Erwachsene nicht richtig lesen und schreiben können und 400 000 Schwierigkeiten mit einfachen Rechenaufgaben haben.
+  quote: In der Schweiz können 800 000 Erwachsene nicht richtig lesen und schreiben, 400 000 haben Mühe mit einfachen Rechenaufgaben und rund 500 000 haben keine Berufsbildung auf Sek-II-Stufe.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass die Strategien, Strukturen und Instrumente für eine koordinierte Förderung der Weiterbildungsteilnahme bereits vorhanden sind und umgesetzt werden.
+  quote: Der Bundesrat ist der Ansicht, dass die Zielsetzungen zur Weiterbildungsteilnahme von Erwachsenen mit tiefem Bildungsstand, prekärem Arbeitsmarktstatus und niedriger beruflicher Stellung klar sind. Die Strategien, Strukturen und Instrumente für eine adäquate, koordinierte Förderung der Weiterbildungsteilnahme sind vorhanden und werden umgesetzt.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 145 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 56.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 59b508002403
+    kindHashes:
+      teaser: 52269e688551
+      summary: 97631dc8813a
+      summaryEasy: 8330368542f3
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 5659
+      outputTokens: 670
+      seconds: 6.9
+      calls: 3
+      chf: 0.005405
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Selon le développement»: Der deutsche Satz enthält keinen Hinweis auf die Begründung («laut Begründung» fehlt). Die Übersetzung fügt «Selon le développement» hinzu.'
+      kind: omission
+    dismissed:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«piano per la formazione continua degli adulti»: Der deutsche Satz sagt "Plan für die Weiterbildung von Erwachsenen", die Übersetzung lässt "von Erwachsenen" weg und sagt nur "piano per la formazione continua degli adulti" – doch "degli adulti" ist "von Erwachsenen", das stimmt. Die Übersetzung ist korrekt. Warte: "chiede un piano" statt "fordert einen Plan" – das ist gleichbedeutend. Kein Befund.'
+      kind: omission
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird aufgefordert, eine übergeordnete Strategie sowie einen nationalen Aktionsplan zur Steigerung der Weiterbildungsteilnahme von Erwachsenen mit tiefem Bildungsstand, prekärem Arbeitsmarktstatus und niedriger beruflicher Stellung zu entwickeln.
+  quote: Der Bundesrat wird aufgefordert, in einem Bericht zur Erhöhung der Wirksamkeit der vielfältigen Bestrebungen zur Weiterbildungsteilnahme von Erwachsenen mit tiefem Bildungsstand, prekärem Arbeitsmarktstatus und niedriger beruflicher Stellung eine übergeordnete Strategie mit ehrgeizigen institutionellen, qualitativen und quantitativen Zielsetzungen zu entwickeln und in einem nationalen Aktionsplan (NAP) die nächsten Umsetzungsschritte darzulegen
+  reason: Zitat hat 448 Zeichen
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung wird eine Weiterbildungsoffensive mit einer periodischen Überprüfung der Wirksamkeit, einer gesicherten Finanzierung indirekter Kosten und einer einheitlichen Statistik benötigt.
+  quote: 'Aufgrund von Fachkräftemangel, Digitalisierung und sozialen Gründen braucht es für die erwähnte Zielgruppe eine Weiterbildungsoffensive: - Eine übergeordnete Strategie und ein Aktionsplan mit ehrgeizigen und operationalisierbaren Zielen; - eine periodische Überprüfung der Wirksamkeit der Massnahmen mittels Monitoring und Controlling; - eine konsequente Umsetzung der Empfehlungen der im Februar 2023 veröffentlichten Studie der Interinstitutionellen Zusammenarbeit über Schnittstellen und Qualität; - mehr Koordination zwischen Bund, Kantonen, Organisationen der Arbeitswelt und privaten Anbietern; - eine gesicherte Finanzierung auch indirekter Kosten; - eine einheitliche Statistik: Wer ist wie und warum betroffen? Wer bietet was in welchem Kontext an? Wie viele nutzen die Angebote? In welchem Verlauf? - ein Berichtsystem über Leuchtturmprojekte und Best Practices.'
+  reason: Zitat hat 872 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:52+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7c2ddb1e717cfd0c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233261
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    kind: Amt
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121103'
+    business: 20260032
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Bildung, Forschung und Innovation
+      abbreviation: SBFI
+    fr:
+      name: Secrétariat d'État à la formation, à la recherche et à l'innovation
+      abbreviation: SEFRI
+    it:
+      name: Segreteria di Stato per la formazione, la ricerca e l’innovazione
+      abbreviation: SEFRI
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260048
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12229
+    outputTokens: 1258
+    seconds: 19.0
+    calls: 5
+    chf: 0.002949
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

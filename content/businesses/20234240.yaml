@@ -1,0 +1,309 @@
+# KI-Texte zu Geschäft 23.4240, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234240
+number: '23.4240'
+title:
+  de: Mit digitalisierten Gerichtsurteilen eine Forschungsgrundlage bieten und den Rechtsstaat stärken
+  fr: Pour un renforcement de l'État de droit et la création de bases pour la recherche grâce à la numérisation des décisions de justice
+  it: Sentenze digitalizzate per agevolare la ricerca e rafforzare lo Stato di diritto
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Digitalisierung von Urteilspublikationen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht darüber, wie eine umfassende, einheitliche und anonymisierte Digitalisierung von Urteilspublikationen realisiert werden kann.
+      facts: [f1]
+    - text: Laut Begründung würden dadurch die Transparenz über die Rechtsprechung sowie die einheitliche Rechtsanwendung gefördert und eine Basis für Effizienzsteigerungen durch LegalTech-Anwendungen geschaffen.
+      facts: [f2, f3]
+    - text: Laut Begründung soll der Bericht zudem eine Kosten-Nutzen-Analyse unter Einbezug des Anonymisierungsaufwands enthalten.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht.
+      facts: [f1]
+    - text: Es geht um die Digitalisierung von Gerichtsurteilen.
+      facts: [f1]
+    - text: Die Urteile sollen einheitlich und anonymisiert sein.
+      facts: [f1]
+    - text: Laut Begründung hilft das für eine einheitliche Rechtsanwendung.
+      facts: [f2]
+    - text: Laut Begründung sollen die Daten für neue Technik dienen.
+      facts: [f3]
+    - text: Laut Begründung soll der Bericht Kosten und Nutzen prüfen.
+      facts: [f4]
+    - text: Laut Begründung soll der Aufwand für die Anonymisierung zählen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur la numérisation des publications de décisions de justice.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la manière dont une numérisation complète, uniforme et anonymisée des publications de décisions de justice peut être réalisée.
+      facts: [f1]
+    - text: Selon le développement, cela favoriserait la transparence dans le domaine de la jurisprudence ainsi qu'une application uniforme de la loi, et constituerait une base pour des gains d'efficacité grâce aux applications LegalTech.
+      facts: [f2, f3]
+    - text: Selon le développement, le rapport doit en outre contenir une analyse coûts-bénéfices en tenant compte de l'effort d'anonymisation.
+      facts: [f4]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de la numérisation des décisions de justice.
+      facts: [f1]
+    - text: Les décisions doivent être uniformes et anonymisées.
+      facts: [f1]
+    - text: Selon le développement, cela aide à appliquer la loi uniformément.
+      facts: [f2]
+    - text: Selon le développement, les données doivent servir pour de nouvelles techniques.
+      facts: [f3]
+    - text: Selon le développement, le rapport doit examiner les coûts et les bénéfices.
+      facts: [f4]
+    - text: Selon le développement, l'effort d'anonymisation doit être pris en compte.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla digitalizzazione delle sentenze pubblicate.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto su come possa essere realizzata una digitalizzazione completa, uniforme e anonimizzata delle sentenze pubblicate.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò favorirebbe la trasparenza della giurisprudenza e l'applicazione uniforme del diritto, creando una base per l'aumento dell'efficienza tramite applicazioni Legaltech.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, il rapporto deve inoltre contenere un'analisi costi-benefici che tenga conto dell'onere per l'anonimizzazione.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda la digitalizzazione delle sentenze giudiziarie.
+      facts: [f1]
+    - text: Le sentenze devono essere uniformi e anonimizzate.
+      facts: [f1]
+    - text: Secondo la motivazione, questo aiuta l'applicazione uniforme del diritto.
+      facts: [f2]
+    - text: Secondo la motivazione, i dati devono servire per nuove tecnologie.
+      facts: [f3]
+    - text: Secondo la motivazione, il rapporto deve analizzare i costi e l'utilità.
+      facts: [f4]
+    - text: Secondo la motivazione, deve essere considerato l'onere per l'anonimizzazione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht aufzeigen, wie eine umfassende, einheitliche und anonymisierte Digitalisierung von Urteilspublikationen realisiert werden kann.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht aufzuzeigen, wie eine umfassende, einheitliche, anonymisierte Digitalisierung von Urteilspublikationen umgesetzt werden kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine systematische Digitalisierung von Urteilen die Transparenz über die Rechtsprechung erhöhen und die einheitliche Rechtsanwendung fördern würde.
+  quote: Mit einer Erweiterung von Urteilspublikationen und einer systematischen und standardisierten Digitalisierung von Urteilen wäre eine höhere Transparenz über die Rechtsprechung gewährleistet. Dies wäre für die einheitliche Rechtsanwendung förderlich.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sollen die Daten zudem als Basis für Effizienzsteigerungen im Rechtsbereich durch LegalTech-Anwendungen dienen.
+  quote: Darüber hinaus würden die Daten eine Grundlage für Effizienzsteigerungen im Rechtsbereich dank LegalTech Anwendungen bieten.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Der geforderte Bericht soll eine Kosten-Nutzen-Analyse der Digitalisierung unter Einbezug des Anonymisierungsaufwands enthalten.
+  quote: Mit einem Bericht soll eine Kosten/Nutzen-Analyse einer einheitlichen Digitalisierung unter Berücksichtigung des Anonymisierungsaufwands geschaffen werden.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 528f8840c87c
+    kindHashes:
+      teaser: 6fc2aa903ea4
+      summary: 49a937535d6d
+      summaryEasy: 5dff0ca8b3ff
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 6940
+      outputTokens: 1904
+      seconds: 10.0
+      calls: 3
+      chf: 0.009876
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«des décisions de justice»: Der deutsche Satz sagt «Digitalisierung von Gerichtsurteilen», die Übersetzung spricht von «numérisation des décisions de justice». Das deutsche Geschäft betrifft die Digitalisierung von Urteilspublikationen, nicht der Urteile selbst.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Les décisions»: Der deutsche Satz sagt «Die Urteile sollen einheitlich und anonymisiert sein», die Übersetzung bezieht sich auf «Les décisions». Es geht im Geschäft um die Digitalisierung der Publikationen, nicht um die Urteile selbst.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«les données»: Der deutsche Satz sagt «die Daten für neue Technik dienen», die Übersetzung spricht von «les données». Im deutschen Geschäft geht es um eine Basis für Effizienzsteigerungen durch LegalTech-Anwendungen, nicht um Daten für neue Technik allgemein.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 7
+      detail: '«doit être pris en compte»: Der deutsche Satz sagt «der Aufwand für die Anonymisierung zählen» (soll berücksichtigt werden), die Übersetzung sagt «l''effort d''anonymisation doit être pris en compte». Der deutsche Originalsatz in fr.summary.3 sagt «unter Einbezug des Anonymisierungsaufwands», was eine inhaltliche Einbeziehung bedeutet, nicht nur Berücksichtigung. Die vereinfachte Version «soll zählen» ist unklar, aber «pris en compte» passt nicht zu «zählen» im Sinne von «eine Rolle spielen».'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«i dati»: Der deutsche Satz sagt nicht, dass die Daten für neue Technik dienen sollen, sondern dass eine Basis für Effizienzsteigerungen durch LegalTech-Anwendungen geschaffen werden soll.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:23+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c7b38623f3939747
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234240
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14328
+    outputTokens: 2002
+    seconds: 27.4
+    calls: 7
+    chf: 0.003666
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 7
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 6
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [it.summaryEasy.6]
+      changedSentences: 1

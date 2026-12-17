@@ -1,0 +1,307 @@
+# KI-Texte zu Geschäft 23.3543, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233543
+number: '23.3543'
+title:
+  de: Systematische Versorgungsstrategie für essenzielle und kritisch-strategische Güter
+  fr: Stratégie d'approvisionnement systématique en biens essentiels et indispensables sur le plan stratégique
+  it: Strategia di approvvigionamento sistematica per beni essenziali e strategicamente critici
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt eine gesamtwirtschaftliche Resilienzstrategie und einen internationalen Vergleich.
+      facts: [f3]
+    summary:
+    - text: Das Postulat verlangt eine gesamtwirtschaftliche Resilienzstrategie mit Handlungsoptionen sowie einen internationalen Vergleich mit anderen Staaten. Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Das Postulat fordert eine gesamtwirtschaftliche Resilienzstrategie.
+      facts: [f3]
+    - text: Es verlangt einen Vergleich mit anderen Staaten.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le postulat demande une stratégie de résilience macroéconomique et une comparaison internationale.
+      facts: [f3]
+    summary:
+    - text: Le postulat demande une stratégie de résilience macroéconomique avec des options d'action ainsi qu'une comparaison internationale avec d'autres États. Le Conseil fédéral propose le rejet du postulat.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Le postulat demande une stratégie de résilience macroéconomique.
+      facts: [f3]
+    - text: Il demande une comparaison avec d'autres États.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il postulato richiede una strategia di resilienza macroeconomica e un confronto internazionale.
+      facts: [f3]
+    summary:
+    - text: Il postulato richiede una strategia di resilienza macroeconomica con opzioni di azione e un confronto internazionale con altri Stati. Il Consiglio federale propone di respingere il postulato.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Il postulato chiede una strategia di resilienza macroeconomica.
+      facts: [f3]
+    - text: Richiede un confronto con altri Stati.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+facts:
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Zudem wird eine gesamtwirtschaftliche Resilienzstrategie mit Handlungsoptionen sowie ein internationaler Vergleich mit anderen Staaten verlangt.
+  quote: |-
+    - Eine gesamtwirtschaftliche Resilienzstrategie, die Handlungsoptionen zur Reduktion der direkten und indirekten Abhängigkeiten für jedes dieser Güter auflistet;
+    - und ein systematischer internationaler Vergleich mit den industriepolitischen Entwicklungen anderer Staaten, insbesondere der europäischen Union und der USA.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein früherer Bericht nur lebensnotwendige Güter nach Artikel 4 LVG berücksichtigte und keine kritisch-strategischen Güter wie Halbleiter.
+  quote: Dabei wurden nur lebensnotwendige Güter nach Artikel 4 des LVG berücksichtigt und keine kritisch-strategischen Güter wie bspw. Halbleiter.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Bewirtschaftung der Beschaffungs- und Liefermärkte in der Verantwortung der Unternehmen.
+  quote: gehört die systematische und weitsichtige Bewirtschaftung der Beschaffungs- und Liefermärkte zu den betriebswirtschaftlichen Kernaufgaben der Unternehmen ("Supply Chain Management"). Sie sind selber am besten in der Lage ihre strategischen Interdependenzen zu erkennen und zielgerichtete Massnahmen zu treffen.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, im Rahmen des Lageberichts zur Schweizer Volkswirtschaft eine Gesamtanalyse zu den Abhängigkeiten der Aussenwirtschaft durchzuführen.
+  quote: Er wird daher im Rahmen des Lageberichts zur Schweizer Volkswirtschaft eine Gesamtanalyse zu den Abhängigkeiten der Schweizer Aussenwirtschaft anhand einer ähnlichen Methodologie wie die der EU durchführen, soweit dies ohne relevante zusätzliche Belastung der Unternehmen Zwecks Datenerhebung möglich ist.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 35.9, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 45.6, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: a06cd5c39cda
+    kindHashes:
+      teaser: 6442a08c7ceb
+      summary: 3d4173ce719e
+      summaryEasy: 9899406d376e
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 11458
+      outputTokens: 1544
+      seconds: 11.6
+      calls: 6
+      chf: 0.011507
+      structuredOutput: json_schema
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll eine Liste essentieller und kritisch-strategischer Güter sowie eine Analyse der Versorgungsstrategie und deren Risiken enthalten.
+  quote: |-
+    Dieser soll namentlich beinhalten:
+    - Eine Auflistung der für die Bevölkerung und Wirtschaft essentiellen und kritisch-strategischen Güter, analog zur EU-Kommission, die ihrerseits 137 Importgüter entsprechend kategorisiert hat;
+    - Eine systematische Analyse der heutigen Versorgungsstrategie und deren Risiken für jedes dieser kategorisierten Güter, sowohl die direkten als auch die indirekten Abhängigkeiten;
+  reason: Zitat hat 408 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:05+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:34a97680f83b8635
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233543
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20002'
+    business: 20263854
+    de:
+      name: Sozialdemokratische Fraktion
+      abbreviation: Fraktion S
+    fr:
+      name: Groupe socialiste
+      abbreviation: Groupe S
+    it:
+      name: Gruppo socialista
+      abbreviation: Gruppo S
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20258
+    outputTokens: 1686
+    seconds: 29.2
+    calls: 8
+    chf: 0.004726
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: banned_term
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: wichtig
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«Versorgungsstrategie für essenzielle und kritisch-strategische Güter»: Der eingereichte Text verlangt eine Resilienzstrategie und einen internationalen Vergleich, nicht eine ''Versorgungsstrategie für essenzielle und kritisch-strategische Güter''. Die Begründung kritisiert sogar, dass kritisch-strategische Güter nicht berücksichtigt wurden.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Strategie für die Versorgung mit essenziellen und kritisch-strategischen Gütern»: Der eingereichte Text verlangt eine Resilienzstrategie, nicht eine ''Strategie für die Versorgung''. Die Begründung bestätigt zudem, dass kritisch-strategische Güter nicht berücksichtigt wurden.'
+    previous:
+      de.teaser.1: Das Postulat verlangt eine Versorgungsstrategie für essenzielle und kritisch-strategische Güter.
+      de.summaryEasy.1: Das Postulat fordert eine Strategie für die Versorgung mit essenziellen und kritisch-strategischen Gütern.
+    changedSentences: 2
+    retranslated: [fr.teaser.1, fr.summaryEasy.1, it.teaser.1, it.summaryEasy.1]

@@ -1,0 +1,240 @@
+# KI-Texte zu Geschäft 23.3729, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233729
+number: '23.3729'
+title:
+  de: Einführung eines Zukunftsfonds
+  fr: Instauration d'un fonds pour l'avenir
+  it: Introdurre un fondo per investimenti futuri
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Beträge auf dem Ausgleichskonto über 10 Prozent der Bundesausgaben für Zukunftsinvestitionen genutzt werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Finanzhaushaltsgesetzes, um Beträge auf dem Ausgleichskonto über 10 Prozent der Bundesausgaben für Zukunftsinvestitionen nutzen zu können.
+      facts: [f1]
+    - text: Laut Begründung liegt der aktuelle Stand des Ausgleichskontos bei 21,9 Milliarden Franken und darf derzeit nicht für solche Investitionen verwendet werden.
+      facts: [f2]
+    - text: Der Bundesrat begründet seine Ablehnung damit, dass dauerhafte Aufgaben eine Finanzierung über ordentliche Einnahmen benötigen und die Forderung faktisch eine Lockerung der Schuldenbremse bedeuten würde.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Gesetzes über den Finanzhaushalt.
+      facts: [f1]
+    - text: Geld auf dem Ausgleichskonto soll für Investitionen in die Zukunft genutzt werden.
+      facts: [f1]
+    - text: Das gilt, wenn das Konto mehr als 10 Prozent der Bundesausgaben enthält.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande que les montants du compte de compensation dépassant 10 % des dépenses fédérales servent à des investissements d'avenir.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la loi sur les finances de la Confédération afin de pouvoir utiliser les montants du compte de compensation dépassant 10 % des dépenses de la Confédération pour des investissements d'avenir.
+      facts: [f1]
+    - text: Selon le développement, le solde actuel du compte de compensation s'élève à 21,9 milliards de francs et ne peut actuellement pas être utilisé pour de tels investissements.
+      facts: [f2]
+    - text: Le Conseil fédéral justifie son rejet par le fait que les tâches permanentes nécessitent un financement par des recettes ordinaires et que la demande signifierait en fait un assouplissement du frein à l'endettement.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion veut modifier la loi sur les finances de la Confédération.
+      facts: [f1]
+    - text: L'argent du compte de compensation doit servir à des investissements d'avenir.
+      facts: [f1]
+    - text: Cela s'applique si le compte dépasse 10 % des dépenses de la Confédération.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede che gli importi sul conto di compensazione oltre il 10% delle uscite siano usati per investimenti futuri.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge federale sulle finanze della Confederazione per poter utilizzare gli importi sul conto di compensazione che superano il 10 per cento delle uscite della Confederazione per investimenti futuri.
+      facts: [f1]
+    - text: Secondo la motivazione, il saldo attuale del conto di compensazione ammonta a 21,9 miliardi di franchi e attualmente non può essere utilizzato per tali investimenti.
+      facts: [f2]
+    - text: Il Consiglio federale motiva il suo respingere affermando che i compiti duraturi richiedono un finanziamento tramite le entrate ordinarie e che la richiesta significherebbe di fatto un allentamento del freno all'indebitamento.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la legge sulle finanze della Confederazione.
+      facts: [f1]
+    - text: Il denaro sul conto di compensazione deve servire per investimenti futuri.
+      facts: [f1]
+    - text: Questo vale se il conto supera il 10 per cento delle uscite federali.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Finanzhaushaltsgesetzes, um Beträge auf dem Ausgleichskonto über 10 Prozent der Bundesausgaben für Zukunftsinvestitionen nutzen zu können.
+  quote: Der Bundesrat wird beauftragt das Finanzhaushaltsgesetz (Art. 16, Art, 17) dahingehend zu ändern, damit bei einem Stand auf dem Ausgleichskonto von mehr als 10 Prozent der gesamten Bundesausgaben der über dieser Schwelle liegende Betrag für Zukunftsinvestitionen wie beispielsweise den Klimaschutz, Kita-Finanzierung oder die sozialen Absicherungen genutzt werden darf.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der aktuelle Stand des Ausgleichskontos bei 21,9 Milliarden Franken liegt und derzeit nicht für notwendige Zukunftsinvestitionen verwendet werden darf.
+  quote: 2019 betrug der Stand des Ausgleichskontos 28 Milliarden Franken, aktuell liegt er bei 21,9 Milliarden Franken. Dieser Betrag darf im Moment nicht für notwendige Zukunftsinvestitionen genutzt werden.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Forderung faktisch eine Lockerung der Schuldenbremse bedeuten, da Zukunftsinvestitionen über eine Neuverschuldung finanziert würden.
+  quote: 'In der Motion wird faktisch eine Lockerung der Schuldenbremse gefordert: Wenn der Stand des Ausgleichskontos über 10 Prozent der Gesamtausgaben des Bundes liegt, sollen Ausgaben für Zukunftsinvestitionen über eine Neuverschuldung finanziert werden.'
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung damit, dass dauerhafte Aufgaben eine Finanzierung über ordentliche Einnahmen benötigen und nicht über das Ausgleichskonto.
+  quote: Dauerhafte Aufgaben bedürften einer dauerhaften Finanzierung über ordentliche Einnahmen. Die beschränkte und unregelmässige Äufnung des Ausgleichskontos eignet sich auch aus diesem Grund nicht für die Finanzierung dieser Form von Ausgaben.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 139 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 666 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 683 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 7eda675f6b4c
+    kindHashes:
+      teaser: d73bb564ef59
+      summary: 6782825a9ded
+      summaryEasy: 218afbf8ed6d
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6847
+      outputTokens: 1186
+      seconds: 10.6
+      calls: 3
+      chf: 0.007666
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:12+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b1546e3ffba675c3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233729
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10024
+    outputTokens: 1604
+    seconds: 24.3
+    calls: 4
+    chf: 0.002646
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

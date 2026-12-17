@@ -1,0 +1,329 @@
+# KI-Texte zu Geschäft 23.3601, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233601
+number: '23.3601'
+title:
+  de: Schluss mit teuren Doppelspurigkeiten bei Gesundheitsdaten. Mehrfachnutzung jetzt anpacken!
+  fr: Halte aux doublons onéreux! Permettre rapidement l'utilisation multiple des données médicales
+  it: Stop a costosi doppioni. È ora di rendere possibile l'utilizzo multiplo dei dati sanitari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion bittet den Bundesrat, die Mehrfachnutzung von Gesundheitsdaten und das Once-Only-Prinzip zu ermöglichen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung von Gesetzen und Verordnungen, um die Mehrfachnutzung von Gesundheitsdaten und das Once-Only-Prinzip zu ermöglichen.
+      facts: [f1]
+    - text: Laut Begründung verursache die aktuelle Lieferung identischer Daten über verschiedene Plattformen an unterschiedliche Akteure Kosten und binde Ressourcen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung von Gesetzen.
+      facts: [f1]
+    - text: Gesundheitsdaten sollen mehrfach genutzt werden können.
+      facts: [f1]
+    - text: Das Once-Only-Prinzip soll bei Datenlieferungen gelten.
+      facts: [f1]
+    - text: Laut Begründung kosten die heutigen Abläufe zu viel Geld.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Une motion demande au Conseil fédéral de permettre l'utilisation multiple des données de santé et le principe once-only.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification des lois et des ordonnances afin de permettre l'utilisation multiple des données médicales et le principe once-only.
+      facts: [f1]
+    - text: Selon le développement, la livraison actuelle de données identiques à différents acteurs via différentes plateformes engendre des coûts et mobilise des ressources.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion demande de changer des lois.
+      facts: [f1]
+    - text: Les données médicales doivent pouvoir être utilisées plusieurs fois.
+      facts: [f1]
+    - text: Le principe once-only doit s'appliquer pour la livraison des données.
+      facts: [f1]
+    - text: Selon le développement, les processus actuels coûtent trop d'argent.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di consentire l'utilizzo multiplo dei dati sanitari e il principio «once only».
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica di leggi e ordinanze per rendere possibile l'utilizzo multiplo dei dati sanitari e il principio «once only».
+      facts: [f1]
+    - text: Secondo la motivazione, l'attuale fornitura di dati identici a diversi attori tramite diverse piattaforme causerebbe costi e impegnerebbe risorse.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare alcune leggi.
+      facts: [f1]
+    - text: I dati sanitari devono poter essere usati più volte.
+      facts: [f1]
+    - text: Per i dati deve valere il principio «once only».
+      facts: [f1]
+    - text: Secondo la motivazione, i processi attuali costano troppo denaro.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird aufgefordert, eine Vorlage zur Änderung von Gesetzen und Verordnungen einzureichen, um die Mehrfachnutzung von Gesundheitsdaten und das Once-Only-Prinzip zu ermöglichen.
+  quote: Der Bundesrat wird gebeten, der Bundesversammlung eine Vorlage zu unterbreiten, mit der alle einschlägigen Gesetze und Verordnungen so geändert werden, dass Mehrfachnutzungen von Gesundheitsdaten ermöglicht werden und dadurch das Once-Only-Prinzip bei Datenlieferungen umgesetzt werden kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass derzeit identische Daten über verschiedene Plattformen an unterschiedliche Akteure geliefert werden müssen, was Ressourcen bindet und Kosten verursacht.
+  quote: Heute müssen Spitalbetriebe, Arztpraxen, Heime, Labore etc. die zum Teil identischen Daten über verschiedene Plattformen an unterschiedlichen Akteuren liefern. Die nicht abgestimmten Prozesse binden Ressourcen und verursachen Kosten, die vermeidbar wären.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll die Verankerung des Once-Only-Prinzips ein Kernelement des Programms zur Förderung der digitalen Transformation im Gesundheitswesen (DigiSanté) sein.
+  quote: Die Verankerung des Once-Only-Prinzips wird ein Kernelement dieses Programms sein.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat kündigt an, die notwendigen rechtlichen Anpassungen dem Parlament vorzulegen und die Arbeiten mit der Sekundärnutzung von Daten zu koordinieren.
+  quote: Der Bundesrat wird die bereits laufenden Arbeiten unter Einhaltung der datenschutzrechtlichen Grundsätze konsequent weiterführen und die erforderlichen rechtlichen Anpassungen dem Parlament unterbreiten.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: c0a81f3e8da3
+    kindHashes:
+      teaser: 59e7b9c81a08
+      summary: f02e9646a303
+      summaryEasy: 966277b84dbd
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 15480
+      outputTokens: 2519
+      seconds: 25.6
+      calls: 7
+      chf: 0.016845
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«processi attuali»: Der deutsche Satz spricht von «heutigen Abläufen», die Übersetzung von «processi attuali» suggeriert jedoch «aktuelle Prozesse» im Sinn von Verfahren/Prozessen, nicht unbedingt Abläufe. Der Kernfehler ist aber, dass «zu viel Geld» im Deutschen nicht steht; der deutsche Satz sagt nur «Kosten», nicht «zu viel Geld/troppo denaro».'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:08+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:152e6a0ceb457822
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233601
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '20001'
+    business: 20244507
+    de:
+      name: FDP-Liberale Fraktion
+      abbreviation: Fraktion RL
+    fr:
+      name: Groupe libéral-radical
+      abbreviation: Groupe RL
+    it:
+      name: Gruppo liberale radicale
+      abbreviation: Gruppo RL
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    kind: Amt
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15271
+    outputTokens: 1539
+    seconds: 27.0
+    calls: 7
+    chf: 0.00367
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«verlangt»: Das Zitat beschreibt eine Bitte an den Bundesrat, eine Vorlage zu unterbreiten, nicht ein Verlangen. Die Motion ''verlangt'' nicht direkt, sondern bittet den Bundesrat.'
+    previous:
+      de.teaser.1: Eine Motion verlangt, dass der Bundesrat die Mehrfachnutzung von Gesundheitsdaten und das Once-Only-Prinzip ermöglicht.
+    changedSentences: 1
+    retranslated: [fr.teaser.1, it.teaser.1]

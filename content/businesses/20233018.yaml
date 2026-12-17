@@ -1,0 +1,332 @@
+# KI-Texte zu Geschäft 23.3018, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233018
+number: '23.3018'
+title:
+  de: Problematischen Einsatz von Nutri-Score unterbinden
+  fr: Mettre un terme à l'emploi problématique du Nutri-score
+  it: Porre fine all'uso problematico del Nutri-Score
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Rahmenbedingungen für den Nutri-Score anpasst, um problematische Effekte zu vermeiden.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die gesetzlichen Rahmenbedingungen für den Nutri-Score anpasst, um problematische Effekte zu vermeiden.
+      facts: [f1]
+    - text: Laut Begründung berücksichtigt das System Faktoren wie Verarbeitungsgrad, Nachhaltigkeit und Herkunft nicht oder unzureichend, während der Einsatz freiwillig bleiben soll und die Parameter offengelegt werden müssen.
+      facts: [f2, f3, f4]
+    - text: Der Bundesrat weist darauf hin, dass abweichende nationale Regelungen zur Nichtverwendbarkeit des Nutri-Score in der Schweiz führen könnten, und beantragt die Ablehnung der Motion.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Eine Motion verlangt eine Änderung der Regeln für den Nutri-Score.
+      facts: [f1]
+    - text: Laut Begründung fehlen Angaben zu Herkunft und Nachhaltigkeit.
+      facts: [f2]
+    - text: Laut Begründung soll die Nutzung des Nutri-Score freiwillig bleiben.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande au Conseil fédéral d'adapter le cadre du Nutri-Score pour éviter des effets problématiques.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral adapte les bases légales pour l'emploi du Nutri-Score de sorte à éviter ses effets problématiques.
+      facts: [f1]
+    - text: Selon le développement, le système ne tient pas ou insuffisamment compte de facteurs tels que le degré de transformation, la durabilité et la provenance, tandis que l'emploi doit rester facultatif et les paramètres doivent être rendus publics.
+      facts: [f2, f3, f4]
+    - text: Le Conseil fédéral souligne que des dispositions réglementaires nationales différentes pourraient conduire à l'impossibilité d'utiliser le Nutri-Score en Suisse, et propose le rejet de la motion.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Une motion demande de changer les règles pour le Nutri-Score.
+      facts: [f1]
+    - text: Selon le développement, il manque des infos sur la provenance et la durabilité.
+      facts: [f2]
+    - text: Selon le développement, l'utilisation du Nutri-Score doit rester facultative.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di adattare il quadro giuridico del Nutri-Score per evitarne gli effetti problematici.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale adatti il quadro giuridico per l'utilizzo del Nutri-Score in modo da evitarne gli effetti problematici.
+      facts: [f1]
+    - text: Secondo la motivazione, il sistema non tiene conto, o non abbastanza, di fattori quali il grado di lavorazione, la sostenibilità e l'origine, mentre l'impiego deve rimanere volontario e i parametri devono essere divulgati.
+      facts: [f2, f3, f4]
+    - text: Il Consiglio federale fa presente che disposizioni nazionali diverse potrebbero portare all'impossibilità di utilizzare il Nutri-Score in Svizzera e propone di respingere la mozione.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare le regole per il Nutri-Score.
+      facts: [f1]
+    - text: Secondo la motivazione mancano dati su origine e sostenibilità.
+      facts: [f2]
+    - text: Secondo la motivazione l'uso del Nutri-Score deve restare volontario.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die gesetzlichen Rahmenbedingungen für den Nutri-Score so anpassen, dass problematische Effekte vermieden werden.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Rahmenbedingungen für den Einsatz von Nutri-Score so zu legen, dass die problematischen Effekte von Nutri-Score vermieden werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Nutri-Score Faktoren wie Verarbeitungsgrad, Nachhaltigkeit und Herkunft nicht oder unzureichend berücksichtigt.
+  quote: Der Nutri-Score ist zu stark vereinfacht, er berücksichtigt Verarbeitungsgrad, Zusatzstoffe, Nachhaltigkeit, Produktionsmethode und Herkunft nicht oder zu wenig.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll der Einsatz des Nutri-Score auf Lebensmitteln weiterhin freiwillig bleiben.
+  quote: Der Einsatz von Nutri-Score auf den einzelnen Lebensmitteln ist auch in Zukunft freiwillig.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung fordert, dass der Bund die Parameter des Nutri-Score offenlegt.
+  quote: Der Bund sorgt dafür, dass die Parameter von Nutri-Score offengelegt werden, damit alle interessierten Kreise sich in die Diskussion einbringen können.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat dient der Nutri-Score als Informationsmittel für bewusstere Kaufentscheide und ergänzt die Schweizer Lebensmittelpyramide.
+  quote: Der Nutri-Score ist keine Ernährungsempfehlung, sondern ein Informationsmittel für Konsumentinnen und Konsumenten, um bewusstere Kaufentscheide treffen zu können. Er ist eine Ergänzung zur Schweizer Lebensmittelpyramide
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass abweichende nationale Regelungen dazu führen könnten, dass der Nutri-Score in der Schweiz nicht mehr verwendet werden darf.
+  quote: Würde die Schweiz abweichende Regelungen festlegen, so könnte der Nutri-Score in der Schweiz nicht mehr verwendet werden.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.5, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 56.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 6ec6c4d8a58c
+    kindHashes:
+      teaser: c893a7bdac6a
+      summary: 16aefed3ae38
+      summaryEasy: 5181353ceb29
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6937
+      outputTokens: 1159
+      seconds: 9.4
+      calls: 3
+      chf: 0.007639
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«il manque des infos»: Der deutsche Satz sagt, Angaben fehlen (Faktoren werden nicht berücksichtigt), nicht dass Informationen fehlen.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«mancano dati»: Der deutsche Satz sagt, Angaben fehlen, nicht dass Daten fehlen. Das System berücksichtigt Faktoren nicht oder unzureichend, es fehlen nicht generell Daten.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:49+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:32d97666512d569c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233018
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10018'
+    business: 20250434
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121014'
+    business: 20260046
+    kind: Amt
+    de:
+      name: Bundesamt für Lebensmittelsicherheit und Veterinärwesen
+      abbreviation: BLV
+    fr:
+      name: Office fédéral de la sécurité alimentaire et des affaires vétérinaires
+      abbreviation: OSAV
+    it:
+      name: Ufficio federale della sicurezza alimentare e di veterinaria
+      abbreviation: USAV
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13117
+    outputTokens: 1713
+    seconds: 26.1
+    calls: 5
+    chf: 0.003309
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

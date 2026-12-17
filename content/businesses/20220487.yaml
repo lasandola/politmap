@@ -1,0 +1,405 @@
+# KI-Texte zu Geschäft 22.487, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220487
+number: '22.487'
+title:
+  de: Zahnbehandlungen erschwinglich machen
+  fr: Rendre les soins dentaires abordables
+  it: Rendere le cure dentarie accessibili
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass die obligatorische Krankenversicherung Kosten für Zahnbehandlungen übernimmt.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt eine Anpassung des Krankenversicherungsgesetzes, damit die obligatorische Krankenversicherung Kosten für notwendige Behandlungen des Kausystems sowie präventive Massnahmen übernimmt.
+      facts: [f1]
+    - text: Nicht krankheitsrelevante Eingriffe wie Aufhellungen und Stellungskorrekturen sollen nicht übernommen werden.
+      facts: [f2]
+    - text: Die Finanzierung soll solidarisch über Bundesmittel und nicht über höhere Krankenkassenprämien erfolgen.
+      facts: [f3]
+    - text: Laut Begründung verzichten viele Familien mit unteren und mittleren Einkommen auf notwendige Behandlungen, was zu schweren gesundheitlichen Folgen führen kann.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Kosten für Zahnbehandlungen ändern.
+      facts: [f1]
+    - text: Die obligatorische Krankenversicherung soll notwendige Behandlungen und Vorsorge bezahlen.
+      facts: [f1]
+    - text: Schönheitsbehandlungen wie Aufhellungen sollen nicht bezahlt werden.
+      facts: [f2]
+    - text: Der Bund soll das Geld dafür geben.
+      facts: [f3]
+    - text: Die Kosten sollen nicht zu höheren Krankenkassenprämien führen.
+      facts: [f3]
+    - text: Laut Begründung können viele Familien die Kosten nicht bezahlen.
+      facts: [f4]
+    - text: Unbehandelte Krankheiten im Mund können laut Begründung zu schweren Folgen führen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande que l'assurance obligatoire des soins prenne en charge les coûts des soins dentaires.
+      facts: [f1]
+    summary:
+    - text: Une Iv.pa. demande une modification de la loi fédérale sur l'assurance-maladie pour que l'assurance obligatoire des soins prenne en charge les coûts des soins nécessaires découlant d'une maladie du système de la mastication ainsi que les soins préventifs.
+      facts: [f1]
+    - text: Les interventions non liées à une maladie, telles qu'un blanchiment ou un traitement orthodontique, ne doivent pas être prises en charge.
+      facts: [f2]
+    - text: Le financement doit être solidaire, par des fonds fédéraux et non par une augmentation des primes d'assurance-maladie.
+      facts: [f3]
+    - text: Selon le développement, de nombreuses familles aux revenus faibles ou moyens renoncent à des soins nécessaires, ce qui peut entraîner de graves conséquences pour la santé.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une Iv.pa. veut changer le paiement des soins dentaires.
+      facts: [f1]
+    - text: L'assurance obligatoire des soins doit payer les soins nécessaires et la prévention.
+      facts: [f1]
+    - text: Les soins esthétiques comme le blanchiment ne doivent pas être payés.
+      facts: [f2]
+    - text: La Confédération doit fournir l'argent.
+      facts: [f3]
+    - text: Les coûts ne doivent pas augmenter les primes d'assurance-maladie.
+      facts: [f3]
+    - text: Selon le développement, beaucoup de familles ne peuvent pas payer les coûts.
+      facts: [f4]
+    - text: Selon le développement, des maladies buccales non traitées peuvent avoir des conséquences graves.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che l'assicurazione obbligatoria delle cure medico-sanitarie assuma i costi per le cure dentarie.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede un adeguamento della legge federale sull'assicurazione malattie affinché l'assicurazione obbligatoria delle cure medico-sanitarie assuma i costi per i trattamenti necessari del sistema masticatorio e per le misure preventive.
+      facts: [f1]
+    - text: Gli interventi non legati a una malattia, come lo sbiancamento o la correzione della posizione dei denti, non devono essere assunti.
+      facts: [f2]
+    - text: Il finanziamento deve avvenire in modo solidale mediante fondi federali e non attraverso un aumento dei premi di cassa malati.
+      facts: [f3]
+    - text: Secondo la motivazione, molte famiglie con redditi bassi e medi rinunciano ai trattamenti necessari, il che può portare a gravi conseguenze per la salute.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare i costi per le cure dentarie.
+      facts: [f1]
+    - text: L'assicurazione obbligatoria deve pagare i trattamenti necessari e la prevenzione.
+      facts: [f1]
+    - text: I trattamenti estetici come lo sbiancamento non devono essere pagati.
+      facts: [f2]
+    - text: La Confederazione deve dare il denaro per questo.
+      facts: [f3]
+    - text: I costi non devono portare a premi di cassa malati più alti.
+      facts: [f3]
+    - text: Secondo la motivazione, molte famiglie non possono pagare i costi.
+      facts: [f4]
+    - text: Secondo la motivazione, malattie della bocca non curate possono avere gravi conseguenze.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert eine Anpassung des Krankenversicherungsgesetzes, damit die obligatorische Krankenversicherung Kosten für notwendige Behandlungen des Kausystems sowie präventive Massnahmen übernimmt.
+  quote: 'Das Krankenversicherungsgesetz ist so anzupassen, dass die Kosten für zahnärztliche Behandlungen durch die obligatorische Krankenversicherung (OKP) übernommen werden: - Wenn die Behandlung wegen einer Erkrankung des Kausystems notwendig ist. - Für präventive Massnahmen zur Vermeidung von Zahnschäden (wie regelmässige Kontrollen oder Dentalhygiene).'
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Nicht krankheitsrelevante Eingriffe wie Aufhellungen und Stellungskorrekturen sollen nicht von der obligatorischen Krankenversicherung übernommen werden.
+  quote: Die Kosten für Behandlungen von nicht krankheitsrelevanten Zahneingriffen wie Aufhellungen und Stellungskorrekturen werden nicht von der OKP ubernommen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Finanzierung der Zahnbehandlungen soll solidarisch über Bundesmittel erfolgen und nicht über höhere Krankenkassenprämien.
+  quote: Die durch die Übernahme der Zahnbehandlungen benötigten Mittel sind solidarisch über Bundesmittel und nicht über eine Erhöhung der Krankenkassenprämien zu bezahlen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass viele Familien mit unteren und mittleren Einkommen auf notwendige Behandlungen verzichten, da die Kosten privat getragen werden müssen.
+  quote: Viele Familien mit unteren und mittleren Einkommen können dies nicht bezahlen und verzichten auf notwendige Behandlungen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung können unbehandelte Erkrankungen wie Karies und Parodontitis zu schweren gesundheitlichen Folgen wie Lungenentzündungen oder Herzinfarkten führen.
+  quote: Denn bleiben bspw. Erkrankungen wie Karies und Parodontitis über einen längeren Zeitraum unbehandelt, breiten sich die daraus resultierenden Bakterien unter Umständen im ganzen Organismus aus. Das kann zu Lungenentzündungen, Rücken- und Nackenschmerzen bis hin zum Herzinfarkt oder Schlaganfall führen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 34.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 684 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: nécessaire
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 674 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: necessari
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 9a44ec0f7c55
+    kindHashes:
+      teaser: 095b38276b61
+      summary: b36cd001daa8
+      summaryEasy: c3cb5992bfb2
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 7756
+      outputTokens: 2075
+      seconds: 16.7
+      calls: 3
+      chf: 0.010879
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«i costi»: Der deutsche Satz sagt, die Initiative will die Kosten ändern, nicht dass sie die Kosten selbst ändert.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«trattamenti estetici»: Der deutsche Satz nennt «Schönheitsbehandlungen», die Übersetzung sagt «trattamenti estetici» (ästhetische Behandlungen). Das ist eine andere Kategorie: Nicht alle ästhetischen Behandlungen sind Schönheitsbehandlungen im Sinne des deutschen Textes.'
+      kind: subject
+    - check: ai_unclear
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«non possono pagare i costi»: Der deutsche Satz sagt, Familien können die Kosten nicht bezahlen, die Übersetzung sagt sie können sie nicht bezahlen. Das ist gleich. Warte, das ist identisch. Korrektur: Der deutsche Satz sagt «können... nicht bezahlen», die Übersetzung sagt «non possono pagare». Das ist korrekt. Aber der deutsche Satz nennt «viele Familien», die Übersetzung «molte famiglie». Das ist auch gleich. Tatsächlich ist die Übersetzung korrekt. Ich muss mein Urteil korrigieren.'
+      kind: subject
+      originalCheck: ai_contradiction
+      shortDetail: '«non possono pagare i costi»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 7
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «laut Begründung» zu «schweren Folgen führen», die Übersetzung setzt «Secondo la motivazione» zu «malattie della bocca non curate possono avere gravi conseguenze». Die Zuordnung der Begründung ist verschoben: Im Deutschen bezieht sich «laut Begründung» auf die Folgen, im Italienischen auf die unbehandelten Krankheiten als solche.'
+      kind: actor
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«ne peuvent pas payer»: Der deutsche Satz sagt, Familien können die Kosten nicht bezahlen; die Übersetzung fügt hinzu, dass sie die Kosten nicht bezahlen können, was inhaltlich gleich ist. Warte – tatsächlich ist das keine neue Tatsache. Korrektur: Der deutsche Satz sagt ''können...nicht bezahlen'', die Übersetzung sagt ''ne peuvent pas payer''. Das ist identisch. Aber: Der deutsche Satz hat ''Laut Begründung'' am Anfang, die Übersetzung hat ''Selon le développement'' am Anfang. Das ist korrekt laut Begriffsliste. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 7
+      detail: '«Selon le développement»: Der deutsche Satz hat ''laut Begründung'' nach dem Hauptsatz, die Übersetzung stellt ''Selon le développement'' an den Anfang. Das ist keine inhaltliche Änderung. Warte – ''laut Begründung'' steht im Deutschen nach ''können'', im Französischen steht es am Satzanfang. Das ist nur Satzbau, keine neue Tatsache. Aber tatsächlich: Der deutsche Satz sagt ''Unbehandelte Krankheiten im Mund'', die Übersetzung sagt ''des maladies buccales non traitées''. Das ist identisch. Kein Befund. Korrektur: Ich muss prüfen, ob ''Selon le développement'' am Anfang eine neue Tatsache ist. Nein, das ist nur eine Verschiebung. Der Inhalt ist gleich. verdict: ok.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «verdict: ok»'
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:17+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:e1306dc3a1b16806
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220487
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    kind: Amt
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  usage:
+    inputTokens: 9354
+    outputTokens: 1826
+    seconds: 27.1
+    calls: 4
+    chf: 0.002601
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

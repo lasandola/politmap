@@ -1,0 +1,268 @@
+# KI-Texte zu Geschäft 22.4438, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224438
+number: '22.4438'
+title:
+  de: Bericht über Arbeitsbedingungen und Arbeitsunfälle in der Plattformwirtschaft
+  fr: Pour un rapport sur les conditions et les accidents de travail dans le secteur de l'économie de plateformes
+  it: Rapporto sulle condizioni di lavoro e gli infortuni nel settore delle economie di piattaforma
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Arbeitsbedingungen und Arbeitsunfälle in der Plattformwirtschaft.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Arbeitsbedingungen und Arbeitsunfälle in der Plattformwirtschaft, insbesondere über deren Anzahl, Art und Ursachen.
+      facts: [f1, f2]
+    - text: Laut Begründung gibt es in der Schweiz nur wenige Statistiken zu diesem Sektor, weshalb Zahlen für eine passende rechtliche Regelung erhoben werden sollen.
+      facts: [f3, f4]
+    - text: Der Bundesrat sieht keinen Mehrwert für einen weiteren Bericht und beantragt die Ablehnung des Postulates.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht über die Plattformwirtschaft.
+      facts: [f1]
+    - text: Es geht um die Arbeitsbedingungen und Unfälle bei der Arbeit.
+      facts: [f1]
+    - text: Der Bericht soll die Anzahl und die Ursachen der Unfälle zeigen.
+      facts: [f2]
+    - text: Der Bundesrat sieht keine Notwendigkeit für diesen Bericht.
+      facts: [f5]
+    - text: Er beantragt die Ablehnung des Postulates.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur les conditions et les accidents de travail dans l'économie de plateforme.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'établir un rapport sur les conditions de travail et les accidents de travail dans le domaine de l'économie de plateforme, notamment sur leur nombre, leur type et leurs causes.
+      facts: [f1, f2]
+    - text: Selon le développement, il existe peu de statistiques sur ce secteur en Suisse, c'est pourquoi des données chiffrées devraient être recueillies afin de proposer une législation adaptée.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral ne voit pas d'utilité à rédiger un rapport supplémentaire et propose le rejet du postulat.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur l'économie de plateforme.
+      facts: [f1]
+    - text: Il s'agit des conditions de travail et des accidents du travail.
+      facts: [f1]
+    - text: Le rapport doit montrer le nombre et les causes des accidents.
+      facts: [f2]
+    - text: Le Conseil fédéral ne juge pas utile de rédiger ce rapport.
+      facts: [f5]
+    - text: Il propose le rejet du postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulle condizioni di lavoro e gli infortuni nel settore dell'economia di piattaforma.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulle condizioni di lavoro e gli infortuni nel settore dell'economia di piattaforma, in particolare sul numero, il tipo e le cause di tali infortuni.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, in Svizzera esistono poche statistiche su questo settore, motivo per cui si dovrebbero raccogliere dati per proporre una legislazione adeguata.
+      facts: [f3, f4]
+    - text: Il Consiglio federale non vede alcun valore aggiunto in un ulteriore rapporto e propone di respingere il postulato.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sull'economia di piattaforma.
+      facts: [f1]
+    - text: Riguarda le condizioni di lavoro e gli infortuni sul lavoro.
+      facts: [f1]
+    - text: Il rapporto deve mostrare il numero e le cause degli infortuni.
+      facts: [f2]
+    - text: Il Consiglio federale non ritiene necessario questo rapporto.
+      facts: [f5]
+    - text: Propone di respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht über die Arbeitsbedingungen und Arbeitsunfälle in der Plattformwirtschaft erstellen.
+  quote: Der Bundesrat wird beauftragt, einen Bericht über die Arbeitsbedingungen und Arbeitsunfälle in der Plattformwirtschaft zu erstellen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll insbesondere Informationen über die Anzahl, die Art und die Ursachen von Arbeitsunfällen liefern.
+  quote: Der Bericht muss insbesondere Auskunft über die Anzahl und die Art der Arbeitsunfälle sowie über deren Ursachen geben.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass es in der Schweiz nur wenige Statistiken zu den Arbeitsbedingungen und Arbeitsunfällen in diesem Sektor gebe.
+  quote: Es gibt jedoch nur wenige Studien und Statistiken zu den Arbeitsbedingungen der Arbeitnehmenden in diesem Sektor in der Schweiz, insbesondere zur Anzahl und zur Art der Arbeitsunfälle.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen Zahlen erhoben werden, um eine passende rechtliche Regelung für die Arbeitsbedingungen vorschlagen zu können.
+  quote: Da die Anzahl der Arbeitsplätze in diesem Sektor mit der Digitalisierung der Wirtschaft zunehmen wird, ist es wichtig, über Zahlen zu verfügen, damit eine rechtliche Regelung vorgeschlagen werden kann, die den Arbeitsbedingungen in diesem Bereich Rechnung trägt.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sieht er keinen Mehrwert und keine Notwendigkeit für einen weiteren Bericht.
+  quote: Vor diesem Hintergrund sieht der Bundesrat keinen Mehrwert und keine Notwendigkeit für einen zusätzlichen Bericht.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: Notwendig
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 138 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: a67bdfdb4a7d
+    kindHashes:
+      teaser: a6863e0f8a4d
+      summary: ac432b340b29
+      summaryEasy: d1b162de903b
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12937
+      outputTokens: 2749
+      seconds: 20.8
+      calls: 6
+      chf: 0.016009
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«per proporre una legislazione adeguata»: Der deutsche Satz sagt, Zahlen sollen erhoben werden für eine passende rechtliche Regelung. Die Übersetzung fügt hinzu, dass dies geschieht, um eine angemessene Gesetzgebung vorzuschlagen.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:32+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:689340afcbaebfac
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224438
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    kind: Amt
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16069
+    outputTokens: 1503
+    seconds: 23.0
+    calls: 7
+    chf: 0.003815
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Plattformwirtschaft»: Das Zitat fordert einen Bericht über die Arbeitsbedingungen und Arbeitsunfälle in der Plattformwirtschaft, nicht nur über die Plattformwirtschaft allgemein. Der Satz verkürzt zu stark und lässt den wesentlichen Inhalt weg.'
+    previous:
+      de.summaryEasy.1: Ein Postulat verlangt vom Bundesrat einen Bericht über die Plattformwirtschaft.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

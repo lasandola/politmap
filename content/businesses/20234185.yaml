@@ -1,0 +1,258 @@
+# KI-Texte zu Geschäft 23.4185, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234185
+number: '23.4185'
+title:
+  de: Vermittlertätigkeit regeln und Kaltakquise verbieten
+  fr: Réglementer l'activité d'intermédiaire et interdire la prospection téléphonique à froid
+  it: Disciplinare l'attività di intermediazione e vietare le acquisizioni telefoniche a freddo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Regelung der Vermittlertätigkeit und ein Verbot der Kaltakquise.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion fordert Änderungen am Krankenversicherungsaufsichtsgesetz (KVAG) und am Versicherungsaufsichtsgesetz (VAG), damit der Bundesrat die Vermittlertätigkeit regeln kann, falls keine allgemeinverbindliche Vereinbarung der Versicherer vorliegt.
+      facts: [f1]
+    - text: Die Motion fordert ein Verbot der Kaltakquise, wirtschaftlich gedeckelte Provisionen sowie eine unabhängige Meldestelle für Konsumentenbeschwerden.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will Regeln für Versicherungsvermittler.
+      facts: [f1]
+    - text: Sie fordert ein Verbot der Kaltakquise.
+      facts: [f2]
+    - text: Die Provisionen sollen wirtschaftlich gedeckelt sein.
+      facts: [f2]
+    - text: Es soll eine unabhängige Meldestelle für Beschwerden geben.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion annehmen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande de réglementer l'activité d'intermédiaire et d'interdire la prospection téléphonique à froid.
+      facts: [f1, f2]
+    summary:
+    - text: La motion demande des modifications de la loi sur la surveillance de l’assurance-maladie et de la loi sur la surveillance des assurances afin que le Conseil fédéral puisse réglementer l’activité d’intermédiaire si les assureurs ne concluent pas d’accord pouvant être déclaré de force obligatoire générale.
+      facts: [f1]
+    - text: La motion demande l'interdiction de la prospection téléphonique à froid, des commissions plafonnées selon des critères d'économie ainsi qu'un bureau de communication indépendant pour les plaintes des consommateurs.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion veut des règles pour les intermédiaires d'assurance.
+      facts: [f1]
+    - text: Elle demande l'interdiction de la prospection téléphonique à froid.
+      facts: [f2]
+    - text: Les provisions doivent être limitées et économiques.
+      facts: [f2]
+    - text: Il doit y avoir un bureau indépendant pour les plaintes.
+      facts: [f3]
+    - text: Le Conseil fédéral veut accepter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede di disciplinare l'attività di intermediazione e di vietare le acquisizioni telefoniche a freddo.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede modifiche alla legge sulla vigilanza sull’assicurazione malattie (LVAMal) e alla legge sulla sorveglianza degli assicuratori (LSA), affinché il Consiglio federale possa regolamentare le attività di intermediazione in assenza di un accordo generalmente vincolante tra gli assicuratori.
+      facts: [f1]
+    - text: La mozione chiede il divieto delle acquisizioni telefoniche a freddo, provvigioni limitate in modo economico e l'istituzione di un servizio di notifica indipendente per i reclami dei consumatori.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione vuole regole per gli intermediari assicurativi.
+      facts: [f1]
+    - text: Chiede il divieto delle acquisizioni telefoniche a freddo.
+      facts: [f2]
+    - text: Le provvigioni devono essere limitate economicamente.
+      facts: [f2]
+    - text: Deve esserci un servizio di notifica indipendente per i reclami.
+      facts: [f3]
+    - text: Il Consiglio federale vuole accogliere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Änderungen am Krankenversicherungsaufsichtsgesetz (KVAG) und am Versicherungsaufsichtsgesetz (VAG), um dem Bundesrat die Regelung der Vermittlertätigkeit zu ermöglichen, falls keine allgemeinverbindliche Vereinbarung der Versicherer vorliegt.
+  quote: Der Bundesrat wird beauftragt, das Krankenversicherungsaufsichtsgesetzes (KVAG) sowie das Versicherungsaufsichtsgesetz (VAG) so zu ändern, dass der Bundesrat die Vermittlertätigkeit regeln kann, sofern die Versicherer keine Vereinbarung treffen, die allgemeinverbindlich erklärt werden kann.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Mindestanforderungen an eine Allgemeinverbindlichkeitserklärung beinhalten unter anderem ein Verbot der Kaltakquise sowie wirtschaftlich gedeckelte Provisionen.
+  quote: |-
+    - Verbot von Kaltakquise
+    - Provisionen wirtschaftlich und gedeckelt
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Eine Bedingung für die Allgemeinverbindlichkeitserklärung ist die Einrichtung einer unabhängigen, von Versicherern finanzierten Meldestelle für Konsumentenbeschwerden.
+  quote: Errichtung einer unabhängigen und von den Versicherern finanzierte Meldestelle, welche die ihr von Konsumentinnen und Konsumenten gemeldete Fälle abklärt und bei Verdacht auf Regelverletzung den Aufsichtsbehörden BAG und FINMA meldet
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann er künftig auf Gesuch der Versicherer hin die Regelung zur Tätigkeit der Versicherungsvermittler auf dem Verordnungsweg allgemeinverbindlich erklären.
+  quote: Sofern die gesetzlichen Voraussetzungen erfüllt sind, kann der Bundesrat künftig auf Gesuch der Versicherer hin die Regelung zur Tätigkeit der Versicherungsvermittlerinnen und -vermittler auf dem Verordnungsweg allgemeinverbindlich erklären.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: c308e9f62b6d
+    kindHashes:
+      teaser: 1ae83653f209
+      summary: 2211da349b8b
+      summaryEasy: b0d2cbc0302b
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 13214
+      outputTokens: 2399
+      seconds: 18.7
+      calls: 6
+      chf: 0.015125
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:21+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:b65f9dac887c3b54
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234185
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: finma
+    version: 0.2.0
+    kind: Aufsicht
+    de:
+      name: Eidgenössische Finanzmarktaufsicht
+      abbreviation: FINMA
+    fr:
+      name: Autorité fédérale de surveillance des marchés financiers
+      abbreviation: FINMA
+    it:
+      name: Autorità federale di vigilanza sui mercati finanziari
+      abbreviation: FINMA
+  usage:
+    inputTokens: 15207
+    outputTokens: 1688
+    seconds: 28.1
+    calls: 7
+    chf: 0.003717
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Mindestanforderungen an eine solche Vereinbarung»: Die Zitate nennen das Verbot von Kaltakquise, wirtschaftlich gedeckelte Provisionen und eine unabhängige Meldestelle. Der Satz behauptet jedoch, diese seien ''Mindestanforderungen an eine solche Vereinbarung'' – die Zitate stammen aus dem eingereichten Text, der eine Beauftragung des Bundesrats formuliert, nicht spezifisch eine Vereinbarung der Versicherer.'
+    previous:
+      de.summary.2: Die Mindestanforderungen an eine solche Vereinbarung beinhalten ein Verbot der Kaltakquise, wirtschaftlich gedeckelte Provisionen sowie eine unabhängige Meldestelle für Konsumentenbeschwerden.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

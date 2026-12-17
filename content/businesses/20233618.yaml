@@ -1,0 +1,257 @@
+# KI-Texte zu Geschäft 23.3618, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233618
+number: '23.3618'
+title:
+  de: Steuerabzüge auf dem geschuldeten Steuerbetrag statt auf dem Total der Einkünfte
+  fr: Déductions fiscales sur le montant de l'impôt dû plutôt que sur le total des revenus
+  it: Applicare le deduzioni fiscali sull'ammontare d'imposta dovuto anziché sul reddito complessivo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über Steuerabzüge auf dem geschuldeten Steuerbetrag.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht darüber, wie es sich auswirken würde, wenn Steuerabzüge für natürliche Personen vom geschuldeten Bruttosteuern statt vom Total der Einkünfte oder dem Reineinkommen abgezogen würden.
+      facts: [f1]
+    - text: Laut Begründung soll die Ertragsneutralität als Richtschnur dienen und Negativsteuern sollen in die Berechnungen einbezogen werden.
+      facts: [f2, f4]
+    - text: Laut Bundesrat würde die Umwandlung von Kostenabzügen in Steuerabzüge das Prinzip der wirtschaftlichen Leistungsfähigkeit verletzen.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um Steuerabzüge für natürliche Personen.
+      facts: [f1]
+    - text: Diese Abzüge sollen vom geschuldeten Steuerbetrag abgezogen werden.
+      facts: [f1]
+    - text: Heute werden sie vom Total der Einkünfte abgezogen.
+      facts: [f1]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur les déductions fiscales sur le montant de l'impôt dû.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les conséquences d'un changement de mode de calcul pour les déductions fiscales des personnes physiques, si celles-ci étaient déduites des impôts bruts dus plutôt que du total des revenus ou du revenu net.
+      facts: [f1]
+    - text: Selon le développement, le principe de neutralité des revenus doit servir de ligne directrice et des impôts négatifs doivent être inclus dans les calculs.
+      facts: [f2, f4]
+    - text: Selon le Conseil fédéral, la transformation de déductions de frais en déductions d'impôt violerait le principe de la capacité économique.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de déductions fiscales pour les personnes physiques.
+      facts: [f1]
+    - text: Ces déductions seraient faites sur le montant de l'impôt dû.
+      facts: [f1]
+    - text: Aujourd'hui, elles sont déduites du total des revenus.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulle deduzioni fiscali sull'ammontare d'imposta dovuto.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulle ripercussioni di un cambiamento per cui le deduzioni fiscali per le persone fisiche verrebbero effettuate sulle imposte lorde dovute anziché sul reddito complessivo o sul reddito netto.
+      facts: [f1]
+    - text: Secondo la motivazione, la neutralità dei proventi deve servire come principio guida e le imposte negative devono essere incluse nei calcoli.
+      facts: [f2, f4]
+    - text: Secondo il Consiglio federale, la trasformazione di deduzioni di spese in deduzioni dall'ammontare d'imposta violerebbe il principio della capacità economica.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda le deduzioni fiscali per le persone fisiche.
+      facts: [f1]
+    - text: Queste deduzioni dovrebbero essere sottratte dall'ammontare d'imposta dovuto.
+      facts: [f1]
+    - text: Oggi vengono sottratte dal reddito complessivo.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht untersuchen, wie es sich auswirken würde, wenn Steuerabzüge für natürliche Personen vom geschuldeten Bruttosteuern statt vom Total der Einkünfte oder dem Reineinkommen abgezogen würden.
+  quote: Anstelle des heutigen Rechts, welches Abzüge vom Total der Einkünfte sowie Sozialabzüge vom Reineinkommen vorsieht, soll der Bericht davon ausgehen, dass die Abzüge auf den geschuldeten Bruttosteuern vorgenommen werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Bei der Prüfung des neuen Berechnungsmodus soll die Ertragsneutralität als Richtschnur dienen.
+  quote: Dabei soll Ertragsneutralität die Richtschnur sein.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Abzüge vom Steuerbetrag für Personen mit tieferen Einkommen einen stärkeren entlastenden Effekt hätten als das aktuelle System.
+  quote: Wenn die steuerlichen Abzüge vom geschuldeten Steuerbetrag statt vom Total der Einkünfte abgezogen würden, dann würde dasselbe abzugsfähige Ereignis für alle Steuerpflichtigen nominell gleich viel Entlastung bewirken und hätte für tiefere Einkommen einen stärkeren entlastenden Effekt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Um Schwelleneffekte bei tiefen Einkommen zu vermeiden, sollen Negativsteuern in die Berechnungen einbezogen werden.
+  quote: Damit es bei tiefen Einkommen zu keinen unerwünschten Schwelleneffekten zum Nachteil von Steuerpflichtigen kommt, sollen Negativsteuern in diese Berechnungen eingeschlossen sein.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Umwandlung von Kostenabzügen, die zur Einkommenserzielung nötig sind, in Steuerabzüge das Prinzip der wirtschaftlichen Leistungsfähigkeit verletzen.
+  quote: Würde man diese Art von Abzügen statt von der Bemessungsgrundlage neu vom Steuerbetrag abziehen, hätte dies zur Folge, dass Steuerpflichtige, die über dieselbe wirtschaftliche Leistungsfähigkeit verfügen, aber unterschiedliche Bruttoeinkommen haben, steuerlich nicht mehr gleich behandelt würden. Dadurch würde das Prinzip der wirtschaftlichen Leistungsfähigkeit verletzt.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat hält fest, dass der Bund nicht über die notwendige Datengranularität verfügt, um sämtliche Abzugsmöglichkeiten in einem Bericht zu prüfen.
+  quote: Hinzu kommt, dass ein Bericht, der sämtliche Abzugsmöglichkeiten prüfen müsste, bei den Daten eine Granularitätsstufe erfordern würde, über die der Bund nicht verfügt.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 601 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 604 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 43fb5fd6140e
+    kindHashes:
+      teaser: 75c40f9ab8bb
+      summary: 905b53260a38
+      summaryEasy: a6ee54aa853b
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6825
+      outputTokens: 1259
+      seconds: 5.3
+      calls: 3
+      chf: 0.007872
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:09+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f3d638df088194b7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233618
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    kind: Verwaltung
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13220
+    outputTokens: 2004
+    seconds: 33.8
+    calls: 5
+    chf: 0.003446
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,312 @@
+# KI-Texte zu Geschäft 23.3435, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233435
+number: '23.3435'
+title:
+  de: Das Isos soll die bauliche Entwicklung und Verdichtung lenken, aber nicht verhindern
+  fr: L'Isos doit guider le développement de l'urbanisation et de la densification, mais sans l'entraver
+  it: L'Isos deve guidare, non impedire lo sviluppo edilizio e la densificazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Anpassung des Natur- und Heimatschutzgesetzes, um die bauliche Verdichtung zu erleichtern.
+      facts: [f1, f5]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine Botschaft zur Anpassung des Natur- und Heimatschutzgesetzes (NHG) vorlegt.
+      facts: [f1]
+    - text: Die Anpassung soll es ermöglichen, bei öffentlichem Interesse und nach einer Interessenabwägung von der ungeschmälerten Erhaltung von Objekten nationaler Bedeutung abzuweichen.
+      facts: [f2]
+    - text: Zudem sollen die Inventare auf Begehren einer Planungsbehörde überprüft werden können.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung des Natur- und Heimatschutzgesetzes.
+      facts: [f1]
+    - text: Es soll einfacher sein, Gebäude von nationaler Bedeutung zu verändern.
+      facts: [f2]
+    - text: Das ist möglich, wenn ein öffentliches Interesse besteht.
+      facts: [f2]
+    - text: Planungsbehörden sollen die Listen dieser Gebäude prüfen können.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion annehmen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Selon le développement, une motion demande l'adaptation de la LPN pour faciliter la densification bâtie.
+      facts: [f1, f5]
+    summary:
+    - text: La motion demande que le Conseil fédéral présente un message relatif à l'adaptation de la loi fédérale sur la protection de la nature et du paysage (LPN).
+      facts: [f1]
+    - text: L'adaptation doit permettre de déroger à la conservation intacte d'objets d'importance nationale en cas d'intérêt public et après une pesée des intérêts.
+      facts: [f2]
+    - text: En outre, les inventaires doivent pouvoir être vérifiés à la demande d'une autorité de planification.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande un changement de la LPN.
+      facts: [f1]
+    - text: Il doit être plus facile de modifier des bâtiments d'importance nationale.
+      facts: [f2]
+    - text: C'est possible s'il existe un intérêt public.
+      facts: [f2]
+    - text: Les autorités de planification doivent pouvoir vérifier les inventaires.
+      facts: [f3]
+    - text: Le Conseil fédéral veut accepter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Secondo la motivazione, una mozione chiede un adeguamento della LPN per facilitare la densificazione edilizia.
+      facts: [f1, f5]
+    summary:
+    - text: La mozione chiede che il Consiglio federale presenti un messaggio per l'adeguamento della legge federale sulla protezione della natura e del paesaggio (LPN).
+      facts: [f1]
+    - text: L'adeguamento dovrebbe consentire, in presenza di un interesse pubblico e dopo una ponderazione degli interessi, di derogare alla conservazione integrale di oggetti d'importanza nazionale.
+      facts: [f2]
+    - text: Inoltre, gli inventari dovrebbero poter essere riesaminati su richiesta di un'autorità pianificatoria.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede una modifica della LPN.
+      facts: [f1]
+    - text: Deve essere più facile modificare edifici d'importanza nazionale.
+      facts: [f2]
+    - text: Ciò è possibile se esiste un interesse pubblico.
+      facts: [f2]
+    - text: Le autorità pianificatorie devono poter controllare gli inventari di questi edifici.
+      facts: [f3]
+    - text: Il Consiglio federale vuole accogliere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll dem Parlament eine Botschaft zur Anpassung des Natur- und Heimatschutzgesetzes (NHG) vorlegen.
+  quote: Der Bundesrat wird beauftragt, dem Parlament eine Botschaft zur Anpassung des Natur- und Heimatschutzgesetzes (NHG) zu unterbreiten
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Anpassung soll es ermöglichen, bei öffentlichem Interesse und nach einer Interessenabwägung von der ungeschmälerten Erhaltung von Objekten nationaler Bedeutung abzuweichen.
+  quote: das die Bestimmungen über die Inventare von Objekten von nationaler Bedeutung so anpasst, dass ein Abweichen von der ungeschmälerten Erhaltung im Sinne der Inventare bei der Erfüllung einer kantonalen oder kommunalen Aufgabe in Erwägung gezogen und nach erfolgter Interessenabwägung bei ausgewiesenem öffentlichen Interesse auch bewilligt werden kann
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Inventare sollen auf Begehren einer Planungsbehörde überprüft werden können.
+  quote: Die Inventare sollen zudem auch auf Begehren einer Planungsbehörde überprüft werden können.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Anpassung des NHG nötig ist, um eine Interessenabwägung auf Augenhöhe zwischen nationalen Interessen und öffentlichen Interessen von Gemeinden, Städten und Kantonen zu ermöglichen.
+  quote: Nötig ist deshalb eine Anpassung des NHG, welches das nationale Interesse an einem Ortsbild insofern relativiert, als dass das ausgewiesene öffentliche Interesse von Gemeinden, Städten und Kantonen als ebenso bedeutend taxiert wird, sodass eine Interessenabwägung auf "Augenhöhe" erfolgen kann
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung nennt insbesondere die bauliche Innenentwicklung und Verdichtung in Städten und Dörfern als Anliegen.
+  quote: Hierbei sei insbesondere verwiesen auf die nötige bauliche Innenentwicklung und Verdichtung in den Städten und Dörfern
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die Bundesinventare bei Interessenabwägungen als Manifestation eines öffentlichen nationalen Interesses zu berücksichtigen, aber nicht per se höher zu gewichten als andere Interessen.
+  quote: Die Bundesinventare nach Artikel 5 Absatz 1 des Natur- und Heimatschutzgesetzes (NHG; SR 451) sind Fachinventare, die bei Interessenabwägungen als Manifestation eines öffentlichen nationalen Interesses zu berücksichtigen sind. Dies bedeutet aber nicht, dass sie per se höher zu gewichten sind als andere Interessen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: 981ed69177ec
+    kindHashes:
+      teaser: 6f2028c23e5b
+      summary: b1ab1c7bb7c6
+      summaryEasy: 2c4465c54619
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6898
+      outputTokens: 1728
+      seconds: 8.9
+      calls: 3
+      chf: 0.009323
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«modifier des bâtiments»: Der deutsche Satz spricht von ''verändern'', die Übersetzung sagt ''modifier'' (ändern/umbauen), aber der deutsche Kontext meint ''abweichen von der Erhaltung'', nicht Gebäude verändern. Genauer: Der deutsche Originalsatz in summary.2 meint ''von der ungeschmälerten Erhaltung abzuweichen'', nicht Gebäude physisch zu verändern.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«modificare edifici»: Der deutsche Satz sagt «Gebäude von nationaler Bedeutung zu verändern», die Übersetzung sagt «modificare edifici» (Gebäude verändern), aber «verändern» im deutschen Kontext bedeutet hier «abweichen von der ungeschmälerten Erhaltung», nicht einfach «modificare». Die Übersetzung vereinfacht zu stark und ändert den Gegenstand: Es geht um Abweichung von der Erhaltung, nicht um bauliche Veränderung.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«controllare gli inventari»: Der deutsche Satz sagt «die Listen dieser Gebäude prüfen können», wobei «prüfen» hier «überprüfen/überarbeiten» bedeutet (vgl. it.summary.3 «riesaminati»). «Controllare» bedeutet nur «kontrollieren/überwachen», nicht «überprüfen/überarbeiten». Die Übersetzung ändert die Bedeutung von Überprüfung zu blosser Kontrolle.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:58+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:91954041d8a2b464
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233435
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9744
+    outputTokens: 1830
+    seconds: 27.4
+    calls: 4
+    chf: 0.002681
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

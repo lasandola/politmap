@@ -1,0 +1,335 @@
+# KI-Texte zu Geschäft 23.3561, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233561
+number: '23.3561'
+title:
+  de: Aufsicht über die Verwaltung der SNB. Einhaltung der Bundesverfassung
+  fr: Faire en sorte que la Confédération surveille l'administration de la BNS, comme le veut la Constitution
+  it: Vigilanza sull'amministrazione della BNS. Rispetto della Costituzione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Massnahmen für eine wirksame und verfassungskonforme Aufsicht über die Verwaltung der Schweizerischen Nationalbank.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat Massnahmen erarbeitet, um die Verwaltung der Schweizerischen Nationalbank wirksam und im Einklang mit der Bundesverfassung zu beaufsichtigen.
+      facts: [f1]
+    - text: Laut Begründung werde die Aufsichtspflicht des Bundes derzeit von keinem Aufsichtsgremium umgesetzt und Infrastrukturen wie das Swiss Interbank Clearing entzögen sich der Aufsicht durch den Bund und die Eidgenössische Finanzmarktaufsicht (FINMA).
+      facts: [f2, f3]
+    - text: Der Bundesrat erachtet die aktuelle Aufsicht als verfassungskonform und beantragt die Ablehnung der Motion.
+      facts: [f7, f4]
+    summaryEasy:
+    - text: Eine Motion fordert eine bessere Aufsicht über die Verwaltung der Schweizerischen Nationalbank.
+      facts: [f1]
+    - text: Laut Begründung gibt es heute kein Gremium, das diese Aufsicht übernimmt.
+      facts: [f2]
+    - text: Laut Begründung entziehen sich einige Systeme der Aufsicht durch den Bund und die Eidgenössische Finanzmarktaufsicht.
+      facts: [f3]
+    - text: Der Bundesrat findet die aktuelle Aufsicht rechtmässig und will die Motion ablehnen.
+      facts: [f7, f4]
+  fr:
+    teaser:
+    - text: Une motion demande des mesures pour une surveillance efficace et conforme à la Constitution de l'administration de la BNS.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral élabore des mesures pour surveiller l'administration de la Banque nationale suisse de manière efficace et conformément à la Constitution fédérale.
+      facts: [f1]
+    - text: Selon le développement, l'obligation de surveillance de la Confédération n'est actuellement mise en œuvre par aucun organe de surveillance et des infrastructures comme le Swiss Interbank Clearing échappent à la surveillance de la Confédération et de l'Autorité fédérale de surveillance des marchés financiers (FINMA).
+      facts: [f2, f3]
+    - text: Le Conseil fédéral considère que la surveillance actuelle est conforme à la Constitution et propose le rejet de la motion.
+      facts: [f7, f4]
+    summaryEasy:
+    - text: Une motion demande une meilleure surveillance de l'administration de la BNS.
+      facts: [f1]
+    - text: Selon le développement, aucun organe n'assure cette surveillance aujourd'hui.
+      facts: [f2]
+    - text: Selon le développement, certains systèmes échappent à la surveillance de la Confédération et de la FINMA.
+      facts: [f3]
+    - text: Le Conseil fédéral juge la surveillance actuelle légale et veut rejeter la motion.
+      facts: [f7, f4]
+  it:
+    teaser:
+    - text: Una mozione chiede misure per una vigilanza efficace e conforme alla Costituzione sull'amministrazione della BNS.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale elabori misure per vigilare sull'amministrazione della Banca nazionale svizzera in modo efficace e in conformità con la Costituzione federale.
+      facts: [f1]
+    - text: Secondo la motivazione, l'obbligo di vigilanza della Confederazione non sarebbe attualmente attuato da nessun organo di vigilanza e infrastrutture come lo Swiss Interbank Clearing si sottrarrebbero alla vigilanza della Confederazione e dell'Autorità federale di vigilanza sui mercati finanziari (FINMA).
+      facts: [f2, f3]
+    - text: Il Consiglio federale ritiene che l'attuale vigilanza sia conforme alla Costituzione e propone di respingere la mozione.
+      facts: [f7, f4]
+    summaryEasy:
+    - text: Una mozione chiede una migliore vigilanza sull'amministrazione della Banca nazionale svizzera.
+      facts: [f1]
+    - text: Secondo la motivazione, oggi non esiste un organo che svolga questa vigilanza.
+      facts: [f2]
+    - text: Secondo la motivazione, alcuni sistemi sfuggono alla vigilanza della Confederazione e della FINMA.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene la vigilanza attuale legittima e vuole respingere la mozione.
+      facts: [f7, f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Massnahmen erarbeiten, um die Verwaltung der Schweizerischen Nationalbank wirksam und verfassungskonform zu beaufsichtigen.
+  quote: Der Bundesrat wird beauftragt, eine Vorlage oder andere geeignete Massnahmen auszuarbeiten und dem Parlament zu unterbreiten, die es ermöglichen, die Verwaltung der Schweizerischen Nationalbank wirksam und im Einklang mit Artikel 99 Absatz 2 der Bundesverfassung zu beaufsichtigen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Aufsichtspflicht des Bundes über die Verwaltung der SNB derzeit von keinem Aufsichtsgremium umgesetzt werde.
+  quote: Aber keine dieser Aufsichtsgremien setzt heute die Aufsichtspflicht des Bundes gemäss Verfassung um.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung entziehen sich kritische Infrastrukturen wie das Swiss Interbank Clearing der Aufsicht durch den Bund und die FINMA.
+  quote: Diese Infrastrukturen entziehen sich vollständig der Aufsicht des Bundes und der FINMA.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat obliegt die Aufsicht und Kontrolle über die Geschäftsführung der SNB dem Bankrat.
+  quote: Die Aufsicht und Kontrolle über die Geschäftsführung der SNB obliegt dem Bankrat (Art. 42 des Nationalbankgesetzes; NBG, SR 951.11)
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ausnahme des SIC-Systems von der FINMA-Aufsicht damit, dass eine externe Aufsicht der Weisungsfreiheit der SNB widersprechen würde.
+  quote: Die Aufsicht durch die FINMA oder eine andere Stelle würde der Weisungsfreiheit der SNB zuwiderlaufen.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet die aktuelle Ausübung der Aufsicht über die SNB als verfassungskonform.
+  quote: Der Bundesrat erachtet die Ausübung der Aufsicht des Bundes über die SNB als verfassungskonform und die Übertragung gewisser Aufsichts- und Kontrollfunktionen an den Bankrat als angemessen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 628 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 54.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 611 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 50.4, Richtwert 60
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «FINMA»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «FINMA»'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» statt Vollname'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '14'
+    textsHash: b30598cfab10
+    kindHashes:
+      teaser: 0091f69411f6
+      summary: 67ac1ca2ed1a
+      summaryEasy: 0e4ae54cca04
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6752
+      outputTokens: 1224
+      seconds: 9.1
+      calls: 3
+      chf: 0.007723
+      structuredOutput: json_schema
+    notes:
+    - check: ai_unclear
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«migliore»: Der deutsche Satz sagt ''bessere Aufsicht'', was eine Bewertung enthält, aber ''migliore'' ist eine korrekte Übersetzung von ''besser''. Doch der deutsche Satz lautet tatsächlich ''eine bessere Aufsicht'', was im Deutschen steht. Warte, der deutsche Satz ist ''Eine Motion fordert eine bessere Aufsicht über die Verwaltung der Schweizerischen Nationalbank.'' Die Übersetzung ist korrekt. Korrektur: ok.'
+      kind: addition
+      originalCheck: ai_new_fact
+      shortDetail: '«migliore»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:18:05+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:19350f4eea056671
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233561
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: efk
+    version: 0.2.0
+    kind: Aufsicht
+    de:
+      name: Eidgenössische Finanzkontrolle
+      abbreviation: EFK
+    fr:
+      name: Contrôle fédéral des finances
+      abbreviation: CDF
+    it:
+      name: Controllo federale delle finanze
+      abbreviation: CDF
+  - field: config/glossary.yaml
+    key: finma
+    version: 0.2.0
+    kind: Aufsicht
+    de:
+      name: Eidgenössische Finanzmarktaufsicht
+      abbreviation: FINMA
+    fr:
+      name: Autorité fédérale de surveillance des marchés financiers
+      abbreviation: FINMA
+    it:
+      name: Autorità federale di vigilanza sui mercati finanziari
+      abbreviation: FINMA
+  usage:
+    inputTokens: 13631
+    outputTokens: 1682
+    seconds: 24.0
+    calls: 5
+    chf: 0.003399
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
