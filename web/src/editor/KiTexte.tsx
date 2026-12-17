@@ -1,7 +1,8 @@
-import { type RefObject, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { type ReactNode, type RefObject, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { type RunsResponse, type Session, loadKiTexte, loadRuns, publishBusinesses, startRun } from './api'
 import {
-  type ApproveSelection,
+  type ApproveOption,
+  type BizDraft,
   type Business,
   type Draft,
   type Filter,
@@ -10,10 +11,11 @@ import {
   type Kind,
   type KindState,
   type Lang,
-  type Picks,
+  type OpenEdit,
   type RunInfo,
   type RunKind,
   type RunRequest,
+  type ShownSentence,
   ACTION_LABEL,
   FULL_NAME,
   GROUPS,
@@ -24,18 +26,18 @@ import {
   NO_OVERRIDE,
   RUN_COST,
   STATE_LABEL,
-  approveChoice,
+  adoptRun,
+  approveAll,
+  approveAllLangs,
   approveOptions,
-  approveSelection,
   blockedHint,
   canAct,
   canOverride,
   canRegenerate,
   canRegenerateKind,
-  choiceOf,
-  choiceText,
   clearAction,
   clearEdit,
+  clearKind,
   counts,
   draftAction,
   draftEdits,
@@ -48,53 +50,55 @@ import {
   handLangs,
   inSession,
   intervention,
+  kindDraftText,
+  kindMode,
+  kindsRejected,
+  langDraft,
   langNote,
+  langOn,
   legislatureText,
+  looseEdits,
   normalize,
+  openKey,
   overrideText,
   overriddenIn,
-  ownChoice,
-  ownPending,
   payload,
   percent,
-  pickKey,
-  reasonLine,
   reasonOptions,
+  rejectWhole,
+  resetWhole,
   rewriteOption,
   runFinished,
   runKey,
   runLabel,
   runRequest,
-  sameChoice,
   scopeOf,
   scopeOptions,
-  selectable,
   sentenceFindings,
-  sentencesOf,
   sessionIds,
   setAction,
   setEdit,
-  setEditKeeping,
   setEditOverride,
+  setLang,
   shownSentences,
-  toggleLang,
-  toggleOverride,
-  unapplied,
-  unappliedPicks,
-  wholeFindings,
+  undoWhole,
+  wholeInDraft,
 } from './kiModel'
 import type { View } from './view'
 import { ViewSwitch } from './ViewSwitch'
 
-// Ansicht «KI-Texte» im Editor (/redaktion/de/ki-texte/, docs/inhalte.md). Aufbau wie der von der
-// Projektleitung gutgeheissene Entwurf: roter Kopf mit Session-Wahl, Kacheln als Filter und dem
-// Stand der Freigabe als Balken auf weisser Karte; darunter Suche, Grund-Filter, Tabelle und das
-// Geschäft im Detail. Aktionen sammeln sich als Entwurf, «Speichern» schickt ihn an api/publish;
-// Laufknöpfe zeigen vor dem Start, was passiert und was es kostet.
+// Ansicht «KI-Texte» im Editor (/redaktion/de/ki-texte/, docs/inhalte.md). Bedienung nach dem
+// Entwurf vom 16.12.2026: eine Scrollfläche für die Arbeit, links die Liste als schmale Leiste,
+// rechts das Geschäft mit drei Karten (Kurztext, Zusammenfassung, einfache Sprache), darin de, fr
+// und it nebeneinander. Schalter pro Sprache, «Alle freigeben» und «Ablehnen» wirken sofort im
+// Entwurf; jede Aktion meldet sich mit «Rückgängig», die Leiste unten zeigt den Entwurf und nach
+// dem Speichern den Fortschritt. Laufknöpfe zeigen vor dem Start, was passiert und was es kostet.
 
 const PAGE = 60
 const DAY = /^(\d{4})-(\d{2})-(\d{2})$/
 const stamp = new Intl.DateTimeFormat('de-CH', { timeZone: 'Europe/Zurich', day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+const clock = new Intl.DateTimeFormat('de-CH', { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit' })
+const MIN = 60_000
 
 function when(x: string | null | undefined): string {
   if (!x) return ''
@@ -108,6 +112,10 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 const langList = (ls: readonly string[]) => ls.join(', ')
 // Sprache eines Belegzitats (amtlicher Text in de, fr oder it), für lang (WCAG 3.1.2)
 const quoteLang = (f: { lang?: string | null } | undefined) => (f?.lang && (LANGS as readonly string[]).includes(f.lang) ? f.lang : undefined)
+const KIND_SHORT: Record<Kind, string> = { teaser: 'K', summary: 'Z', summaryEasy: 'E' }
+const KIND_GEN: Record<Kind, string> = { teaser: 'des Kurztexts', summary: 'der Zusammenfassung', summaryEasy: 'der Einfachen Sprache' }
+const ALL_KINDS = 'Kurztext, Zusammenfassung, Einfache Sprache'
+const TEASER_REJECT = 'Ohne Kurztext erscheint nichts von diesem Geschäft auf der Website, auch nicht Zusammenfassung und einfache Sprache.'
 
 function useMedia(query: string): boolean {
   const [hit, setHit] = useState(() => matchMedia(query).matches)
@@ -125,17 +133,52 @@ function hashId(): number | null {
   return m ? Number(m[1]) : null
 }
 
-// Daten einmal pro Seitenaufruf laden, auch über einen Wechsel zu den Seitentexten hinweg
+// Fokus nach dem nächsten Zeichnen (der Knopf kann neu entstehen oder wegfallen)
+function focusLater(...ids: string[]) {
+  requestAnimationFrame(() => {
+    for (const id of ids) {
+      const el = document.getElementById(id)
+      if (el) {
+        el.focus()
+        return
+      }
+    }
+  })
+}
+
+// Daten einmal pro Seitenaufruf laden, auch über einen Wechsel zu den Seitentexten hinweg; ebenso
+// die Wahl «Kürzel mit einer Taste» (nur im Speicher, nichts im Browser abgelegt)
 let cache: KiData | null = null
+let shortcutsOn = true
 
 type Status = { kind: 'ok' | 'error' | 'busy'; text: string } | null
+
+// Rückgängig-Stapel: der Entwurf vor jedem Schritt, mit seinem Wortlaut
+export interface UndoStep {
+  draft: Draft
+  text: string
+}
+// Gespeicherter Entwurf: Zeit (ISO), Geschäfte, Anzahl Änderungen, Meldung des Zugangs; loaded:
+// Stand der Daten, der danach geladen wurde
+export interface Sent {
+  at: string
+  ids: string[]
+  changes: number
+  local: boolean
+  message: string
+  loaded: string | null
+}
 
 export interface KiTexteProps {
   session: Session | null
   draft: Draft
   setDraft: (fn: (d: Draft) => Draft) => void
+  undo: UndoStep[]
+  setUndo: (fn: (u: UndoStep[]) => UndoStep[]) => void
   submitted: Record<string, string>
   setSubmitted: (fn: (s: Record<string, string>) => Record<string, string>) => void
+  sent: Sent | null
+  setSent: (fn: (s: Sent | null) => Sent | null) => void
   started: Record<string, string>
   setStarted: (fn: (s: Record<string, string>) => Record<string, string>) => void
   onSwitch: (v: View) => void
@@ -148,36 +191,93 @@ interface RunLock {
   onStarted: (key: string, at: string) => void
 }
 
-export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, started, setStarted, onSwitch }: KiTexteProps) {
+// --- Zeichen ------------------------------------------------------------------------------------
+
+type IconName = 'check' | 'cross' | 'bang' | 'dash' | 'ring' | 'undo' | 'pen' | 'left' | 'right' | 'draft'
+const ICON: Record<IconName, ReactNode> = {
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />,
+  cross: <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />,
+  bang: (
+    <>
+      <path d="M12 5v9" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+      <circle cx="12" cy="18.5" r="1.6" fill="currentColor" />
+    </>
+  ),
+  dash: <path d="M7 12h10" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />,
+  ring: <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" strokeWidth="2.2" />,
+  undo: (
+    <>
+      <path d="M9 7L4.5 11.5 9 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M5 11.5h9a5 5 0 010 10h-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+    </>
+  ),
+  pen: <path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />,
+  left: <path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />,
+  right: <path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />,
+  draft: (
+    <>
+      <rect x="5" y="4" width="14" height="16" rx="2" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="3 2.4" />
+      <path d="M8.5 10h7M8.5 14h5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </>
+  ),
+}
+function Icon({ name }: { name: IconName }) {
+  return (
+    <svg className="ki-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      {ICON[name]}
+    </svg>
+  )
+}
+const GLYPH: Record<string, IconName> = { freigegeben: 'check', hand: 'check', gesperrt: 'bang', fehlt: 'dash', ohne: 'dash', abgelehnt: 'cross', offen: 'ring', reset: 'undo' }
+
+function Pill({ state }: { state: KindState }) {
+  return <span className={`ki-pill ki-s-${state}`}>{STATE_LABEL[state] ?? state}</span>
+}
+
+// Zustand im Entwurf: gestrichelt, immer mit Wort (abgelehnt in Sienna)
+function DraftPill({ children, reject }: { children: ReactNode; reject?: boolean }) {
+  return <span className={`ki-pill is-draft${reject ? ' ki-s-abgelehnt' : ''}`}>{children}</span>
+}
+
+// --- Seite --------------------------------------------------------------------------------------
+
+export function KiTexte(props: KiTexteProps) {
+  const { session, draft, setDraft, undo, setUndo, submitted, setSubmitted, sent, setSent, started, setStarted, onSwitch } = props
   const [data, setData] = useState<KiData | null>(cache)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [filter, setFilter] = useState<Filter>({ session: 'alle', sub: '', group: '', why: '', q: '' })
   const [shown, setShown] = useState(PAGE)
-  // Gewählte Textart; ohne Wahl die erste, die nicht freigegeben ist
-  const [kindSel, setKind] = useState<Kind | null>(null)
   const [curId, setCurId] = useState<number | null>(hashId)
-  // Link auf ein Geschäft (#g<id>) auch ohne Neuladen
-  useEffect(() => {
-    const on = () => {
-      setKind(null)
-      setCurId(hashId())
-    }
-    addEventListener('hashchange', on)
-    return () => removeEventListener('hashchange', on)
-  }, [])
-  const [lang, setLang] = useState<Lang>('de')
   const [status, setStatus] = useState<Status>(null)
   const [runs, setRuns] = useState<RunsResponse | null>(null)
   const [runsBusy, setRunsBusy] = useState(true)
   const [theme, setTheme] = useState<'light' | 'dark'>(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'))
   const [showDraft, setShowDraft] = useState(false)
-  // Häkchen im Feld «… freigeben», die erst «Freigeben» übernimmt (pro Geschäft und Textart, nur
-  // wenn geändert); Speichern warnt, solange welche nicht übernommen sind
-  const [picks, setPicks] = useState<Picks>({})
+  // «Speichern» mit offenen Bearbeitungen: zuerst warnen
   const [confirmSave, setConfirmSave] = useState(false)
+  // Offene Bearbeitungsfelder pro Satz (openKey); sie bleiben beim Wechsel des Geschäfts stehen
+  const [editing, setEditing] = useState<Record<string, OpenEdit>>({})
+  // Offene Rückfrage «Übersteuern und freigeben» («Id:Textart:Sprache»)
+  const [overOpen, setOverOpen] = useState<string | null>(null)
+  const [showFacts, setShowFacts] = useState<Record<string, boolean>>({})
+  // Entwurf eines Geschäfts vor «Ganzes Geschäft ablehnen», für «Rückgängig» am Band
+  const [wholeBefore, setWholeBefore] = useState<Record<string, BizDraft | null>>({})
+  const [askWhole, setAskWhole] = useState(false)
+  const [help, setHelp] = useState(false)
+  const [shortcuts, setShortcutsState] = useState(shortcutsOn)
+  const [pop, setPop] = useState<'runs' | 'publish' | null>(null)
+  const [toast, setToast] = useState<{ text: string; undo: boolean; n: number } | null>(null)
+  const [toastHeld, setToastHeld] = useState(false)
+  const [reloading, setReloading] = useState(false)
+  const [now, setNow] = useState(() => Date.now())
   const narrow = useMedia('(max-width: 1099px)')
   const titleRef = useRef<HTMLHeadingElement>(null)
-  const focusTitle = useRef(false)
+  const workRef = useRef<HTMLDivElement>(null)
+  const afterOpen = useRef<'scroll' | 'focus' | null>(null)
+  const setShortcuts = (on: boolean) => {
+    shortcutsOn = on
+    setShortcutsState(on)
+  }
 
   useEffect(() => {
     if (cache) return
@@ -190,10 +290,20 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, sta
     )
   }, [])
 
+  // Link auf ein Geschäft (#g<id>) auch ohne Neuladen
+  useEffect(() => {
+    const on = () => setCurId(hashId())
+    addEventListener('hashchange', on)
+    return () => removeEventListener('hashchange', on)
+  }, [])
+
   const fetchRuns = useCallback(() => {
     loadRuns()
       .then(setRuns, (e: unknown) => setRuns({ runs: [], errors: [e instanceof Error ? e.message : String(e)] }))
-      .finally(() => setRunsBusy(false))
+      .finally(() => {
+        setRunsBusy(false)
+        setNow(Date.now())
+      })
   }, [])
   useEffect(fetchRuns, [fetchRuns])
   const refreshRuns = useCallback(() => {
@@ -207,9 +317,29 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, sta
     root.dataset.themeChosen = '1'
   }, [theme])
 
-  // Ungespeicherter Entwurf oder nicht übernommene Häkchen: vor dem Verlassen der Seite warnen
+  // Meldung: 6 s, solange weder Zeiger noch Fokus darauf liegen
+  const say = useCallback((text: string, withUndo = true) => setToast((t) => ({ text, undo: withUndo, n: (t?.n ?? 0) + 1 })), [])
+  useEffect(() => {
+    if (!toast || toastHeld) return
+    const id = setTimeout(() => setToast(null), 6000)
+    return () => clearTimeout(id)
+  }, [toast, toastHeld])
+
   const size = draftSize(draft)
-  const loose = data ? unappliedPicks(data, draft, picks, (b) => !!submitted[String(b.id)] || !!started[runKey(runRequest(b, 'write'))]) : []
+  const openEdits = Object.values(editing)
+  const looseList = data ? looseEdits(data, draft, openEdits) : []
+  const byId = (id: string | number) => data?.businesses.find((b) => String(b.id) === String(id)) ?? null
+  // Nicht übernommen: offene, geänderte Bearbeitungen und eine offene Rückfrage zum Übersteuern
+  const loose: LooseItem[] = [
+    ...looseList.flatMap((e) => {
+      const b = byId(e.id)
+      return b ? [{ key: openKey(e), b, kind: e.kind, text: `${KIND_LABEL[e.kind]} ${e.lang}, Satz ${e.n}: Bearbeitung nicht übernommen`, target: `ki-ta-${openKey(e)}` }] : []
+    }),
+    ...(overOpen && byId(overOpen.split(':')[0])
+      ? [{ key: overOpen, b: byId(overOpen.split(':')[0]) as Business, kind: overOpen.split(':')[1] as Kind, text: `${KIND_LABEL[overOpen.split(':')[1] as Kind]} ${overOpen.split(':')[2]}: Übersteuern nicht bestätigt`, target: `ki-oy-${overOpen}` }]
+      : []),
+  ]
+  // Ungespeicherter Entwurf oder offene Bearbeitungen: vor dem Verlassen der Seite warnen
   const dirty = size.changes > 0 || loose.length > 0
   useEffect(() => {
     if (!dirty) return
@@ -217,15 +347,6 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, sta
     addEventListener('beforeunload', warn)
     return () => removeEventListener('beforeunload', warn)
   }, [dirty])
-  const onPick = (b: Business, k: Kind, sel: ApproveSelection | null) => {
-    setConfirmSave(false)
-    setPicks((p) => {
-      const out = { ...p }
-      if (sel) out[pickKey(b, k)] = sel
-      else delete out[pickKey(b, k)]
-      return out
-    })
-  }
 
   const sessions = useMemo(() => (data ? sessionIds(data) : []), [data])
   // Session-Wahl: «Alle» (vorgewählt) oder «Aktuelle Session»
@@ -235,60 +356,101 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, sta
   const inScope = useMemo(() => (data ? data.businesses.filter((b) => inSession(b, f0)) : []), [data, f0.session, f0.sub]) // eslint-disable-line react-hooks/exhaustive-deps
   const c = counts(inScope)
   const why = reasonOptions(inScope)
-  // Gibt es den gewählten Grund in dieser Auswahl nicht mehr, gilt «Jeder Grund»; ist die Kachel
-  // des gewählten Stands hier nicht zu sehen (z. B. nach dem Wechsel der Session), gelten alle
-  const groupShown = !f0.group || GROUPS.some((g) => g.key === f0.group && (g.always || c[g.key]))
+  const inDraftCount = inScope.filter((b) => String(b.id) in draft).length
+  // Gibt es den gewählten Grund in dieser Auswahl nicht mehr, gilt «Jeder Grund»; ist der Filter des
+  // gewählten Stands hier nicht zu sehen (z. B. nach dem Wechsel der Session), gelten alle
+  const groupShown = !f0.group || f0.group === 'entwurf' || GROUPS.some((g) => g.key === f0.group && (g.always || c[g.key]))
   const f: Filter = { ...f0, why: why.some(([w]) => w === f0.why) ? f0.why : '', group: groupShown ? f0.group : '' }
-  const list = useMemo(() => (data ? filterList(data.businesses, f) : []), [data, f.session, f.sub, f.group, f.why, f.q]) // eslint-disable-line react-hooks/exhaustive-deps
-  const cur = data?.businesses.find((b) => b.id === curId) ?? null
-  const kind: Kind = kindSel ?? (cur ? (KINDS.find((x) => cur.kinds[x].state !== 'freigegeben' && cur.kinds[x].state !== 'hand') ?? 'teaser') : 'teaser')
-  const overlay = narrow && !!cur
+  const list = data ? filterList(data.businesses, f, draft) : []
+  // Am Desktop ist ohne Wahl das erste Geschäft der Liste offen, am Handy die Liste
+  const cur = (curId != null ? byId(curId) : null) ?? (!narrow ? (list[0] ?? null) : null)
+  const ix = cur ? list.findIndex((b) => b.id === cur.id) : -1
+  const prev = ix > 0 ? list[ix - 1] : null
+  const next = ix >= 0 ? (list[ix + 1] ?? null) : (list[0] ?? null)
 
   const update = (p: Partial<Filter>) => {
     setFilter((x) => ({ ...x, session: session0, why: f.why, group: f.group, ...p }))
     setShown(PAGE)
   }
 
-  const open = (b: Business | null, k: Kind | null = null) => {
+  const open = (b: Business | null, focus = false) => {
+    setOverOpen(null)
     if (b) {
-      setKind(k)
-      setLang('de')
-      focusTitle.current = true
+      afterOpen.current = focus ? 'focus' : 'scroll'
       history.replaceState(null, '', `#g${b.id}`)
       setCurId(b.id)
+      const at = list.findIndex((x) => x.id === b.id)
+      if (at >= shown) setShown(at + 1)
     } else {
-      const was = curId
+      const was = cur?.id
       history.replaceState(null, '', location.pathname + location.search)
       setCurId(null)
-      requestAnimationFrame(() => document.getElementById(`ki-row-${was}`)?.focus())
+      focusLater(`ki-row-${was}`)
     }
   }
-
+  // Nach dem Öffnen: Geschäft oben zeigen (eine Scrollfläche), Zeile in der Leiste sichtbar
   useEffect(() => {
-    if (cur && focusTitle.current) {
-      focusTitle.current = false
-      titleRef.current?.focus()
+    const mode = afterOpen.current
+    if (!mode || !cur) return
+    afterOpen.current = null
+    const work = workRef.current
+    if (work) {
+      const top = work.getBoundingClientRect().top + scrollY - 8
+      if (scrollY > top || narrow) scrollTo({ top: Math.max(0, top) })
     }
-  }, [cur])
+    if (mode === 'focus' || narrow) titleRef.current?.focus({ preventScroll: true })
+    document.getElementById(`ki-row-${cur.id}`)?.scrollIntoView({ block: 'nearest' })
+  }, [cur?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  const go = (d: number) => {
+    const t = d > 0 ? next : prev
+    if (t) open(t, true)
+  }
+  // Zur Karte einer Textart: oben unter dem Geschäftskopf, Fokus auf ihren Titel
+  const jump = (k: Kind) => {
+    const card = document.getElementById(`ki-card-${k}`)
+    if (!card) return
+    const bh = document.querySelector('.ki-bizhead')?.getBoundingClientRect().height ?? 0
+    scrollTo({ top: Math.max(0, card.getBoundingClientRect().top + scrollY - bh - 8) })
+    document.getElementById(`ki-card-h-${k}`)?.focus({ preventScroll: true })
+  }
+
+  // Jeder Schritt im Entwurf: auf den Stapel für «Rückgängig», mit Meldung
+  const change = (text: string, fn: (d: Draft) => Draft): boolean => {
+    const nextDraft = fn(draft)
+    if (JSON.stringify(nextDraft) === JSON.stringify(draft)) return false
+    setUndo((u) => [...u.slice(-99), { draft, text }])
+    setDraft(() => nextDraft)
+    setConfirmSave(false)
+    setStatus((s) => (s?.kind === 'busy' ? s : null))
+    say(text, true)
+    return true
+  }
+  const undoLast = () => {
+    const last = undo.at(-1)
+    if (!last) return
+    setUndo((u) => u.slice(0, -1))
+    setDraft(() => last.draft)
+    setOverOpen(null)
+    setConfirmSave(false)
+    say(`Rückgängig: ${last.text}`, false)
+  }
+
+  // Laufende Übernahme «Inhalte» nach dem Speichern: alle 20 s nachsehen, höchstens 30 Minuten
+  const adopt = sent && !sent.local ? adoptRun(runs?.runs ?? [], sent.at) : null
+  const sentAge = sent ? now - Date.parse(sent.at) : 0
+  const adopting = !!sent && !sent.local && (!adopt || adopt.state === 'wartet' || adopt.state === 'läuft') && sentAge < 30 * MIN
   useEffect(() => {
-    if (!cur) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !e.defaultPrevented) open(null)
-    }
-    addEventListener('keydown', onKey)
-    return () => removeEventListener('keydown', onKey)
-  })
+    if (!adopting) return
+    const id = setInterval(fetchRuns, 20_000)
+    return () => clearInterval(id)
+  }, [adopting, fetchRuns])
+  // Wartet die Übernahme noch auf den Start, verdrängte ein neuer Start sie (der Zugang antwortet 409)
+  const saveWait = !!sent && !sent.local && (adopt ? adopt.state === 'wartet' : sentAge < 3 * MIN) && sentAge < 30 * MIN
 
-  // Am Handy liegt das Geschäft über der Liste: Hintergrund nicht scrollen
-  useEffect(() => {
-    document.documentElement.classList.toggle('ki-lock', overlay)
-    return () => document.documentElement.classList.remove('ki-lock')
-  }, [overlay])
-
-  // Nicht übernommene Häkchen: zuerst warnen, speichern erst mit «Trotzdem speichern» (force)
+  // Offene Bearbeitungen: zuerst warnen, speichern erst mit «Trotzdem speichern» (force)
   const onSave = async (force = false) => {
-    if (!size.changes) return
+    if (!size.changes || saveWait) return
     if (loose.length && !force) {
       setConfirmSave(true)
       return
@@ -298,29 +460,238 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, sta
     try {
       const body = payload(draft)
       const res = await publishBusinesses(session, body)
-      const t = stamp.format(new Date())
-      setSubmitted((s) => ({ ...s, ...Object.fromEntries(Object.keys(body).map((id) => [id, t])) }))
-      setPicks((p) => Object.fromEntries(Object.entries(p).filter(([k]) => !(k.split(':')[0] in body))))
+      const at = new Date()
+      const ids = Object.keys(body)
+      setSubmitted((s) => ({ ...s, ...Object.fromEntries(ids.map((id) => [id, clock.format(at)])) }))
+      setEditing((e) => Object.fromEntries(Object.entries(e).filter(([, x]) => !ids.includes(String(x.id)))))
+      setOverOpen(null)
       setDraft(() => ({}))
+      setUndo(() => [])
       setShowDraft(false)
-      setStatus({ kind: 'ok', text: res.message })
+      setSent(() => ({ at: at.toISOString(), ids, changes: size.changes, local: session?.mode !== 'server', message: res.message, loaded: null }))
+      setStatus(null)
+      say(`Gespeichert: ${plural(size.changes, 'Änderung', 'Änderungen')} übermittelt. Der Stand steht unten in der Leiste.`, false)
+      refreshRuns()
     } catch (e) {
       setStatus({ kind: 'error', text: e instanceof Error ? e.message : String(e) })
     }
   }
 
-  const byId = (id: string) => data?.businesses.find((b) => String(b.id) === id) ?? null
+  // «Neuen Stand laden»: api/ki-texte neu, nur wenn der Website-Lauf eine neue Datei geschrieben hat.
+  // Der Entwurf bleibt für Geschäfte, deren Datei gleich blieb (sonst lehnte der Workflow ab).
+  const reloadData = async () => {
+    if (!data) return
+    setReloading(true)
+    try {
+      const fresh = normalize(await loadKiTexte())
+      if (fresh.generatedAt === data.generatedAt && fresh.commit === data.commit) {
+        say(`Noch kein neuer Stand: weiter der Stand vom ${when(data.generatedAt)}. Der Website-Lauf nach «Inhalte» dauert einige Minuten.`, false)
+        return
+      }
+      const hash = (id: string) => fresh.businesses.find((b) => String(b.id) === id)?.fileHash ?? null
+      const dropped = Object.entries(draft)
+        .filter(([id, d]) => hash(id) !== d.base)
+        .map(([id]) => byId(id)?.number ?? id)
+      cache = fresh
+      setData(fresh)
+      setDraft((d) => Object.fromEntries(Object.entries(d).filter(([id, x]) => hash(id) === x.base)))
+      setUndo(() => [])
+      setSubmitted((s) => Object.fromEntries(Object.entries(s).filter(([id]) => hash(id) === (byId(id)?.fileHash ?? null))))
+      setEditing((e) => Object.fromEntries(Object.entries(e).filter(([, x]) => hash(String(x.id)) === (byId(x.id)?.fileHash ?? null))))
+      setSent((s) => (s ? { ...s, loaded: fresh.generatedAt } : s))
+      say(`Neuer Stand geladen (${when(fresh.generatedAt)}).${dropped.length ? ` Entwurf verworfen für ${dropped.join(', ')}: Datei inzwischen geändert.` : ''}`, false)
+    } catch (e) {
+      say(`Neuer Stand nicht geladen: ${e instanceof Error ? e.message : String(e)}`, false)
+    } finally {
+      setReloading(false)
+    }
+  }
+
+  // Tastenkürzel (Hilfe mit «?» bzw. «Kürzel»): j/k, 1/2/3, ⌘Z/Ctrl+Z; Esc schliesst
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || document.querySelector('dialog[open]')) return
+      const t = e.target instanceof Element ? e.target : null
+      const inField = !!t?.closest('input, textarea, select, [contenteditable="true"]')
+      if (e.key === 'Escape') {
+        if (pop) {
+          e.preventDefault()
+          setPop(null)
+          focusLater(`ki-pop-btn-${pop}`)
+        } else if (showDraft) {
+          setShowDraft(false)
+          focusLater('ki-draft-what')
+        } else if (narrow && curId != null && !inField) open(null)
+        return
+      }
+      if (inField) return
+      if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'z') {
+        e.preventDefault()
+        undoLast()
+        return
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey || !shortcuts) return
+      if (e.key === 'j') go(1)
+      else if (e.key === 'k') go(-1)
+      else if (e.key === '1' || e.key === '2' || e.key === '3') jump(KINDS[Number(e.key) - 1])
+      else if (e.key === '?') setHelp(true)
+    }
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  })
+
+  // Popover im Kopf: Klick daneben schliesst
+  useEffect(() => {
+    if (!pop) return
+    const off = (e: PointerEvent) => {
+      if (!(e.target instanceof Element) || !e.target.closest('.ki-pop, .ki-pop-btn')) setPop(null)
+    }
+    addEventListener('pointerdown', off)
+    return () => removeEventListener('pointerdown', off)
+  }, [pop])
+
   const lock: RunLock = { started, runs: runs?.runs ?? [], onStarted: (key, at) => setStarted((s) => ({ ...s, [key]: at })) }
+  const server = session?.mode === 'server'
+
+  // --- Aktionen im Geschäft (alle über change, also mit Meldung und Rückgängig) ---
+  const hard = data?.hard ?? []
+  const labels = data?.labels ?? {}
+  const ruleNames = (checks: readonly string[]) => checks.map((x) => labels[x] || x).join(', ')
+  const ctl: Ctl = {
+    data: data as KiData,
+    draft,
+    labels,
+    editing,
+    overOpen,
+    showFacts,
+    lock,
+    session,
+    titleRef,
+    onRun: refreshRuns,
+    setLang: (b, k, l, on) => change(`${KIND_LABEL[k]} · ${l} ${on ? 'freigegeben (im Entwurf)' : 'aus dem Entwurf genommen'}`, (d) => setLang(d, b, k, l, on, false, hard)),
+    askOverride: (b, k, l) => {
+      const key = `${b.id}:${k}:${l}`
+      setOverOpen(key)
+      focusLater(`ki-oy-${key}`)
+    },
+    cancelOverride: (b, k, l) => {
+      setOverOpen(null)
+      focusLater(`ki-oo-${b.id}:${k}:${l}`, `ki-sw-${b.id}:${k}:${l}`)
+    },
+    confirmOverride: (b, k, l, checks) => {
+      setOverOpen(null)
+      change(`${KIND_LABEL[k]} · ${l} freigegeben, harte Regel übersteuert: ${ruleNames(checks)} (im Entwurf)`, (d) => setLang(d, b, k, l, true, true, hard))
+      focusLater(`ki-sw-${b.id}:${k}:${l}`)
+    },
+    approveAll: (b, k) => {
+      const langs = approveAllLangs(draft, b, k, hard)
+      change(`${KIND_LABEL[k]} freigegeben: ${langList(langs)} (im Entwurf)`, (d) => approveAll(d, b, k, hard))
+      focusLater(`ki-ck-${k}`)
+    },
+    reject: (b, k) => {
+      const dropped = draftEdits(draft, b, k).length
+      closeEdits((e) => e.id === b.id && e.kind === k)
+      change(`${KIND_LABEL[k]} abgelehnt (im Entwurf)${dropped ? ` · ${plural(dropped, 'Bearbeitung fällt', 'Bearbeitungen fallen')} weg` : ''}`, (d) => setAction(d, b, { kind: k, action: 'reject' }))
+      focusLater(`ki-ck-${k}`)
+    },
+    reset: (b, k) => {
+      closeEdits((e) => e.id === b.id && e.kind === k)
+      change(`${KIND_LABEL[k]}: Eingriff aufgehoben (im Entwurf)`, (d) => setAction(d, b, { kind: k, action: 'reset' }))
+      focusLater(`ki-ck-${k}`)
+    },
+    clearKind: (b, k) => {
+      change(`${KIND_LABEL[k]} aus dem Entwurf genommen`, (d) => clearKind(d, b, k))
+      focusLater(`ki-aa-${k}`, `ki-rj-${k}`, `ki-card-h-${k}`)
+    },
+    editOverride: (b, k, l, checks, on, name) =>
+      change(`${KIND_LABEL[k]} · ${l}: ${name ? 'Namensregel' : 'harte Regel'} ${on ? 'übersteuert' : 'nicht mehr übersteuert'} (im Entwurf)`, (d) => setEditOverride(d, b, k, l, checks, on, hard)),
+    startEdit: (b, k, l, s) => {
+      const e: OpenEdit = { id: b.id, kind: k, lang: l, n: s.n, text: s.text, facts: [...s.facts] }
+      setEditing((x) => ({ ...x, [openKey(e)]: x[openKey(e)] ?? e }))
+    },
+    changeEdit: (e) => setEditing((x) => ({ ...x, [openKey(e)]: e })),
+    cancelEdit: (e) => {
+      setEditing((x) => without(x, openKey(e)))
+      focusLater(`ki-s-${openKey(e)}`)
+    },
+    commitEdit: (b, e) => {
+      const text = e.text.replace(/\s+/g, ' ').trim()
+      setEditing((x) => without(x, openKey(e)))
+      if (text) change(`Satz ${e.n} (${e.lang}) ${KIND_GEN[e.kind]} bearbeitet, ${e.lang} damit freigegeben (im Entwurf)`, (d) => setEdit(d, b, { kind: e.kind, lang: e.lang, sentence: e.n, text, facts: e.facts }))
+      focusLater(`ki-s-${openKey(e)}`)
+    },
+    deleteSentence: (b, e) => {
+      setEditing((x) => without(x, openKey(e)))
+      change(`Satz ${e.n} (${e.lang}) ${KIND_GEN[e.kind]} wird gelöscht (im Entwurf)`, (d) => setEdit(d, b, { kind: e.kind, lang: e.lang, sentence: e.n, delete: true }))
+      focusLater(`ki-s-${openKey(e)}`)
+    },
+    clearEdit: (b, k, l, n) => {
+      change(`Bearbeitung von Satz ${n} (${l}) ${KIND_GEN[k]} zurückgenommen`, (d) => clearEdit(d, b, { kind: k, lang: l, sentence: n }))
+      focusLater(`ki-s-${openKey({ id: b.id, kind: k, lang: l, n })}`)
+    },
+    toggleFacts: (b, k) => setShowFacts((x) => ({ ...x, [`${b.id}:${k}`]: !x[`${b.id}:${k}`] })),
+    askWhole: () => setAskWhole(true),
+    undoWhole: (b) => {
+      const id = String(b.id)
+      change(`${b.number ?? b.id}: ganze Ablehnung zurückgenommen`, (d) => undoWhole(d, b, id in wholeBefore ? wholeBefore[id] : undefined))
+      focusLater('ki-whole-btn', 'ki-whole-btn-m', 'ki-biz-h')
+    },
+    resetWhole: (b) => {
+      change(`${b.number ?? b.id}: Ablehnung aufgehoben, alle Textarten (im Entwurf)`, (d) => resetWhole(d, b))
+      focusLater('ki-biz-h')
+    },
+    jump,
+    go,
+    open,
+    back: () => open(null),
+  }
+  function closeEdits(test: (e: OpenEdit) => boolean) {
+    setEditing((x) => Object.fromEntries(Object.entries(x).filter(([, e]) => !test(e))))
+  }
+  const confirmWhole = (b: Business) => {
+    setAskWhole(false)
+    setWholeBefore((w) => ({ ...w, [String(b.id)]: draft[String(b.id)] ?? null }))
+    closeEdits((e) => e.id === b.id)
+    setOverOpen(null)
+    change(`${b.number ?? b.id} ganz abgelehnt: ${ALL_KINDS} (im Entwurf)`, (d) => rejectWhole(d, b))
+    focusLater('ki-whole-undo')
+  }
 
   return (
-    <div className={`ki-page${overlay ? ' has-overlay' : ''}`}>
-      <header className="ki-band on-brand" inert={overlay}>
+    <div className="ki-page">
+      <a className="ki-skip" href="#ki-biz">
+        Zum Geschäft
+      </a>
+      <header className="ki-band on-brand">
         <div className="ki-wrap">
           <div className="ki-top">
             <span className="ki-kicker">Politmap · Redaktion</span>
             <div className="ki-top-tools">
               <ViewSwitch view="ki" onSwitch={onSwitch} onBrand />
-              {session?.mode === 'server' ? (
+              <button
+                type="button"
+                id="ki-pop-btn-runs"
+                className="ki-top-btn ki-pop-btn"
+                aria-expanded={pop === 'runs'}
+                aria-controls="ki-pop-runs"
+                onClick={() => setPop(pop === 'runs' ? null : 'runs')}
+              >
+                <span className="ki-lg">Letzte </span>Läufe
+              </button>
+              <button
+                type="button"
+                id="ki-pop-btn-publish"
+                className="ki-top-btn ki-pop-btn ki-hide-s"
+                aria-expanded={pop === 'publish'}
+                aria-controls="ki-pop-publish"
+                onClick={() => setPop(pop === 'publish' ? null : 'publish')}
+              >
+                Jetzt veröffentlichen
+              </button>
+              <button type="button" className="ki-top-btn" onClick={() => setHelp(true)}>
+                Kürzel
+              </button>
+              {server ? (
                 <a className="ki-top-link" href={`${import.meta.env.BASE_URL}konto`}>
                   Konto
                 </a>
@@ -331,42 +702,123 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, sta
                 {theme === 'dark' ? 'Hell' : 'Dunkel'}
               </button>
             </div>
+            <div className="ki-pop" id="ki-pop-runs" hidden={pop !== 'runs'}>
+              <Runs runs={runs} busy={runsBusy} onRefresh={refreshRuns} />
+            </div>
+            <div className="ki-pop" id="ki-pop-publish" hidden={pop !== 'publish'} aria-labelledby="ki-pub-h">
+              <h2 id="ki-pub-h" className="ki-pop-h">
+                Auf der Website
+              </h2>
+              <p className="ki-text">
+                Gespeicherte Freigaben, Ablehnungen und Bearbeitungen prüft der Workflow «Inhalte» und übernimmt sie nach main. Auf der Website erscheinen sie erst mit dem
+                nächsten Datenlauf oder mit «Jetzt veröffentlichen».
+              </p>
+              {pop === 'publish' && (
+                <RunButton
+                  kind="publish"
+                  label="Jetzt veröffentlichen"
+                  what="Startet den Datenlauf: Er rechnet den Export mit allen Textänderungen auf main neu, prüft ihn und lädt die Website hoch, wenn der Prüfbericht grün ist. Danach sind die Texte online."
+                  req={{ type: 'veroeffentlichen' }}
+                  session={session}
+                  lock={lock}
+                  onDone={refreshRuns}
+                  bare
+                  onCancel={() => {
+                    setPop(null)
+                    focusLater('ki-pop-btn-publish')
+                  }}
+                />
+              )}
+            </div>
           </div>
-          <h1 className="ki-h1">KI-Texte</h1>
-          <p className="ki-sub">
-            {data
-              ? `Texte auf main${data.commit ? ` (${data.commit})` : ''}, Stand ${when(data.generatedAt)}${data.configVersion ? ` · Texte-Regeln ${data.configVersion}` : ''}`
-              : 'Kurztexte, Zusammenfassungen und einfache Sprache pro Geschäft'}
-          </p>
-          {data && (
-            <>
+          <div className="ki-titlerow">
+            <div>
+              <h1 className="ki-h1">KI-Texte</h1>
+              <p className="ki-sub">
+                {data
+                  ? `Texte auf main${data.commit ? ` (${data.commit})` : ''}, Stand ${when(data.generatedAt)}${data.configVersion ? ` · Texte-Regeln ${data.configVersion}` : ''}`
+                  : 'Kurztexte, Zusammenfassungen und einfache Sprache pro Geschäft'}
+              </p>
+            </div>
+            {data && (
               <div className="ki-seg" role="group" aria-label="Session">
                 {scopes.map((o) => (
                   <button key={o.value} type="button" aria-pressed={session0 === o.value} title={o.name} onClick={() => update({ session: o.value, sub: '' })}>
                     {o.label}
+                    {o.name ? <span className="ki-seg-sub"> · {o.name}</span> : null}
                   </button>
                 ))}
               </div>
-              <div className="ki-tiles" role="group" aria-label="Nach Stand filtern">
-                <button type="button" className="ki-tile" aria-pressed={!f.group} onClick={() => update({ group: '' })}>
-                  <b>{inScope.length}</b>
-                  <span>Geschäfte mit Abstimmung{session0 !== 'alle' && data.sessions[session0] ? ` in der ${data.sessions[session0]}` : ''}</span>
-                </button>
-                {GROUPS.filter((g) => g.always || c[g.key]).map((g) => (
-                  <button key={g.key} type="button" className="ki-tile" aria-pressed={f.group === g.key} onClick={() => update({ group: f.group === g.key ? '' : g.key })}>
-                    <b>{c[g.key]}</b>
-                    <span>{g.label}</span>
+            )}
+          </div>
+          {data && (
+            <div className="ki-overview">
+              <Bar counts={c} total={inScope.length} />
+              <div className="ki-filters" role="group" aria-label="Filter">
+                <div className="ki-pills">
+                  <button type="button" aria-pressed={!f.group} onClick={() => update({ group: '' })}>
+                    <b>{inScope.length}</b> Alle<span className="ki-sr"> Geschäfte mit Abstimmung{session0 !== 'alle' && data.sessions[session0] ? ` in der ${data.sessions[session0]}` : ''}</span>
                   </button>
-                ))}
+                  {GROUPS.filter((g) => g.always || c[g.key]).map((g) => (
+                    <button key={g.key} type="button" aria-pressed={f.group === g.key} onClick={() => update({ group: f.group === g.key ? '' : g.key })}>
+                      <i className={`ki-sw ki-c-${g.key}`} aria-hidden="true" />
+                      <b>{c[g.key]}</b> {g.label}
+                    </button>
+                  ))}
+                  <button type="button" aria-pressed={f.group === 'entwurf'} onClick={() => update({ group: f.group === 'entwurf' ? '' : 'entwurf' })}>
+                    <i className="ki-sw ki-c-entwurf" aria-hidden="true" />
+                    <b>{inDraftCount}</b> Im Entwurf
+                  </button>
+                </div>
+                <div className="ki-ov-sel">
+                  {session0 === 'alle' && (
+                    <label className="ki-field">
+                      <span className="ki-sr">Session</span>
+                      <select value={filter.sub} onChange={(e) => update({ sub: e.target.value })}>
+                        <option value="">Alle Sessionen</option>
+                        {sessions.map((s) => (
+                          <option key={s} value={s}>
+                            {data.sessions[s]}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                  <label className="ki-field">
+                    <span className="ki-sr">Grund</span>
+                    <select value={f.why} onChange={(e) => update({ why: e.target.value })}>
+                      <option value="">Jeder Grund</option>
+                      {why.map(([w, n]) => (
+                        <option key={w} value={w}>
+                          {w} ({n})
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
               </div>
-              <Progress counts={c} total={inScope.length} />
-            </>
+            </div>
           )}
         </div>
       </header>
 
-      <main className="ki-main">
-        <div className="ki-wrap">
+      <div className={`ki-wrap ki-work${cur ? ' is-detail' : ' is-list'}`} ref={workRef}>
+        {data && (
+          <Rail
+            list={list}
+            shown={shown}
+            onMore={() => setShown(shown + PAGE)}
+            all={session0 === 'alle'}
+            data={data}
+            cur={cur}
+            draft={draft}
+            submitted={submitted}
+            q={filter.q}
+            onQuery={(q) => update({ q })}
+            onOpen={(b) => open(b, narrow)}
+          />
+        )}
+        <main className="ki-biz" id="ki-biz" tabIndex={-1}>
           {!data && !loadError && (
             <p className="ki-empty" aria-busy="true">
               KI-Texte werden geladen …
@@ -380,102 +832,31 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, sta
               <p>Die Daten entstehen bei jedem Website-Lauf. Lokal: Datei mit KI_TEXTE angeben (docs/inhalte.md).</p>
             </div>
           )}
+          {data && !cur && !narrow && <p className="ki-empty">Kein Geschäft passt zu diesem Filter.</p>}
+          {data && cur && <Biz key={cur.id} b={cur} ctl={ctl} prev={prev} next={next} narrow={narrow} submittedAt={submitted[String(cur.id)] ?? null} />}
+        </main>
+      </div>
 
-          <div className="ki-cards" inert={overlay}>
-            <section className="ki-card" aria-labelledby="ki-pub-h">
-              <h2 id="ki-pub-h" className="ki-card-h">
-                Auf der Website
-              </h2>
-              <p className="ki-text">
-                Gespeicherte Freigaben, Ablehnungen und Bearbeitungen prüft der Workflow «Inhalte» und übernimmt sie nach main. Auf der Website erscheinen sie erst mit dem
-                nächsten Datenlauf oder mit «Jetzt veröffentlichen».
-              </p>
-              <RunButton
-                kind="publish"
-                label="Jetzt veröffentlichen"
-                what="Startet den Datenlauf: Er rechnet den Export mit allen Textänderungen auf main neu, prüft ihn und lädt die Website hoch, wenn der Prüfbericht grün ist. Danach sind die Texte online."
-                req={{ type: 'veroeffentlichen' }}
-                session={session}
-                lock={lock}
-                onDone={refreshRuns}
-              />
-            </section>
-            <Runs runs={runs} busy={runsBusy} onRefresh={refreshRuns} />
+      <div className="ki-toast-live" role="status" aria-live="polite" aria-atomic="true">
+        {toast && (
+          <div
+            className="ki-toast"
+            key={toast.n}
+            onPointerEnter={() => setToastHeld(true)}
+            onPointerLeave={() => setToastHeld(false)}
+            onFocus={() => setToastHeld(true)}
+            onBlur={() => setToastHeld(false)}
+          >
+            <span>{toast.text}</span>
+            {toast.undo && undo.length > 0 && (
+              <button type="button" className="ki-btn ki-small" onClick={undoLast}>
+                <Icon name="undo" />
+                Rückgängig
+              </button>
+            )}
           </div>
-
-          {data && (
-            <>
-              <div className="ki-tools" inert={overlay}>
-                <label className="ki-field ki-search">
-                  <span className="ki-sr">Suchen</span>
-                  <input type="search" placeholder="Nummer oder Titel suchen" value={filter.q} onChange={(e) => update({ q: e.target.value })} />
-                </label>
-                {session0 === 'alle' && (
-                  <label className="ki-field">
-                    <span className="ki-sr">Session</span>
-                    <select value={filter.sub} onChange={(e) => update({ sub: e.target.value })}>
-                      <option value="">Alle Sessionen</option>
-                      {sessions.map((s) => (
-                        <option key={s} value={s}>
-                          {data.sessions[s]}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                )}
-                <label className="ki-field">
-                  <span className="ki-sr">Grund</span>
-                  <select value={f.why} onChange={(e) => update({ why: e.target.value })}>
-                    <option value="">Jeder Grund</option>
-                    {why.map(([w, n]) => (
-                      <option key={w} value={w}>
-                        {w} ({n})
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <span className="ki-count" aria-live="polite">
-                  {plural(list.length, 'Geschäft', 'Geschäfte')}
-                </span>
-              </div>
-
-              <div className={`ki-grid${cur ? ' is-open' : ''}`}>
-                <div className="ki-listcol" inert={overlay}>
-                  <Table list={list.slice(0, shown)} all={session0 === 'alle'} data={data} curId={curId} draft={draft} onOpen={open} compact={!!cur} />
-                  {list.length === 0 && <p className="ki-empty">Kein Geschäft passt zu diesem Filter.</p>}
-                  {list.length > shown && (
-                    <button type="button" className="ki-btn ki-more" onClick={() => setShown(shown + PAGE)}>
-                      Weitere zeigen ({list.length - shown})
-                    </button>
-                  )}
-                </div>
-                {cur && (
-                  <Detail
-                    key={cur.id}
-                    b={cur}
-                    data={data}
-                    kind={kind}
-                    lang={lang}
-                    setKind={setKind}
-                    setLang={setLang}
-                    draft={draft}
-                    setDraft={setDraft}
-                    picks={picks}
-                    onPick={(k, sel) => onPick(cur, k, sel)}
-                    submittedAt={submitted[String(cur.id)] ?? null}
-                    session={session}
-                    lock={lock}
-                    dialog={narrow}
-                    titleRef={titleRef}
-                    onClose={() => open(null)}
-                    onRun={refreshRuns}
-                  />
-                )}
-              </div>
-            </>
-          )}
-        </div>
-      </main>
+        )}
+      </div>
 
       <DraftBar
         size={size}
@@ -484,108 +865,256 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, sta
         open={showDraft}
         setOpen={setShowDraft}
         status={status}
-        server={session?.mode === 'server'}
+        server={server}
+        labels={labels}
+        undo={undo}
+        onUndo={undoLast}
         onDiscard={() => {
-          setDraft(() => ({}))
-          setStatus(null)
+          if (change('Entwurf verworfen', () => ({}))) setShowDraft(false)
         }}
-        labels={data?.labels ?? {}}
-        onRemove={(b, what) => setDraft((d) => (what.type === 'action' ? clearAction(d, b, what.kind) : clearEdit(d, b, what)))}
-        onOpen={(b, k) => {
+        onRemove={(b, what) => {
+          if (what.type === 'whole') change(`${b.number ?? b.id}: ganze Ablehnung zurückgenommen`, (d) => undoWhole(d, b, String(b.id) in wholeBefore ? wholeBefore[String(b.id)] : undefined))
+          else if (what.type === 'action') change(`${b.number ?? b.id} · ${KIND_LABEL[what.kind]} aus dem Entwurf genommen`, (d) => clearAction(d, b, what.kind))
+          else change(`${b.number ?? b.id} · ${KIND_LABEL[what.kind]} ${what.lang}, Satz ${what.sentence}: Bearbeitung entfernt`, (d) => clearEdit(d, b, what))
+        }}
+        onOpen={(b, kind, target) => {
           setConfirmSave(false)
-          open(b, k)
+          open(b)
+          if (kind) requestAnimationFrame(() => (target ? document.getElementById(target)?.focus() : jump(kind)))
         }}
         onSave={onSave}
+        saveWait={saveWait}
         loose={confirmSave ? loose : []}
         onKeep={() => setConfirmSave(false)}
+        progress={
+          sent ? (
+            <Progress
+              sent={sent}
+              adopt={adopt}
+              runsError={!!runs?.errors?.length}
+              now={now}
+              started={started}
+              reloading={reloading}
+              onReload={reloadData}
+              onHide={() => setSent(() => null)}
+              publish={
+                <RunButton
+                  kind="publish"
+                  label="Jetzt veröffentlichen"
+                  what="Startet den Datenlauf: Er rechnet den Export mit allen Textänderungen auf main neu, prüft ihn und lädt die Website hoch, wenn der Prüfbericht grün ist. Danach sind die Texte online."
+                  req={{ type: 'veroeffentlichen' }}
+                  session={session}
+                  lock={lock}
+                  onDone={refreshRuns}
+                  small
+                />
+              }
+            />
+          ) : null
+        }
       />
+
+      {data && cur && (
+        <WholeDialog
+          b={cur}
+          open={askWhole}
+          draft={draft}
+          onClose={() => {
+            setAskWhole(false)
+            focusLater('ki-whole-btn', 'ki-whole-btn-m')
+          }}
+          onConfirm={() => confirmWhole(cur)}
+        />
+      )}
+      <HelpDialog open={help} onClose={() => setHelp(false)} shortcuts={shortcuts} setShortcuts={setShortcuts} />
     </div>
   )
+}
+
+function without<T>(x: Record<string, T>, key: string): Record<string, T> {
+  const out = { ...x }
+  delete out[key]
+  return out
+}
+
+interface LooseItem {
+  key: string
+  b: Business
+  kind: Kind
+  text: string
+  target: string
+}
+
+// Bedienung des Geschäfts: Daten, Entwurf und alle Aktionen (KiTexte hält den Zustand)
+interface Ctl {
+  data: KiData
+  draft: Draft
+  labels: Record<string, string>
+  editing: Record<string, OpenEdit>
+  overOpen: string | null
+  showFacts: Record<string, boolean>
+  lock: RunLock
+  session: Session | null
+  titleRef: RefObject<HTMLHeadingElement | null>
+  onRun: () => void
+  setLang: (b: Business, k: Kind, l: Lang, on: boolean) => void
+  askOverride: (b: Business, k: Kind, l: Lang) => void
+  cancelOverride: (b: Business, k: Kind, l: Lang) => void
+  confirmOverride: (b: Business, k: Kind, l: Lang, checks: string[]) => void
+  approveAll: (b: Business, k: Kind) => void
+  reject: (b: Business, k: Kind) => void
+  reset: (b: Business, k: Kind) => void
+  clearKind: (b: Business, k: Kind) => void
+  editOverride: (b: Business, k: Kind, l: Lang, checks: string[], on: boolean, name: boolean) => void
+  startEdit: (b: Business, k: Kind, l: Lang, s: ShownSentence) => void
+  changeEdit: (e: OpenEdit) => void
+  cancelEdit: (e: OpenEdit) => void
+  commitEdit: (b: Business, e: OpenEdit) => void
+  deleteSentence: (b: Business, e: OpenEdit) => void
+  clearEdit: (b: Business, k: Kind, l: Lang, n: number) => void
+  toggleFacts: (b: Business, k: Kind) => void
+  askWhole: () => void
+  undoWhole: (b: Business) => void
+  resetWhole: (b: Business) => void
+  jump: (k: Kind) => void
+  go: (d: number) => void
+  open: (b: Business | null, focus?: boolean) => void
+  back: () => void
 }
 
 // --- Kopf: Stand der Freigabe ---------------------------------------------------------------------
 
-function Progress({ counts: c, total }: { counts: Record<string, number>; total: number }) {
+function Bar({ counts: c, total }: { counts: Record<string, number>; total: number }) {
   const groups = GROUPS.filter((g) => g.always || c[g.key])
   const label = `Stand der Freigabe: ${groups.map((g) => `${g.label} ${c[g.key]} (${percent(c[g.key], total)} Prozent)`).join(', ')}`
   return (
-    <div className="ki-prog">
-      <h2 className="ki-prog-h">Stand der Freigabe</h2>
+    <div className="ki-ov-bar">
+      <span className="ki-ov-h" aria-hidden="true">
+        Stand der Freigabe
+      </span>
       <div className="ki-bar" role="img" aria-label={label}>
-        {GROUPS.map((g) => (c[g.key] ? <i key={g.key} className={`ki-c-${g.key}`} style={{ flexGrow: c[g.key] }} /> : null))}
+        {GROUPS.map((g) =>
+          c[g.key] ? <i key={g.key} className={`ki-c-${g.key}`} style={{ flexGrow: c[g.key] }} title={`${g.label}: ${c[g.key]} (${percent(c[g.key], total)} %)`} /> : null,
+        )}
       </div>
-      <ul className="ki-legend">
-        {groups.map((g) => (
-          <li key={g.key}>
-            <i className={`ki-c-${g.key}`} aria-hidden="true" />
-            {g.label} <b>{c[g.key]}</b> <small>{percent(c[g.key], total)}&#8239;%</small>
-          </li>
-        ))}
-      </ul>
     </div>
   )
 }
 
-// --- Tabelle (am Handy Karten, darum ausdrückliche Rollen) ---------------------------------------
+// --- Liste als Leiste ---------------------------------------------------------------------------
 
-function Pill({ state }: { state: KindState }) {
-  return <span className={`ki-pill ki-s-${state}`}>{STATE_LABEL[state] ?? state}</span>
+function Marks({ b, draft }: { b: Business; draft: Draft }) {
+  if (b.state === 'ohne' || b.state === 'offen') return <Pill state={b.kinds.teaser.state} />
+  return (
+    <span className="ki-marks">
+      {KINDS.map((k) => {
+        const mode = kindMode(draft, b, k)
+        const st = mode === 'approve' ? 'hand' : mode === 'reject' ? 'abgelehnt' : mode === 'reset' ? 'reset' : b.kinds[k].state
+        const text = mode ? `im Entwurf ${kindDraftText(draft, b, k, {}) ?? ''}` : STATE_LABEL[b.kinds[k].state]
+        return (
+          <span key={k} className={`ki-mk ki-s-${st}${mode ? ' is-draft' : ''}`}>
+            <span aria-hidden="true">{KIND_SHORT[k]}</span>
+            <Icon name={GLYPH[st] ?? 'dash'} />
+            <span className="ki-sr">
+              {KIND_LABEL[k]}: {text}.
+            </span>
+          </span>
+        )
+      })}
+    </span>
+  )
 }
 
-function Table({ list, all, data, curId, draft, onOpen, compact }: { list: Business[]; all: boolean; data: KiData; curId: number | null; draft: Draft; onOpen: (b: Business) => void; compact: boolean }) {
-  if (!list.length) return null
+function Rail({
+  list,
+  shown,
+  onMore,
+  all,
+  data,
+  cur,
+  draft,
+  submitted,
+  q,
+  onQuery,
+  onOpen,
+}: {
+  list: Business[]
+  shown: number
+  onMore: () => void
+  all: boolean
+  data: KiData
+  cur: Business | null
+  draft: Draft
+  submitted: Record<string, string>
+  q: string
+  onQuery: (q: string) => void
+  onOpen: (b: Business) => void
+}) {
+  // ↑/↓ zwischen den Geschäften der Leiste
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+    const items = [...document.querySelectorAll<HTMLButtonElement>('.ki-ri')]
+    const at = items.indexOf(e.target as HTMLButtonElement)
+    if (at < 0) return
+    e.preventDefault()
+    items[Math.max(0, Math.min(items.length - 1, at + (e.key === 'ArrowDown' ? 1 : -1)))]?.focus()
+  }
   return (
-    <div className="ki-list">
-      <table className={`ki-table${compact ? ' is-compact' : ''}`} role="table">
-        <thead role="rowgroup">
-          <tr role="row">
-            <th role="columnheader" scope="col">
-              Geschäft
-            </th>
-            {KINDS.map((k) => (
-              <th key={k} role="columnheader" scope="col">
-                {KIND_LABEL[k]}
-              </th>
-            ))}
-            <th role="columnheader" scope="col">
-              Grund
-            </th>
-          </tr>
-        </thead>
-        <tbody role="rowgroup">
-          {list.map((b) => {
-            const pending = draft[String(b.id)]
-            const merged = b.state === 'ohne' || b.state === 'offen'
+    <nav className="ki-rail" aria-label="Geschäfte">
+      <div className="ki-rail-h">
+        <p className="ki-rail-count" aria-live="polite">
+          <b>{list.length}</b> {list.length === 1 ? 'Geschäft' : 'Geschäfte'} · was zu tun ist zuerst
+        </p>
+        <label className="ki-sr" htmlFor="ki-q">
+          Nummer oder Titel suchen
+        </label>
+        <input id="ki-q" className="ki-search" type="search" placeholder="Nummer oder Titel suchen" value={q} onChange={(e) => onQuery(e.target.value)} />
+      </div>
+      {list.length > 0 ? (
+        <ul className="ki-rlist" onKeyDown={onKey}>
+          {list.slice(0, shown).map((b) => {
+            const id = String(b.id)
+            const n = (draft[id]?.actions.length ?? 0) + (draft[id]?.edits.length ?? 0)
+            const tag = submitted[id] ? (
+              <span className="ki-tag">übermittelt</span>
+            ) : wholeInDraft(draft, b) ? (
+              <span className="ki-tag is-draft is-reject">ganz abgelehnt</span>
+            ) : n ? (
+              <span className="ki-tag is-draft">Entwurf {n}</span>
+            ) : null
             return (
-              <tr key={b.id} role="row" aria-current={curId === b.id ? 'true' : undefined} onClick={(e) => !(e.target as HTMLElement).closest('a,button') && onOpen(b)}>
-                <td role="cell" data-l="Geschäft">
-                  <button type="button" id={`ki-row-${b.id}`} className="ki-open" onClick={() => onOpen(b)}>
-                    <span className="ki-num">{b.number ?? b.id}</span>
-                    <span className="ki-ttl">{b.title}</span>
-                  </button>
-                  {all && <span className="ki-ttl">{[...b.sessions].sort((x, y) => y - x).map((s) => data.sessions[String(s)] ?? s).join(', ')}</span>}
-                  {pending && <span className="ki-mark">im Entwurf</span>}
-                </td>
-                {merged ? (
-                  <td role="cell" data-l="Texte" colSpan={3}>
-                    <Pill state={b.kinds.teaser.state} />
-                  </td>
-                ) : (
-                  KINDS.map((k) => (
-                    <td key={k} role="cell" data-l={KIND_LABEL[k]}>
-                      <Pill state={b.kinds[k].state} />
-                    </td>
-                  ))
-                )}
-                <td role="cell" data-l="Grund" className="ki-why">
-                  {reasonLine(b)}
-                </td>
-              </tr>
+              <li key={b.id}>
+                <button type="button" id={`ki-row-${b.id}`} className="ki-ri" aria-current={cur?.id === b.id ? 'true' : undefined} onClick={() => onOpen(b)}>
+                  <span className="ki-ri-top">
+                    <span className="ki-ri-num">{b.number ?? b.id}</span>
+                    {tag}
+                  </span>
+                  <span className="ki-ri-ttl" title={b.title ?? undefined}>
+                    {b.title}
+                  </span>
+                  {all && (
+                    <span className="ki-ri-sess">
+                      {[...b.sessions]
+                        .sort((x, y) => y - x)
+                        .map((s) => data.sessions[String(s)] ?? s)
+                        .join(', ')}
+                    </span>
+                  )}
+                  <Marks b={b} draft={draft} />
+                </button>
+              </li>
             )
           })}
-        </tbody>
-      </table>
-    </div>
+        </ul>
+      ) : (
+        <p className="ki-empty">Kein Geschäft passt zu diesem Filter.</p>
+      )}
+      {list.length > shown && (
+        <button type="button" className="ki-btn ki-more" onClick={onMore}>
+          Weitere zeigen ({list.length - shown})
+        </button>
+      )}
+    </nav>
   )
 }
 
@@ -601,6 +1130,9 @@ function RunButton({
   lock,
   onDone,
   primary,
+  small,
+  bare,
+  onCancel,
 }: {
   kind: RunKind
   label: string
@@ -611,6 +1143,10 @@ function RunButton({
   lock: RunLock
   onDone: () => void
   primary?: boolean
+  small?: boolean
+  // ohne eigenen Knopf (im Popover «Jetzt veröffentlichen» des Kopfs): gleich die Bestätigung
+  bare?: boolean
+  onCancel?: () => void
 }) {
   const [open, setOpen] = useState(false)
   const [st, setSt] = useState<Status>(null)
@@ -621,6 +1157,7 @@ function RunButton({
   const since = lock.started[key] ?? null
   const done = since ? runFinished(lock.runs, runLabel(req), since) : false
   const locked = !!since && !done
+  const shown = bare ? !locked : open && !locked
   const start = async () => {
     setSt({ kind: 'busy', text: 'Wird gestartet …' })
     try {
@@ -634,26 +1171,28 @@ function RunButton({
     }
   }
   return (
-    <div className="ki-run">
-      <button
-        type="button"
-        className={`ki-btn${primary ? ' ki-primary' : ''}`}
-        aria-expanded={open}
-        aria-controls={id}
-        disabled={locked}
-        aria-describedby={since ? `${id}-lock` : undefined}
-        onClick={() => (setOpen(!open), setSt(null))}
-      >
-        {label}
-      </button>
+    <div className={`ki-run${small ? ' is-small' : ''}`}>
+      {!bare && (
+        <button
+          type="button"
+          className={`ki-btn${primary ? ' ki-primary' : ''}${small ? ' ki-small' : ''}`}
+          aria-expanded={open}
+          aria-controls={id}
+          disabled={locked}
+          aria-describedby={since ? `${id}-lock` : undefined}
+          onClick={() => (setOpen(!open), setSt(null))}
+        >
+          {label}
+        </button>
+      )}
       {since && (
         <p className="ki-small" id={`${id}-lock`}>
           {locked
             ? `Gestartet um ${stamp.format(new Date(since))}. Gesperrt, bis der Lauf unter «Letzte Läufe» fertig ist (dort «Aktualisieren») oder die Seite neu geladen wird, damit kein zweiter ${kind === 'publish' ? '' : 'bezahlter '}Lauf entsteht.`
-            : `Der Lauf vom ${stamp.format(new Date(since))} ist fertig (Ergebnis unter «Letzte Läufe»). Den neuen Stand zeigt das Dashboard nach dem Website-Lauf; dann die Seite neu laden.`}
+            : `Der Lauf vom ${stamp.format(new Date(since))} ist fertig (Ergebnis unter «Letzte Läufe»). Den neuen Stand zeigt das Dashboard nach dem Website-Lauf; dann «Neuen Stand laden» oder die Seite neu laden.`}
         </p>
       )}
-      <div id={id} className="ki-confirm" hidden={!open || locked}>
+      <div id={id} className="ki-confirm" hidden={!shown}>
         <p>{what}</p>
         {warn && (
           <p className="ki-warn">
@@ -667,7 +1206,7 @@ function RunButton({
           <button type="button" className="ki-btn ki-primary" disabled={st?.kind === 'busy'} onClick={start}>
             Lauf starten
           </button>
-          <button type="button" className="ki-btn" onClick={() => setOpen(false)}>
+          <button type="button" className="ki-btn" onClick={() => (bare ? onCancel?.() : setOpen(false))}>
             Abbrechen
           </button>
         </div>
@@ -683,9 +1222,9 @@ const RUN_STATE: Record<string, string> = { wartet: 'offen', läuft: 'offen', er
 
 function Runs({ runs, busy, onRefresh }: { runs: RunsResponse | null; busy: boolean; onRefresh: () => void }) {
   return (
-    <section className="ki-card" aria-labelledby="ki-runs-h" aria-busy={busy || undefined}>
+    <section aria-labelledby="ki-runs-h" aria-busy={busy || undefined}>
       <div className="ki-card-top">
-        <h2 id="ki-runs-h" className="ki-card-h">
+        <h2 id="ki-runs-h" className="ki-pop-h">
           Letzte Läufe
         </h2>
         <button type="button" className="ki-btn ki-small" onClick={onRefresh} disabled={busy}>
@@ -718,144 +1257,207 @@ function Runs({ runs, busy, onRefresh }: { runs: RunsResponse | null; busy: bool
   )
 }
 
-// --- Detail -----------------------------------------------------------------------------------------
-
-const TEASER_REJECT = 'Ohne Kurztext erscheint nichts von diesem Geschäft auf der Website, auch nicht Zusammenfassung und einfache Sprache.'
-const ruleList = (checks: readonly string[], labels: Record<string, string>) => checks.map((c) => `«${labels[c] || c}»`).join(' und ')
-const EXPLAIN = {
-  approve: (k: string, labels: Record<string, string>) =>
-    `«${k}» gilt in den gewählten Sprachen als von Hand geprüft und erscheint trotz KI-Befund oder weicher Regel. Eine Sprache mit harter Regel lässt sich erst freigeben, wenn «harte Regel übersteuern» gesetzt ist; die genannten Regeln gelten dort dann als von Hand geprüft. ${ruleList(NO_OVERRIDE, labels)} lassen sich nie übersteuern. Ändert sich der Text später, verfallen Freigabe und Übersteuern für diese Sprache.`,
-  reject: (kind: Kind) => `«${KIND_LABEL[kind]}» erscheint nie, und kein Modell schreibt die Textart später neu.${kind === 'teaser' ? ` ${TEASER_REJECT}` : ''}`,
-  reset: (k: string) => `Die Freigabe oder Ablehnung von Hand für «${k}» fällt weg; es gilt wieder die automatische Prüfung.`,
-  edit: 'Die Bearbeitung zählt als Prüfung: Die Textart gilt danach in dieser Sprache als von Hand freigegeben. Nach dem Speichern prüft der Workflow die Regeln neu; harte Befunde sperren weiter. Ein neuer harter Befund aus der Bearbeitung erscheint nach dem nächsten Website-Lauf; dann lässt er sich mit «harte Regel übersteuern» freigeben.',
-  editName:
-    'Ausnahme Namensregel: Erkennt sie in der Bearbeitung einen neuen Namen eines Ratsmitglieds, übernimmt der Workflow den ganzen Entwurf nicht, damit kein Name ins öffentliche Repo kommt. Irrt die Regel, gleich hier unter «… freigeben» bei dieser Sprache «Namensregel übersteuern» setzen. Ein voller Name lässt sich nie übersteuern.',
-  // Sprache mit vollem Namen (kinds[K].fullName): kein «Namensregel übersteuern»
-  editFullName:
-    'In dieser Textart und Sprache nennt ein Satz oder Beleg ein Ratsmitglied mit vollem Namen (Vor- und Nachname); das lässt sich nie übersteuern. Jeden Satz mit dem Namen ohne ihn schreiben und nur Belege ohne Namen wählen, sonst bleibt die Sprache gesperrt. Nennt die Bearbeitung einen neuen Namen, übernimmt der Workflow den ganzen Entwurf nicht.',
-}
+// --- Geschäft -----------------------------------------------------------------------------------
 
 // Harter Befund: «hart» und sperrend; in dieser Textart und Sprache von Hand übersteuert:
-// «übersteuert», sperrt dort nicht (overriddenIn, pro Textart gerechnet)
-function Chip({ f, over, labels }: { f: Finding; over: boolean; labels: Record<string, string> }) {
-  const hard = f.level === 'fail' && f.hard && !over
+// «übersteuert», sperrt dort nicht (overriddenIn, pro Textart gerechnet); im Entwurf übersteuert:
+// «übersteuert · Entwurf» (Linie statt Füllung)
+function Chip({ f, over, draftOver, labels, lang }: { f: Finding; over: boolean; draftOver?: boolean; labels: Record<string, string>; lang?: boolean }) {
+  const hard = f.level === 'fail' && f.hard && !over && !draftOver
+  const cls = draftOver ? 'is-over-draft' : `${f.level === 'fail' && !over ? 'is-fail' : 'is-warn'}${hard ? ' is-hard' : ''}${over ? ' is-overridden' : ''}`
   return (
-    <li className={`ki-chip is-${f.level === 'fail' && !over ? 'fail' : 'warn'}${hard ? ' is-hard' : ''}${over ? ' is-overridden' : ''}`}>
+    <li className={`ki-chip ${cls}`}>
       {hard && <span className="ki-hard">hart</span>}
       {over && <span className="ki-over">{labels.overridden || 'übersteuert'}</span>}
+      {draftOver && <span className="ki-over">übersteuert · Entwurf</span>}
       <span className="ki-chip-name">{findingLabel(f, labels)}</span>
       {f.detail ? <span className="ki-chip-detail"> {f.detail}</span> : null}
       {f.source === 'ki' ? <span className="ki-chip-src"> · KI-Prüfung</span> : null}
-      {f.lang && f.sentence == null ? <span className="ki-chip-src"> · {f.lang}</span> : null}
+      {lang && f.lang ? <span className="ki-chip-src"> · {f.lang}</span> : null}
     </li>
   )
 }
 
-interface DetailProps {
-  b: Business
-  data: KiData
-  kind: Kind
-  lang: Lang
-  setKind: (k: Kind) => void
-  setLang: (l: Lang) => void
-  draft: Draft
-  setDraft: (fn: (d: Draft) => Draft) => void
-  picks: Picks
-  onPick: (k: Kind, sel: ApproveSelection | null) => void
-  submittedAt: string | null
-  session: Session | null
-  lock: RunLock
-  dialog: boolean
-  titleRef: RefObject<HTMLHeadingElement | null>
-  onClose: () => void
-  onRun: () => void
-}
-
-function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, picks, onPick, submittedAt, session, lock, dialog, titleRef, onClose, onRun }: DetailProps) {
-  const k = b.kinds[kind]
-  const label = KIND_LABEL[kind]
+function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ctl; prev: Business | null; next: Business | null; narrow: boolean; submittedAt: string | null }) {
+  const { data, draft, lock } = ctl
   const sessions = [...b.sessions].sort((x, y) => y - x).map((s) => data.sessions[String(s)] ?? String(s))
   // KI-Lauf für dieses Geschäft gestartet: Ändert er die Datei, lehnte der Workflow einen Entwurf
   // auf dem alten Stand ab; darum bis zum Neuladen nichts freigeben oder bearbeiten
   const runAt = lock.started[runKey(runRequest(b, 'write'))] ?? null
   const acting = canAct(b) && !submittedAt && !runAt
-  const inDraft = !!draft[String(b.id)]
-  const rk = intervention(b, kind)
-  const hand = handLangs(b, kind)
-  const stale = rk?.status === 'approved' ? (rk.languages ?? []).filter((l) => !hand.includes(l)) : []
-  const on = rk?.date ? ` am ${when(rk.date)}` : ''
-  let handNote = ''
-  if (rk?.status === 'rejected') handNote = ` · von Hand abgelehnt${on}`
-  else if (rk?.status === 'approved') {
-    handNote = hand.length ? ` · von Hand freigegeben${on} (${langList(hand)})` : ` · Freigabe von Hand${on}`
-    if (stale.length) {
-      const named = stale.every((l) => fullNameIn(b, kind, l))
-      handNote += ` · ohne Wirkung in ${langList(stale)} (${named ? 'voller Name' : 'Text seither geändert oder harte Regel'})`
-    }
-  }
-  const kept = overrideText(k.overridden, data.labels)
-  if (kept) handNote += ` · harte Regel übersteuert: ${kept}`
-  const rw = rewriteOption(b, kind, data.labels)
-  const regenKind = canRegenerateKind(b, kind)
-  const pendingAction = draftAction(draft, b, kind)
-  const whole = wholeFindings(b, kind, lang)
-  const sents = shownSentences(draft, b, kind, lang)
-  const prev = b.previous?.[kind]
-  const labels = data.labels
-  // Bearbeiteter Satz; gilt nur für die gewählte Textart und Sprache
-  const [editingAt, setEditingAt] = useState<{ kind: Kind; lang: Lang; n: number } | null>(null)
-  const editing = editingAt && editingAt.kind === kind && editingAt.lang === lang ? editingAt.n : null
-  const setEditing = (n: number | null) => setEditingAt(n == null ? null : { kind, lang, n })
+  const inDraft = String(b.id) in draft
+  const whole = wholeInDraft(draft, b)
+  const fileRejected = kindsRejected(b)
+  const collapsed = whole || (fileRejected && !inDraft)
+  const bizFindings = b.findings.filter((f) => f.kind == null && f.level === 'fail')
+  const opts0 = approveOptions(draft, b, 'teaser', data.labels, data.hard)
+  const blocked = blockedHint(opts0, data.labels)
+  const headRef = useRef<HTMLDivElement>(null)
+  // Höhe des klebenden Geschäftskopfs als --ki-bh: Kartenköpfe kleben darunter, scroll-padding
+  useEffect(() => {
+    const el = headRef.current
+    if (!el) return
+    const root = document.documentElement
+    const set = () => root.style.setProperty('--ki-bh', `${Math.ceil(el.getBoundingClientRect().height)}px`)
+    set()
+    const ro = new ResizeObserver(set)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const wholeBtn = (id: string) =>
+    acting && !whole ? (
+      fileRejected ? (
+        <button type="button" id={id} className="ki-btn ki-whole" onClick={() => ctl.resetWhole(b)}>
+          <Icon name="undo" />
+          Ablehnung aufheben
+        </button>
+      ) : (
+        <button type="button" id={id} className="ki-btn ki-danger ki-whole" onClick={ctl.askWhole}>
+          <Icon name="cross" />
+          Ganzes Geschäft ablehnen
+        </button>
+      )
+    ) : null
+  const regen = canRegenerate(b) || KINDS.some((k) => canRegenerateKind(b, k))
+  const textual = b.state !== 'offen' && b.state !== 'ohne'
 
   return (
-    <section
-      id="ki-detail"
-      className="ki-detail"
-      aria-labelledby="ki-detail-h"
-      role={dialog ? 'dialog' : undefined}
-    >
-      <div className="ki-detail-top">
-        <h2 id="ki-detail-h" className="ki-detail-h" tabIndex={-1} ref={titleRef}>
-          {b.number ?? b.id}
-        </h2>
-        <button type="button" className="ki-close" aria-label="Geschäft schliessen" onClick={onClose}>
-          ×
-        </button>
-      </div>
-      <p className="ki-detail-title">{b.title}</p>
-      <p className="ki-links">
-        {b.url && (
-          <a href={b.url} rel="noopener noreferrer" target="_blank">
-            parlament.ch<span className="ki-sr"> (neues Fenster)</span>
-          </a>
+    <article className="ki-bizin" aria-labelledby="ki-biz-h">
+      <div className="ki-bizhead" ref={headRef}>
+        {narrow && (
+          <button type="button" className="ki-navbtn ki-back" onClick={ctl.back}>
+            <Icon name="left" />
+            Liste
+          </button>
         )}
-        <a href={`/de/business/${b.id}/`} rel="noopener" target="_blank">
-          Auf der Website<span className="ki-sr"> (neues Fenster)</span>
-        </a>
-        <span>{sessions.join(', ')}</span>
-      </p>
+        <h2 id="ki-biz-h" className="ki-biz-h" tabIndex={-1} ref={ctl.titleRef}>
+          {b.number ?? b.id}
+          <span className="ki-sr"> {b.title}</span>
+        </h2>
+        <span className="ki-bt" aria-hidden="true" title={b.title ?? undefined}>
+          {b.title}
+        </span>
+        <span className="ki-nav">
+          <button type="button" className="ki-navbtn" disabled={!prev} onClick={() => ctl.go(-1)} aria-label={`Voriges Geschäft${prev ? ` ${prev.number ?? prev.id}` : ''}`}>
+            <Icon name="left" />
+            <kbd aria-hidden="true">k</kbd>
+          </button>
+          <button type="button" className="ki-navbtn" disabled={!next} onClick={() => ctl.go(1)} aria-label={`Nächstes Geschäft${next ? ` ${next.number ?? next.id}` : ''}`}>
+            <kbd aria-hidden="true">j</kbd>
+            <Icon name="right" />
+          </button>
+        </span>
+        <span className="ki-whole-d">{wholeBtn('ki-whole-btn')}</span>
+      </div>
 
-      {runAt && !submittedAt && canAct(b) && (
-        <p className="ki-note">
-          KI-Lauf für dieses Geschäft gestartet um {stamp.format(new Date(runAt))}. Freigeben und Bearbeiten erst wieder nach dem nächsten Website-Lauf und Neuladen: Ändert der Lauf die
-          Datei, lehnte der Workflow einen Entwurf auf dem alten Stand ab.
+      <div className="ki-bizintro">
+        <p className="ki-biz-title">{b.title}</p>
+        <p className="ki-links">
+          {b.url && (
+            <a href={b.url} rel="noopener noreferrer" target="_blank">
+              parlament.ch<span className="ki-sr"> (neues Fenster)</span>
+            </a>
+          )}
+          <a href={`/de/business/${b.id}/`} rel="noopener" target="_blank">
+            Auf der Website<span className="ki-sr"> (neues Fenster)</span>
+          </a>
+          <span>{sessions.join(', ')}</span>
         </p>
-      )}
-      {submittedAt && (
-        <p className="ki-note">
-          Übermittelt um {submittedAt}. Das Dashboard zeigt den neuen Stand nach dem nächsten Website-Lauf; bis dahin hier nichts weiter ändern (sonst lehnt der Workflow ab, weil
-          sich die Datei inzwischen geändert hat).
-        </p>
-      )}
-      {b.error && (
-        <p className="ki-note">
-          {b.error}. Die Pipeline schreibt keinen Text, damit sie nichts dazuerfinden muss.
-        </p>
-      )}
+
+        {runAt && !submittedAt && canAct(b) && (
+          <div className="ki-strip is-info">
+            <p>
+              KI-Lauf für dieses Geschäft gestartet um {stamp.format(new Date(runAt))}. Freigeben und Bearbeiten erst wieder nach dem nächsten Website-Lauf und Neuladen: Ändert der Lauf die
+              Datei, lehnte der Workflow einen Entwurf auf dem alten Stand ab.
+            </p>
+          </div>
+        )}
+        {submittedAt && (
+          <div className="ki-strip is-info">
+            <p>
+              <Icon name="draft" /> Übermittelt um {submittedAt}. Gesperrt, bis der neue Stand da ist (Leiste unten, «Neuen Stand laden»); so lehnt der Workflow nichts ab, weil sich die Datei
+              inzwischen geändert hat.
+            </p>
+          </div>
+        )}
+        {b.error && (
+          <div className="ki-strip is-info">
+            <p>{b.error}. Die Pipeline schreibt keinen Text, damit sie nichts dazuerfinden muss.</p>
+          </div>
+        )}
+        {whole && (
+          <div className="ki-strip is-reject">
+            <p>
+              <Icon name="cross" /> <b>Im Entwurf: ganzes Geschäft abgelehnt.</b> Kurztext, Zusammenfassung und Einfache Sprache in de, fr und it. Vom Geschäft erscheint nichts auf der Website,
+              und kein Modell schreibt die Texte von selbst neu.
+            </p>
+            <button type="button" id="ki-whole-undo" className="ki-btn" onClick={() => ctl.undoWhole(b)}>
+              <Icon name="undo" />
+              Rückgängig
+            </button>
+          </div>
+        )}
+        {fileRejected && !whole && (
+          <div className="ki-strip is-block">
+            <p>
+              <Icon name="cross" /> <b>Ganzes Geschäft abgelehnt</b> (alle drei Textarten von Hand). Es erscheint nichts. «Ablehnung aufheben» gibt die Texte wieder der automatischen Prüfung;
+              «Von Grund auf neu schreiben lassen» (unten) schreibt alles neu.
+            </p>
+          </div>
+        )}
+        {(b.state === 'quelle' || (b.state === 'abgelehnt' && !fileRejected)) && (
+          <div className="ki-strip is-block">
+            <p>
+              {b.state === 'quelle'
+                ? 'Der amtliche Text hat sich geändert, nachdem hier von Hand eingegriffen wurde. Darum erscheint nichts, und kein Lauf schreibt das Geschäft von selbst neu. Hilft nur «Von Grund auf neu schreiben lassen» (unten).'
+                : 'Das ganze Geschäft ist abgelehnt: Es erscheint nichts, und kein Modell schreibt es von selbst neu. Hilft nur «Von Grund auf neu schreiben lassen» (unten).'}
+            </p>
+          </div>
+        )}
+        {bizFindings.length > 0 && !collapsed && (
+          <div className="ki-strip is-block">
+            <p>
+              <b>Befund am ganzen Geschäft</b> (gilt für alle Textarten):
+            </p>
+            <ul className="ki-chips">
+              {bizFindings.map((x, i) => (
+                <Chip key={i} f={x} over={false} labels={data.labels} lang />
+              ))}
+            </ul>
+            {blocked && <p className="ki-small">{blocked}</p>}
+          </div>
+        )}
+        <span className="ki-whole-m">{wholeBtn('ki-whole-btn-m')}</span>
+        {textual && (
+          <nav className="ki-jump" aria-label="Textarten">
+            {KINDS.map((k, i) => {
+              const mode = kindMode(draft, b, k)
+              return (
+                <a
+                  key={k}
+                  href={`#ki-card-${k}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    ctl.jump(k)
+                  }}
+                >
+                  <kbd aria-hidden="true">{i + 1}</kbd>
+                  {KIND_LABEL[k]}
+                  {mode ? (
+                    <DraftPill reject={mode === 'reject'}>Entwurf: {mode === 'approve' ? 'freigegeben' : mode === 'reject' ? 'abgelehnt' : 'aufgehoben'}</DraftPill>
+                  ) : (
+                    <Pill state={b.kinds[k].state} />
+                  )}
+                </a>
+              )
+            })}
+          </nav>
+        )}
+      </div>
 
       {b.state === 'offen' ? (
-        <>
-          <p className="ki-note">
+        <div className="ki-strip is-info">
+          <p>
             Noch kein KI-Text. Er kommt mit dem Rückstand{legislatureText(b) ? ` ${legislatureText(b)}` : ''}, Session für Session, oder einzeln über «Text schreiben lassen».
           </p>
           <RunButton
@@ -864,499 +1466,563 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, picks,
             primary
             what="Startet einen KI-Lauf nur für dieses Geschäft. Die KI schreibt alle drei Textarten aus dem amtlichen Text, ein zweites Modell prüft sie. Was die Prüfungen erlauben, kommt direkt nach main."
             req={runRequest(b, 'write')}
-            session={session}
+            session={ctl.session}
             lock={lock}
-            onDone={onRun}
+            onDone={ctl.onRun}
           />
-        </>
+        </div>
       ) : (
-        <>
-          {(b.state === 'quelle' || b.state === 'abgelehnt') && (
-            <div className="ki-note">
-              <p>
-                {b.state === 'quelle'
-                  ? 'Der amtliche Text hat sich geändert, nachdem hier von Hand eingegriffen wurde. Darum erscheint nichts, und kein Lauf schreibt das Geschäft von selbst neu.'
-                  : 'Das ganze Geschäft ist abgelehnt: Es erscheint nichts, und kein Modell schreibt es von selbst neu.'}
-              </p>
-              {canRegenerate(b) && !submittedAt && (
-                <RunButton
-                  kind="regenerate"
-                  label="Von Grund auf neu schreiben lassen"
-                  what="Schreibt dieses Geschäft von Grund auf neu, aus dem heutigen amtlichen Text. Alle Eingriffe von Hand (Freigaben, Ablehnungen, Bearbeitungen) fallen weg, der Verlauf bleibt; danach prüft das zweite Modell."
-                  req={runRequest(b, 'regenerate')}
-                  session={session}
-                  lock={lock}
-                  onDone={onRun}
-                />
-              )}
-            </div>
-          )}
+        textual && KINDS.map((k) => <KindCard key={k} b={b} kind={k} ctl={ctl} acting={acting} collapsed={collapsed} submittedAt={submittedAt} />)
+      )}
 
-          <div className="ki-tabs" role="group" aria-label="Textart">
-            {KINDS.map((x) => (
-              <button key={x} type="button" aria-pressed={x === kind} onClick={() => setKind(x)}>
-                <span className={`ki-dot ki-s-${b.kinds[x].state}`} aria-hidden="true" />
-                {KIND_LABEL[x]}
-                <span className="ki-sr">: {STATE_LABEL[b.kinds[x].state]}</span>
-                {(draftAction(draft, b, x) || draftEdits(draft, b, x).length > 0) && <span className="ki-mark">Entwurf</span>}
-              </button>
-            ))}
-          </div>
-          <div className="ki-tabs" role="group" aria-label="Sprache">
-            {LANGS.map((l) => (
-              <button key={l} type="button" aria-pressed={l === lang} onClick={() => setLang(l)}>
-                <span className={`ki-dot ki-s-${k.langs[l]}`} aria-hidden="true" />
-                {l}
-                <span className="ki-sr">: {STATE_LABEL[k.langs[l]]}</span>
-              </button>
-            ))}
-          </div>
+      {next && (
+        <div className="ki-next">
+          <button type="button" className="ki-btn ki-primary" onClick={() => ctl.go(1)}>
+            Weiter zu {next.number ?? next.id}
+            <Icon name="right" />
+          </button>
+        </div>
+      )}
 
-          <div className="ki-state">
-            <Pill state={k.state} />
-            {k.why.length > 0 && <span className="ki-why">{k.why.join(' · ')}</span>}
-            {k.online === true && <span className="ki-online">auf der Website</span>}
-            {k.online === false && (k.state === 'freigegeben' || k.state === 'hand') && <span className="ki-online">noch nicht auf der Website</span>}
-          </div>
-          <p className="ki-small">
-            In {lang}: {STATE_LABEL[k.langs[lang]]}
-            {fullNameIn(b, kind, lang) ? ` · ${FULL_NAME}` : ''}
-            {handNote}
-            {rk?.edited?.length ? ` · bearbeitet (${langList(rk.edited)})` : ''}
-          </p>
-
-          {whole.length > 0 && (
-            <ul className="ki-chips" aria-label="Befunde ohne Satz">
-              {whole.map((x, i) => (
-                <Chip key={i} f={x} over={overriddenIn(b, x, kind, lang)} labels={labels} />
+      <section className="ki-bizfoot" aria-labelledby="ki-bf-h">
+        <h3 id="ki-bf-h" className="ki-h3">
+          Läufe und Verlauf
+        </h3>
+        {!submittedAt && regen && inDraft && (
+          <p className="ki-small">Laufknöpfe erst, wenn der Entwurf dieses Geschäfts gespeichert oder verworfen ist: Ein Lauf ändert die Datei, danach lehnte der Workflow den Entwurf ab.</p>
+        )}
+        {!submittedAt && regen && !inDraft && (
+          <RunButton
+            kind="regenerate"
+            label="Von Grund auf neu schreiben lassen"
+            what={
+              canRegenerate(b)
+                ? 'Schreibt dieses Geschäft von Grund auf neu, aus dem heutigen amtlichen Text. Alle Eingriffe von Hand (Freigaben, Ablehnungen, Bearbeitungen) fallen weg, der Verlauf bleibt; danach prüft das zweite Modell.'
+                : 'Eine Textart ist von Hand abgelehnt; darum schreibt kein Lauf sie von selbst neu. Dieser Lauf schreibt das ganze Geschäft von Grund auf neu, aus dem heutigen amtlichen Text: Belegliste, alle Textarten, Übersetzung, danach prüft das zweite Modell.'
+            }
+            warn={
+              canRegenerate(b)
+                ? undefined
+                : 'Neu geschrieben wird das ganze Geschäft, nicht nur diese Textart. Alle Freigaben und Ablehnungen von Hand in diesem Geschäft fallen weg, auch die der anderen Textarten, und ebenso alle Bearbeitungen. Der Verlauf bleibt.'
+            }
+            req={runRequest(b, 'regenerate')}
+            session={ctl.session}
+            lock={lock}
+            onDone={ctl.onRun}
+          />
+        )}
+        {acting && !regen && textual && <p className="ki-small">«Von Grund auf neu schreiben lassen» erscheint, sobald eine Textart abgelehnt und gespeichert ist (nach dem nächsten Website-Lauf).</p>}
+        {b.history.length > 0 && (
+          <details className="ki-hist-d">
+            <summary>Verlauf ({b.history.length})</summary>
+            <ul className="ki-hist">
+              {b.history.map((h, i) => (
+                <li key={i}>
+                  <b>{h.what}</b>
+                  {h.date ? ` · ${when(h.date)}` : ''}
+                  {h.detail ? ` · ${h.detail}` : ''}
+                </li>
               ))}
             </ul>
-          )}
+          </details>
+        )}
+      </section>
+    </article>
+  )
+}
 
-          {sents.length ? (
-            <ol className="ki-sents" aria-label={`${label}, ${lang}`}>
-              {sents.map((s) => {
-                const own = sentenceFindings(b, kind, lang, s.n)
-                const facts = s.facts.map((id) => [id, b.facts[id]] as const)
-                return (
-                  <li key={s.n} className={`ki-sent${s.edited ? ' is-edited' : ''}${s.deleted ? ' is-deleted' : ''}`}>
-                    <span className="ki-n" aria-hidden="true">
-                      {s.n}
-                    </span>
-                    <div className="ki-sent-body">
-                      {editing === s.n ? (
-                        <EditForm
-                          b={b}
-                          kind={kind}
-                          lang={lang}
-                          n={s.n}
-                          text={s.text}
-                          facts={s.facts}
-                          nameRule={!data.hard.length || data.hard.includes(NAME_CHECK)}
-                          fullName={fullNameIn(b, kind, lang)}
-                          onDone={(e) => {
-                            if (e) setDraft((d) => setEditKeeping(d, b, e, picks[pickKey(b, kind)] ?? null, labels, data.hard))
-                            setEditing(null)
-                          }}
-                        />
-                      ) : (
-                        <>
-                          <p className="ki-sent-text">
-                            {s.deleted && <span className="ki-mark">wird gelöscht</span>}
-                            {s.edited && <span className="ki-mark">bearbeitet</span>}
-                            {s.deleted ? <del lang={lang}>{s.text}</del> : <span lang={lang}>{s.text}</span>}
-                          </p>
-                          {s.edited && (
-                            <p className="ki-small">
-                              Vorher:{' '}
-                              <span className="ki-before" lang={lang}>
-                                {s.original.text}
-                              </span>
-                            </p>
-                          )}
-                          {own.length > 0 && (
-                            <ul className="ki-chips" aria-label={`Befunde zu Satz ${s.n}`}>
-                              {own.map((x, i) => (
-                                <Chip key={i} f={x} over={overriddenIn(b, x, kind, lang)} labels={labels} />
-                              ))}
-                            </ul>
-                          )}
-                          {facts.length > 0 && (
-                            <details className="ki-facts">
-                              <summary>{plural(facts.length, 'Beleg', 'Belege')}</summary>
-                              {facts.map(([id, fact]) => (
-                                <blockquote key={id} lang={quoteLang(fact)}>
-                                  {fact?.quote ?? 'Beleg fehlt in der Liste'}
-                                  <small>
-                                    {id}
-                                    {fact?.field ? ` · ${fact.field}` : ''}
-                                    {fact?.lang ? ` · ${fact.lang}` : ''}
-                                  </small>
-                                </blockquote>
-                              ))}
-                            </details>
-                          )}
-                          {acting && rk?.status !== 'rejected' && pendingAction?.action !== 'reject' && (
-                            <div className="ki-row">
-                              <button type="button" className="ki-btn ki-small" onClick={() => setEditing(s.n)}>
-                                Bearbeiten<span className="ki-sr"> (Satz {s.n})</span>
-                              </button>
-                              {(s.edited || s.deleted) && (
-                                <button type="button" className="ki-btn ki-small" onClick={() => setDraft((d) => clearEdit(d, b, { kind, lang, sentence: s.n }))}>
-                                  Bearbeitung verwerfen<span className="ki-sr"> (Satz {s.n})</span>
-                                </button>
-                              )}
-                            </div>
-                          )}
-                        </>
-                      )}
-                    </div>
-                  </li>
-                )
-              })}
-            </ol>
-          ) : (
-            <p className="ki-small">Kein Text in dieser Sprache.</p>
-          )}
+// --- Karte pro Textart ----------------------------------------------------------------------------
 
-          {acting && (
-            <Actions
-              key={kind}
-              b={b}
-              kind={kind}
-              label={label}
-              draft={draft}
-              setDraft={setDraft}
-              pick={picks[pickKey(b, kind)] ?? null}
-              onPick={(sel) => onPick(kind, sel)}
-              labels={labels}
-              hardList={data.hard}
-              rk={rk}
-            />
-          )}
-          {acting && rk?.status === 'rejected' && (
-            <p className="ki-small">Abgelehnt: Zum Bearbeiten zuerst «Eingriff aufheben» speichern. Neu schreiben lässt sich eine abgelehnte Textart nur mit dem ganzen Geschäft.</p>
-          )}
-          {!submittedAt && (rw?.allowed || regenKind) && inDraft && (
-            <p className="ki-small">
-              Laufknöpfe erst, wenn der Entwurf dieses Geschäfts gespeichert oder verworfen ist: Ein Lauf ändert die Datei, danach lehnte der Workflow den Entwurf ab.
+function KindCard({ b, kind, ctl, acting, collapsed, submittedAt }: { b: Business; kind: Kind; ctl: Ctl; acting: boolean; collapsed: boolean; submittedAt: string | null }) {
+  const { data, draft, labels } = ctl
+  const k = b.kinds[kind]
+  const label = KIND_LABEL[kind]
+  const rk = intervention(b, kind)
+  const mode = kindMode(draft, b, kind)
+  const dtext = kindDraftText(draft, b, kind, labels)
+  const opts = approveOptions(draft, b, kind, labels, data.hard)
+  const allLangs = acting && mode !== 'reject' && mode !== 'reset' ? approveAllLangs(draft, b, kind, data.hard) : []
+  const hand = handLangs(b, kind)
+  const stale = rk?.status === 'approved' ? (rk.languages ?? []).filter((l) => !hand.includes(l)) : []
+  const on = rk?.date ? ` am ${when(rk.date)}` : ''
+  const notes: string[] = []
+  if (rk?.status === 'rejected') notes.push(`von Hand abgelehnt${on}`)
+  else if (rk?.status === 'approved') {
+    notes.push(hand.length ? `von Hand freigegeben${on} (${langList(hand)})` : `Freigabe von Hand${on}`)
+    if (stale.length) notes.push(`ohne Wirkung in ${langList(stale)} (${stale.every((l) => fullNameIn(b, kind, l)) ? 'voller Name' : 'Text seither geändert oder harte Regel'})`)
+  }
+  const kept = overrideText(k.overridden, labels)
+  if (kept) notes.push(`harte Regel übersteuert: ${kept}`)
+  if (rk?.edited?.length) notes.push(`bearbeitet (${langList(rk.edited)})`)
+  if (k.online === true) notes.push('auf der Website')
+  if (k.online === false && (k.state === 'freigegeben' || k.state === 'hand')) notes.push('noch nicht auf der Website')
+  const rows = Math.max(0, ...LANGS.map((l) => shownSentences(draft, b, kind, l).length))
+  // Bearbeiten im Satz: nicht bei abgelehnter Textart (Datei oder Entwurf) und nicht bei Aufheben
+  const editable = acting && rk?.status !== 'rejected' && mode !== 'reject' && mode !== 'reset'
+  const factsOpen = !!ctl.showFacts[`${b.id}:${kind}`]
+  const rw = rewriteOption(b, kind, labels)
+  const inDraft = String(b.id) in draft
+  const prev = b.previous?.[kind]
+  const named = fullNameHint(opts)
+  const blocked = blockedHint(opts, labels)
+  const kindBlocked = blocked && LANGS.some((l) => opts[l].hard.some((f) => f.check === 'quote_not_found' && f.kind != null)) ? blocked : null
+
+  return (
+    <section className={`ki-kcard${mode ? ` is-${mode}` : ''}${collapsed ? ' is-collapsed' : ''}`} id={`ki-card-${kind}`} aria-labelledby={`ki-card-h-${kind}`}>
+      <div className="ki-kcard-h">
+        <div className="ki-kcard-state">
+          <h3 id={`ki-card-h-${kind}`} tabIndex={-1}>
+            {label}
+          </h3>
+          <div className="ki-st">
+            <Pill state={k.state} />
+            {mode && dtext && (
+              <>
+                <span className="ki-arrow" aria-hidden="true">
+                  →
+                </span>
+                <DraftPill reject={mode === 'reject'}>
+                  <Icon name="draft" />
+                  Entwurf: {dtext}
+                </DraftPill>
+              </>
+            )}
+          </div>
+          {(notes.length > 0 || k.why.length > 0) && (
+            <p className="ki-st-note">
+              {[k.why.length && !collapsed ? k.why.join(' · ') : '', ...notes].filter(Boolean).join(' · ')}
+              {fullNameIn(b, kind, 'de') || fullNameIn(b, kind, 'fr') || fullNameIn(b, kind, 'it') ? ` · ${FULL_NAME} (${langList(k.fullName)})` : ''}
             </p>
           )}
-          {!submittedAt && rw?.allowed && !inDraft && (
+        </div>
+        {acting && !collapsed && (
+          <div className="ki-kcard-act">
+            {mode !== 'reject' && mode !== 'reset' && allLangs.length > 0 && (
+              <button type="button" id={`ki-aa-${kind}`} className="ki-btn ki-primary" onClick={() => ctl.approveAll(b, kind)}>
+                <Icon name="check" />
+                {allLangs.length === LANGS.length ? 'Alle freigeben' : `Freigeben: ${langList(allLangs)}`}
+                <span className="ki-sr"> ({label})</span>
+              </button>
+            )}
+            {mode && (
+              <button type="button" id={`ki-ck-${kind}`} className="ki-btn" onClick={() => ctl.clearKind(b, kind)}>
+                <Icon name="undo" />
+                Rückgängig<span className="ki-sr"> ({label} aus dem Entwurf nehmen)</span>
+              </button>
+            )}
+            {mode !== 'reject' && mode !== 'reset' && rk?.status !== 'rejected' && (
+              <button type="button" id={`ki-rj-${kind}`} className="ki-btn ki-danger" onClick={() => ctl.reject(b, kind)}>
+                <Icon name="cross" />
+                Ablehnen<span className="ki-sr"> ({label})</span>
+              </button>
+            )}
+            {rk && mode !== 'reset' && mode !== 'reject' && (
+              <button type="button" className="ki-btn" onClick={() => ctl.reset(b, kind)}>
+                Eingriff aufheben<span className="ki-sr"> ({label})</span>
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {!collapsed && (
+        <div className="ki-kcard-b">
+          {mode === 'reject' && (
+            <div className="ki-strip is-reject">
+              <p>
+                <Icon name="cross" /> «{label}» erscheint nie, und kein Modell schreibt die Textart später neu.{kind === 'teaser' ? <b> {TEASER_REJECT}</b> : null}
+              </p>
+            </div>
+          )}
+          {mode === 'reset' && (
+            <div className="ki-strip is-info">
+              <p>Die Freigabe oder Ablehnung von Hand für «{label}» fällt weg; es gilt wieder die automatische Prüfung.</p>
+            </div>
+          )}
+          {acting && rk?.status === 'rejected' && mode !== 'reset' && (
+            <p className="ki-small">Abgelehnt: Zum Bearbeiten zuerst «Eingriff aufheben» speichern. Neu schreiben lässt sich eine abgelehnte Textart nur mit dem ganzen Geschäft (unten).</p>
+          )}
+          {acting && mode !== 'reject' && mode !== 'reset' && kindBlocked && <p className="ki-small ki-warn">{kindBlocked}</p>}
+          {acting && mode !== 'reject' && mode !== 'reset' && named && <p className="ki-small ki-warn">{named}</p>}
+          {rows > 0 || LANGS.some((l) => opts[l].hard.length) ? (
+            <>
+              <div className="ki-lgrid">
+                <span className="ki-sp" aria-hidden="true" />
+                {LANGS.map((l) => (
+                  <LangHead key={l} b={b} kind={kind} lang={l} o={opts[l]} ctl={ctl} acting={acting} mode={mode} />
+                ))}
+              </div>
+              {rows > 0 ? (
+                <ol className="ki-rows" aria-label={`${label}, Sätze in de, fr und it`}>
+                  {Array.from({ length: rows }, (_, i) => (
+                    <li key={i} className="ki-srow">
+                      <span className="ki-sn" aria-hidden="true">
+                        {i + 1}
+                      </span>
+                      {LANGS.map((l) => (
+                        <SentCell key={l} b={b} kind={kind} lang={l} s={shownSentences(draft, b, kind, l)[i]} ctl={ctl} editable={editable} factsOpen={factsOpen} />
+                      ))}
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="ki-small">Kein Text in dieser Textart.</p>
+              )}
+              {rows > 0 && (
+                <p className="ki-card-note">
+                  <button type="button" className="ki-linkbtn" aria-expanded={factsOpen} onClick={() => ctl.toggleFacts(b, kind)}>
+                    {factsOpen ? 'Belege ausblenden' : 'Belege mit Zitat zeigen'}
+                  </button>
+                  {editable ? <span> · Satz anklicken zum Bearbeiten</span> : null}
+                </p>
+              )}
+            </>
+          ) : (
+            <p className="ki-small">Kein Text in dieser Textart.</p>
+          )}
+        </div>
+      )}
+
+      {!collapsed && !submittedAt && (rw || (prev && prev.length > 0)) && (
+        <div className="ki-kcard-f">
+          {rw?.allowed && inDraft && <p className="ki-small">«Neu schreiben lassen» erst, wenn der Entwurf dieses Geschäfts gespeichert oder verworfen ist.</p>}
+          {rw?.allowed && !inDraft && (
             <RunButton
               kind="rewrite"
               label="Neu schreiben lassen"
+              small
               what={`Nur dieses Geschäft geht an die KI, und nur «${label}» wird neu geschrieben, mit den Befunden als Hinweis (zuerst deutsch, dann neu übersetzt). Freigegebene Textarten bleiben, wie sie sind. Übernommen wird der neue Text nur, wenn danach mehr freigegeben ist.`}
               req={runRequest(b, 'rewrite', [kind])}
-              session={session}
-              lock={lock}
-              onDone={onRun}
+              session={ctl.session}
+              lock={ctl.lock}
+              onDone={ctl.onRun}
             />
           )}
-          {!submittedAt && regenKind && !inDraft && (
-            <RunButton
-              kind="regenerate"
-              label="Von Grund auf neu schreiben lassen"
-              what={`«${label}» ist von Hand abgelehnt; darum schreibt kein Lauf sie von selbst neu. Dieser Lauf schreibt das ganze Geschäft von Grund auf neu, aus dem heutigen amtlichen Text: Belegliste, alle Textarten, Übersetzung, danach prüft das zweite Modell.`}
-              warn="Neu geschrieben wird das ganze Geschäft, nicht nur diese Textart. Alle Freigaben und Ablehnungen von Hand in diesem Geschäft fallen weg, auch die der anderen Textarten, und ebenso alle Bearbeitungen. Der Verlauf bleibt."
-              req={runRequest(b, 'regenerate')}
-              session={session}
-              lock={lock}
-              onDone={onRun}
-            />
-          )}
-          {!submittedAt && rw && !rw.allowed && <p className="ki-small">«Neu schreiben lassen» geht hier nicht: {rw.reason}</p>}
-
+          {rw && !rw.allowed && <p className="ki-small">«Neu schreiben lassen» geht hier nicht: {rw.reason}</p>}
           {prev && prev.length > 0 && (
-            <>
-              <h3 className="ki-h3">Wortlaut vor dem Neuschreiben (de)</h3>
-              <ol className="ki-sents is-prev">
+            <details className="ki-prev">
+              <summary>Wortlaut vor dem Neuschreiben (de)</summary>
+              <ol>
                 {prev.map((s, i) => (
-                  <li key={i} className="ki-sent">
-                    <span className="ki-n" aria-hidden="true">
-                      {i + 1}
-                    </span>
-                    <p className="ki-sent-text">{s.text}</p>
+                  <li key={i} lang="de">
+                    {s.text}
                   </li>
                 ))}
               </ol>
-            </>
+            </details>
           )}
-        </>
-      )}
-
-      {b.history.length > 0 && (
-        <>
-          <h3 className="ki-h3">Verlauf</h3>
-          <ul className="ki-hist">
-            {b.history.map((h, i) => (
-              <li key={i}>
-                <b>{h.what}</b>
-                {h.date ? ` · ${when(h.date)}` : ''}
-                {h.detail ? ` · ${h.detail}` : ''}
-              </li>
-            ))}
-          </ul>
-        </>
+        </div>
       )}
     </section>
   )
 }
 
-function Actions({
-  b,
-  kind,
-  label,
-  draft,
-  setDraft,
-  pick,
-  onPick,
-  labels,
-  hardList,
-  rk,
-}: {
-  b: Business
-  kind: Kind
-  label: string
-  draft: Draft
-  setDraft: DetailProps['setDraft']
-  pick: ApproveSelection | null
-  onPick: (sel: ApproveSelection | null) => void
-  labels: Record<string, string>
-  hardList: string[]
-  rk: ReturnType<typeof intervention>
-}) {
-  const opts = approveOptions(draft, b, kind, labels, hardList)
-  const pending = draftAction(draft, b, kind)
-  const pendingApprove = pending?.action === 'approve' ? pending : null
-  // Häkchen der Sprachen ohne Bearbeitung und ihr «harte Regel übersteuern»: geändert im Zustand
-  // des Dashboards (pick, bleibt beim Wechsel der Textart), sonst aus der Freigabe im Entwurf bzw.
-  // vorgewählt (nur Sprachen ohne gültige Freigabe und ohne harten Befund; Übersteuern nie). Erst
-  // «Freigeben» legt sie in den Entwurf. Bei einer bearbeiteten Sprache schreiben beide Häkchen
-  // zum Übersteuern direkt in den Entwurf (setEditOverride). Übersteuern und Sprache hängen
-  // zusammen (toggleLang, toggleOverride).
-  const sel = pick ?? approveSelection(opts, pendingApprove)
-  const chosen = approveChoice(opts, sel, hardList, pending)
-  const own = ownChoice(opts, chosen)
-  const loose = unapplied(opts, sel, pending, hardList)
-  // Ohne Satz in jeder Sprache gibt es nichts freizugeben (Zustand «fehlt»)
-  const hasText = LANGS.some((l) => sentencesOf(b, kind, l).length > 0)
-  const offered = LANGS.filter((l) => canOverride(opts[l]))
-  const nameHere = offered.some((l) => opts[l].checks.includes(NAME_CHECK))
-  const looseFinding = offered.some((l) => opts[l].hard.some((f) => f.kind == null && !NO_OVERRIDE.includes(f.check)))
-  const stacked = LANGS.some((l) => canOverride(opts[l]) || opts[l].nameOverride)
-  const blocked = blockedHint(opts, labels)
-  const named = fullNameHint(opts)
-  const ruleNames = (checks: string[]) => checks.map((c) => labels[c] || c).join(', ')
-  const editOver = (l: Lang) => draftOverride(draft, b, kind, l)
-  const id = useId()
-
-  return (
-    <div className="ki-actions">
-      {pending && (
-        <p className="ki-pending">
-          Im Entwurf: {label} {ACTION_LABEL[pending.action]}
-          {pendingApprove ? ` (${langList(pendingApprove.languages)})` : ''}
-          {pendingApprove?.override ? ` · harte Regel übersteuert: ${overrideText(pendingApprove.override, labels)}` : ''}{' '}
-          <button
-            type="button"
-            className="ki-btn ki-small"
-            onClick={() => {
-              setDraft((d) => clearAction(d, b, kind))
-              onPick(null)
-            }}
-          >
-            Rückgängig
-          </button>
-          {pending.action === 'reject' && kind === 'teaser' && <span className="ki-small ki-warn ki-block">{TEASER_REJECT}</span>}
+// Kopf einer Sprachspalte: Zustand der Datei → Zustand im Entwurf, Schalter, Übersteuern
+function LangHead({ b, kind, lang, o, ctl, acting, mode }: { b: Business; kind: Kind; lang: Lang; o: ApproveOption; ctl: Ctl; acting: boolean; mode: ReturnType<typeof kindMode> }) {
+  const { draft, labels } = ctl
+  const fileSt = b.kinds[kind].langs[lang]
+  const dr = langDraft(draft, b, kind, lang)
+  const key = `${b.id}:${kind}:${lang}`
+  const on = langOn(draft, b, kind, lang)
+  const asking = ctl.overOpen === key
+  const own = b.findings.filter((f) => f.sentence == null && f.kind === kind && (f.lang == null || f.lang === lang))
+  const rules = draftOverride(draft, b, kind, lang)
+  const ruleNames = (checks: readonly string[]) => checks.map((c) => labels[c] || c).join(', ')
+  const bizQuote = b.findings.some((f) => f.level === 'fail' && f.kind == null && NO_OVERRIDE.includes(f.check))
+  const looseHard = o.hard.some((f) => f.kind == null && !NO_OVERRIDE.includes(f.check))
+  const hintId = `ki-h-${key}`
+  let ctl0: ReactNode = null
+  if (!acting) ctl0 = null
+  else if (mode === 'reject') ctl0 = <p className="ki-hint">wird mit der Textart abgelehnt</p>
+  else if (mode === 'reset') ctl0 = <p className="ki-hint">zurück zur automatischen Prüfung</p>
+  else if (o.viaEdit) {
+    const note = langNote(o, rules, labels)
+    ctl0 = (
+      <>
+        <p className="ki-hint">freigegeben durch die Bearbeitung</p>
+        {canOverride(o) && (
+          <label className="ki-check">
+            <input type="checkbox" checked={o.checks.some((c) => rules.includes(c))} onChange={(e) => ctl.editOverride(b, kind, lang, o.checks, e.target.checked, false)} />
+            <span>
+              harte Regel übersteuern<span className="ki-sr"> ({lang})</span>
+              <small>gilt für: {ruleNames(o.checks)}; steht sofort im Entwurf</small>
+            </span>
+          </label>
+        )}
+        {o.nameOverride && (
+          <label className="ki-check">
+            <input type="checkbox" checked={rules.includes(NAME_CHECK)} onChange={(e) => ctl.editOverride(b, kind, lang, [NAME_CHECK], e.target.checked, true)} />
+            <span>
+              Namensregel übersteuern<span className="ki-sr"> ({lang})</span>
+              <small>Nur bei Fehlalarm, etwa wenn ein Nachname auch ein gewöhnliches Wort ist. Ein voller Name lässt sich nie übersteuern. Steht sofort im Entwurf.</small>
+            </span>
+          </label>
+        )}
+        {note && <p className={`ki-hint${o.fullName ? ' is-hard' : ''}`}>{note}</p>}
+      </>
+    )
+  } else if (o.approved) {
+    const keptOver = b.kinds[kind].overridden[lang] ?? []
+    ctl0 = <p className="ki-hint">gilt schon (von Hand){keptOver.length ? ` · übersteuert: ${ruleNames(keptOver)}` : ''}. Aufheben nur mit «Eingriff aufheben».</p>
+  } else if (!o.allowed) {
+    ctl0 = <p className="ki-hint is-hard">{bizQuote && o.blocked.length ? 'gesperrt durch den Befund am ganzen Geschäft (oben)' : o.reason}</p>
+  } else if (o.needsOverride && !on) {
+    ctl0 = (
+      <>
+        <button type="button" id={`ki-sw-${key}`} className="ki-lsw" aria-disabled="true" aria-describedby={hintId} onClick={() => ctl.askOverride(b, kind, lang)}>
+          <span className="ki-box" aria-hidden="true">
+            <Icon name="check" />
+          </span>
+          <span className="ki-sr">{lang} </span>freigeben
+        </button>
+        <p className="ki-hint is-hard" id={hintId}>
+          hart: {ruleNames(o.checks)}
         </p>
-      )}
-      {hasText && pending?.action !== 'reject' && pending?.action !== 'reset' && (
-        <fieldset className="ki-approve">
-          <legend>{label} freigeben</legend>
-          <div className={`ki-checks${stacked ? ' is-stacked' : ''}`}>
-            {LANGS.map((l) => {
-              const o = opts[l]
-              // Übersteuert: bei einer bearbeiteten Sprache, was im Entwurf steht, sonst das Häkchen
-              const rules = o.viaEdit ? editOver(l) : sel.over.includes(l) && canOverride(o) ? o.checks : []
-              const ticked = o.viaEdit ? o.checks.some((c) => rules.includes(c)) : sel.over.includes(l)
-              const free = selectable(o, ticked)
-              // Mit hartem Befund wartet die Sprache auf «harte Regel übersteuern»: dann fokussierbar
-              // bleiben (aria-disabled), damit der Fokus beim Abwählen nicht verloren geht
-              const waits = o.needsOverride && !free
-              const kept = o.approved && !o.viaEdit ? (b.kinds[kind].overridden[l] ?? []) : []
-              const state = o.viaEdit
-                ? 'durch Bearbeitung'
-                : o.reason
-                  ? o.reason
-                  : o.approved
-                    ? `schon von Hand freigegeben${kept.length ? `, übersteuert: ${ruleNames(kept)}` : ''}`
-                    : null
-              const desc = [state, langNote(o, rules, labels)].filter(Boolean).join(' · ')
-              return (
-                <div key={l} className="ki-lang">
-                  <label className={free || o.viaEdit || o.approved ? '' : 'is-off'}>
-                    <input
-                      type="checkbox"
-                      checked={o.allowed && (o.viaEdit || o.approved || (free && sel.langs.includes(l)))}
-                      disabled={!free && !waits}
-                      aria-disabled={waits || undefined}
-                      aria-describedby={desc ? `${id}-${l}` : undefined}
-                      onChange={(e) => onPick(toggleLang(opts, sel, l, e.target.checked))}
-                    />
-                    {l}
-                    {desc && <small id={`${id}-${l}`}>{desc}</small>}
-                  </label>
-                  {canOverride(o) && (
-                    <label className="ki-override">
-                      <input
-                        type="checkbox"
-                        checked={ticked}
-                        aria-describedby={`${id}-${l}-o`}
-                        onChange={(e) =>
-                          o.viaEdit ? setDraft((d) => setEditOverride(d, b, kind, l, o.checks, e.target.checked, hardList)) : onPick(toggleOverride(opts, sel, l, e.target.checked))
-                        }
-                      />
-                      harte Regel übersteuern<span className="ki-sr"> ({l})</span>
-                      <small id={`${id}-${l}-o`}>
-                        gilt für: {ruleNames(o.checks)}
-                        {o.viaEdit ? '; steht sofort im Entwurf' : o.needsOverride ? `; setzt auch das Häkchen ${l}` : ''}
-                      </small>
-                    </label>
-                  )}
-                  {o.nameOverride && (
-                    <label className="ki-override">
-                      <input
-                        type="checkbox"
-                        checked={rules.includes(NAME_CHECK)}
-                        aria-describedby={`${id}-${l}-n`}
-                        onChange={(e) => setDraft((d) => setEditOverride(d, b, kind, l, [NAME_CHECK], e.target.checked, hardList))}
-                      />
-                      Namensregel übersteuern<span className="ki-sr"> ({l})</span>
-                      <small id={`${id}-${l}-n`}>Nur bei Fehlalarm, etwa wenn ein Nachname auch ein gewöhnliches Wort ist. Ein voller Name lässt sich nie übersteuern. Steht sofort im Entwurf.</small>
-                    </label>
-                  )}
-                </div>
-              )
-            })}
+        {asking ? (
+          <div className="ki-overbox" role="group" aria-labelledby={`ki-oq-${key}`} onKeyDown={(e) => e.key === 'Escape' && (e.preventDefault(), ctl.cancelOverride(b, kind, lang))}>
+            <p id={`ki-oq-${key}`}>
+              <b>Regel irrt hier?</b> «{o.checks.map((c) => labels[c] || c).join('», «')}» in {lang} übersteuern und {lang} freigeben. Sonst den Satz bearbeiten
+              {rewriteOption(b, kind, labels)?.allowed ? ' oder neu schreiben lassen' : ''}.
+              {o.checks.includes(NAME_CHECK) ? ' Die Namensregel kennt Nachnamen und trifft auch gleichlautende Wörter; ein voller Name lässt sich nie übersteuern.' : ''}
+              {looseHard ? ' Ein harter Befund ohne Textart (etwa in einem Beleg) gilt erst als übersteuert, wenn die Textart in allen Sprachen von Hand freigegeben ist und ihn in jeder übersteuert.' : ''}
+            </p>
+            <div className="ki-row">
+              <button type="button" id={`ki-oy-${key}`} className="ki-btn ki-primary ki-small" onClick={() => ctl.confirmOverride(b, kind, lang, o.checks)}>
+                Übersteuern und freigeben
+              </button>
+              <button type="button" className="ki-btn ki-small" onClick={() => ctl.cancelOverride(b, kind, lang)}>
+                Abbrechen
+              </button>
+            </div>
           </div>
-          {offered.length > 0 && (
-            <p className="ki-small">
-              Übersteuern nur, wenn die Regel hier irrt
-              {nameHere ? ', etwa bei einem gewöhnlichen Wort, das wie der Name eines Ratsmitglieds lautet; ein voller Name lässt sich nie übersteuern' : ''}. Sonst den Satz bearbeiten oder, wo
-              angeboten, neu schreiben lassen.
-              {looseFinding ? ' Ein harter Befund ohne Textart (etwa in einem Beleg) gilt erst als übersteuert, wenn die Textart in allen Sprachen von Hand freigegeben ist und ihn in jeder übersteuert.' : ''}
-            </p>
-          )}
-          {LANGS.some((l) => opts[l].nameOverride) && (
-            <p className="ki-small">
-              «Namensregel übersteuern» bei einer bearbeiteten Sprache: Erkennt die Regel in der Bearbeitung einen neuen Namen eines Ratsmitglieds, übernimmt der Workflow den Entwurf nur so. Das
-              hilft nur bei Fehlalarmen der Nachnamen (gleichlautende Wörter), nie bei einem vollen Namen.
-            </p>
-          )}
-          {blocked && <p className="ki-small ki-warn">{blocked}</p>}
-          {named && <p className="ki-small ki-warn">{named}</p>}
-          <p className="ki-small ki-choice" role="status">
-            {choiceText(own, labels, opts)}
-            {loose ? ' Noch nicht übernommen.' : ''}
-          </p>
-          <button
-            type="button"
-            className="ki-btn ki-primary"
-            disabled={!own.languages.length && sameChoice(chosen, choiceOf(pending))}
-            onClick={() => {
-              setDraft((d) => setAction(d, b, { kind, action: 'approve', languages: chosen.languages, override: chosen.override }))
-              onPick(null)
-            }}
-          >
-            {ownPending(opts, pending).length ? 'Freigabe ändern' : 'Freigeben'}
-          </button>
-          <p className="ki-small">{EXPLAIN.approve(label, labels)}</p>
-        </fieldset>
-      )}
-      <div className="ki-row">
-        {rk?.status !== 'rejected' && pending?.action !== 'reject' && (
-          <button
-            type="button"
-            className="ki-btn"
-            onClick={() => {
-              setDraft((d) => setAction(d, b, { kind, action: 'reject' }))
-              onPick(null)
-            }}
-          >
-            Ablehnen
+        ) : (
+          <button type="button" id={`ki-oo-${key}`} className="ki-linkbtn ki-small" onClick={() => ctl.askOverride(b, kind, lang)}>
+            Übersteuern …<span className="ki-sr"> ({lang})</span>
           </button>
         )}
-        {rk && pending?.action !== 'reset' && (
-          <button
-            type="button"
-            className="ki-btn"
-            onClick={() => {
-              setDraft((d) => setAction(d, b, { kind, action: 'reset' }))
-              onPick(null)
-            }}
-          >
-            Eingriff aufheben
-          </button>
+      </>
+    )
+  } else {
+    ctl0 = (
+      <>
+        <button type="button" id={`ki-sw-${key}`} className="ki-lsw" aria-pressed={on} onClick={() => ctl.setLang(b, kind, lang, !on)}>
+          <span className="ki-box" aria-hidden="true">
+            <Icon name="check" />
+          </span>
+          <span className="ki-sr">{lang} </span>
+          {fileSt === 'freigegeben' ? 'von Hand freigeben' : 'freigeben'}
+        </button>
+        {!on && fileSt === 'freigegeben' && <p className="ki-hint">gilt schon (automatisch); von Hand schützt vor späteren Befunden</p>}
+        {on && dr && dr.over.length > 0 && (
+          <p className="ki-hint">
+            übersteuert: {ruleNames(dr.over)} ·{' '}
+            <button type="button" className="ki-linkbtn ki-small" onClick={() => ctl.setLang(b, kind, lang, false)}>
+              zurücknehmen<span className="ki-sr"> ({lang})</span>
+            </button>
+          </p>
+        )}
+      </>
+    )
+  }
+  const draftLabel = dr ? (dr.state === 'reset' ? 'automatisch' : dr.state === 'abgelehnt' ? 'abgelehnt' : 'von Hand freigegeben') : null
+  return (
+    <div className={`ki-lhead${dr?.state === 'hand' ? ' is-draft' : ''}`} lang="de">
+      <div className="ki-lname">
+        <b>{lang}</b>
+        <Pill state={fileSt} />
+        {draftLabel && (
+          <>
+            <span className="ki-arrow" aria-hidden="true">
+              →
+            </span>
+            <span className="ki-sr">im Entwurf: </span>
+            <DraftPill reject={dr?.state === 'abgelehnt'}>{draftLabel}</DraftPill>
+          </>
         )}
       </div>
-      <p className="ki-small">
-        {[rk?.status !== 'rejected' && pending?.action !== 'reject' ? EXPLAIN.reject(kind) : '', rk && pending?.action !== 'reset' ? EXPLAIN.reset(label) : ''].filter(Boolean).join(' ')}
+      <div className="ki-lctl">{ctl0}</div>
+      {own.length > 0 && (
+        <ul className="ki-chips" aria-label={`Befunde ohne Satz (${lang})`}>
+          {own.map((x, i) => (
+            <Chip key={i} f={x} over={overriddenIn(b, x, kind, lang)} draftOver={!overriddenIn(b, x, kind, lang) && rules.includes(x.check)} labels={labels} />
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+// Satz in einer Sprache: der Satz selbst ist der Knopf zum Bearbeiten
+function SentCell({ b, kind, lang, s, ctl, editable, factsOpen }: { b: Business; kind: Kind; lang: Lang; s: ShownSentence | undefined; ctl: Ctl; editable: boolean; factsOpen: boolean }) {
+  const { data, labels, draft } = ctl
+  if (!s)
+    return (
+      <div className="ki-cell is-empty">
+        <span className="ki-ltag">{lang}</span>
+        <p className="ki-stext">–</p>
+      </div>
+    )
+  const key = openKey({ id: b.id, kind, lang, n: s.n })
+  const open = ctl.editing[key]
+  if (open && editable)
+    return (
+      <div className="ki-cell is-editing">
+        <span className="ki-ltag">{lang}</span>
+        <EditForm
+          b={b}
+          e={open}
+          nameRule={!data.hard.length || data.hard.includes(NAME_CHECK)}
+          fullName={fullNameIn(b, kind, lang)}
+          onChange={ctl.changeEdit}
+          onCancel={() => ctl.cancelEdit(open)}
+          onCommit={() => ctl.commitEdit(b, open)}
+          onDelete={() => ctl.deleteSentence(b, open)}
+        />
+      </div>
+    )
+  const own = sentenceFindings(b, kind, lang, s.n)
+  const over = draftOverride(draft, b, kind, lang)
+  const changed = s.edited || s.deleted
+  const body = s.deleted ? <del>{s.text}</del> : s.text
+  return (
+    <div className={`ki-cell${s.edited ? ' is-edited' : ''}${s.deleted ? ' is-deleted' : ''}`}>
+      <span className="ki-ltag">{lang}</span>
+      {editable ? (
+        <button type="button" id={`ki-s-${key}`} className="ki-stext" lang={lang} onClick={() => ctl.startEdit(b, kind, lang, s)}>
+          <span className="ki-sr" lang="de">
+            Satz {s.n} ({lang}) bearbeiten:{' '}
+          </span>
+          {body}
+          <span className="ki-pen">
+            <Icon name="pen" />
+          </span>
+        </button>
+      ) : (
+        <p className="ki-stext" lang={lang}>
+          {body}
+        </p>
+      )}
+      {changed && (
+        <p className="ki-before">
+          <span className="ki-mark">{s.deleted ? 'wird gelöscht' : 'bearbeitet'}</span>
+          {s.edited && (
+            <span>
+              vorher: <del lang={lang}>{s.original.text}</del>
+            </span>
+          )}
+          {editable && (
+            <button type="button" className="ki-linkbtn ki-small" onClick={() => ctl.clearEdit(b, kind, lang, s.n)}>
+              zurücknehmen<span className="ki-sr"> (Satz {s.n}, {lang})</span>
+            </button>
+          )}
+        </p>
+      )}
+      {own.length > 0 && (
+        <ul className={`ki-chips${changed ? ' is-stale' : ''}`} aria-label={`Befunde zu Satz ${s.n} (${lang})`}>
+          {changed && <li className="ki-chip-note">galt für den alten Satz; die Regeln laufen nach dem Speichern neu:</li>}
+          {own.map((x, i) => (
+            <Chip key={i} f={x} over={overriddenIn(b, x, kind, lang)} draftOver={!changed && !overriddenIn(b, x, kind, lang) && over.includes(x.check)} labels={labels} />
+          ))}
+        </ul>
+      )}
+      <p className="ki-facts">
+        {s.facts.length ? (
+          s.facts.map((id) => (
+            <span key={id} className="ki-fact" title={b.facts[id]?.quote ?? 'Beleg fehlt in der Liste'}>
+              {id}
+            </span>
+          ))
+        ) : (
+          <span className="ki-nofact">ohne Beleg</span>
+        )}
       </p>
+      {factsOpen && s.facts.length > 0 && (
+        <div className="ki-quotes">
+          {s.facts.map((id) => (
+            <p key={id}>
+              <b>{id}</b> <span lang={quoteLang(b.facts[id])}>{b.facts[id]?.quote ?? 'Beleg fehlt in der Liste'}</span>
+              {b.facts[id]?.field ? <small> · {b.facts[id]?.field}</small> : null}
+            </p>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
 
 function EditForm({
   b,
-  kind,
-  lang,
-  n,
-  text,
-  facts,
+  e,
   nameRule,
   fullName,
-  onDone,
+  onChange,
+  onCancel,
+  onCommit,
+  onDelete,
 }: {
   b: Business
-  kind: Kind
-  lang: Lang
-  n: number
-  text: string
-  facts: string[]
+  e: OpenEdit
   nameRule: boolean
   fullName: boolean
-  onDone: (e: Parameters<typeof setEdit>[2] | null) => void
+  onChange: (e: OpenEdit) => void
+  onCancel: () => void
+  onCommit: () => void
+  onDelete: () => void
 }) {
-  const [value, setValue] = useState(text)
-  const [chosen, setChosen] = useState<string[]>(facts)
   const area = useRef<HTMLTextAreaElement>(null)
   const id = useId()
-  useEffect(() => area.current?.focus(), [])
+  useEffect(() => {
+    const el = area.current
+    if (!el) return
+    el.focus()
+    el.setSelectionRange(el.value.length, el.value.length)
+  }, [])
   // Belegliste des Geschäfts; Ids, die der Satz nennt, aber die Liste nicht kennt, zum Abwählen dazu
   const all: [string, { quote?: string; statement?: string; field?: string | null; lang?: string | null }][] = [
     ...Object.entries(b.facts),
-    ...facts.filter((x) => !(x in b.facts)).map((x) => [x, { quote: 'Beleg fehlt in der Belegliste' }] as [string, { quote: string }]),
+    ...e.facts.filter((x) => !(x in b.facts)).map((x) => [x, { quote: 'Beleg fehlt in der Belegliste' }] as [string, { quote: string }]),
   ]
-  const clean = value.replace(/\s+/g, ' ').trim()
+  const clean = e.text.replace(/\s+/g, ' ').trim()
   return (
-    <div className="ki-edit" onKeyDown={(e) => e.key === 'Escape' && (e.preventDefault(), onDone(null))}>
-      <label className="ki-edit-label" htmlFor={`${id}-t`}>
-        Satz {n} ({lang})
+    <div
+      className="ki-edit"
+      onKeyDown={(ev) => {
+        if (ev.key === 'Escape') {
+          ev.preventDefault()
+          onCancel()
+        } else if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) {
+          ev.preventDefault()
+          if (clean) onCommit()
+        }
+      }}
+    >
+      <label className="ki-edit-label" htmlFor={`ki-ta-${openKey(e)}`}>
+        Satz {e.n} ({e.lang}) {KIND_GEN[e.kind]} bearbeiten
       </label>
-      <textarea id={`${id}-t`} ref={area} lang={lang} value={value} rows={3} onChange={(e) => setValue(e.target.value.replace(/\n/g, ' '))} aria-describedby={`${id}-len`} />
+      <textarea
+        id={`ki-ta-${openKey(e)}`}
+        ref={area}
+        lang={e.lang}
+        value={e.text}
+        rows={3}
+        onChange={(ev) => onChange({ ...e, text: ev.target.value.replace(/\n/g, ' ') })}
+        aria-describedby={`${id}-len ${id}-keys`}
+      />
       <p className="ki-small" id={`${id}-len`}>
         {[...clean].length} Zeichen
       </p>
       <fieldset className="ki-factpick">
-        <legend>Belege aus der Belegliste</legend>
+        <legend>Belege</legend>
         {all.length ? (
           all.map(([fid, fact]) => (
             <label key={fid}>
-              <input type="checkbox" checked={chosen.includes(fid)} onChange={(e) => setChosen((x) => (e.target.checked ? [...x, fid] : x.filter((y) => y !== fid)))} />
+              <input
+                type="checkbox"
+                checked={e.facts.includes(fid)}
+                onChange={(ev) => onChange({ ...e, facts: ev.target.checked ? [...e.facts, fid] : e.facts.filter((y) => y !== fid) })}
+              />
               <span>
                 <b>{fid}</b> <span lang={quoteLang(fact)}>{fact.quote ?? fact.statement ?? ''}</span>
-                {fact.field ? <small> · {fact.field}</small> : null}
               </span>
             </label>
           ))
@@ -1364,37 +2030,252 @@ function EditForm({
           <p className="ki-small">Keine Belege in der Liste.</p>
         )}
       </fieldset>
-      {!chosen.length && (
-        <p className="ki-small ki-warn">Ohne Beleg sperrt die harte Regel «Satz ohne Beleg». Ist der Befund neu, erscheint er nach dem nächsten Website-Lauf und lässt sich dann mit «harte Regel übersteuern» freigeben.</p>
-      )}
-      <p className="ki-small">
-        {EXPLAIN.edit}
-        {nameRule && !fullName ? ` ${EXPLAIN.editName}` : ''}
+      {!e.facts.length && <p className="ki-hint is-hard">Ohne Beleg sperrt die harte Regel «Satz ohne Beleg»; ist der Befund neu, lässt er sich nach dem nächsten Website-Lauf übersteuern.</p>}
+      <p className="ki-hint">
+        Zählt als Prüfung: {e.lang} gilt danach als von Hand freigegeben, ein bisheriges Übersteuern fällt weg. Die Regeln laufen nach dem Speichern neu.
+        {nameRule && !fullName
+          ? ` Nennt der Satz neu ein Ratsmitglied, übernimmt der Workflow den ganzen Entwurf nicht; irrt die Namensregel, oben bei ${e.lang} «Namensregel übersteuern» setzen.`
+          : ''}
       </p>
-      {fullName && <p className="ki-small ki-warn">{EXPLAIN.editFullName}</p>}
+      {fullName && (
+        <p className="ki-hint is-hard">
+          Hier nennt ein Satz oder Beleg ein Ratsmitglied mit vollem Namen; das lässt sich nie übersteuern. Jeden Satz ohne den Namen schreiben und nur Belege ohne Namen wählen.
+        </p>
+      )}
       <div className="ki-row">
-        <button
-          type="button"
-          className="ki-btn ki-primary"
-          disabled={!clean}
-          onClick={() => onDone({ kind, lang, sentence: n, text: clean, facts: all.map(([x]) => x).filter((x) => chosen.includes(x)) })}
-        >
-          In den Entwurf
+        <button type="button" className="ki-btn ki-primary ki-small" disabled={!clean} onClick={onCommit}>
+          Übernehmen
         </button>
-        <button type="button" className="ki-btn" onClick={() => onDone(null)}>
+        <button type="button" className="ki-btn ki-small" onClick={onCancel}>
           Abbrechen
         </button>
-        <button type="button" className="ki-btn ki-danger" onClick={() => onDone({ kind, lang, sentence: n, delete: true })}>
+        <button type="button" className="ki-btn ki-danger ki-small" onClick={onDelete}>
           Satz löschen
         </button>
       </div>
+      <p className="ki-hint" id={`${id}-keys`}>
+        ⌘↵ bzw. Ctrl+Enter übernimmt, Esc bricht ab
+      </p>
     </div>
   )
 }
 
-// --- Entwurf ------------------------------------------------------------------------------------------
+// --- Dialoge --------------------------------------------------------------------------------------
 
-type DraftItem = { type: 'action'; kind: Kind } | { type: 'edit'; kind: Kind; lang: Lang; sentence: number }
+// Natives <dialog> mit showModal: Fokus bleibt im Dialog, Esc schliesst. Erster Fokus auf dem
+// Element mit data-autofocus (React setzt für autoFocus kein Attribut, showModal nähme sonst das erste)
+function Modal({ open, onClose, labelledBy, children, className }: { open: boolean; onClose: () => void; labelledBy: string; children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const d = ref.current
+    if (!d) return
+    if (open && !d.open) {
+      d.showModal()
+      d.querySelector<HTMLElement>('[data-autofocus]')?.focus()
+    }
+    if (!open && d.open) d.close()
+  }, [open])
+  return (
+    <dialog ref={ref} className={`ki-dialog${className ? ` ${className}` : ''}`} aria-labelledby={labelledBy} onClose={onClose}>
+      {open ? children : null}
+    </dialog>
+  )
+}
+
+function WholeDialog({ b, open, draft, onClose, onConfirm }: { b: Business; open: boolean; draft: Draft; onClose: () => void; onConfirm: () => void }) {
+  const lost: string[] = []
+  for (const k of KINDS) {
+    const a = draftAction(draft, b, k)
+    if (a?.action === 'approve') lost.push(`Freigabe ${KIND_GEN[k]} im Entwurf (${langList(a.languages)})`)
+    if (a?.action === 'reset') lost.push(`«Eingriff aufheben» ${KIND_GEN[k]} im Entwurf`)
+    const iv = intervention(b, k)
+    if (iv?.status === 'approved') lost.push(`Freigabe von Hand ${KIND_GEN[k]}${iv.date ? ` vom ${when(iv.date)}` : ''}`)
+  }
+  const eds = draftEdits(draft, b).length
+  if (eds) lost.push(`${plural(eds, 'Bearbeitung', 'Bearbeitungen')} im Entwurf`)
+  const already = KINDS.filter((k) => intervention(b, k)?.status === 'rejected')
+  return (
+    <Modal open={open} onClose={onClose} labelledBy="ki-dw-h">
+      <h2 id="ki-dw-h">{b.number ?? b.id} ganz ablehnen?</h2>
+      <p className="ki-dsub">{b.title}</p>
+      <ul>
+        <li>
+          Kurztext, Zusammenfassung und Einfache Sprache werden in de, fr und it abgelehnt
+          {already.length ? ` (${already.map((k) => KIND_LABEL[k]).join(', ')} schon in der Datei)` : ''}.
+        </li>
+        <li>Vom Geschäft erscheint nichts auf der Website. Kein Modell schreibt die Texte von selbst neu.</li>
+        {lost.length > 0 && <li>Es fallen weg: {lost.join('; ')}.</li>}
+      </ul>
+      <p className="ki-small">
+        Geht zuerst in den Entwurf. Rückgängig bis zum Speichern hier am Geschäft oder in der Leiste unten; danach mit «Ablehnung aufheben» oder «Von Grund auf neu schreiben lassen».
+      </p>
+      <div className="ki-row">
+        <button type="button" className="ki-btn ki-danger-solid" onClick={onConfirm}>
+          <Icon name="cross" />
+          Ganzes Geschäft ablehnen
+        </button>
+        <button type="button" className="ki-btn" data-autofocus onClick={onClose}>
+          Abbrechen
+        </button>
+      </div>
+    </Modal>
+  )
+}
+
+function HelpDialog({ open, onClose, shortcuts, setShortcuts }: { open: boolean; onClose: () => void; shortcuts: boolean; setShortcuts: (on: boolean) => void }) {
+  return (
+    <Modal open={open} onClose={onClose} labelledBy="ki-dh-h">
+      <h2 id="ki-dh-h">Tastenkürzel</h2>
+      <dl className="ki-keys">
+        <dt>
+          <kbd>j</kbd> <kbd>k</kbd>
+        </dt>
+        <dd>nächstes bzw. voriges Geschäft</dd>
+        <dt>
+          <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>
+        </dt>
+        <dd>zu Kurztext, Zusammenfassung, Einfache Sprache</dd>
+        <dt>
+          <kbd>⌘Z</kbd> / <kbd>Ctrl+Z</kbd>
+        </dt>
+        <dd>Rückgängig: letzter Schritt im Entwurf (nicht in einem Textfeld)</dd>
+        <dt>
+          <kbd>↑</kbd> <kbd>↓</kbd>
+        </dt>
+        <dd>in der Liste: Geschäft wählen, Enter öffnet</dd>
+        <dt>
+          <kbd>⌘↵</kbd> / <kbd>Ctrl+Enter</kbd>
+        </dt>
+        <dd>Bearbeitung übernehmen</dd>
+        <dt>
+          <kbd>Esc</kbd>
+        </dt>
+        <dd>Bearbeitung oder Rückfrage abbrechen, Fenster schliessen, am Handy zurück zur Liste</dd>
+        <dt>
+          <kbd>?</kbd>
+        </dt>
+        <dd>diese Hilfe</dd>
+      </dl>
+      <label className="ki-check">
+        <input type="checkbox" checked={shortcuts} onChange={(e) => setShortcuts(e.target.checked)} />
+        <span>
+          Kürzel mit einer Taste (j, k, 1 bis 3, ?) an
+          <small>Ausschalten, wenn sie mit einer Spracheingabe oder einem Hilfsmittel kollidieren. Gilt bis zum Neuladen.</small>
+        </span>
+      </label>
+      <p className="ki-small">Kein Kürzel für «Speichern»: Speichern startet einen Workflow und soll nie aus Gewohnheit passieren.</p>
+      <div className="ki-row">
+        <button type="button" className="ki-btn ki-primary" data-autofocus onClick={onClose}>
+          Schliessen
+        </button>
+      </div>
+    </Modal>
+  )
+}
+
+// --- Entwurf und Fortschritt ----------------------------------------------------------------------
+
+type StepState = 'done' | 'run' | 'fail' | 'wait' | 'skip'
+
+function Progress({
+  sent,
+  adopt,
+  runsError,
+  now,
+  started,
+  reloading,
+  onReload,
+  onHide,
+  publish,
+}: {
+  sent: Sent
+  adopt: RunInfo | null
+  runsError: boolean
+  now: number
+  started: Record<string, string>
+  reloading: boolean
+  onReload: () => void
+  onHide: () => void
+  publish: ReactNode
+}) {
+  const age = now - Date.parse(sent.at)
+  // Schritt 2 aus GET api/laeufe (Lauf «Inhalte» seit dem Speichern); lokal nur Trockenlauf
+  let s2: StepState = 'run'
+  let t2 = 'Workflow «Inhalte», meist 5 bis 10 Min.'
+  if (sent.local) {
+    s2 = 'skip'
+    t2 = 'lokal: Trockenlauf, kein Workflow'
+  } else if (!adopt) {
+    t2 = runsError ? 'Stand unter «Letzte Läufe» nicht lesbar' : age < 3 * MIN ? 'wartet auf den Start …' : 'noch nicht unter «Letzte Läufe»; dort nachsehen'
+  } else if (adopt.state === 'wartet') t2 = 'wartet auf den Start …'
+  else if (adopt.state === 'läuft') t2 = 'läuft … meist 5 bis 10 Min.'
+  else if (adopt.state === 'erfolgreich') {
+    s2 = 'done'
+    t2 = 'nach main übernommen'
+  } else {
+    s2 = 'fail'
+    t2 = `${adopt.state}: nichts übernommen, Grund in der Zusammenfassung auf GitHub`
+  }
+  const ready = s2 === 'done' || s2 === 'skip'
+  // Schritt 3: Den Website-Lauf nach «Inhalte» zeigt api/laeufe nicht; erst «Neuen Stand laden» sieht ihn
+  const s3: StepState = sent.loaded ? 'done' : ready ? 'run' : 'wait'
+  const t3 = sent.loaded ? `geladen (Stand ${when(sent.loaded)})` : ready ? 'Website-Lauf nach «Inhalte», einige Minuten; dann «Neuen Stand laden»' : 'Website-Lauf baut das Dashboard neu'
+  const pub = started.datenlauf && Date.parse(started.datenlauf) >= Date.parse(sent.at) ? started.datenlauf : null
+  const s4: StepState = pub ? 'run' : 'wait'
+  const t4 = pub ? `Datenlauf gestartet um ${clock.format(new Date(pub))}, etwa 10 bis 20 Min.; Stand unter «Letzte Läufe»` : 'mit dem nächsten Datenlauf (Zeitplan) oder «Jetzt veröffentlichen»'
+  const steps: [string, string, StepState][] = [
+    ['Übermittelt', `${clock.format(new Date(sent.at))} · ${plural(sent.ids.length, 'Geschäft', 'Geschäfte')}${sent.local ? ' (Trockenlauf)' : ''}`, 'done'],
+    ['Übernommen', t2, s2],
+    ['Neuer Stand', t3, s3],
+    ['Auf der Website', t4, s4],
+  ]
+  const curStep = steps.findIndex(([, , s]) => s !== 'done' && s !== 'skip')
+  const at = curStep < 0 ? 3 : curStep
+  const WORD: Record<StepState, string> = { done: 'erledigt', run: 'läuft', fail: 'fehlgeschlagen', wait: 'wartet', skip: 'entfällt' }
+  return (
+    <div className="ki-prog">
+      <ol className="ki-steps" aria-label="Stand der Übermittlung">
+        {steps.map(([title, text, st], i) => (
+          <li key={title} className={`is-${st}${i === at ? ' is-cur' : ''}`}>
+            <span className="ki-step-n" aria-hidden="true">
+              {st === 'done' ? <Icon name="check" /> : st === 'fail' ? <Icon name="cross" /> : i + 1}
+            </span>
+            <span>
+              {i === at && <span className="ki-stepof">Schritt {i + 1} von 4: </span>}
+              <b>{title}</b>
+              <span className="ki-sr"> ({WORD[st]})</span>
+              <small>
+                {text}
+                {i === 1 && st === 'fail' && adopt?.url ? (
+                  <>
+                    {' '}
+                    <a href={adopt.url} rel="noopener noreferrer" target="_blank">
+                      auf GitHub<span className="ki-sr"> (neues Fenster)</span>
+                    </a>
+                  </>
+                ) : null}
+              </small>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div className="ki-prog-act">
+        {ready && !sent.loaded && (
+          <button type="button" className="ki-btn ki-primary ki-small" disabled={reloading} onClick={onReload}>
+            {reloading ? 'Wird geladen …' : 'Neuen Stand laden'}
+          </button>
+        )}
+        {ready && publish}
+        <button type="button" className="ki-btn ki-small" onClick={onHide}>
+          Ausblenden<span className="ki-sr"> (Stand der Übermittlung)</span>
+        </button>
+      </div>
+      {sent.message && <p className="ki-prog-msg">{sent.message}</p>}
+    </div>
+  )
+}
+
+type DraftItem = { type: 'action'; kind: Kind } | { type: 'edit'; kind: Kind; lang: Lang; sentence: number } | { type: 'whole' }
 
 function DraftBar({
   size,
@@ -1405,12 +2286,16 @@ function DraftBar({
   status,
   server,
   labels,
+  undo,
+  onUndo,
   onDiscard,
   onRemove,
   onOpen,
   onSave,
+  saveWait,
   loose,
   onKeep,
+  progress,
 }: {
   size: { businesses: number; changes: number }
   draft: Draft
@@ -1420,27 +2305,30 @@ function DraftBar({
   status: Status
   server: boolean
   labels: Record<string, string>
+  undo: UndoStep[]
+  onUndo: () => void
   onDiscard: () => void
   onRemove: (b: Business, what: DraftItem) => void
-  onOpen: (b: Business, kind?: Kind) => void
+  onOpen: (b: Business, kind?: Kind, target?: string) => void
   onSave: (force?: boolean) => void
-  loose: { b: Business; kind: Kind }[] // nach «Speichern»: Häkchen, die nicht übernommen sind
+  saveWait: boolean
+  loose: LooseItem[] // nach «Speichern»: offene Bearbeitungen und Rückfragen
   onKeep: () => void
+  progress: ReactNode
 }) {
   // Höhe der Leiste als --ki-draft-h: scroll-padding (Fokus nie verdeckt, WCAG 2.4.11) und Abstand
   const ref = useRef<HTMLElement>(null)
   const warnRef = useRef<HTMLDivElement>(null)
-  const saveRef = useRef<HTMLButtonElement>(null)
   const warn = loose.length > 0 && size.changes > 0
+  const last = undo.at(-1)
   // Warnung beim Speichern: Fokus auf die Warnung, nach «Abbrechen» zurück auf «Speichern»
   useEffect(() => {
     if (warn) warnRef.current?.focus()
   }, [warn])
   const keep = () => {
     onKeep()
-    requestAnimationFrame(() => saveRef.current?.focus())
+    focusLater('ki-save')
   }
-  const shown = size.changes > 0 || !!status
   useEffect(() => {
     const el = ref.current
     const root = document.documentElement
@@ -1453,45 +2341,68 @@ function DraftBar({
       ro.disconnect()
       root.style.removeProperty('--ki-draft-h')
     }
-  }, [shown])
-  if (!shown) return null
+  }, [])
+  const has = size.changes > 0
   return (
     <section className="ki-draft" aria-label="Entwurf" ref={ref}>
       <div className="ki-wrap">
-        {open && size.changes > 0 && (
-          <ul className="ki-draft-list" id="ki-draft-list">
-            {Object.entries(draft).map(([id, d]) => {
-              const b = byId(id)
-              if (!b) return null
-              return (
-                <li key={id}>
-                  <button type="button" className="ki-linkbtn" onClick={() => onOpen(b)}>
-                    {b.number ?? id}
-                  </button>
-                  <ul>
-                    {d.actions.map((a) => (
-                      <li key={a.kind}>
-                        {KIND_LABEL[a.kind]}: {ACTION_LABEL[a.action]}
-                        {a.action === 'approve' ? ` (${langList(a.languages)})` : ''}
-                        {a.action === 'approve' && a.override ? ` · harte Regel übersteuert: ${overrideText(a.override, labels)}` : ''}{' '}
-                        <button type="button" className="ki-btn ki-small" onClick={() => onRemove(b, { type: 'action', kind: a.kind })}>
-                          Entfernen
-                        </button>
-                      </li>
-                    ))}
-                    {d.edits.map((e) => (
-                      <li key={`${e.kind}-${e.lang}-${e.sentence}`}>
-                        {KIND_LABEL[e.kind]} {e.lang}, Satz {e.sentence}: {'delete' in e ? 'löschen' : 'bearbeitet'}{' '}
-                        <button type="button" className="ki-btn ki-small" onClick={() => onRemove(b, { type: 'edit', kind: e.kind, lang: e.lang, sentence: e.sentence })}>
-                          Entfernen
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              )
-            })}
-          </ul>
+        {progress}
+        {open && has && (
+          <div className="ki-sheet" id="ki-draft-list">
+            <h2 className="ki-sheet-h">Im Entwurf</h2>
+            <ul className="ki-draft-list">
+              {Object.entries(draft).map(([id, d]) => {
+                const b = byId(id)
+                if (!b) return null
+                const whole = wholeInDraft(draft, b)
+                return (
+                  <li key={id}>
+                    <button type="button" className="ki-linkbtn" onClick={() => onOpen(b)}>
+                      {b.number ?? id}
+                    </button>{' '}
+                    <span className="ki-small">{b.title}</span>
+                    <ul>
+                      {whole ? (
+                        <li>
+                          <span>
+                            <b>ganzes Geschäft ablehnen</b> ({ALL_KINDS})
+                          </span>
+                          <button type="button" className="ki-btn ki-small" onClick={() => onRemove(b, { type: 'whole' })}>
+                            Entfernen<span className="ki-sr"> ({b.number ?? id}, ganze Ablehnung)</span>
+                          </button>
+                        </li>
+                      ) : (
+                        <>
+                          {d.actions.map((a) => (
+                            <li key={a.kind}>
+                              <span>
+                                {KIND_LABEL[a.kind]}: <b>{ACTION_LABEL[a.action]}</b>
+                                {a.action === 'approve' ? ` (${langList(a.languages)})` : ''}
+                                {a.action === 'approve' && a.override ? ` · harte Regel übersteuert: ${overrideText(a.override, labels)}` : ''}
+                              </span>
+                              <button type="button" className="ki-btn ki-small" onClick={() => onRemove(b, { type: 'action', kind: a.kind })}>
+                                Entfernen<span className="ki-sr"> ({b.number ?? id}, {KIND_LABEL[a.kind]})</span>
+                              </button>
+                            </li>
+                          ))}
+                          {d.edits.map((e) => (
+                            <li key={`${e.kind}-${e.lang}-${e.sentence}`}>
+                              <span>
+                                {KIND_LABEL[e.kind]} {e.lang}, Satz {e.sentence}: <b>{'delete' in e ? 'löschen' : 'bearbeitet'}</b>
+                              </span>
+                              <button type="button" className="ki-btn ki-small" onClick={() => onRemove(b, { type: 'edit', kind: e.kind, lang: e.lang, sentence: e.sentence })}>
+                                Entfernen<span className="ki-sr"> ({b.number ?? id}, {KIND_LABEL[e.kind]} {e.lang}, Satz {e.sentence})</span>
+                              </button>
+                            </li>
+                          ))}
+                        </>
+                      )}
+                    </ul>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
         )}
         {warn && (
           <div
@@ -1506,13 +2417,13 @@ function DraftBar({
             }}
           >
             <p id="ki-draft-warn-h">
-              <strong>Nicht übernommen:</strong> Hier sind Häkchen geändert, aber nicht mit «Freigeben» in den Entwurf gelegt. «Speichern» schickt sie nicht mit.
+              <strong>Nicht übernommen:</strong> Hier ist etwas offen, aber noch nicht im Entwurf. «Speichern» schickt es nicht mit.
             </p>
             <ul>
-              {loose.map(({ b, kind }) => (
-                <li key={`${b.id}:${kind}`}>
-                  <button type="button" className="ki-linkbtn" onClick={() => onOpen(b, kind)}>
-                    {b.number ?? b.id} · {KIND_LABEL[kind]}
+              {loose.map((x) => (
+                <li key={x.key}>
+                  <button type="button" className="ki-linkbtn" onClick={() => onOpen(x.b, x.kind, x.target)}>
+                    {x.b.number ?? x.b.id} · {x.text}
                   </button>
                 </li>
               ))}
@@ -1527,27 +2438,69 @@ function DraftBar({
             </div>
           </div>
         )}
+        <p className={`ki-status${status ? ` is-${status.kind}` : ''}`} role="status">
+          {status?.text}
+        </p>
         <div className="ki-draft-row">
-          <p className={`ki-status${status ? ` is-${status.kind}` : ''}`} role="status">
-            {status?.text}
-          </p>
-          {size.changes > 0 && (
-            <>
-              <span className="ki-draft-count">
-                Entwurf: {plural(size.changes, 'Änderung', 'Änderungen')} in {plural(size.businesses, 'Geschäft', 'Geschäften')}
+          <button
+            type="button"
+            id="ki-draft-what"
+            className="ki-draft-what"
+            aria-expanded={has ? open : undefined}
+            aria-controls={has ? 'ki-draft-list' : undefined}
+            aria-disabled={!has || undefined}
+            onClick={() => has && setOpen(!open)}
+          >
+            <span className={`ki-count${has ? ' has' : ''}`} aria-hidden="true">
+              {size.changes}
+            </span>
+            <span className="ki-draft-text">
+              <b>
+                {has ? (
+                  <>
+                    <span className="ki-lg">
+                      Entwurf: {plural(size.changes, 'Änderung', 'Änderungen')} in {plural(size.businesses, 'Geschäft', 'Geschäften')}
+                    </span>
+                    <span className="ki-sm">Entwurf: {plural(size.changes, 'Änderung', 'Änderungen')}</span>
+                  </>
+                ) : (
+                  'Entwurf: leer'
+                )}
+              </b>
+              <span className="ki-draft-last">
+                {has ? (last ? `Zuletzt: ${last.text}` : '') : 'Freigaben, Ablehnungen und Bearbeitungen sammeln sich hier bis zum Speichern.'}
               </span>
-              <button type="button" className="ki-btn ki-small" aria-expanded={open} aria-controls="ki-draft-list" onClick={() => setOpen(!open)}>
-                {open ? 'Liste schliessen' : 'Ansehen'}
-              </button>
-              <button type="button" className="ki-btn" onClick={onDiscard}>
-                Verwerfen
-              </button>
-              <button type="button" className="ki-btn ki-primary" ref={saveRef} disabled={status?.kind === 'busy'} onClick={() => onSave()}>
-                {server ? 'Speichern' : 'Speichern (Trockenlauf)'}
-              </button>
-            </>
-          )}
+            </span>
+          </button>
+          <div className="ki-draft-act">
+            <button type="button" className="ki-btn" disabled={!last} onClick={onUndo} title="⌘Z bzw. Ctrl+Z">
+              <Icon name="undo" />
+              <span className="ki-lbl">Rückgängig</span>
+              <span className="ki-sr">{last ? `: ${last.text}` : ''}</span>
+            </button>
+            <button type="button" className="ki-btn ki-hide-s" disabled={!has} aria-expanded={has ? open : undefined} aria-controls={has ? 'ki-draft-list' : undefined} onClick={() => setOpen(!open)}>
+              {open && has ? 'Liste schliessen' : 'Ansehen'}
+            </button>
+            <button type="button" className="ki-btn ki-hide-s" disabled={!has} onClick={onDiscard}>
+              Verwerfen
+            </button>
+            <button
+              type="button"
+              id="ki-save"
+              className="ki-btn ki-primary"
+              disabled={!has || status?.kind === 'busy' || saveWait}
+              aria-describedby={saveWait && has ? 'ki-save-why' : undefined}
+              onClick={() => onSave()}
+            >
+              {server ? 'Speichern' : <>Speichern<span className="ki-lg"> (Trockenlauf)</span></>}
+            </button>
+          </div>
         </div>
+        {saveWait && has && (
+          <p className="ki-small ki-save-why" id="ki-save-why">
+            Speichern geht wieder, sobald die Übernahme «Inhalte» läuft: Ein neuer Start verdrängte die wartende.
+          </p>
+        )}
       </div>
     </section>
   )
