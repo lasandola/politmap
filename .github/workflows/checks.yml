@@ -50,10 +50,17 @@ jobs:
           if [ -n "$TAG" ]; then
             case "$TAG" in daten-"$COUNCIL"-*) ;; *) echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0 ;; esac
           else
-            # Neuster Release dieses Rats, Pre-Releases eingeschlossen.
-            TAG=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
-              --jq "[.[] | select(.draft | not) | select(.tag_name | startswith(\"daten-$COUNCIL-\"))]
-                    | sort_by(.published_at // .created_at) | last | .tag_name // empty")
+            # Neuster Release dieses Rats, Pre-Releases eingeschlossen. Alle Seiten lesen: Andere
+            # Releases (z. B. website-…) können die ersten 100 füllen.
+            : > releases.jsonl
+            for page in 1 2 3 4 5 6 7 8 9 10; do
+              gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" > page.json
+              [ "$(jq length page.json)" -gt 0 ] || break
+              jq -c '.[] | select(.draft | not)
+                | {tag: .tag_name, at: (.published_at // .created_at)}' page.json >> releases.jsonl
+            done
+            TAG=$(jq -rs --arg p "daten-$COUNCIL-" \
+              '[.[] | select(.tag | startswith($p))] | sort_by(.at) | last | .tag // empty' releases.jsonl)
           fi
           if [ -z "$TAG" ]; then
             echo "Kein Release für $COUNCIL gefunden." >> "$GITHUB_STEP_SUMMARY"
