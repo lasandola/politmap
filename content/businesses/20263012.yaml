@@ -20,9 +20,9 @@ texts:
     summary:
     - text: Die Motion fordert eine Definition der Grundpflegeleistungen durch pflegende Angehörige, die über die obligatorische Krankenpflegeversicherung (OKP) abgerechnet werden können.
       facts: [f1]
-    - text: Dabei sollen unter anderem die familiäre Fürsorgepflicht, das Alter der pflegenden Person und Ausbildungsanforderungen berücksichtigt werden.
+    - text: Dabei sollen Aspekte wie die familiäre Fürsorgepflicht, das Alter der pflegenden Person und Ausbildungsanforderungen berücksichtigt werden.
       facts: [f2]
-    - text: Zudem wird die Prüfung einer Definition von pflegenden Angehörigen, des arbeitsrechtlichen Status sowie nationaler Normkosten verlangt.
+    - text: Zudem wird die Einführung einer Definition von pflegenden Angehörigen sowie die Prüfung deren arbeitsrechtlichen Status und nationaler Normkosten verlangt.
       facts: [f4]
     - text: Der Bundesrat beantragt die Ablehnung der Motion.
       facts: [f5]
@@ -40,13 +40,13 @@ texts:
     - text: La Mo. demande de définir les soins de base fournis par les proches aidants et de clarifier leur rémunération par l'AOS.
       facts: [f1]
     summary:
-    - text: La Mo. demande une définition des soins de base fournis par les proches aidants qui peuvent être pris en charge par l'assurance obligatoire des soins (AOS).
+    - text: La motion demande de définir les soins de base fournis par les proches aidants qui peuvent être pris en charge par l'assurance obligatoire des soins (AOS).
       facts: [f1]
-    - text: Le devoir d'assistance au sein de la famille, l'âge de la personne soignante et les exigences en matière de formation doivent notamment être pris en compte.
+    - text: Des aspects tels que le devoir d'assistance au sein de la famille, l'âge de la personne soignante et les exigences en matière de formation doivent être pris en compte.
       facts: [f2]
-    - text: L'examen d'une définition des proches aidants, de leur statut en regard du droit du travail ainsi que de coûts standard nationaux est également demandé.
+    - text: En outre, elle demande l'introduction d'une définition des proches aidants ainsi que l'examen de leur statut au regard du droit du travail et de coûts standard nationaux.
       facts: [f4]
-    - text: Le Conseil fédéral propose le rejet de la Mo.
+    - text: Le Conseil fédéral propose le rejet de la motion.
       facts: [f5]
     summaryEasy:
     - text: La Mo. veut clarifier quels soins par les proches l'AOS paie.
@@ -62,13 +62,13 @@ texts:
     - text: La Mo. chiede di definire le prestazioni di cura di base dei familiari curanti e di chiarirne la rimunerazione AOMS.
       facts: [f1]
     summary:
-    - text: La Mo. chiede di definire le prestazioni di cura di base fornite dai familiari curanti che possono essere fatturate tramite l'assicurazione obbligatoria delle cure medico-sanitarie (AOMS).
+    - text: La mozione chiede di definire le prestazioni di cura di base fornite dai familiari curanti che possono essere fornite a carico dell’assicurazione obbligatoria delle cure medico-sanitarie (AOMS).
       facts: [f1]
-    - text: In tal senso devono essere considerati, tra l'altro, il dovere di assistenza familiare, l'età della persona curante e i requisiti di formazione.
+    - text: In tal senso, devono essere considerati aspetti quali il dovere di assistenza familiare, l’età della persona curante e le esigenze in materia di formazione.
       facts: [f2]
-    - text: Viene inoltre richiesta la verifica di una definizione di «familiari curanti», del loro statuto dal punto di vista del diritto del lavoro e di costi standard validi a livello nazionale.
+    - text: Viene inoltre richiesta l’introduzione di una definizione di «familiari curanti», nonché l’esame del loro statuto dal punto di vista del diritto del lavoro e di una definizione dei costi standard a livello nazionale.
       facts: [f4]
-    - text: Il Consiglio federale propone di respingere la Mo.
+    - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f5]
     summaryEasy:
     - text: La Mo. vuole chiarire quali cure dei familiari paga l'AOMS.
@@ -111,7 +111,7 @@ facts:
   statement: Laut Bundesrat sind arbeitsrechtliche Aspekte nicht über das KVG oder dessen Verordnungen zu regeln.
   quote: dass weder das KVG noch dessen Verordnungen, darunter insbesondere die Verordnung über die Krankenversicherung (KVV; SR 832.102), die richtigen Erlasse sind, um diese Aspekte zu regeln
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -123,23 +123,16 @@ checks:
     lang: de
     text: summaryEasy
     detail: Lesbarkeit 55.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 624 Zeichen, Ziel 600
   - check: glossary_form
     level: warn
     lang: fr
     text: teaser
     sentence: 1
-    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
-  - check: glossary_form
-    level: warn
-    lang: fr
-    text: summary
-    sentence: 1
-    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
-  - check: glossary_form
-    level: warn
-    lang: fr
-    text: summary
-    sentence: 4
     detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
   - check: glossary_form
     level: warn
@@ -158,18 +151,6 @@ checks:
     lang: it
     text: teaser
     sentence: 1
-    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
-  - check: glossary_form
-    level: warn
-    lang: it
-    text: summary
-    sentence: 1
-    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
-  - check: glossary_form
-    level: warn
-    lang: it
-    text: summary
-    sentence: 4
     detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
   - check: glossary_form
     level: warn
@@ -189,37 +170,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
-    textsHash: 956810bba3fb
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 6919e40f6997
+    kindHashes:
+      teaser: 90accb30e1b7
+      summary: 594c9cbba8d4
+      summaryEasy: 2fb753e1d9dd
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«Prüfung einer Definition»: Das Zitat sagt «Einführung einer Definition», nicht «Prüfung einer Definition». Die Prüfung betrifft laut Zitat nur den arbeitsrechtlichen Status und die Normkosten, nicht die Definition selbst.'
+    findings: []
     usage:
-      inputTokens: 16879
-      outputTokens: 3114
-      seconds: 16.9
-      calls: 10
-      chf: 0.019469
+      inputTokens: 23026
+      outputTokens: 4440
+      seconds: 33.0
+      calls: 13
+      chf: 0.027136
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
-      lang: it
+      lang: fr
       text: summary
-      sentence: 1
-      detail: '«fornite dai»: Der deutsche Satz sagt nicht, dass die Angehörigen die Leistungen ''erbringen'' (fornite), sondern nur, dass diese ''durch'' sie erbracht werden und über OKP abgerechnet werden können'
+      sentence: 3
+      detail: '«et de coûts standard nationaux»: Der deutsche Satz sagt ''nationaler Normkosten'', nicht ''coûts standard'' (Standardkosten). ''Normkosten'' und ''Standardkosten'' sind begrifflich verschieden.'
       kind: addition
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 3
-      detail: '«validi a livello nazionale»: Der deutsche Satz sagt ''nationaler Normkosten'', nicht ''kosten gültig auf nationaler Ebene'' – ''Normkosten'' ist ein spezifischer Begriff, nicht nur ''Kosten, die national gültig sind'''
+      detail: '«una definizione dei costi standard a livello nazionale»: Der deutsche Satz sagt ''nationaler Normkosten'', nicht ''eine Definition der Normkosten'''
       kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:46:33+00:00'
@@ -227,13 +206,13 @@ source:
   hash: sha256:cc4999de6027ce67
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263012
 generated:
-  date: '2026-12-15'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.16.0
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -341,11 +320,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 22939
-    outputTokens: 2383
-    seconds: 32.1
-    calls: 10
-    chf: 0.005541
+    inputTokens: 30510
+    outputTokens: 3122
+    seconds: 41.4
+    calls: 13
+    chf: 0.007351
     structuredOutput: json_schema
   translation:
     from: de
@@ -363,7 +342,8 @@ generated:
     changedSentences: 1
     retranslated: [fr.summary.3, it.summary.3]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: ai_new_fact
@@ -376,20 +356,21 @@ generated:
       - Dabei sollen unter anderem die familiäre Fürsorgepflicht, das Alter der pflegenden Person und Ausbildungsanforderungen berücksichtigt werden.
       - Zudem wird die Prüfung einer Definition von pflegenden Angehörigen, des arbeitsrechtlichen Status sowie nationaler Normkosten verlangt.
       - Der Bundesrat beantragt die Ablehnung der Motion.
-    accepted: false
-    released: [teaser, summaryEasy]
+    accepted: true
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 7024
-        outputTokens: 684
-        seconds: 7.9
+        inputTokens: 7571
+        outputTokens: 739
+        seconds: 9.3
         calls: 3
-        chf: 0.001678
+        chf: 0.00181
         structuredOutput: json_schema
       checker:
-        inputTokens: 5323
-        outputTokens: 1037
-        seconds: 4.6
+        inputTokens: 6147
+        outputTokens: 1326
+        seconds: 16.1
         calls: 3
-        chf: 0.006305
+        chf: 0.007666
         structuredOutput: json_schema
+  firstDate: '2026-12-15'

@@ -180,11 +180,11 @@ checks:
       sentence: 3
       detail: '«Personen ohne Wohnsitz in der Schweiz»: Das Zitat nennt zwei Gruppen: Drittstaatsangehörige mit Wohnsitz in der Schweiz UND Personen ohne Wohnsitz in der Schweiz. Der Satz lässt die erste Gruppe weg und suggeriert, es gälte nur für Personen ohne Wohnsitz.'
     usage:
-      inputTokens: 14582
-      outputTokens: 2389
-      seconds: 22.0
-      calls: 9
-      chf: 0.015916
+      inputTokens: 20150
+      outputTokens: 3710
+      seconds: 75.7
+      calls: 12
+      chf: 0.02322
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
@@ -376,11 +376,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 27173
-    outputTokens: 2479
-    seconds: 36.8
-    calls: 11
-    chf: 0.006426
+    inputTokens: 35430
+    outputTokens: 3006
+    seconds: 43.4
+    calls: 14
+    chf: 0.008288
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -407,7 +407,8 @@ generated:
     changedSentences: 1
     retranslated: [fr.summaryEasy.3, it.summaryEasy.3]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summaryEasy]
     before:
     - check: ai_contradiction
@@ -425,16 +426,16 @@ generated:
     released: [teaser, summary]
     usage:
       writer:
-        inputTokens: 7796
-        outputTokens: 770
-        seconds: 13.1
+        inputTokens: 8257
+        outputTokens: 527
+        seconds: 6.6
         calls: 3
-        chf: 0.001867
+        chf: 0.001862
         structuredOutput: json_schema
       checker:
-        inputTokens: 4990
-        outputTokens: 865
-        seconds: 7.1
+        inputTokens: 5568
+        outputTokens: 1321
+        seconds: 53.7
         calls: 3
-        chf: 0.005589
+        chf: 0.007304
         structuredOutput: json_schema

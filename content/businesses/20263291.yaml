@@ -109,6 +109,18 @@ checks:
     text: summary
     sentence: 1
     detail: nécessaire
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Adoption»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Adoption»'
   ai:
     model:
       key: kimi-k2.6
@@ -131,11 +143,11 @@ checks:
       sentence: 2
       detail: '«Verträge mit Firmen»: Die Zitate sprechen von ''Zielvereinbarungen'' und ''rechtliche Grundlagen'' dafür, nicht von ''Verträge''.'
     usage:
-      inputTokens: 17581
-      outputTokens: 7934
-      seconds: 57.7
-      calls: 10
-      chf: 0.034351
+      inputTokens: 23504
+      outputTokens: 10276
+      seconds: 110.1
+      calls: 13
+      chf: 0.04493
       structuredOutput: none
     notes:
     - check: ai_new_fact
@@ -275,11 +287,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 19533
-    outputTokens: 2231
-    seconds: 47.2
-    calls: 11
-    chf: 0.004799
+    inputTokens: 25500
+    outputTokens: 2924
+    seconds: 56.6
+    calls: 14
+    chf: 0.00627
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -319,7 +331,8 @@ generated:
     changedSentences: 2
     retranslated: [fr.summary.2, fr.summaryEasy.4, it.summary.2, it.summaryEasy.4]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summaryEasy]
     before:
     - check: ai_new_fact
@@ -341,16 +354,16 @@ generated:
     released: [teaser, summary]
     usage:
       writer:
-        inputTokens: 5408
-        outputTokens: 526
-        seconds: 9.6
+        inputTokens: 5967
+        outputTokens: 693
+        seconds: 9.4
         calls: 3
-        chf: 0.001292
+        chf: 0.001471
         structuredOutput: json_schema
       checker:
-        inputTokens: 5083
-        outputTokens: 946
-        seconds: 5.1
+        inputTokens: 5923
+        outputTokens: 2342
+        seconds: 52.4
         calls: 3
-        chf: 0.005888
+        chf: 0.01058
         structuredOutput: json_schema

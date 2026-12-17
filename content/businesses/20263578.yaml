@@ -18,12 +18,12 @@ texts:
     - text: Eine Motion verlangt, dass die FINMA dem Öffentlichkeitsgesetz unterstellt wird.
       facts: [f1]
     summary:
-    - text: Die Motion fordert eine Änderung des Öffentlichkeitsgesetzes, damit die FINMA nicht mehr vollständig vom Geltungsbereich ausgenommen ist.
+    - text: Die Motion fordert eine Änderung des Öffentlichkeitsgesetzes, damit die FINMA den Zugang zu amtlichen Dokumenten nur noch über eine gesetzliche Ausnahme verweigern kann.
       facts: [f1]
-    - text: Laut Begründung trage die aktuelle Ausnahme zu mangelnder Transparenz über die Tätigkeit der Behörde bei.
+    - text: Laut Begründung trage die aktuelle vollständige Ausnahme zu mangelnder Transparenz über die Tätigkeit der Behörde bei.
       facts: [f2]
-    - text: Der Bundesrat begründet die Ausnahme mit dem Schutz von Geschäfts- und Berufsgeheimnissen.
-      facts: [f4]
+    - text: Der Bundesrat schlägt stattdessen Informationspflichten über Endverfügungen in Enforcementverfahren vor.
+      facts: [f5]
     - text: Der Bundesrat beantragt die Ablehnung der Motion.
       facts: [f6]
     summaryEasy:
@@ -42,13 +42,13 @@ texts:
     - text: Une Motion demande que la FINMA soit soumise à la loi sur la transparence.
       facts: [f1]
     summary:
-    - text: La Motion demande une modification de la loi sur la transparence afin que la FINMA ne soit plus totalement exclue de son champ d'application.
+    - text: La motion demande une modification de la Loi fédérale sur le principe de la transparence dans l’administration afin que la FINMA ne puisse refuser l’accès aux documents officiels que sur la base d’une exception légale.
       facts: [f1]
-    - text: Selon le développement, l'exception actuelle contribue au manque de transparence concernant l'activité de l'autorité.
+    - text: Selon le développement, l’exclusion totale actuelle contribue au manque de transparence concernant l’activité de l’autorité.
       facts: [f2]
-    - text: Le Conseil fédéral justifie l'exception par la protection des secrets d'affaires et professionnels.
-      facts: [f4]
-    - text: Le Conseil fédéral propose le Rejet de la Motion.
+    - text: Le Conseil fédéral propose à la place des obligations d’informer le public sur les décisions finales issues de procédures d’enforcement.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
       facts: [f6]
     summaryEasy:
     - text: Une Motion veut plus de transparence à la FINMA.
@@ -66,12 +66,12 @@ texts:
     - text: Una mozione chiede che la FINMA sia assoggettata alla legge sulla trasparenza.
       facts: [f1]
     summary:
-    - text: La mozione chiede una modifica della legge sulla trasparenza affinché la FINMA non sia più completamente esclusa dal campo d’applicazione.
+    - text: La mozione chiede una modifica della legge sulla trasparenza affinché la FINMA possa negare l'accesso ai documenti ufficiali solo invocando un'eccezione legale.
       facts: [f1]
-    - text: Secondo la motivazione, l’attuale esclusione contribuisce alla mancanza di trasparenza sull’attività dell’autorità.
+    - text: Secondo la motivazione, l'attuale esclusione completa contribuisce alla mancanza di trasparenza sull'attività dell'autorità.
       facts: [f2]
-    - text: Il Consiglio federale giustifica l'eccezione con la protezione dei segreti d'ufficio e professionali.
-      facts: [f4]
+    - text: Il Consiglio federale propone invece degli obblighi di informazione in merito alle decisioni finali nei procedimenti di enforcement.
+      facts: [f5]
     - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f6]
     summaryEasy:
@@ -117,32 +117,61 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
-  rules: []
+  status: warn
+  rules:
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion», gross «Rejet»'
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
-    textsHash: 90ce5048ba10
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 0716261d6a1d
+    kindHashes:
+      teaser: f90f90662d13
+      summary: f638c83546dd
+      summaryEasy: 64f2127e6a67
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«begründet die Ausnahme»: Das Zitat gibt nur eine Begründung für die Ablehnung der Motion, nicht für die bestehende Ausnahme selbst.'
+    findings: []
     usage:
-      inputTokens: 9931
-      outputTokens: 1889
-      seconds: 7.9
-      calls: 6
-      chf: 0.011626
+      inputTokens: 15704
+      outputTokens: 3480
+      seconds: 42.3
+      calls: 9
+      chf: 0.019862
       structuredOutput: json_schema
-    rounds: 2
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«totale»: Der deutsche Satz sagt «vollständige Ausnahme», nicht «totale Ausnahme» – «totale» ist eine Verstärkung, die im Deutschen nicht steht. Zudem: «concernant» statt «über» ändert nichts, aber «totale» ist eine Zusatznuance.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Vuole proteggere i segreti d''affari e professionali»: Der deutsche Satz sagt nur, dass der Bundesrat Geschäfts- und Berufsgeheimnisse schützen will, aber nicht, dass dies sein Grund für die Ablehnung der Motion ist. Die Übersetzung suggeriert durch das fehlende Subjekt und den Kontext, dass dies die Begründung des Bundesrats für seine Ablehnung ist, was im deutschen Satz nicht steht.'
+      kind: addition
 source:
   snapshot: parl_ws/sr/session_5215/20261211T152612Z
   downloadedAt: '2026-12-11T15:27:08+00:00'
@@ -150,13 +179,13 @@ source:
   hash: sha256:2569c9cefa06adf0
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263578
 generated:
-  date: '2026-12-15'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.16.0
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -216,11 +245,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 18784
-    outputTokens: 1805
-    seconds: 21.0
-    calls: 8
-    chf: 0.004479
+    inputTokens: 26726
+    outputTokens: 2412
+    seconds: 32.9
+    calls: 11
+    chf: 0.00631
     structuredOutput: json_schema
   translation:
     from: de
@@ -238,7 +267,8 @@ generated:
     changedSentences: 1
     retranslated: [fr.summary.3, it.summary.3]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: ai_new_fact
@@ -251,20 +281,21 @@ generated:
       - Laut Begründung trage die aktuelle Ausnahme zu mangelnder Transparenz über die Tätigkeit der Behörde bei.
       - Der Bundesrat begründet die Ausnahme mit dem Schutz von Geschäfts- und Berufsgeheimnissen.
       - Der Bundesrat beantragt die Ablehnung der Motion.
-    stopped: deutsche Fassung mit Befund fail in summary
-    accepted: false
-    released: [teaser, summaryEasy]
+    accepted: true
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 1696
-        outputTokens: 154
-        seconds: 1.6
-        calls: 1
-        chf: 0.000401
+        inputTokens: 7942
+        outputTokens: 607
+        seconds: 11.9
+        calls: 3
+        chf: 0.001831
         structuredOutput: json_schema
       checker:
-        inputTokens: 0
-        outputTokens: 0
-        seconds: 0.0
-        calls: 0
-        chf: 0.0
+        inputTokens: 5773
+        outputTokens: 1591
+        seconds: 34.4
+        calls: 3
+        chf: 0.008237
+        structuredOutput: json_schema
+  firstDate: '2026-12-15'

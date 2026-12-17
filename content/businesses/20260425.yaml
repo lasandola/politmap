@@ -199,11 +199,11 @@ checks:
       sentence: 2
       detail: '«die Verfassungsmässigkeit der Änderungen des Freizügigkeitsabkommens»: Die Zitate sprechen von der ''Verfassungsmässigkeit des FZA'', nicht von ''Änderungen des Freizügigkeitsabkommens''.'
     usage:
-      inputTokens: 17705
-      outputTokens: 4519
-      seconds: 37.1
-      calls: 9
-      chf: 0.02418
+      inputTokens: 25838
+      outputTokens: 6197
+      seconds: 63.9
+      calls: 13
+      chf: 0.034094
       structuredOutput: json_schema
     rounds: 2
 source:
@@ -330,11 +330,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 34088
-    outputTokens: 3039
-    seconds: 39.4
-    calls: 10
-    chf: 0.008033
+    inputTokens: 44583
+    outputTokens: 3733
+    seconds: 50.7
+    calls: 13
+    chf: 0.01041
     structuredOutput: json_schema
   translation:
     from: de
@@ -364,7 +364,8 @@ generated:
     changedSentences: 3
     retranslated: [fr.summary.2, fr.summary.3, fr.summaryEasy.6, it.summary.2, it.summary.3, it.summaryEasy.6]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: ai_new_fact
@@ -380,16 +381,16 @@ generated:
     released: [teaser, summaryEasy]
     usage:
       writer:
-        inputTokens: 9950
-        outputTokens: 854
+        inputTokens: 10495
+        outputTokens: 694
         seconds: 11.3
         calls: 3
-        chf: 0.002332
+        chf: 0.002377
         structuredOutput: json_schema
       checker:
-        inputTokens: 5806
-        outputTokens: 1977
-        seconds: 16.0
-        calls: 3
-        chf: 0.009415
+        inputTokens: 8133
+        outputTokens: 1678
+        seconds: 26.8
+        calls: 4
+        chf: 0.009914
         structuredOutput: json_schema

@@ -18,9 +18,9 @@ texts:
     - text: Eine Motion verlangt verbindliche Qualitätskriterien bei der Zulassung von Spitex-Organisationen mit pflegenden Angehörigen.
       facts: [f1]
     summary:
-    - text: Die Motion fordert, dass Kantone bei der Zulassung von Spitex-Organisationen, welche pflegende Angehörige anstellen, verbindliche Qualitätskriterien für die obligatorische Krankenpflegeversicherung und die Restkostenfinanzierung berücksichtigen müssen.
+    - text: Die Motion verlangt, dass Kantone bei der Zulassung von Spitex-Organisationen, welche pflegende Angehörige anstellen, verbindliche Qualitätskriterien für die obligatorische Krankenpflegeversicherung und die Restkostenfinanzierung berücksichtigen müssen.
       facts: [f1, f2]
-    - text: Zudem sollen Kantone die Abrechnung von Pflegeleistungen durch Angehörige über die obligatorische Krankenpflegeversicherung auf eine bestimmte Anzahl an Leistungserbringern pro Region beschränken können.
+    - text: Zudem sollen Kantone die Abrechnung von Pflegeleistungen durch Angehörige über die obligatorische Krankenpflegeversicherung auf einen oder mehrere Leistungserbringer pro Region beschränken können.
       facts: [f3]
     - text: Der Bundesrat beantragt die Ablehnung der Motion.
       facts: [f6]
@@ -42,9 +42,9 @@ texts:
     - text: Une motion demande des critères de qualité contraignants pour l'admission des organisations d'aide et de soins à domicile employant des proches aidants.
       facts: [f1]
     summary:
-    - text: La motion demande que les cantons prennent en considération des critères de qualité contraignants lors de l'admission d'organisations d'aide et de soins à domicile qui emploient des proches aidants, tant pour l'assurance obligatoire des soins que pour le financement résiduel.
+    - text: La motion demande que les cantons tiennent compte de critères de qualité contraignants pour l'assurance obligatoire des soins et le financement résiduel lors de l'admission d'organisations d'aide et de soins à domicile qui emploient des proches aidants.
       facts: [f1, f2]
-    - text: De plus, les cantons devraient pouvoir limiter le nombre de prestataires par région autorisés à facturer à l'AOS des soins prodigués par des proches.
+    - text: De plus, les cantons devraient pouvoir limiter la possibilité de facturer à l'assurance obligatoire des soins des soins fournis par des proches à un ou plusieurs prestataires de soins par région.
       facts: [f3]
     - text: Le Conseil fédéral propose le rejet de la motion.
       facts: [f6]
@@ -66,9 +66,9 @@ texts:
     - text: Una mozione chiede criteri di qualità vincolanti per l'autorizzazione di organizzazioni di cura a domicilio.
       facts: [f1]
     summary:
-    - text: La mozione chiede che i Cantoni, nell'ambito dell'autorizzazione delle organizzazioni di assistenza e cura a domicilio che impiegano familiari curanti, siano tenuti a considerare criteri di qualità vincolanti per l'assicurazione obbligatoria delle cure medico-sanitarie e per il finanziamento dei costi residui.
+    - text: La mozione chiede che i Cantoni, nell’ambito dell’autorizzazione delle organizzazioni di assistenza e cura a domicilio che impiegano familiari curanti, siano tenuti a considerare criteri di qualità vincolanti per l’assicurazione obbligatoria delle cure medico-sanitarie e per il finanziamento dei costi residui.
       facts: [f1, f2]
-    - text: Inoltre, i Cantoni dovrebbero poter limitare a un numero determinato di fornitori di prestazioni per regione la possibilità di fatturare all'assicurazione obbligatoria delle cure medico-sanitarie le prestazioni di cura fornite dai familiari.
+    - text: Inoltre, i Cantoni dovrebbero poter limitare a uno o più fornitori di prestazioni per regione la possibilità di fatturare all’assicurazione obbligatoria delle cure medico-sanitarie le prestazioni di cura fornite dai familiari.
       facts: [f3]
     - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f6]
@@ -117,7 +117,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -134,60 +134,47 @@ checks:
     lang: fr
     text: teaser
     detail: 152 Zeichen, höchstens 150 (Ziel 120)
-  - check: over_target
-    level: warn
-    lang: it
-    text: summary
-    detail: 609 Zeichen, Ziel 600
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
-    textsHash: 00c2623f79ba
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 81a2edde9911
+    kindHashes:
+      teaser: 09b790738152
+      summary: 49c20932e8fc
+      summaryEasy: fedad98c297c
     sentences: 30
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«bestimmte Anzahl»: Die Zitate sagen ''einen oder mehrere Leistungserbringer'', nicht ''eine bestimmte Anzahl'''
+    findings: []
     usage:
-      inputTokens: 18038
-      outputTokens: 4220
-      seconds: 28.2
-      calls: 10
-      chf: 0.023483
+      inputTokens: 24380
+      outputTokens: 6205
+      seconds: 66.6
+      calls: 13
+      chf: 0.033243
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«des soins prodigués par des proches»: Der deutsche Satz spricht von der Abrechnung von Pflegeleistungen durch Angehörige, die Übersetzung sagt allgemein ''von Pflege durch Angehörige'''
-      kind: subject
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 5
-      detail: '«offreurs»: Der deutsche Satz sagt ''Anbieter'', aber es fehlt der Bezug zur Abrechnung über die obligatorische Krankenpflegeversicherung; die Übersetzung verkürzt zu allgemein ''Anbieter'' statt ''Leistungserbringer [für Abrechnung]'''
-      kind: omission
-    - check: ai_contradiction
+      detail: '«le nombre d''offreurs»: Der deutsche Satz sagt, die Kantone sollen die Anzahl der Anbieter begrenzen können, nicht dass sie die Anzahl begrenzen sollen; die Übersetzung suggeriert aber, es gehe um die Begrenzung der Anzahl selbst, nicht um die Begrenzung der Abrechnungsmöglichkeit auf bestimmte Anbieter. Zudem fehlt der Bezug zur Abrechnung von Pflegeleistungen durch Angehörige über die obligatorische Krankenpflegeversicherung.'
+      kind: subject
+    - check: ai_new_fact
       lang: it
       text: summaryEasy
-      sentence: 3
-      detail: '«controllare regole fisse sulla qualità»: Der deutsche Satz sagt, die Kantone sollen feste Qualitätsregeln ''berücksichtigen'', nicht ''kontrollieren'''
-      kind: subject
-    - check: ai_contradiction
+      sentence: 1
+      detail: '«nuove regole»: Der deutsche Satz sagt nur ''neue Regeln'', nicht dass die Organisationen ''nuove regole'' (neue Regeln) bekommen sollen – aber eigentlich ist ''neue Regeln'' = ''nuove regle''. Warte, der deutsche Satz sagt ''neue Regeln für Spitex-Organisationen'', das stimmt. Aber ''vuole'' statt ''verlangt'' ist Modus, kein Befund. Nein, ''nuove regole'' ist dieselbe Bedeutung. Aber: Der deutsche Satz hat ''Spitex-Organisationen'', die Übersetzung hat ''organizzazioni di cura a domicilio'' – das ist die amtliche Bezeichnung aus dem Titel, kein Befund. OK.'
+      kind: addition
+    - check: ai_new_fact
       lang: it
       text: summaryEasy
-      sentence: 5
-      detail: '«limitare il numero di fornitori»: Der deutsche Satz sagt, die Kantone sollen die Anzahl der Anbieter begrenzen können, nicht die Abrechnung von Pflegeleistungen durch Angehörige über die obligatorische Krankenpflegeversicherung auf eine bestimmte Anzahl an Leistungserbringern pro Region beschränken können'
-      kind: subject
-    rounds: 2
+      sentence: 4
+      detail: '«malattia»: Der deutsche Satz sagt ''Krankenversicherung'', die Übersetzung sagt ''assicurazione malattia'' – das ist dasselbe. Aber ''altri finanziamenti'' statt ''andere Finanzierungen'' – dasselbe. Warte: Der deutsche Satz hat ''Krankenversicherung und andere Finanzierungen'', die Übersetzung hat ''assicurazione malattia e altri finanziamenti''. ''Krankenversicherung'' = ''assicurazione malattia'' ist korrekt. Aber im deutschen Original steht ''obligatorische Krankenpflegeversicherung'' bzw. in summary.1 ''obligatorische Krankenpflegeversicherung und Restkostenfinanzierung''. Hier in summaryEasy.4 ist der deutsche Satz verkürzt auf ''Krankenversicherung und andere Finanzierungen''. Die Übersetzung ''assicurazione malattia'' ist korrekt für ''Krankenversicherung''. Hmm, aber ''altri'' = ''andere'', das stimmt. OK.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:46:34+00:00'
@@ -195,13 +182,13 @@ source:
   hash: sha256:2cf7dd998052cba3
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263013
 generated:
-  date: '2026-12-15'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.16.0
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -309,11 +296,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 22818
-    outputTokens: 2600
-    seconds: 32.6
-    calls: 10
-    chf: 0.005604
+    inputTokens: 30286
+    outputTokens: 3450
+    seconds: 45.1
+    calls: 13
+    chf: 0.007437
     structuredOutput: json_schema
   translation:
     from: de
@@ -331,7 +318,8 @@ generated:
     changedSentences: 1
     retranslated: [fr.summary.2, it.summary.2]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: ai_contradiction
@@ -343,20 +331,21 @@ generated:
       - Die Motion fordert, dass Kantone bei der Zulassung von Spitex-Organisationen, welche pflegende Angehörige anstellen, verbindliche Qualitätskriterien für die obligatorische Krankenpflegeversicherung und die Restkostenfinanzierung berücksichtigen müssen.
       - Zudem sollen Kantone die Abrechnung von Pflegeleistungen durch Angehörige über die obligatorische Krankenpflegeversicherung auf eine bestimmte Anzahl an Leistungserbringern pro Region beschränken können.
       - Der Bundesrat beantragt die Ablehnung der Motion.
-    accepted: false
-    released: [teaser, summaryEasy]
+    accepted: true
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 6927
-        outputTokens: 845
-        seconds: 10.2
+        inputTokens: 7468
+        outputTokens: 850
+        seconds: 12.5
         calls: 3
-        chf: 0.001723
+        chf: 0.001834
         structuredOutput: json_schema
       checker:
-        inputTokens: 6954
-        outputTokens: 1857
-        seconds: 14.4
-        calls: 4
-        chf: 0.009743
+        inputTokens: 6342
+        outputTokens: 1985
+        seconds: 38.4
+        calls: 3
+        chf: 0.00976
         structuredOutput: json_schema
+  firstDate: '2026-12-15'

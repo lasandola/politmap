@@ -118,6 +118,36 @@ checks:
     lang: fr
     text: teaser
     detail: 126 Zeichen, Ziel 120
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion», gross «Rejet»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
   ai:
     model:
       key: kimi-k2.6
@@ -135,11 +165,11 @@ checks:
       sentence: 2
       detail: '«Terrorismus»: Das Zitat sagt «schwersten Verbrechen und Terrorismus», nicht «selbst bei Terrorismus» als separate Kategorie. Der Satz suggeriert, Terrorismus sei ein eigener Fall neben schwersten Verbrechen, während das Zitat Terrorismus als Beispiel für schwerste Verbrechen nennt.'
     usage:
-      inputTokens: 17022
-      outputTokens: 3355
-      seconds: 34.6
-      calls: 10
-      chf: 0.020278
+      inputTokens: 24851
+      outputTokens: 4845
+      seconds: 66.4
+      calls: 14
+      chf: 0.029446
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
@@ -294,11 +324,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 22498
-    outputTokens: 2267
-    seconds: 29.6
-    calls: 10
-    chf: 0.005406
+    inputTokens: 29848
+    outputTokens: 2870
+    seconds: 41.3
+    calls: 13
+    chf: 0.007118
     structuredOutput: json_schema
   translation:
     from: de
@@ -322,7 +352,8 @@ generated:
     changedSentences: 2
     retranslated: [fr.summary.1, fr.summaryEasy.3, it.summary.1, it.summaryEasy.3]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: ai_contradiction
@@ -338,16 +369,16 @@ generated:
     released: [teaser, summaryEasy]
     usage:
       writer:
-        inputTokens: 6885
-        outputTokens: 707
-        seconds: 9.4
+        inputTokens: 7350
+        outputTokens: 603
+        seconds: 11.7
         calls: 3
-        chf: 0.00166
+        chf: 0.001711
         structuredOutput: json_schema
       checker:
-        inputTokens: 6494
-        outputTokens: 1302
-        seconds: 13.7
+        inputTokens: 7829
+        outputTokens: 1490
+        seconds: 31.8
         calls: 4
-        chf: 0.007802
+        chf: 0.009167
         structuredOutput: json_schema

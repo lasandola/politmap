@@ -18,9 +18,11 @@ texts:
     - text: Eine Motion verlangt, dass der Bundesrat die Grundlagen für eine Deklarationspflicht für PFAS schafft.
       facts: [f1]
     summary:
-    - text: Die Motion will eine Deklarationspflicht für per- und polyfluorierte Alkylsubstanzen (PFAS) ermöglichen, um Transparenz bei Alltagsprodukten und Technologien für erneuerbare Energien zu schaffen.
-      facts: [f1, f2, f3]
-    - text: Laut Bundesrat würde eine spezifische Schweizer Kennzeichnungspflicht technische Handelshemmnisse und nicht vertretbare Zusatzkosten verursachen.
+    - text: Die Motion verlangt, dass der Bundesrat die Grundlagen für eine Deklarationspflicht für per- und polyfluorierte Alkylsubstanzen (PFAS) schafft.
+      facts: [f1]
+    - text: Laut Begründung sind PFAS in vielen Alltagsprodukten enthalten und von Bedeutung für die Energiewende.
+      facts: [f2]
+    - text: Der Bundesrat sieht in einer spezifischen Schweizer Kennzeichnungspflicht technische Handelshemmnisse und hält die Zusatzkosten für nicht vertretbar.
       facts: [f5, f6]
     - text: Der Bundesrat beantragt die Ablehnung der Motion.
       facts: [f7]
@@ -42,11 +44,13 @@ texts:
     - text: Une Motion demande que le Conseil fédéral crée les bases légales pour une déclaration obligatoire des PFAS.
       facts: [f1]
     summary:
-    - text: Selon le développement, la Motion veut permettre une déclaration obligatoire pour les substances per- et polyfluoroalkylées (PFAS) afin de créer de la transparence pour les produits du quotidien et les technologies d'énergie renouvelable.
-      facts: [f1, f2, f3]
-    - text: Selon le Conseil fédéral, une obligation de déclaration spécifique à la Suisse causerait des entraves techniques au commerce et des surcoûts non raisonnables.
+    - text: La motion demande que le Conseil fédéral crée les bases légales pour une obligation de déclaration des substances per- et polyfluoroalkylées (PFAS).
+      facts: [f1]
+    - text: Selon le développement, les PFAS sont contenues dans de nombreux produits du quotidien et sont d'importance pour la transition énergétique.
+      facts: [f2]
+    - text: Le Conseil fédéral voit dans une obligation d'étiquetage spécifique à la Suisse des entraves techniques au commerce et considère que les surcoûts ne sont pas raisonnables.
       facts: [f5, f6]
-    - text: Le Conseil fédéral propose le Rejet de la Motion.
+    - text: Le Conseil fédéral propose de rejeter la motion.
       facts: [f7]
     summaryEasy:
     - text: Une Motion veut une obligation de déclaration pour les PFAS.
@@ -66,9 +70,11 @@ texts:
     - text: Una mozione chiede al Consiglio federale di creare le basi per un obbligo di dichiarazione per i PFAS.
       facts: [f1]
     summary:
-    - text: Secondo la motivazione, la mozione mira a rendere possibile un obbligo di dichiarazione per le sostanze perfluoroalchiliche e polifluoroalchiliche (PFAS), al fine di creare trasparenza per i prodotti di uso quotidiano e le tecnologie per le energie rinnovabili.
-      facts: [f1, f2, f3]
-    - text: Secondo il Consiglio federale, un obbligo di etichettatura specifico per la Svizzera causerebbe ostacoli tecnici al commercio e costi aggiuntivi non sostenibili.
+    - text: La mozione chiede che il Consiglio federale crei le basi per introdurre un obbligo di dichiarazione per le sostanze perfluoroalchiliche e polifluoroalchiliche (PFAS).
+      facts: [f1]
+    - text: Secondo la motivazione, le sostanze PFAS sono contenute in molti prodotti di uso quotidiano e sono di importanza per la transizione energetica.
+      facts: [f2]
+    - text: Il Consiglio federale vede in un obbligo di dichiarazione specifico per la Svizzera degli ostacoli tecnici al commercio e ritiene i costi aggiuntivi non sostenibili.
       facts: [f5, f6]
     - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f7]
@@ -122,31 +128,25 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
     lang: de
     text: summaryEasy
     detail: Lesbarkeit 59.9, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: '«Ablehnung»: amtlich «Rejet»'
   - check: glossary_form
     level: warn
     lang: fr
     text: teaser
     sentence: 1
     detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
-  - check: glossary_form
-    level: warn
-    lang: fr
-    text: summary
-    sentence: 1
-    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
-  - check: glossary_form
-    level: warn
-    lang: fr
-    text: summary
-    sentence: 3
-    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion», gross «Rejet»'
   - check: glossary_form
     level: warn
     lang: fr
@@ -165,37 +165,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
-    textsHash: 639cf6b20405
-    sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 1
-      detail: '«Technologien für erneuerbare Energien»: Die Zitate erwähnen die ''Energiewende'', nicht ''Technologien für erneuerbare Energien''.'
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: c9c5d558fd9d
+    kindHashes:
+      teaser: 751c68159e3d
+      summary: 3760200824a4
+      summaryEasy: 81d5190a5cd9
+    sentences: 33
+    findings: []
     usage:
-      inputTokens: 16631
-      outputTokens: 3913
-      seconds: 24.7
-      calls: 9
-      chf: 0.021718
+      inputTokens: 22957
+      outputTokens: 5513
+      seconds: 68.6
+      calls: 12
+      chf: 0.030313
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summary
-      sentence: 2
-      detail: '«obligation de déclaration spécifique à la Suisse»: Der deutsche Satz sagt ''Kennzeichnungspflicht'', nicht ''Deklarationspflicht'' wie in fr.teaser.1 und fr.summary.1; ''déclaration'' vs. ''Kennzeichnung'' ist ein anderer Gegenstand'
+      sentence: 3
+      detail: '«obligation d''étiquetage»: Der deutsche Satz sagt ''Kennzeichnungspflicht'', die Übersetzung sagt ''obligation de déclaration'' (Deklarationspflicht).'
       kind: subject
     - check: ai_contradiction
       lang: it
       text: summary
-      sentence: 2
-      detail: '«un obbligo di etichettatura specifico per la Svizzera»: Der deutsche Satz sagt «Kennzeichnungspflicht», die Übersetzung sagt «obbligo di etichettatura» (Etikettierungspflicht). «Deklarationspflicht» und «Kennzeichnungspflicht» sind verschiedene Konzepte; der deutsche Satz bezieht sich auf die Kennzeichnung, nicht auf die Deklaration.'
+      sentence: 3
+      detail: '«obbligo di dichiarazione specifico per la Svizzera»: Der deutsche Satz sagt ''spezifische Schweizer Kennzeichnungspflicht'', nicht ''obbligo di dichiarazione'' (Deklarationspflicht). Die Übersetzung ändert den Gegenstand von Kennzeichnung zu Deklaration.'
       kind: subject
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5210/20261211T153318Z
   downloadedAt: '2026-12-11T15:35:12+00:00'
@@ -203,13 +201,13 @@ source:
   hash: sha256:95cf26f1e364870a
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253902
 generated:
-  date: '2026-12-15'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.16.0
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -305,11 +303,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 29849
-    outputTokens: 3083
-    seconds: 44.2
-    calls: 12
-    chf: 0.007203
+    inputTokens: 37952
+    outputTokens: 3754
+    seconds: 60.0
+    calls: 15
+    chf: 0.009092
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -349,7 +347,8 @@ generated:
     changedSentences: 2
     retranslated: [fr.summaryEasy.1, fr.summaryEasy.3, it.summaryEasy.1, it.summaryEasy.3]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: ai_new_fact
@@ -361,30 +360,21 @@ generated:
       - Die Motion will eine Deklarationspflicht für per- und polyfluorierte Alkylsubstanzen (PFAS) ermöglichen, um Transparenz bei Alltagsprodukten und Technologien für erneuerbare Energien zu schaffen.
       - Laut Bundesrat würde eine spezifische Schweizer Kennzeichnungspflicht technische Handelshemmnisse und nicht vertretbare Zusatzkosten verursachen.
       - Der Bundesrat beantragt die Ablehnung der Motion.
-    translationCorrection:
-      before:
-      - check: banned_term
-        level: fail
-        lang: fr
-        text: summary
-        sentence: 1
-        detail: importantes
-      sentences: [fr.summary.1]
-      changedSentences: 1
-    accepted: false
-    released: [teaser, summaryEasy]
+    accepted: true
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 10291
-        outputTokens: 948
-        seconds: 13.1
-        calls: 4
-        chf: 0.002437
+        inputTokens: 8103
+        outputTokens: 671
+        seconds: 15.8
+        calls: 3
+        chf: 0.001889
         structuredOutput: json_schema
       checker:
-        inputTokens: 5644
-        outputTokens: 1048
-        seconds: 8.2
+        inputTokens: 6326
+        outputTokens: 1600
+        seconds: 43.9
         calls: 3
-        chf: 0.00653
+        chf: 0.008596
         structuredOutput: json_schema
+  firstDate: '2026-12-15'

@@ -127,6 +127,30 @@ checks:
     lang: it
     text: teaser
     detail: 123 Zeichen, Ziel 120
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion», gross «Adoption»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion», gross «Adoption»'
   ai:
     model:
       key: kimi-k2.6
@@ -293,11 +317,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 16958
-    outputTokens: 2383
-    seconds: 39.8
-    calls: 8
-    chf: 0.004345
+    inputTokens: 19072
+    outputTokens: 2816
+    seconds: 45.0
+    calls: 9
+    chf: 0.004941
     structuredOutput: json_schema
   translation:
     from: de
@@ -321,7 +345,8 @@ generated:
     changedSentences: 2
     retranslated: [fr.teaser.1, fr.summaryEasy.2, it.teaser.1, it.summaryEasy.2]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summaryEasy]
     before:
     - check: ai_new_fact
@@ -343,11 +368,11 @@ generated:
     released: [teaser, summary]
     usage:
       writer:
-        inputTokens: 1939
-        outputTokens: 434
-        seconds: 6.7
+        inputTokens: 2114
+        outputTokens: 433
+        seconds: 5.2
         calls: 1
-        chf: 0.000561
+        chf: 0.000596
         structuredOutput: json_schema
       checker:
         inputTokens: 0

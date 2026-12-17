@@ -25,13 +25,15 @@ texts:
     - text: Der Bundesrat beantragt die Ablehnung des Postulates.
       facts: [f6]
     summaryEasy:
-    - text: Ein Postulat fordert einen Bericht über die Versorgung mit neuen Antibiotika.
+    - text: Das Postulat verlangt einen Bericht vom Bundesrat.
       facts: [f1]
-    - text: Firmen in der Schweiz forschen kaum noch an Antibiotika.
+    - text: Es geht um die Versorgung der Bevölkerung mit neuen Antibiotika.
+      facts: [f1]
+    - text: Laut Begründung haben forschende Firmen in der Schweiz den Markt verlassen.
       facts: [f3]
-    - text: Der Grund sind die geringen Gewinne.
+    - text: Der Grund sind laut Begründung die geringen Gewinne.
       facts: [f3]
-    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+    - text: Der Bundesrat beantragt die Ablehnung.
       facts: [f6]
   fr:
     teaser:
@@ -45,13 +47,15 @@ texts:
     - text: Le Conseil fédéral propose le Rejet du Postulat.
       facts: [f6]
     summaryEasy:
-    - text: Un Postulat demande un rapport sur l'approvisionnement en nouveaux antibiotiques.
+    - text: Le postulat demande un rapport au Conseil fédéral.
       facts: [f1]
-    - text: Selon le développement, les entreprises en Suisse ne font presque plus de recherche sur les antibiotiques.
+    - text: Il s'agit de l'approvisionnement de la population en nouveaux antibiotiques.
+      facts: [f1]
+    - text: Selon le développement, les entreprises qui font de la recherche en Suisse ont quitté le marché.
       facts: [f3]
-    - text: La raison sont les faibles bénéfices, selon le développement.
+    - text: La raison est, selon le développement, les faibles bénéfices.
       facts: [f3]
-    - text: Le Conseil fédéral propose le Rejet du Postulat.
+    - text: Le Conseil fédéral propose le rejet.
       facts: [f6]
   it:
     teaser:
@@ -65,13 +69,15 @@ texts:
     - text: Il Consiglio federale propone di respingere il Postulato.
       facts: [f6]
     summaryEasy:
-    - text: Un Postulato chiede un rapporto sull'approvvigionamento di nuovi antibiotici.
+    - text: Il postulato chiede un rapporto al Consiglio federale.
       facts: [f1]
-    - text: Secondo la motivazione, le aziende in Svizzera non ricercano quasi più antibiotici.
+    - text: Riguarda l'approvvigionamento della popolazione di nuovi antibiotici.
+      facts: [f1]
+    - text: Secondo la motivazione, aziende di ricerca in Svizzera hanno lasciato il mercato.
       facts: [f3]
-    - text: Secondo la motivazione, il motivo sono i bassi profitti.
+    - text: Il motivo sono i bassi profitti, secondo la motivazione.
       facts: [f3]
-    - text: Il Consiglio federale propone di respingere il Postulato.
+    - text: Il Consiglio federale propone di respingere il postulato.
       facts: [f6]
 facts:
 - id: f1
@@ -100,84 +106,85 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
-  - check: missing_attribution
-    level: fail
-    lang: de
-    text: summaryEasy
-    sentence: 2
-    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
-  - check: missing_attribution
-    level: fail
-    lang: de
-    text: summaryEasy
-    sentence: 3
-    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
   - check: sentence_over_target
     level: warn
     lang: fr
     text: summaryEasy
-    sentence: 2
+    sentence: 3
     detail: 16 Wörter, Ziel 15
-  - check: readability
+  - check: glossary_form
     level: warn
     lang: fr
-    text: summaryEasy
-    detail: Lesbarkeit 55.7, Richtwert 60
-  - check: readability
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Po.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Postulat»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Postulat», gross «Rejet»'
+  - check: glossary_form
     level: warn
     lang: it
-    text: summaryEasy
-    detail: Lesbarkeit 59.5, Richtwert 60
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Postulato»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Postulato»'
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
-    textsHash: caf7197140ea
-    sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 2
-      detail: '«forschen kaum noch an Antibiotika»: Die Zitate sagen, dass sich forschende Unternehmen aus dem Antibiotikamarkt zurückgezogen haben, nicht dass sie kaum noch an Antibiotika forschen.'
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 003125ec72e0
+    kindHashes:
+      teaser: 78036bbaa5d0
+      summary: 9b409492c63e
+      summaryEasy: 21c10b061cf8
+    sentences: 27
+    findings: []
     usage:
-      inputTokens: 15874
-      outputTokens: 5473
-      seconds: 42.0
-      calls: 9
-      chf: 0.025943
+      inputTokens: 21624
+      outputTokens: 7259
+      seconds: 116.4
+      calls: 12
+      chf: 0.034751
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«entreprises de recherche»: Der deutsche Satz sagt «forschende Unternehmen» (Unternehmen, die forschen), nicht «Forschungsunternehmen» oder «Unternehmen der Forschung». Es geht um Unternehmen, die forschen, nicht um spezialisierte Forschungsunternehmen.'
-      kind: actor
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 3
-      detail: '«selon le développement»: Der deutsche Satz nennt den Grund einfach als Tatsache, ohne Zuschreibung «laut Begründung».'
+      sentence: 4
+      detail: '«La raison est»: Der deutsche Satz sagt nur, dass die geringen Gewinne laut Begründung der Grund sind; die Übersetzung behauptet zusätzlich explizit ''Die Ursache ist'', was im Deutschen nicht steht.'
       kind: addition
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: it
       text: summary
       sentence: 2
-      detail: '«lasciato il mercato degli antibiotici»: Der deutsche Satz sagt, Unternehmen haben den Markt verlassen; die Übersetzung sagt, sie haben den Markt verlassen, weil... – aber der entscheidende Unterschied ist: Der deutsche Satz sagt ''forschende Unternehmen'' (forscherische Unternehmen), die Übersetzung sagt ''imprese di ricerca'' (Forschungsunternehmen/Forschungseinrichtungen). Zudem impliziert ''lasciato il mercato'' einen vollständigen Rückzug, während ''den Markt verlassen'' im Deutschen dasselbe bedeutet. Hauptbefund jedoch: Die Übersetzung fügt ''poiché'' ein, das im Deutschen zwar implizit ist, aber korrekt wiedergegeben wird. Der echte Befund ist: ''imprese di ricerca'' sind nicht unbedingt ''forschende Unternehmen'' im Sinne von Pharmaunternehmen mit Forschung, sondern können auch reine Forschungseinrichtungen sein. Aber der klare Befund: Die Übersetzung sagt ''lasciato il mercato'' (den Markt verlassen) – das stimmt. Der Fehler ist: ''imprese di ricerca'' vs. ''forschende Unternehmen'' – das ist kein Befund. Neubewertung: ''bassi volumi di vendita rendono difficili i profitti'' vs. ''geringe Absätze kaum Gewinne ermöglichen'' – ''rendono difficili i profitti'' (machen Gewinne schwierig) vs. ''kaum Gewinne ermöglichen'' (ermöglichen kaum Gewinne). Das ist inhaltlich gleich. Aber: ''forschende Unternehmen'' = Unternehmen, die forschen; ''imprese di ricerca'' = Forschungsunternehmen. Das ist in Ordnung. Tatsächlich kein Befund? Warte: ''imprese di ricerca in Svizzera'' – die deutsche Version sagt ''forschende Unternehmen in der Schweiz''. Das ist korrekt. Aber: ''hanno lasciato il mercato degli antibiotici'' – im Deutschen ''den Antibiotikamarkt verlassen''. Korrekt. ''poiché i bassi volumi di vendita rendono difficili i profitti'' – ''da geringe Absätze kaum Gewinne ermöglichen''. ''rendono difficili i profitti'' vs. ''kaum Gewinne ermöglichen''. ''kaum'' = ''a malapena'', nicht ''difficili''. ''kaum Gewinne ermöglichen'' = ermöglichen fast keine Gewinne; ''rendono difficili i profitti'' = machen Gewinne schwierig. Das ist inhaltlich ähnlich, aber ''kaum'' ist stärker als ''difficili''. Kein Befund nach Regeln. Tatsächlich: ''geringe Absätze'' = ''bassi volumi di vendita'', ''kaum Gewinne ermöglichen'' = ''rendono difficili i profitti''. ''kaum'' = quasi, fast nicht; ''difficili'' = schwierig. Das ist eine Nuance, aber kein Faktenunterschied. Ich ändere auf ok.'
-      kind: subject
-    - check: ai_contradiction
+      detail: '«in Svizzera»: Der deutsche Satz sagt nicht explizit, dass die Unternehmen in der Schweiz den Markt verlassen haben, sondern nur dass forschende Unternehmen in der Schweiz den Antibiotikamarkt verlassen haben – die Einschränkung «in Svizzera» bei «imprese di ricerca» ist enger als «forschende Unternehmen in der Schweiz», aber der deutsche Satz sagt tatsächlich, die Unternehmen seien in der Schweiz. Neubetrachtung: Der deutsche Satz sagt «forschende Unternehmen in der Schweiz», also sind sie in der Schweiz. Kein Befund. Warte: «bassi volumi di vendita rendono difficili i profitti» vs «geringe Absätze kaum Gewinne ermöglichen». «Rendono difficili i profitti» (machen Gewinne schwierig) vs «kaum Gewinne ermöglichen» (ermöglichen kaum Gewinne). Das ist inhaltlich gleich. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
       lang: it
       text: summaryEasy
-      sentence: 2
-      detail: '«non ricercano quasi più antibiotici»: Der deutsche Satz sagt, Firmen forschen kaum noch an Antibiotika; die Übersetzung sagt, sie forschen kaum noch Antibiotika (direktes Objekt statt ''an'' + Dativ). ''Ricercare antibiotici'' bedeutet ''Antibiotika suchen/erforschen'', was im Italienischen mehrdeutig sein kann, aber ''forschen an Antibiotika'' = ''ricercare sugli antibiotici''. ''Ricercare antibiotici'' als transitives Verb könnte missverstanden werden als ''Antibiotika suchen''. Aber im Kontext ist es klar. Kein Befund? Warte: ''aziende'' vs. ''Firmen'' = ok. ''non ricercano quasi più'' vs. ''forschen kaum noch''. ''kaum noch'' = ''quasi più''. ''an Antibiotika'' = Präpositionalobjekt. ''ricercare antibiotici'' ohne Präposition ist im Italienischen ungewöhnlich für ''forschen an''. Man würde ''ricercare sugli antibiotici'' oder ''fare ricerca sugli antibiotici'' erwarten. ''Ricercare antibiotici'' suggeriert eher ''Antibiotika suchen/auftreiben''. Das ist ein Bedeutungsunterschied. Aber ist es ein Faktenunterschied? Im Kontext wahrscheinlich verständlich. Aber streng genommen: ''forschen an Antibiotika'' = Forschung betreiben über Antibiotika; ''ricercare antibiotici'' = Antibiotika suchen. Das ist ein subject-Befund? Nein, es ist eher wording. Aber die Richtlinie sagt: ''wording'' nur für Wortwahl oder Nuance. Das ist hier der Fall. Ich ändere auf ok. Nein, warte – ich muss streng sein. ''Ricercare'' transitiv mit direktem Objekt ist im Italienischen für ''recherchieren, ermitteln, suchen'', nicht für ''forschen''. ''Fare ricerca'' oder ''ricercare su'' wäre korrekt. Aber die Übersetzung könnte als ''Antibiotika erforschen'' verstanden werden. Ich entscheide: ok, da im Kontext verständlich und keine Tatsachenänderung.'
-      kind: subject
+      sentence: 4
+      detail: '«secondo la motivazione»: Der deutsche Satz sagt «laut Begründung» vor «die geringen Gewinne», nicht dass der Grund laut Begründung die geringen Gewinne sind. Die italienische Übersetzung wiederholt «secondo la motivazione» am Satzende, obwohl im Deutschen die Begründung nur einmal am Anfang steht. Aber das ist keine neue Tatsache, nur Stil. Neubetrachtung: Der deutsche Satz ist «Der Grund sind laut Begründung die geringen Gewinne.» Die italienische Übersetzung «Il motivo sono i bassi profitti, secondo la motivazione.» sagt denselben Inhalt, nur mit anderer Wortstellung. Kein Befund.'
+      kind: addition
 rejectedFacts:
 - id: f2
   field: submittedText
@@ -192,13 +199,13 @@ source:
   hash: sha256:1f3d5a595a406500
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244524
 generated:
-  date: '2026-12-15'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.16.0
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -282,11 +289,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 27176
-    outputTokens: 2927
-    seconds: 40.4
-    calls: 11
-    chf: 0.006606
+    inputTokens: 35238
+    outputTokens: 3658
+    seconds: 48.6
+    calls: 14
+    chf: 0.008511
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -327,48 +334,42 @@ generated:
     retranslated: [fr.summary.3, fr.summaryEasy.2, it.summary.3, it.summaryEasy.2]
   firstDate: '2026-12-15'
   rewrite:
-    date: '2026-12-15'
-    kinds: [summary, summaryEasy]
+    date: '2026-12-17'
+    forced: true
+    kinds: [summaryEasy]
     before:
-    - check: ai_new_fact
+    - check: missing_attribution
       lang: de
-      text: summary
+      text: summaryEasy
+      sentence: 2
+    - check: missing_attribution
+      lang: de
+      text: summaryEasy
       sentence: 3
     - check: ai_new_fact
       lang: de
       text: summaryEasy
-      sentence: 4
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 5
+      sentence: 2
     previous:
-      summary:
-      - Das Postulat verlangt vom Bundesrat einen Bericht über den Handlungsbedarf und Massnahmen zur Sicherung der Versorgung der Bevölkerung mit neuen Antibiotika.
-      - Laut Begründung haben forschende Unternehmen in der Schweiz den Markt verlassen, da geringe Absätze kaum Gewinne ermöglichen.
-      - Der Bundesrat verweist auf geplante Pull-Anreize sowie Beiträge an internationale Organisationen gemäss dem Vernehmlassungsentwurf zur Revision des Epidemiengesetzes.
-      - Der Bundesrat beantragt die Ablehnung des Postulates.
       summaryEasy:
       - Ein Postulat fordert einen Bericht über die Versorgung mit neuen Antibiotika.
-      - Laut Begründung haben Firmen in der Schweiz den Markt verlassen.
-      - Laut Begründung sind die Gewinne zu gering.
-      - Der Bundesrat plant neue Anreize für die Entwicklung.
-      - Er will auch internationale Programme finanziell unterstützen.
+      - Firmen in der Schweiz forschen kaum noch an Antibiotika.
+      - Der Grund sind die geringen Gewinne.
       - Der Bundesrat beantragt die Ablehnung des Postulates.
     accepted: true
-    released: [teaser, summary]
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 7828
-        outputTokens: 882
-        seconds: 14.7
+        inputTokens: 8062
+        outputTokens: 731
+        seconds: 8.2
         calls: 3
-        chf: 0.001918
+        chf: 0.001905
         structuredOutput: json_schema
       checker:
-        inputTokens: 4781
-        outputTokens: 2301
-        seconds: 19.1
+        inputTokens: 5750
+        outputTokens: 1786
+        seconds: 74.4
         calls: 3
-        chf: 0.009772
+        chf: 0.008808
         structuredOutput: json_schema
