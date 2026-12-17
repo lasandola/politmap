@@ -798,7 +798,7 @@ jobs:
           path: ${{ runner.temp }}/texte
       # Ausgabe für die Einordnung (M6): Konflikt mit main oder Störung bei GitHub ist Klasse B.
       - name: Nach main übernehmen
-        id: push
+        id: take
         continue-on-error: true  # Einordnung im nächsten Schritt
         env:
           GH_TOKEN: ${{ github.token }}
@@ -929,7 +929,7 @@ jobs:
           } 2>&1 | tee "$RUNNER_TEMP/push.log"
       - name: Übernahme einordnen
         id: k_push
-        if: steps.push.outcome == 'failure'
+        if: steps.take.outcome == 'failure'
         env:
           ATTEMPT: ${{ inputs.attempt || '1' }}
         run: >
@@ -947,7 +947,7 @@ jobs:
       # Datenlauf. Ein Fehler hier färbt die übernommenen Texte nicht rot. Auch wenn der Schritt
       # davor rot endet, nachdem er etwas nach main gebracht hat (Übersetzung nicht übernommen).
       - name: Website bauen (Dashboard KI-Texte)
-        if: ${{ !cancelled() && steps.push.outputs.pushed == 'true' }}
+        if: ${{ !cancelled() && steps.take.outputs.pushed == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
           PAUSED: ${{ vars.DEPLOY_PAUSED }}
