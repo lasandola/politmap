@@ -80,7 +80,8 @@ def test_settings_match_yaml_reader(tmp_path):
     assert settings.timezone == data["timezone"]
     assert list(settings.session_times) == data["session_times"]
     assert settings.online_delay_minutes == data["monitoring"]["online_delay_minutes"]
-    assert data["version"] == "1.2.0"
+    # Block monitoring seit 1.2.0 (M8); spätere Versionen ergänzen andere Blöcke (1.3.0: recheck)
+    assert tuple(int(x) for x in data["version"].split(".")) >= (1, 2, 0)
     other = tmp_path / "s.yaml"
     other.write_text("releases:\n  online_delay_minutes: 5\nmonitoring:\n  # x\n  x: 1\n")
     with pytest.raises(ValueError):
