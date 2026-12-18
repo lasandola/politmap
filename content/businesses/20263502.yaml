@@ -1,0 +1,405 @@
+# KI-Texte zu Geschäft 26.3502, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263502
+number: '26.3502'
+title:
+  de: Demokratie stärken. Mit einem Vertretungsreglement für den Nationalrat?
+  fr: Renforcer la démocratie en instaurant un régime de suppléance au Conseil national ?
+  it: Consolidare la democrazia. Con un sistema di supplenze in Consiglio nazionale?
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt eine Prüfung der Konsequenzen eines Vertretungssystems in Nationalratssitzungen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Büro einen Bericht über die Konsequenzen eines Vertretungssystems in Nationalratssitzungen, wobei Erkenntnisse aus kantonalen Systemen und notwendige gesetzgeberische Massnahmen zu prüfen sind.
+      facts: [f1, f2]
+    - text: Laut Begründung führen Abwesenheiten von Ratsmitgliedern zu einem Demokratiedefizit, da die politische Zusammensetzung verändert wird.
+      facts: [f3]
+    - text: Laut Bundesrat sieht ein Vertretungssystem Risiken bei der politischen Verantwortung sowie einen administrativen und finanziellen Mehraufwand, könnte aber das Milizsystem stärken.
+      facts: [f5, f6]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f7]
+    summaryEasy:
+    - text: Das Postulat fordert eine Prüfung für ein Vertretungssystem im Nationalrat.
+      facts: [f1]
+    - text: Es sollen Erfahrungen aus den Kantonen genutzt werden.
+      facts: [f2]
+    - text: Laut Begründung gibt es ein Demokratiedefizit, wenn Ratsmitglieder fehlen.
+      facts: [f3]
+    - text: Der Bundesrat sieht Risiken bei der politischen Verantwortung.
+      facts: [f5]
+    - text: Er sieht auch einen höheren Aufwand bei Geld und Verwaltung.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Le postulat demande d'examiner les conséquences d'un régime de suppléance aux séances du Conseil national.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Bureau un rapport sur les conséquences de l'instauration d'un régime de suppléance pour les séances du Conseil national, en examinant les expériences faites dans les cantons et les mesures législatives nécessaires.
+      facts: [f1, f2]
+    - text: Selon le développement, les absences des membres du conseil entraînent un déficit démocratique, car la composition politique est modifiée.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, un système de suppléance présenterait des risques pour la responsabilité politique ainsi qu'un surcoût administratif et financier, mais pourrait renforcer le système de milice.
+      facts: [f5, f6]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+    summaryEasy:
+    - text: Le postulat demande d'examiner un système de suppléance au Conseil national.
+      facts: [f1]
+    - text: Il faut utiliser les expériences des cantons.
+      facts: [f2]
+    - text: Selon le développement, l'absence de membres crée un déficit démocratique.
+      facts: [f3]
+    - text: Le Conseil fédéral voit des risques pour la responsabilité politique.
+      facts: [f5]
+    - text: Il voit aussi un effort plus grand pour l'argent et l'administration.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Il postulato chiede di valutare le conseguenze di un sistema di supplenze nelle sedute del Consiglio nazionale.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede all'Ufficio Consiglio nazionale un rapporto sulle conseguenze di un sistema di supplenze nelle sedute del Consiglio nazionale, esaminando le esperienze dei sistemi cantonali e le misure legislative necessarie.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, le assenze dei membri del Consiglio portano a un deficit democratico, poiché ne viene modificata la composizione politica.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, un sistema di supplenze comporterebbe rischi per la responsabilità politica e un maggiore onere amministrativo e finanziario, ma potrebbe rafforzare il sistema di milizia.
+      facts: [f5, f6]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Il postulato chiede di valutare un sistema di supplenze nel Consiglio nazionale.
+      facts: [f1]
+    - text: Vanno usate le esperienze dei Cantoni.
+      facts: [f2]
+    - text: Secondo la motivazione, l'assenza di membri crea un deficit democratico.
+      facts: [f3]
+    - text: Il Consiglio federale vede rischi per la responsabilità politica.
+      facts: [f5]
+    - text: Vede anche costi e oneri amministrativi più alti.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Büro soll prüfen und berichten, welche Konsequenzen die Einführung eines Vertretungssystems in Nationalratssitzungen hätte.
+  quote: Das Büro wird beauftragt, zu prüfen und Bericht zu erstatten, welche Konsequenzen die Einführung eines Vertretungssystems in Nationalratssitzungen mit sich bringt.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Prüfung soll Erkenntnisse aus kantonalen Systemen einbeziehen und notwendige gesetzgeberische Massnahmen untersuchen.
+  quote: Er soll dabei auf die Erkenntnisse aus kantonalen Systemen zurückgreifen und untersuchen, welche gesetzgeberischen Massnahmen zur Einführung notwendig sind.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Abwesenheiten von Ratsmitgliedern in den Ratssitzungen zu einem Demokratiedefizit führen, da die politische Zusammensetzung verändert wird.
+  quote: Fällt ein Ratsmitglied mittel- oder gar langfristig aus – beispielsweise aufgrund einer gesundheitlichen Abwesenheit, eines Unfalles oder wegen Elternzeit –, führt dies zu einem massiven Demokratiedefizit, da sich dadurch de facto die politische Zusammensetzung seines Rats verändert.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Büro würde eine Reform eine Änderung der Bundesverfassung erfordern, da die Zahl der Nationalratsmitglieder auf 200 festgelegt ist.
+  quote: Zum einen bedürfte eine solche Reform einer Änderung der Bundesverfassung (Art. 149 Abs. 1 BV; SR 101), da diese die Zahl der Nationalratsmitglieder auf 200 festlegt, ohne Ersatzmitglieder vorzusehen.
+- id: f5
+  field: response
+  lang: de
+  statement: Das Büro sieht Risiken bezüglich der politischen Verantwortung sowie einen administrativen und finanziellen Mehraufwand.
+  quote: Im Weiteren könnte ein Vertretungssystem den Bürgerinnen und Bürgern den Eindruck einer Verwässerung der politischen Verantwortung vermitteln, da die Person nicht immer diejenige wäre, die das Mandat tatsächlich ausübt. In der Praxis würde ein solches System einen administrativen und finanziellen Mehraufwand mit sich bringen.
+- id: f6
+  field: response
+  lang: de
+  statement: Das Büro räumt ein, dass ein Vertretungssystem das Milizsystem stärken und die gesellschaftliche Abbildung im Parlament verbessern könnte.
+  quote: Es würde das Milizsystem stärken, indem es Lösungen für längere Absenzen wie Mutterschafts- oder Elternurlaub, Krankheit, Unfall, Militär- bzw. Zivildienst oder Pflege eines Angehörigen bietet. In dieser Hinsicht würde die Einführung eines Vertretungssystems die Gesellschaft besser im Parlament abbilden.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Das Büro beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 628 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 55.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 637 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: rafforz
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: b9b7144258d6
+    kindHashes:
+      teaser: 2ea30569d6f7
+      summary: cf6b18e3e94e
+      summaryEasy: 7e44849e761a
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 14790
+      outputTokens: 3320
+      seconds: 60.5
+      calls: 6
+      chf: 0.018834
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«effort plus grand pour l''argent et l''administration»: Der deutsche Satz sagt ''höheren Aufwand bei Geld und Verwaltung'', also Mehrkosten und mehr Verwaltung. Die Übersetzung ''effort plus grand pour l''argent'' ist unklar und suggeriert eher einen grösseren Einsatz für Geld zu gewinnen, nicht höhere Kosten.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«all''Ufficio Consiglio nazionale»: Der deutsche Satz sagt «vom Büro», nicht «vom Büro Nationalrat». Die Übersetzung nennt einen anderen Akteur.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5216/20261218T123133Z
+  downloadedAt: '2026-12-18T12:33:03+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f9abaa7ef4ec83d7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263502
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20263502
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20263502
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661013'
+    business: 20240320
+    de:
+      name: Neuenburg
+      abbreviation: NE
+    fr:
+      name: Neuchâtel
+      abbreviation: NE
+    it:
+      name: Neuchâtel
+      abbreviation: NE
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentOrgans.organ
+    key: '10001'
+    business: 20263502
+    de:
+      name: Büro Nationalrat
+      abbreviation: Bü-N
+    fr:
+      name: Bureau Conseil national
+      abbreviation: Bu-N
+    it:
+      name: Ufficio Consiglio nazionale
+      abbreviation: Uf-N
+  - field: organ.council
+    key: '1311000'
+    business: 20263502
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20262012
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20263502
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 20680
+    outputTokens: 2611
+    seconds: 39.3
+    calls: 7
+    chf: 0.00518
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«vom Bundesrat»: Der Satz sagt, das Postulat verlange vom Bundesrat einen Bericht. Die Zitate beauftragen aber das Büro, nicht den Bundesrat. Das ist ein anderer Akteur.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Das Büro Nationalrat (Bü-N)»: Der Satz schreibt die Aussagen dem Büro Nationalrat (Bü-N) zu, aber die Zitate stammen aus der Stellungnahme des Bundesrats. Bei einem Geschäft des Bundesrats wäre ''laut Bundesrat'' richtig, aber eine Zuschreibung an das Bü-N widerspricht der Herkunft des Felds.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Das Bü-N beantragt»: Der Satz sagt, das Bü-N beantrage die Ablehnung. Das Zitat stammt aber aus dem Antrag des Bundesrats, nicht vom Büro Nationalrat. Das ist ein falscher Akteur.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Das Büro Nationalrat»: Der Satz schreibt die Aussage dem Büro Nationalrat zu, aber das Zitat stammt aus der Stellungnahme des Bundesrats. Das ist eine falsche Zuschreibung.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Es sieht»: Der Satz sagt ''Es sieht auch einen höheren Aufwand bei Geld und Verwaltung''. Das Zitat stammt aus der Stellungnahme des Bundesrats, aber das Subjekt ''Es'' bezieht sich implizit auf das Büro Nationalrat aus dem vorherigen Kontext (de.summaryEasy.4). Die Zuschreibung ist falsch.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«Das Büro Nationalrat beantragt»: Der Satz sagt, das Büro Nationalrat beantrage die Ablehnung. Das Zitat stammt aber aus dem Antrag des Bundesrats. Das ist ein falscher Akteur.'
+    previous:
+      de.summary.1: Das Postulat verlangt vom Bundesrat einen Bericht über die Konsequenzen eines Vertretungssystems in Nationalratssitzungen, wobei Erkenntnisse aus kantonalen Systemen und notwendige gesetzgeberische Massnahmen zu prüfen sind.
+      de.summary.3: Das Büro Nationalrat (Bü-N) sieht Risiken bei der politischen Verantwortung sowie einen administrativen und finanziellen Mehraufwand, räumt aber eine mögliche Stärkung des Milizsystems ein.
+      de.summary.4: Das Bü-N beantragt die Ablehnung des Postulats.
+      de.summaryEasy.4: Das Büro Nationalrat sieht Risiken bei der politischen Verantwortung.
+      de.summaryEasy.5: Es sieht auch einen höheren Aufwand bei Geld und Verwaltung.
+      de.summaryEasy.6: Das Büro Nationalrat beantragt die Ablehnung des Postulats.
+    changedSentences: 6
+    retranslated: [fr.summary.1, fr.summary.3, fr.summary.4, fr.summaryEasy.4, fr.summaryEasy.5, fr.summaryEasy.6, it.summary.1, it.summary.3, it.summary.4, it.summaryEasy.4, it.summaryEasy.5, it.summaryEasy.6]
