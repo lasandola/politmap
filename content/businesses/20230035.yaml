@@ -1,0 +1,303 @@
+# KI-Texte zu Geschäft 23.035, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230035
+number: '23.035'
+title:
+  de: Schutz von Investitionen. Abkommen mit Indonesien
+  fr: Protection des investissements. Accord avec l‘Indonésie
+  it: Protezione degli investimenti. Accoro con l'Indonesia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will ein Abkommen mit Indonesien zum Schutz von Investitionen abschliessen.
+      facts: [f1, f2]
+    summary:
+    - text: Der Bundesrat will eine seit 2016 bestehende Vertragslücke schliessen.
+      facts: [f1]
+    - text: Das Abkommen schützt Schweizer und indonesische Investitionen vor politischen Risiken, staatlicher Diskriminierung sowie unrechtmässigen Enteignungen und sichert den freien Transfer von Zahlungen.
+      facts: [f2, f3]
+    - text: Die Einhaltung kann vor einem internationalen Schiedsgericht geltend gemacht werden, wobei dessen Ermessensspielraum eingeschränkt werden soll.
+      facts: [f4, f5]
+    - text: Zudem enthält das Abkommen Bestimmungen zum Regulierungsrecht der Staaten, zur gesellschaftlichen Verantwortung von Unternehmen und zur Korruptionsbekämpfung.
+      facts: [f6]
+    summaryEasy:
+    - text: Der Bundesrat will ein neues Abkommen mit Indonesien.
+      facts: [f1]
+    - text: Es schützt Investitionen vor politischen Risiken und unrechtmässigen Enteignungen.
+      facts: [f2]
+    - text: Zahlungen im Zusammenhang mit Investitionen sollen frei möglich sein.
+      facts: [f3]
+    - text: Bei Streit gibt es ein internationales Schiedsgericht.
+      facts: [f4]
+    - text: Das Abkommen enthält Regeln gegen Korruption.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut conclure un accord avec l'Indonésie sur la protection des investissements.
+      facts: [f1, f2]
+    summary:
+    - text: Le Conseil fédéral veut combler un vide juridique existant depuis 2016.
+      facts: [f1]
+    - text: L'accord protège les investissements suisses et indonésiens contre les risques politiques, la discrimination étatique ainsi que les expropriations illégales, et garantit le libre transfert des paiements.
+      facts: [f2, f3]
+    - text: Le respect de l'accord peut être fait valoir devant un tribunal arbitral international, dont la marge d'appréciation doit être limitée.
+      facts: [f4, f5]
+    - text: En outre, l'accord contient des dispositions sur le droit réglementaire des États, la responsabilité sociétale des entreprises et la lutte contre la corruption.
+      facts: [f6]
+    summaryEasy:
+    - text: Le Conseil fédéral veut un nouvel accord avec l'Indonésie.
+      facts: [f1]
+    - text: Il protège les investissements contre les risques politiques et les expropriations illégales.
+      facts: [f2]
+    - text: Les paiements liés aux investissements doivent être libres.
+      facts: [f3]
+    - text: En cas de litige, il y a un tribunal arbitral international.
+      facts: [f4]
+    - text: L'accord contient des règles contre la corruption.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole concludere un accordo con l'Indonesia sulla protezione degli investimenti.
+      facts: [f1, f2]
+    summary:
+    - text: Il Consiglio federale vuole colmare una lacuna contrattuale esistente dal 2016.
+      facts: [f1]
+    - text: L'accordo protegge gli investimenti svizzeri e indonesiani dai rischi politici, dalla discriminazione statale e dalle espropriazioni illegali, e garantisce il libero trasferimento dei pagamenti.
+      facts: [f2, f3]
+    - text: Il rispetto delle disposizioni può essere fatto valere davanti a un tribunale arbitrale internazionale, il cui margine di discrezionalità deve essere limitato.
+      facts: [f4, f5]
+    - text: Inoltre, l'accordo contiene disposizioni sul diritto di legiferare degli Stati, sulla responsabilità sociale delle imprese e sulla lotta alla corruzione.
+      facts: [f6]
+    summaryEasy:
+    - text: Il Consiglio federale vuole un nuovo accordo con l'Indonesia.
+      facts: [f1]
+    - text: Protegge gli investimenti dai rischi politici e dalle espropriazioni illegali.
+      facts: [f2]
+    - text: I pagamenti per gli investimenti devono essere liberi.
+      facts: [f3]
+    - text: In caso di liti interviene un tribunale arbitrale internazionale.
+      facts: [f4]
+    - text: L'accordo contiene regole contro la corruzione.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen zielt darauf ab, eine Vertragslücke zu schliessen, die seit 2016 besteht.
+  quote: Das Abkommen schliesst die Vertragslücke, welche seit dem Ausserkrafttreten des früheren Abkommens im Jahr 2016 bestand.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen schützt Schweizer und indonesische Investitionen vor politischen Risiken, staatlicher Diskriminierung sowie unrechtmässigen Enteignungen.
+  quote: Das Abkommen gewährt Schweizer Investitionen in Indonesien - wie auch umgekehrt indonesischen Investitionen in der Schweiz - Schutz vor politischen Risiken. Konkret schützt es vor staatlicher Diskriminierung und unrechtmässigen Enteignungen
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen sichert den freien Transfer von Zahlungen im Zusammenhang mit Investitionen.
+  quote: und sichert den freien Transfer für Zahlungen im Zusammenhang mit Investitionen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Einhaltung des Abkommens kann durch Streitbeilegungsverfahren vor einem internationalen Schiedsgericht geltend gemacht werden.
+  quote: Streitbeilegungsverfahren ermöglichen es den Staaten und den Investoren, die Einhaltung des Abkommens wenn nötig vor einem internationalen Schiedsgericht geltend zu machen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen basiert auf einem neuen Verhandlungsansatz, der den Ermessensspielraum der Schiedsgerichte einschränken soll.
+  quote: Im Vergleich zu früher abgeschlossenen Abkommen enthält es zusätzliche Bestimmungen, um den Ermessensspielraum der Schiedsgerichte bei der Auslegung und Anwendung des Abkommens einzuschränken.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen enthält Bestimmungen zum Regulierungsrecht der Staaten, zur gesellschaftlichen Verantwortung von Unternehmen und zur Korruptionsbekämpfung.
+  quote: Zudem tragen spezifische Bestimmungen zum Regulierungsrecht der Staaten, zur gesellschaftlichen Verantwortung der Unternehmen und zur Korruptionsbekämpfung dazu bei, die Ziele des Investitionsschutzes mit jenen der nachhaltigen Entwicklung zu vereinen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.7, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: e1eb3824693f
+    kindHashes:
+      teaser: 1163ebe629f0
+      summary: 6329287df18e
+      summaryEasy: f41e82bf3fd6
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 7053
+      outputTokens: 1499
+      seconds: 15.6
+      calls: 3
+      chf: 0.008729
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«la discrimination étatique»: Der deutsche Satz sagt «staatlicher Diskriminierung», die Übersetzung suggeriert mit «la discrimination étatique» eine spezifische, etablierte Kategorie von Diskriminierung, was eine Nuance hinzufügt.'
+      kind: wording
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«nouvel»: Der deutsche Satz sagt «ein Abkommen», nicht «ein neues Abkommen». Das Wort «nouvel» fügt die Information hinzu, dass es sich um ein neues Abkommen handelt.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«il cui margine di discrezionalità deve essere limitato»: Der deutsche Satz sagt, der Ermessensspielraum soll eingeschränkt werden. Die Übersetzung sagt, er muss limitiert werden, was stärker bindend ist als ''soll''.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«nuovo»: Der deutsche Satz sagt nicht, dass das Abkommen neu sein soll. ''Ein Abkommen'' ist nicht dasselbe wie ''ein neues Abkommen''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«I pagamenti per gli investimenti»: Der deutsche Satz meint Zahlungen im Zusammenhang mit Investitionen, nicht Zahlungen für Investitionen.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:02+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:de6c3f52e38158cf
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230035
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8712
+    outputTokens: 1591
+    seconds: 26.6
+    calls: 4
+    chf: 0.002379
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

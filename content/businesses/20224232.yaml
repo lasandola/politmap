@@ -1,0 +1,250 @@
+# KI-Texte zu Geschäft 22.4232, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224232
+number: '22.4232'
+title:
+  de: Geldwäscherei im Immobilienhandel wirksam bekämpfen. Transparenz bei den Kaufpreisen von Immobilientransaktionen
+  fr: Lutter de manière efficace contre le blanchiment d'argent dans le secteur immobilier en garantissant la transparence des prix de vente
+  it: Combattere in maniera efficace il riciclaggio di denaro nel commercio immobiliare. Trasparenza dei prezzi di acquisto
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine national einheitliche Publikationspflicht von Grundstückshandänderungen inklusive des Transaktionspreises.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine national einheitliche Publikationspflicht von Grundstückshandänderungen inklusive des Transaktionspreises.
+      facts: [f1]
+    - text: Laut Begründung werden Immobilien in der Schweiz genutzt, um Geldwäscherei zu betreiben.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Die Motion will eine neue Pflicht für den Immobilienhandel.
+      facts: [f1]
+    - text: Kaufpreise von Grundstücken sollen national veröffentlicht werden.
+      facts: [f1]
+    - text: Laut Begründung wird Geldwäscherei mit Immobilien in der Schweiz betrieben.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande une obligation nationale uniforme de publier les mutations de biens-fonds et leur prix.
+      facts: [f1]
+    summary:
+    - text: La motion demande une obligation nationale uniforme de publier les mutations de biens-fonds, y compris le prix de la transaction.
+      facts: [f1]
+    - text: Selon le développement, des biens immobiliers sont acquis en Suisse dans le but de blanchir de l'argent.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: La motion veut une nouvelle obligation pour le commerce immobilier.
+      facts: [f1]
+    - text: Les prix de vente des terrains doivent être publiés nationalement.
+      facts: [f1]
+    - text: Selon le développement, on blanchit de l'argent avec des immeubles en Suisse.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede un obbligo uniforme a livello nazionale di pubblicare i trapassi di proprietà di fondi e i prezzi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un obbligo uniforme su scala nazionale di pubblicare i trapassi di proprietà di fondi, inclusi i prezzi delle transazioni.
+      facts: [f1]
+    - text: Secondo la motivazione, in Svizzera l'acquisto di immobili è utilizzato per riciclare denaro.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: La mozione vuole un nuovo obbligo per il commercio immobiliare.
+      facts: [f1]
+    - text: I prezzi d'acquisto dei fondi devono essere pubblicati a livello nazionale.
+      facts: [f1]
+    - text: Secondo la motivazione, in Svizzera si ricicla denaro con gli immobili.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine Vorlage für eine national einheitliche Publikationspflicht von Grundstückshandänderungen inklusive des Transaktionspreises einzubringen.
+  quote: Der Bundesrat wird damit beauftragt, dem Parlament eine Vorlage zur Einführung einer national einheitlichen Publikationspflicht von Handänderungen von Grundstücken inkl. des Transaktionspreises und/oder allfälliger anderer geldwertigen Gegenleistungen zu unterbreiten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Immobilien in der Schweiz genutzt werden, um Geldwäscherei zu betreiben.
+  quote: Im Bericht "Korruption als Geldwäschereivortat" vom April 2019 kommt die interdepartementale Koordinationsgruppe zur Bekämpfung der Geldwäscherei und Terrorismusfinanzierung (KGGT) gestützt auf Verdachtsmeldungen an die Meldestelle für Geldwäscherei (MROS) zum Schluss, dass in der Schweiz der Erwerb von Immobilien dazu verwendet wird, um Geldwäscherei zu betreiben.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung ist die Transparenz der Kaufpreise wichtig, da diese bei der Geldwäscherei durch Überteuerung oder Unterverbriefung eine wesentliche Rolle spielen.
+  quote: 'Die Höhe des Kaufpreises einer Immobilie spielt denn auch eine wesentliche Rolle bei der Geldwäscherei: Einerseits bei der Überteuerung des Preises durch Kaskadenverkäufe und andererseits bei der Unterverbriefung, bei der ein niedrigerer Kaufpreis als der tatsächliche Veräusserungspreis beurkundet wird.'
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat lösen Barzahlungen über 100'000 Franken beim Immobilienkauf oder -verkauf Sorgfaltspflichten aus.
+  quote: Der Immobilienhandel ist in der Schweiz insofern vom Geltungsbereich des Geldwäschereigesetzes (GwG; SR 955.0) erfasst, als Barzahlungen von mehr als 100'000 Franken im Zusammenhang mit dem Kauf oder Verkauf einer Immobilie Sorgfaltspflichten auslösen oder über einen Finanzintermediär abgewickelt werden müssen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat plant bis 2024 die Schaffung einer landesweiten Grundstücksuche für berechtigte Behörden.
+  quote: Weiter wird aufgrund der vom Parlament am 15. Dezember 2017 beschlossenen Änderung des Schweizerischen Zivilgesetzbuches (Beurkundung des Personenstands und Grundbuch, Art. 949b und 949c ZGB) und der damit verbundenen Revision der Grundbuchverordnung bis 2024 eine landesweite Grundstücksuche für berechtigte Behörden geschaffen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 206fdada4b09
+    kindHashes:
+      teaser: a2df89284b81
+      summary: 22de57c9860a
+      summaryEasy: 52fa560198b3
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6179
+      outputTokens: 1217
+      seconds: 8.4
+      calls: 3
+      chf: 0.007358
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«dans le but de»: Der deutsche Satz sagt nur, dass Immobilien genutzt werden, um Geldwäscherei zu betreiben. Die Übersetzung fügt hinzu, dass dies der Zweck des Erwerbs ist («dans le but de»).'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«l''acquisto di immobili è utilizzato»: Der deutsche Satz sagt, Immobilien werden genutzt, um Geldwäscherei zu betreiben. Die Übersetzung sagt, der Kauf von Immobilien wird genutzt – ein engerer Bezug.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:25+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a50ae1aa40190139
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224232
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10361
+    outputTokens: 1476
+    seconds: 21.4
+    calls: 4
+    chf: 0.002663
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

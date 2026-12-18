@@ -1,0 +1,332 @@
+# KI-Texte zu Geschäft 22.4075, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224075
+number: '22.4075'
+title:
+  de: Mieterlass bei Gasdrosselung infolge Gasmangellage
+  fr: Pénurie de gaz. Réduction de loyer en cas de plafonnement du chauffage
+  it: Penuria di gas. Riduzione della pigione in caso di erogazione limitata
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine angemessene Mietreduktion für Mieter, deren Beheizung wegen einer schweren Gasmangellage eingeschränkt wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Massnahmen für eine angemessene Mietreduktion für Mieter, deren Beheizung aufgrund einer schweren Gasmangellage eingeschränkt wird.
+      facts: [f1]
+    - text: Laut Begründung soll damit eine bestehende Ungleichheit ausgeglichen werden.
+      facts: [f2]
+    - text: Der Bundesrat verweist darauf, dass das Mietrecht keine spezifischen Vorgaben zu Mindest- oder Höchsttemperaturen enthält und sieht kein Handlungsbedürfnis für ausserordentliche Unterstützungsmassnahmen aufgrund steigender Energiepreise.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert eine Mietreduktion für Mieter.
+      facts: [f1]
+    - text: Dies gilt, wenn die Heizung wegen einer schweren Gasmangellage eingeschränkt wird.
+      facts: [f1]
+    - text: Laut Begründung soll so eine Ungleichheit ausgeglichen werden.
+      facts: [f2]
+    - text: Der Bundesrat sieht keinen Bedarf für solche Massnahmen.
+      facts: [f3]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande une réduction de loyer adéquate pour les locataires dont le chauffage est plafonné suite à une grave pénurie de gaz.
+      facts: [f1]
+    summary:
+    - text: La motion demande des mesures pour une réduction de loyer adéquate pour les locataires dont le chauffage est plafonné suite à une grave pénurie de gaz.
+      facts: [f1]
+    - text: Selon le développement, cela doit permettre de compenser une inégalité existante.
+      facts: [f2]
+    - text: Le Conseil fédéral souligne que le droit du bail ne contient pas de prescriptions spécifiques sur les températures minimales ou maximales et ne voit pas de nécessité de prendre des mesures de soutien extraordinaires en raison de la hausse des prix de l'énergie.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande une réduction de loyer pour les locataires.
+      facts: [f1]
+    - text: Cela s'applique si le chauffage est plafonné suite à une grave pénurie de gaz.
+      facts: [f1]
+    - text: Selon le développement, cela doit compenser une inégalité.
+      facts: [f2]
+    - text: Le Conseil fédéral ne voit pas de besoin pour de telles mesures.
+      facts: [f3]
+    - text: Il propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede un'adeguata riduzione della pigione per i locatari con riscaldamento limitato per penuria di gas.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede misure per un'adeguata riduzione della pigione per i locatari il cui riscaldamento viene limitato a causa di una grave penuria di gas.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò dovrebbe compensare una disparità esistente.
+      facts: [f2]
+    - text: Il Consiglio federale fa presente che il diritto della locazione non contiene prescrizioni specifiche sulle temperature minime o massime e non ritiene necessario adottare misure di sostegno straordinarie a causa dell'aumento dei prezzi dell'energia.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede una riduzione della pigione per i locatari.
+      facts: [f1]
+    - text: Questo vale se il riscaldamento è limitato per una grave penuria di gas.
+      facts: [f1]
+    - text: Secondo la motivazione, questo serve a compensare una disparità.
+      facts: [f2]
+    - text: Il Consiglio federale non ritiene necessarie tali misure.
+      facts: [f3]
+    - text: Propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Massnahmen für eine angemessene Mietreduktion für Mieter, deren Beheizung aufgrund einer schweren Gasmangellage eingeschränkt wird.
+  quote: Der Bundesrat wird beauftragt, Massnahmen zu erlassen, nach denen Mietern von Liegenschaften, bei denen die Beheizung infolge Eintretens einer schweren Gasmangellage eingeschränkt wird, für die Dauer der eingeschränkten Beheizung eine angemessene Mietreduktion gewährt wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Mietreduktion die Ungleichheit ausgleichen soll, die entsteht, wenn Mieter durch die Entscheidung der Vermieter gegen krisensichere Heizsysteme betroffen sind.
+  quote: Diese Ungleichheit soll durch eine angemessene Mietreduktion ausgeglichen werden.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es kein Handlungsbedürfnis für ausserordentliche Unterstützungsmassnahmen aufgrund steigender Energiepreise.
+  quote: Auf der Basis dieser Arbeiten kam der Bundesrat anfangs November zum Schluss, dass kein Handlungsbedarf für ausserordentliche Unterstützungsmassnahmen besteht.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist darauf, dass das Mietrecht keine spezifischen Vorgaben zu Mindest- oder Höchsttemperaturen enthält.
+  quote: Das Mietrecht macht keine konkreten Vorgaben zu Mindest- oder Höchsttemperaturen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 134 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: c9fbffd73b24
+    kindHashes:
+      teaser: 594b87386e55
+      summary: 1c49b50e64d3
+      summaryEasy: b4c84809f28b
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 14529
+      outputTokens: 4408
+      seconds: 43.3
+      calls: 6
+      chf: 0.021941
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«Una mozione chiede una riduzione della pigione per i locatari»: Der deutsche Satz sagt nicht, dass die Motion eine Mietreduktion ''chiede'' (verlangt/bittet), sondern ''fordert''. Außerdem fehlt die Einschränkung ''angemessen''.'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«non ritiene necessarie tali misure»: Der deutsche Satz sagt ''keinen Bedarf'', nicht ''nicht notwendig''. Fehlend ist zudem die Begründung ''wegen steigender Energiepreise'' und die Einschränkung ''ausserordentliche Unterstützungsmassnahmen''.'
+      kind: omission
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:18+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c801755a9edff949
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224075
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20002'
+    business: 20263854
+    de:
+      name: Sozialdemokratische Fraktion
+      abbreviation: Fraktion S
+    fr:
+      name: Groupe socialiste
+      abbreviation: Groupe S
+    it:
+      name: Gruppo socialista
+      abbreviation: Gruppo S
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18408
+    outputTokens: 1958
+    seconds: 27.5
+    calls: 7
+    chf: 0.004465
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«durch die Entscheidung der Vermieter gegen krisensichere Heizsysteme»: Der Satz behauptet, Mieter seien betroffen durch die Entscheidung der Vermieter gegen krisensichere Heizsysteme. Das Zitat nennt nur die Ungleichheit und die Mietreduktion, nicht die Ursache (Entscheidung der Vermieter gegen krisensichere Systeme).'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«deren Vermieter keine krisensicheren Heizsysteme haben»: Der Satz behauptet, Mieter sollen geschützt werden, deren Vermieter keine krisensicheren Heizsysteme haben. Das Zitat nennt nur die Ungleichheit und die Mietreduktion, nicht die Ursache (fehlende krisensichere Heizsysteme der Vermieter).'
+    previous:
+      de.summary.2: Laut Begründung soll damit die Ungleichheit ausgeglichen werden, wenn Mieter durch die Entscheidung der Vermieter gegen krisensichere Heizsysteme betroffen sind.
+      de.summaryEasy.3: Laut Begründung sollen so Mieter geschützt werden, deren Vermieter keine krisensicheren Heizsysteme haben.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

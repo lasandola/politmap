@@ -1,0 +1,391 @@
+# KI-Texte zu Geschäft 23.4322, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234322
+number: '23.4322'
+title:
+  de: Handhabung der weiteren Verwendung illegal erworbener Daten
+  fr: Utilisation ultérieure des données obtenues illégalement
+  it: Gestione dell'ulteriore utilizzo di dati acquisiti illegalmente
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über den Schutz sensibler persönlicher Daten vor Veröffentlichungen durch soziale und private Medien.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht darüber, wie der Schutz sensibler persönlicher Daten vor Veröffentlichungen durch soziale und private Medien verbessert werden kann.
+      facts: [f1]
+    - text: Es soll geprüft werden, ob die Veröffentlichung rechtswidrig erhobener Daten unter Strafe gestellt werden soll und wann das öffentliche Interesse an einer Veröffentlichung überwiegt.
+      facts: [f2, f3]
+    - text: Laut Bundesrat ist die aktuelle Rechtslage grundsätzlich ausreichend, um die weitere Verwendung illegal erworbener Daten zu erfassen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht.
+      facts: [f1]
+    - text: Es geht um den Schutz von persönlichen Daten.
+      facts: [f1]
+    - text: Der Schutz vor Veröffentlichungen durch Medien soll verbessert werden.
+      facts: [f1]
+    - text: Es soll geprüft werden, ob die Veröffentlichung illegaler Daten bestraft werden muss.
+      facts: [f2]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur la protection des données personnelles sensibles contre leur publication par des médias sociaux et privés.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la manière d'améliorer la protection des données personnelles sensibles contre leur publication par des médias sociaux et privés.
+      facts: [f1]
+    - text: Il s'agit d'examiner si la publication de données obtenues de manière illicite doit être sanctionnée et quand l'intérêt public en faveur d'une publication prévaut.
+      facts: [f2, f3]
+    - text: Selon le Conseil fédéral, le droit en vigueur est fondamentalement suffisant pour appréhender l'utilisation ultérieure de données acquises illégalement.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de protéger les données personnelles.
+      facts: [f1]
+    - text: La protection contre les publications par les médias doit être améliorée.
+      facts: [f1]
+    - text: Il faut examiner si publier des données illégales doit être puni.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla protezione dei dati personali sensibili dalle pubblicazioni tramite i media sociali e privati.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto su come migliorare la protezione dei dati personali sensibili per impedirne la pubblicazione attraverso i media sociali e privati.
+      facts: [f1]
+    - text: Occorre esaminare se la pubblicazione di dati raccolti illegalmente debba essere punita e in quali casi l'interesse pubblico a una pubblicazione prevalga.
+      facts: [f2, f3]
+    - text: Secondo il Consiglio federale, il diritto materiale vigente è in linea di massima sufficiente per coprire un ulteriore utilizzo di dati acquisiti in maniera illecita.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda la protezione dei dati personali.
+      facts: [f1]
+    - text: La protezione contro le pubblicazioni tramite i media deve essere migliorata.
+      facts: [f1]
+    - text: Si deve valutare se punire la pubblicazione di dati illegali.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht aufzeigen, wie der Schutz sensibler persönlicher Daten vor Veröffentlichungen durch soziale und private Medien verbessert werden kann.
+  quote: Der Bundesrat wird aufgefordert in einem Bericht aufzeigen, wie der gesetzliche Schutz sensibler persönlicher Daten vor Veröffentlichungen dieser Daten durch soziale und private Medien verbessert werden kann
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob die Veröffentlichung rechtswidrig erhobener Daten ähnlich einer Daten-Hehlerei unter Strafe gestellt werden soll.
+  quote: Dabei ist zu prüfen, ob die Veröffentlichung rechtswidrig erhobener Daten unter Strafe gestellt werden soll (ähnlich einem Verbot der Daten-Hehlerei).
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es soll untersucht werden, in welchen Fällen das öffentliche Interesse an der Veröffentlichung illegal erlangter Informationen gegenüber dem privaten Interesse überwiegt.
+  quote: Es soll auch geprüft werden, in welchen Fällen überhaupt illegal erlangte Informationen aller Art veröffentlicht werden dürfen, respektive in welchen Sachverhalten das öffentliche Interesse gegenüber dem privaten Interesse, dass die illegal erlangten Daten nicht veröffentlicht werden dürfen, überwiegt
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass persönliche Daten grundsätzlich geschützt bleiben sollen, auch wenn sie zuvor illegal erworben wurden.
+  quote: Persönliche Daten sollen im Grundsatz generell geschützt bleiben, auch wenn sie in einer Vorstufe illegal erworben worden sind und der Veröffentlichung ein Verstoss gegen das Gesetz vorgeht.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die aktuelle Rechtslage grundsätzlich ausreichend, um die weitere Verwendung illegal erworbener Daten zu erfassen.
+  quote: Der Bundesrat hielt in seiner diesbezüglichen Stellungnahme vom 15.2.2023 fest, dass die geltende materielle Rechtslage grundsätzlich ausreichend ist, um eine weitere Verwendung illegal erworbener Daten zu erfassen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt die spezifische Strafbarkeit der Veröffentlichung rechtswidrig erhobener Daten nach dem Vorbild einer Daten-Hehlerei ab.
+  quote: Die Frage, ob die Veröffentlichung rechtswidrig erhobener Daten spezifisch unter Strafe gestellt werden soll (ähnlich einem Verbot der Daten-Hehlerei), hat der Bundesrat daher bereits verneint.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: too_long
+    level: warn
+    lang: de
+    text: teaser
+    detail: 151 Zeichen, höchstens 150 (Ziel 120)
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: verbessert
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: verbessert
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 160 Zeichen, höchstens 150 (Ziel 120)
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: amélior
+  - check: too_long
+    level: warn
+    lang: it
+    text: teaser
+    detail: 154 Zeichen, höchstens 150 (Ziel 120)
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 4524289ed559
+    kindHashes:
+      teaser: 3f7912b36cd1
+      summary: e36f72e5e51f
+      summaryEasy: 5552fe40be33
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 20360
+      outputTokens: 4669
+      seconds: 30.1
+      calls: 9
+      chf: 0.026223
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«les médias»: Der deutsche Satz nennt «soziale und private Medien», die Übersetzung sagt allgemein «les médias» und lässt «soziale und private» weg.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«données illégales»: Der deutsche Satz sagt «illegaler Daten» (illegal erworbene Daten), die Übersetzung sagt «données illégales» (illegale Daten), was einen anderen Bezug hat.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«raccolti illegalmente»: Der deutsche Satz sagt «rechtswidrig erhobener Daten», die Übersetzung sagt «raccolti illegalmente» (illegal gesammelt). «Rechtswidrig erheben» und «illegal sammeln» sind nicht gleich: Erheben ist der aktive Bezug, Sammeln kann auch passiv sein.'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«media»: Der deutsche Satz nennt «soziale und private Medien», die Übersetzung sagt nur «media». Die Einschränkung auf soziale und private Medien fehlt.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«dati illegali»: Der deutsche Satz sagt «illegaler Daten», die Übersetzung sagt «dati illegali». «Illegal erworbene Daten» und «illegale Daten» sind verschieden: Die Daten selbst müssen nicht illegal sein, nur ihr Erwerb.'
+      kind: subject
+source:
+  snapshot: parl_ws/sr/session_5201/20261211T151354Z
+  downloadedAt: '2026-12-11T15:14:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2214bf888c89f992
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234322
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10023'
+    business: 20253020
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20250100
+    kind: Amt
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 28994
+    outputTokens: 2286
+    seconds: 41.3
+    calls: 10
+    chf: 0.006713
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Soziale und private Medien sollen diese Daten nicht veröffentlichen»: Das Zitat fordert einen Bericht über verbesserten Schutz, nicht ein direktes Verbot der Veröffentlichung durch Medien. Der Satz behauptet eine Forderung, die so nicht im Zitat steht.'
+    previous:
+      de.summaryEasy.3: Soziale und private Medien sollen diese Daten nicht veröffentlichen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]
+  firstDate: '2026-12-18'
+  rewrite:
+    date: '2026-12-18'
+    kinds: [teaser]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+    previous:
+      teaser:
+      - Ein Postulat verlangt vom Bundesrat einen Bericht über den Schutz sensibler persönlicher Daten vor Veröffentlichungen.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8780
+        outputTokens: 569
+        seconds: 10.3
+        calls: 3
+        chf: 0.001984
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6818
+        outputTokens: 1582
+        seconds: 12.8
+        calls: 3
+        chf: 0.008837
+        structuredOutput: json_schema

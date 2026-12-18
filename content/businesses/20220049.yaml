@@ -1,0 +1,307 @@
+# KI-Texte zu Geschäft 22.049, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220049
+number: '22.049'
+title:
+  de: ZGB. Änderung (Unternehmensnachfolge)
+  fr: Code civil. Modification (Transmission d'entreprises par succession)
+  it: Codice civile. Modifica (Successione d’imprese)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die familieninterne Unternehmensnachfolge im Erbrecht erleichtern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will die familieninterne Unternehmensnachfolge im Erbrecht erleichtern.
+      facts: [f1]
+    - text: Gerichte sollen künftig unter bestimmten Bedingungen das gesamte Unternehmen einer Erbin oder einem Erben zuweisen können, auch ohne entsprechende Verfügung der verstorbenen Person.
+      facts: [f2]
+    - text: Zudem schlägt der Bundesrat einen Zahlungsaufschub vor, falls die Nachfolgeperson die anderen Erben nicht sofort auszahlen kann.
+      facts: [f3]
+    - text: Der Entwurf sieht zudem spezifische Regeln für den Anrechnungswert bei der Erbteilung vor und will verhindern, dass Pflichtteilsberechtigten gegen ihren Willen eine Minderheitsbeteiligung zugewiesen wird.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Der Bundesrat will die Übergabe von Firmen in der Familie erleichtern.
+      facts: [f1]
+    - text: Gerichte sollen Firmen unter gewissen Bedingungen einer Person zuweisen können.
+      facts: [f2]
+    - text: Das gilt auch ohne einen schriftlichen Willen der verstorbenen Person.
+      facts: [f2]
+    - text: Die Nachfolgeperson soll die anderen Erben eventuell später auszahlen können.
+      facts: [f3]
+    - text: Es gibt neue Regeln für den Wert der Firma bei der Erbteilung.
+      facts: [f4]
+    - text: Niemand soll gegen seinen Willen nur einen kleinen Teil der Firma erhalten.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut faciliter la transmission familiale d'entreprises dans le droit successoral.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut faciliter la transmission familiale d'entreprises dans le droit successoral.
+      facts: [f1]
+    - text: À l'avenir, les tribunaux devraient pouvoir, sous certaines conditions, attribuer l'intégralité de l'entreprise à un seul héritier, même sans disposition de la personne décédée en ce sens.
+      facts: [f2]
+    - text: De plus, le Conseil fédéral propose des délais de paiement si la personne repreneuse n'est pas en mesure de payer immédiatement les autres héritiers.
+      facts: [f3]
+    - text: Le projet prévoit également des règles spécifiques en matière de valeur d'imputation lors du partage de la succession et veut éviter que des héritiers réservataires se voient attribuer une part minoritaire contre leur gré.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut faciliter la transmission familiale des entreprises.
+      facts: [f1]
+    - text: Les tribunaux devraient pouvoir attribuer des entreprises à une personne sous certaines conditions.
+      facts: [f2]
+    - text: Cela vaut aussi sans volonté écrite de la personne décédée.
+      facts: [f2]
+    - text: La personne repreneuse pourrait éventuellement payer les autres héritiers plus tard.
+      facts: [f3]
+    - text: Il y a de nouvelles règles pour la valeur de l'entreprise lors du partage.
+      facts: [f4]
+    - text: Personne ne doit recevoir une petite part de l'entreprise contre son gré.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole agevolare la trasmissione d'imprese per via successoria in seno alla famiglia.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole agevolare la trasmissione d'imprese per via successoria in seno alla famiglia.
+      facts: [f1]
+    - text: In futuro i giudici dovrebbero poter attribuire l'intera impresa a un erede a determinate condizioni, anche senza una disposizione della persona deceduta.
+      facts: [f2]
+    - text: Inoltre, il Consiglio federale propone una dilazione di pagamento nel caso in cui la persona che rileva l'impresa non possa compensare immediatamente gli altri eredi.
+      facts: [f3]
+    - text: Il disegno del Consiglio federale prevede inoltre regole specifiche riguardo al valore d'imputazione nell'ambito della divisione dell'eredità e vuole evitare che agli eredi legittimari venga attribuita, contro la loro volontà, una partecipazione minoritaria.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole agevolare il passaggio delle aziende in famiglia.
+      facts: [f1]
+    - text: I giudici dovrebbero poter assegnare le aziende a una persona a certe condizioni.
+      facts: [f2]
+    - text: Questo vale anche senza la volontà scritta della persona deceduta.
+      facts: [f2]
+    - text: Chi rileva l'azienda dovrebbe poter pagare gli altri eredi eventualmente più tardi.
+      facts: [f3]
+    - text: Ci sono nuove regole per il valore dell'azienda nella divisione dell'eredità.
+      facts: [f4]
+    - text: Nessuno deve ricevere solo una piccola parte dell'azienda contro la propria volontà.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die familieninterne Unternehmensnachfolge im Erbrecht zu erleichtern.
+  quote: Der Bundesrat will die familieninterne Unternehmensnachfolge im Erbrecht erleichtern.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen Gerichte künftig unter bestimmten Bedingungen das gesamte Unternehmen einer Erbin oder einem Erben zuweisen können, auch ohne entsprechende Verfügung der verstorbenen Person.
+  quote: So soll eine Erbin oder ein Erbe das Unternehmen übernehmen können, auch wenn die Erblasserin oder der Erblasser keine diesbezügliche Verfügung getroffen hat. Auf Antrag können Gerichte künftig einer Erbin oder einem Erben unter gewissen Voraussetzungen das gesamte Unternehmen zuweisen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt die Möglichkeit eines Zahlungsaufschubs vor, falls die Nachfolgeperson die anderen Erben nicht sofort auszahlen kann.
+  quote: Hat die Unternehmensnachfolgerin oder der Unternehmensnachfolger Probleme, die anderen Erbinnen und Erben sofort auszuzahlen, schlägt der Bundesrat die Möglichkeit eines Zahlungsaufschubs vor.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Entwurf sieht vor, dass unter gewissen Voraussetzungen ein zu Lebzeiten zugewendetes Unternehmen zum Zeitpunkt der Zuwendung angerechnet werden kann.
+  quote: Ausserdem legt der Entwurf des Bundesrats spezifische Regeln für den Anrechnungswert des Unternehmens im Rahmen der Erbteilung fest, indem neu unter gewissen Voraussetzungen eine Anrechnung eines zu Lebzeiten zugewendeten Unternehmens zum Zuwendungszeitpunkt möglich ist.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Entwurf des Bundesrats soll grundsätzlich verhindert werden, dass Pflichtteilsberechtigten gegen ihren Willen eine Minderheitsbeteiligung an einem Unternehmen zugewiesen wird.
+  quote: So ist grundsätzlich ausgeschlossen, dass diesen der Pflichtteil gegen deren Willen in Form einer Minderheitsbeteiligung an einem Unternehmen zugewiesen werden kann.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 601 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 662 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 687 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 1b6b69a38871
+    kindHashes:
+      teaser: 026299b7b90c
+      summary: 654d413a3c68
+      summaryEasy: 80f9ca99a6d4
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 7390
+      outputTokens: 1622
+      seconds: 14.0
+      calls: 3
+      chf: 0.0093
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«écrite»: Der deutsche Satz sagt «ohne einen Willen», nicht «ohne einen schriftlichen Willen». Die Übersetzung fügt die Eigenschaft «schriftlich» hinzu, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«scritta»: Der deutsche Satz spricht von ''einer entsprechenden Verfügung'', nicht von einem ''schriftlichen Willen''. Die Übersetzung fügt den Aspekt ''schriftlich'' hinzu, der im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«Nessuno»: Der deutsche Satz bezieht sich auf ''Pflichtteilsberechtigte'', nicht auf ''niemand''. Die Übersetzung verallgemeinert auf alle Personen, während der deutsche Satz nur eine bestimmte Gruppe meint.'
+      kind: actor
+source:
+  snapshot: parl_ws/sr/session_5202/20261211T151450Z
+  downloadedAt: '2026-12-11T15:15:16+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:217ee2ed5389584e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220049
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9125
+    outputTokens: 1683
+    seconds: 19.6
+    calls: 4
+    chf: 0.002498
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

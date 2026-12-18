@@ -1,0 +1,285 @@
+# KI-Texte zu Geschäft 22.440, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220440
+number: '22.440'
+title:
+  de: Zunahme der Gewaltbereitschaft und privater Waffenbesitz. Es braucht ein zentrales Waffenregister!
+  fr: Hausse de la propension à la violence et possession d'armes par des particuliers. Pour un registre central des armes!
+  it: L'aumento della propensione alla violenza e il possesso privato di armi rendono indispensabile introdurre un registro centrale delle armi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Einführung einer zentralen Waffendatenbank für sämtliche Feuerwaffen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt die Einführung einer zentralen Waffendatenbank zur Registrierung sämtlicher Feuerwaffen.
+      facts: [f1]
+    - text: Laut Begründung ist die genaue Anzahl der Waffen in Schweizer Privathaushalten wegen eines fehlenden zentralen Registers nicht bezifferbar.
+      facts: [f3]
+    - text: Die Begründung führt an, dass einige Kantone seit Beginn des Ukraine-Kriegs eine massive Zunahme nach Waffenerwerbsscheinen melden.
+      facts: [f2]
+    - text: Ein zentrales Waffenregister würde laut Begründung Transparenz und Sicherheit für die nationale Waffenkontrolle und Rüstungskontrolle schaffen.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative verlangt eine zentrale Datenbank für alle Feuerwaffen.
+      facts: [f1]
+    - text: Laut Begründung ist die Zahl der Waffen in privaten Haushalten nicht genau bekannt.
+      facts: [f3]
+    - text: Einige Kantone melden laut Begründung mehr Waffenerwerbsscheine seit Beginn des Ukraine-Kriegs.
+      facts: [f2]
+    - text: Ein Register würde laut Begründung mehr Sicherheit und Transparenz bringen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande l'introduction d'une banque de données centralisée pour toutes les armes à feu.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande l'introduction d'une banque de données centralisée pour l'enregistrement de toutes les armes à feu.
+      facts: [f1]
+    - text: Selon le développement, le nombre exact d'armes dans les ménages privés suisses ne peut être chiffré en raison de l'absence d'un registre central.
+      facts: [f3]
+    - text: Le développement indique que certains cantons signalent une augmentation massive des demandes de permis d'acquisition d'armes depuis le début de la guerre en Ukraine.
+      facts: [f2]
+    - text: Un registre central des armes créerait, selon le développement, la transparence et la sécurité nécessaires pour le contrôle national des armes et des armements.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire demande une banque de données centralisée pour toutes les armes à feu.
+      facts: [f1]
+    - text: Selon le développement, le nombre d'armes dans les ménages privés n'est pas connu précisément.
+      facts: [f3]
+    - text: Certains cantons signalent, selon le développement, plus de permis d'acquisition d'armes depuis le début de la guerre en Ukraine.
+      facts: [f2]
+    - text: Un registre apporterait, selon le développement, plus de sécurité et de transparence.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'introduzione di una banca dati centralizzata per tutte le armi da fuoco.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede l'introduzione di una banca dati centralizzata per la registrazione di tutte le armi da fuoco.
+      facts: [f1]
+    - text: Secondo la motivazione, il numero esatto di armi nelle economie domestiche svizzere non può essere determinato a causa della mancanza di un registro centrale.
+      facts: [f3]
+    - text: Secondo la motivazione, alcuni Cantoni segnalano un aumento massiccio di permessi di acquisto di armi dall'inizio della guerra in Ucraina.
+      facts: [f2]
+    - text: Un registro centrale delle armi creerebbe, secondo la motivazione, trasparenza e sicurezza per il controllo nazionale delle armi e degli armamenti.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare chiede una banca dati centrale per tutte le armi da fuoco.
+      facts: [f1]
+    - text: Secondo la motivazione, il numero di armi nelle case private non è noto esattamente.
+      facts: [f3]
+    - text: Alcuni Cantoni segnalano, secondo la motivazione, più permessi di acquisto di armi dall'inizio della guerra in Ucraina.
+      facts: [f2]
+    - text: Un registro porterebbe, secondo la motivazione, più sicurezza e trasparenza.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert die Einführung einer zentralen Waffendatenbank zur Registrierung sämtlicher Feuerwaffen.
+  quote: Der Bund führt eine zentrale Waffendatenbank ein, in der sämtliche Feuerwaffen registriert werden müssen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass einige Kantone seit Beginn des Ukraine-Kriegs eine massive Zunahme nach Waffenerwerbsscheinen melden.
+  quote: Seit dem Beginn des Ukraine-Kriegs melden einige Kantone eine massive Zunahme nach Waffenerwerbsscheinen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist die genaue Anzahl der Waffen in Schweizer Privathaushalten aufgrund des fehlenden zentralen Registers nicht bezifferbar.
+  quote: Wie viele Waffen sich heute in Schweizer Privathaushalten befinden, lässt sich wegen eines fehlenden zentralen Waffenregisters nicht exakt beziffern.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung hält fest, dass ein zentrales Waffenregister für die nationale Waffenkontrolle und Rüstungskontrolle Transparenz und Sicherheit schaffen würde.
+  quote: Zur nationalen Waffenkontrolle und Rüstungskontrolle ist es nötig, die Verbreitung von Schusswaffen zu kennen, ein zentrales Waffenregister schafft die nötige Transparenz und Sicherheit.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: massiv
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 38.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 611 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: massiv
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: nécessaire
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: massicci
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 8a2283780656
+    kindHashes:
+      teaser: 253104cedb1a
+      summary: 55f6bcf2bc5e
+      summaryEasy: 75a7126c96b2
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6641
+      outputTokens: 1180
+      seconds: 9.4
+      calls: 3
+      chf: 0.007525
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«controllo nazionale delle armi e degli armamenti»: Der deutsche Satz spricht von Waffenkontrolle und Rüstungskontrolle, die Übersetzung reduziert dies auf eine nationale Kontrolle.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:00+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:0922dd89447bd844
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220440
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 7563
+    outputTokens: 1408
+    seconds: 20.3
+    calls: 4
+    chf: 0.002076
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

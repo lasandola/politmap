@@ -1,0 +1,304 @@
+# KI-Texte zu Geschäft 21.4354, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20214354
+number: '21.4354'
+title:
+  de: Keine Verherrlichung des Dritten Reiches. Nazisymbolik im öffentlichen Raum ausnahmslos verbieten
+  fr: Condamnation ferme du Troisième Reich. Interdire sans exception les symboles nazis dans l'espace public
+  it: Nessuna glorificazione del Terzo Reich. Vietare senza eccezioni la simbolica nazista in pubblico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Nazisymbolik im öffentlichen Raum ausnahmslos verboten wird.
+      facts: [f2, f3]
+    summary:
+    - text: Die Motion verlangt ein Verbot von in der Öffentlichkeit bekannten Nazisymbolen und Nazigesten im realen und digitalen Raum.
+      facts: [f2, f3]
+    - text: Laut Begründung fallen diese nicht unter die Meinungsäusserungsfreiheit.
+      facts: [f3]
+    - text: Der Bundesrat ist der Ansicht, dass Prävention gegen die Verwendung nationalsozialistischer Symbole ohne Propagandazwecke besser geeignet ist als strafrechtliche Repression.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will ein Verbot von bekannten Nazi-Symbolen.
+      facts: [f2]
+    - text: Laut Begründung gilt dies für den realen und digitalen Raum.
+      facts: [f3]
+    - text: Laut Begründung ist das keine Meinungsäusserung.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande l'interdiction sans exception des symboles nazis dans l'espace public.
+      facts: [f2, f3]
+    summary:
+    - text: La motion demande l'interdiction des symboles et gestes nazis connus de tous dans l'espace public, réel comme virtuel.
+      facts: [f2, f3]
+    - text: Selon le développement, ceux-ci ne relèvent pas de la liberté d'expression.
+      facts: [f3]
+    - text: Le Conseil fédéral estime que la prévention contre l'utilisation de symboles national-socialistes sans intention de propagande est mieux adaptée que la répression pénale.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion veut interdire les symboles nazis connus.
+      facts: [f2]
+    - text: Selon le développement, cela concerne l'espace réel et numérique.
+      facts: [f3]
+    - text: Selon le développement, ce n'est pas une opinion.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che la simbolica nazista sia vietata senza eccezioni nello spazio pubblico.
+      facts: [f2, f3]
+    summary:
+    - text: La mozione chiede il divieto di simboli e gesti nazisti noti al pubblico, sia nello spazio reale che in quello digitale.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, questi non rientrano nella libertà di espressione.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene che la prevenzione contro l'utilizzo di simboli nazionalsocialisti senza scopi propagandistici sia più adeguata della repressione penale.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole vietare i simboli nazisti noti.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò vale per lo spazio reale e digitale.
+      facts: [f3]
+    - text: Secondo la motivazione, non si tratta di libertà di espressione.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Verbot gerechtfertigt sei, wenn es sich konkret auf den Holocaust beziehe und nur bekannte Symbole betreffe.
+  quote: Sie gilt jedoch nicht, wenn man das Verbot auf eine konkrete Form des Rassismus, nämlich den Holocaust, bezieht, und einzig die Verwendung von in der Öffentlichkeit bekannten Symbolen verbietet.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung fallen bekannte Nazisymbole und Nazigesten im realen und digitalen Raum nicht unter die Meinungsäusserungsfreiheit.
+  quote: In der Öffentlichkeit bekannte Nazisymbole und Nazigesten im realen und digitalen Raum fallen nicht unter die Meinungsäusserungsfreiheit.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die öffentliche Verwendung rassistischer Symbole ohne Propagandazweck nur mittelbar beeinträchtigend für die Menschenwürde und den öffentlichen Frieden.
+  quote: Jedoch vermag die öffentliche Verwendung rassistischer Symbole ohne Propagandazweck die Menschenwürde und den öffentlichen Frieden nur mittelbar zu beeinträchtigen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine Abgrenzung zwischen strafbarem und straflosem Verhalten kaum möglich sei.
+  quote: Zudem hat der Bundesrat schon früher dargelegt, dass eine Abgrenzung von strafbarem und straflosem Verhalten kaum möglich sei
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass Prävention besser geeignet ist als strafrechtliche Repression gegen die Verwendung nationalsozialistischer Symbole ohne Propagandazwecke.
+  quote: Der Bundesrat ist deshalb nach wie vor überzeugt, dass gegen die Verwendung von nationalsozialistischen Symbolen ohne Propagandazwecke Prävention besser geeignet ist als strafrechtliche Repression.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 6725bbe35464
+    kindHashes:
+      teaser: 950d70ca6b64
+      summary: 0885a2ae1c71
+      summaryEasy: c24341ba7ba7
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6450
+      outputTokens: 1205
+      seconds: 8.0
+      calls: 3
+      chf: 0.007485
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«connus de tous»: Der deutsche Satz sagt ''in der Öffentlichkeit bekannt'', nicht ''allen bekannt''.'
+      kind: addition
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine gesetzliche Grundlage, um die Verwendung von bekannten Kennzeichen des Nationalsozialismus in der realen und digitalen Öffentlichkeit zu verbieten und unter Strafe zu stellen.
+  quote: Der Bundesrat schafft eine eigenständige gesetzliche Grundlage, welche die Verwendung von in der Öffentlichkeit bekannten Kennzeichen des Nationalsozialismus, namentlich von Gesten, Parolen, Grussformen, Zeichen und Fahnen, sowie von Gegenständen, welche solche Kennzeichen darstellen oder enthalten, wie Schriften, Ton- oder Bildaufnahmen oder Abbildungen, in der realen und digitalen Öffentlichkeit verbietet und unter Strafe stellt.
+  reason: Zitat hat 435 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5201/20261211T151354Z
+  downloadedAt: '2026-12-11T15:14:29+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9ff5adb2369a5a70
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20214354
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PETITION
+    business: 20262001
+    de:
+      name: Petition
+      abbreviation: Pet.
+    fr:
+      name: Pétition
+      abbreviation: Pét.
+    it:
+      name: Petizione
+      abbreviation: Pet.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12746
+    outputTokens: 1566
+    seconds: 28.0
+    calls: 5
+    chf: 0.003176
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

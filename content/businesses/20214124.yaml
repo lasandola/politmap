@@ -1,0 +1,307 @@
+# KI-Texte zu Geschäft 21.4124, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20214124
+number: '21.4124'
+title:
+  de: Die Zulagen für verkäste Milch an die Richtpreise der Branchen koppeln, damit sie an die Milchproduzentinnen und -produzenten zurückgegeben werden
+  fr: Conditionner le soutien versé pour le lait transformé en fromage au respect des prix indicatifs des filières afin qu'il revienne aux producteurs de lait
+  it: Vincolare il sostegno versato per il latte trasformato in formaggio al rispetto dei prezzi indicativi delle filiere, affinché vada ai produttori di latte
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert, dass der Zuschlag für verkäste Milch den Milchproduzentinnen und -produzenten zufliesst.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass der Zuschlag für verkäste Milch den Milchproduzentinnen und -produzenten zufliesst.
+      facts: [f1]
+    - text: Dazu soll das Landwirtschaftsgesetz um ein System von an die einzelnen Produzenten bezahlten Milchmindestpreisen ergänzt werden.
+      facts: [f2]
+    - text: Laut Bundesrat würde die Koppelung der Zulage an Mindestpreise eine aufwändige staatliche Kontrolle der Käsereien erfordern.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will den Zuschlag für verkäste Milch an die Produzenten geben.
+      facts: [f1]
+    - text: So soll das Geld an die Milchproduzentinnen und -produzenten gehen.
+      facts: [f1]
+    - text: Das Landwirtschaftsgesetz soll ein System von Milchmindestpreisen erhalten.
+      facts: [f2]
+    - text: Laut Bundesrat wäre die Kontrolle der Käsereien zu aufwändig.
+      facts: [f5]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que le supplément pour le lait transformé en fromage revienne aux producteurs de lait.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le supplément pour le lait transformé en fromage revienne aux producteurs de lait.
+      facts: [f1]
+    - text: À cet effet, la loi sur l'agriculture devrait être complétée par un système de prix minimum du lait payés aux producteurs individuels.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, le fait de lier le supplément à des prix minimum exigerait un contrôle étatique onéreux des fromageries.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut donner le supplément pour le lait transformé en fromage aux producteurs.
+      facts: [f1]
+    - text: L'argent doit ainsi aller aux producteurs de lait.
+      facts: [f1]
+    - text: La loi sur l'agriculture devrait avoir un système de prix minimum du lait.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, le contrôle des fromageries serait trop complexe.
+      facts: [f5]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il supplemento per il latte trasformato in formaggio vada ai produttori di latte.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il supplemento per il latte trasformato in formaggio vada ai produttori di latte.
+      facts: [f1]
+    - text: A tal fine, la legge sull'agricoltura dovrebbe essere integrata con un sistema di prezzi soglia del latte pagati ai singoli produttori.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, il vincolo del supplemento a prezzi soglia richiederebbe un oneroso controllo statale dei caseifici.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole dare il supplemento per il latte trasformato in formaggio ai produttori.
+      facts: [f1]
+    - text: Così il denaro deve andare ai produttori di latte.
+      facts: [f1]
+    - text: La legge sull'agricoltura deve avere un sistema di prezzi soglia per il latte.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, il controllo dei caseifici sarebbe troppo oneroso.
+      facts: [f5]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass die Zulagen für verkäste Milch an Richtpreise gekoppelt werden, um sicherzustellen, dass diese den Milchproduzentinnen und -produzenten zufliesst.
+  quote: Um sicherzustellen, dass der 15-Rappen-Zuschlag für verkäste Milch nach Artikel 38 des Landwirtschaftsgesetzes (LWG) den Milchproduzentinnen und -produzenten zufliesst, beauftrage ich den Bundesrat mit dieser Motion
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird vorgeschlagen, das Landwirtschaftsgesetz um ein System von an die einzelnen Produzenten bezahlten Milchmindestpreisen zu ergänzen.
+  quote: das LWG mit einem System von an die einzelnen Milchproduzentinnen und -produzenten bezahlten Milchmindestpreisen zu ergänzen; dieses System soll Voraussetzung für die Gewährung der Zulage nach Artikel 38 LWG sein
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Für Molkereimilch, die zu Käse für den inländischen Markt verarbeitet wird, soll der Preis inklusive Zulage dem A-Segment der BO Milch entsprechen.
+  quote: Für Molkereimilch, die zu Käse für den inländischen Markt verarbeitet wird, muss der Preis, einschliesslich der Zulage nach Artikel 38 LWG, demjenigen des A-Segments der BO Milch entsprechen.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Für Käse zur Ausfuhr soll der Preis dem Durchschnittspreis des Observatoriums für den europäischen Markt zuzüglich der Zulage entsprechen.
+  quote: Für Molkereimilch, die zu Käse für die Ausfuhr verarbeitet wird, muss der Preis dem Durchschnittspreis des Observatoriums für den europäischen Markt entsprechen, zuzüglich der Zulage nach Artikel 38 LWG.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Koppelung der Zulage an Mindestpreise eine aufwändige staatliche Kontrolle der Käsereien erfordern.
+  quote: Dies würde eine staatliche Kontrolle der Käsereien mit sich ziehen. Jede Käserei müsste genau Buch führen, wie viel Milch in welche Käseproduktion fliesst.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: bae86934ac21
+    kindHashes:
+      teaser: c08c66ab3ea5
+      summary: f9edcd0e4a88
+      summaryEasy: 8f1d6b855c43
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 13730
+      outputTokens: 3160
+      seconds: 18.1
+      calls: 6
+      chf: 0.017718
+      structuredOutput: json_schema
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«prix minimum du lait payés aux producteurs individuels»: Der deutsche Satz sagt «an die einzelnen Produzenten bezahlte Milchmindestpreise», nicht «prix minimum du lait payés aux producteurs individuels». Die Übersetzung fügt «payés» hinzu, was im Deutschen nicht explizit steht, aber die Bedeutung ist identisch. Kein Befund. Warte – «bezahlte» steht im Deutschen, «payés» entspricht das. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5202/20261211T151450Z
+  downloadedAt: '2026-12-11T15:15:13+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:4c7025221d1a8dae
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20214124
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19652
+    outputTokens: 2274
+    seconds: 38.8
+    calls: 7
+    chf: 0.00484
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«an Richtpreise gekoppelt werden»: Der eingereichte Text bezieht sich auf den 15-Rappen-Zuschlag für verkäste Milch und dessen Zufluss an die Produzenten, nicht auf eine Kopplung an Richtpreise.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«an Richtpreise gekoppelt werden»: Der eingereichte Text bezieht sich auf den 15-Rappen-Zuschlag für verkäste Milch, nicht auf eine Kopplung an Richtpreise.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«an Richtpreise koppeln»: Der eingereichte Text bezieht sich auf den 15-Rappen-Zuschlag für verkäste Milch, nicht auf eine Kopplung an Richtpreise.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«soll Mindestpreise für die einzelnen Produzenten erhalten»: Das Zitat spricht von einem System von Milchmindestpreisen, nicht davon, dass das Landwirtschaftsgesetz selbst Mindestpreise erhält.'
+    previous:
+      de.teaser.1: Eine Motion verlangt, dass die Zulagen für verkäste Milch an Richtpreise gekoppelt werden.
+      de.summary.1: Die Motion fordert, dass die Zulagen für verkäste Milch an Richtpreise gekoppelt werden, damit diese den Milchproduzentinnen und -produzenten zufliesst.
+      de.summaryEasy.1: Eine Motion will die Zulagen für verkäste Milch an Richtpreise koppeln.
+      de.summaryEasy.3: Das Landwirtschaftsgesetz soll Mindestpreise für die einzelnen Produzenten erhalten.
+    changedSentences: 4
+    retranslated: [fr.teaser.1, fr.summary.1, fr.summaryEasy.1, fr.summaryEasy.3, it.teaser.1, it.summary.1, it.summaryEasy.1, it.summaryEasy.3]

@@ -1,0 +1,379 @@
+# KI-Texte zu Geschäft 23.3096, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233096
+number: '23.3096'
+title:
+  de: Aussetzung des Resettlement-Programms 2024/25
+  fr: Suspendre le programme de réinstallation 2024/25
+  it: Sospendere il programma di reinsediamento 2024/25
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat das Resettlement-Programm für die Jahre 2024 und 2025 aussetzt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Aussetzung des Resettlement-Programms für die Jahre 2024 und 2025, da die Infrastrukturen laut Begründung vollständig ausgelastet seien.
+      facts: [f1, f2]
+    - text: Zudem seien Personen aus diesen Programmen laut Begründung zeitintensiver, weil sie Mehrfachproblematiken mitbrächten.
+      facts: [f3]
+    - text: Das Programm sieht die Aufnahme von 1'500 bis maximal 2'000 Flüchtlingen vor, wobei das Eidgenössische Justiz- und Polizeidepartement (EJPD) Einreisen bei Bedarf temporär suspendieren könne.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion verlangt, dass der Bundesrat das Resettlement-Programm für 2024 und 2025 stoppt.
+      facts: [f1]
+    - text: Laut Begründung sind die Infrastrukturen voll ausgelastet.
+      facts: [f2]
+    - text: Das Programm sieht die Aufnahme von 1'500 bis maximal 2'000 Flüchtlingen vor.
+      facts: [f4]
+    - text: Das Eidgenössische Justiz- und Polizeidepartement kann Einreisen bei Bedarf vorübergehend stoppen.
+      facts: [f5]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral suspende le programme de réinstallation 2024/25.
+      facts: [f1]
+    summary:
+    - text: La motion demande la suspension du programme de réinstallation pour les années 2024 et 2025, car les infrastructures seraient totalement saturées selon le développement.
+      facts: [f1, f2]
+    - text: De plus, les personnes issues de ces programmes demanderaient plus de temps selon le développement, car elles présenteraient de multiples problématiques.
+      facts: [f3]
+    - text: Le programme prévoit l'admission de 1500 à 2000 réfugiés au maximum, le Département fédéral de justice et police (DFJP) pouvant suspendre temporairement les entrées si nécessaire.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande au Conseil fédéral d'arrêter le programme de réinstallation 2024-2025.
+      facts: [f1]
+    - text: Selon le développement, les infrastructures sont saturées.
+      facts: [f2]
+    - text: Le programme prévoit l'admission de 1500 à 2000 réfugiés au maximum.
+      facts: [f4]
+    - text: Le Département fédéral de justice et police peut stopper les entrées si besoin.
+      facts: [f5]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale sospenda il programma di reinsediamento per gli anni 2024 e 2025.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede la sospensione del programma di reinsediamento per gli anni 2024 e 2025, poiché le infrastrutture sarebbero completamente sature secondo la motivazione.
+      facts: [f1, f2]
+    - text: Inoltre, le persone provenienti da questi programmi richiederebbero più tempo secondo la motivazione, poiché presentano problematiche multiple.
+      facts: [f3]
+    - text: Il programma prevede l'ammissione di 1500 a un massimo di 2000 rifugiati, wobei il Dipartimento federale di giustizia e polizia (DFGP) può sospendere temporaneamente gli ingressi in caso di necessità.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede che il Consiglio federale fermi il programma di reinsediamento per il 2024 e 2025.
+      facts: [f1]
+    - text: Secondo la motivazione, le infrastrutture sono sature.
+      facts: [f2]
+    - text: Il programma prevede l'ammissione di 1500 a un massimo di 2000 rifugiati.
+      facts: [f4]
+    - text: Il Dipartimento federale di giustizia e polizia può fermare gli ingressi se necessario.
+      facts: [f5]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, das Resettlement-Programm für die Jahre 2024 und 2025 auszusetzen.
+  quote: Der Bundesrat wird beauftragt, das zweijährige Resettlement-Programm 2024-2025 auszusetzen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Infrastrukturen aufgrund der Flüchtlings- und Migrationskrise vollständig ausgelastet seien.
+  quote: Die Infrastrukturen sind völlig am Anschlag.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung bringen Personen aus Resettlement-Programmen Mehrfachproblematiken mit und sind daher zeitintensiver.
+  quote: Gemäss den beiden Evaluationsberichten sind Personen aus Resettlement-Programmen viel zeitintensiver, da sie Mehrfachproblematiken mitbringen.
+- id: f4
+  field: response
+  lang: de
+  statement: Das Resettlement-Programm sieht eine Aufnahme von 1'500 bis maximal 2'000 Flüchtlingen vor.
+  quote: das eine Aufnahme innerhalb der Bandbreite von 1'500 bis maximal 2'000 Flüchtlingen umfasst.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann das EJPD die Resettlement-Einreisen bei Bedarf temporär suspendieren.
+  quote: Das für die Umsetzung zuständige EJPD berücksichtigt die Situation im Asylbereich fortwährend und kann bei Bedarf die Resettlement-Einreisen temporär suspendieren.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.0, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 17 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: necessari
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: teaser
+    detail: 'nur de: [''2024–2025''], nur fr: [''2024'', ''25'']'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: b78726136c02
+    kindHashes:
+      teaser: 0648e5ef04e0
+      summary: 46835bd028fa
+      summaryEasy: 7d7369fbc958
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 14017
+      outputTokens: 3628
+      seconds: 21.9
+      calls: 6
+      chf: 0.019294
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«demanderaient plus de temps»: Der deutsche Satz sagt «zeitintensiver», nicht «mehr Zeit verlangen/fordern».'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«più tempo»: Der deutsche Satz sagt "zeitintensiver" (zeitaufwändiger für die Behörde), nicht dass die Personen selbst mehr Zeit benötigen.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:14+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2da4dc5a71906b23
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233096
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: ekm
+    version: 0.2.0
+    kind: Kommission
+    de:
+      name: Eidgenössische Migrationskommission
+      abbreviation: EKM
+    fr:
+      name: Commission fédérale des migrations
+      abbreviation: CFM
+    it:
+      name: Commissione federale della migrazione
+      abbreviation: CFM
+  usage:
+    inputTokens: 25206
+    outputTokens: 2210
+    seconds: 40.2
+    calls: 10
+    chf: 0.005925
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: teaser
+        detail: 'nur de: [''2024–2025''], nur fr: [''2024'', ''25'']'
+      sentences: [fr.teaser.1]
+      changedSentences: 0
+  rewrite:
+    date: '2026-12-18'
+    kinds: [teaser]
+    before:
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: teaser
+    previous:
+      teaser:
+      - Eine Motion verlangt, dass der Bundesrat das Resettlement-Programm für die Jahre 2024 und 2025 aussetzt.
+    translationCorrection:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: teaser
+        detail: 'nur de: [''2024–2025''], nur fr: [''2024'', ''25'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: teaser
+        detail: 'nur de: [''2024–2025''], nur it: [''2024'', ''25'']'
+      sentences: [fr.teaser.1, it.teaser.1]
+      changedSentences: 0
+    accepted: false
+    released: []
+    usage:
+      writer:
+        inputTokens: 12862
+        outputTokens: 543
+        seconds: 13.1
+        calls: 5
+        chf: 0.00279
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 7006
+        outputTokens: 1792
+        seconds: 10.7
+        calls: 3
+        chf: 0.00958
+        structuredOutput: json_schema

@@ -1,0 +1,320 @@
+# KI-Texte zu Geschäft 16.470, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20160470
+number: '16.470'
+title:
+  de: Verzugszinssatz des Bundes. Anpassung an Marktzinsen
+  fr: Aligner l'intérêt moratoire appliqué par la Confédération sur les taux du marché
+  it: Interessi di mora applicati dalla Confederazione in linea con i tassi di mercato
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, den Verzugszinssatz des Bundes an die Marktzinssätze anzubinden.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative fordert, den aktuellen Verzugszinssatz von 5 Prozent durch eine Regelung zu ersetzen, die diesen an die Marktzinssätze anbindet.
+      facts: [f1]
+    - text: Die Kommission für Rechtsfragen Nationalrat (RK-N) schlägt vor, den variablen Zins auf Basis des SARON jährlich durch den Bundesrat festlegen zu lassen, wobei ein Mindestzins von 2 Prozent gelten soll.
+      facts: [f2]
+    - text: Der Bundesrat lehnt eine Reform hin zu einem variablen, an die Marktzinsen angepassten Zinssatz ab.
+      facts: [f3]
+    - text: Laut Bundesrat soll der Verzugszins säumige Schuldner zur schnellen Begleichung ihrer Verpflichtungen bewegen, und eine Senkung könnte die Zahlungsmoral schwächen.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will den Verzugszinssatz ändern.
+      facts: [f1]
+    - text: Der Zins soll sich an den Marktzinsen orientieren.
+      facts: [f1]
+    - text: Die Kommission für Rechtsfragen Nationalrat schlägt einen variablen Zins vor.
+      facts: [f2]
+    - text: Dieser soll jährlich durch den Bundesrat festgelegt werden.
+      facts: [f2]
+    - text: Ein Mindestzins von 2 Prozent soll gelten.
+      facts: [f2]
+    - text: Der Bundesrat lehnt einen variablen Zins ab.
+      facts: [f3]
+    - text: Laut Bundesrat soll der Zins die Zahlungsmoral nicht schwächen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande d'aligner l'intérêt moratoire de la Confédération sur les taux du marché.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande de remplacer l'intérêt moratoire actuel de 5 % par une disposition qui le lie aux taux du marché.
+      facts: [f1]
+    - text: La Commission des affaires juridiques Conseil national (CAJ-N) propose que le Conseil fédéral fixe chaque année le taux variable sur la base du SARON, avec un taux minimal de 2 %.
+      facts: [f2]
+    - text: Le Conseil fédéral rejette une réforme visant à instaurer un taux d'intérêt variable adapté aux taux du marché.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, l'intérêt moratoire doit inciter les débiteurs retardataires à s'acquitter rapidement de leurs obligations, et une baisse pourrait affaiblir l'incitation à payer.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut changer l'intérêt moratoire.
+      facts: [f1]
+    - text: Le taux doit s'orienter sur les taux du marché.
+      facts: [f1]
+    - text: La Commission des affaires juridiques Conseil national propose un taux variable.
+      facts: [f2]
+    - text: Le Conseil fédéral le fixerait chaque année.
+      facts: [f2]
+    - text: Un taux minimal de 2 % doit s'appliquer.
+      facts: [f2]
+    - text: Le Conseil fédéral refuse un taux d'intérêt variable.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, le taux ne doit pas affaiblir l'incitation à payer.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di legare il tasso d'interesse moratorio della Confederazione ai tassi di mercato.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede di sostituire l'attuale tasso d'interesse moratorio del 5 per cento con una disposizione che lo leghi ai tassi di mercato.
+      facts: [f1]
+    - text: La Commissione degli affari giuridici Consiglio nazionale (CAG-N) propone che il tasso variabile basato sul SARON sia fissato annualmente dal Consiglio federale, con un tasso minimo del 2 per cento.
+      facts: [f2]
+    - text: Il Consiglio federale respinge una riforma volta a introdurre un tasso d’interesse variabile in linea con i tassi di mercato.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, l'interesse moratorio deve spingere i debitori in mora a onorare rapidamente i propri obblighi e una riduzione potrebbe peggiorare la morale di pagamento.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare il tasso d'interesse moratorio.
+      facts: [f1]
+    - text: Il tasso deve orientarsi ai tassi di mercato.
+      facts: [f1]
+    - text: La Commissione degli affari giuridici Consiglio nazionale propone un tasso variabile.
+      facts: [f2]
+    - text: Questo deve essere fissato annualmente dal Consiglio federale.
+      facts: [f2]
+    - text: Deve valere un tasso minimo del 2 per cento.
+      facts: [f2]
+    - text: Il Consiglio federale rifiuta un tasso di interesse variabile.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, il tasso non deve indebolire la morale di pagamento.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert, den aktuellen Verzugszinssatz von 5 Prozent durch eine Regelung zu ersetzen, die diesen an die Marktzinssätze anbindet.
+  quote: Artikel 104 des Obligationenrechts (OR) wird dahingehend angepasst, dass der aktuell geltende Verzugszinssatz (5 Prozent) durch eine Regelung ersetzt wird, die den Verzugszinssatz an die allgemeine Entwicklung der Marktzinssätze anbindet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für Rechtsfragen des Nationalrates schlägt vor, den variablen Zins auf Basis des SARON jährlich durch den Bundesrat festlegen zu lassen, wobei ein Mindestzins von 2 Prozent gelten soll.
+  quote: Der variable Zins würde auf dem Schweizer Referenzzins SARON (Swiss average rate overnight) basieren und jährlich durch den Bundesrat festgelegt werden. Der Mindestzins müsste jedoch 2 Prozent betragen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat lehnt eine Reform hin zu einem variablen Zinssatz ab und will den fixen Verzugszins von 5 Prozent beibehalten.
+  quote: Der Bundesrat lehnt eine Reform hin zu einem variablen, an die Marktzinsen angepassten Zinssatz ab. Dies hält der Bundesrat in seiner Stellungnahme vom 16. August 2023 zu einer entsprechenden Gesetzesvorlage der Kommission für Rechtsfragen des Nationalrates (RK-N) fest.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll der Verzugszins säumige Schuldner dazu bewegen, ihre Verpflichtungen schnellstmöglich zu begleichen, und eine Senkung könnte die Zahlungsmoral schwächen.
+  quote: Ein Verzugszins soll auch säumige Schuldnerinnen und Schuldner dazu bewegen, offene Verpflichtungen möglichst schnell zu begleichen. Der Bundesrat will verhindern, dass mit einer Senkung des Verzugszinses gleichzeitig die Zahlungsmoral geschwächt wird.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Verzugszinssatz von 5 Prozent in einem Umfeld tiefer Marktzinsen eine starke finanzielle Zusatzbelastung für viele Unternehmen darstellt.
+  quote: In diesem wirtschaftlichen Umfeld stellt ein Verzugszinssatz von 5 Prozent, der weit über den Marktzinsen liegt, für viele Unternehmen eine starke finanzielle Zusatzbelastung dar.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 627 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 615 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 667 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 8701c19a4af8
+    kindHashes:
+      teaser: 9740c7327e82
+      summary: 8d28575d5fbe
+      summaryEasy: 82240f0e92a4
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 17029
+      outputTokens: 3862
+      seconds: 21.4
+      calls: 7
+      chf: 0.021803
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«inciter les débiteurs retardataires à s''acquitter rapidement»: Der deutsche Satz sagt «bewegen», nicht «inciter» (anreizen). Die Übersetzung fügt eine Nuance der aktiven Anstiftung hinzu, die im Deutschen nicht steht.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«respinge»: Der deutsche Satz sagt, der Bundesrat lehnt eine Reform ab, die hin zu einem variablen Zinssatz führt. Die Übersetzung sagt, er lehnt eine Reform ab, die darauf abzielt, einen variablen Zinssatz einzuführen. Die Initiative selbst fordert die Einführung, der Bundesrat lehnt sie ab – die Übersetzung behauptet fälschlich, der Bundesrat lehne die Einführung ab, während der deutsche Satz die Ablehnung der Reform als Ganzes beschreibt. Die Nuance ist, dass die Übersetzung suggeriert, der Bundesrat lehne das Ziel der Reform ab, während der deutsche Satz die Reform als solche ablehnt.'
+      kind: negation
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:16:52+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:9fd3b1fc9a0f1eee
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20160470
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10012'
+    business: 20263516
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    kind: Verwaltung
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21278
+    outputTokens: 2162
+    seconds: 29.1
+    calls: 7
+    chf: 0.00512
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«will den fixen Verzugszins von 5 Prozent beibehalten»: Der Satz behauptet, der Bundesrat wolle den fixen Verzugszins von 5 Prozent beibehalten; das Zitat sagt nur, dass er eine Reform ablehnt, nicht explizit, dass er 5 Prozent beibehalten will.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«will den fixen Zins von 5 Prozent behalten»: Der Satz behauptet, der Bundesrat wolle den fixen Zins von 5 Prozent behalten; das Zitat sagt nur, dass er eine Reform ablehnt, nicht explizit, dass er 5 Prozent behalten will.'
+    previous:
+      de.summary.3: Der Bundesrat lehnt eine Reform hin zu einem variablen Zinssatz ab und will den fixen Verzugszins von 5 Prozent beibehalten.
+      de.summaryEasy.6: Der Bundesrat will den fixen Zins von 5 Prozent behalten.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.6, it.summary.3, it.summaryEasy.6]

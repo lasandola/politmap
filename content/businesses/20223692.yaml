@@ -1,0 +1,286 @@
+# KI-Texte zu Geschäft 22.3692, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223692
+number: '22.3692'
+title:
+  de: Nichtwiederausfuhr-Erklärungen bei Kriegsmaterialexporten. Rechtliche Lücke schliessen und Handlungsfreiheit erhöhen
+  fr: Déclarations de non-réexportation de matériel de guerre. Rendre possible leur levée et accroître la marge de manoeuvre de la Suisse
+  it: Dichiarazioni di non riesportazione per le esportazioni di materiale bellico. Colmare le lacune legali e aumentare la libertà d'azione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Aufhebung von Nichtwiederausfuhr-Erklärungen bei Kriegsmaterialexporten regelt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die Aufhebung von Nichtwiederausfuhr-Erklärungen zu regeln und die Kriegsmaterialverordnung anzupassen. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Eine Motion fordert den Bundesrat auf, eine Regel für Kriegsmaterialexporte zu machen.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral règle la levée des déclarations de non-réexportation de matériel de guerre.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de régler la levée des déclarations de non-réexportation et d'adapter l'ordonnance sur le matériel de guerre. Le Conseil fédéral propose le rejet de la motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Une motion demande au Conseil fédéral de créer une règle pour les exportations de matériel de guerre.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale regolamenti la revoca delle dichiarazioni di non riesportazione per le esportazioni di materiale bellico.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di regolamentare la revoca delle dichiarazioni di non riesportazione e di adeguare l'ordinanza concernente il materiale bellico. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Una mozione chiede al Consiglio federale di creare una regola per le esportazioni di materiale bellico.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Aufhebung von Nichtwiederausfuhr-Erklärungen zu regeln und die Kriegsmaterialverordnung entsprechend anzupassen.
+  quote: Der Bundesrat wird beauftragt, umgehend die Aufhebung von Nichtwiederausfuhr-Erklärungen zu regeln und die Kriegsmaterialverordnung entsprechend anzupassen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel ist es, dem Bundesrat die Möglichkeit zu geben, Nichtwiederausfuhr-Erklärungen gegenüber Staaten aufzuheben, die in Anhang 2 der Kriegsmaterialverordnung gelistet sind.
+  quote: Die Kriegsmaterialverordnung ist so anzupassen, dass der Bundesrat die Möglichkeit hat, gegenüber Staaten, die in Anhang 2 der Kriegsmaterialverordnung aufgelistet sind, Nichtwiederausfuhr-Erklärungen aufzuheben.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Schweiz für Kriegsmaterialexporte eine Nichtwiederausfuhr-Erklärung des Empfängerlandes verlangt.
+  quote: Die Schweiz verlangt für Kriegsmaterialexporte gestützt auf Artikel 18 Absatz 1 des Kriegsmaterialgesetzes eine "Nichtwiederausfuhr-Erklärung" des Empfängerlandes.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann eine rechtliche Grundlage zur Aufhebung von Nichtwiederausfuhr-Erklärungen abweichend von den gesetzlichen Bewilligungskriterien nicht auf Verordnungsebene erlassen werden.
+  quote: Eine rechtliche Grundlage, welche die Aufhebung von Nichtwiederausfuhr-Erklärungen abweichend von den gesetzlichen Bewilligungskriterien regelt, kann der Bundesrat mangels Kompetenz jedoch nicht auf dem Verordnungsweg erlassen.
+- id: f5
+  field: response
+  lang: de
+  statement: Nach Auffassung des Bundesrates würde die geforderte Aufhebung von Nichtwiederausfuhr-Verpflichtungen gegen das Gleichbehandlungsgebot des Haager Abkommens verstossen, sofern sie Waffenlieferungen an eine Konfliktpartei ermöglichen soll.
+  quote: Gemäss der Auffassung des Bundesrates verstösst die von der Motionärin geforderte Aufhebung von Nichtwiederausfuhr-Verpflichtungen gegen das Gleichbehandlungsgebot des Haager Abkommens, wenn diese den Zweck verfolgt, eine konkrete Waffenlieferung an eine Konfliktpartei zu ermöglichen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.3, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 17 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 150 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 53.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: a260eace93a4
+    kindHashes:
+      teaser: 94952851dc5c
+      summary: e233279e5f80
+      summaryEasy: 193515e5c516
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 5262
+      outputTokens: 597
+      seconds: 8.7
+      calls: 3
+      chf: 0.004948
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«créer une règle pour les exportations de matériel de guerre»: Der deutsche Satz fordert eine Regel für die Aufhebung von Nichtwiederausfuhr-Erklärungen, nicht allgemein für Kriegsmaterialexporte.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«creare una regola»: Der deutsche Satz sagt, es gehe um eine Regel für die Aufhebung von Nichtwiederausfuhr-Erklärungen, nicht allgemein um Kriegsmaterialexporte.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:08+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:350015ab1d76a34a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223692
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11558
+    outputTokens: 1151
+    seconds: 14.1
+    calls: 5
+    chf: 0.002772
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

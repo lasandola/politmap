@@ -1,0 +1,238 @@
+# KI-Texte zu Geschäft 22.3269, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223269
+number: '22.3269'
+title:
+  de: Tempo 50 statt 60 innerorts für Lärmschutz und Verkehrssicherheit. Endlich umsetzen!
+  fr: Protection contre le bruit et sécurité routière. Il faut enfin réduire la vitesse de 60 à 50 kilomètres à l'heure dans les localités
+  it: Zone 50 anziché 60 nei centri abitati. E ora di attuarle, a beneficio di protezione acustica e sicurezza stradale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass eine Erhöhung der Höchstgeschwindigkeit innerorts nicht mehr möglich ist.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Strassengesetzes SVG, damit eine Erhöhung der Höchstgeschwindigkeit innerorts nicht mehr möglich ist.
+      facts: [f1]
+    - text: Laut Begründung sei eine nach oben abweichende Höchstgeschwindigkeit nicht mehr zeitgemäss.
+      facts: [f2]
+    - text: Der Bundesrat argumentiert, dass Tempo 60 auf gut ausgebauten Strassen ohne Wohnüberbauungen gerechtfertigt sein kann und die Entscheidung weiterhin bei den Kantonen liegen soll.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Strassengesetzes SVG.
+      facts: [f1]
+    - text: Eine höhere Höchstgeschwindigkeit innerorts soll nicht mehr möglich sein.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f3]
+    - text: Laut Bundesrat sollen die Kantone weiterhin über die Geschwindigkeit entscheiden.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande qu'une augmentation de la vitesse maximale à l'intérieur des localités ne soit plus possible.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la loi fédérale sur la circulation routière (LCR) afin qu'une augmentation de la vitesse maximale à l'intérieur des localités ne soit plus possible.
+      facts: [f1]
+    - text: Selon le développement, une vitesse maximale dérogeant vers le haut n'est plus adaptée à l'époque actuelle.
+      facts: [f2]
+    - text: Le Conseil fédéral argumente que la vitesse de 60 km/h peut être justifiée sur des routes bien aménagées sans habitations et que la décision doit rester de la compétence des cantons.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion veut modifier la loi fédérale sur la circulation routière (LCR).
+      facts: [f1]
+    - text: Une vitesse maximale plus élevée en localité ne doit plus être possible.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, les cantons doivent continuer à décider de la vitesse.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che non sia più possibile aumentare la velocità massima nei centri abitati.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge federale sulla circolazione stradale LCStr, affinché non sia più possibile aumentare la velocità massima nei centri abitati.
+      facts: [f1]
+    - text: Secondo la motivazione, una velocità massima superiore non sarebbe più attuale.
+      facts: [f2]
+    - text: Il Consiglio federale sostiene che il limite di 60 km/h possa essere giustificato su strade ben attrezzate senza edifici residenziali e che la decisione debba rimanere di competenza dei Cantoni.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la legge federale sulla circolazione stradale LCStr.
+      facts: [f1]
+    - text: Non deve più essere possibile una velocità massima più alta nei centri abitati.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, i Cantoni devono continuare a decidere sulla velocità.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Strassengesetzes SVG, damit eine Erhöhung der Höchstgeschwindigkeit innerorts nicht mehr möglich ist.
+  quote: Der Bundesrat wird beauftragt, das Strassengesetz SVG so zu ändern, dass eine Heraufsetzung der Höchstgeschwindigkeit innerorts nicht mehr möglich ist.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine nach oben abweichende Höchstgeschwindigkeit in der aktuellen Situation nicht mehr zeitgemäss sei.
+  quote: In der heutigen Situation ist eine nach oben abweichende Höchstgeschwindigkeit nicht mehr zeitgemäss.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll die Entscheidung über die Heraufsetzung der Höchstgeschwindigkeit auf einzelnen Strassenabschnitten in Ortschaften weiterhin bei den Kantonen liegen.
+  quote: Der Bundesrat ist der Ansicht, dass der Entscheid über die Heraufsetzung der Höchstgeschwindigkeit auf einzelnen Strassenabschnitten in Ortschaften weiterhin in der Zuständigkeit der Kantone bleiben soll.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass Tempo 60 auf gut ausgebauten Strassen ohne Wohnüberbauungen zur Verbesserung des Verkehrsablaufs sinnvoll sein kann.
+  quote: So gibt es Strecken, die zwar innerorts liegen, jedoch nicht von Wohnüberbauungen gesäumt sind und Tempo 60 gerechtfertigt sein kann.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.7, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: faf373b908f9
+    kindHashes:
+      teaser: 717b93e4006f
+      summary: ddbcf3746098
+      summaryEasy: 3996d2f083a7
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12734
+      outputTokens: 2505
+      seconds: 19.7
+      calls: 6
+      chf: 0.015155
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:05+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:19423f787d0d23a2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223269
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18497
+    outputTokens: 1527
+    seconds: 26.3
+    calls: 7
+    chf: 0.00431
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«zur Verbesserung des Verkehrsablaufs»: Die Zitate sagen, der Bundesrat will den Entscheid bei den Kantonen lassen und Tempo 60 sei auf gut ausgebauten Strassen ohne Wohnüberbauungen gerechtfertigt. Der Satz fasst dies zusammen und ergänzt ''zur Verbesserung des Verkehrsablaufs'', was in den Zitaten nicht steht.'
+    previous:
+      de.summary.3: Der Bundesrat argumentiert, dass Tempo 60 auf gut ausgebauten Strassen ohne Wohnüberbauungen zur Verbesserung des Verkehrsablaufs sinnvoll sein kann und die Entscheidung weiterhin bei den Kantonen liegen soll.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

@@ -1,0 +1,275 @@
+# KI-Texte zu Geschäft 22.3123, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223123
+number: '22.3123'
+title:
+  de: Die Radio- und Fernsehabgabe belastet unsere Altersleistungen zu Unrecht
+  fr: La redevance radio-TV pèse injustement sur nos prestations de retraite
+  it: Il canone radio-tv pesa ingiustamente sulle nostre prestazioni di vecchiaia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Pensionskassen und andere Vorsorgeeinrichtungen von der Radio- und Fernsehabgabe befreit werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Gesetzesrevision, um Pensionskassen und andere Vorsorgeeinrichtungen von der Radio- und Fernsehabgabe zu befreien.
+      facts: [f1]
+    - text: Laut Begründung können Pensionskassen, die bei der Eidgenössischen Steuerverwaltung (ESTV) im Register der mehrwertsteuerpflichtigen Personen erfasst sind, hohe Beträge zahlen müssen.
+      facts: [f2, f3]
+    - text: Der Bundesrat bestreitet eine Doppel- oder Dreifachbelastung bei der Unternehmensabgabe und beantragt die Ablehnung der Motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Gesetzes.
+      facts: [f1]
+    - text: Pensionskassen und andere Vorsorgeeinrichtungen sollen keine Radio- und Fernsehabgabe mehr zahlen.
+      facts: [f1]
+    - text: Laut Begründung zahlen viele Pensionskassen heute hohe Beträge.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande l'exonération des caisses de pension et autres institutions de prévoyance de la redevance radio-TV.
+      facts: [f1]
+    summary:
+    - text: La motion demande une révision de la loi afin d'exclure les caisses de pension et les autres institutions de prévoyance de la redevance radio-tv.
+      facts: [f1]
+    - text: Selon le développement, les caisses de pension inscrites auprès de l'Administration fédérale des contributions (AFC) au registre des personnes assujetties à la TVA peuvent devoir payer des montants élevés.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral conteste l'existence d'une double ou triple charge concernant la redevance des entreprises et propose le rejet de la motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une motion veut modifier la loi.
+      facts: [f1]
+    - text: Les caisses de pension et autres institutions de prévoyance ne doivent plus payer la redevance radio-tv.
+      facts: [f1]
+    - text: Selon le développement, beaucoup de caisses de pension paient aujourd'hui des montants élevés.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'esonero dal canone radio-tv per le casse pensioni e altri istituti di previdenza.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una revisione della legge per esonerare le casse pensioni e gli altri istituti di previdenza dal pagamento del canone radio-tv.
+      facts: [f1]
+    - text: Secondo la motivazione, le casse pensioni iscritte nel registro dei contribuenti IVA dell'Amministrazione federale delle contribuzioni (AFC) potrebbero dover pagare importi elevati.
+      facts: [f2, f3]
+    - text: Il Consiglio federale contesta un doppio o triplo onere per il canone aziendale e propone di respingere la mozione.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare la legge.
+      facts: [f1]
+    - text: Le casse pensioni e altri istituti di previdenza non devono più pagare il canone radio-tv.
+      facts: [f1]
+    - text: Secondo la motivazione, oggi molte casse pensioni pagano importi elevati.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesrevision, um Pensionskassen und andere Vorsorgeeinrichtungen von der Radio- und Fernsehabgabe zu befreien.
+  quote: Der Bundesrat wird daher beauftragt, dem Parlament einen Revisionsentwurf des RTVG zu unterbreiten, um die Pensionskassen und anderen Vorsorgeeinrichtungen von der Radio- und Fernsehabgabe zu befreien.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Begründung führt an, dass Pensionskassen, die im Register der mehrwertsteuerpflichtigen Personen erfasst sind, der Radio- und Fernsehabgabe unterstehen können.
+  quote: In einigen Fällen kann eine Pensionskasse bei der Eidgenössischen Steuerverwaltung im Register der mehrwertsteuerpflichtigen Personen erfasst sein und somit auch der Radio- und Fernsehabgabe unterstehen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Laut der Begründung führt die Berechnung der Abgabe auf Basis des Mehrwertsteuerumsatzes dazu, dass viele Pensionskassen hohe Beträge zahlen müssen.
+  quote: Dies hat zur Folge, dass viele Pensionskassen eine sehr hohe Radio- und Fernsehabgabe bezahlen müssen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gilt jede Einheit als Unternehmen, die im Register der mehrwertsteuerpflichtigen Personen eingetragen ist.
+  quote: Als Unternehmen gilt gemäss Gesetz jede Einheit, die im Register der mehrwertsteuerpflichtigen Personen eingetragen ist, unabhängig davon, ob es sich um ein Unternehmen im herkömmlichen Sinne handelt oder nicht.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat bestreitet, dass bei Vorsorgeeinrichtungen eine Doppel- oder Dreifachbelastung bei der Unternehmensabgabe vorliegt.
+  quote: Bei den Vorsorgeeinrichtungen ergibt sich somit keine Doppel- oder Dreifachbelastung bei der Unternehmensabgabe.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 38.5, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: f0233ba716c7
+    kindHashes:
+      teaser: 1f3ba0b8a1a6
+      summary: f075d5258170
+      summaryEasy: 3b18ec0fcc26
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 12811
+      outputTokens: 2789
+      seconds: 26.5
+      calls: 6
+      chf: 0.016054
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«beaucoup de»: Der deutsche Satz sagt, dass viele Pensionskassen hohe Beträge zahlen. Die Übersetzung fügt «beaucoup de» (viele) hinzu, was im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«contesta»: Der deutsche Satz sagt, der Bundesrat bestreitet eine Doppel- oder Dreifachbelastung. Die Übersetzung sagt, er contesta (bestreitet/beanstandet) eine doppelte oder dreifache Belastung. ''Contesta'' ist hier irreführend: Es suggeriert, der Bundesrat widerspricht der Behauptung, statt dass er die Belastung selbst bestreitet. Tatsächlich bestreitet er die Existenz der Belastung, nicht dass er sie beanstandet.'
+      kind: negation
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«oggi»: Der deutsche Satz sagt, viele Pensionskassen zahlen hohe Beträge. Die Übersetzung fügt hinzu, dass dies ''heute'' (oggi) geschieht. Die Begründung im deutschen Satz enthält keine zeitliche Einschränkung auf die Gegenwart.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:02+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:8626f360a35581fb
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223123
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    kind: Verwaltung
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18042
+    outputTokens: 1608
+    seconds: 24.2
+    calls: 7
+    chf: 0.004252
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«wenn sie in der Eidgenössischen Steuerverwaltung (ESTV) im Register der mehrwertsteuerpflichtigen Personen erfasst sind»: Die Zitate sagen, dass Pensionskassen ''im Register der mehrwertsteuerpflichtigen Personen erfasst sein'' können und dann ''sehr hohe Radio- und Fernsehabgabe bezahlen müssen''. Der Satz behauptet, sie seien ''in der ESTV im Register der mehrwertsteuerpflichtigen Personen erfasst'', was eine sichere Erfassung suggeriert, während das Zitat ''in einigen Fällen'' und ''kann'' sagt. Zudem fehlt im Zitat die Formulierung ''wenn sie ... erfasst sind'' als Bedingung für die hohen Beträge; die hohen Beträge folgen laut Zitat aus der Unterstellung unter die Abgabe, nicht direkt aus der ESTV-Erfassung.'
+    previous:
+      de.summary.2: Laut Begründung müssen viele Pensionskassen hohe Beträge zahlen, wenn sie in der Eidgenössischen Steuerverwaltung (ESTV) im Register der mehrwertsteuerpflichtigen Personen erfasst sind.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

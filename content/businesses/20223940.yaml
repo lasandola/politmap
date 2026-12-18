@@ -1,0 +1,307 @@
+# KI-Texte zu Geschäft 22.3940, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223940
+number: '22.3940'
+title:
+  de: Entlastung der Bevölkerung und Wirtschaft von den existenzbedrohenden Strompreisen
+  fr: Prix exorbitants de l'électricité. Aider les ménages et les entreprises
+  it: Sgravare la popolazione e l'economia da prezzi dell'elettricità eccessivi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein befristetes Entlastungspaket zur Dämpfung der Strompreise.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, einen Entwurf für ein befristetes Entlastungspaket zur Dämpfung der Strompreise vorzulegen.
+      facts: [f1]
+    - text: Die Finanzierung soll aus der allgemeinen Bundeskasse erfolgen und nicht zu Lasten gebundener Ausgaben gehen.
+      facts: [f2]
+    - text: Laut Bundesrat sind derzeit keine ausserordentlichen Massnahmen für Haushalte oder Unternehmen notwendig.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert ein befristetes Paket gegen hohe Strompreise.
+      facts: [f1]
+    - text: Das Geld soll aus der allgemeinen Bundeskasse kommen.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dass keine besonderen Massnahmen nötig sind.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande un programme d'allègement limité dans le temps pour réduire les prix de l'électricité.
+      facts: [f1]
+    summary:
+    - text: La motion prie le Conseil fédéral de présenter un projet d'acte pour un programme d'allègement limité dans le temps visant à réduire les coûts de l'électricité.
+      facts: [f1]
+    - text: Le financement doit provenir du budget général de la Confédération et ne pas se faire au détriment des dépenses liées.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, aucune mesure extraordinaire n'est actuellement nécessaire pour les ménages ou les entreprises.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un programme limité contre les prix élevés de l'électricité.
+      facts: [f1]
+    - text: L'argent doit venir du budget général de la Confédération.
+      facts: [f2]
+    - text: Le Conseil fédéral dit qu'aucune mesure particulière n'est nécessaire.
+      facts: [f4]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede un pacchetto di sgravi temporanei per ridurre i prezzi dell'elettricità.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di presentare un disegno di atto normativo per un pacchetto di sgravi temporanei per ridurre i prezzi dell'elettricità.
+      facts: [f1]
+    - text: Il finanziamento deve provenire dalle casse federali e non andare a scapito delle spese vincolate.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, attualmente non sono necessarie misure straordinarie per le famiglie o le imprese.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un pacchetto temporaneo contro i prezzi alti dell'elettricità.
+      facts: [f1]
+    - text: Il denaro deve venire dalle casse federali.
+      facts: [f2]
+    - text: Il Consiglio federale dice che non servono misure particolari.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, der Bundesversammlung einen Entwurf für ein befristetes Entlastungspaket zur Dämpfung der Strompreise vorzulegen.
+  quote: Der Bundesrat wird beauftragt, der Bundesversammlung einen Erlassentwurf vorzulegen, mit dem der Bund befristet ein Entlastungspaket zur Dämpfung der Strompreise für die Konsumenten, z.B. über die Mehrwertsteuer und die KEV, einführt.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Finanzierung des Entlastungspakets soll aus der allgemeinen Bundeskasse erfolgen und nicht zu Lasten gebundener Ausgaben gehen.
+  quote: Dieses soll nicht zu Lasten der gebundenen Ausgaben ausfallen, sondern aus der allgemeinen Bundeskasse gespiesen werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, die Mehrwertsteuer zu sistieren und auf die KEV zu verzichten, um die Preise zu stabilisieren.
+  quote: So ist die Sistierung der MWST vordergründig, wie auch ein Verzicht auf die KEV prioritär - bis sich die abnormale Marktsituation beruhigt hat.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind derzeit keine ausserordentlichen Massnahmen für Haushalte oder Unternehmen notwendig.
+  quote: Der Bundesrat hat die Ergebnisse am 2. November 2022 diskutiert und gestützt darauf seine Ansicht bekräftigt, dass derzeit keine ausserordentlichen Massnahmen für die Haushalte oder Unternehmen notwendig sind.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass ein Aussetzen der Mehrwertsteuer auf Elektrizität den Grossteil der KMU nicht entlasten würde.
+  quote: Weiter ist zu bemerken, dass ein Aussetzen der Mehrwertsteuer auf Elektrizität den Grossteil der KMU nicht entlasten würde, da sie die Mehrwertsteuer auf ihren Leistungsbezügen in der Abrechnung mit der ESTV als Vorsteuer in Abzug bringen können.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.0, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: nécessaire
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 52.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 9ee545bc53ba
+    kindHashes:
+      teaser: 67ff7f9846b9
+      summary: b06a01cddee0
+      summaryEasy: 813954bb478b
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6658
+      outputTokens: 1148
+      seconds: 9.4
+      calls: 3
+      chf: 0.007439
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:14+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5647ab443c4b3cee
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223940
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    kind: Verwaltung
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9906
+    outputTokens: 1414
+    seconds: 17.4
+    calls: 4
+    chf: 0.002547
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

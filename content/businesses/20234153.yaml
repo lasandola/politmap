@@ -1,0 +1,337 @@
+# KI-Texte zu Geschäft 23.4153, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234153
+number: '23.4153'
+title:
+  de: Halbjährliches Monitoring zur Umsetzung des Anordnungsmodells
+  fr: Mise en oeuvre du modèle de la prescription. Suivi semestriel
+  it: Attuazione del modello della prescrizione. Monitoraggio semestrale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein halbjährliches Monitoring zur Kosten- und Mengenentwicklung der psychologischen Psychotherapie.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat ein Monitoring zur Kosten- und Mengenentwicklung der psychologischen Psychotherapie erstellt, die seit dem 1. Juli 2022 selbstständig zulasten der OKP tätig ist. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Eine Motion will eine Kontrolle der Kosten bei der psychologischen Psychotherapie.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Une motion demande un suivi semestriel de l'évolution des coûts et du volume de la psychothérapie psychologique.
+      facts: [f1, f2]
+    summary:
+    - text: La motion demande que le Conseil fédéral mette en place un suivi de l'évolution des coûts et du volume des prestations de la psychothérapie psychologique, qui peut être pratiquée de manière indépendante à la charge de l'assurance obligatoire des soins depuis le 1er juillet 2022. Le Conseil fédéral propose le rejet de la motion.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Une motion veut contrôler les coûts de la psychothérapie psychologique.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Una mozione chiede un monitoraggio semestrale sull'evoluzione dei costi e del volume della psicoterapia psicologica.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede che il Consiglio federale effettui un monitoraggio sull'evoluzione dei costi e del volume della psicoterapia psicologica, che dal 1° luglio 2022 è esercitata autonomamente a carico dell'AOMS. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Una mozione vuole controllare i costi della psicoterapia psicologica.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll ein Monitoring zur Kosten- und Mengenentwicklung der psychologischen Psychotherapie erstellen, die seit dem 1. Juli 2022 selbstständig zulasten der OKP tätig ist.
+  quote: Der Bundesrat wird beauftragt, die Erstellung eines Monitorings zur Kosten- und Mengenentwicklung, die durch die seit dem 1. Juli 2022 mögliche selbstständig und auf eigene Rechnung zulasten der OKP tätigen psychologischen Psychotherapeuten und Psychotherapeutinnen beeinflusst wird, an die Hand zu nehmen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine erste Auflage des Monitorings Anfang 2024 und danach eine halbjährliche Veröffentlichung.
+  quote: Anfang 2024 eine erste Auflage eines anschliessend halbjährlich erscheinenden Monitorings vorzulegen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Veröffentlichung eines ersten Monitorings für das Frühjahr 2024 geplant.
+  quote: Die Veröffentlichung eines ersten Monitorings ist auf Frühjahr 2024 vorgesehen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat plant ein jährliches Monitoring sowie vertiefte Analysen und eine Evaluation im Jahr 2025.
+  quote: Geplant sind ein jährliches Monitoring sowie zusätzliche vertiefte Analysen hinsichtlich Auswirkungen auf die Versorgungssituation sowie zu allfälligen Problemen in der Umsetzung, Handlungsbedarf und möglichen Anpassungsmassnahmen im Rahmen der Evaluation im 2025.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass ein halbjährliches Monitoring keinen relevanten Mehrwert bieten würde.
+  quote: Ein halbjährliches Monitoring würde keinen relevanten Mehrwert bringen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 36.0, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 42.3, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 6b87d9200692
+    kindHashes:
+      teaser: 4f93e6ad2c4b
+      summary: b5943ee87a9d
+      summaryEasy: 003e14a4923a
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 5754
+      outputTokens: 683
+      seconds: 9.7
+      calls: 3
+      chf: 0.005501
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«les coûts»: Der deutsche Satz spricht von ''eine Kontrolle der Kosten'', die französische Übersetzung sagt ''contrôler les coûts'', was ''die Kosten kontrollieren'' bedeutet. Der deutsche Satz sagt aber nicht, dass nur die Kosten kontrolliert werden sollen, sondern ''eine Kontrolle der Kosten'' – das ist ein Unterschied in der Bedeutung: Die französische Version schränkt ein auf nur Kosten, während der deutsche Satz eine Kontrolle der Kosten als solche meint. Zudem fehlt in der französischen Version die Information, dass es sich um eine Kontrolle handelt, nicht nur um das Überwachen. Die französische Übersetzung behauptet, es gehe nur um Kosten, während der deutsche Satz eine Kontrolle der Kosten bei der psychologischen Psychotherapie meint.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«controllare i costi»: Der deutsche Satz sagt «eine Kontrolle der Kosten», was ein Monitoring/Überwachung bedeutet. Die Übersetzung suggeriert mit «controllare» eher ein Steuern oder Regulieren der Kosten, nicht nur Beobachten.'
+      kind: subject
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Monitoring unter anderem Aufschluss über die Kostenentwicklung im Vergleich zu 2020 bis 2022 sowie die örtliche Verteilung der Fachpersonen geben sollte.
+  quote: 'Das Monitoring des Bundesrates sollte insbesondere Aufschluss über folgende Daten liefern: • Halbjährliche Kostenentwicklung im Vergleich zu 2020 und zu den Folgejahren 2021 und 2022 • … • Örtliche Verteilung der Fachärzt/innen im Bereich Psychiatrier und psychologische Psychotherapie über die Schweiz'
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/sr/session_5201/20261211T151354Z
+  downloadedAt: '2026-12-11T15:14:44+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9dccd1dfb02698ca
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234153
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11421
+    outputTokens: 1225
+    seconds: 18.0
+    calls: 5
+    chf: 0.002774
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

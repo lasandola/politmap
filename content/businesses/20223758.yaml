@@ -1,0 +1,232 @@
+# KI-Texte zu Geschäft 22.3758, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223758
+number: '22.3758'
+title:
+  de: Erarbeitung einer friedenspolitischen Gesamtstrategie
+  fr: Elaborer une stratégie globale en matière de politique de paix
+  it: Elaborare una strategia globale in materia di politica di pace
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat eine friedenspolitische Gesamtstrategie erarbeitet.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, eine friedenspolitische Gesamtstrategie zu erstellen.
+      facts: [f1]
+    - text: Laut Begründung könnte dies eine departementsübergreifende Vision unter Einbezug ziviler und militärischer Akteure ermöglichen.
+      facts: [f2]
+    - text: Der Bundesrat ist der Ansicht, dass das Ziel durch den bestehenden strategischen Rahmen und Koordinationsmechanismen bereits erreicht ist.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion verlangt eine friedenspolitische Gesamtstrategie vom Bundesrat.
+      facts: [f1]
+    - text: Laut Begründung sollen zivile und militärische Akteure dabei einbezogen werden.
+      facts: [f2]
+    - text: Der Bundesrat meint, dass dies bereits durch bestehende Rahmen und Mechanismen erfüllt ist.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral élabore une stratégie globale en matière de politique de paix.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral d'élaborer une stratégie globale en matière de politique de paix.
+      facts: [f1]
+    - text: Selon le développement, cela pourrait permettre de développer une vision supra-départementale impliquant des acteurs civils et militaires.
+      facts: [f2]
+    - text: Le Conseil fédéral est d'avis que l'objectif est déjà atteint grâce au cadre stratégique actuel et aux mécanismes de coordination.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande une stratégie globale de politique de paix au Conseil fédéral.
+      facts: [f1]
+    - text: Selon le développement, des acteurs civils et militaires doivent être impliqués.
+      facts: [f2]
+    - text: Le Conseil fédéral pense que c'est déjà assuré par des cadres et mécanismes existants.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale elabori una strategia globale in materia di politica di pace.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di elaborare una strategia globale in materia di politica di pace.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò potrebbe consentire di sviluppare una visione interdipartimentale che coinvolga attori civili e militari.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che l'obiettivo sia già raggiunto grazie al quadro strategico attuale e ai meccanismi di coordinamento.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede al Consiglio federale una strategia globale in materia di politica di pace.
+      facts: [f1]
+    - text: Secondo la motivazione, devono essere coinvolti attori civili e militari.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che ciò sia già garantito dai quadri e meccanismi attuali.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine friedenspolitische Gesamtstrategie zu erstellen.
+  quote: Der Bundesrat wird beauftragt, eine friedenspolitische Gesamtstrategie zu erarbeiten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Begründung sieht in einer solchen Strategie die Möglichkeit, eine departementsübergreifende Vision unter Einbezug ziviler und militärischer Akteure zu entwickeln.
+  quote: Eine solche Strategie könnte die Chance bieten, eine departementsübergreifende Vision zu entwickeln, die die verschiedenen Akteure, sowohl zivile als auch militärische, einbezieht.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat spiegelt das erste Kapitel der Aussenpolitischen Strategie 2020-2023 bereits die Strategie im Bereich Frieden und Sicherheit wider.
+  quote: Das erste Kapitel der Aussenpolitischen Strategie 2020-2023 des Bundesrates ist ganz dem Thema Frieden und Sicherheit gewidmet. Es widerspiegelt somit die Strategie des Bundesrates in diesem Bereich.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass das Ziel der Motion durch den bestehenden strategischen Rahmen und Koordinationsmechanismen bereits erreicht ist.
+  quote: Der Bundesrat ist der Ansicht, dass das Ziel der Motion mit dem aktuellen und künftigen strategischen Rahmen sowie mit den verschiedenen departementsübergreifenden Koordinationsmechanismen bereits erfüllt ist.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 38.1, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 5593d1c8b0b9
+    kindHashes:
+      teaser: ce05aa02d474
+      summary: c10ef77c1e79
+      summaryEasy: d93883072989
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6041
+      outputTokens: 1446
+      seconds: 8.5
+      calls: 3
+      chf: 0.007963
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«doivent être impliqués»: Der deutsche Satz sagt, dass zivile und militärische Akteure einbezogen werden sollen, nicht dass sie involviert sein müssen. Die Übersetzung lässt den Modalitätsunterschied zwischen «sollen» und «doivent» ausserdem den departementsübergreifenden Aspekt («dabei»/«vision supra-départementale») weg.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«interdipartimentale»: Der deutsche Satz sagt nur "departementsübergreifend", nicht "interdepartementale/interdipartimentale Vision". Die Übersetzung fügt "Vision" hinzu, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«devono essere coinvolti»: Der deutsche Satz sagt "sollen... einbezogen werden" (Aufforderung/Ziel), nicht "devono essere coinvolti" (müssen beteiligt werden). Die Übersetzung macht daraus eine Notwendigkeit/Verpflichtung statt einer Soll-Vorschrift.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:10+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:ebab10408182e134
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223758
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8023
+    outputTokens: 1304
+    seconds: 15.9
+    calls: 4
+    chf: 0.002126
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

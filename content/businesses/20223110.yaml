@@ -1,0 +1,307 @@
+# KI-Texte zu Geschäft 22.3110, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223110
+number: '22.3110'
+title:
+  de: Für den Journalismus in der Schweiz. Qualität und Recherche fördern
+  fr: Journalisme. Soutenir la qualité et le travail de recherche
+  it: Per il giornalismo in Svizzera. Promuovere la qualità e la ricerca
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat gezielte Unterstützung für umfangreiche Recherchen in Schweizer Medien schafft.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, umfangreiche Recherchen in Schweizer Medien durch gezielte Unterstützung zu fördern.
+      facts: [f1]
+    - text: Laut Begründung kommen insbesondere Hintergrundartikel, Analysen, Reportagen und umfangreiche Recherchen zu kurz.
+      facts: [f2]
+    - text: Laut Begründung wird ein unabhängig verwalteter Fonds aus Bundesmitteln vorgeschlagen, bei dem die Finanzkraft der Medien berücksichtigt werden soll.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion verlangt Hilfe für grosse Recherchen in Schweizer Medien.
+      facts: [f1]
+    - text: Laut Begründung gibt es zu wenige Analysen und Reportagen.
+      facts: [f2]
+    - text: Laut Begründung soll ein Fonds vom Bund dies fördern.
+      facts: [f3]
+    - text: Laut Begründung soll die Finanzkraft der Medien eine Rolle spielen.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral crée un soutien ciblé pour des recherches approfondies dans les médias suisses.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de promouvoir des recherches approfondies dans les médias suisses grâce à un soutien ciblé.
+      facts: [f1]
+    - text: Selon le développement, les articles de fond, les analyses, les reportages et les recherches approfondies sont en particulier insuffisants.
+      facts: [f2]
+    - text: Selon le développement, un fonds alimenté par la Confédération et géré de manière indépendante est proposé, dans lequel la capacité financière des médias devrait être prise en compte.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande de l'aide pour des recherches approfondies dans les médias suisses.
+      facts: [f1]
+    - text: Selon le développement, il y a trop peu d'analyses et de reportages.
+      facts: [f2]
+    - text: Selon le développement, un fonds de la Confédération doit favoriser cela.
+      facts: [f3]
+    - text: Selon le développement, la capacité financière des médias doit jouer un rôle.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale crei un sostegno mirato per ampie ricerche nei media svizzeri.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di promuovere ampie ricerche nei media svizzeri attraverso un sostegno mirato.
+      facts: [f1]
+    - text: Secondo la motivazione, vengono trascurati in particolare articoli di fondo, analisi, reportage e ricerche approfondite.
+      facts: [f2]
+    - text: Secondo la motivazione, viene proposto un fondo alimentato da risorse federali e gestito da un ente indipendente, nel quale debba essere considerata la forza finanziaria dei media.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede aiuto per grandi ricerche nei media svizzeri.
+      facts: [f1]
+    - text: Secondo la motivazione ci sono troppe poche analisi e reportage.
+      facts: [f2]
+    - text: Secondo la motivazione, un fondo della Confederazione dovrebbe promuovere ciò.
+      facts: [f3]
+    - text: Secondo la motivazione, la forza finanziaria dei media deve giocare un ruolo.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, gezielte Unterstützung für umfangreiche Recherchen in Schweizer Medien zu schaffen.
+  quote: Der Bundesrat wird beauftragt, umfangreiche Recherchen in Schweizer Medien durch gezielte Unterstützung zu fördern.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass insbesondere Hintergrundartikel, Analysen, Reportagen und umfangreiche Recherchen zu kurz kommen.
+  quote: Zu kurz kommen vor allem Hintergrundartikel, Analysen, Reportagen und umfangreiche Recherchen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Als Modell wird ein unabhängig verwalteter Fonds aus Bundesmitteln vorgeschlagen, für den sich Medien und freischaffende Journalist*innen bewerben können.
+  quote: Denkbar ist ein Fonds aus Bundesmitteln, der von unabhängiger Seite verwaltet wird und aus dem auf Gesuch hin Recherchen unterstützt werden. Für eine Unterstützung können sich freischaffende Journalist*innen wie Medien bewerben
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, dass bei der Vergabe der Gelder die Finanzkraft der Medien berücksichtigt werden soll.
+  quote: Bei der Vergabe der Gelder wird die Finanzkraft der Medien berücksichtigt.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: d3a16e0fd512
+    kindHashes:
+      teaser: 25f7338629d9
+      summary: f9b2b4fbaad7
+      summaryEasy: ca511dfd6d43
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6667
+      outputTokens: 2149
+      seconds: 19.0
+      calls: 3
+      chf: 0.010447
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«et de reportages»: Der deutsche Satz nennt nur «Analysen», die französische Übersetzung fügt «et de reportages» hinzu.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«de la Confédération»: Der deutsche Satz sagt «Fonds vom Bund», die Übersetzung sagt «fonds de la Confédération». Gemäss Begriffsliste ist «Bund» amtlich «Conseil fédéral», nicht «Confédération».'
+      kind: actor
+    dismissed:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt, der Fonds wird in der Begründung vorgeschlagen. Die Übersetzung lässt diesen Hinweis auf den Vorschlag in der Begründung verschwinden und behauptet stattdessen, die Finanzkraft solle im Fonds berücksichtigt werden, was der deutsche Satz nicht sagt. Zudem wird «unabhängig verwaltet» zu «gestito da un ente indipendente» (von unabhängiger Stelle verwaltet), was inhaltlich passt. Der Hauptbefund ist jedoch, dass «Secondo la motivazione» sich nur auf den zweiten Teilsatz bezieht, während im Deutschen «Laut Begründung» beide Teile umfasst. Allerdings: Der entscheidende Fehler ist, dass der deutsche Satz sagt, der Fonds wird vorgeschlagen («wird ... vorgeschlagen»), während die Übersetzung mit «viene proposto» zwar auch «wird vorgeschlagen» heisst, aber die Struktur ändert: Im Deutschen ist der Fonds das Vorgeschlagene, im Italienischen wird ein Fonds vorgeschlagen, bei dem die Finanzkraft berücksichtigt werden soll. Das ist inhaltlich gleich. Der tatsächliche Fehler ist: Die Übersetzung sagt «debba essere considerata» (soll berücksichtigt werden), was «soll berücksichtigt werden» entspricht. Aber: «Secondo la motivazione» bezieht sich im Italienischen syntaktisch auf den gesamten Satz, was korrekt wäre. Nein, der Fehler ist subtiler: Im Deutschen steht «bei dem die Finanzkraft ... berücksichtigt werden soll» – ein Relativsatz zum Fonds. Im Italienischen steht «nel quale debba essere considerata la forza finanziaria» – ebenfalls ein Relativsatz. Das scheint korrekt. Tatsächlich ist der Fehler: Die Übersetzung sagt «Secondo la motivazione, viene proposto un fondo» – passiv, ohne Subjekt. Der deutsche Satz sagt «wird ... vorgeschlagen» – ebenfalls passiv. Das ist gleich. Nach erneuter Prüfung: Der Fehler ist, dass die Übersetzung «Secondo la motivazione» verwendet, was «Laut Begründung» entspricht, aber im Deutschen steht «Laut Begründung wird ein ... Fonds vorgeschlagen». Die italienische Struktur ist etwas anders, aber inhaltlich gleich. Der tatsächliche Befund: Es gibt keinen. «ok».'
+      kind: actor
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: ««ok»'
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:01+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:946b816a5a019866
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223110
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20006'
+    business: 20250475
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121010'
+    business: 20240060
+    kind: Amt
+    de:
+      name: Bundesamt für Kommunikation
+      abbreviation: BAKOM
+    fr:
+      name: Office fédéral de la communication
+      abbreviation: OFCOM
+    it:
+      name: Ufficio federale delle comunicazioni
+      abbreviation: UFCOM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10544
+    outputTokens: 1475
+    seconds: 21.5
+    calls: 5
+    chf: 0.002699
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]

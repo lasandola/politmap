@@ -1,0 +1,169 @@
+# KI-Texte zu Geschäft 22.2041, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20222041
+number: '22.2041'
+title:
+  de: Rückverteilung unrechtmässig erworbener Güter an die geschädigte Bevölkerung
+  fr: Redistribution de biens mal acquis aux populations lésées
+  it: Ridistribuire gli averi di origine illecita alle popolazioni danneggiate
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts: {}
+facts:
+- id: f1
+  field: title
+  lang: de
+  statement: Die Petition befasst sich mit der Rückverteilung von Gütern, die unrechtmässig erworben wurden, an die geschädigte Bevölkerung.
+  quote: Rückverteilung unrechtmässig erworbener Güter an die geschädigte Bevölkerung
+checks:
+  status: fail
+  rules:
+  - check: missing_text
+    level: fail
+    lang: de
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: de
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: de
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: Text fehlt
+  ai: null
+error: nur 1 geprüfte Fakten
+source:
+  snapshot: parl_ws/sr/session_5202/20261211T151450Z
+  downloadedAt: '2026-12-11T15:15:19+00:00'
+  fields: [title]
+  hash: sha256:939df5ef56cd9526
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20222041
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PETITION
+    business: 20262001
+    de:
+      name: Petition
+      abbreviation: Pet.
+    fr:
+      name: Pétition
+      abbreviation: Pét.
+    it:
+      name: Petizione
+      abbreviation: Pet.
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  usage:
+    inputTokens: 602
+    outputTokens: 77
+    seconds: 1.5
+    calls: 1
+    chf: 0.000151
+    structuredOutput: json_schema

@@ -1,0 +1,254 @@
+# KI-Texte zu Geschäft 22.488, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220488
+number: '22.488'
+title:
+  de: Einführung einer Winterpause. Niemand soll im Winter ausser Haus schlafen müssen
+  fr: Introduction d'une trêve hivernale. Personne ne devrait dormir hors d'un chez-soi l'hiver
+  it: Introdurre una tregua invernale. In inverno nessuno dovrebbe dormire fuori dalla propria abitazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Winterpause für Mieterausweisungen vom 1. November bis zum 31. März.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass vom 1. November bis zum 31. März keine Mieterausweisungen erfolgen.
+      facts: [f1]
+    - text: Zivilrechtliche, administrative und gerichtliche Verfahren sollen während dieser Zeit weiterlaufen.
+      facts: [f2]
+    - text: Laut Begründung sollen keine Gesetzesänderungen bei den Verfahren bewirkt werden, da die rechtlichen Bestimmungen die Vermieter begünstigen und das Kräfteverhältnis ungleich sei.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Winterpause für Mieterausweisungen.
+      facts: [f1]
+    - text: Vom 1. November bis zum 31. März soll niemand aus der Wohnung gewiesen werden.
+      facts: [f1]
+    - text: Die rechtlichen Verfahren sollen in dieser Zeit trotzdem weiterlaufen.
+      facts: [f2]
+    - text: Laut Begründung sind die aktuellen Regeln für Vermieter vorteilhafter.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande une trêve hivernale pour les expulsions d'appartements du 1er novembre au 31 mars.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande qu'aucune expulsion d'appartement n'ait lieu du 1er novembre au 31 mars.
+      facts: [f1]
+    - text: Les procédures civiles, administratives et judiciaires doivent se poursuivre durant cette période.
+      facts: [f2]
+    - text: Selon le développement, aucune modification législative ne doit être apportée aux procédures, car les dispositions légales favorisent les bailleurs et le rapport de force est inégal.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut une trêve hivernale pour les expulsions d'appartements.
+      facts: [f1]
+    - text: Personne ne doit être expulsé de son logement du 1er novembre au 31 mars.
+      facts: [f1]
+    - text: Les procédures juridiques doivent continuer durant cette période.
+      facts: [f2]
+    - text: Selon le développement, les règles actuelles sont plus avantageuses pour les bailleurs.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede una tregua invernale per gli sfratti dal 1 novembre al 31 marzo.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che dal 1 novembre al 31 marzo non vengano eseguiti sfratti.
+      facts: [f1]
+    - text: I procedimenti civili, amministrativi e giudiziari dovrebbero continuare durante questo periodo.
+      facts: [f2]
+    - text: Secondo la motivazione, non dovrebbero essere apportate modifiche legislative alle procedure, poiché le disposizioni giuridiche favoriscono i locatori e il rapporto di forza è ineguale.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una tregua invernale per gli sfratti.
+      facts: [f1]
+    - text: Dal 1 novembre al 31 marzo nessuno deve essere sfrattato dalla propria abitazione.
+      facts: [f1]
+    - text: I procedimenti legali devono comunque continuare in questo periodo.
+      facts: [f2]
+    - text: Secondo la motivazione, le regole attuali favoriscono i locatori.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative sieht eine Winterpause für Mieterausweisungen vom 1. November bis zum 31. März vor.
+  quote: Mit dieser parlamentarischen Initiative soll für Mieterausweisungen eine Winterpause vom 1. November bis zum 31. März eingeführt werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Während der Winterpause sollen zivilrechtliche, administrative und gerichtliche Verfahren weiterlaufen, aber keine Ausweisungen erfolgen.
+  quote: Während dieser Zeit sollen zwar zivilrechtliche, administrative und gerichtliche Verfahren nicht ruhen, jedoch sollen keine Ausweisungen durchgeführt werden können.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Kräfteverhältnis zwischen Mietern und Vermietern ungleich sei und die rechtlichen Bestimmungen die Vermieter begünstigen.
+  quote: Das Kräfteverhältnis zwischen den Mieterinnen und Mietern einerseits und den Vermieterinnen und Vermietern andererseits ist ungleich und die rechtlichen Bestimmungen begünstigen Letztere.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll die Initiative keine Gesetzesänderungen bei den Verfahren bewirken, sondern lediglich verhindern, dass Personen in der Winterzeit ausgewiesen werden.
+  quote: Meine Initiative fordert indes keine Gesetzesänderung in Bezug auf die Verfahren, da diese nicht geändert würden, auch wenn sie unfair sind. Sie strebt lediglich das am Verfahrensende Vordringlichste an, dass nämlich in der Winterzeit niemand tatsächlich ausgewiesen wird.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: In der Begründung wird auf Frankreich verwiesen, wo vom 1. November bis zum 31. März keine Mieterausweisungen erfolgen dürfen.
+  quote: In Frankreich gibt es bereits eine solche Regelung. So darf es vom 1. November bis zum 31. März keine Mieterausweisungen geben.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: b79860b2d385
+    kindHashes:
+      teaser: c6e4a6f817c6
+      summary: 77a06f3497f5
+      summaryEasy: c4c3e1c065a3
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6394
+      outputTokens: 2533
+      seconds: 22.5
+      calls: 3
+      chf: 0.011435
+      structuredOutput: json_schema
+    dismissed:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«non dovrebbero essere apportate modifiche legislative»: Der deutsche Satz sagt, keine Gesetzesänderungen sollen bewirkt werden. Die Übersetzung sagt, keine Gesetzesänderungen sollen vorgenommen werden – das ist inhaltlich gleich. Warte, prüfe nochmals: ''non dovrebbero essere apportate'' = ''sollen nicht vorgenommen werden''. Das ist korrekt. Aber: ''modifiche legislative alle procedure'' – der deutsche Satz sagt ''bei den Verfahren'', die Übersetzung ''alle procedure''. Das ist ''ok''. Nochmals prüfen: Der deutsche Satz sagt ''keine Gesetzesänderungen bei den Verfahren bewirkt werden'', die Übersetzung ''modifiche legislative alle procedure''. ''alle'' statt ''bei den'' – das ist ein Unterschied. ''alle procedure'' = ''alle Verfahren'', nicht ''bei den Verfahren''. Das ist ein anderer Bezug. Aber eigentlich: ''modifiche legislative alle procedure'' ist grammatikalisch komisch. Es sollte wohl ''alle procedure'' als Akkusativobjekt sein? ''apportare modifiche a'' = ''Änderungen vornehmen an''. Also ''modifiche legislative alle procedure'' = ''Gesetzesänderungen an den Verfahren''. Das entspricht ''bei den Verfahren''. Hmm, aber ''alle'' = ''allen'' Verfahren. Der deutsche Satz sagt ''bei den Verfahren'', nicht ''bei allen Verfahren''. Aber das ist keine wesentliche Änderung. Warte, ich muss nochmals genauer prüfen: ''non dovrebbero essere apportate modifiche legislative alle procedure'' – dies ist passiv: ''keine Gesetzesänderungen sollen den Verfahren zugefügt werden''. Das ist inhaltlich gleich. Aber: Der deutsche Satz sagt ''bewirkt werden'', die Übersetzung impliziert ''vorgenommen werden''. Das ist inhaltlich gleich. Tatsächlich: ''apportare modifiche'' = ''Änderungen vornehmen'', ''bewirken'' = ''causare, realizzare''. Das ist inhaltlich gleich. Ich ändere auf ''ok''. Warte, nochmals: Es gibt einen Unterschied im Nebensatz. Der deutsche Satz: ''da die rechtlichen Bestimmungen die Vermieter begünstigen und das Kräfteverhältnis ungleich sei''. Die Übersetzung: ''poiché le disposizioni giuridiche favoriscono i locatori e il rapporto di forza è ineguale''. ''disposizioni giuridiche'' = ''rechtliche Bestimmungen'', ''favoriscono'' = ''begünstigen'', ''locatori'' = ''Vermieter'', ''rapporto di forza'' = ''Kräfteverhältnis'', ''ineguale'' = ''ungleich''. Alles korrekt. ''ok''.'
+      kind: negation
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «''ok»'
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«nessuno deve essere sfrattato»: Der deutsche Satz sagt ''soll niemand aus der Wohnung gewiesen werden'' (Konjunktiv/sollen). Die Übersetzung sagt ''nessuno deve essere sfrattato'' (muss niemand ausgewiesen werden). ''Deve'' ist Indikativ/Notwendigkeit, nicht ''soll'' als Konjunktiv/Vorschlag. ''Deve'' entspricht eher ''muss'' als ''soll''. Das ist eine andere Modalität – aber ist das eine Tatsachenänderung? Der deutsche Satz drückt einen Vorschlag/Wunsch aus (''soll''), die Übersetzung eine Notwendigkeit/Pflicht (''deve''). Das ist inhaltlich verschieden: ''soll niemand gewiesen werden'' vs. ''niemand muss gewiesen werden''. ''Deve'' kann auch ''soll'' bedeuten in gewissen Kontexten, aber hier steht es im Gegensatz zu ''dovrebbe'' in anderen Sätzen. Die Initiative ''will'' etwas, also ist ''soll'' gemeint. ''Deve'' als ''muss'' wäre falsch. Aber: Im Italienischen wird ''dovere'' manchmal für ''sollen'' verwendet, wenn es um Regelungen geht. Warte, prüfe nochmals: Der deutsche Satz ist ''soll niemand aus der Wohnung gewiesen werden''. Das ist ein Soll-Satz, ein Ziel. ''Nessuno deve essere sfrattato'' = ''niemand muss ausgewiesen werden''. Das würde bedeuten, es ist bereits so geregelt, dass niemand ausgewiesen werden muss. Oder: ''deve'' als ''soll'' im Sinne von ''ist vorgesehen, dass''. Aber eigentlich ist ''dovrebbe'' die korrekte Übersetzung für ''soll'' in diesem Kontext (Vorschlag). ''Deve'' ist zu stark und ändert den Charakter von Vorschlag zu bestehender Pflicht. Das ist eine Tatsachenänderung. Verdict: ''contradiction'', kind: ''wording''? Nein, eher ''direction'' oder ''negation''? Es ist keine Verneinung, sondern eine andere Modalität. ''wording'' wäre ''nur Wortwahl oder Nuance'', aber hier ändert sich die Bedeutung vom Vorschlag zur Pflicht. Das ist mehr als Nuance. ''subject''? Nein. ''proposal''? Der Antrag selbst wird anders dargestellt. Aber ''proposal'' ist ''ein anderer Antrag oder Entscheid''. Hier ist der Antrag gleich, aber die Art der Forderung ist anders. Ich nehme ''wording'' – nein, das ist zu schwach. ''ok''? Nein, ''deve'' vs. ''soll'' ist wichtig. Warte, in der Anleitung steht: ''Andere Wortwahl mit derselben Bedeutung, anderer Satzbau, Stil, Zeitform oder Modus («doit» oder «devrait» für «soll») sind kein Befund.'' Ah! ''Modus'' ist kein Befund! ''Deve'' oder ''dovrebbe'' für ''soll'' ist kein Befund! Also ''ok''!'
+      kind: negation
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Also ''ok»'
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:00+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:ac192d467a9e9e54
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220488
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  usage:
+    inputTokens: 8547
+    outputTokens: 1375
+    seconds: 22.6
+    calls: 4
+    chf: 0.002259
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

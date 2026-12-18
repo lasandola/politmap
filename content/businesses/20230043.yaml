@@ -1,0 +1,333 @@
+# KI-Texte zu Geschäft 23.043, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230043
+number: '23.043'
+title:
+  de: Doppelbesteuerung. Abkommen mit den Vereinigten Arabischen Emiraten
+  fr: Doubles impositions. Convention avec les Emirats arabes unis
+  it: Doppie imposizioni. Convenzioni tra la Confederazione Svizzera e gli Emirati Arabi Uniti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat hat eine Botschaft zum Änderungsprotokoll des Doppelbesteuerungsabkommens mit den Vereinigten Arabischen Emiraten verabschiedet.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat hat eine Botschaft zum Änderungsprotokoll des Doppelbesteuerungsabkommens mit den Vereinigten Arabischen Emiraten verabschiedet.
+      facts: [f1]
+    - text: Das Protokoll setzt Mindeststandards aus dem BEPS-Projekt um und ergänzt die Bestimmung über das Verständigungsverfahren.
+      facts: [f2, f4]
+    - text: Zudem sieht es eine Missbrauchsklausel vor, um eine missbräuchliche Inanspruchnahme des Abkommens zu verhindern.
+      facts: [f3]
+    - text: Für das Inkrafttreten ist die Genehmigung durch die Gesetzgeber beider Länder erforderlich.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will ein Abkommen mit den Vereinigten Arabischen Emiraten ändern.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral a adopté le message sur le protocole modifiant la convention contre les doubles impositions conclue avec les Émirats arabes unis.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral a adopté le message sur le protocole modifiant la convention contre les doubles impositions conclue avec les Émirats arabes unis.
+      facts: [f1]
+    - text: Le protocole met en œuvre les standards minimaux du projet BEPS et complète la disposition concernant la procédure amiable.
+      facts: [f2, f4]
+    - text: En outre, il prévoit une clause qui renvoie au but principal d'un montage ou d'une transaction afin d'empêcher une utilisation abusive de la convention.
+      facts: [f3]
+    - text: L'approbation par le législateur dans les deux États est nécessaire pour l'entrée en vigueur.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier un accord avec les Émirats arabes unis.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Il Consiglio federale ha licenziato il messaggio concernente il Protocollo che modifica la Convenzione per evitare le doppie imposizioni con gli Emirati Arabi Uniti.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale ha licenziato il messaggio concernente il Protocollo che modifica la Convenzione per evitare le doppie imposizioni (CDI) con gli Emirati Arabi Uniti.
+      facts: [f1]
+    - text: Il Protocollo attua gli standard minimi derivanti dal progetto BEPS e completa la disposizione sulla procedura amichevole.
+      facts: [f2, f4]
+    - text: Prevede inoltre una clausola antiabuso per prevenire un abuso della CDI.
+      facts: [f3]
+    - text: Per l'entrata in vigore è necessaria l'approvazione degli organi legislativi di entrambi gli Stati.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole cambiare un accordo con gli Emirati Arabi Uniti.
+      facts: [f1]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat eine Botschaft zum Änderungsprotokoll des Doppelbesteuerungsabkommens mit den Vereinigten Arabischen Emiraten verabschiedet.
+  quote: Der Bundesrat hat an seiner Sitzung vom 17. Mai 2023 die Botschaft zum Änderungsprotokoll des Doppelbesteuerungsabkommens (DBA) mit den Vereinigten Arabischen Emiraten verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Protokoll dient der Umsetzung von Mindeststandards aus dem BEPS-Projekt im Bereich der Doppelbesteuerungsabkommen.
+  quote: Das Protokoll setzt die Mindeststandards aus dem BEPS-Projekt in Sachen DBA um.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Änderungsprotokoll sieht eine Missbrauchsklausel vor, um eine missbräuchliche Inanspruchnahme des Abkommens zu verhindern.
+  quote: Das Änderungsprotokoll enthält eine Missbrauchsklausel, die auf den hauptsächlichen Zweck einer Gestaltung oder eines Geschäfts abstellt und damit sicherstellt, dass das DBA nicht missbräuchlich in Anspruch genommen wird.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Bestimmung über das Verständigungsverfahren wird durch das Protokoll entsprechend dem Mindeststandard ergänzt.
+  quote: Zudem ergänzt es die Bestimmung über das Verständigungsverfahren entsprechend dem Mindeststandard.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Für das Inkrafttreten des Protokolls ist die Genehmigung durch die Gesetzgeber beider Länder erforderlich.
+  quote: Bevor das Protokoll in Kraft treten kann, muss es in beiden Ländern vom Gesetzgeber genehmigt werden.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 142 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 36.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 148 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: nécessaire
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 53.8, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: it
+    text: teaser
+    detail: 165 Zeichen, höchstens 150 (Ziel 120)
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: necessari
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 1f23f3b0b80c
+    kindHashes:
+      teaser: 5cbb1fa616e4
+      summary: 32d741b0c35e
+      summaryEasy: 0891895f71ad
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 16813
+      outputTokens: 1750
+      seconds: 12.6
+      calls: 9
+      chf: 0.015338
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«qui renvoie au but principal d''un montage ou d''une transaction»: Der deutsche Satz nennt keine ''Hauptzweck-Regel'', die auf den Zweck einer Konstruktion oder Transaktion verweist. Die Übersetzung fügt diese spezifische Ausgestaltung der Missbrauchsklausel hinzu.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:05+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:4c4164b4909e0c83
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230043
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19037
+    outputTokens: 1619
+    seconds: 27.3
+    calls: 10
+    chf: 0.004455
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«anpassen»: Das Zitat spricht von der Verabschiedung der Botschaft zum Änderungsprotokoll, nicht von einer Anpassung des Abkommens selbst durch den Bundesrat. Der Bundesrat bereitet das Verfahren vor, beantragt aber die Genehmigung.'
+    previous:
+      de.teaser.1: Der Bundesrat will das Doppelbesteuerungsabkommen mit den Vereinigten Arabischen Emiraten anpassen.
+    changedSentences: 1
+    retranslated: [fr.teaser.1, it.teaser.1]
+  firstDate: '2026-12-18'
+  rewrite:
+    date: '2026-12-18'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+    previous:
+      summary:
+      - Der Bundesrat beantragt die Genehmigung eines Änderungsprotokolls zum Doppelbesteuerungsabkommen mit den Vereinigten Arabischen Emiraten.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6294
+        outputTokens: 688
+        seconds: 9.2
+        calls: 3
+        chf: 0.001534
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6147
+        outputTokens: 867
+        seconds: 6.4
+        calls: 3
+        chf: 0.006289
+        structuredOutput: json_schema

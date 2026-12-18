@@ -1,0 +1,339 @@
+# KI-Texte zu Geschäft 22.3226, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223226
+number: '22.3226'
+title:
+  de: Die Post für den Leistungsauftrag trimmen
+  fr: Recentrer la Poste sur son mandat de prestations
+  it: Far rifocalizzare la Posta sul proprio mandato di prestazioni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Post auf ihren verfassungsmässigen Leistungsauftrag fokussiert wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass die Post durch gesetzliche Änderungen auf ihren verfassungsmässigen Leistungsauftrag fokussiert wird und keine privaten Märkte bewirtschaftet.
+      facts: [f1]
+    - text: Zudem soll ein Genehmigungsverfahren für Unternehmensakquisitionen mit Offenlegung von Wirtschaftlichkeitsrechnungen sowie eine transparente Darstellung der internen Finanzflüsse im Jahresbericht eingeführt werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert, dass die Post nur ihren gesetzlichen Auftrag erfüllt.
+      facts: [f1]
+    - text: Sie soll keine privaten Märkte bewirtschaften.
+      facts: [f1]
+    - text: Käufe von Firmen sollen neu genehmigt werden.
+      facts: [f2]
+    - text: Dafür muss die Post Rechnungen zur Wirtschaftlichkeit zeigen.
+      facts: [f2]
+    - text: Die Geldflüsse innerhalb der Post sollen im Jahresbericht klar stehen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que la Poste se recentre sur son mandat de prestations constitutionnel.
+      facts: [f1]
+    summary:
+    - text: La motion demande que la Poste soit recentrée sur son mandat de prestations constitutionnel par des modifications législatives et qu'elle n'exploite pas de marchés privés.
+      facts: [f1]
+    - text: En outre, une procédure d'approbation pour les acquisitions d'entreprises avec divulgation des calculs de rentabilité ainsi qu'une présentation transparente des flux financiers internes dans le rapport annuel doivent être instaurées.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande que la Poste remplisse seulement son mandat légal.
+      facts: [f1]
+    - text: Elle ne doit pas exploiter de marchés privés.
+      facts: [f1]
+    - text: L'achat d'entreprises doit désormais être approuvé.
+      facts: [f2]
+    - text: Pour cela, la Poste doit montrer des calculs de rentabilité.
+      facts: [f2]
+    - text: Les flux financiers internes doivent être clairs dans le rapport annuel.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che la Posta si rifocalizzi sul proprio mandato di prestazioni costituzionale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che la Posta venga rifocalizzata sul proprio mandato di prestazioni costituzionale attraverso modifiche legislative e che non gestisca mercati privati.
+      facts: [f1]
+    - text: Inoltre, deve essere introdotta una procedura d'approvazione per le acquisizioni di imprese con la divulgazione dei calcoli della redditività, nonché una rappresentazione trasparente dei flussi finanziari interni nel rapporto annuale.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede che la Posta adempia solo al suo mandato legale.
+      facts: [f1]
+    - text: Non deve gestire mercati privati.
+      facts: [f1]
+    - text: L'acquisto di aziende deve essere approvato.
+      facts: [f2]
+    - text: La Posta deve mostrare i calcoli della redditività.
+      facts: [f2]
+    - text: I flussi finanziari interni devono essere chiari nel rapporto annuale.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass die Post durch gesetzliche Änderungen auf ihren verfassungsmässigen Leistungsauftrag fokussiert wird und keine privaten Märkte bewirtschaftet.
+  quote: Der Bundesrat wird beauftragt, mittels Änderungen der gesetzlichen Grundlage die Post auf ihren Leistungsauftrag zu fokussieren. Sie soll sich auf ihren verfassungsmässigen Auftrag konzentrieren und nicht private, bereits gut versorgte Märkte bewirtschaften.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Zur Umsetzung soll ein Genehmigungsverfahren für Unternehmensakquisitionen der Post eingeführt werden, welches die Offenlegung von Wirtschaftlichkeitsrechnungen erfordert.
+  quote: Um dies zu erreichen, soll im Minimum ein geeignetes Genehmigungsverfahren für Unternehmensakquisitionen der Post eingeführt werden. Dazu braucht es eine Offenlegung von detaillierten Wirtschaftlichkeitsrechnungen gegenüber der genehmigenden Instanz.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die internen Finanzflüsse der Post sollen transparent im Jahresbericht dargestellt werden.
+  quote: Die internen Finanzflüsse sind durch eine transparente Berichterstattung im Jahresbericht der Post darzustellen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, dass Übernahmen ab einer bestimmten Grössenschwelle, beispielsweise ab 10 Millionen Franken, einer Genehmigung durch die PostCom, den Bundesrat oder die FinDel bedürfen.
+  quote: Deshalb sollten Übernahmen - ab einer noch zu definierenden Grössenschwelle - einem besonderen Genehmigungsverfahren unterstellt werden. Denkbar ist, dass die Post für Übernahmen von Firmen im Wert von mehr als 10 Millionen Franken, eine Genehmigung durch die PostCom, den Bundesrat oder die FinDel einholen muss.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 5
+    detail: klar
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 28f272894078
+    kindHashes:
+      teaser: 398324bf7c13
+      summary: 12dd1b888ea1
+      summaryEasy: 8ba8a72e4f4e
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 9345
+      outputTokens: 6714
+      seconds: 53.5
+      calls: 4
+      chf: 0.025749
+      structuredOutput: none
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«mandat légal»: Der deutsche Satz sagt «gesetzlichen Auftrag», die Übersetzung sagt «mandat légal». Der deutsche Text bezieht sich auf den verfassungsmässigen Leistungsauftrag («verfassungsmässigen» bzw. in fr.summary.1 «constitutionnel»), nicht nur auf einen gesetzlichen Auftrag. Die Begriffsliste gibt keine amtliche Übersetzung für «verfassungsmässig» an, aber «légal» entspricht nicht «verfassungsmässig»/«constitutionnel».'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«désormais»: Der deutsche Satz enthält das Wort «neu» nicht. «Désormais» («von nun an», «künftig») fügt eine zeitliche Komponente hinzu, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«mandato legale»: Der deutsche Satz sagt «gesetzlichen Auftrag», die Übersetzung sagt «mandato legale». Der deutsche Satz bezieht sich auf den verfassungsmässigen Leistungsauftrag, nicht nur auf einen gesetzlichen Auftrag.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«deve essere approvato»: Der deutsche Satz sagt «sollen neu genehmigt werden», was eine Neuerung impliziert. Die Übersetzung lässt «neu» weg.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:04+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:925aa45b8bce2273
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223226
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121010'
+    business: 20240060
+    kind: Amt
+    de:
+      name: Bundesamt für Kommunikation
+      abbreviation: BAKOM
+    fr:
+      name: Office fédéral de la communication
+      abbreviation: OFCOM
+    it:
+      name: Ufficio federale delle comunicazioni
+      abbreviation: UFCOM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: postcom
+    version: 0.2.0
+    kind: Kommission
+    de:
+      name: Eidgenössische Postkommission
+      abbreviation: PostCom
+    fr:
+      name: Commission fédérale de la poste
+      abbreviation: PostCom
+    it:
+      name: Commissione federale delle poste
+      abbreviation: PostCom
+  - field: config/glossary.yaml
+    key: weko
+    version: 0.2.0
+    kind: Kommission
+    de:
+      name: Wettbewerbskommission
+      abbreviation: WEKO
+    fr:
+      name: Commission de la concurrence
+      abbreviation: COMCO
+    it:
+      name: Commissione della concorrenza
+      abbreviation: COMCO
+  usage:
+    inputTokens: 11299
+    outputTokens: 1452
+    seconds: 21.1
+    calls: 4
+    chf: 0.002841
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

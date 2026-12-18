@@ -1,0 +1,248 @@
+# KI-Texte zu Geschäft 22.3159, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223159
+number: '22.3159'
+title:
+  de: Szenarien für die Stromproduktion in Europa. Neuer Bericht oder Aktualisierung des Berichtes von 2017
+  fr: Nouveau rapport sur les scénarios de développement de la production d'électricité en Europe ou actualisation du rapport de 2017
+  it: Nuovo rapporto - o aggiornamento alla nuova situazione del rapporto del 2017 - sugli scenari di sviluppo della produzione energia elettrica in Europa
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Stromproduktion in Europa.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen neuen Bericht über die Entwicklung der Stromproduktion in Europa oder die Überarbeitung des Berichts von Dezember 2017.
+      facts: [f1]
+    - text: Der Bericht soll insbesondere die Entwicklungen in den EU-Staaten, die Anteile der Energiearten sowie die Auswirkungen auf die Schweiz behandeln.
+      facts: [f2]
+    - text: Der Bundesrat erachtet das Postulat als bereits erfüllt und beantragt dessen Ablehnung.
+      facts: [f7, f8]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht über die Stromproduktion in Europa.
+      facts: [f1]
+    - text: Der Bericht soll die Stromproduktion in der EU untersuchen.
+      facts: [f2]
+    - text: Er soll zeigen, welche Energiearten genutzt werden.
+      facts: [f2]
+    - text: Auch die Folgen für die Schweiz sollen darin stehen.
+      facts: [f2]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur la production d'électricité en Europe.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral de rédiger un nouveau rapport sur le développement de la production d'électricité en Europe ou d'actualiser le rapport de décembre 2017.
+      facts: [f1]
+    - text: Le rapport doit traiter en particulier des développements dans les États membres de l'UE, des parts des différentes énergies ainsi que des incidences pour la Suisse.
+      facts: [f2]
+    - text: Le Conseil fédéral considère que le postulat est déjà réalisé et propose son rejet.
+      facts: [f7, f8]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur la production d'électricité en Europe.
+      facts: [f1]
+    - text: Le rapport doit examiner la production d'électricité dans l'UE.
+      facts: [f2]
+    - text: Il doit montrer quelles énergies sont utilisées.
+      facts: [f2]
+    - text: Les conséquences pour la Suisse doivent aussi y figurer.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla produzione di elettricità in Europa.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di elaborare un nuovo rapporto sugli scenari di sviluppo della produzione di elettricità in Europa oppure di aggiornare il rapporto di dicembre 2017.
+      facts: [f1]
+    - text: Il rapporto dovrebbe trattare in particolare gli sviluppi negli Stati membri dell'UE, le quote dei diversi vettori energetici e le ripercussioni per la Svizzera.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che il postulato sia già adempiuto e ne propone di respingere l'adozione.
+      facts: [f7, f8]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sulla produzione di elettricità in Europa.
+      facts: [f1]
+    - text: Il rapporto deve analizzare la produzione di elettricità nell'UE.
+      facts: [f2]
+    - text: Deve mostrare quali tipi di energia vengono usati.
+      facts: [f2]
+    - text: Deve indicare anche le conseguenze per la Svizzera.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen neuen Bericht über die Entwicklung der Stromproduktion in Europa erstellen oder den Bericht von Dezember 2017 überarbeiten.
+  quote: Der Bundesrat wird beauftragt, einen neuen Bericht über die Szenarien für die Entwicklung der Stromproduktion in Europa auszuarbeiten oder den Bericht von Dezember 2017 "Auswirkungen der Energiepolitik der EU-Staaten auf die Versorgungssicherheit mit Elektrizität und die Wettbewerbsfähigkeit der Schweiz" zu überarbeiten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll insbesondere die Entwicklungen bei der Stromproduktion der EU-Staaten, die Anteile der Energiearten sowie die Auswirkungen auf die Schweiz behandeln.
+  quote: |-
+    Insbesondere sollen folgende Punkte behandelt werden:
+    - wichtigste Entwicklungen bei der Stromproduktion der EU-Mitgliedstaaten
+    - zukünftiger Anteil der verschiedenen Energiearten (Kernenergie, erneuerbare Energien, fossile Energien usw.) in diesen Staaten
+    - Auswirkungen dieser Entwicklungen auf die Schweiz
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die EU bis 2030 40 Prozent ihres Stroms aus erneuerbaren Quellen erzeugen will.
+  quote: Ziel der EU ist es nun, bis 2030 40 Prozent ihres Stroms aus erneuerbaren Quellen zu erzeugen, gegenüber den im Jahr 2019 verzeichneten 19,7 Prozent und dem Ziel von 32 Prozent gemäss der Richtlinie 2018/2001.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung plant Deutschland den Ausstieg aus der Kohle idealerweise bis 2030 und die Abschaltung der letzten Kernkraftwerke bis Ende 2022.
+  quote: Die neue deutsche Regierung hält an der Absicht fest, die drei letzten Kernkraftwerke bis Ende 2022 abzuschalten. Darüber hinaus möchte sie den Ausstieg aus der Kohle vorverlegen, statt wie ursprünglich geplant bis 2038 nun "idealerweise" bis 2030
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat verfolgt der Bund die Entwicklungen der EU-Energiepolitik laufend, unter anderem im Rahmen des Monitorings der Energiestrategie 2050.
+  quote: Diese Entwicklungen verfolgt der Bund laufend, unter anderem im Rahmen des Monitorings der Energiestrategie 2050 (vgl. www.energiemonitoring.ch).
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet das Postulat als bereits erfüllt und sieht keinen Mehrwert in einem zusätzlichen Bericht.
+  quote: Der Bundesrat erachtet das vorliegende Postulat aus diesen Gründen als bereits erfüllt, ein zusätzlicher Bericht würde keinen Mehrwert bringen.
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 1f624c66cf51
+    kindHashes:
+      teaser: 8e4ae827eb06
+      summary: 32e1c09c8cb3
+      summaryEasy: 4aa5d6c62474
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6643
+      outputTokens: 1673
+      seconds: 12.4
+      calls: 3
+      chf: 0.009005
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«rédiger»: Der deutsche Satz verlangt einen neuen Bericht oder die Überarbeitung, nicht das Verfassen/Schreiben eines neuen Berichts. «Rédiger» bedeutet verfassen/schreiben, was «einen neuen Bericht» als Akt des Schreibens interpretiert, während der deutsche Satz den Bericht als Ergebnis meint. Zudem fehlt die Entsprechung zu «Überarbeitung» – «actualiser» allein ist unzureichend.'
+      kind: proposal
+rejectedFacts:
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung erwähnt, dass Frankreich sechs neue Reaktoren bauen und die Solarenergie bis 2050 verzehnfachen will.
+  quote: Seinen Entscheid, Kernkraftwerke ersatzlos zu schliessen, stösst es um und wird stattdessen sechs neue Reaktoren bauen und den Bau weiterer acht prüfen. [...] Ziel ist es, deren Umfang bis 2050 zu verzehnfachen.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:03+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:36f0acf9d62ad805
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223159
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11157
+    outputTokens: 1715
+    seconds: 23.2
+    calls: 4
+    chf: 0.002917
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

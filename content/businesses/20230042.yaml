@@ -1,0 +1,549 @@
+# KI-Texte zu Geschäft 23.042, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230042
+number: '23.042'
+title:
+  de: Voranschlag 2023. Nachtrag II
+  fr: Budget 2023. Supplément II
+  it: Preventivo 2023. Aggiunta II
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt 13 Nachtragskredite in einer Gesamthöhe von 241 Millionen Franken.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt dem Parlament 13 Nachtragskredite in einer Gesamthöhe von 241 Millionen Franken.
+      facts: [f1]
+    - text: Der grösste Betrag von 103,2 Millionen Franken ist für ein neues Flugzeug für den Lufttransportdienst vorgesehen.
+      facts: [f2]
+    - text: Weitere Mittel betreffen die Betriebsausgaben der Bundesasylzentren mit 51,5 Millionen Franken sowie einen einmaligen Beitrag von 50 Millionen Franken an den IKRK-Hauptsitz.
+      facts: [f3, f4]
+    - text: Zusätzlich werden Nachträge von insgesamt 230 Millionen Franken für Sonderrechnungen beantragt.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will 13 Nachtragskredite im Wert von 241 Millionen Franken.
+      facts: [f1]
+    - text: 103,2 Millionen Franken sind für ein neues Flugzeug für den Lufttransportdienst geplant.
+      facts: [f2]
+    - text: 51,5 Millionen Franken sind für die Bundesasylzentren vorgesehen.
+      facts: [f3]
+    - text: Der Bundesrat gibt einmalig 50 Millionen Franken an den IKRK-Hauptsitz.
+      facts: [f4]
+    - text: Für Sonderrechnungen werden weitere 230 Millionen Franken beantragt.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral demande 13 crédits supplémentaires d'un montant total de 241 millions de francs.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral demande au Parlement 13 crédits supplémentaires d'un montant total de 241 millions de francs.
+      facts: [f1]
+    - text: Le montant le plus élevé, soit 103,2 millions de francs, est prévu pour un nouvel avion pour le Service de transport aérien de la Confédération.
+      facts: [f2]
+    - text: D'autres fonds concernent les coûts d'exploitation des centres fédéraux pour demandeurs d'asile avec 51,5 millions de francs ainsi qu'une contribution unique de 50 millions de francs au siège du CICR.
+      facts: [f3, f4]
+    - text: En complément, des crédits supplémentaires d'un total de 230 millions de francs sont demandés au titre des comptes spéciaux.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut 13 crédits supplémentaires de 241 millions de francs.
+      facts: [f1]
+    - text: 103,2 millions de francs sont prévus pour un nouvel avion du STAC.
+      facts: [f2]
+    - text: 51,5 millions de francs sont prévus pour les centres fédéraux pour demandeurs d'asile.
+      facts: [f3]
+    - text: Le Conseil fédéral donne une fois 50 millions de francs au siège du CICR.
+      facts: [f4]
+    - text: 230 millions de francs supplémentaires sont demandés pour des comptes spéciaux.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale chiede 13 crediti aggiuntivi per un totale di 241 milioni di franchi.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale sottopone al Parlamento 13 crediti aggiuntivi per un totale di 241 milioni di franchi.
+      facts: [f1]
+    - text: L'importo più consistente, pari a 103,2 milioni di franchi, è previsto per un nuovo velivolo per il Servizio di trasporto aereo.
+      facts: [f2]
+    - text: Ulteriori mezzi riguardano le uscite d'esercizio dei centri federali d'asilo per 51,5 milioni di franchi, nonché un contributo una tantum di 50 milioni di franchi alla sede centrale del CICR.
+      facts: [f3, f4]
+    - text: Ulteriormente, vengono chiesti crediti aggiuntivi per un totale di 230 milioni di franchi per i conti speciali.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole 13 crediti aggiuntivi per 241 milioni di franchi.
+      facts: [f1]
+    - text: 103,2 milioni di franchi sono previsti per un nuovo velivolo per il Servizio di trasporto aereo.
+      facts: [f2]
+    - text: 51,5 milioni di franchi sono previsti per i centri federali d'asilo.
+      facts: [f3]
+    - text: Il Consiglio federale versa una volta sola 50 milioni di franchi alla sede centrale del CICR.
+      facts: [f4]
+    - text: Per i conti speciali vengono chiesti altri 230 milioni di franchi.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament 13 Nachtragskredite in einer Gesamthöhe von 241 Millionen Franken.
+  quote: Er unterbreitet dem Parlament 13 Nachtragskredite im Umfang von 241 Millionen Franken.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der grösste Nachtrag von 103,2 Millionen Franken ist für die Beschaffung eines neuen Flugzeugs für den Lufttransportdienst vorgesehen.
+  quote: Der grösste Nachtrag entfällt auf die Beschaffung eines neuen Flugzeuges für den Lufttransportdienst (103,2 Mio.), die der Bundesrat am 30. August 2023 beschlossen und kommuniziert hat.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Aufgrund steigender Asylgesuche werden 51,5 Millionen Franken für die Betriebsausgaben der Bundesasylzentren beantragt.
+  quote: Weitere grössere Nachträge betreffen die Betriebsausgaben der Bundesasylzentren (51,5 Mio.) aufgrund der weiter steigenden Anzahl Asylgesuche
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat einen einmaligen Beitrag von 50 Millionen Franken an den IKRK-Hauptsitz gesprochen, um die Existenz der Organisation zu sichern.
+  quote: Um die Existenz der Organisation zu sichern, hat der Bundesrat am 30. August 2023 diesen einmaligen Beitrag gesprochen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Zusätzlich werden Nachträge von insgesamt 230 Millionen Franken für Sonderrechnungen beantragt.
+  quote: Für die Sonderrechnungen werden zudem Nachträge von total 230 Millionen beantragt.
+checks:
+  status: fail
+  rules:
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summary
+    sentence: 3
+    detail: 'Zahl ohne Beleg: 50'
+  - check: unit_not_in_quotes
+    level: fail
+    lang: de
+    text: summary
+    sentence: 3
+    detail: 'Zahl mit Einheit ohne Beleg: 50 million'
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: 'Zahl ohne Beleg: 50'
+  - check: unit_not_in_quotes
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: 'Zahl mit Einheit ohne Beleg: 50 million'
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Zahl ohne Beleg: 50'
+  - check: unit_not_in_quotes
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Zahl mit Einheit ohne Beleg: 50 million'
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 'Zahl ohne Beleg: 50'
+  - check: unit_not_in_quotes
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 'Zahl mit Einheit ohne Beleg: 50 million'
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summary
+    sentence: 3
+    detail: 'Zahl ohne Beleg: 50'
+  - check: unit_not_in_quotes
+    level: fail
+    lang: it
+    text: summary
+    sentence: 3
+    detail: 'Zahl mit Einheit ohne Beleg: 50 million'
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 'Zahl ohne Beleg: 50'
+  - check: unit_not_in_quotes
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 'Zahl mit Einheit ohne Beleg: 50 million'
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: c59861fc11b9
+    kindHashes:
+      teaser: e9c5747a5ff0
+      summary: d66c78a659bd
+      summaryEasy: e79cf29c1037
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6961
+      outputTokens: 1475
+      seconds: 6.5
+      calls: 3
+      chf: 0.008602
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«previsti»: Der deutsche Satz sagt nur, dass 51,5 Millionen Franken für die Bundesasylzentren vorgesehen sind, nicht dass sie geplant (''previsti'') sind. ''Vorgesehen'' und ''geplant'' sind hier jedoch synonym. Die Übersetzung ist korrekt.'
+      kind: addition
+    dismissed:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«versa»: Der deutsche Satz sagt ''gibt'' (richtet zuweist), die Übersetzung sagt ''versa'' (überweist/zahlt aus). ''Einmalig 50 Millionen geben'' bedeutet eine Zahlung, ''versare'' ist akzeptabel. Kein Befund.'
+      kind: direction
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:04+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:12819140294bc167
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230042
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    kind: Verwaltung
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21434
+    outputTokens: 2465
+    seconds: 34.5
+    calls: 9
+    chf: 0.005273
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: 'Zahl ohne Beleg: 50'
+    - check: unit_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: 'Zahl mit Einheit ohne Beleg: 50 million'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: 'Zahl ohne Beleg: 50'
+    - check: unit_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: 'Zahl mit Einheit ohne Beleg: 50 million'
+    changedSentences: 0
+    error: 'gemma-4-31b: keine gültige Antwort (de.summary.3: Zahl ohne Beleg steht noch im Satz: 50)'
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 3
+        detail: 'Zahl ohne Beleg: 50'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 3
+        detail: 'Zahl mit Einheit ohne Beleg: 50 million'
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 4
+        detail: 'Zahl ohne Beleg: 50'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 4
+        detail: 'Zahl mit Einheit ohne Beleg: 50 million'
+      - check: number_not_in_quotes
+        level: fail
+        lang: it
+        text: summary
+        sentence: 3
+        detail: 'Zahl ohne Beleg: 50'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: it
+        text: summary
+        sentence: 3
+        detail: 'Zahl mit Einheit ohne Beleg: 50 million'
+      - check: number_not_in_quotes
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 4
+        detail: 'Zahl ohne Beleg: 50'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 4
+        detail: 'Zahl mit Einheit ohne Beleg: 50 million'
+      sentences: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]
+      changedSentences: 2
+  rewrite:
+    date: '2026-12-18'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: number_not_in_quotes
+      lang: de
+      text: summary
+      sentence: 3
+    - check: unit_not_in_quotes
+      lang: de
+      text: summary
+      sentence: 3
+    - check: number_not_in_quotes
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    - check: unit_not_in_quotes
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    - check: number_not_in_quotes
+      lang: fr
+      text: summary
+      sentence: 3
+    - check: unit_not_in_quotes
+      lang: fr
+      text: summary
+      sentence: 3
+    - check: number_not_in_quotes
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+    - check: unit_not_in_quotes
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+    - check: number_not_in_quotes
+      lang: it
+      text: summary
+      sentence: 3
+    - check: unit_not_in_quotes
+      lang: it
+      text: summary
+      sentence: 3
+    - check: number_not_in_quotes
+      lang: it
+      text: summaryEasy
+      sentence: 4
+    - check: unit_not_in_quotes
+      lang: it
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Der Bundesrat beantragt dem Parlament 13 Nachtragskredite in einer Gesamthöhe von 241 Millionen Franken.
+      - Der grösste Betrag von 103,2 Millionen Franken ist für ein neues Flugzeug für den Lufttransportdienst vorgesehen.
+      - Weitere Mittel betreffen die Betriebsausgaben der Bundesasylzentren mit 51,5 Millionen Franken sowie einen einmaligen Beitrag von 50 Millionen Franken an den IKRK-Hauptsitz.
+      - Zusätzlich werden Nachträge von insgesamt 230 Millionen Franken für Sonderrechnungen beantragt.
+      summaryEasy:
+      - Der Bundesrat will 13 Nachtragskredite im Wert von 241 Millionen Franken.
+      - 103,2 Millionen Franken sind für ein neues Flugzeug für den Lufttransportdienst geplant.
+      - 51,5 Millionen Franken sind für die Bundesasylzentren vorgesehen.
+      - Der Bundesrat gibt einmalig 50 Millionen Franken an den IKRK-Hauptsitz.
+      - Für Sonderrechnungen werden weitere 230 Millionen Franken beantragt.
+    stopped: deutsche Fassung mit Befund fail in summary, summaryEasy
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 2802
+        outputTokens: 362
+        seconds: 7.1
+        calls: 1
+        chf: 0.000705
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

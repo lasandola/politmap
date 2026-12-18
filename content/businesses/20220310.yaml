@@ -1,0 +1,366 @@
+# KI-Texte zu Geschäft 22.310, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220310
+number: '22.310'
+title:
+  de: Verbot von Konversionstherapien
+  fr: Interdiction des thérapies de conversion
+  it: Divieto delle terapie di conversione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Luzern verlangt ein Verbot von Konversionstherapien zur Änderung der sexuellen Orientierung.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Luzern verlangt ein Verbot von Konversionstherapien, die darauf abzielen, die sexuelle Orientierung von Kindern, Jugendlichen und Erwachsenen zu ändern.
+      facts: [f1]
+    - text: Die Standesinitiative fordert die Aufzeigung möglicher Konsequenzen bei Zuwiderhandlungen sowie die Prüfung eines Berufsverbots für Anwender wie Psychologen oder Seelsorger.
+      facts: [f2, f3]
+    - text: Laut der Luzerner Regierung stellen diese Therapien einen nicht zu rechtfertigenden Eingriff in die Privatsphäre und Integrität der Betroffenen dar.
+      facts: [f4]
+    - text: Laut Begründung befürwortet die Luzerner Regierung ein nationales Verbot, da es ein landesweites Problem sei und kantonale Unterschiede nicht sinnvoll seien.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Kanton Luzern will Konversionstherapien verbieten.
+      facts: [f1]
+    - text: Diese Therapien wollen die sexuelle Orientierung von Menschen ändern.
+      facts: [f1]
+    - text: Die Initiative fordert die Prüfung von Strafen bei Verstössen.
+      facts: [f3]
+    - text: Für Personen wie Psychologen soll ein Berufsverbot geprüft werden.
+      facts: [f2]
+    - text: Laut der Regierung von Luzern verletzen diese Therapien die Privatsphäre.
+      facts: [f4]
+    - text: Laut der Regierung soll es ein Verbot für die ganze Schweiz geben.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le canton de Lucerne demande l'interdiction des thérapies de conversion pour changer l'orientation sexuelle.
+      facts: [f1]
+    summary:
+    - text: Le canton de Lucerne demande l'interdiction des thérapies de conversion qui visent à changer l'orientation sexuelle d'enfants, de jeunes et d'adultes.
+      facts: [f1]
+    - text: L'initiative déposée par un canton demande d'indiquer les potentielles conséquences d'infractions ainsi que d'examiner une interdiction d'exercer pour les utilisateurs, tels que les psychologues ou les aumôniers.
+      facts: [f2, f3]
+    - text: Selon le développement, le gouvernement lucernois considère que ces thérapies constituent une atteinte injustifiée à la vie privée et à l'intégrité des personnes concernées.
+      facts: [f4]
+    - text: Selon le développement, le gouvernement lucernois est favorable à une interdiction nationale, car il s'agirait d'un problème présent dans tout le pays et des différences cantonales ne seraient pas judicieuses.
+      facts: [f5]
+    summaryEasy:
+    - text: Le canton de Lucerne veut interdire les thérapies de conversion.
+      facts: [f1]
+    - text: Ces thérapies veulent changer l'orientation sexuelle des personnes.
+      facts: [f1]
+    - text: L'initiative demande d'examiner des sanctions en cas de violations.
+      facts: [f3]
+    - text: Une interdiction d'exercer doit être examinée pour les psychologues.
+      facts: [f2]
+    - text: Selon le développement, ces thérapies violent la vie privée.
+      facts: [f4]
+    - text: Selon le développement, il doit y avoir une interdiction pour toute la Suisse.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Cantone di Lucerna chiede il divieto delle terapie di conversione per cambiare l'orientamento sessuale.
+      facts: [f1]
+    summary:
+    - text: Il Cantone di Lucerna chiede il divieto delle terapie di conversione che mirano a cambiare l'orientamento sessuale di bambini, giovani e adulti.
+      facts: [f1]
+    - text: L'iniziativa cantonale chiede di indicare le possibili conseguenze in caso di violazione e di valutare un divieto dell'esercizio della professione per chi le pratica, come psicologi o guide spirituali.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, queste terapie costituiscono un'ingerenza ingiustificata nella sfera privata e nell'integrità delle persone interessate.
+      facts: [f4]
+    - text: Secondo la motivazione, il governo di Lucerna sostiene un divieto nazionale, poiché si tratta di un problema a livello nazionale e non è opportuno avere differenze a livello cantonale.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Cantone di Lucerna vuole vietare le terapie di conversione.
+      facts: [f1]
+    - text: Queste terapie vogliono cambiare l'orientamento sessuale delle persone.
+      facts: [f1]
+    - text: L'iniziativa chiede di valutare le sanzioni per le violazioni.
+      facts: [f3]
+    - text: Per persone come gli psicologi va valutato un divieto professionale.
+      facts: [f2]
+    - text: Secondo la motivazione, queste terapie violano la sfera privata.
+      facts: [f4]
+    - text: Secondo la motivazione, deve esserci un divieto per tutta la Svizzera.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative ersucht darum, Konversionstherapien zu verbieten, die darauf abzielen, die sexuelle Orientierung von Kindern, Jugendlichen und Erwachsenen zu ändern.
+  quote: '"Konversionstherapien" zu verbieten, welche zum Ziel haben, die sexuelle Orientierung bei Kindern, Jugendlichen und Erwachsenen zu verändern'
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob für Anwender solcher Therapien, wie etwa Psychologen oder Seelsorger, ein Berufsverbot erwirkt werden kann.
+  quote: aufzuzeigen, ob für Psychologinnen und Psychologen, Therapeutinnen und Therapeuten, Seelsorgerinnen und Seelsorger usw., die solche anwenden, ein Berufsverbot erwirkt werden kann
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert die Aufzeigung möglicher Konsequenzen bei Zuwiderhandlungen.
+  quote: aufzuzeigen, was die Konsequenzen bei Zuwiderhandeln sein können
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Luzerner Regierung stellen Konversionstherapien einen nicht zu rechtfertigenden Eingriff in die Privatsphäre und Integrität der Betroffenen dar.
+  quote: Diese stellen einen nicht zu rechtfertigenden Eingriff in die Privatsphäre und Integrität der betroffenen Personen dar
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Luzerner Regierung befürwortet ein nationales Verbot, da es sich um ein landesweites Problem handle und kantonale Unterschiede nicht sinnvoll seien.
+  quote: Weil es sich bei der Durchführung von Konversionstherapien um ein landesweit existierendes Problem handelt, vertritt die Luzerner Regierung die Haltung, dass ein explizites Verbot von Konversionstherapien auf nationaler Ebene verankert werden sollte. Kantonal unterschiedliche Bestimmungen sind nicht sinnvoll.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 644 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: sinnvoll
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 747 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: judicieu
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 676 Zeichen, Ziel 600
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: '«Luzern (LU)»: amtlich «Lucerne (LU)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: '«Luzern (LU)»: amtlich «Lucerna (LU)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 9e586e214edd
+    kindHashes:
+      teaser: aaeb9574e762
+      summary: 325190a0661d
+      summaryEasy: a50fc7d2656a
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 7353
+      outputTokens: 1589
+      seconds: 10.5
+      calls: 3
+      chf: 0.009179
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Une interdiction d''exercer doit être examinée pour les psychologues»: Der deutsche Satz sagt «Für Personen wie Psychologen», die Übersetzung lässt «wie»/«telles que» weg und beschränkt den Berufsverbot auf Psychologen.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «Laut der Luzerner Regierung», nicht «Laut der Begründung». Die Übersetzung verschweigt, dass die Luzerner Regierung die Quelle ist.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «Laut der Regierung von Luzern», nicht «Laut der Begründung». Die Übersetzung verschweigt, dass die Regierung von Luzern die Quelle ist.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «Laut der Regierung», nicht «Laut der Begründung». Die Übersetzung verschweigt, dass die Regierung die Quelle ist.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:16:59+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:77553b69b74a22a8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220310
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661005'
+    business: 20250301
+    de:
+      name: Basel-Stadt
+      abbreviation: BS
+    fr:
+      name: Bâle-Ville
+      abbreviation: BS
+    it:
+      name: Basilea-Città
+      abbreviation: BS
+  - field: authors.canton
+    key: '1661012'
+    business: 20220310
+    de:
+      name: Luzern
+      abbreviation: LU
+    fr:
+      name: Lucerne
+      abbreviation: LU
+    it:
+      name: Lucerna
+      abbreviation: LU
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 11003
+    outputTokens: 1855
+    seconds: 20.0
+    calls: 5
+    chf: 0.002943
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

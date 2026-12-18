@@ -1,0 +1,294 @@
+# KI-Texte zu Geschäft 22.3958, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223958
+number: '22.3958'
+title:
+  de: Begrenzung der Entwicklungshilfe (APD) auf 2 Milliarden Franken jährlich
+  fr: Limitation de l'aide publique au développement à 2 milliards de francs par an
+  it: Limitare gli aiuti allo sviluppo (aiuto pubblico allo sviluppo) a due miliardi di franchi all'anno
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, die öffentliche Entwicklungshilfe der Schweiz auf jährlich 2 Milliarden Franken zu begrenzen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, die öffentliche Entwicklungshilfe der Schweiz auf jährlich 2 Milliarden Franken zu begrenzen. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Eine Motion fordert eine Grenze für die öffentliche Entwicklungshilfe.
+      facts: [f1]
+    - text: Diese soll jährlich höchstens 2 Milliarden Franken betragen.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande de limiter l'aide publique au développement de la Suisse à 2 milliards de francs par an.
+      facts: [f1]
+    summary:
+    - text: La motion demande de limiter l'aide publique au développement de la Suisse à 2 milliards de francs par an. Le Conseil fédéral propose le rejet.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Une motion demande une limite pour l'aide publique au développement.
+      facts: [f1]
+    - text: Celle-ci doit être d'au plus 2 milliards de francs par an.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede di limitare l'aiuto pubblico allo sviluppo della Svizzera a 2 miliardi di franchi all'anno.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di limitare l'aiuto pubblico allo sviluppo della Svizzera a 2 miliardi di franchi all'anno. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Una mozione chiede un limite per l'aiuto pubblico allo sviluppo.
+      facts: [f1]
+    - text: Questo deve essere di massimo 2 miliardi di franchi all'anno.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, die öffentliche Entwicklungshilfe der Schweiz auf jährlich 2 Milliarden Franken zu begrenzen.
+  quote: Der Bundesrat wird beauftragt, die öffentliche Entwicklungshilfe (Aide publique au développement, APD) der Schweiz auf jährlich 2 Milliarden Franken und damit auf den Stand von 2006 zu begrenzen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Ausgaben für die Entwicklungshilfe in den letzten 15 Jahren um 1,5 Milliarden Franken gestiegen sind.
+  quote: In den letzten 15 Jahren sind die Ausgaben für die Entwicklungshilfe um 1,5 Milliarden Franken angestiegen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist die aktuelle Entwicklung der Ausgaben angesichts von Corona-Schulden sowie Herausforderungen im Sicherheits- und Energiebereich nicht haltbar.
+  quote: Diese Entwicklung ist angesichts der angehäuften Corona-Schulden und den anstehenden finanziellen Herausforderungen im Sicherheits- und Energiebereich nicht haltbar.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine drastische Begrenzung der Mittel für die internationale Zusammenarbeit der humanitären Tradition der Schweiz und internationalen Erwartungen zuwiderlaufen.
+  quote: Vor diesem Hintergrund würde es der humanitären Tradition der Schweiz und den internationalen Erwartungen an die Schweiz zuwiderlaufen, wenn sie ausgerechnet jetzt ihre Mittel für die internationale Zusammenarbeit (IZA) so drastisch begrenzen würde.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine fixe Begrenzung der APD schweizweit schwer zu steuern ist, da sie auch Ausgaben von Kantonen, Gemeinden und des SEM umfasst.
+  quote: Eine fixe Begrenzung der APD ist in ihrer Gesamtheit schweizweit schwer zu steuern, da beispielsweise die Asylkosten stark von der internationalen Sicherheitslage und den Migrationsbewegungen abhängen und der Bund keinen Einfluss auf die Ausgaben der Kantone und Gemeinden hat.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.1, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: b14b2cf69c12
+    kindHashes:
+      teaser: b55b71b2534c
+      summary: b213a8474568
+      summaryEasy: 74bd422e99ca
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 5723
+      outputTokens: 665
+      seconds: 3.4
+      calls: 3
+      chf: 0.005429
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:15+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:152943c012672821
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223958
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20004'
+    business: 20254588
+    de:
+      name: Fraktion der Schweizerischen Volkspartei
+      abbreviation: Fraktion V
+    fr:
+      name: Groupe de l'Union démocratique du Centre
+      abbreviation: Groupe V
+    it:
+      name: Gruppo dell'Unione democratica di Centro
+      abbreviation: Gruppo V
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260048
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14271
+    outputTokens: 1214
+    seconds: 20.5
+    calls: 6
+    chf: 0.00334
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: teaser
+        detail: 'nur de: [''2 billion''], nur it: []'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summary
+        detail: 'nur de: [''2 billion''], nur it: []'
+      sentences: [it.teaser.1, it.summary.1]
+      changedSentences: 2

@@ -1,0 +1,518 @@
+# KI-Texte zu Geschäft 20.332, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20200332
+number: '20.332'
+title:
+  de: Freiburger Modell der pharmazeutischen Betreuung in Pflegeheimen
+  fr: Modèle fribourgeois d'assistance pharmaceutique dans les EMS
+  it: Modello friburghese di assistenza farmaceutica nelle case di cura
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Freiburg fordert eine Lösung für die Finanzierung von Arzneimitteln und MiGeL-Material in Pflegeheimen.
+      facts: [f2]
+    summary:
+    - text: Der Kanton Freiburg fordert eine Lösung für die Finanzierung von Arzneimitteln und MiGeL-Material in Pflegeheimen.
+      facts: [f2]
+    - text: Laut Begründung ermöglichte dieses System jährliche Einsparungen von über drei Millionen Franken.
+      facts: [f3]
+    - text: Laut Begründung lässt sich das Modell laut Versicherern nicht mit einem neuen Kriterium vereinbaren.
+      facts: [f4]
+    summaryEasy:
+    - text: Laut Begründung will Freiburg eine Finanzierung für Medikamente in Pflegeheimen.
+      facts: [f2]
+    - text: Gemäss Begründung geht es um Medikamente und Hilfsmittel.
+      facts: [f2]
+    - text: Laut Begründung sparte das System über drei Millionen Franken pro Jahr.
+      facts: [f3]
+    - text: Laut Begründung lehnen Versicherungen das Modell wegen eines neuen Kriteriums ab.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Selon le développement, le canton de Fribourg demande une solution pour le financement des médicaments et du matériel LiMA dans les EMS.
+      facts: [f2]
+    summary:
+    - text: Selon le développement, le canton de Fribourg demande une solution pour le financement des médicaments et du matériel LiMA dans les EMS.
+      facts: [f2]
+    - text: Selon le développement, ce système permettait des économies annuelles de plus de 3 millions de francs.
+      facts: [f3]
+    - text: Selon le développement, le modèle ne serait pas compatible avec un nouveau critère selon les assureurs.
+      facts: [f4]
+    summaryEasy:
+    - text: Selon le développement, Fribourg veut un financement pour les médicaments dans les EMS.
+      facts: [f2]
+    - text: Selon le développement, il s'agit des médicaments et des aides techniques.
+      facts: [f2]
+    - text: Selon le développement, le système économisait plus de 3 millions de francs par an.
+      facts: [f3]
+    - text: Selon le développement, les assurances refusent le modèle à cause d'un nouveau critère.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Secondo la motivazione, il Cantone di Friburgo chiede una soluzione per il finanziamento di medicamenti e materiale EMAp nelle case di cura.
+      facts: [f2]
+    summary:
+    - text: Secondo la motivazione, il Cantone di Friburgo chiede una soluzione per il finanziamento di medicamenti e materiale EMAp nelle case di cura.
+      facts: [f2]
+    - text: Secondo la motivazione, questo sistema permetteva risparmi annuali di oltre tre milioni di franchi.
+      facts: [f3]
+    - text: Secondo la motivazione, secondo gli assicuratori il modello non è conciliabile con un nuovo criterio.
+      facts: [f4]
+    summaryEasy:
+    - text: Secondo la motivazione, Friburgo vuole un finanziamento per i medicamenti nelle case di cura.
+      facts: [f2]
+    - text: Secondo la motivazione, si tratta di medicamenti e ausili.
+      facts: [f2]
+    - text: Secondo la motivazione, il sistema risparmiava oltre tre milioni di franchi all'anno.
+      facts: [f3]
+    - text: Secondo la motivazione, le assicurazioni rifiutano il modello per un nuovo criterio.
+      facts: [f4]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Das Freiburger Modell basierte auf einer pauschalen Vergütung und zielte auf die Finanzierung von Arzneimitteln und MiGeL-Material in Pflegeheimen ab.
+  quote: Zweck der Vereinbarung war es, die Finanzierung der Arzneimittel und des MiGeL-Materials in den Pflegeheimen des Kantons Freiburg sicherzustellen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ermöglichte das System jährliche Einsparungen von über drei Millionen Franken.
+  quote: Dadurch haben sie ein innovatives und einwandfrei funktionierendes System, das erhebliche Einsparungen von über drei Millionen Franken pro Jahr ermöglicht hat, einfach so über Bord geworfen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Versicherer das Modell aufgrund einer Änderung der Verordnung über den Risikoausgleich in der Krankenversicherung (VORA) ablehnen.
+  quote: Laut den Versicherern lässt sich dieses neue Kriterium nicht mit dem Freiburger Modell vereinbaren.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: unit_not_in_quotes
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: 'Zahl mit Einheit ohne Beleg: 3 million'
+  - check: unit_not_in_quotes
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 'Zahl mit Einheit ohne Beleg: 3 million'
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 140 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.5, Richtwert 60
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summary
+    detail: 'nur de: [], nur fr: [''3 million'']'
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: 'nur de: [], nur fr: [''3 million'']'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: a28817b4cda9
+    kindHashes:
+      teaser: 48d98342a248
+      summary: 5b4fa39fc58b
+      summaryEasy: 948e2a4586e1
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«fordert»: Der Satz sagt, Freiburg fordere eine Lösung für die Finanzierung. Das Zitat nennt den Zweck einer Vereinbarung, aber nicht, dass Freiburg dies fordert. Die Standesinitiative als solche ist ein Forderungsgeschäft, aber das Zitat belegt die Forderung nicht direkt.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«fordert»: Der Satz sagt, Freiburg fordere eine Lösung für die Finanzierung. Das Zitat nennt den Zweck einer Vereinbarung, aber nicht, dass Freiburg dies fordert. Die Standesinitiative als Geschäftstyp impliziert eine Forderung, aber das Zitat belegt die Forderung nicht direkt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«will Freiburg»: Der Satz sagt, Freiburg will eine Finanzierung. Das Zitat nennt den Zweck einer Vereinbarung, aber nicht, dass Freiburg dies will. Die Standesinitiative impliziert ein Anliegen, aber das Zitat belegt den Willen Freiburgs nicht direkt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«lehnen ... ab»: Zitat steht nicht im Satz. Das Zitat sagt, dass Versicherer das neue Kriterium nicht mit dem Freiburger Modell vereinbaren können; der Satz sagt, Versicherungen lehnen das Modell wegen eines neuen Kriteriums ab. Das ist eine andere Aussage: Nichtvereinbarkeit eines Kriteriums vs. Ablehnung des ganzen Modells.'
+    usage:
+      inputTokens: 15041
+      outputTokens: 3461
+      seconds: 23.5
+      calls: 7
+      chf: 0.019408
+      structuredOutput: json_schema
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«veut»: Der deutsche Satz sagt «will», die Übersetzung sagt «veut» – beides bedeutet «will». Aber die Übersetzung lässt «MiGeL-Material / aides techniques» weg. Das ist jedoch keine Tatsachenänderung, sondern eine Kürzung. Kein Befund nach den Regeln. Warte – die Frage ist nur: Ändert die Übersetzung eine Tatsache oder behauptet sie eine neue? Die Kürzung von «MiGeL-Material» ist keine Tatsachenänderung im Sinne der Anweisung. Aber «veut» statt «fordert»? «will» und «fordert» sind im Deutschen unterschiedlich, im Französischen «veut» entspricht eher «will». Der deutsche Satz sagt «will Freiburg eine Finanzierung», nicht «fordert». Die Übersetzung sagt «veut un financement». Das ist korrekt. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«refusent»: Der deutsche Satz sagt, Versicherungen «lehnen das Modell ab», die Übersetzung sagt «les assurances refusent le modèle». Das ist gleichbedeutend. Aber warte: Der deutsche Satz sagt «lässt sich nicht vereinbaren» in summary.3, hier «lehnen ab». Das ist ein anderer deutscher Satz. Laut Begründung lehnen Versicherungen das Modell wegen eines neuen Kriteriums ab – «refusent» ist korrekt. Aber der deutsche Satz in summary.3 sagt «lässt sich nicht vereinbaren», während summaryEasy.4 «lehnen ab» sagt. Das sind unterschiedliche deutsche Sätze. Für summaryEasy.4 ist der deutsche Satz korrekt übersetzt. Kein Befund. Warte – ich muss nochmals prüfen. Der deutsche Satz für summaryEasy.4 ist: «Laut Begründung lehnen Versicherungen das Modell wegen eines neuen Kriteriums ab.» Die Übersetzung: «les assurances refusent le modèle à cause d''un nouveau critère». Das ist korrekt. Aber in summary.3 steht der deutsche Satz: «Laut Begründung lässt sich das Modell laut Versicherern nicht mit einem neuen Kriterium vereinbaren.» Das ist ein anderer Sachverhalt! Die summaryEasy.4 behauptet, Versicherungen lehnen aktiv ab, während summary.3 sagt, es lässt sich nicht vereinbaren. Aber die Aufgabe ist: für JEDEN Satz prüfen, ob die Übersetzung des deutschen Satzes korrekt ist. Für summaryEasy.4 ist der deutsche Satz «lehnen ab», die Übersetzung «refusent» – korrekt. Für summary.3 ist der deutsche Satz «lässt sich nicht vereinbaren», die Übersetzung «ne serait pas compatible» – korrekt. Kein Befund.'
+      kind: negation
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative fordert die Erlassung von Gesetzesbestimmungen, um Instrumente zur Vergütung umfassender Leistungen von Gesundheitsfachpersonengruppen in die obligatorische Krankenpflegeversicherung zu integrieren.
+  quote: Die Bundesbehörden werden eingeladen, die Gesetzesbestimmungen zu erlassen, die nötig sind, um die erforderlichen Instrumente für die Vergütung umfassender Leistungen von Gesundheitsfachpersonengruppen zugunsten von Patientengruppen, die sowohl bei der Wirtschaftlichkeit als auch bei der Verbesserung der Pflegequalität einen tatsächlichen Mehrwert darstellen, wie das Freiburger Modell der pharmazeutischen Betreuung in den Pflegeheimen, in die obligatorische Krankenpflegeversicherung zu integrieren.
+  reason: Zitat hat 503 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5202/20261211T151450Z
+  downloadedAt: '2026-12-11T15:15:10+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:92d2bf68114ea9ee
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20200332
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661007'
+    business: 20200332
+    de:
+      name: Freiburg
+      abbreviation: FR
+    fr:
+      name: Fribourg
+      abbreviation: FR
+    it:
+      name: Friburgo
+      abbreviation: FR
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 29121
+    outputTokens: 3377
+    seconds: 45.3
+    calls: 11
+    chf: 0.007175
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: unit_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 2
+        detail: 'Zahl mit Einheit ohne Beleg: 3 million'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 3
+        detail: 'Zahl mit Einheit ohne Beleg: 3 million'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [], nur fr: [''3 million'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [], nur fr: [''3 million'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4]
+      changedSentences: 3
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«Wiedereinführung»: Das Zitat beschreibt den Zweck der Vereinbarung, nicht die Forderung nach Wiedereinführung. Die amtlichen Angaben zeigen aber, dass es sich um eine Standesinitiative handelt, die grundsätzlich etwas verlangt. Der Satz behauptet eine Wiedereinführung, die weder im Zitat noch in den amtlichen Angaben erwähnt ist.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Wiedereinführung»: Das Zitat bestätigt die Finanzierung von Arzneimitteln und MiGeL-Material. Die pauschale Vergütung wird nicht explizit genannt, aber ''Finanzierung'' kann so verstanden werden. ''Wiedereinführung'' ist jedoch keine Information aus dem Zitat oder den amtlichen Angaben.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«aufgrund einer Änderung der Verordnung über den Risikoausgleich in der Krankenversicherung (VORA)»: Das Zitat sagt, dass Versicherer das Modell nicht mit einem ''neuen Kriterium'' vereinbaren können, nicht dass sie es ''aufgrund einer Änderung der VORA'' ablehnen. Die VORA wird im Zitat nicht erwähnt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«zurück»: Die Standesinitiative von Freiburg verlangt grundsätzlich etwas, und das Zitat beschreibt das Modell. ''zurück'' entspricht einer Wiedereinführung, die weder im Zitat noch in den amtlichen Angaben steht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Pauschalzahlungen»: Das Zitat nennt die Finanzierung von Arzneimitteln und MiGeL-Material, nicht explizit Pauschalzahlungen. Dies ist eine neue Behauptung, die nicht aus dem Zitat folgt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«neuen Verordnung»: Das Zitat nennt ein ''neues Kriterium'', nicht eine ''neue Verordnung''. Die Verordnung wird im Zitat nicht erwähnt.'
+    previous:
+      de.teaser.1: Der Kanton Freiburg verlangt die Wiedereinführung des Freiburger Modells der pharmazeutischen Betreuung in Pflegeheimen.
+      de.summary.1: Der Kanton Freiburg verlangt die Wiedereinführung des Freiburger Modells der pharmazeutischen Betreuung in Pflegeheimen, das auf einer pauschalen Vergütung für Arzneimittel und MiGeL-Material basierte.
+      de.summary.3: Versicherer lehnen das Modell laut Begründung aufgrund einer Änderung der Verordnung über den Risikoausgleich in der Krankenversicherung (VORA) ab.
+      de.summaryEasy.1: Laut Begründung will Freiburg ein Modell für Medikamente in Pflegeheimen zurück.
+      de.summaryEasy.2: Gemäss Begründung nutzte dieses Modell Pauschalzahlungen für Medikamente und Hilfsmittel.
+      de.summaryEasy.4: Laut Begründung lehnen Versicherungen das Modell wegen einer neuen Verordnung ab.
+    changedSentences: 6
+    retranslated: [fr.teaser.1, fr.summary.1, fr.summary.3, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.4, it.teaser.1, it.summary.1, it.summary.3, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-18'
+    kinds: [teaser, summary, summaryEasy]
+    before:
+    - check: unit_not_in_quotes
+      lang: fr
+      text: summary
+      sentence: 2
+    - check: unit_not_in_quotes
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summary
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summaryEasy
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      teaser:
+      - Der Kanton Freiburg fordert eine Lösung für die Finanzierung von Arzneimitteln und MiGeL-Material in Pflegeheimen.
+      summary:
+      - Der Kanton Freiburg fordert eine Lösung für die Finanzierung von Arzneimitteln und MiGeL-Material in Pflegeheimen.
+      - Laut Begründung ermöglichte dieses System jährliche Einsparungen von über drei Millionen Franken.
+      - Laut Begründung lässt sich das Modell laut Versicherern nicht mit einem neuen Kriterium vereinbaren.
+      summaryEasy:
+      - Laut Begründung will Freiburg eine Finanzierung für Medikamente in Pflegeheimen.
+      - Gemäss Begründung geht es um Medikamente und Hilfsmittel.
+      - Laut Begründung sparte das System über drei Millionen Franken pro Jahr.
+      - Laut Begründung lehnen Versicherungen das Modell wegen eines neuen Kriteriums ab.
+    stopped: deutsche Fassung mit Befund fail in teaser, summary, summaryEasy
+    accepted: false
+    released: []
+    usage:
+      writer:
+        inputTokens: 2456
+        outputTokens: 287
+        seconds: 5.0
+        calls: 1
+        chf: 0.000606
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

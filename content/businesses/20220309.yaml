@@ -1,0 +1,289 @@
+# KI-Texte zu Geschäft 22.309, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220309
+number: '22.309'
+title:
+  de: Mietverträge von über 65-Jährigen. Einschränkung des Kündigungsrechts der vermietenden Partei
+  fr: Pour limiter le droit des bailleurs de résilier le contrat de bail dans le cas de personnes âgées de plus de 65 ans
+  it: Limitare il diritto dei locatori di disdire il contratto di locazione in caso di persone sopra i 65 anni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Genf verlangt, Kündigungen von über 65-Jährigen zu untersagen, wenn diese nur der Mietzinserhöhung dienen.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Genf verlangt eine Anpassung des Mietrechts, um Kündigungen von über 65-Jährigen zu untersagen, wenn diese einzig mit dem Ziel erfolgen, den Mietzins anheben zu können.
+      facts: [f1]
+    - text: Die Standesinitiative bezieht sich laut Begründung ausschliesslich auf Kündigungen aus wirtschaftlichen Gründen und nicht auf alle Kündigungsgründe.
+      facts: [f2]
+    - text: Laut Begründung müssen ältere Menschen vor solchen Kündigungen geschützt werden.
+      facts: [f3]
+    summaryEasy:
+    - text: Der Kanton Genf will das Mietrecht ändern.
+      facts: [f1]
+    - text: Über 65-Jährige sollen besser geschützt werden.
+      facts: [f1]
+    - text: Kündigungen dürfen nicht nur dazu dienen, die Miete zu erhöhen.
+      facts: [f1]
+    - text: Andere Gründe für eine Kündigung bleiben laut Begründung erlaubt.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Genève demande d'interdire les congés des personnes de plus de 65 ans visant seulement à augmenter le loyer.
+      facts: [f1]
+    summary:
+    - text: Le canton de Genève demande une adaptation du droit du bail afin d'interdire les congés des personnes de plus de 65 ans lorsque ceux-ci interviennent uniquement dans le but de pouvoir augmenter le loyer.
+      facts: [f1]
+    - text: L'initiative déposée par un canton se réfère, selon le développement, exclusivement aux congés pour motifs économiques et non à tous les motifs de résiliation.
+      facts: [f2]
+    - text: Selon le développement, il est nécessaire de protéger les personnes âgées contre ce type de résiliation.
+      facts: [f3]
+    summaryEasy:
+    - text: Le canton de Genève veut changer le droit du bail.
+      facts: [f1]
+    - text: Les plus de 65 ans doivent être mieux protégés.
+      facts: [f1]
+    - text: Les congés ne doivent pas servir seulement à augmenter le loyer.
+      facts: [f1]
+    - text: D'autres motifs de congé restent permis selon le développement.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Il Canton Ginevra chiede di vietare le disdette per persone sopra i 65 anni se servono solo ad aumentare la pigione.
+      facts: [f1]
+    summary:
+    - text: Il Canton Ginevra chiede un adeguamento del diritto di locazione per vietare le disdette di persone sopra i 65 anni, se queste avvengono unicamente con l'obiettivo di poter aumentare la pigione.
+      facts: [f1]
+    - text: L'iniziativa cantonale si riferisce, secondo la motivazione, esclusivamente alle disdette per motivi economici e non a tutti i motivi di disdetta.
+      facts: [f2]
+    - text: Secondo la motivazione, è necessario proteggere le persone anziane da questo tipo di disdette.
+      facts: [f3]
+    summaryEasy:
+    - text: Il Canton Ginevra vuole cambiare il diritto di locazione.
+      facts: [f1]
+    - text: Le persone sopra i 65 anni devono essere meglio protette.
+      facts: [f1]
+    - text: Le disdette non devono servire solo ad aumentare la pigione.
+      facts: [f1]
+    - text: Altri motivi di disdetta restano permessi secondo la motivazione.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Grosse Rat des Kantons Genf fordert eine Anpassung des Mietrechts, um Kündigungen von über 65-Jährigen zu untersagen, wenn diese nur der Mietzinserhöhung dienen.
+  quote: fordert der Grosse Rat des Kantons Genf die Bundesversammlung auf, das Bundesgesetz betreffend die Ergänzung des Schweizerischen Zivilgesetzbuches dahingehend anzupassen, dass Mietverträge von über 65-Jährigen nicht gekündigt werden dürfen, wenn die Kündigung einzig mit dem Ziel erfolgt, den Mietzins anheben zu können ("Kündigung aus wirtschaftlichen Gründen").
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt aus, dass die Standesinitiative sich ausschliesslich auf Kündigungen aus wirtschaftlichen Gründen bezieht und nicht auf alle Kündigungsgründe.
+  quote: Im Mietrecht seien auch andere Kündigungsgründe vorgesehen, die vorliegende Standesinitiative befasse sich aber einzig mit der Kündigung aus wirtschaftlichen Gründen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen ältere Menschen vor Kündigungen geschützt werden, die darauf abzielen, die Wohnung danach teurer zu vermieten.
+  quote: Nach Ansicht von Ronald Zacharias müssen ältere Menschen vor solchen Kündigungen geschützt werden.
+checks:
+  status: fail
+  rules:
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: af8886f48894
+    kindHashes:
+      teaser: e4e28b09b1d3
+      summary: fa35e927a207
+      summaryEasy: 759dbd727bb4
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«laut Begründung»: Der Satz schreibt die Aussage «ältere Menschen müssen vor solchen Kündigungen geschützt werden» dem allgemeinen «Begründung» zu, statt der genannten Person Ronald Zacharias. Das Zitat nennt eine konkrete Person als Quelle, nicht die Begründung allgemein.'
+    usage:
+      inputTokens: 13732
+      outputTokens: 2217
+      seconds: 16.0
+      calls: 6
+      chf: 0.01489
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:16:59+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:bcdea1afd483ee5a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220309
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  usage:
+    inputTokens: 19724
+    outputTokens: 1712
+    seconds: 25.7
+    calls: 8
+    chf: 0.00463
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Laut Begründung»: Das Zitat nennt Ronald Zacharias als Quelle der Ansicht, der Satz lässt diese Zuschreibung weg und behauptet allgemein ''laut Begründung''. Die Begründung enthält diese Aussage aber mit Quellenangabe, nicht generisch.'
+    previous:
+      de.summary.3: Laut Begründung sollen ältere Menschen vor Kündigungen geschützt werden, die darauf abzielen, die Wohnung danach teurer zu vermieten.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  rewrite:
+    date: '2026-12-18'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Der Kanton Genf verlangt eine Anpassung des Mietrechts, um Kündigungen von über 65-Jährigen zu untersagen, wenn diese einzig mit dem Ziel erfolgen, den Mietzins anheben zu können.
+      - Die Standesinitiative bezieht sich laut Begründung ausschliesslich auf Kündigungen aus wirtschaftlichen Gründen und nicht auf alle Kündigungsgründe.
+      - Laut Begründung müssen ältere Menschen vor solchen Kündigungen geschützt werden.
+    stopped: deutsche Fassung mit Befund fail in summary
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 2019
+        outputTokens: 335
+        seconds: 4.0
+        calls: 1
+        chf: 0.000538
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

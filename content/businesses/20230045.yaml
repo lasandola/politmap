@@ -1,0 +1,351 @@
+# KI-Texte zu Geschäft 23.045, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230045
+number: '23.045'
+title:
+  de: Haager Gerichtsstandsübereinkommen. Genehmigung und Umsetzung
+  fr: Convention de la Haye sur les accords d’élection de for. Approbation et mise en œuvre
+  it: Convenzione dell’Aia sugli accordi di scelta del foro. Approvazione e l’attuazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will, dass die Schweiz dem Haager Gerichtsstandsübereinkommen beitritt.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat schlägt dem Parlament vor, dass die Schweiz dem Haager Gerichtsstandsübereinkommen beitreten soll.
+      facts: [f1]
+    - text: Das Übereinkommen regelt die Zuständigkeit von Gerichten bei internationalen Handelsstreitigkeiten sowie die Anerkennung und Vollstreckung von Urteilen.
+      facts: [f2]
+    - text: Laut Bundesrat führt der Beitritt zu mehr Rechtssicherheit und stärkt den Wirtschaftsstandort Schweiz.
+      facts: [f3]
+    - text: Die Mehrheit der Vernehmlassungsteilnehmenden sieht darin einen Weg, grenzüberschreitende Rechtstreitigkeiten berechenbarer zu machen.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat will den Beitritt der Schweiz zum Haager Gerichtsstandsübereinkommen.
+      facts: [f1]
+    - text: Es geht um die Zuständigkeit von Gerichten bei internationalen Handelsstreitigkeiten.
+      facts: [f2]
+    - text: Auch die Anerkennung und Vollstreckung von Urteilen werden geregelt.
+      facts: [f2]
+    - text: Laut Bundesrat gibt dies mehr Rechtssicherheit.
+      facts: [f3]
+    - text: Es soll den Wirtschaftsstandort Schweiz stärken.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral souhaite que la Suisse adhère à la Convention de La Haye sur les accords d'élection de for.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose au Parlement que la Suisse adhère à la Convention de La Haye sur les accords d'élection de for.
+      facts: [f1]
+    - text: La convention règle la compétence des tribunaux en cas de litiges commerciaux internationaux ainsi que la reconnaissance et l'exécution des jugements.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, l'adhésion conduit à une plus grande sécurité juridique et renforce l'attractivité économique de la Suisse.
+      facts: [f3]
+    - text: La majorité des participants à la consultation y voit un moyen de rendre les litiges juridiques transfrontaliers plus prévisibles.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut l'adhésion de la Suisse à la Convention de La Haye sur les accords d'élection de for.
+      facts: [f1]
+    - text: Il s'agit de la compétence des tribunaux pour les litiges commerciaux internationaux.
+      facts: [f2]
+    - text: La reconnaissance et l'exécution des jugements sont aussi réglées.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, cela donne plus de sécurité juridique.
+      facts: [f3]
+    - text: Cela doit renforcer l'attractivité économique de la Suisse.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole che la Svizzera aderisca alla Convenzione dell'Aia sugli accordi di scelta del foro.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone al Parlamento che la Svizzera aderisca alla Convenzione dell'Aia sugli accordi di scelta del foro.
+      facts: [f1]
+    - text: La Convenzione disciplina la competenza dei tribunali nelle controversie commerciali internazionali nonché il riconoscimento e l'esecuzione delle decisioni.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, l'adesione crea maggiore certezza del diritto e rafforza la piazza economica svizzera.
+      facts: [f3]
+    - text: La maggior parte dei partecipanti alla consultazione ritiene che ciò renda le controversie transfrontaliere più prevedibili.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole l'adesione della Svizzera alla Convenzione dell'Aia sugli accordi di scelta del foro.
+      facts: [f1]
+    - text: Riguarda la competenza dei tribunali nelle controversie commerciali internazionali.
+      facts: [f2]
+    - text: Sono regolati anche il riconoscimento e l'esecuzione delle decisioni.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, ciò garantisce maggiore certezza del diritto.
+      facts: [f3]
+    - text: Deve rafforzare la piazza economica svizzera.
+      facts: [f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt dem Parlament vor, dass die Schweiz dem Haager Gerichtsstandsübereinkommen beitreten soll.
+  quote: Die Schweiz soll dem Haager Gerichtsstandsübereinkommen beitreten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Übereinkommen befasst sich mit der Zuständigkeit von Gerichten bei internationalen Handelsstreitigkeiten sowie der Anerkennung und Vollstreckung von Urteilen.
+  quote: Das Haager Gerichtsstandsübereinkommen regelt die Zuständigkeit von Gerichten bei internationalen Handelsstreitigkeiten sowie die grenzüberschreitende Anerkennung und Vollstreckung von Gerichtsurteilen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat führt der Beitritt zu mehr Rechtssicherheit und stärkt den Wirtschaftsstandort Schweiz.
+  quote: Der Beitritt zum Übereinkommen schafft Rechtssicherheit und stärkt den Wirtschaftsstandort Schweiz.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Mehrheit der Vernehmlassungsteilnehmenden sieht im Beitritt einen Weg, grenzüberschreitende Rechtstreitigkeiten berechenbarer zu machen.
+  quote: Die Mehrheit der Teilnehmenden an der Vernehmlassung ist der Ansicht, dass ein Beitritt zum Haager Gerichtsstandsübereinkommen grenzüberschreitende Rechtstreitigkeiten berechenbarer macht und für den Wirtschaftsstandort Schweiz von grossem Interesse ist.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: stärkt
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: renforc
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 20 Wörter, höchstens 18 (Ziel 15)
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: renforc
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 55.3, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: controvers (Wertungswort, deutscher Satz ohne Treffer)
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: controvers (Wertungswort, deutscher Satz ohne Treffer)
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: controvers (Wertungswort, deutscher Satz ohne Treffer)
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: rafforz
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 52.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 79ee75515396
+    kindHashes:
+      teaser: 26b70bcd3c40
+      summary: 5ed3a2d27fc8
+      summaryEasy: 58309c137c7e
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6869
+      outputTokens: 1379
+      seconds: 6.0
+      calls: 3
+      chf: 0.008258
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:06+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:06ac8f65260595cc
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230045
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8040
+    outputTokens: 1425
+    seconds: 17.3
+    calls: 4
+    chf: 0.002178
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

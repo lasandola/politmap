@@ -1,0 +1,323 @@
+# KI-Texte zu Geschäft 23.3136, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233136
+number: '23.3136'
+title:
+  de: Gewalttätiger Extremismus in der Schweiz
+  fr: Extrémisme violent en Suisse
+  it: Estremismo violento in Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über radikale und verschwörungstheoretische Gruppierungen in der Schweiz.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen umfassenden Bericht über die Verbreitung und das Gefahrenpotential radikaler sowie verschwörungstheoretischer Gruppierungen in der Schweiz.
+      facts: [f1]
+    - text: Der Bericht soll Statistiken zu gewalttätigen rechtsextremen, rassistischen und antisemitischen Gruppen enthalten, deren Netzwerke, internationale Kontakte und Waffenbesitz untersuchen sowie Massnahmen gegen deren Ausbreitung analysieren.
+      facts: [f2, f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über radikale Gruppen in der Schweiz.
+      facts: [f1]
+    - text: Der Bericht soll Statistiken zu gewalttätigen rechtsextremen, rassistischen und antisemitischen Gruppen enthalten.
+      facts: [f2]
+    - text: Er soll Netzwerke, internationale Kontakte und Waffen untersuchen.
+      facts: [f4]
+    - text: Zudem soll er Massnahmen gegen die Ausbreitung dieser Gruppen analysieren.
+      facts: [f3]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur les groupements radicaux et conspirationnistes en Suisse.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport complet sur la prolifération et le potentiel de danger des groupements radicaux et conspirationnistes en Suisse.
+      facts: [f1]
+    - text: Le rapport doit contenir des statistiques sur les groupes d'extrême droite violents, racistes et antisémites, examiner leurs réseaux, leurs contacts internationaux et leur possession d'armes, ainsi qu'analyser des mesures contre leur prolifération.
+      facts: [f2, f3, f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur les groupes radicaux en Suisse.
+      facts: [f1]
+    - text: Le rapport doit contenir des statistiques sur les groupes d'extrême droite violents.
+      facts: [f2]
+    - text: Il doit examiner les réseaux, les contacts internationaux et les armes.
+      facts: [f4]
+    - text: Il doit aussi analyser des mesures contre la prolifération de ces groupes.
+      facts: [f3]
+    - text: Le Conseil fédéral propose de rejeter le postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sui gruppi radicali e complottisti in Svizzera.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto esaustivo sulla diffusione e sul potenziale di pericolo di gruppi radicali e complottisti in Svizzera.
+      facts: [f1]
+    - text: Il rapporto dovrebbe contenere statistiche sui gruppi violenti di estrema destra, razzisti e antisemiti, esaminarne le reti, i contatti internazionali e il possesso di armi, nonché analizzare le misure contro la loro diffusione.
+      facts: [f2, f3, f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale un rapporto sui gruppi radicali in Svizzera.
+      facts: [f1]
+    - text: Il rapporto deve contenere statistiche su gruppi violenti di estrema destra, razzisti e antisemiti.
+      facts: [f2]
+    - text: Deve esaminare reti, contatti internazionali e armi.
+      facts: [f4]
+    - text: Deve inoltre analizzare le misure contro la diffusione di questi gruppi.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen umfassenden Bericht über die Verbreitung und das Gefahrenpotential radikaler sowie verschwörungstheoretischer Gruppierungen in der Schweiz erstellen.
+  quote: Der Bundesrat wird beauftragt, einen umfassenden Bericht zur Verbreitung und dem Gefahrenpotential radikaler, verschwörungstheoretischer Gruppierungen in der Schweiz zu erarbeiten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll Statistiken zu gewalttätigen rechtsextremen, rassistischen und antisemitischen Gruppierungen enthalten.
+  quote: Darin legt er unter anderem Statistiken zu gewalttätigen rechtsextremen, rassistischen und antisemitischen Gruppierungen in der Schweiz dar.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es soll analysiert werden, mit welchen Massnahmen die Ausbreitung dieser Gruppen und deren Ideologie bekämpft werden können.
+  quote: Zudem führt er aus, mit welchen Massnahmen die Ausbreitung dieser Gruppen und deren Gedankengut gezielt und ganzheitlich bekämpft werden können.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll zudem untersuchen, in welchen Netzwerken die Gruppen operieren, ob internationale Kontakte bestehen und ob Waffen vorhanden sind.
+  quote: Zudem zeigt er auf, in welchen (online)-Netzwerken die Gruppen operieren, ob sie internationale Kontakte pflegen und ob die Gruppen im Besitz von Waffen sind.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 34.1, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: '«Bundesrat»: amtlich «Conseil fédéral»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 3bc343975803
+    kindHashes:
+      teaser: f3c6233eeb48
+      summary: 03866519a9bc
+      summaryEasy: aa5e43f16389
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6920
+      outputTokens: 1218
+      seconds: 8.2
+      calls: 3
+      chf: 0.007806
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«d''extrême droite violents»: Der deutsche Satz nennt auch rassistische und antisemitische Gruppen. Die Übersetzung lässt diese Attribute weg.'
+      kind: omission
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«les armes»: Der deutsche Satz sagt «Waffen», die Übersetzung sagt «les armes». Das ist korrekt. Aber der deutsche Satz sagt «Waffenbesitz», nicht nur «Waffen». Die Übersetzung lässt «Besitz» weg.'
+      kind: omission
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:14+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:274301a5f56a7d9b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233136
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: authors.organ
+    key: '10021'
+    business: 20253001
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentOffices.office
+    key: '1121084'
+    business: 20260021
+    kind: Amt
+    de:
+      name: Nachrichtendienst des Bundes
+      abbreviation: NDB
+    fr:
+      name: Service de renseignement de la Confédération
+      abbreviation: SRC
+    it:
+      name: Servizio delle attività informative della Confederazione
+      abbreviation: SIC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: ebg
+    version: 0.2.0
+    kind: Amt
+    de:
+      name: Eidgenössisches Büro für die Gleichstellung von Frau und Mann
+      abbreviation: EBG
+    fr:
+      name: Bureau fédéral de l'égalité entre femmes et hommes
+      abbreviation: BFEG
+    it:
+      name: Ufficio federale per l'uguaglianza fra donna e uomo
+      abbreviation: UFU
+  usage:
+    inputTokens: 10658
+    outputTokens: 1384
+    seconds: 26.9
+    calls: 4
+    chf: 0.002685
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

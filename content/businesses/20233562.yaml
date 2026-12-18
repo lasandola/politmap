@@ -1,0 +1,303 @@
+# KI-Texte zu Geschäft 23.3562, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233562
+number: '23.3562'
+title:
+  de: Die IKT-Gesamtarchitektur der Armee nachhaltig und kohärent steuern
+  fr: Pour un pilotage durable et cohérent de l'architecture informatique globale de l'armée
+  it: Gestire in maniera duratura e coerente l'architettura TIC complessiva dell'esercito
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die IKT-Gesamtarchitektur und Digitalisierung der Armee.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat eine Prüfung der angestrebten IKT-Gesamtarchitektur und Digitalisierung der Armee sowie der Verantwortlichkeiten für die Steuerung und das Risikomanagement. Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f1, f2, f5]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht über die Digitalisierung der Armee.
+      facts: [f1]
+    - text: Es geht um die technische Planung und die Verantwortlichkeiten.
+      facts: [f2]
+    - text: Technische Anforderungen sollen Sicherheitsrisiken bestmöglich begegnen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur l'architecture informatique globale et la numérisation de l'armée.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner l'architecture informatique globale et la numérisation de l'armée visées, ainsi que les responsabilités pour le pilotage et la gestion des risques. Le Conseil fédéral propose le rejet du postulat.
+      facts: [f1, f2, f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur la numérisation de l'armée.
+      facts: [f1]
+    - text: Il s'agit de la planification technique et des responsabilités.
+      facts: [f2]
+    - text: Les exigences techniques doivent répondre au mieux aux risques pour la sécurité.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sull'architettura TIC complessiva e la digitalizzazione dell'esercito.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare l'architettura TIC complessiva e la digitalizzazione dell'esercito previste, nonché le responsabilità per la gestione e la gestione dei rischi. Il Consiglio federale propone di respingere il postulato.
+      facts: [f1, f2, f5]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sulla digitalizzazione dell'esercito.
+      facts: [f1]
+    - text: Riguarda la pianificazione tecnica e le responsabilità.
+      facts: [f2]
+    - text: I requisiti tecnici devono affrontare al meglio i rischi per la sicurezza.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird beauftragt zu prüfen, welche IKT-Gesamtarchitektur und Digitalisierung der Armee kurz-, mittel- und langfristig angestrebt wird.
+  quote: welche IKT-Gesamtarchitektur und Digitalisierung der Armee auf kurze, mittlere und lange Frist angestrebt wird und wie bestehende und künftige Fähigkeiten und Projekte sowie deren Schnittstellen, Leistungsanforderungen und Ziele ins Ganze einfügt werden
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das Postulat fordert eine Klärung der Leadership und Gouvernanz sowie der Verantwortlichkeiten für die ganzheitliche Steuerung und das Risikomanagement.
+  quote: wie dafür die Leadership und Gouvernanz gestaltet wird; wer die Verantwortung für eine ganzheitliche Steuerung trägt; mittels Priorisierungen für die Kohärenz mit den langfristig verfügbaren personellen und finanziellen Ressourcen sorgt; und Aufgaben, Kompetenzen und Verantwortungen verteilt und ein projektübergreifendes Risikomanagement einrichtet
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, wie technische Anforderungen so definiert werden, dass Sicherheitsrisiken mit den verfügbaren Mitteln bestmöglich begegnet wird.
+  quote: wie das angestrebte Ambitionsniveau zur Digitalisierung der Armee und militärischen IKT sowie die daraus abgeleiteten technischen Anforderungen so definiert werden, dass mit den verfügbaren Mitteln den tatsächlich vorhandenen Sicherheitsrisiken bestmöglich begegnet
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine fehlende übergeordnete Vision der IKT-Gesamtarchitektur und eine ungenügende strategische Gesamtsteuerung als Ursachen für Probleme benannt wurden.
+  quote: Als eine Ursache wird die fehlende übergeordnete Vision der IKT-Gesamtarchitektur und Digitalisierung der Armee und ungenügende strategische Gesamtsteuerung angegeben
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurden bereits Grundlagen wie die Vision 2030, die IKT-Zielarchitektur 4.0 und das IKT-Zielbild 2026 erarbeitet.
+  quote: Sie hat mit der «Vision 2030» auf übergeordneter Ebene Grundlagen zu ihrer langfristigen Ausrichtung definiert. Anschliessend wurde diese mit der IKT-Zielarchitektur 4.0 auf der IKT-Architekturebene abgebildet und somit die technische Umsetzung definiert. Zu deren Erreichung wurden mit dem IKT-Zielbild 2026 auf operationeller Ebene Massnahmen und Verantwortlichkeiten definiert
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass die übergeordnete IKT-Steuerung für die Gruppe V aktuell zentral im Armeestab mit dem Bereich IKT Verteidigung neu konzipiert wird.
+  quote: die übergeordnete IKT-Steuerung für die Gruppe V aktuell zentral im Armeestab mit dem Bereich IKT Verteidigung (IKT V) neu konzipiert
+- id: f8
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein zusätzlicher Bericht zu keinen neuen Erkenntnissen führen, da die notwendigen Grundlagen bestehen oder die Arbeiten bereits laufen.
+  quote: Aus Sicht des Bundesrates bestehen die notwendigen Grundlagen bzw. laufen die Arbeiten; ein zusätzlicher Bericht würde zu keinen neuen Erkenntnissen führen
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 34.9, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 55.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 5c85010db874
+    kindHashes:
+      teaser: cc6f6f1b6700
+      summary: b3908f104832
+      summaryEasy: fc5f64ba06e6
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 13762
+      outputTokens: 2070
+      seconds: 13.8
+      calls: 7
+      chf: 0.014467
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«previste»: Der italienische Satz fügt "previste" (vorgesehen/geplant) hinzu, was im deutschen Satz nicht steht. Der deutsche Satz spricht von "angestrebter" IKT-Gesamtarchitektur und Digitalisierung, nicht von "vorgesehener".'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:17+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f397a6c46c6cadac
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233562
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentOffices.office
+    key: '1121076'
+    business: 20250036
+    de:
+      name: Gruppe Verteidigung
+    fr:
+      name: Groupement Défense
+    it:
+      name: Aggruppamento Difesa
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: efk
+    version: 0.2.0
+    kind: Aufsicht
+    de:
+      name: Eidgenössische Finanzkontrolle
+      abbreviation: EFK
+    fr:
+      name: Contrôle fédéral des finances
+      abbreviation: CDF
+    it:
+      name: Controllo federale delle finanze
+      abbreviation: CDF
+  usage:
+    inputTokens: 21673
+    outputTokens: 1684
+    seconds: 38.6
+    calls: 8
+    chf: 0.005008
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«geprüft werden, wie man Sicherheitsrisiken am besten bekämpft»: Der eingereichte Text spricht von «Sicherheitsrisiken», aber der Satz behauptet, es gehe um die Prüfung, wie man diese «am besten bekämpft». Das Zitat fordert, dass die technischen Anforderungen «so definiert werden, dass mit den verfügbaren Mitteln den tatsächlich vorhandenen Sicherheitsrisiken bestmöglich begegnet» wird – dies ist keine Prüfung der besten Bekämpfung, sondern eine Forderung nach Definition von Anforderungen.'
+    previous:
+      de.summaryEasy.3: Es soll geprüft werden, wie man Sicherheitsrisiken am besten bekämpft.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

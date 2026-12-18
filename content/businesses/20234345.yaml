@@ -1,0 +1,251 @@
+# KI-Texte zu Geschäft 23.4345, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234345
+number: '23.4345'
+title:
+  de: Modernisierung des Gewährleistungsrechts
+  fr: Modernisation du droit de la garantie
+  it: Modernizzazione del diritto in materia di garanzia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat das Schweizer Gewährleistungsrecht revidiert.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat das Schweizer Gewährleistungsrecht basierend auf dem Handlungsbedarf aus dem Postulat 18.3248 revidiert.
+      facts: [f1]
+    - text: Laut Begründung stammen die Regeln beim Kauf aus dem Jahr 1910 und entsprechen nicht mehr den heutigen Realitäten.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion verlangt eine Änderung des Schweizer Gewährleistungsrechts.
+      facts: [f1]
+    - text: Laut Begründung stammen die Regeln beim Kauf aus dem Jahr 1910.
+      facts: [f2]
+    - text: Diese Regeln passen laut Begründung nicht mehr zur heutigen Zeit.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion annehmen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral révise le droit suisse de la garantie.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral révise le droit suisse de la garantie sur la base du besoin d'agir résultant du postulat 18.3248.
+      facts: [f1]
+    - text: Selon le développement, les règles en matière d'achat datent de 1910 et ne correspondent plus aux réalités actuelles.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion demande une modification du droit suisse de la garantie.
+      facts: [f1]
+    - text: Selon le développement, les règles d'achat datent de 1910.
+      facts: [f2]
+    - text: Selon le développement, ces règles ne correspondent plus à l'époque actuelle.
+      facts: [f2]
+    - text: Le Conseil fédéral veut accepter la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale riveda il diritto svizzero in materia di garanzia.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale riveda il diritto svizzero in materia di garanzia basandosi sul fabbisogno d'intervento evidenziato nel postulato 18.3248.
+      facts: [f1]
+    - text: Secondo la motivazione, le norme in materia di acquisto risalgono al 1910 e non corrispondono più alle realtà attuali.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione chiede di modificare il diritto svizzero in materia di garanzia.
+      facts: [f1]
+    - text: Secondo la motivazione, le norme per l'acquisto risalgono al 1910.
+      facts: [f2]
+    - text: Secondo la motivazione, queste norme non sono più adatte ai tempi attuali.
+      facts: [f2]
+    - text: Il Consiglio federale vuole accogliere la mozione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll das Schweizer Gewährleistungsrecht basierend auf dem Handlungsbedarf aus dem Postulat 18.3248 revidieren.
+  quote: Der Bundesrat wird damit beauftragt, eine Revision des Schweizer Gewährleistungsrechts gemäss dem aufgezeigten Handlungsbedarf des Postulats 18.3248 vorzunehmen
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Gewährleistungsrecht beim Kauf aus dem Jahr 1910 stammt und nicht mehr den heutigen Realitäten entspricht.
+  quote: Das Schweizer Gewährleistungsrecht beim Kauf stammt aus dem Jahr 1910. Eine Revision ist angesichts der veralteten, nicht mehr den heutigen Realitäten entsprechenden Regeln angezeigt.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 8facc279b995
+    kindHashes:
+      teaser: 377db0d8d14e
+      summary: be2f9a7b79bc
+      summaryEasy: 35f2dd1b592b
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6173
+      outputTokens: 916
+      seconds: 4.6
+      calls: 3
+      chf: 0.006452
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:24+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9acd849d6f769618
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234345
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10012'
+    business: 20263516
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8758
+    outputTokens: 1106
+    seconds: 19.7
+    calls: 5
+    chf: 0.002194
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

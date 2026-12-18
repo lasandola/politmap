@@ -1,0 +1,252 @@
+# KI-Texte zu Geschäft 22.3767, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223767
+number: '22.3767'
+title:
+  de: Einführung eines "Bundesschecks" zum Schutz der Haushalte vor Kaufkraftverlust
+  fr: Introduire un mécanisme de "chèque fédéral" pour protéger les ménages de la baisse du pouvoir d'achat
+  it: Introdurre un "assegno federale" per proteggere i nuclei familiari dal calo del potere d'acquisto.
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert einen Beitrag an Haushalte, wenn deren Kaufkraft besonders stark leidet.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt die Einführung eines Mechanismus, der Haushalten der Mittelschicht oder mit tiefem Einkommen einen Beitrag zukommen lässt, wenn bestimmte Konsumgüter von einer Preiserhöhung betroffen sind.
+      facts: [f1, f2]
+    - text: Vorgesehen ist ein fester Betrag pro erwachsener Person sowie ein tieferer Betrag für jedes im Haushalt lebende Kind.
+      facts: [f3]
+    - text: Der Bund soll die Finanzierung übernehmen, während die Kantone für die Verteilung zuständig sind.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert Geld für Haushalte mit tiefem Einkommen oder aus der Mittelschicht.
+      facts: [f1]
+    - text: Das Geld soll fliessen, wenn Preise für zum Beispiel Mieten oder Energie stark steigen.
+      facts: [f2]
+    - text: Erwachsene sollen einen festen Betrag erhalten und Kinder einen tieferen Betrag.
+      facts: [f3]
+    - text: Der Bund soll das Geld bezahlen und die Kantone sollen es verteilen.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande une contribution aux ménages lorsque leur pouvoir d'achat est particulièrement touché.
+      facts: [f1]
+    summary:
+    - text: La motion demande l'introduction d'un mécanisme permettant d'allouer un montant aux ménages de la classe moyenne ou à revenus modestes lorsque certains biens de consommation font l'objet d'une hausse de prix.
+      facts: [f1, f2]
+    - text: Un montant fixe par adulte ainsi qu'un montant inférieur pour chaque enfant vivant dans le ménage sont prévus.
+      facts: [f3]
+    - text: La Confédération doit assurer le financement, tandis que les cantons sont chargés de la distribution.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande de l'argent pour les ménages à bas revenus ou de la classe moyenne.
+      facts: [f1]
+    - text: L'argent doit être versé si les prix des loyers ou de l'énergie augmentent fortement.
+      facts: [f2]
+    - text: Les adultes recevraient un montant fixe et les enfants un montant inférieur.
+      facts: [f3]
+    - text: La Confédération doit payer l'argent et les cantons doivent le distribuer.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede un contributo ai nuclei familiari quando il loro potere d'acquisto ne risente particolarmente.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede l'introduzione di un meccanismo che conceda un contributo ai nuclei familiari della classe media o a basso reddito quando determinati beni di consumo sono colpiti da un aumento dei prezzi.
+      facts: [f1, f2]
+    - text: È previsto un importo fisso per ogni adulto e un importo inferiore per ogni bambino che vive nel nucleo familiare.
+      facts: [f3]
+    - text: La Confederazione dovrebbe assumersi la copertura finanziaria, mentre i Cantoni sarebbero responsabili della distribuzione.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede denaro per i nuclei familiari a basso reddito o della classe media.
+      facts: [f1]
+    - text: Il denaro deve essere versato se i prezzi di affitti o energia aumentano molto.
+      facts: [f2]
+    - text: Gli adulti devono ricevere un importo fisso e i bambini un importo inferiore.
+      facts: [f3]
+    - text: La Confederazione deve pagare il denaro e i Cantoni devono distribuirlo.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Einführung eines Mechanismus, der Haushalten der Mittelschicht oder mit tiefem Einkommen einen Beitrag zukommen lässt, wenn deren Kaufkraft besonders stark leidet.
+  quote: Der Bundesrat wird aufgefordert, einen Mechanismus einzuführen, der es erlaubt, jedem Haushalt, abhängig von seiner Zusammensetzung, einen Beitrag zukommen zu lassen, wenn die Kaufkraft der Haushalte der Mittelschicht besonders stark leidet.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Mechanismus soll ausgelöst werden, wenn Preise für bestimmte Konsumgüter wie Mieten, Krankenkassenprämien, Nahrungsmittel, Energie und Mobilität einen Referenzwert übersteigen.
+  quote: Der Mechanismus wird ausgelöst, wenn gewisse Kategorien von Konsumgütern, die von der Mittelschicht und von Haushalten mit tiefem Einkommen besonders gefragt sind, von einer Preiserhöhung betroffen sind. Dies sind insbesondere Mieten, Krankenkassenprämien, Güter des täglichen Bedarfs, Nahrungsmittel, Energie und Mobilität.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Vorgesehen ist ein fester Betrag pro erwachsener Person sowie ein tieferer Betrag für Kinder, wobei der Zuschuss bei sehr hohem steuerbarem Einkommen graduell reduziert werden soll.
+  quote: Die Gesetzgebung muss für jede erwachsene Person einen festen Betrag vorsehen und einen tieferen Betrag für jedes im Haushalt lebende Kind (z. B. 260 Fr. pro erwachsene Person und 130 Fr.pro Kind).
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Die Finanzierung des Bundesschecks soll durch den Bund erfolgen, während die Kantone für die Verteilung zuständig sind.
+  quote: Der Bund finanziert den "Bundesscheck", aber die Kantone müssen ihn verteilen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat wäre eine Massnahme basierend auf den Eckpunkten der Motion mit Kosten von rund 2 Milliarden Franken verbunden.
+  quote: Zudem wäre eine entsprechende Massnahme basierend auf den Eckpunkten der Motion mit Kosten von rund 2 Mrd. Franken verbunden, welche an anderer Stelle im Bundeshaushalt eingespart oder über Steuererhöhungen beschafft werden müssten, was den Nutzen der Massnahme untergraben würde.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 66f225017ab9
+    kindHashes:
+      teaser: 1fe6524e8278
+      summary: 8def3b9608f9
+      summaryEasy: 35cfcdbdda11
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 13498
+      outputTokens: 2934
+      seconds: 25.7
+      calls: 6
+      chf: 0.016901
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«loyers ou de l''énergie»: Der deutsche Satz nennt als Beispiele «Mieten oder Energie», die Übersetzung lässt «zum Beispiel» weg und behauptet damit fälschlich, es gehe nur um diese beiden Bereiche.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«affitti o energia»: Der deutsche Satz nennt als Beispiele Mieten oder Energie («zum Beispiel»), die Übersetzung macht daraus eine abschließende Aufzählung ohne «zum Beispiel».'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:11+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ec4a6dffebccc6a0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223767
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21879
+    outputTokens: 2002
+    seconds: 28.8
+    calls: 7
+    chf: 0.005177
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«einen Referenzwert übersteigen»: Das Zitat nennt keinen Referenzwert, der überstiegen werden muss, sondern spricht von Preiserhöhungen bei bestimmten Konsumgütern. Der Mechanismus wird durch Preiserhöhungen ausgelöst, nicht durch Übersteigen eines Referenzwerts.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«bei sehr hohem steuerbarem Einkommen graduell reduziert werden soll»: Das Zitat nennt keine Reduktion bei sehr hohem steuerbarem Einkommen. Diese Bedingung steht weder in den Zitaten noch in den amtlichen Angaben.'
+    previous:
+      de.summary.1: Die Motion verlangt die Einführung eines Mechanismus, der Haushalten der Mittelschicht oder mit tiefem Einkommen einen Beitrag zukommen lässt, wenn Preise für bestimmte Konsumgüter einen Referenzwert übersteigen.
+      de.summary.2: Vorgesehen ist ein fester Betrag pro erwachsener Person sowie ein tieferer Betrag für Kinder, wobei der Zuschuss bei sehr hohem steuerbarem Einkommen graduell reduziert werden soll.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summary.2, it.summary.1, it.summary.2]

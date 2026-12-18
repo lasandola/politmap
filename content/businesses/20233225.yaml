@@ -1,0 +1,293 @@
+# KI-Texte zu Geschäft 23.3225, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233225
+number: '23.3225'
+title:
+  de: Steuerabzug der Kosten für die Installation von Ladeinfrastrukturen in Gebäuden
+  fr: Déduire fiscalement les frais d'installation d'infrastructures de recharge dans les bâtiments
+  it: Dedurre fiscalmente le spese d'installazione delle infrastrutture di ricarica negli edifici
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Installation von Ladeinfrastrukturen steuerlich abziehbar wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, Verordnungsänderungen vorzunehmen, damit die Installation von Ladeinfrastrukturen steuerlich abziehbar wird.
+      facts: [f1]
+    - text: Damit sollen Hauseigentümer zur Einrichtung von Ladestationen bewegt und die Elektromobilität beschleunigt werden.
+      facts: [f2]
+    - text: Der Bundesrat stellt fest, dass die kantonalen Praxen zur Abzugsfähigkeit in bestehenden Gebäuden variieren.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion verlangt eine Änderung von Regeln.
+      facts: [f1]
+    - text: Die Kosten für Ladestationen sollen von den Steuern abziehbar sein.
+      facts: [f1]
+    - text: So sollen Hauseigentümer mehr Ladestationen bauen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que l'installation d'infrastructures de recharge soit déductible fiscalement.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de procéder aux modifications d'ordonnance nécessaires pour que l'installation d'infrastructures de recharge donne droit à des déductions fiscales.
+      facts: [f1]
+    - text: L'objectif est d'inciter les propriétaires à installer des bornes de recharge et ainsi d'accélérer la mobilité électrique.
+      facts: [f2]
+    - text: Le Conseil fédéral constate que les pratiques cantonales concernant la déductibilité dans les bâtiments existants varient.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un changement de règles.
+      facts: [f1]
+    - text: Les frais pour les bornes de recharge doivent être déductibles des impôts.
+      facts: [f1]
+    - text: Les propriétaires doivent ainsi construire plus de bornes de recharge.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che l'installazione di infrastrutture di ricarica sia deducibile fiscalmente.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di apportare modifiche a livello di ordinanza affinché l'installazione di infrastrutture di ricarica sia deducibile fiscalmente.
+      facts: [f1]
+    - text: L'obiettivo è spingere i proprietari di case a installare stazioni di ricarica e accelerare la mobilità elettrica.
+      facts: [f2]
+    - text: Il Consiglio federale constata che le prassi cantonali sulla deducibilità negli edifici esistenti variano.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare delle regole.
+      facts: [f1]
+    - text: I costi per le stazioni di ricarica devono essere deducibili dalle tasse.
+      facts: [f1]
+    - text: Così i proprietari di case dovrebbero costruire più stazioni di ricarica.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, Verordnungsänderungen vorzunehmen, damit die Installation von Ladeinfrastrukturen steuerlich abziehbar wird.
+  quote: Der Bundesrat wird beauftragt, die notwendigen Verordnungsänderungen vorzunehmen, damit die Installation von Ladeinfrastrukturen zu steuerlichen Abzügen berechtigt.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel der Massnahme ist es, Hauseigentümer zur Einrichtung von Ladestationen zu bewegen und die Elektromobilität zu beschleunigen.
+  quote: Dadurch sollen die Eigentümerinnen und Eigentümer der Gebäude dazu bewegt werden, Ladestationen einzurichten, und die Entwicklung der elektrischen Mobilität soll so beschleunigt werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung schlägt der Bundesrat vor, Ladeinfrastrukturen in Mehrparteiengebäuden, Betrieben und auf öffentlichen Parkplätzen von 2025 bis 2030 mit 180 Millionen Franken zu fördern.
+  quote: Der Bundesrat hat die Wichtigkeit dieser Frage erkannt und schlägt deshalb im Rahmen der Revision des CO2-Gesetzes für die Zeit nach 2024 vor, die Installation von Ladeinfrastrukturen für Elektrofahrzeuge in Mehrparteiengebäuden, in Betrieben mit mehreren Arbeitsplätzen und auf öffentlichen Parkplätzen im Zeitraum von 2025 bis 2030 mit 180 Millionen Franken zu fördern.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Bundesrat bereits heute die Kompetenz besitzt, die Kosten für Ladestationen steuerlich zuzulassen.
+  quote: Der Bundesrat hat also schon heute die Kompetenz, die mit der Installation von Ladestationen verbundenen Kosten steuerlich zum Abzug zuzulassen - nur hat er davon bisher nicht Gebrauch gemacht.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat stellt fest, dass es zur Abzugsfähigkeit von Ladestationen in bestehenden Gebäuden keine höchstrichterliche Rechtsprechung gibt und die kantonalen Praxen variieren.
+  quote: Es gibt bei der Beurteilung der Abzugsfähigkeit von Ladestationen für Elektrofahrzeuge in bestehenden Gebäuden noch keine höchstrichterliche Rechtsprechung. Die kantonalen Praxen fallen unterschiedlich aus.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.8, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 6d856da861c3
+    kindHashes:
+      teaser: 2ab5f7b0a33a
+      summary: df36a67fca57
+      summaryEasy: 417377cab42f
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 13067
+      outputTokens: 2385
+      seconds: 11.8
+      calls: 6
+      chf: 0.014995
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:15+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:dfcd37f7a41c7a93
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233225
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19147
+    outputTokens: 1826
+    seconds: 31.7
+    calls: 7
+    chf: 0.00456
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«laut Begründung»: Das Zitat stammt aus dem eingereichten Text, nicht aus der Begründung. Die Zuschreibung «laut Begründung» ist falsch.'
+    previous:
+      de.summary.2: Laut Begründung sollen Hauseigentümer so zur Einrichtung von Ladestationen bewegt und die Elektromobilität beschleunigt werden.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

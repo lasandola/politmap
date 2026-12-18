@@ -1,0 +1,378 @@
+# KI-Texte zu Geschäft 23.040, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230040
+number: '23.040'
+title:
+  de: Immobilienbotschaft zivil 2023
+  fr: Message sur les immeubles civils 2023
+  it: Messaggio 2023 sugli immobili civili
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt Verpflichtungskredite von insgesamt 218,1 Millionen Franken für zivile Bundesbauten.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt Verpflichtungskredite in der Gesamthöhe von 218,1 Millionen Franken für zivile Bundesbauten.
+      facts: [f1]
+    - text: Die Mittel sind unter anderem für die Sanierung und Erweiterung des Gewächshausareals Reckenholz (29,5 Millionen Franken), die Erweiterung der Verbindungsebene beim Verwaltungszentrum Liebefeld (21,1 Millionen Franken) sowie einen Neubau in Yaoundé, Kamerun (27,5 Millionen Franken), vorgesehen.
+      facts: [f2, f3, f4]
+    - text: Das Bundesamt für Bauten und Logistik (BBL) soll zudem 140 Millionen Franken für diverse kleinere Vorhaben, Käufe und Projektierungen verwenden.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will Geld für zivile Bundesbauten ausgeben.
+      facts: [f1]
+    - text: Er beantragt insgesamt 218,1 Millionen Franken.
+      facts: [f1]
+    - text: Das Geld ist zum Beispiel für Bauten in Reckenholz, Liebefeld und Kamerun gedacht.
+      facts: [f2, f3, f4]
+    - text: Das Bundesamt für Bauten und Logistik soll 140 Millionen Franken für kleinere Projekte und Käufe nutzen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral demande des crédits d'engagement de 218,1 millions de francs pour les constructions civiles de la Confédération.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral demande des crédits d'engagement d'un montant total de 218,1 millions de francs pour les constructions civiles de la Confédération.
+      facts: [f1]
+    - text: Les fonds sont notamment prévus pour la rénovation et l'agrandissement des serres de Reckenholz (29,5 millions de francs), l'extension de l'étage de liaison dans le centre administratif de Liebefeld (21,1 millions de francs) ainsi qu'une nouvelle construction à Yaoundé, au Cameroun (27,5 millions de francs).
+      facts: [f2, f3, f4]
+    - text: L'Office fédéral des constructions et de la logistique (OFCL) doit en outre utiliser 140 millions de francs pour divers projets mineurs, des achats et des études de projets.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut dépenser de l'argent pour des constructions civiles de la Confédération.
+      facts: [f1]
+    - text: Il demande au total 218,1 millions de francs.
+      facts: [f1]
+    - text: L'argent est prévu par exemple pour des bâtiments à Reckenholz, Liebefeld et au Cameroun.
+      facts: [f2, f3, f4]
+    - text: L'Office fédéral des constructions et de la logistique (OFCL) doit utiliser 140 millions de francs pour de petits projets et des achats.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale chiede crediti d'impegno per un totale di 218,1 milioni di franchi per le costruzioni civili della Confederazione.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale chiede crediti d'impegno per un importo complessivo di 218,1 milioni di franchi per le costruzioni civili della Confederazione.
+      facts: [f1]
+    - text: I mezzi sono previsti, tra l'altro, per il risanamento e l'ampliamento dell'area adibita a serra a Reckenholz (29,5 milioni di franchi), l'ampliamento del livello di collegamento presso il centro amministrativo a Liebefeld (21,1 milioni di franchi) e un nuovo edificio a Yaoundé, in Camerun (27,5 milioni di franchi).
+      facts: [f2, f3, f4]
+    - text: L'Ufficio federale delle costruzioni e della logistica (UFCL) dovrebbe inoltre utilizzare 140 milioni di franchi per diversi interventi minori, acquisti e progettazioni.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole spendere soldi per le costruzioni civili della Confederazione.
+      facts: [f1]
+    - text: Chiede in totale 218,1 milioni di franchi.
+      facts: [f1]
+    - text: I soldi servono, per esempio, per costruzioni a Reckenholz, Liebefeld e in Camerun.
+      facts: [f2, f3, f4]
+    - text: L'Ufficio federale delle costruzioni e della logistica deve usare 140 milioni di franchi per piccoli progetti e acquisti.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt Verpflichtungskredite in der Gesamthöhe von 218,1 Millionen Franken für zivile Bundesbauten.
+  quote: Darin beantragt er dem Parlament Verpflichtungskredite in der Höhe von total 218,1 Millionen Franken.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Für die Sanierung und Erweiterung des Gewächshausareals Reckenholz sind 29,5 Millionen Franken vorgesehen.
+  quote: Das grösste einzelne Bauvorhaben in der Immobilienbotschaft 2023 ist die Sanierung und Erweiterung des Gewächshausareals Reckenholz (ZH). 29,5 Millionen Franken sind hierfür veranschlagt.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Es wird ein Kredit von 21,1 Millionen Franken für die Erweiterung der Verbindungsebene beim Verwaltungszentrum Liebefeld beantragt.
+  quote: 21,1 Millionen Franken werden für die Erweiterung der Verbindungsebene beim Verwaltungszentrum Liebefeld (Köniz, BE) beantragt.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Für den Neubau der Kanzlei und der Residenz der Schweizer Vertretung in Yaoundé, Kamerun, beträgt der Verpflichtungskredit 27,5 Millionen Franken.
+  quote: Weiter soll in Kameruns Hauptstadt Yaoundé ein Neubau für die Kanzlei und die Residenz der Schweizer Vertretung gebaut werden. Der Verpflichtungskredit dafür beträgt 27,5 Millionen Franken.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Das Bundesamt für Bauten und Logistik soll 140 Millionen Franken für diverse kleinere Vorhaben, dringliche Käufe und Projektierungen verwenden.
+  quote: Einen weiteren Verpflichtungskredit von 140 Millionen verwendet das Bundesamt für Bauten und Logistik (BBL) für nicht einzeln spezifizierte Vorhaben unter einem Betrag von 10 Millionen Franken, für nicht planbare oder dringliche Liegenschaftskäufe sowie für die Projektierung von zukünftigen Immobilienbotschafts-Projekten.
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 634 Zeichen, Ziel 600
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 22 Wörter, höchstens 18 (Ziel 15)
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 637 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.4, Richtwert 60
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 'Form einer Bundesstelle: Kürzel «OFCL» statt Vollname'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 9aa81f595f08
+    kindHashes:
+      teaser: a0c96bfd644b
+      summary: 4cee6600cba1
+      summaryEasy: ace7b4cd2127
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 7533
+      outputTokens: 1032
+      seconds: 5.3
+      calls: 3
+      chf: 0.007616
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«et des études de projets»: Der deutsche Satz nennt nur «Projektierungen», nicht zusätzlich «et des études de projets».'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:03+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:04930aaac5997750
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230040
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121004'
+    business: 20260040
+    kind: Amt
+    de:
+      name: Bundesamt für Bauten und Logistik
+      abbreviation: BBL
+    fr:
+      name: Office fédéral des constructions et de la logistique
+      abbreviation: OFCL
+    it:
+      name: Ufficio federale delle costruzioni e della logistica
+      abbreviation: UFCL
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: drafts.competentOffices.office
+    key: '1121013'
+    business: 20250079
+    kind: Amt
+    de:
+      name: Bundesamt für Landwirtschaft
+      abbreviation: BLW
+    fr:
+      name: Office fédéral de l'agriculture
+      abbreviation: OFAG
+    it:
+      name: Ufficio federale dell'agricoltura
+      abbreviation: UFAG
+  - field: drafts.competentOffices.office
+    key: '1121014'
+    business: 20260046
+    kind: Amt
+    de:
+      name: Bundesamt für Lebensmittelsicherheit und Veterinärwesen
+      abbreviation: BLV
+    fr:
+      name: Office fédéral de la sécurité alimentaire et des affaires vétérinaires
+      abbreviation: OSAV
+    it:
+      name: Ufficio federale della sicurezza alimentare e di veterinaria
+      abbreviation: USAV
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: metas
+    version: 0.2.0
+    kind: Institut
+    de:
+      name: Eidgenössisches Institut für Metrologie
+      abbreviation: METAS
+    fr:
+      name: Institut fédéral de métrologie
+      abbreviation: METAS
+    it:
+      name: Istituto federale di metrologia
+      abbreviation: METAS
+  usage:
+    inputTokens: 9735
+    outputTokens: 1682
+    seconds: 24.8
+    calls: 4
+    chf: 0.00262
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

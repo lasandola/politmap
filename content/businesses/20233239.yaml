@@ -1,0 +1,343 @@
+# KI-Texte zu Geschäft 23.3239, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233239
+number: '23.3239'
+title:
+  de: AHV-Renten für bedürftige Rentnerinnen und Rentner erhöhen
+  fr: Augmenter les rentes AVS des retraités dans le besoin
+  it: Aumentare la rendita AVS dei pensionati bisognosi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Rentenerhöhung für bedürftige Rentnerinnen und Rentner.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Rentenerhöhung für bedürftige Rentnerinnen und Rentner durch eine Verbesserung der AHV-Rentenformel zugunsten tiefer Einkommen.
+      facts: [f1, f2]
+    - text: Zudem sollen Anpassungen in der Ergänzungsleistung erfolgen, wobei der Finanzierungsbedarf maximal 2 Prozent der jährlichen Ausgaben der AHV beziehungsweise der IV betragen soll.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will höhere Renten für bedürftige Rentnerinnen und Rentner.
+      facts: [f1]
+    - text: Dafür soll die Formel für die AHV-Renten verbessert werden.
+      facts: [f2]
+    - text: Auch die Ergänzungsleistung soll angepasst werden.
+      facts: [f3]
+    - text: Die Kosten dürfen höchstens 2 Prozent der jährlichen Ausgaben der AHV oder IV sein.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande une augmentation des rentes pour les retraités dans le besoin.
+      facts: [f1]
+    summary:
+    - text: La motion demande une augmentation des rentes pour les retraités dans le besoin par une amélioration de la formule de calcul des rentes AVS en faveur des bas revenus.
+      facts: [f1, f2]
+    - text: En outre, des adaptations doivent être effectuées dans les prestations complémentaires, le besoin de financement ne devant pas dépasser 2 % des dépenses annuelles de l'AVS et de l'AI.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion veut des rentes plus élevées pour les retraités dans le besoin.
+      facts: [f1]
+    - text: Pour cela, la formule des rentes AVS doit être améliorée.
+      facts: [f2]
+    - text: Les prestations complémentaires doivent aussi être adaptées.
+      facts: [f3]
+    - text: Les coûts ne doivent pas dépasser 2 % des dépenses annuelles de l'AVS ou de l'AI.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede un aumento della rendita per i pensionati bisognosi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un aumento della rendita per i pensionati bisognosi attraverso un miglioramento della formula di calcolo delle rendite AVS a favore dei bassi redditi.
+      facts: [f1, f2]
+    - text: Inoltre dovrebbero essere apportati adeguamenti nell'ambito delle prestazioni complementari, mentre il fabbisogno di finanziamento non deve superare il 2 per cento delle uscite annue dell'AVS e dell'AI.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole rendite più alte per i pensionati bisognosi.
+      facts: [f1]
+    - text: Per questo serve migliorare la formula delle rendite AVS.
+      facts: [f2]
+    - text: Anche le prestazioni complementari devono essere adeguate.
+      facts: [f3]
+    - text: I costi devono essere al massimo il 2 per cento delle uscite annue di AVS o AI.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Rentenerhöhung für bedürftige Rentnerinnen und Rentner.
+  quote: Für bedürftige Rentnerinnen und -rentner wird eine Rentenerhöhung ausgerichtet.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Zur Umsetzung soll die AHV-Rentenformel zugunsten tiefer Einkommen verbessert werden.
+  quote: Dazu wird eine Verbesserung der AHV-Rentenformel vorgenommen, mit einer vorteilhafteren Komponente für tiefe Einkommen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es sollen Anpassungen in der Ergänzungsleistung (EL) erfolgen, damit die Massnahme nicht primär die EL entlastet.
+  quote: Damit die Massnahme nicht primär die EL entlastet, sondern effektive Verbesserungen in den Rentenhaushalten von bedürftigen Personen bewirkt, sollen entsprechende Anpassungen in der EL vollzogen werden.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Der Finanzierungsbedarf soll maximal 2 Prozent der jährlichen Ausgaben der AHV beziehungsweise der IV betragen.
+  quote: Der Finanzierungsbedarf darf 2 Prozent der jährlichen Ausgaben der AHV, resp. der IV nicht übersteigen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Anpassung der Rentenformel ein effizienter Weg mit wenig administrativem Aufwand sei.
+  quote: Aufgrund der grossen Ungleichheit bezüglich der finanziellen Möglichkeiten in Rentenhaushalten ist die Anpassung der Rentenformel der zielführende Weg.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat sollten grundlegende Änderungen am Rentensystem im Rahmen einer umfassenden AHV-Reform thematisiert werden.
+  quote: Massnahmen, die das Rentensystem grundlegend ändern, sollten nicht ausserhalb einer umfassenden Reform thematisiert werden.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: verbessert
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: miglior
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 17 Wörter, Ziel 15
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: '«Ablehnung»: amtlich «Rejet»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 95ab77e252f3
+    kindHashes:
+      teaser: 841bc58cac79
+      summary: a027240a8dcf
+      summaryEasy: 450db2976a5a
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6485
+      outputTokens: 1399
+      seconds: 6.8
+      calls: 3
+      chf: 0.008088
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«AVS et de l''AI»: Der deutsche Satz sagt ''der AHV beziehungsweise der IV'', also zwei getrennte Sozialversicherungen. Die Übersetzung sagt ''de l''AVS et de l''AI'', was beide Versicherungen zusammen meint.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«AVS ou de l''AI»: Der deutsche Satz sagt ''der AHV oder IV'', also zwei getrennte Sozialversicherungen. Die Übersetzung sagt ''de l''AVS ou de l''AI'', was beide Versicherungen zusammen meint.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«dell''AVS e dell''AI»: Der deutsche Satz sagt ''der AHV beziehungsweise der IV'', also entweder/oder. Die Übersetzung sagt ''und'', also beide zusammen.'
+      kind: subject
+    dismissed:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«di AVS o AI»: Der deutsche Satz sagt ''der AHV oder IV'', also entweder/oder. Die Übersetzung sagt ''di AVS o AI'', was dieselbe Bedeutung hat. Prüfung: ''o'' bedeutet ''oder'' auf Italienisch. Das ist korrekt. Warte, ich muss nochmals prüfen. Der deutsche Satz sagt ''höchstens 2 Prozent der jährlichen Ausgaben der AHV oder IV''. Die Übersetzung sagt ''al massimo il 2 per cento delle uscite annue di AVS o AI''. Das ist korrekt. Kein Befund.'
+      kind: subject
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:cf3e431af6cb707b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233239
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8719
+    outputTokens: 1621
+    seconds: 21.7
+    calls: 4
+    chf: 0.002392
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

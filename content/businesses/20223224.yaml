@@ -1,0 +1,310 @@
+# KI-Texte zu Geschäft 22.3224, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223224
+number: '22.3224'
+title:
+  de: Endometriose. Schluss mit den medizinischen Irrungen und Wirrungen
+  fr: L'endométriose. En finir avec l'errance médicale
+  it: Endometriosi. Porre fine all’incertezza diagnostica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Endometriose-Forschung stärker fördert.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die Endometriose-Forschung stärker zu fördern und dem Schweizerischen Nationalfonds für Forschung einen entsprechenden Auftrag zu erteilen.
+      facts: [f1]
+    - text: Dabei sollen insbesondere die finanziellen Folgen der Krankheit für die Gesellschaft und die Krankenkassen analysiert werden.
+      facts: [f2]
+    - text: Laut Begründung fallen in der Schweiz schätzungsweise jährlich 1,5 Milliarden an Gesundheitskosten an.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da er es nicht als sinnvoll ansieht, das Forschungsthema vorzugeben.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion fordert mehr Forschung zur Krankheit Endometriose.
+      facts: [f1]
+    - text: Der Bundesrat soll dem Schweizerischen Nationalfonds für Forschung einen Auftrag geben.
+      facts: [f1]
+    - text: Die Kosten für die Gesellschaft und die Krankenkassen sollen untersucht werden.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral encourage davantage la recherche sur l'endométriose.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral d'encourager davantage la recherche sur l'endométriose et de confier un mandat correspondant au Fonds national suisse pour la recherche.
+      facts: [f1]
+    - text: Il s'agirait notamment d'analyser les conséquences financières de la maladie pour la société et les caisses maladie.
+      facts: [f2]
+    - text: Selon le développement, les coûts de la santé s'élèveraient en Suisse à environ 1,5 milliard de francs par année.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion, car il n'est pas jugé judicieux de prescrire le thème de recherche.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une motion demande plus de recherches sur l'endométriose.
+      facts: [f1]
+    - text: Le Conseil fédéral doit donner un mandat au Fonds national suisse pour la recherche.
+      facts: [f1]
+    - text: Les coûts pour la société et les caisses maladie doivent être étudiés.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale promuova maggiormente la ricerca sull'endometriosi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di promuovere maggiormente la ricerca sull'endometriosi e di attribuire un mandato corrispondente al Fondo nazionale svizzero per la ricerca.
+      facts: [f1]
+    - text: In particolare, dovrebbero essere analizzate le conseguenze finanziarie della malattia per la società e le casse malati.
+      facts: [f2]
+    - text: Secondo la motivazione, in Svizzera si stimano costi sanitari annuali di 1,5 miliardi di franchi.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché non ritiene opportuno prescrivere il tema di ricerca.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione chiede più ricerca sulla malattia dell'endometriosi.
+      facts: [f1]
+    - text: Il Consiglio federale deve dare un mandato al Fondo nazionale svizzero per la ricerca.
+      facts: [f1]
+    - text: Devono essere esaminati i costi per la società e le casse malati.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Endometriose-Forschung stärker zu fördern und dem Schweizerischen Nationalfonds für Forschung einen entsprechenden Auftrag zu erteilen.
+  quote: Der Bundesrat wird beauftragt, die Forschung im Bereich der Endometriose stärker zu fördern und dafür dem Schweizerischen Nationalfonds für Forschung einen Auftrag zu erteilen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Im Rahmen dieses Auftrags sollen insbesondere die finanziellen Folgen der Krankheit für die Gesellschaft und die Krankenkassen analysiert werden.
+  quote: Im Zusammenhang mit diesem Auftrag sind insbesondere auch die finanziellen Auswirkungen der Endometriose auf die Krankenkassen und die Gesellschaft (späte Operationen, nochmalige Operationen, zahlreiche Arztbesuche, Fehlen am Arbeitsplatz) zu untersuchen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass in der Schweiz schätzungsweise jährlich 1,5 Milliarden an Gesundheitskosten anfallen.
+  quote: Rasches Handeln ist deshalb vonnöten, damit in der Schweiz Kompetenzen in diesem Bereich entwickelt werden, einem grossen Teil der Frauen Erleichterung verschafft wird und hohe Gesundheitskosten, die nach einer Schätzung in der Schweiz bei jährlich 1,5 Milliarden liegen, vermieden werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat basieren die Mittelvergaben des SNF auf dem Bottom-up-Prinzip und Exzellenzkriterien im Wettbewerb.
+  quote: Die gesamte Förderung beruht auf dem Bottom-up-Prinzip und die Mittel werden nach Exzellenzkriterien im Wettbewerbsprinzip vergeben.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht es nicht als sinnvoll an, das Forschungsthema Endometriose vorzugeben.
+  quote: Aus diesen Gründen erachtet es der Bundesrat nicht als sinnvoll, das Forschungsthema der Endometriose vorzugeben.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: sinnvoll
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.0, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: judicieu
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 73208dc1de31
+    kindHashes:
+      teaser: d8adb0ff5112
+      summary: de952b3b5645
+      summaryEasy: 6af096918dfa
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6943
+      outputTokens: 1296
+      seconds: 6.5
+      calls: 3
+      chf: 0.008054
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5201/20261211T151354Z
+  downloadedAt: '2026-12-11T15:14:32+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5a8eeeff548cf124
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223224
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121103'
+    business: 20260032
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Bildung, Forschung und Innovation
+      abbreviation: SBFI
+    fr:
+      name: Secrétariat d'État à la formation, à la recherche et à l'innovation
+      abbreviation: SEFRI
+    it:
+      name: Segreteria di Stato per la formazione, la ricerca e l’innovazione
+      abbreviation: SEFRI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9716
+    outputTokens: 1451
+    seconds: 21.6
+    calls: 4
+    chf: 0.002524
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

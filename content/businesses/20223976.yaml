@@ -1,0 +1,310 @@
+# KI-Texte zu Geschäft 22.3976, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223976
+number: '22.3976'
+title:
+  de: Interchange Fees für Zahlungen mit Debitkarten verbieten
+  fr: Supprimer les commissions d'interchange pour les opérations de paiement des cartes de débit
+  it: Eliminare le commissioni interbancarie per le operazioni di pagamento con carta di debito
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat Interchange Fees für den Zahlungsverkehr mit Debitkarten verbietet.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine Vorlage ausarbeitet, um Interchange Fees für den Zahlungsverkehr mit Debitkarten zu verbieten.
+      facts: [f1]
+    - text: Laut Begründung verursachen neue Debitkarten von VISA und Mastercard für akzeptierende Unternehmen höhere Entgelte als die Maestro Karte.
+      facts: [f2]
+    - text: Der Bundesrat hält die geltenden wettbewerbsrechtlichen Bestimmungen für ausreichend, um gegen missbräuchliche Interbankenentgelte vorzugehen, und beantragt die Ablehnung der Motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion fordert ein Verbot von Interchange Fees für Debitkarten.
+      facts: [f1]
+    - text: Das sind Gebühren, die die Bank des Händlers an die Bank des Kunden zahlt.
+      facts: [f4]
+    - text: Laut Begründung kosten neue Debitkarten von VISA und Mastercard die Händler mehr als die Maestro Karte.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande au Conseil fédéral d'interdire les commissions d'interchange pour les paiements par cartes de débit.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral élabore un projet visant à interdire les commissions d'interchange pour les opérations de paiement des cartes de débit.
+      facts: [f1]
+    - text: Selon le développement, les nouvelles cartes de débit VISA et Mastercard entraînent pour les entreprises acceptatrices des commissions plus élevées que la carte Maestro.
+      facts: [f2]
+    - text: Le Conseil fédéral juge les dispositions actuelles du droit de la concurrence suffisantes pour lutter contre les commissions d'interchange abusives et propose le rejet de la motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une motion demande l'interdiction des commissions d'interchange pour les cartes de débit.
+      facts: [f1]
+    - text: Ce sont des frais payés par la banque du commerçant à la banque du client.
+      facts: [f4]
+    - text: Selon le développement, les nouvelles cartes VISA et Mastercard coûtent plus cher aux commerçants que la carte Maestro.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale vieti le commissioni interbancarie per i pagamenti con carta di debito.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale elabori un progetto normativo per vietare le commissioni interbancarie per le operazioni di pagamento con carta di debito.
+      facts: [f1]
+    - text: Secondo la motivazione, le nuove carte di debito VISA e Mastercard causano per le imprese che le accettano costi più elevati rispetto alla carta Maestro.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che le attuali disposizioni del diritto in materia di concorrenza siano sufficienti per contrastare le commissioni interbancarie abusive e propone di respingere la mozione.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione chiede il divieto delle commissioni interbancarie per le carte di debito.
+      facts: [f1]
+    - text: Sono commissioni che la banca del commerciante paga alla banca del cliente.
+      facts: [f4]
+    - text: Secondo la motivazione, le nuove carte VISA e Mastercard costano di più della Maestro.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine Vorlage ausarbeiten, um Interchange Fees für den Zahlungsverkehr mit Debitkarten zu verbieten.
+  quote: Der Bundesrat wird beauftragt, eine Vorlage auszuarbeiten, mit der Interchange Fees für den Zahlungsverkehr mit Debitkarten verboten werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass neue Debitkarten von VISA und Mastercard für akzeptierende Unternehmen höhere Entgelte verursachen als die Maestro Karte.
+  quote: Die neuen Debitkarten von VISA und Mastercard verursachen den Unternehmen, die dieses Zahlungsmittel akzeptieren (Händler, Restaurants, Hotels, Dienstleistungsunternehmen usw.), höhere Entgelte als die heutige Maestro Karte.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung wird bei Debitkarten von VISA und Mastercard neben einem Fixbetrag ein prozentualer Anteil der Transaktion abgebucht.
+  quote: wird bei Zahlungen mit den Debitkarten von VISA und Mastercard neben einem Fixbetrag zusätzlich noch ein Entgelt von einem gewissen Prozentsatz der Transaktion abgebucht.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat handelt es sich bei Interchange Fees um Gebühren, die die Bank des Händlers an die Bank des Kunden zahlt.
+  quote: Bei den Interbankenentgelten (Interchange Fees) handelt es sich um eine Gebühr, welche von der Bank der Händlerin oder des Händlers (Acquirer) an die Bank der Kundin oder des Kunden (Issuer) gezahlt wird.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält die bestehenden wettbewerbsrechtlichen Bestimmungen für ausreichend, um gegen missbräuchliche Interbankenentgelte vorzugehen.
+  quote: hält er die geltenden wettbewerbsrechtlichen Bestimmungen für ausreichend, um gegen missbräuchliche Interbankenentgelte für Debitkarten vorzugehen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 18 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: ba12916b2ecc
+    kindHashes:
+      teaser: c3e484ce56b3
+      summary: 3821a604d4a4
+      summaryEasy: 40d3ac27142e
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6662
+      outputTokens: 1237
+      seconds: 6.7
+      calls: 3
+      chf: 0.007708
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«costi più elevati»: Der deutsche Satz sagt höhere Entgelte, nicht höhere Kosten generell. Die Übersetzung verschiebt den Bezug von Entgelten auf allgemeine Kosten.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«costano di più»: Der deutsche Satz sagt, die Karten kosten die Händler mehr. Die Übersetzung lässt den Bezug zu den Händlern weg und behauptet allgemein höhere Kosten.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1eb9fec03cbd2654
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223976
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: preisueberwacher
+    version: 0.2.0
+    kind: Aufsicht
+    de:
+      name: Preisüberwacher
+    fr:
+      name: Surveillant des prix
+    it:
+      name: Sorvegliante dei prezzi
+  - field: config/glossary.yaml
+    key: weko
+    version: 0.2.0
+    kind: Kommission
+    de:
+      name: Wettbewerbskommission
+      abbreviation: WEKO
+    fr:
+      name: Commission de la concurrence
+      abbreviation: COMCO
+    it:
+      name: Commissione della concorrenza
+      abbreviation: COMCO
+  usage:
+    inputTokens: 10141
+    outputTokens: 1445
+    seconds: 22.2
+    calls: 4
+    chf: 0.002606
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

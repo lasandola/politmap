@@ -1,0 +1,325 @@
+# KI-Texte zu Geschäft 22.078, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220078
+number: '22.078'
+title:
+  de: Patentgesetz. Änderung
+  fr: Loi sur les brevets. Modification
+  it: Legge sui brevetti. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Patentgesetz an internationale Standards anpassen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beabsichtigt, das Patentgesetz an internationale Standards anzupassen, um es insbesondere für KMU und Einzelerfinder attraktiver zu gestalten.
+      facts: [f1]
+    - text: Laut Bundesrat soll das Eidgenössische Institut für Geistiges Eigentum (IGE) künftig bei jeder Patentanmeldung eine Recherche zum Stand der Technik durchführen, die Ergebnisse veröffentlichen und auf Antrag sämtliche Patentierungsvoraussetzungen prüfen.
+      facts: [f2, f3]
+    - text: Das Einspruchsverfahren beim IGE soll wegfallen, sodass Beschwerden gegen Entscheide des IGE neu durch das Bundespatentgericht statt durch das Bundesverwaltungsgericht beurteilt werden.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Der Bundesrat will das Patentgesetz an internationale Standards anpassen.
+      facts: [f1]
+    - text: Das Gesetz soll für kleine Firmen und Einzelerfinder attraktiver werden.
+      facts: [f1]
+    - text: Das Eidgenössische Institut für Geistiges Eigentum soll bei jeder Anmeldung eine Recherche machen.
+      facts: [f2]
+    - text: Die Ergebnisse dieser Recherche werden veröffentlicht.
+      facts: [f2]
+    - text: Das Institut soll auf Antrag alle Voraussetzungen für ein Patent prüfen.
+      facts: [f3]
+    - text: Ein Einspruchsverfahren beim Institut fällt weg.
+      facts: [f5]
+    - text: Das Bundespatentgericht soll neu über Beschwerden entscheiden.
+      facts: [f4, f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut adapter la loi sur les brevets aux normes internationales.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral a l'intention d'adapter la loi sur les brevets aux normes internationales afin de la rendre plus attractive, notamment pour les PME et les inventeurs individuels.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, l'Institut Fédéral de la Propriété Intellectuelle (IPI) devra à l'avenir effectuer une recherche sur l'état de la technique pour chaque demande de brevet, en publier les résultats et, sur demande, examiner toutes les conditions de brevetabilité.
+      facts: [f2, f3]
+    - text: La procédure d'opposition auprès de l'IPI serait supprimée, de sorte que les recours contre les décisions de l'IPI seraient désormais jugés par le Tribunal fédéral des brevets au lieu du Tribunal administratif fédéral.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut adapter la loi sur les brevets aux normes internationales.
+      facts: [f1]
+    - text: La loi doit devenir plus attractive pour les petites entreprises et les inventeurs individuels.
+      facts: [f1]
+    - text: L'Institut Fédéral de la Propriété Intellectuelle doit faire une recherche pour chaque demande.
+      facts: [f2]
+    - text: Les résultats de cette recherche seront publiés.
+      facts: [f2]
+    - text: L'institut doit examiner toutes les conditions pour un brevet sur demande.
+      facts: [f3]
+    - text: Une procédure d'opposition auprès de l'institut est supprimée.
+      facts: [f5]
+    - text: Le Tribunal fédéral des brevets doit désormais décider des recours.
+      facts: [f4, f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole adeguare la legge sui brevetti agli standard internazionali.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende adeguare la legge sui brevetti agli standard internazionali per renderla più attrattiva, in particolare per le PMI e gli inventori individuali.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, l'Istituto Federale della Proprietà Intellettuale (IPI) dovrà in futuro eseguire una ricerca sullo stato della tecnica per ogni domanda di brevetto, pubblicarne i risultati e, su richiesta, esaminare tutte le condizioni di brevettabilità.
+      facts: [f2, f3]
+    - text: La procedura di opposizione presso l'IPI dovrebbe essere eliminata, in modo che i ricorsi contro le decisioni dell'IPI siano giudicati dal Tribunale federale dei brevetti anziché dal Tribunale amministrativo federale.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole adeguare la legge sui brevetti agli standard internazionali.
+      facts: [f1]
+    - text: La legge deve diventare più attrattiva per le piccole imprese e gli inventori individuali.
+      facts: [f1]
+    - text: L'Istituto Federale della Proprietà Intellettuale deve fare una ricerca per ogni domanda.
+      facts: [f2]
+    - text: I risultati di questa ricerca saranno pubblicati.
+      facts: [f2]
+    - text: L'istituto deve esaminare tutte le condizioni per un brevetto su richiesta.
+      facts: [f3]
+    - text: Viene eliminata una procedura di opposizione presso l'istituto.
+      facts: [f5]
+    - text: Il Tribunale federale dei brevetti dovrà decidere sui ricorsi.
+      facts: [f4, f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, das Patentgesetz an internationale Standards anzupassen, um es insbesondere für KMU und Einzelerfinder attraktiver zu gestalten.
+  quote: Das Patentgesetz soll internationalen Standards angepasst und besonders für KMU sowie für Einzelerfinderinnen und Einzelerfinder attraktiver werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll das IGE künftig bei jeder Patentanmeldung eine Recherche zum Stand der Technik durchführen und die Ergebnisse veröffentlichen.
+  quote: Neu soll das IGE zu jeder Patentanmeldung eine Recherche durchführen, die den Stand der Technik im Gebiet der Erfindung klärt. Die Ergebnisse werden veröffentlicht.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Anmelder sollen künftig die Möglichkeit haben, beim IGE die Prüfung sämtlicher Patentierungsvoraussetzungen zu beantragen.
+  quote: Internationalen Standards entsprechend sollen Anmelderinnen und Anmelder neu aber auch beim IGE die Prüfung aller Patentierungsvoraussetzungen beantragen können.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat will, dass Beschwerden gegen Entscheide des IGE neu durch das Bundespatentgericht statt durch das Bundesverwaltungsgericht beurteilt werden.
+  quote: Beurteilen soll diese Beschwerden anstelle des Bundesverwaltungsgerichts neu das Bundespatentgericht, das schon heute bei zivilrechtlichen Streitigkeiten in Patentsachen entscheidet.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Das Einspruchsverfahren beim IGE soll abgeschafft werden, sodass Beschwerden direkt beim Bundespatentgericht eingereicht werden können.
+  quote: Gleichzeitig soll das Einspruchsverfahren beim IGE wegfallen. Wer der Meinung ist, dass ein Patent zu Unrecht erteilt worden ist, soll künftig direkt beim Bundespatentgericht Beschwerde einreichen können.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 40.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 672 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 661 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 770e3cfff7bc
+    kindHashes:
+      teaser: dc334b7ae562
+      summary: 5b4757c69212
+      summaryEasy: eccb6ca5922b
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 7671
+      outputTokens: 1373
+      seconds: 10.6
+      calls: 3
+      chf: 0.008722
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:16:58+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:39497c3ecc44b4da
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220078
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121058'
+    business: 20250064
+    kind: Amt
+    de:
+      name: Eidgenössisches Institut für Geistiges Eigentum
+      abbreviation: IGE
+    fr:
+      name: Institut Fédéral de la Propriété Intellectuelle
+      abbreviation: IPI
+    it:
+      name: Istituto Federale della Proprietà Intellettuale
+      abbreviation: IPI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9830
+    outputTokens: 1676
+    seconds: 22.6
+    calls: 4
+    chf: 0.002636
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

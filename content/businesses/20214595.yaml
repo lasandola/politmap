@@ -1,0 +1,331 @@
+# KI-Texte zu Geschäft 21.4595, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20214595
+number: '21.4595'
+title:
+  de: Akquisitionen innerhalb des Leistungsauftrags halten
+  fr: Maintenir les acquisitions dans le cadre du mandat de prestations
+  it: Effettuare acquisizioni entro i limiti del mandato di prestazioni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Post Akquisitionen ausserhalb des Leistungsauftrags vom Bundesrat genehmigen lassen muss.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Gesetzesänderungen, damit Akquisitionen der Post ausserhalb des Leistungsauftrags vom Bundesrat genehmigt und einer Parlamentskommission begründet werden müssen.
+      facts: [f1]
+    - text: Die Eignerstrategie soll entsprechend angepasst werden.
+      facts: [f2]
+    - text: Laut Bundesrat würde eine solche Genehmigungspflicht den Corporate Governance-Grundsätzen des Bundes widersprechen.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert neue Gesetze für die Post.
+      facts: [f1]
+    - text: Es geht um Käufe ausserhalb des Leistungsauftrags.
+      facts: [f1]
+    - text: Diese Käufe soll der Bundesrat genehmigen.
+      facts: [f1]
+    - text: Die Post muss diese Käufe einer Kommission des Parlaments begründen.
+      facts: [f1]
+    - text: Die Eignerstrategie soll angepasst werden.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que la Poste fasse approuver par le Conseil fédéral les acquisitions hors mandat de prestations.
+      facts: [f1]
+    summary:
+    - text: La motion demande des modifications législatives pour que les acquisitions de la Poste qui ne relèvent pas de son mandat de prestations soient soumises à l'approbation du Conseil fédéral et que leur bien-fondé soit présenté à une commission parlementaire.
+      facts: [f1]
+    - text: La stratégie de propriétaire doit être adaptée en conséquence.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, une telle obligation d'approbation serait contraire aux principes de gouvernement d'entreprise de la Confédération.
+      facts: [f6]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande de nouvelles lois pour la Poste.
+      facts: [f1]
+    - text: Il s'agit d'acquisitions en dehors du mandat de prestations.
+      facts: [f1]
+    - text: Le Conseil fédéral doit approuver ces achats.
+      facts: [f1]
+    - text: La Poste doit justifier ces achats devant une commission du Parlement.
+      facts: [f1]
+    - text: La stratégie de propriétaire doit être adaptée.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che la Posta faccia approvare dal Consiglio federale le acquisizioni fuori dal mandato di prestazioni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede emendamenti legislativi affinché le acquisizioni della Posta al di fuori del mandato di prestazioni debbano essere approvate dal Consiglio federale e motivate all'attenzione di una commissione parlamentare.
+      facts: [f1]
+    - text: La strategia del proprietario deve essere adeguata di conseguenza.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, un tale obbligo di approvazione contraddirebbe i principi di corporate governance della Confederazione.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede nuove leggi per la Posta.
+      facts: [f1]
+    - text: Si tratta di acquisizioni al di fuori del mandato di prestazioni.
+      facts: [f1]
+    - text: Il Consiglio federale deve approvare questi acquisti.
+      facts: [f1]
+    - text: La Posta deve motivare questi acquisti a una commissione del Parlamento.
+      facts: [f1]
+    - text: La strategia del proprietario deve essere adeguata.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Gesetzesänderungen, damit Akquisitionen der Post ausserhalb des Leistungsauftrags vom Bundesrat genehmigt und einer Parlamentskommission begründet werden müssen.
+  quote: Der Bundesrat wird beauftragt, die nötigen Gesetzesänderungen vorzuschlagen, dass Akquisitionen ausserhalb des Leistungsauftrags der Post dem Bundesrat zur Genehmigung vorgelegt und zuhanden der verantwortlichen Parlamentskommission begründet werden müssen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Eignerstrategie soll im Zuge dieser Änderungen angepasst werden.
+  quote: Die Eignerstrategie ist entsprechend anzupassen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Post bis 2030 rund 1,5 Milliarden Franken in Übernahmen im Digitalbereich investieren will.
+  quote: Die Post will bis 2030 rund 1,5 Milliarden Franken in Übernahmen im Digitalbereich investieren.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung gehören Bereiche wie Aussenwerbung und Bürosoftware nicht zum Service Public.
+  quote: Die von der Post angepeilten Bereiche wie Aussenwerbung und Bürosoftware gehören nicht zu diesem Service Public.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Entwicklung und Umsetzung der Unternehmensstrategie in der Verantwortung des Verwaltungsrates.
+  quote: Die Entwicklung und Umsetzung der Unternehmensstrategie liegt in der Verantwortung des Verwaltungsrates.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass eine gesetzliche Genehmigungspflicht für Akquisitionen ausserhalb des Leistungsauftrags den Corporate Governance-Grundsätzen des Bundes widersprechen würde.
+  quote: Eine gesetzliche Vorgabe, wonach Akquisitionen ausserhalb des Leistungsauftrags der Post dem Bundesrat zur Genehmigung vorzulegen sind, würde den Corporate Governance-Grundsätzen des Bundes widersprechen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: '«Ablehnung»: amtlich «Rejet»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 786ef6c016a4
+    kindHashes:
+      teaser: 5a1a91e85107
+      summary: 738b04709bd0
+      summaryEasy: 82b500966cc7
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 13721
+      outputTokens: 4463
+      seconds: 33.6
+      calls: 6
+      chf: 0.021622
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«La Poste doit justifier»: Der deutsche Satz sagt, der Bundesrat soll die Käufe genehmigen und einer Parlamentskommission begründen. Die Übersetzung sagt, die Post («La Poste») müsse die Käufe begründen, nicht der Bundesrat.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«fuori dal mandato di prestazioni»: Der deutsche Satz sagt «ausserhalb des Leistungsauftrags», die Übersetzung sagt «fuori dal mandato di prestazioni». «Ausserhalb» und «innerhalb» sind Gegensätze; hier liegt ein Fehler vor, da «fuori» statt «dentro» oder «entro» verwendet wird. Die Übersetzung behauptet das Gegenteil des deutschen Satzes.'
+      kind: direction
+    dismissed:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«hors mandat de prestations»: Der deutsche Satz sagt «ausserhalb des Leistungsauftrags», die Übersetzung sagt «hors mandat de prestations» (ausserhalb des Mandats). Der deutsche Satz bezieht sich auf Akquisitionen ausserhalb des Leistungsauftrags, die Übersetzung sagt «hors mandat» statt «hors mandat de prestations». Tatsächlich: Die Übersetzung sagt «hors mandat de prestations», was «ausserhalb des Leistungsauftrags» bedeutet – das ist korrekt. Warte, die Übersetzung ist korrekt. Nein, ich prüfe nochmals: «hors mandat de prestations» = ausserhalb des Leistungsauftrags. Das stimmt. Aber der deutsche Satz sagt «die Post Akquisitionen... genehmigen lassen muss» (Passiv/Modalverb-Konstruktion mit «muss»), die Übersetzung sagt «fasse approuver» (Subjonctif). Das ist Modus-Unterschied, kein Befund. OK.'
+      kind: direction
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «OK»'
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5202/20261211T151450Z
+  downloadedAt: '2026-12-11T15:15:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:636748a89faa0f72
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20214595
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18680
+    outputTokens: 1649
+    seconds: 26.9
+    calls: 7
+    chf: 0.004396
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Die Post will»: Der Satz behauptet «Die Post will Firmen kaufen», aber das Zitat sagt nur, dass Akquisitionen ausserhalb des Leistungsauftrags genehmigt werden müssten – nicht dass die Post das will.'
+    previous:
+      de.summaryEasy.2: Die Post will Firmen kaufen, die nicht zum Leistungsauftrag gehören.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

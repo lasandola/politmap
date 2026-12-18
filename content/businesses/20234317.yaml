@@ -1,0 +1,320 @@
+# KI-Texte zu Geschäft 23.4317, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234317
+number: '23.4317'
+title:
+  de: Prüfung einer Kronzeugenregelung
+  fr: Examen de l'opportunité d'introduire une réglementation relative aux programmes de clémence
+  it: Esame di una regolamentazione sui pentiti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Vor- und Nachteile einer Kronzeugenregelung.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Vor- und Nachteile sowie mögliche Modelle einer Kronzeugenregelung unter Berücksichtigung anderer Staaten.
+      facts: [f1, f2]
+    - text: Laut Bundesrat könnte eine solche Regelung dem Gleichheitsgrundsatz der Bundesverfassung und dem Schuldstrafrecht widersprechen sowie das Risiko der Justizirreführung erhöhen.
+      facts: [f4, f5, f6]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über eine Kronzeugenregelung.
+      facts: [f1]
+    - text: Dabei sollen auch Erfahrungen aus anderen Staaten geprüft werden.
+      facts: [f2]
+    - text: Der Bundesrat sieht Risiken für die Justiz und Probleme mit der Verfassung.
+      facts: [f4, f6]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur les avantages et les inconvénients d'une réglementation relative aux programmes de clémence.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les avantages, les inconvénients et les modèles possibles d'une réglementation relative aux programmes de clémence, en tenant compte d'autres États.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, une telle réglementation pourrait contredire le principe de l'égalité de la Constitution fédérale et le droit pénal basé sur la faute, ainsi qu'augmenter le risque que la justice soit induite en erreur.
+      facts: [f4, f5, f6]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit d'une réglementation relative aux programmes de clémence.
+      facts: [f2]
+    - text: Le Conseil fédéral voit des risques pour la justice et la Constitution.
+      facts: [f4, f6]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sui vantaggi e gli svantaggi di una normativa sui pentiti.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sui vantaggi, gli svantaggi e i possibili modelli di una normativa sui pentiti, tenendo conto di altri Stati.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale, una simile regolamentazione potrebbe contraddire il principio di uguaglianza della Costituzione federale e il diritto penale basato sulla colpa, nonché aumentare il rischio di sviamento della giustizia.
+      facts: [f4, f5, f6]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla normativa sui pentiti.
+      facts: [f1]
+    - text: Devono essere esaminate anche le esperienze di altri Stati.
+      facts: [f2]
+    - text: Il Consiglio federale vede rischi per la giustizia e problemi con la Costituzione.
+      facts: [f4, f6]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht die Vor- und Nachteile einer Kronzeugenregelung sowie mögliche Modelle für das Schweizer Straf- und Strafprozessrecht prüfen.
+  quote: Der Bundesrat wird damit beauftragt, in einem Bericht darzulegen, welche Vor- und Nachteile mit der Einführung einer Kronzeugenregelung verbunden sind.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Bei der Prüfung sollen die Rechtssysteme und Erfahrungen anderer Staaten berücksichtigt werden.
+  quote: Dabei sind insbesondere sowohl die Rechtssysteme als auch die Erfahrung von anderen (europäischen und nicht-europäischen) Staaten zu berücksichtigen
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden Kronzeugen als beschuldigte Personen definiert, die gegen Mitbeschuldigte aussagen, wofür sie Straffreiheit oder prozessuale Vorteile erhalten.
+  quote: Als Kronzeugen werden beschuldigte Personen verstanden, die unter Zusicherung von Straffreiheit oder anderer prozessualer Vorteile dafür gewonnen werden können, gegen mitbeschuldigte Personen auszusagen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat führt an, dass eine Kronzeugenregelung im Widerspruch zum Gleichheitsgrundsatz der Bundesverfassung stehen könnte.
+  quote: Die Kronzeugenregelung steht im Spannungsfeld zum Gleichheitsgrundsatz nach Artikel 8 Absatz 1 der Bundesverfassung (BV; SR 101), weil einer einzelnen beschuldigten Person zu Lasten anderer Mitbeschuldigter prozessuale Vorteile eingeräumt werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat widerspricht die Belohnung von Beschuldigten schwerster Taten durch Strafmilderung dem Schuldstrafrecht.
+  quote: Werden Beschuldigte schwerster Straftaten wegen deren Aussagen gegen Mitbeschuldigte mit erheblicher Strafmilderung oder gar Straffreiheit belohnt, so widerspricht dies dem Schuldstrafrecht.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht ein erhöhtes Risiko der Justizirreführung sowie die Gefahr, dass Kronzeugen unzulässig unter Druck gesetzt werden.
+  quote: Die Zusicherung prozessualer Vorteile als Belohnung für Aussagen, welche andere Mitbeschuldigte belasten, erhöht das Risiko der Irreführung der Justiz. Anderseits besteht auch eine erhöhte Gefahr, dass Kronzeugen von den Strafverfolgungsbehörden unzulässig unter Druck gesetzt werden.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 146 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 41922b7930d0
+    kindHashes:
+      teaser: bd31a21ae736
+      summary: 31fc79ed7911
+      summaryEasy: 2bc4ef5855a1
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6895
+      outputTokens: 1182
+      seconds: 9.2
+      calls: 3
+      chf: 0.007683
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Un postulat demande un rapport au Conseil fédéral»: Der deutsche Satz enthält die Angabe ''über eine Kronzeugenregelung'', die in der Übersetzung fehlt.'
+      kind: omission
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Il s''agit d''une réglementation relative aux programmes de clémence»: Der deutsche Satz sagt, dass Erfahrungen aus anderen Staaten geprüft werden sollen, nicht dass es sich um eine Regelung handelt.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«sulla normativa sui pentiti»: Der deutsche Satz verlangt einen Bericht über eine Kronzeugenregelung allgemein, nicht spezifisch über deren Regelung oder Normierung. Die Übersetzung fügt ''normativa'' hinzu.'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5201/20261211T151354Z
+  downloadedAt: '2026-12-11T15:14:48+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:0a3afa7eba7ae780
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234317
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9709
+    outputTokens: 1499
+    seconds: 17.9
+    calls: 4
+    chf: 0.002541
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

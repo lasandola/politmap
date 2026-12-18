@@ -1,0 +1,301 @@
+# KI-Texte zu Geschäft 22.4448, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224448
+number: '22.4448'
+title:
+  de: Mehr Rechtssicherheit im Mietrecht
+  fr: Droit du bail. Augmenter la sécurité juridique
+  it: Maggiore certezza giuridica nel diritto di locazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Regelung zur zulässigen Nettorendite für Liegenschaften, falls der Referenzzinssatz über 2 Prozent steigt.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine Regelung zur zulässigen Nettorendite für Wohn- und Geschäftsliegenschaften vorlegt, falls der Referenzzinssatz auf über 2 Prozent steigt.
+      facts: [f1]
+    - text: Laut Begründung fehlen gesetzliche oder verordnete Vorgaben zur Ermittlung der Nettorendite und dazu, wann ein Ertrag als übersetzt gilt.
+      facts: [f2]
+    - text: Die Regelung soll laut Begründung den ökonomischen Folgen angemessen Rechnung tragen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert eine neue Regelung für die Nettorendite von Liegenschaften.
+      facts: [f1]
+    - text: Dies gilt, wenn der Referenzzinssatz auf über 2 Prozent steigt.
+      facts: [f1]
+    - text: Laut Begründung gibt es heute keine Regeln zur Berechnung der Nettorendite.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion annehmen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande une règle sur le rendement net admissible pour les immeubles si le taux de référence dépasse 2 %.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral présente un projet fixant le rendement net admissible pour les immeubles d'habitation ou à usage commercial, dans le cas où le taux de référence s'élèverait à plus de 2 %.
+      facts: [f1]
+    - text: Selon le développement, il manque des prescriptions légales ou ordinales pour déterminer le rendement net et pour savoir quand un rendement est considéré comme excessif.
+      facts: [f2]
+    - text: La règle doit, selon le développement, tenir compte de manière appropriée des conséquences économiques.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande une nouvelle règle pour le rendement net des immeubles.
+      facts: [f1]
+    - text: Cela concerne une hausse du taux de référence à plus de 2 %.
+      facts: [f1]
+    - text: Selon le développement, il n'existe pas de règles pour calculer le rendement net.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede una regolamentazione sulla rendita netta ammissibile per gli immobili se il tasso di riferimento supera il 2 per cento.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale presenti un regolamento sul reddito netto ammissibile per gli immobili residenziali e commerciali, qualora il tasso d'interesse di riferimento salga oltre il 2 per cento.
+      facts: [f1]
+    - text: Secondo la motivazione, mancano disposizioni legali o regolamentari per la determinazione del reddito netto e per stabilire quando un rendimento sia considerato sproporzionato.
+      facts: [f2]
+    - text: Secondo la motivazione, la regolamentazione deve tenere adeguatamente conto delle conseguenze economiche.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede una nuova regola per la rendita netta degli immobili.
+      facts: [f1]
+    - text: Questo vale se il tasso di riferimento supera il 2 per cento.
+      facts: [f1]
+    - text: Secondo la motivazione, oggi non esistono regole per calcolare la rendita netta.
+      facts: [f2]
+    - text: Il Consiglio federale vuole accogliere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine Regelung zur zulässigen Nettorendite für Wohn- und Geschäftsliegenschaften vorlegen, falls der Referenzzinssatz auf über 2 Prozent steigt.
+  quote: Der Bundesrat wird beauftragt, im Hinblick auf eine allfällige Erhöhung des Referenzzinssatzes auf mehr als 2 Prozent eine Regelung zur zulässigen Nettorendite für Wohn- und Geschäftsliegenschaften vorzulegen
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass weder im Gesetz noch in der Verordnung festgelegt ist, wie die Nettorendite zu ermitteln ist und wann ein Ertrag als übersetzt gilt.
+  quote: Wie der Ertrag auf dem investierten Eigenkapital (Nettorendite) zu ermitteln ist und wann ein Ertrag im Sinne von Artikel 269 OR als übersetzt gilt, ist weder im Gesetz noch in der massgebenden Verordnung festgelegt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll die Regelung dem Verhältnis zwischen dem Referenzzinssatz für Hypotheken und dem zulässigen Ertrag auch ökonomisch angemessen Rechnung tragen.
+  quote: Diese soll den ökonomischen Folgen angemessen Rechnung tragen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 138 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: ad92de65bb24
+    kindHashes:
+      teaser: 29316180e551
+      summary: 08261f96afa5
+      summaryEasy: fa50fef2d061
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 8729
+      outputTokens: 1616
+      seconds: 9.9
+      calls: 4
+      chf: 0.010085
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«considéré comme excessif»: Der deutsche Satz sagt «wann ein Ertrag als übersetzt gilt», nicht «excessif» (überschüssig/exzessiv). «Übersetzt» ist hier ein offensichtlicher Fehler im deutschen Original, aber die Übersetzung ändert ihn zu «excessif» statt ihn zu übernehmen oder als offensichtlichen Fehler zu korrigieren. Die Übersetzung sagt also etwas anderes als der deutsche Satz wörtlich besagt.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«sproporzionato»: Der deutsche Satz sagt «übersetzt» (im Sinne von überhöht/übermäßig), nicht «sproporzionato» (unverhältnismäßig).'
+      kind: wording
+    followUp:
+      rounds: 1
+      sentences: 2
+      unquoted: 2
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:01+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:134fddad5901d05d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224448
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: evd
+    version: 0.2.0
+    kind: Departement
+    former: '1151005'
+    de:
+      name: Eidgenössisches Volkswirtschaftsdepartement
+      abbreviation: EVD
+    fr:
+      name: Département fédéral de l'économie
+      abbreviation: DFE
+    it:
+      name: Dipartimento federale dell'economia
+      abbreviation: DFE
+  usage:
+    inputTokens: 9857
+    outputTokens: 1339
+    seconds: 24.7
+    calls: 4
+    chf: 0.002507
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

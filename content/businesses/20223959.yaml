@@ -1,0 +1,333 @@
+# KI-Texte zu Geschäft 22.3959, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223959
+number: '22.3959'
+title:
+  de: Beteiligung von Arbeitgeber und Arbeitnehmer an der beruflichen Vorsorge für Bundesangestellte an die Privatwirtschaft anpassen
+  fr: Adapter la participation de la Confédération à la prévoyance professionnelle de ses salariés à celle des entreprises du secteur privé
+  it: Adeguare la partecipazione della Confederazione alla previdenza professionale degli impiegati federali a quella dei datori di lavoro dell'economia privata
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert, dass die Beiträge zur beruflichen Vorsorge für Bundesangestellte im Verhältnis 45 zu 55 Prozent stehen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung des Bundespersonalrechts, sodass die Beiträge zur beruflichen Vorsorge stets im Verhältnis von 45 Prozent durch Arbeitnehmer und 55 Prozent durch Arbeitgeber getragen werden. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Eine Motion will die Beiträge für die berufliche Vorsorge ändern.
+      facts: [f1]
+    - text: Die Arbeitnehmer sollen 45 Prozent bezahlen.
+      facts: [f1]
+    - text: Die Arbeitgeber sollen 55 Prozent bezahlen.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que les cotisations de prévoyance professionnelle pour le personnel de la Confédération soient dans un rapport de 45 à 55 %.
+      facts: [f1]
+    summary:
+    - text: La motion demande une adaptation du droit du personnel de la Confédération afin que les cotisations de prévoyance professionnelle soient toujours réparties à raison de 45 % pour l'employé et 55 % pour l'employeur. Le Conseil fédéral propose le rejet de la motion.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Une motion veut changer les cotisations pour la prévoyance professionnelle.
+      facts: [f1]
+    - text: Les employés doivent payer 45 %.
+      facts: [f1]
+    - text: Les employeurs doivent payer 55 %.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che i contributi alla previdenza professionale per i dipendenti federali siano nel rapporto 45 a 55 per cento.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un adeguamento del diritto in materia di personale federale affinché i contributi alla previdenza professionale siano sempre ripartiti per il 45 per cento tra i dipendenti e per il 55 per cento tra i datori di lavoro. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Una mozione vuole cambiare i contributi per la previdenza professionale.
+      facts: [f1]
+    - text: I dipendenti devono pagare il 45 per cento.
+      facts: [f1]
+    - text: I datori di lavoro devono pagare il 55 per cento.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Bundespersonalrechts, sodass die Beiträge zur beruflichen Vorsorge zwischen Arbeitnehmer und Arbeitgeber stets im Verhältnis 45 Prozent zu 55 Prozent stehen.
+  quote: Der Bundesrat wird beauftragt, das Bundespersonalrecht dahingehend anzupassen, dass der Anteil der zu bezahlenden Beiträge in der Beruflichen Vorsorge zwischen Arbeitnehmer und Arbeitgeber stets im Verhältnis 45 Prozent zu 55 Prozent liegt.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Bund bei den Beiträgen an die berufliche Vorsorge über das privatwirtschaftlich Übliche hinausgeht.
+  quote: Der Bund geht bei seinen Beiträgen an die berufliche Vorsorge weit über das gesetzlich vorgeschriebene und das privatwirtschaftlich übliche hinaus.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll sichergestellt werden, dass die Beiträge zur beruflichen Vorsorge für Bundesangestellte maximal zu 55 Prozent zu Lasten des Bundes gehen.
+  quote: Es wird deshalb eine Anpassung des Bundespersonalrechts gefordert, damit die Beiträge zur beruflichen Vorsorge für Bundesangestellte in jedem Falle nicht mehr als mit 55 Prozent zu Lasten des Bundes beziehungsweise des Steuerzahlers gehen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Anpassung der beruflichen Vorsorge im Sinne der Motion das Gesamtpaket der Anstellungsbedingungen verschlechtern und die Konkurrenzfähigkeit des Bundes mindern.
+  quote: Würde nun an der "Stellschraube" berufliche Vorsorge eine Anpassung im Sinne der Motion vorgenommen, würde dies das Gesamtpaket verschlechtern und der Bund an Konkurrenzfähigkeit einbüssen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 143 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 4770c29002b7
+    kindHashes:
+      teaser: 8a1bc7084994
+      summary: 123ed2cde8f8
+      summaryEasy: c3f4f935880e
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 12256
+      outputTokens: 1777
+      seconds: 9.3
+      calls: 6
+      chf: 0.012685
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«nel rapporto 45 a 55 per cento»: Der deutsche Satz sagt ''im Verhältnis 45 zu 55 Prozent'', was bedeutet, dass die Beiträge insgesamt 100% ergeben. Die italienische Übersetzung ''nel rapporto 45 a 55 per cento'' ist missverständlich und könnte so gelesen werden, als wären 45% und 55% getrennte Anteile von etwas anderem, nicht als Aufteilung eines Ganzen.'
+      kind: wording
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5201/20261211T151354Z
+  downloadedAt: '2026-12-11T15:14:33+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d2c4caca2786ac61
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223959
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20004'
+    business: 20254588
+    de:
+      name: Fraktion der Schweizerischen Volkspartei
+      abbreviation: Fraktion V
+    fr:
+      name: Groupe de l'Union démocratique du Centre
+      abbreviation: Groupe V
+    it:
+      name: Gruppo dell'Unione democratica di Centro
+      abbreviation: Gruppo V
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19412
+    outputTokens: 1455
+    seconds: 23.9
+    calls: 8
+    chf: 0.004464
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«an die Privatwirtschaft angepasst werden»: Der Satz sagt ''an die Privatwirtschaft angepasst werden'', das Zitat fordert ein festes Verhältnis von 45:55. Die Privatwirtschaft wird im Zitat nicht erwähnt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Der Bund»: Der Satz sagt ''Der Bund'', das Zitat sagt ''Arbeitgeber''. Der Bund ist nicht identisch mit Arbeitgeber; bei Bundesangestellten ist der Bund der Arbeitgeber, aber der Satz behauptet dies nicht explizit.'
+    previous:
+      de.teaser.1: Eine Motion verlangt, dass die Beiträge zur beruflichen Vorsorge für Bundesangestellte an die Privatwirtschaft angepasst werden.
+      de.summaryEasy.3: Der Bund soll 55 Prozent bezahlen.
+    changedSentences: 2
+    retranslated: [fr.teaser.1, fr.summaryEasy.3, it.teaser.1, it.summaryEasy.3]

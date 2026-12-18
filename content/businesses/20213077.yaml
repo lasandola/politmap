@@ -1,0 +1,307 @@
+# KI-Texte zu Geschäft 21.3077, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20213077
+number: '21.3077'
+title:
+  de: Eine nationale Sensibilisierungs- und Präventionskampagne in Zusammenarbeit mit den Kantonen gegen die derzeitige Plage, das Littering
+  fr: Une campagne nationale de sensibilisation et de prévention, en collaboration avec les cantons, contre le fléau actuel qu'est le littering
+  it: Organizzare, in collaborazione con i Cantoni, una campagna nazionale di sensibilizzazione e prevenzione contro l'attuale piaga del littering
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine nationale Kampagne gegen Littering in Zusammenarbeit mit den Kantonen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat gemeinsam mit den Kantonen eine nationale Informations- und Sensibilisierungskampagne zu den Gefahren und Folgen von Littering organisiert.
+      facts: [f1]
+    - text: Laut Begründung führen Abfälle in der Natur, insbesondere Nägel, Glas und zerkleinerte Dosen, zu Schäden und zum Tod von Tieren.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will eine nationale Kampagne gegen Littering.
+      facts: [f1]
+    - text: Der Bundesrat soll diese gemeinsam mit den Kantonen organisieren.
+      facts: [f1]
+    - text: Laut Begründung können Abfälle in der Natur Tiere schwer verletzen oder töten.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande une campagne nationale contre le littering en collaboration avec les cantons.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral organise, conjointement avec les cantons, une campagne nationale d'information et de sensibilisation sur les dangers et les conséquences du littering.
+      facts: [f1]
+    - text: Selon le développement, les déchets dans la nature, en particulier les clous, le verre et les canettes déchiquetées, entraînent des dommages et la mort d'animaux.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut une campagne nationale contre le littering.
+      facts: [f1]
+    - text: Le Conseil fédéral doit l'organiser avec les cantons.
+      facts: [f1]
+    - text: Selon le développement, les déchets dans la nature peuvent blesser ou tuer des animaux.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede una campagna nazionale contro il littering in collaborazione con i Cantoni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale organizzi, insieme ai Cantoni, una campagna nazionale d'informazione e di sensibilizzazione sui pericoli e le conseguenze del littering.
+      facts: [f1]
+    - text: Secondo la motivazione, i rifiuti in natura, in particolare chiodi, vetro e lattine frantumate, causano danni e la morte di animali.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole una campagna nazionale contro il littering.
+      facts: [f1]
+    - text: Il Consiglio federale dovrebbe organizzarla insieme ai Cantoni.
+      facts: [f1]
+    - text: Secondo la motivazione, i rifiuti in natura possono ferire o uccidere gli animali.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll gemeinsam mit den Kantonen eine nationale Informations- und Sensibilisierungskampagne zu den Gefahren und Folgen von Littering organisieren.
+  quote: Der Bundesrat wird beauftragt, in Zusammenarbeit mit den Kantonen eine nationale Informations- und Sensibilisierungskampagne über die Gefahren und Folgen von Littering (Abfälle in der Natur) zu organisieren.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Abfälle in der Natur, insbesondere Plastik und Dosen, zu schweren Schäden und zum Tod von Tieren führen.
+  quote: Während Nägel und Glas zahlreiche Schäden verursachen, sind die scharfen, von Maschinen zerkleinerten Dosen sogar häufig tödlich.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen Bürgerinnen und Bürger durch Bildung und Informationskampagnen über die Schäden an Tieren und die schwerwiegenden Folgen von Littering aufgeklärt werden.
+  quote: Daher ist es dringend notwendig, über diese in der freien Natur entsorgten Abfälle zu sprechen und vor allem die Bürgerinnen und Bürger über die Schäden zu informieren, die den Tieren durch diese verantwortungslosen Handlungen zugefügt werden können.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf einen bestehenden Auftrag aus einer anderen Motion zur Anpassung der Gesetzgebung für wirkungsvolle Fördermassnahmen gegen Littering.
+  quote: Das Parlament hat dem Bundesrat bereits mit der Überweisung der Motion 19.4100 "Wirksame Massnahmen gegen Littering" von Nationalrat Bourgeois den Auftrag erteilt, die Gesetzgebung anzupassen, um wirkungsvolle Fördermassnahmen gegen das Littering zu ergreifen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 238231dcc263
+    kindHashes:
+      teaser: 70558918e213
+      summary: 24b28acf7600
+      summaryEasy: d999b2b2de15
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 12809
+      outputTokens: 2547
+      seconds: 16.7
+      calls: 6
+      chf: 0.015326
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«peuvent blesser ou tuer»: Der deutsche Satz sagt nur, dass Tiere schwer verletzt oder getötet werden können. Die Übersetzung fügt die Möglichkeit hinzu, dass sie ''blesser'' (verletzt) werden können, was weniger stark ist als ''schwer verletzen''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«frantumate»: Der deutsche Satz sagt ''zerkleinerte Dosen'', die Übersetzung sagt ''lattine frantumate'' (zertrümmerte/zerbrochene Dosen). ''Zerkleinert'' impliziert bewusstes Zerkleinern, ''frantumate'' impliziert zerbrochen. Zudem fehlt in der Übersetzung die Nuance der bewussten Zerkleinerung.'
+      kind: negation
+    dismissed:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«ferire»: Der deutsche Satz sagt ''schwer verletzen oder töten'', die Übersetzung sagt ''ferire o uccidere'' (verletzen oder töten). ''Ferire'' ohne ''gravemente'' ist schwächer als ''schwer verletzen'' und fügt keine neue Tatsache hinzu, aber der deutsche Satz hat ''schwer'' explizit. Warte – ''possono ferire'' entspricht ''können verletzen'', aber ''schwer'' fehlt. Das ist eine Abschwächung, keine neue Tatsache. Korrektur: Kein Befund, da keine neue Tatsache behauptet wird. Tatsächlich: ''ferire'' deckt ''verletzen'' ab, ''schwer'' fehlt als Einschränkung. Das ist ''omission''/''subject''. Aber die Frage ist nur nach neuen Tatsachen oder geänderten Tatsachen. Die fehlende Einschränkung ''schwer'' macht die Übersetzung nicht falsch im Sinne einer neuen Tatsache. Verdict ok.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Verdict ok»'
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5201/20261211T151354Z
+  downloadedAt: '2026-12-11T15:14:28+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6911a679f3026f81
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20213077
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17760
+    outputTokens: 1477
+    seconds: 28.9
+    calls: 8
+    chf: 0.004143
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Plastik und Dosen»: Der Satz behauptet, die Begründung nenne Plastik und Dosen als Ursache für Schäden und Tod von Tieren. Das Zitat nennt Nägel, Glas und zerkleinerte Dosen, aber nicht Plastik.'
+    previous:
+      de.summary.2: Laut Begründung führen Abfälle in der Natur, insbesondere Plastik und Dosen, zu schweren Schäden und zum Tod von Tieren.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

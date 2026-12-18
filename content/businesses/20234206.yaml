@@ -1,0 +1,253 @@
+# KI-Texte zu Geschäft 23.4206, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234206
+number: '23.4206'
+title:
+  de: Forschung in Bankkundenarchiven ermöglichen
+  fr: Permettre la recherche dans les archives des banques
+  it: Rendere possibile la ricerca negli archivi dei clienti delle banche
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Forschende für wissenschaftliche Zwecke Zugang zu Bankkundenarchiven erhalten.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung des Bankengesetzes, um Forschenden den Zugang zu Bankkundenarchiven gegebenenfalls unter Auflagen und einer Schutzfrist zu ermöglichen.
+      facts: [f1, f3]
+    - text: Laut Begründung ist die historische Forschung zum Schweizer Bankenplatz derzeit weitgehend blockiert.
+      facts: [f2]
+    - text: Der Bundesrat sieht es grundsätzlich als Sache der Unternehmen an, über den Zugang zu internen Archiven zu entscheiden, und beantragt die Ablehnung der Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Bankengesetzes.
+      facts: [f1]
+    - text: Forschende sollen Zugang zu Bankkundenarchiven bekommen.
+      facts: [f1]
+    - text: Laut Begründung soll dies eventuell nur unter Auflagen und nach einer Schutzfrist geschehen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que des chercheurs aient accès aux archives des clients des banques à des fins scientifiques.
+      facts: [f1]
+    summary:
+    - text: La motion demande une adaptation de la loi sur les banques pour permettre aux chercheurs l'accès aux archives des clients des banques, éventuellement sous conditions et avec un délai de protection, selon le développement.
+      facts: [f1, f3]
+    - text: Selon le développement, la recherche historique sur la place bancaire suisse est actuellement largement bloquée.
+      facts: [f2]
+    - text: Le Conseil fédéral considère qu'il appartient en principe aux entreprises de décider de l'accès aux archives internes et propose le rejet de la motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une motion veut modifier la loi sur les banques.
+      facts: [f1]
+    - text: Des chercheurs doivent avoir accès aux archives des clients des banques.
+      facts: [f1]
+    - text: Selon le développement, cela se ferait éventuellement sous conditions et après un délai de protection.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che i ricercatori abbiano accesso agli archivi dei clienti delle banche per scopi scientifici.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un adeguamento della legge sulle banche per consentire ai ricercatori l'accesso agli archivi dei clienti delle banche, eventualmente con limitazioni e un termine di protezione.
+      facts: [f1, f3]
+    - text: Secondo la motivazione, la ricerca storica sulla piazza bancaria svizzera è attualmente in gran parte bloccata.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che spetti in linea di principio alle imprese decidere sull'accesso agli archivi interni e propone di respingere la mozione.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la legge sulle banche.
+      facts: [f1]
+    - text: I ricercatori dovrebbero avere accesso agli archivi dei clienti delle banche.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò dovrebbe avvenire eventualmente solo con limitazioni e dopo un termine di protezione.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Bankengesetzes, um Forschenden für wissenschaftliche Zwecke den Zugang zu Bankkundenarchiven zu ermöglichen.
+  quote: Zu diesem Zweck ist das Bankengesetz (BankG) dahingehend anzupassen, dass in Art. 47, BankG die Möglichkeit für Banken geschaffen wird, Forschenden für wissenschaftliche Zwecke Zugang zu ihren Bankkundenarchiven zu gewähren.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die historische Forschung zum Schweizer Bankenplatz derzeit weitgehend blockiert ist.
+  quote: Insbesondere die historische Forschung zum Schweizer Bankenplatz ist daher weitgehend blockiert, was in Anbetracht von dessen gesamtwirtschaftlichen, politischen und gesellschaftlichen Bedeutung für die Geschichte unseres Landes nicht hinnehmbar ist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die beabsichtigte Gesetzesänderung sieht vor, den Zugang zu den Archiven gegebenenfalls unter Auflagen und einer Schutzfrist zu gestatten.
+  quote: Mit der beabsichtigten Gesetzesänderung soll es hiesigen Banken ermöglicht werden, gegebenenfalls unter Auflagen und einer angemessenen Schutzfrist, Forschenden für wissenschaftliche Zwecke Zugang zu ihren Archiven zu gestatten.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist es grundsätzlich Sache der privatwirtschaftlichen Unternehmen zu entscheiden, ob sie Dritten Zugang zu firmeninternen Archiven gewähren.
+  quote: Im Gegensatz zu behördlichen Archiven, wo sich auf Grundlage entsprechender (Archivierungs-)Gesetze gegebenenfalls ein öffentlich-rechtlicher Anspruch auf Einsichtnahme in ein behördliches Archiv begründet, ist es Sache des jeweiligen Unternehmens zu entscheiden, ob und in welcher Form der Zugang an Dritte zu firmenintern geführten Archiven gewährt wird.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht die Notwendigkeit, zuerst zu prüfen, ob Art. 47 BankG die Forschung tatsächlich behindert und wie die Privatsphäre der Bankkunden zu schützen ist.
+  quote: Vor diesem Hintergrund wäre nach Ansicht des Bundesrats im spezifischen Fall der Banken in einem ersten Schritt vertieft zu prüfen, ob Art. 47 des Bankengesetzes (BankG) die Forschung tatsächlich verunmöglicht oder massgeblich behindert und ob insofern regulatorischer Handlungsbedarf besteht.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.7, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 8c85dc476c86
+    kindHashes:
+      teaser: 9ccc1c5304e7
+      summary: a371ec415567
+      summaryEasy: bdb124d929e2
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6342
+      outputTokens: 1075
+      seconds: 5.2
+      calls: 3
+      chf: 0.00703
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz hat keine Quellenangabe («Laut Begründung»), die Übersetzung fügt hinzu.'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5201/20261211T151354Z
+  downloadedAt: '2026-12-11T15:14:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d07b480776224b46
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234206
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11253
+    outputTokens: 1520
+    seconds: 22.8
+    calls: 5
+    chf: 0.002859
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

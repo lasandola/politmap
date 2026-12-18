@@ -1,0 +1,278 @@
+# KI-Texte zu Geschäft 23.4309, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234309
+number: '23.4309'
+title:
+  de: Einführung einer finanziellen Unterstützung für Reparaturen (Reparaturbonus) prüfen
+  fr: Étudier l'introduction d'un soutien financier en cas de réparation (bonus réparation)
+  it: Studio sull'introduzione di un sostegno finanziario in caso di riparazione (bonus di riparazione)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über Instrumente zur Unterstützung von Reparaturen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über Instrumente zur Unterstützung von Reparaturen nach dem Vorbild eines Reparaturbonus aus dem Ausland.
+      facts: [f1]
+    - text: Der Bericht soll die Funktionsweise, Finanzierung, Vor- und Nachteile sowie die Umsetzungskosten in der Schweiz analysieren und prüfen, ob die lokale Reparaturbranche gefördert wird.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Unterstützung von Reparaturen.
+      facts: [f1]
+    - text: Vorbild dafür sind Modelle aus dem Ausland.
+      facts: [f1]
+    - text: Der Bericht soll die Kosten und die Funktionsweise in der Schweiz prüfen.
+      facts: [f2]
+    - text: Es soll geprüft werden, ob dies die lokale Reparaturbranche fördert.
+      facts: [f3]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur les outils de soutien à la réparation.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les outils de soutien à la réparation, sur le modèle d'un « bonus réparation » existant à l'étranger.
+      facts: [f1]
+    - text: Le rapport doit analyser le fonctionnement, le financement, les avantages et inconvénients ainsi que les coûts de mise en œuvre en Suisse, et examiner si la filière locale de la réparation est favorisée.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit du soutien aux réparations.
+      facts: [f1]
+    - text: Le rapport doit examiner les coûts et le fonctionnement en Suisse.
+      facts: [f2]
+    - text: Il doit vérifier si cela aide la réparation locale.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sugli strumenti di sostegno alla riparazione.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sugli strumenti di sostegno alla riparazione, prendendo come esempio i bonus di riparazione all'estero.
+      facts: [f1]
+    - text: Il rapporto dovrebbe analizzare il funzionamento, il finanziamento, i pro e i contro, nonché i costi di attuazione in Svizzera e verificare se venga favorita l'economia locale della riparazione.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale un rapporto sul sostegno alle riparazioni.
+      facts: [f1]
+    - text: L'esempio viene da modelli all'estero.
+      facts: [f1]
+    - text: Il rapporto deve analizzare i costi e il funzionamento in Svizzera.
+      facts: [f2]
+    - text: Deve essere verificato se ciò favorisce l'economia locale della riparazione.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht über Instrumente zur Unterstützung von Reparaturen nach dem Vorbild eines Reparaturbonus aus dem Ausland vorlegen.
+  quote: Der Bundesrat wird beauftragt, einen Bericht über die verschiedenen Instrumente für die Unterstützung von Reparaturen im Stil eines «Reparaturbonus», wie es ihn im Ausland gibt, vorzulegen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll die Funktionsweise, Finanzierung, Vor- und Nachteile sowie die Umsetzungskosten in der Schweiz analysieren.
+  quote: 'Der Bericht soll insbesondere: 1. die Funktionsweise, die Finanzierung sowie die Vor- und Nachteile der einzelnen Modelle analysieren; 2. die Kosten einer Umsetzung in der Schweiz abschätzen;'
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob ein solches Instrument die lokale Reparaturbranche fördert und hohen Arbeitskosten entgegenwirkt.
+  quote: analysieren, ob die Einführung eines solchen Instruments sinnvoll ist, um den hohen Preisen für Arbeitskräfte entgegenzuwirken und die Entwicklung der lokalen Reparaturbranche zu fördern.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass in Österreich 50 Prozent der Reparaturkosten bis zu einer Obergrenze von 200 Euro finanziert werden.
+  quote: In Österreich werden mit dem im April 2022 eingeführten Bonus 50 Prozent der Reparaturkosten, mit einer Obergrenze von 200 Euro, finanziert.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es bereits gesetzliche Anforderungen, dass für sechs Gerätekategorien Reparaturanleitungen und Ersatzteile bereitgestellt werden müssen.
+  quote: Für sechs Gerätekategorien wie zum Beispiel Waschmaschinen und Kühlschränke müssen über mehrere Jahre Reparaturanleitungen und bestimmte Ersatzteile zur Verfügung gestellt werden (Energieeffizienzverordnung; SR 730.02).
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 06f2ba4a35bf
+    kindHashes:
+      teaser: f3db84014df3
+      summary: f73d3af5ef19
+      summaryEasy: 21151b63db88
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6444
+      outputTokens: 1601
+      seconds: 8.1
+      calls: 3
+      chf: 0.008669
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«un rapport au Conseil fédéral»: Der deutsche Satz enthält «über die Unterstützung von Reparaturen», was in der Übersetzung fehlt.'
+      kind: omission
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Il s''agit du soutien aux réparations»: Der deutsche Satz sagt, Vorbild seien Modelle aus dem Ausland, nicht dass es um Reparaturunterstützung geht.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«prendendo come esempio i bonus di riparazione all''estero»: Der deutsche Satz sagt ''nach dem Vorbild eines Reparaturbonus'', nicht mehrere Bonusmodelle. Die Übersetzung macht daraus den Plural ''i bonus''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«venga favorita»: Der deutsche Satz sagt ''ob die lokale Reparaturbranche gefördert wird'' (Indikativ, tatsächliche Prüfung). Die Übersetzung verwendet den Konjunktiv ''venga favorita'', was eine hypothetische oder noch zu erreichende Förderung andeutet, nicht die Prüfung der tatsächlichen Förderung.'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«analizzare»: Der deutsche Satz sagt ''prüfen'', die Übersetzung sagt ''analizzare''. Im Kontext von it.summary.2 ist ''analysieren'' für den Bericht vorgesehen, hier aber soll der Bericht nur ''prüfen'' (überprüfen/verifizieren). Die Übersetzung verschärft die Anforderung zu ''analysieren''.'
+      kind: actor
+source:
+  snapshot: parl_ws/sr/session_5201/20261211T151354Z
+  downloadedAt: '2026-12-11T15:14:47+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:8013c3256a1b1491
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234309
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11714
+    outputTokens: 1442
+    seconds: 19.2
+    calls: 5
+    chf: 0.00292
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 3
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [it.summaryEasy.3]
+      changedSentences: 1

@@ -1,0 +1,397 @@
+# KI-Texte zu Geschäft 23.4302, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234302
+number: '23.4302'
+title:
+  de: Für einen offiziellen Bericht über den Missbrauch in der katholischen Kirche
+  fr: Pour un rapport officiel sur les abus dans l'Eglise catholique
+  it: Per un rapporto ufficiale sugli abusi nella Chiesa cattolica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt einen offiziellen Bericht über Gewalttaten und sexuelle Missbräuche an Kindern in der katholischen Kirche.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat einen Bericht über Gewalttaten und sexuelle Missbräuche an Kindern in Einrichtungen der katholischen Kirche in der Schweiz vorlegt.
+      facts: [f1]
+    - text: Der Bericht soll auf unabhängigen Grundlagen basieren, mögliche Versäumnisse von Bund und Kantonen untersuchen und Empfehlungen zur Prävention enthalten.
+      facts: [f2, f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da die Kantone für das Verhältnis zwischen Kirche und Staat zuständig seien.
+      facts: [f7, f5]
+    summaryEasy:
+    - text: Eine Motion verlangt einen Bericht über Gewalt und sexuelle Missbräuche an Kindern.
+      facts: [f1]
+    - text: Diese Taten passierten in Einrichtungen der katholischen Kirche in der Schweiz.
+      facts: [f1]
+    - text: Der Bericht soll unabhängig sein.
+      facts: [f2]
+    - text: Er soll auch Fehler vom Bund und den Kantonen untersuchen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande un rapport officiel sur les violences et les abus sexuels sur les enfants dans l'Église catholique.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral présente un rapport sur les violences et les abus sexuels sur les enfants au sein des institutions de l'église catholique en Suisse.
+      facts: [f1]
+    - text: Le rapport doit se baser sur des fondements indépendants, examiner d'éventuelles lacunes de la Confédération et des cantons et contenir des recommandations pour la prévention.
+      facts: [f2, f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion, car les cantons seraient compétents pour les rapports entre l'Église et l'État.
+      facts: [f7, f5]
+    summaryEasy:
+    - text: Une motion demande un rapport sur la violence et les abus sexuels sur les enfants.
+      facts: [f1]
+    - text: Ces actes ont eu lieu dans des institutions de l'église catholique en Suisse.
+      facts: [f1]
+    - text: Le rapport doit être indépendant.
+      facts: [f2]
+    - text: Il doit aussi examiner les erreurs de la Confédération et des cantons.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede un rapporto ufficiale sugli abusi e le violenze sessuali sui minori nella Chiesa cattolica.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale presenti un rapporto sulle violenze e gli abusi sessuali sui minori nelle istituzioni della Chiesa cattolica in Svizzera.
+      facts: [f1]
+    - text: Il rapporto deve basarsi su basi indipendenti, esaminare possibili inadempienze della Confederazione e dei Cantoni e contenere raccomandazioni per la prevenzione.
+      facts: [f2, f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché i Cantoni sarebbero competenti per i rapporti tra Chiesa e Stato.
+      facts: [f7, f5]
+    summaryEasy:
+    - text: Una mozione chiede un rapporto su violenze e abusi sessuali su minori.
+      facts: [f1]
+    - text: Questi fatti sono avvenuti in istituzioni della Chiesa cattolica in Svizzera.
+      facts: [f1]
+    - text: Il rapporto deve essere indipendente.
+      facts: [f2]
+    - text: Deve esaminare anche gli errori della Confederazione e dei Cantoni.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, einen ausführlichen Bericht über Gewalttaten und sexuelle Missbräuche an Kindern in Einrichtungen der katholischen Kirche in der Schweiz vorzulegen.
+  quote: Der Bundesrat wird beauftragt, einen ausführlichen Bericht über die Gewalttaten und sexuellen Missbräuche vorzulegen, die in den Einrichtungen der katholischen Kirche in der Schweiz an Kindern begangen wurden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll auf unabhängigen Grundlagen wie einer offiziellen Kommission, einem nationalen Forschungsprogramm oder wissenschaftlicher Forschung basieren.
+  quote: Der Bericht soll sich auf Ergebnisse einer offiziellen Kommission, eines nationalen Forschungsprogramms (NFP) oder einer wissenschaftlichen Forschung stützen, die unabhängig von der katholischen Kirche im Auftrag des Bundes durchgeführt wird.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Neben der Verantwortung der Kirche soll der Bericht auch mögliche Versäumnisse des Bundes und der Kantone beim Schutz der Kinder und der strafrechtlichen Verfolgung untersuchen.
+  quote: Der Bericht soll nicht nur die Verantwortung der katholischen Kirche und ihrer Mitglieder für die Taten oder deren Verschleierung vor der zivilen Strafjustiz darlegen, sondern auch die allfällige Verantwortung der Kantone und des Bundes, nicht die angemessenen Massnahmen zum Schutz der Kinder getroffen und die Verantwortlichen vor Gericht gebracht zu haben.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll Empfehlungen zur Beendigung der Missbräuche, zur besseren Prävention und zur Unterstützung der zivilen Strafjustiz enthalten.
+  quote: Der Bericht soll Empfehlungen enthalten, insbesondere wie den sexuellen Missbräuchen in der katholischen Kirche sofort ein Ende gesetzt werden kann, wie sexuelle Übergriffe auf Kinder besser verhindert werden können und die Arbeit der zivilen Strafjustiz erleichtert werden kann.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die Kantone gemäss Bundesverfassung für die Regelung des Verhältnisses zwischen Kirche und Staat zuständig.
+  quote: Aufgrund der verfassungsrechtlichen Kompetenzordnung gemäss Artikel 72 der Bundesverfassung (BV; SR 101) sind die Kantone für die Regelung des Verhältnisses zwischen Kirche und Staat zuständig.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, in diesem Bereich weder eine Kompetenz noch eine Verantwortung zu tragen, was auch die Aufarbeitung der Fälle betrifft.
+  quote: Der Bund hat in diesem Bereich weder eine Kompetenz noch trägt er eine Verantwortung; dies gilt sowohl für die in der Studie dargelegten Fälle als auch für deren Aufarbeitung.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: person_name
+    level: fail
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: Satz nennt ein Ratsmitglied
+  - check: person_name
+    level: fail
+    lang: it
+    text: summary
+    sentence: 1
+    detail: Satz nennt ein Ratsmitglied
+  - check: person_name
+    level: fail
+    lang: it
+    text: summary
+    sentence: 3
+    detail: Satz nennt ein Ratsmitglied
+  - check: person_name
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: Satz nennt ein Ratsmitglied
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: f5e19eb0e6a2
+    kindHashes:
+      teaser: c4e231b2a144
+      summary: 88bb9a8be5c2
+      summaryEasy: 3638bd8518fe
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 15389
+      outputTokens: 2815
+      seconds: 25.8
+      calls: 7
+      chf: 0.017678
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«pour la prévention»: Der deutsche Satz sagt «Empfehlungen zur Prävention», nicht «für die Prävention». Die Übersetzung mit «pour» suggeriert, die Empfehlungen seien ausschliesslich für die Prävention bestimmt, während «zur Prävention» bedeutet, die Empfehlungen betreffen die Prävention als Thema.'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5201/20261211T151354Z
+  downloadedAt: '2026-12-11T15:14:47+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:17ef2d396d7a81ff
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234302
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20250100
+    kind: Amt
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24623
+    outputTokens: 3165
+    seconds: 41.5
+    calls: 9
+    chf: 0.006191
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: person_name
+        level: fail
+        lang: it
+        text: teaser
+        sentence: 1
+        detail: Satz nennt ein Ratsmitglied
+      - check: person_name
+        level: fail
+        lang: it
+        text: summary
+        sentence: 1
+        detail: Satz nennt ein Ratsmitglied
+      - check: person_name
+        level: fail
+        lang: it
+        text: summary
+        sentence: 3
+        detail: Satz nennt ein Ratsmitglied
+      - check: person_name
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 2
+        detail: Satz nennt ein Ratsmitglied
+      sentences: [it.teaser.1, it.summary.1, it.summary.3, it.summaryEasy.2]
+      changedSentences: 3
+  rewrite:
+    date: '2026-12-18'
+    kinds: [teaser, summary, summaryEasy]
+    before:
+    - check: person_name
+      lang: it
+      text: teaser
+      sentence: 1
+    - check: person_name
+      lang: it
+      text: summary
+      sentence: 1
+    - check: person_name
+      lang: it
+      text: summary
+      sentence: 3
+    - check: person_name
+      lang: it
+      text: summaryEasy
+      sentence: 2
+    previous:
+      teaser: ['']
+      summary:
+      - ''
+      - Der Bericht soll auf unabhängigen Grundlagen basieren, mögliche Versäumnisse von Bund und Kantonen untersuchen und Empfehlungen zur Prävention enthalten.
+      - ''
+      summaryEasy:
+      - Eine Motion verlangt einen Bericht über Gewalt und sexuelle Missbräuche an Kindern.
+      - ''
+      - Der Bericht soll unabhängig sein.
+      - Er soll auch Fehler vom Bund und den Kantonen untersuchen.
+      - Der Bundesrat will die Motion ablehnen.
+    translationCorrection:
+      before:
+      - check: person_name
+        level: fail
+        lang: it
+        text: teaser
+        sentence: 1
+        detail: Satz nennt ein Ratsmitglied
+      - check: person_name
+        level: fail
+        lang: it
+        text: summary
+        sentence: 1
+        detail: Satz nennt ein Ratsmitglied
+      - check: person_name
+        level: fail
+        lang: it
+        text: summary
+        sentence: 3
+        detail: Satz nennt ein Ratsmitglied
+      - check: person_name
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 2
+        detail: Satz nennt ein Ratsmitglied
+      - check: person_name
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 5
+        detail: Satz nennt ein Ratsmitglied
+      sentences: [it.teaser.1, it.summary.1, it.summary.3, it.summaryEasy.2, it.summaryEasy.5]
+      changedSentences: 2
+    accepted: false
+    released: []
+    usage:
+      writer:
+        inputTokens: 11626
+        outputTokens: 1373
+        seconds: 19.5
+        calls: 4
+        chf: 0.002874
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 8667
+        outputTokens: 1507
+        seconds: 16.0
+        calls: 4
+        chf: 0.009721
+        structuredOutput: json_schema

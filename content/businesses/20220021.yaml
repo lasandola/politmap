@@ -1,0 +1,332 @@
+# KI-Texte zu Geschäft 22.021, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220021
+number: '22.021'
+title:
+  de: Einführung eines vereinfachten Verfahrens zur Vernichtung von Kleinsendungen. Bundesgesetz
+  fr: Introduction d’une procédure simplifiée de destruction de petits envois dans le droit de la propriété intellectuelle. Loi fédérale
+  it: Introduce una procedura semplificata per la distruzione di piccole spedizioni nel diritto della proprietà intellettuale. Legge federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will gefälschte Produkte in Kleinsendungen durch ein neues Verfahren einfacher vernichten können.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will gefälschte Produkte in Kleinsendungen durch ein neues Verfahren einfacher vernichten können.
+      facts: [f1]
+    - text: Laut Bundesrat ist das aktuelle Verfahren für das Bundesamt für Zoll und Grenzsicherheit (BAZG) sehr aufwändig, da Rechteinhaber und Besteller informiert werden müssen.
+      facts: [f2]
+    - text: Rechteinhaber können künftig zwischen dem ordentlichen und einem vereinfachten Verfahren wählen, bei dem die Ware vernichtet wird, sofern die bestellende Person einverstanden ist.
+      facts: [f3, f4]
+    - text: Die Vorlage sieht vor, dass das Eidgenössische Institut für Geistiges Eigentum (IGE) für beide Verfahren zuständig ist.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will gefälschte Produkte in kleinen Paketen einfacher vernichten.
+      facts: [f1]
+    - text: Das aktuelle Verfahren ist für das Bundesamt für Zoll und Grenzsicherheit sehr aufwändig.
+      facts: [f2]
+    - text: Es soll ein neues, vereinfachtes Verfahren geben.
+      facts: [f3]
+    - text: Dabei wird die Ware vernichtet, wenn die bestellende Person einverstanden ist.
+      facts: [f4]
+    - text: Das Eidgenössische Institut für Geistiges Eigentum wird für die Verfahren zuständig sein.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut pouvoir détruire plus simplement les produits contrefaits dans les petits envois grâce à une nouvelle procédure.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut pouvoir détruire plus simplement les produits contrefaits dans les petits envois grâce à une nouvelle procédure.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, la procédure actuelle est très lourde pour l'Office fédéral de la douane et de la sécurité des frontières (OFDF), car les titulaires de droits et les commanditaires doivent être informés.
+      facts: [f2]
+    - text: Les titulaires de droits pourront à l'avenir choisir entre la procédure ordinaire et une procédure simplifiée, dans laquelle la marchandise est détruite si la personne ayant commandé est d'accord.
+      facts: [f3, f4]
+    - text: Le projet prévoit que l'Institut Fédéral de la Propriété Intellectuelle (IPI) soit compétent pour les deux procédures.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut détruire plus simplement les produits contrefaits dans les petits colis.
+      facts: [f1]
+    - text: La procédure actuelle est très lourde pour l'Office fédéral de la douane et de la sécurité des frontières.
+      facts: [f2]
+    - text: Il doit y avoir une nouvelle procédure simplifiée.
+      facts: [f3]
+    - text: La marchandise est détruite si la personne qui a commandé est d'accord.
+      facts: [f4]
+    - text: L'Institut Fédéral de la Propriété Intellectuelle sera compétent pour les procédures.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole poter distruggere più facilmente i prodotti contraffatti in piccole spedizioni tramite una nuova procedura.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole poter distruggere più facilmente i prodotti contraffatti in piccole spedizioni tramite una nuova procedura.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, l'attuale procedura è molto onerosa per l'Ufficio federale della dogana e della sicurezza dei confini (UDSC), poiché devono essere informati sia i titolari dei diritti sia i richiedenti.
+      facts: [f2]
+    - text: In futuro i titolari dei diritti potranno scegliere tra la procedura ordinaria e una procedura semplificata, con la quale la merce viene distrutta se la persona che l'ha ordinata è d'accordo.
+      facts: [f3, f4]
+    - text: Il progetto prevede che l'Istituto Federale della Proprietà Intellettuale (IPI) sia responsabile di entrambe le procedure.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole distruggere più facilmente i prodotti contraffatti in piccoli pacchi.
+      facts: [f1]
+    - text: L'attuale procedura è molto onerosa per l'Ufficio federale della dogana e della sicurezza dei confini.
+      facts: [f2]
+    - text: Deve esserci una nuova procedura semplificata.
+      facts: [f3]
+    - text: In questo caso la merce viene distrutta se chi l'ha ordinata è d'accordo.
+      facts: [f4]
+    - text: L'Istituto Federale della Proprietà Intellettuale sarà responsabile delle procedure.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das Ziel ist es, gefälschte Produkte in Kleinsendungen durch ein neues Verfahren einfacher vernichten zu können.
+  quote: Fake-Produkte, die in Kleinsendungen in die Schweiz gelangen, sollen dank eines neuen Verfahrens einfacher vernichtet werden können.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ist das aktuelle Verfahren für das Bundesamt für Zoll und Grenzsicherheit sehr aufwändig, da Rechteinhaber und Besteller informiert werden müssen.
+  quote: Das heutige Verfahren zur Vernichtung der Ware ist für das Bundesamt für Zoll und Grenzsicherheit (BAZG) sehr aufwändig, weil sowohl die Rechteinhaber als auch die Bestellerinnen und Besteller informiert werden müssen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Rechteinhaber können künftig wählen, ob die Vernichtung nach dem ordentlichen oder dem vereinfachten Verfahren erfolgen soll.
+  quote: 'Bei Kleinsendungen sollen die Rechteinhaber daher künftig zwei Möglichkeiten haben: Sie können die Vernichtung nach dem bisherigen ordentlichen Verfahren beantragen oder aber mit dem Zollhilfeantrag gleichzeitig den Antrag stellen, dass das neue vereinfachte Verfahren angewandt wird.'
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Im vereinfachten Verfahren wird die Fälschung vernichtet, sofern die bestellende Person mit dem Aufgriff an der Grenze einverstanden ist.
+  quote: Im vereinfachten Verfahren wird zunächst nur jene Person über den Aufgriff an der Grenze informiert, die die Ware bestellt hat. Ist diese einverstanden, wird die Fälschung vernichtet.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht vor, dass das Eidgenössische Institut für Geistiges Eigentum für das vereinfachte und das ordentliche Verfahren zuständig ist.
+  quote: Die Vorlage sieht vor, dass für das vereinfachte und auch für das ordentliche Verfahren neu das Eidgenössische Institut für Geistiges Eigentum (IGE) zuständig ist.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 666 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 18 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 668 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 69ecaa5365e8
+    kindHashes:
+      teaser: 03a3be2bae5f
+      summary: 3e4cadb32d85
+      summaryEasy: d6d1e3e9177e
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 7557
+      outputTokens: 1578
+      seconds: 10.2
+      calls: 3
+      chf: 0.009268
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«La procédure actuelle»: Der deutsche Satz sagt ''Laut Bundesrat'', die Übersetzung lässt diese Zuschreibung weg.'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«L''attuale procedura è molto onerosa»: Der deutsche Satz sagt nicht, dass das Verfahren sehr aufwändig ist, sondern nur, dass es für das BAZG sehr aufwändig ist. Das fehlende «laut Bundesrat» ist nach den Regeln kein Befund, aber die Übersetzung stellt die Behauptung als allgemeine Tatsache dar, nicht als Meinung des Bundesrats.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:14:58+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:8917f6951dd3dac9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220021
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: DIVERSES_BUND
+    business: 20220025
+    de:
+      name: Diverses
+    fr:
+      name: Divers
+    it:
+      name: Varia
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121058'
+    business: 20250064
+    kind: Amt
+    de:
+      name: Eidgenössisches Institut für Geistiges Eigentum
+      abbreviation: IGE
+    fr:
+      name: Institut Fédéral de la Propriété Intellectuelle
+      abbreviation: IPI
+    it:
+      name: Istituto Federale della Proprietà Intellettuale
+      abbreviation: IPI
+  - field: config/glossary.yaml
+    key: bazg
+    version: 0.2.0
+    kind: Amt
+    de:
+      name: Bundesamt für Zoll und Grenzsicherheit
+      abbreviation: BAZG
+    fr:
+      name: Office fédéral de la douane et de la sécurité des frontières
+      abbreviation: OFDF
+    it:
+      name: Ufficio federale della dogana e della sicurezza dei confini
+      abbreviation: UDSC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9174
+    outputTokens: 1664
+    seconds: 19.0
+    calls: 4
+    chf: 0.0025
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

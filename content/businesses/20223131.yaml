@@ -1,0 +1,324 @@
+# KI-Texte zu Geschäft 22.3131, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223131
+number: '22.3131'
+title:
+  de: Das Potenzial von Speichertechnologien nutzen
+  fr: Exploiter le potentiel des technologies de stockage
+  it: Sfruttare il potenziale delle tecnologie di stoccaggio
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über Massnahmen zur Förderung dezentraler Speichertechnologien für elektrische Energie.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat die Prüfung von Massnahmen wie Anschubfinanzierungen oder Einmalvergütungen, um die Verbreitung dezentraler Speichertechnologien für elektrische Energie zu beschleunigen.
+      facts: [f1]
+    - text: Dazu zählen laut Begründung beispielsweise Batteriespeicher bei Photovoltaik-Anlagen, Quartierspeicher sowie bidirektionale Stromstecker bei Elektrofahrzeugen.
+      facts: [f3]
+    - text: Zudem soll geprüft werden, ob die Marktreife neuer Speichertechnologien durch öffentliche Fördergelder beschleunigt werden könnte.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates, da laut Bundesrat bereits genügend Investitionsanreize bestehen und keine zusätzlichen direkten Förderungen nötig sind.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Ein Postulat fordert den Bundesrat zu einer Prüfung.
+      facts: [f1]
+    - text: Es geht um Speicher für elektrische Energie.
+      facts: [f1]
+    - text: Laut Begründung sind das Batterien bei Solaranlagen oder Quartierspeicher.
+      facts: [f3]
+    - text: Der Bundesrat soll prüfen, ob Geld die Verbreitung beschleunigen kann.
+      facts: [f1, f2]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f5]
+    - text: Laut Bundesrat gibt es bereits genug Anreize für Investitionen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur des mesures pour promouvoir les technologies de stockage décentralisé d'énergie électrique.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner des mesures telles que des financements de démarrage ou des rétributions uniques afin d'accélérer la diffusion des technologies de stockage décentralisé d'énergie électrique.
+      facts: [f1]
+    - text: Celles-ci comprennent, selon le développement, par exemple les systèmes de stockage par batterie reliés aux installations photovoltaïques, les accumulateurs desservant tout un quartier ainsi que le chargement bidirectionnel des véhicules électriques.
+      facts: [f3]
+    - text: En outre, il s'agit d'examiner si la commercialisation de nouvelles technologies de stockage pourrait être accélérée grâce à des subventions publiques.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet du postulat car, selon le Conseil fédéral, il existe déjà suffisamment d'incitations à investir et aucune aide directe supplémentaire n'est nécessaire.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Un postulat demande un examen au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de stockages pour l'énergie électrique.
+      facts: [f1]
+    - text: Selon le développement, ce sont des batteries pour installations solaires ou des accumulateurs de quartier.
+      facts: [f3]
+    - text: Le Conseil fédéral doit examiner si l'argent peut accélérer la diffusion.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    - text: Selon le Conseil fédéral, il y a déjà assez d'incitations pour investir.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto su misure per promuovere tecnologie di stoccaggio decentrato di energia elettrica.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare misure come finanziamenti iniziali o rimunerazioni uniche per accelerare la diffusione di tecnologie per lo stoccaggio decentrato di energia elettrica.
+      facts: [f1]
+    - text: Secondo la motivazione, queste includono ad esempio accumulatori a batteria presso gli impianti fotovoltaici, accumulatori di quartiere e prese di corrente bidirezionali per veicoli elettrici.
+      facts: [f3]
+    - text: Inoltre deve essere esaminato se l'ingresso sul mercato di nuove tecnologie di stoccaggio potrebbe essere accelerato grazie a contributi pubblici.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il postulato poiché, secondo il Consiglio federale, esistono già sufficienti incentivi agli investimenti e non sono necessarie ulteriori promozioni dirette.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale un esame.
+      facts: [f1]
+    - text: Riguarda lo stoccaggio di energia elettrica.
+      facts: [f1]
+    - text: Secondo la motivazione, si tratta di batterie per impianti solari o accumulatori di quartiere.
+      facts: [f3]
+    - text: Il Consiglio federale deve esaminare se i soldi possono accelerare la diffusione.
+      facts: [f1, f2]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f5]
+    - text: Secondo il Consiglio federale esistono già abbastanza incentivi per gli investimenti.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, mit welchen Massnahmen wie Anschubfinanzierungen oder Einmalvergütungen die Verbreitung dezentraler Speichertechnologien für elektrische Energie beschleunigt werden kann.
+  quote: Der Bundesrat wird aufgefordert, Massnahmen (beispielsweise Anschubfinanzierung, Einmalvergütung etc.) zu prüfen, mit denen die Verbreitung von dezentralen Speichertechnologien für elektrische Energie möglichst rasch vorangetrieben werden kann.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob neue Speichertechnologien existieren, deren Marktreife durch öffentliche Fördergelder beschleunigt werden könnte.
+  quote: Zudem soll der Bundesrat prüfen, ob derzeit neben den bekannten Speichermöglichkeiten vielversprechende neue Technologien entwickelt oder erforscht werden, deren Marktreife mit öffentlichen Fördergeldern massgeblich beschleunigt werden könnte.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung nennt als Beispiele für dezentrale Speichertechnologien Batteriespeicher bei Photovoltaik-Anlagen, Quartierspeicher sowie bidirektionale Stromstecker bei Elektrofahrzeugen.
+  quote: Zu diesen dezentralen Speichertechnologien zählen beispielsweise heimische Batteriespeicher bei Photovoltaik-Anlagen, bidirektionale Stromstecker bei Elektrofahrzeugen oder Quartierspeicher.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind keine zusätzlichen direkten Förderungen nötig, da bereits genügend Investitionsanreize bestehen.
+  quote: Da über die oben erwähnten Mechanismen bereits genügend Investitionsanreize bestehen, sind derzeit keine direkten zusätzlichen Förderungen notwendig.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 137 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 671 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 145 Zeichen, Ziel 120
+  - check: too_long
+    level: warn
+    lang: fr
+    text: summary
+    detail: 815 Zeichen, höchstens 750 (Ziel 600)
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: nécessaire
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 51.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 747 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 41f722d684e5
+    kindHashes:
+      teaser: e862bb111f6a
+      summary: 0b008ff9500d
+      summaryEasy: 3686b027bc06
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 7508
+      outputTokens: 1613
+      seconds: 11.2
+      calls: 3
+      chf: 0.009344
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«le chargement bidirectionnel»: Der deutsche Satz sagt «bidirektionale Stromstecker», die Übersetzung sagt «bidirektionale Ladung».'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«la commercialisation de nouvelles technologies»: Der deutsche Satz sagt «Marktreife neuer Speichertechnologien», die Übersetzung sagt «Vermarktung neuer Speichertechnologien».'
+      kind: subject
+    dismissed:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«prese di corrente bidirezionali»: Der deutsche Satz sagt «bidirektionale Stromstecker», nicht «Stromsteckdosen» (prese di corrente). Die Übersetzung ändert die technische Bezeichnung leicht, aber dies ist keine Tatsachenänderung. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:02+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ceaa32c343cbc6a7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223131
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20003'
+    business: 20214500
+    de:
+      name: Die Mitte-Fraktion. Die Mitte. EVP.
+      abbreviation: Fraktion M-E
+    fr:
+      name: Le Groupe du Centre. Le Centre. PEV.
+      abbreviation: Groupe M-E
+    it:
+      name: Il Gruppo del Centro. Alleanza del Centro. PEV.
+      abbreviation: Gruppo M-E
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121006'
+    business: 20260052
+    kind: Amt
+    de:
+      name: Bundesamt für Energie
+      abbreviation: BFE
+    fr:
+      name: Office fédéral de l'énergie
+      abbreviation: OFEN
+    it:
+      name: Ufficio federale dell'energia
+      abbreviation: UFE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13035
+    outputTokens: 1732
+    seconds: 29.7
+    calls: 5
+    chf: 0.0033
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

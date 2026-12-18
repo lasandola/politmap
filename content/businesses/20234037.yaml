@@ -1,0 +1,304 @@
+# KI-Texte zu Geschäft 23.4037, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234037
+number: '23.4037'
+title:
+  de: Kantonale Staatsanwaltschaften entlasten
+  fr: Soulager les ministères publics cantonaux
+  it: Sgravare i ministeri pubblici cantonali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Überlastung der kantonalen Staatsanwaltschaften.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Überlastung der kantonalen Staatsanwaltschaften und mögliche Massnahmen auf Bundesebene.
+      facts: [f1]
+    - text: Laut Begründung stiegen die Pendenzen von 102’088 Fällen vor fünf Jahren auf 113’064 Fälle im Jahr 2022, wobei unter anderem Personalengpässe und das Bevölkerungswachstum als Gründe genannt werden.
+      facts: [f2, f3]
+    - text: Laut Bundesrat obliegt die Organisation und Ausstattung der Behörden den Kantonen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht über die Überlastung der kantonalen Staatsanwaltschaften.
+      facts: [f1]
+    - text: Laut Begründung stieg die Zahl der offenen Fälle von 102’088 auf 113’064 im Jahr 2022.
+      facts: [f2]
+    - text: Gründe sind laut Begründung unter anderem zu wenig Personal und das Bevölkerungswachstum.
+      facts: [f3]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur la surcharge des ministères publics cantonaux.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la surcharge des ministères publics cantonaux et les mesures possibles au niveau fédéral.
+      facts: [f1]
+    - text: Selon le développement, les dossiers en suspens sont passés de 102 088 cas il y a cinq ans à 113 064 cas en 2022, citant entre autres le manque de personnel et la croissance démographique comme raisons.
+      facts: [f2, f3]
+    - text: Selon le Conseil fédéral, l'organisation et la dotation des autorités incombent aux cantons.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur la surcharge des ministères publics cantonaux.
+      facts: [f1]
+    - text: Selon le développement, les cas ouverts sont passés de 102 088 à 113 064 en 2022.
+      facts: [f2]
+    - text: Les raisons sont, selon le développement, notamment le manque de personnel et la croissance démographique.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sul sovraccarico dei ministeri pubblici cantonali.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sul sovraccarico dei ministeri pubblici cantonali e sulle possibili misure a livello federale.
+      facts: [f1]
+    - text: Secondo la motivazione, i casi pendenti sono aumentati da 102 088 di cinque anni fa a 113 064 nel 2022, citando tra le altre cause la penuria di personale e la crescita della popolazione.
+      facts: [f2, f3]
+    - text: Secondo il Consiglio federale, l'organizzazione e la dotazione delle autorità spettano ai Cantoni.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sul sovraccarico dei ministeri pubblici cantonali.
+      facts: [f1]
+    - text: Secondo la motivazione, i casi aperti sono passati da 102 088 a 113 064 nel 2022.
+      facts: [f2]
+    - text: I motivi sono, secondo la motivazione, tra l'altro il poco personale e la crescita della popolazione.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht über die Überlastung der kantonalen Staatsanwaltschaften und mögliche Massnahmen auf Bundesebene vorlegen.
+  quote: Der Bundesrat wird beauftragt, dem Parlament einen Bericht zu erstatten, der aufzeigt, weshalb die kantonalen Staatsanwaltschaften zusehends überlastet sind und welche Massnahmen dagegen auf Bundesebene getroffen werden können.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Zahl der Pendenzen bei den kantonalen Staatsanwaltschaften von 102’088 Fällen vor fünf Jahren auf 113’064 Fälle im Jahr 2022 gestiegen ist.
+  quote: Die Zahl der Pendenzen belief sich im Jahr 2022 auf insgesamt 113’064 Fälle, fünf Jahre zuvor waren es noch 102’088.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung werden unter anderem Personalengpässe, die Strafprozessordnung und das Bevölkerungswachstum als mögliche Gründe für die hohe Pendenzenlast genannt.
+  quote: So werden Personalengpässe bei den kantonalen Staatsanwaltschaften und Polizeikorps genannt, die "neue" Strafprozessordnung, die ausgedehnten Anhörungsrechte, das Anfechten von Zwischenentscheiden wie etwa betreffend Siegelung, aber auch die Erweiterung des materiellen Strafrechts in den letzten Jahren, die Zunahme der Kriminalität und letztlich das Bevölkerungswachstum.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat obliegt die Organisation und Ausstattung der Behörden zur Bewältigung der Aufgaben den Kantonen.
+  quote: Allerdings obliegt es den Kantonen, ihre Behörden so zu organisieren und auszustatten, dass sie die anfallenden Aufgaben bewältigen können.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: ff3f7f100dcc
+    kindHashes:
+      teaser: 849f1e79819a
+      summary: 8d151a72492a
+      summaryEasy: 7dbb141090fe
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6741
+      outputTokens: 1434
+      seconds: 12.6
+      calls: 3
+      chf: 0.008347
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«en 2022»: Der deutsche Satz sagt nicht, dass die 113''064 Fälle im Jahr 2022 erreicht wurden, sondern nur ''auf 113''064''. Die Jahresangabe fehlt im Deutschen.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«crescita della popolazione»: Der deutsche Satz nennt "das Bevölkerungswachstum" als von anderen genannte Ursache, die Übersetzung behauptet dies als allgemeine Tatsache ohne Zuschreibung. Zudem fehlt "Fälle" nach 113''064.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«chiede un rapporto»: Der deutsche Satz sagt "verlangt einen Bericht" ohne Akteur, die Übersetzung fügt "chiede" ohne "al Consiglio federale" hinzu, lässt den Adressaten aber implizit offen. Tatsächlich fehlt der Adressat Bundesrat.'
+      kind: actor
+source:
+  snapshot: parl_ws/sr/session_5201/20261211T151354Z
+  downloadedAt: '2026-12-11T15:14:43+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:57bfba455bb34d38
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234037
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    kind: Amt
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12693
+    outputTokens: 1635
+    seconds: 21.9
+    calls: 5
+    chf: 0.003193
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

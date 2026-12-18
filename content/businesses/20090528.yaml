@@ -1,0 +1,341 @@
+# KI-Texte zu Geschäft 09.528, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20090528
+number: '09.528'
+title:
+  de: Finanzierung der Gesundheitsleistungen aus einer Hand. Einführung des Monismus
+  fr: Financement moniste des prestations de soins
+  it: Finanziamento delle prestazioni della salute da parte di un unico soggetto. Introduzione di un sistema di finanziamento monistico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Einführung eines monistischen Finanzierungssystems für Gesundheitsleistungen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert die Einführung eines monistischen Finanzierungssystems durch eine Änderung des Bundesgesetzes über die Krankenversicherung (KVG).
+      facts: [f1]
+    - text: Alle ambulanten und stationären Leistungen gemäss KVG sollen von den Krankenversicherern finanziert werden.
+      facts: [f2]
+    - text: Nach der Revision des KVG würden alle Leistungen zu 73,1 Prozent von den Versicherern und zu 26,9 Prozent von den Kantonen finanziert.
+      facts: [f4]
+    - text: Die Initiative zielt laut Begründung darauf ab, Fehlanreize aus der derzeit uneinheitlichen Finanzierung zu bekämpfen.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Finanzierung der Gesundheit ändern.
+      facts: [f1]
+    - text: Dafür soll das Bundesgesetz über die Krankenversicherung geändert werden.
+      facts: [f1]
+    - text: Krankenversicherer sollen alle ambulanten und stationären Leistungen bezahlen.
+      facts: [f2]
+    - text: Die Versicherer sollen 73,1 Prozent der Kosten übernehmen.
+      facts: [f4]
+    - text: Die Kantone sollen 26,9 Prozent der Kosten übernehmen.
+      facts: [f4]
+    - text: Das Ziel ist es, falsche Anreize bei der Finanzierung zu stoppen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande l'introduction d'un système de financement moniste pour les prestations de soins.
+      facts: [f1]
+    summary:
+    - text: L'Iv.pa. demande l'introduction d'un système de financement moniste par le biais d'une modification de la LAMal.
+      facts: [f1]
+    - text: Toutes les prestations ambulatoires et stationnaires selon la LAMal devraient être financées par les assureurs-maladie.
+      facts: [f2]
+    - text: Après la révision de la LAMal, l'ensemble des prestations serait financé à 73,1 % par les assureurs et à 26,9 % par les cantons.
+      facts: [f4]
+    - text: Selon le développement, l'initiative vise à combattre les mauvais incitatifs d'un financement non uniforme des prestations.
+      facts: [f3]
+    summaryEasy:
+    - text: Une Iv.pa. veut changer le financement de la santé.
+      facts: [f1]
+    - text: Pour cela, la LAMal doit être modifiée.
+      facts: [f1]
+    - text: Les assureurs-maladie doivent payer toutes les prestations ambulatoires et stationnaires.
+      facts: [f2]
+    - text: Les assureurs doivent assumer 73,1 % des coûts.
+      facts: [f4]
+    - text: Les cantons doivent assumer 26,9 % des coûts.
+      facts: [f4]
+    - text: Le but est de stopper les mauvais incitatifs du financement.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'introduzione di un sistema di finanziamento monistico per le prestazioni della salute.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede l'introduzione di un sistema di finanziamento monistico mediante una modifica della legge federale sull'assicurazione malattie (LAMal).
+      facts: [f1]
+    - text: Tutte le prestazioni ambulatoriali e stazionarie secondo la LAMal dovrebbero essere finanziate dagli assicuratori malattie.
+      facts: [f2]
+    - text: Dopo la revisione della LAMal, tutte le prestazioni sarebbero finanziate per il 73,1 per cento dagli assicuratori e per il 26,9 per cento dai Cantoni.
+      facts: [f4]
+    - text: Secondo la motivazione, l'iniziativa mira a contrastare i falsi incentivi legati all'attuale finanziamento non unitario.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare il finanziamento della salute.
+      facts: [f1]
+    - text: Per fare ciò, va modificata la legge federale sull'assicurazione malattie.
+      facts: [f1]
+    - text: Gli assicuratori malattie devono pagare tutte le prestazioni ambulatoriali e stazionarie.
+      facts: [f2]
+    - text: Gli assicuratori devono coprire il 73,1 per cento dei costi.
+      facts: [f4]
+    - text: I Cantoni devono coprire il 26,9 per cento dei costi.
+      facts: [f4]
+    - text: L'obiettivo è fermare i falsi incentivi nel finanziamento.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert die Einführung eines monistischen Finanzierungssystems durch eine Änderung des Bundesgesetzes über die Krankenversicherung (KVG).
+  quote: Mit einer Änderung des Bundesgesetzes über die Krankenversicherung (KVG) soll ein monistisches Finanzierungssystem eingeführt werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Im Rahmen des vorgeschlagenen Modells sollen alle ambulanten und stationären Leistungen gemäss KVG von den Krankenversicherern finanziert werden.
+  quote: Alle stationären und ambulanten Leistungen gemäss KVG werden von den Krankenversicherern finanziert.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Initiative zielt darauf ab, Fehlanreize zu bekämpfen, die aus der derzeit uneinheitlichen Finanzierung der Gesundheitsleistungen resultieren.
+  quote: Im Dezember 2009 reichte Nationalrätin Ruth Humbel die parlamentarische Initiative 09.528 «Finanzierung der Gesundheitsleistungen aus einer Hand. Einführung des Monismus» ein, um Fehlanreize zu bekämpfen, die sich aus der uneinheitlichen Finanzierung der Leistungen ergeben.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Nach der Revision des KVG sollen alle Leistungen zu 73,1 Prozent von den Versicherern und zu 26,9 Prozent von den Kantonen finanziert werden.
+  quote: Nach dem Inkrafttreten dieser Revision des KVG würden alle Leistungen zu 26,9 Prozent von den Kantonen und zu 73,1 Prozent von den Versicherern finanziert.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Auf Wunsch der Kantone wurde die Langzeitpflege in die Reform eingeschlossen.
+  quote: Auf Wunsch der Kantone verlangte der Ständerat jedoch, dass auch die Langzeitpflege in die Reform eingeschlossen wird.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ist eine einheitliche Finanzierung der ambulanten und stationären Leistungen grundsätzlich befürwortenswert, wobei die Anliegen der Kantone stärker berücksichtigt werden sollten.
+  quote: Er befürwortete grundsätzlich eine einheitliche Finanzierung der ambulanten und stationären Leistungen (EFAS). Gleichzeitig forderte er, dass die Anliegen der Kantone bei der Reform noch stärker berücksichtigt werden.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 38.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 95e1521983eb
+    kindHashes:
+      teaser: 56edcd486d03
+      summary: e091cca7ca26
+      summaryEasy: 6ffcf36e8e7a
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 7195
+      outputTokens: 1460
+      seconds: 6.1
+      calls: 3
+      chf: 0.008697
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Après la révision de la LAMal»: Der deutsche Satz sagt nicht, dass die 73,1/26,9-Prozent-Verteilung erst nach der Revision des KVG gelten würde. Die Übersetzung fügt diese zeitliche Einschränkung hinzu.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:14:54+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:ae2b11726054a0de
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20090528
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: authors.organ
+    key: '10019'
+    business: 20264050
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14641
+    outputTokens: 1720
+    seconds: 25.2
+    calls: 4
+    chf: 0.003616
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,397 @@
+# KI-Texte zu Geschäft 21.065, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20210065
+number: '21.065'
+title:
+  de: Gegen die Verbauung unserer Landschaft (Landschaftsinitiative). Volksinitiative
+  fr: Contre le bétonnage de notre paysage (initiative paysage). Initiative populaire
+  it: Contro la cementificazione del nostro paesaggio (Iniziativa paesag-gio). Iniziativa popolare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Volksinitiative «Gegen die Verbauung unserer Landschaft» will die Trennung von Bau- und Nichtbaugebiet stärken.
+      facts: [f1]
+    summary:
+    - text: Die Volksinitiative «Gegen die Verbauung unserer Landschaft» strebt eine Stärkung der Trennung von Bau- und Nichtbaugebiet sowie eine Plafonierung der Gebäudeanzahl und der beanspruchten Fläche im Nichtbaugebiet an.
+      facts: [f1]
+    - text: Zudem sollen die Neuerstellung sowie die Änderung von Bauten und Anlagen im Nichtbaugebiet beschränkt werden und die Kantone sollen über den Vollzug Bericht erstatten.
+      facts: [f2, f3]
+    - text: Der Bundesrat empfiehlt die Ablehnung der Vorlage, da laut ihm zentrale Umsetzungsfragen offen blieben, unterstützt jedoch einen indirekten Gegenvorschlag der Kommission für Umwelt, Raumplanung und Energie des Ständerats (UREK-S).
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: Die Volksinitiative «Gegen die Verbauung unserer Landschaft» will die Trennung von Bau- und Nichtbaugebiet stärken.
+      facts: [f1]
+    - text: Die Anzahl der Gebäude im Nichtbaugebiet soll begrenzt werden.
+      facts: [f1]
+    - text: Neue Bauten im Nichtbaugebiet sollen beschränkt werden.
+      facts: [f2]
+    - text: Der Bundesrat empfiehlt, die Vorlage abzulehnen.
+      facts: [f4]
+    - text: Er unterstützt aber einen anderen Vorschlag der Kommission für Umwelt, Raumplanung und Energie des Ständerats.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: L'initiative populaire « Contre le bétonnage de notre paysage » veut renforcer la séparation entre zones à bâtir et non à bâtir.
+      facts: [f1]
+    summary:
+    - text: L'initiative populaire « Contre le bétonnage de notre paysage » vise un renforcement de la séparation entre les parties constructibles et non constructibles du territoire ainsi qu'un plafonnement du nombre de bâtiments et de la surface sollicitée dans les parties non constructibles du territoire.
+      facts: [f1]
+    - text: En outre, la création ainsi que la modification de constructions et d'installations dans les parties non constructibles du territoire devraient être limitées et les cantons devraient rendre compte de l'exécution.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la vorlage, car selon lui des questions centrales de mise en œuvre resteraient en suspens, mais il soutient un contre-projet indirect de la Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États (CEATE-E).
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: L'initiative populaire « Contre le bétonnage de notre paysage » veut renforcer la séparation entre zones à bâtir et non à bâtir.
+      facts: [f1]
+    - text: Le nombre de bâtiments en zone non à bâtir doit être limité.
+      facts: [f1]
+    - text: Les nouvelles constructions en zone non à bâtir doivent être limitées.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de rejeter la vorlage.
+      facts: [f4]
+    - text: Il soutient toutefois un autre projet de la Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États.
+      facts: [f6]
+  it:
+    teaser:
+    - text: L'iniziativa popolare «Contro la cementificazione del nostro paesaggio» vuole rafforzare la separazione tra zone edificabili e non edificabili.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa popolare «Contro la cementificazione del nostro paesaggio» mira a un rafforzamento della separazione tra zone edificabili e non edificabili, nonché a una plafonatura del numero di edifici e della superficie occupata nelle zone non edificabili.
+      facts: [f1]
+    - text: Inoltre, dovrebbero essere limitate la nuova costruzione e la modifica di edifici e impianti nelle zone non edificabili e i Cantoni dovrebbero presentare un rapporto sull'esecuzione.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la proposta, poiché secondo lui rimarrebbero aperte questioni centrali relative all'attuazione, ma sostiene un controprogetto indiretto della Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati (CAPTE-S).
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: L'iniziativa popolare «Contro la cementificazione del nostro paesaggio» vuole rafforzare la separazione tra zone edificabili e non edificabili.
+      facts: [f1]
+    - text: Il numero di edifici nelle zone non edificabili deve essere limitato.
+      facts: [f1]
+    - text: Le nuove costruzioni nelle zone non edificabili devono essere limitate.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la proposta.
+      facts: [f4]
+    - text: Sostiene però un'altra proposta della Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Landschaftsinitiative strebt eine Stärkung der Trennung von Bau- und Nichtbaugebiet sowie eine Plafonierung der Gebäudeanzahl und der beanspruchten Fläche im Nichtbaugebiet an.
+  quote: Die Landschaftsinitiative will den Grundsatz der Trennung von Baugebiet und Nichtbaugebiet stärken sowie die Anzahl der Gebäude und die von ihnen beanspruchte Fläche im Nichtbaugebiet plafonieren.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Initiative sieht vor, die Neuerstellung sowie die Änderung von Bauten und Anlagen im Nichtbaugebiet zu beschränken.
+  quote: Ergänzend dazu sieht die Initiative Grundsätze vor, mit denen im Nichtbaugebiet die Neuerstellung von Bauten und Anlagen sowie die Änderung bestehender Bauten und Anlagen beschränkt werden sollen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Kantone sollen über den Vollzug des Verfassungsartikels Bericht erstatten, wobei die Details durch den Gesetzgeber festgelegt werden.
+  quote: Über den Vollzug des Verfassungsartikels sollen die Kantone Bericht erstatten. Die Details dieser Berichterstattungspflicht sind durch den Gesetzgeber festzulegen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat empfiehlt dem Parlament, dem Volk und den Ständen, die Vorlage abzulehnen.
+  quote: Darin beantragt er dem Parlament, Volk und Ständen die Vorlage zur Ablehnung zu empfehlen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat lässt die Initiative zentrale Umsetzungsfragen offen, insbesondere wie das Plafonierungsziel konkret erreicht werden soll.
+  quote: Zentrale Umsetzungsfragen lässt die Initiative aber nach Ansicht des Bundesrats offen. So wird nicht präzisiert, wie das angestrebte Plafonierungsziel konkret erreicht werden soll.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat unterstützt einen indirekten Gegenvorschlag der Kommission für Umwelt, Raumplanung und Energie des Ständerats (UREK-S).
+  quote: Hingegen unterstützt der Bundesrat einen indirekten Gegenvorschlag zur Landschaftsinitiative, den die Kommission für Umwelt, Raumplanung und Energie des Ständerats (UREK-S) in die Vernehmlassung gegeben hat.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 614 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: renforc
+  - check: too_long
+    level: warn
+    lang: fr
+    text: summary
+    detail: 796 Zeichen, höchstens 750 (Ziel 600)
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 20 Wörter, höchstens 18 (Ziel 15)
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: renforc
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 21 Wörter, höchstens 18 (Ziel 15)
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 143 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: rafforz
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 736 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 18 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: rafforz
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 48.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: f63d6825ef27
+    kindHashes:
+      teaser: 909f5af1be2e
+      summary: c7f31380859e
+      summaryEasy: aa045d066b4e
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 7825
+      outputTokens: 1210
+      seconds: 13.5
+      calls: 3
+      chf: 0.008325
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«autre projet»: Der deutsche Satz sagt «einen anderen Vorschlag», nicht «ein anderes Projekt». «Projet» suggeriert ein konkretes Projekt/Gesetzesprojekt, während «Vorschlag» allgemeiner ist. Zudem fehlt im Deutschen die Einschränkung «toutefois»/«jedoch».'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:14:56+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:843e156683704e7b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20210065
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10020'
+    business: 20264710
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9338
+    outputTokens: 1776
+    seconds: 22.8
+    calls: 4
+    chf: 0.002578
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

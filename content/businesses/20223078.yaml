@@ -1,0 +1,299 @@
+# KI-Texte zu Geschäft 22.3078, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223078
+number: '22.3078'
+title:
+  de: Erleichterung der Umrüstung von Gebrauchtwagen von Verbrennungs- auf Elektromotoren
+  fr: Voitures d'occasion. Faciliter le remplacement des moteurs à combustion par des moteurs électriques
+  it: Facilitare la riqualificazione elettrica di autoveicoli usati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat Vorschriften lockert, welche die Umrüstung von Verbrennungs- auf Elektromotoren behindern.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Gesetzes- und Verordnungsanpassungen, um Hürden bei Zertifizierungen für bereits genehmigte Komponenten sowie bei Anforderungen für destruktive Tests zu beseitigen. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f2, f7]
+    summaryEasy:
+    - text: Eine Motion will den Umbau von Autos auf Elektromotoren einfacher machen.
+      facts: [f1]
+    - text: Der Bundesrat soll dafür Regeln bei Zertifizierungen und Tests lockern.
+      facts: [f1, f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande au Conseil fédéral d'assouplir les prescriptions qui entravent le remplacement des moteurs à combustion par des moteurs électriques.
+      facts: [f1]
+    summary:
+    - text: La motion demande des modifications de lois et d'ordonnances afin de supprimer les obstacles liés aux certifications pour des composants déjà autorisés ainsi qu'aux exigences en matière d'essais destructifs. Le Conseil fédéral propose le rejet de la motion.
+      facts: [f1, f2, f7]
+    summaryEasy:
+    - text: Une motion veut faciliter la conversion des voitures en moteurs électriques.
+      facts: [f1]
+    - text: Le Conseil fédéral doit assouplir les règles pour les certifications et les tests.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di allentare le norme che ostacolano la conversione da endotermico a elettrico.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede modifiche a leggi e ordinanze per eliminare gli ostacoli relativi alle certificazioni di componenti già omologati e ai requisiti per le prove distruttive. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f2, f7]
+    summaryEasy:
+    - text: Una mozione vuole facilitare la conversione delle auto in veicoli elettrici.
+      facts: [f1]
+    - text: Il Consiglio federale dovrebbe allentare le regole per certificazioni e test.
+      facts: [f1, f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Gesetzes- und Verordnungsanpassungen vornehmen, um Vorschriften zu lockern, die die Umrüstung von Verbrennungs- auf Elektromotoren bei Strassenfahrzeugen behindern.
+  quote: Der Bundesrat wird beauftragt, die notwendigen Gesetzes- und/oder Verordnungsanpassungen vorzunehmen, um die zu strengen Vorschriften anzupassen, die eine Umrüstung der Motoren von Strassenfahrzeugen, von Verbrennungsmotoren auf Elektromotoren verhindern.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion zielt insbesondere auf die Beseitigung von Hürden bei Zertifizierungen für bereits genehmigte Komponenten sowie bei Anforderungen für destruktive Tests ab.
+  quote: Dies Betrifft insbesondere Hürden durch die Zertifizierungen für Komponenten, welche bereits eine Genehmigung haben, sowie Anforderungen für destruktive tests.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass aktuelle Bestimmungen in der Schweiz die Umrüstung von Personenwagen aus wirtschaftlicher Sicht praktisch unmöglich machen.
+  quote: Die gesetzlichen Bestimmungen und eine Reihe von Verordnungen machen die Umrüstung von Strassenfahrzeugen, insbesondere von Personenwagen, von Verbrennungsmotoren auf Elektromotoren in der Schweiz aus wirtschaftlicher Sicht praktisch unmöglich.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sind die Anforderungen der Verordnung über die technischen Anforderungen an Strassenfahrzeuge (VETV) bezüglich Zertifizierungskosten und Batterien prohibitiv.
+  quote: Die in der Schweiz geltenden gesetzlichen Anforderungen sind in der Verordnung über die technischen Anforderungen an Strassenfahrzeuge (VETV) festgelegt, die sich auf EU- und UN-Normen beziehen, die sich schliesslich als prohibitiv erwiesen haben und eine Nachrüstung völlig unwirtschaftlich und faktisch undurchführbar machen
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Erteilung einer Umbau-Typengenehmigung durch anerkannte Prüfstellen für den serienmässigen Umbau bereits möglich.
+  quote: Beim serienmässigen Umbau von Verbrennungs- zu Elektromotoren ist bereits heute die Erteilung einer "Umbau-Typengenehmigung" durch anerkannte Prüfstellen möglich.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht den Spielraum für weitere Erleichterungen aus Gründen der Verkehrssicherheit als eng an.
+  quote: Der Spielraum für weitere Erleichterungen beim Umbau von Fahrzeugen mit Verbrennungsmotor zu solchen mit einem Elektroantrieb ist aus Gründen der Verkehrssicherheit eng.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.7, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 151 Zeichen, höchstens 150 (Ziel 120)
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: fc4831273cac
+    kindHashes:
+      teaser: 927cbe0d16a6
+      summary: 4d05086de56d
+      summaryEasy: 4b4bdec34bc3
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 6136
+      outputTokens: 672
+      seconds: 6.0
+      calls: 3
+      chf: 0.005698
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5202/20261211T151450Z
+  downloadedAt: '2026-12-11T15:15:20+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:990d927b860e9487
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223078
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11396
+    outputTokens: 1360
+    seconds: 22.8
+    calls: 5
+    chf: 0.002823
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

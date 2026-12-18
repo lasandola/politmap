@@ -1,0 +1,274 @@
+# KI-Texte zu Geschäft 22.3285, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223285
+number: '22.3285'
+title:
+  de: Keine gasbetriebenen Reservekraftwerke, um die Stromversorgung zu gewährleisten
+  fr: Pas de centrales à gaz de réserve pour sécuriser l'approvisionnement en électricité
+  it: No a centrali a gas di riserva per assicurare l'approvvigionamento di elettricità
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat auf gasbetriebene Reservekraftwerke zur Sicherstellung der Stromversorgung verzichtet.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Verzicht auf gasbetriebene Reservekraftwerke zur Sicherstellung der Stromversorgung und die Förderung von Alternativen ohne fossile Energieträger.
+      facts: [f1]
+    - text: Laut Bundesrat sollen diese Kraftwerke nur in Ausnahmesituationen eingesetzt werden, um Massnahmen wie Verbrauchseinschränkungen oder Netzabschaltungen zu vermeiden.
+      facts: [f3]
+    - text: Der Bundesrat plant, die Anlagen so zu konzipieren, dass sie sowohl mit Gas als auch mit Heizöl betrieben werden können.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert den Verzicht auf Reservekraftwerke mit Gas.
+      facts: [f1]
+    - text: Stattdessen soll der Bundesrat Alternativen ohne fossile Energieträger fördern.
+      facts: [f1]
+    - text: Der Bundesrat will diese Kraftwerke nur in Ausnahmesituationen nutzen.
+      facts: [f3]
+    - text: Er plant Anlagen, die mit Gas oder Heizöl laufen.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral renonce aux centrales à gaz de réserve pour sécuriser l'approvisionnement en électricité.
+      facts: [f1]
+    summary:
+    - text: La motion demande de renoncer aux centrales à gaz de réserve pour sécuriser l'approvisionnement en électricité et de promouvoir des alternatives sans énergie fossile.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, ces centrales ne devraient être utilisées qu'en cas de situation exceptionnelle, afin d'éviter des mesures telles que des restrictions d'utilisation ou des délestages.
+      facts: [f3]
+    - text: Le Conseil fédéral prévoit de concevoir les installations de manière à ce qu'elles puissent être alimentées aussi bien au gaz qu'au mazout.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande de renoncer aux centrales de réserve au gaz.
+      facts: [f1]
+    - text: Le Conseil fédéral doit plutôt promouvoir des alternatives sans énergies fossiles.
+      facts: [f1]
+    - text: Le Conseil fédéral veut utiliser ces centrales seulement en cas d'exception.
+      facts: [f3]
+    - text: Il prévoit des installations qui fonctionnent au gaz ou au mazout.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale rinunci a centrali a gas di riserva per l'approvvigionamento elettrico.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di rinunciare a centrali a gas di riserva per garantire l'approvvigionamento elettrico e di promuovere alternative senza combustibili fossili.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, queste centrali dovrebbero essere utilizzate solo in situazioni eccezionali per evitare misure come la limitazione dei consumi o riduzioni del carico.
+      facts: [f3]
+    - text: Il Consiglio federale intende progettare gli impianti in modo che possano funzionare sia a gas che a olio per riscaldamento.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede di rinunciare a centrali di riserva a gas.
+      facts: [f1]
+    - text: Il Consiglio federale dovrebbe promuovere alternative senza combustibili fossili.
+      facts: [f1]
+    - text: Il Consiglio federale vuole usare queste centrali solo in casi eccezionali.
+      facts: [f3]
+    - text: Prevede impianti che funzionano a gas o olio per riscaldamento.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Verzicht auf gasbetriebene Reservekraftwerke zur Sicherstellung der Stromversorgung und die Förderung fossiler Alternativen.
+  quote: Der Bundesrat verzichtet zur Sicherstellung der Stromversorgung auf gasbetriebene Reservekraftwerke und fördert Alternativen, die ohne fossile Energieträger arbeiten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, statt 700-900 Millionen Franken in Gaskraftwerke zu investieren, einen vergleichbaren Betrag in Alternativen ohne fossile Energieträger zu stecken.
+  quote: Statt 700-900 Millionen Franken in den Bau solcher Anlagen zu investieren, die nur in Betrieb genommen werden, um saisonale Stromlücken zu stopfen, muss der Bund einen vergleichbaren Betrag in Alternativen investieren, die ohne fossile Energieträger auskommen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat sollen Reservekraftwerke nur in Ausnahmesituationen eingesetzt werden, um Massnahmen wie Verbrauchseinschränkungen oder Netzabschaltungen zu vermeiden.
+  quote: Diese Kraftwerke sollen nur in Ausnahmesituationen zum Einsatz kommen, etwa zur Vermeidung verordneter Massnahmen wie Verbrauchseinschränkungen, Kontingentierungen oder Netzabschaltungen, die für Bevölkerung und Wirtschaft negative Folgen hätten.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, die Reservekraftwerke so zu konzipieren, dass sie sowohl mit Gas als auch mit Heizöl betrieben werden können.
+  quote: Die Kraftwerke sollen so konzipiert werden, dass sie sowohl mit Gas als auch mit Heizöl betrieben werden können.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: b2b293ac9188
+    kindHashes:
+      teaser: e13de0feb374
+      summary: 768f03f7e248
+      summaryEasy: 2c6fa86eeaba
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6658
+      outputTokens: 1513
+      seconds: 8.8
+      calls: 3
+      chf: 0.008534
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«ou au mazout»: Der deutsche Satz sagt «sowohl mit Gas als auch mit Heizöl», die Übersetzung «au gaz ou au mazout» lässt den exklusiven «oder»-Charakter zu, der im Deutschen durch «sowohl … als auch» ausgeschlossen wird. Es ist aber dieselbe technische Möglichkeit gemeint.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«riduzioni del carico»: Der deutsche Satz sagt «Netzabschaltungen», die Übersetzung sagt «riduzioni del carico» (Lastabbaue/Lastreduktionen), was eine andere technische Massnahme ist.'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Il Consiglio federale dovrebbe»: Der deutsche Satz sagt nur, dass Alternativen gefördert werden sollen, ohne den Bundesrat als Subjekt zu nennen. Die Übersetzung macht den Bundesrat zum Subjekt des Förderns.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«o»: Der deutsche Satz sagt «sowohl mit Gas als auch mit Heizöl» (beides möglich), die Übersetzung sagt «a gas o olio» (entweder/oder).'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:06+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:bd24cea47d885fc8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223285
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: elcom
+    version: 0.2.0
+    kind: Kommission
+    de:
+      name: Eidgenössische Elektrizitätskommission
+      abbreviation: ElCom
+    fr:
+      name: Commission fédérale de l'électricité
+      abbreviation: ElCom
+    it:
+      name: Commissione federale dell'energia elettrica
+      abbreviation: ElCom
+  usage:
+    inputTokens: 9244
+    outputTokens: 1477
+    seconds: 21.9
+    calls: 4
+    chf: 0.00244
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

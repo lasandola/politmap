@@ -1,0 +1,297 @@
+# KI-Texte zu Geschäft 23.420, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230420
+number: '23.420'
+title:
+  de: Die Kantone müssen für gewählte Gemeindepolitikerinnen und -politiker strafrechtliche Immunität vorsehen können
+  fr: Les cantons doivent pouvoir prévoir une immunité pénale pour les élues et les élus à l'échelon communal
+  it: I Cantoni devono poter prevedere un'immunità penale per le persone elette a livello comunale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass Kantone eine strafrechtliche Immunität für Gemeindepolitiker vorsehen können.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt eine Änderung von Artikel 7 Absatz 2 der Strafprozessordnung (StPO), damit Kantone bei Bedarf eine strafrechtliche Immunität für gewählte Gemeindepolitiker vorsehen und die Modalitäten frei festlegen können.
+      facts: [f1]
+    - text: Laut Begründung geniessen Mitglieder von Gemeindeparlamenten im Gegensatz zu Parlamentariern auf Bundes- und Kantonsebene offenbar keine strafrechtliche Immunität.
+      facts: [f3]
+    - text: Die Begründung führt an, dass gegen gewählte Gemeindepolitiker Strafklagen wegen Äusserungen in parlamentarischen Debatten erhoben wurden.
+      facts: [f2]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Änderung im Gesetz.
+      facts: [f1]
+    - text: Kantone sollen eine strafrechtliche Immunität für gewählte Gemeindepolitiker einführen können.
+      facts: [f1]
+    - text: Die Kantone sollen die Regeln dafür frei festlegen können.
+      facts: [f1]
+    - text: Laut Begründung haben Gemeindepolitiker diese Immunität heute offenbar nicht.
+      facts: [f3]
+    - text: Laut Begründung gab es Strafklagen wegen Äusserungen in Debatten.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que les cantons puissent prévoir une immunité pénale pour les élus communaux.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande la modification de l'art. 7, al. 2, du code de procédure pénale afin que les cantons puissent, s'ils le souhaitent, prévoir une immunité pénale pour les élus à l'échelon communal et en déterminer librement les modalités.
+      facts: [f1]
+    - text: Selon le développement, les membres des parlements communaux ne semblent pas bénéficier d'une immunité pénale, contrairement aux parlementaires aux niveaux fédéral et cantonal.
+      facts: [f3]
+    - text: Selon le développement, des plaintes pénales ont été déposées contre des élu.e.s à l'échelon communal pour des propos tenus dans le cadre de débats parlementaires.
+      facts: [f2]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier la loi.
+      facts: [f1]
+    - text: Les cantons devraient pouvoir instaurer une immunité pénale pour les élus communaux.
+      facts: [f1]
+    - text: Les cantons devraient pouvoir fixer librement les règles.
+      facts: [f1]
+    - text: Selon le développement, les élus communaux n'ont apparemment pas cette immunité aujourd'hui.
+      facts: [f3]
+    - text: Selon le développement, il y a eu des plaintes pénales pour des propos tenus lors de débats.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che i Cantoni possano prevedere un'immunità penale per i politici comunali.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede una modifica dell'articolo 7 capoverso 2 del Codice di procedura penale affinché i Cantoni possano, se necessario, prevedere un'immunità penale per le persone elette a livello comunale e definirne liberamente le modalità.
+      facts: [f1]
+    - text: Secondo la motivazione, i membri dei parlamenti comunali, a differenza dei parlamentari a livello federale e cantonale, non godrebbero di alcuna immunità penale.
+      facts: [f3]
+    - text: Secondo la motivazione, sono state intentate denunce penali contro persone elette a livello comunale a causa di esternazioni fatte in dibattiti parlamentari.
+      facts: [f2]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare una legge.
+      facts: [f1]
+    - text: I Cantoni dovrebbero poter introdurre un'immunità penale per i politici comunali eletti.
+      facts: [f1]
+    - text: I Cantoni dovrebbero poter stabilire liberamente le regole.
+      facts: [f1]
+    - text: Secondo la motivazione, i politici comunali oggi non hanno questa immunità.
+      facts: [f3]
+    - text: Secondo la motivazione, ci sono state querele per esternazioni in dibattiti.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert eine Änderung von Artikel 7 Absatz 2 der Strafprozessordnung (StPO), damit Kantone bei Bedarf eine strafrechtliche Immunität für gewählte Gemeindepolitiker vorsehen und die Modalitäten frei festlegen können.
+  quote: Artikel 7 Absatz 2 der Strafprozessordnung (StPO) ist so zu ändern, dass die Kantone, die das möchten, für ihre gewählten Gemeindepolitikerinnen und -politiker strafrechtliche Immunität vorsehen und die Modalitäten dazu frei festlegen können.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass gegen Gemeindepolitiker Strafklagen wegen Ehrverletzungen aufgrund von Äusserungen in parlamentarischen Debatten erhoben wurden.
+  quote: In jüngerer Vergangenheit wurde gegen mehrere gewählte Gemeindepolitikerinnen und -politiker Strafklage erhoben wegen Äusserungen, die sie in Ausübung ihrer Funktion im Rahmen parlamentarischer Debatten gemacht haben.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung geniessen Mitglieder von Gemeindeparlamenten im Gegensatz zu Parlamentariern auf Bundes- und Kantonsebene offenbar keine strafrechtliche Immunität.
+  quote: Diese Strafverfahren haben gezeigt, dass die Mitglieder von Gemeindeparlamenten für die Ausübung ihrer Funktion offenbar keinerlei strafrechtliche Immunität geniessen; dies im Gegensatz zu den Mitgliedern der Parlamente auf Bundes- und Kantonsebene
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung stützt sich auf die aktuelle Fassung von Artikel 7 Absatz 2 StPO, wonach Kantone Immunitäten für Mitglieder ihrer gesetzgebenden und richterlichen Behörden sowie Regierungen für Äusserungen im kantonalen Parlament vorsehen können.
+  quote: Die Kantone können vorsehen, dass die strafrechtliche Verantwortlichkeit der Mitglieder ihrer gesetzgebenden und richterlichen Behörden sowie ihrer Regierungen für Äusserungen im kantonalen Parlament ausgeschlossen oder beschränkt wird.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 22.8, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 17 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: a60c5b50f85c
+    kindHashes:
+      teaser: f4ab00e4bcc7
+      summary: d004e492487f
+      summaryEasy: 0e16f3cdd197
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 14187
+      outputTokens: 2662
+      seconds: 12.3
+      calls: 6
+      chf: 0.016498
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«le regole»: Der deutsche Satz sagt, die Kantone sollen die Regeln dafür (für die Immunität) frei festlegen können. Die Übersetzung lässt "dafür" weg und behauptet allgemein, sie sollen "die Regeln" frei festlegen können.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:10+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:feb5c909407e7dca
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230420
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 17015
+    outputTokens: 1803
+    seconds: 21.5
+    calls: 8
+    chf: 0.004124
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Ehrverletzungen»: Der Satz entspricht dem Zitat: Strafklagen wurden erhoben wegen Äusserungen in parlamentarischen Debatten. Der Satz ergänzt ''Ehrverletzungen'', was im Zitat nicht explizit steht, aber aus dem Kontext der Begründung (''Strafklage wegen Äusserungen'') nicht zwingend folgt. Das Zitat nennt den konkreten Straftatbestand nicht.'
+    previous:
+      de.summary.3: Die Begründung führt an, dass gegen Gemeindepolitiker Strafklagen wegen Ehrverletzungen aufgrund von Äusserungen in parlamentarischen Debatten erhoben wurden.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

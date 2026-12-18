@@ -1,0 +1,226 @@
+# KI-Texte zu Geschäft 23.3981, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233981
+number: '23.3981'
+title:
+  de: Schluss mit den unsozialen Kopfprämien bei der Krankenversicherung
+  fr: Assurance-maladie. Mettre fin au système antisocial de la prime par tête
+  it: Assicurazione malattie. Basta con il sistema antisociale dei premi individuali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt einkommens- und vermögensabhängige Prämien bei der Krankenversicherung.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Krankenversicherungsgesetzes, um einkommens- und vermögensabhängige Prämien einzuführen und die Kopfprämien abzuschaffen.
+      facts: [f1, f3]
+    - text: Laut Begründung schadet die Finanzierung über Kopfprämien besonders einkommensschwachen Haushalten und dem unteren Mittelstand.
+      facts: [f2]
+    - text: Der Bundesrat verweist auf die individuelle Prämienverbilligung als sozialpolitisches Korrektiv und beantragt die Ablehnung der Motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine Motion will die Kopfprämien bei der Krankenversicherung abschaffen.
+      facts: [f3]
+    - text: Stattdessen sollen die Prämien vom Einkommen und Vermögen abhängen.
+      facts: [f1]
+    - text: Laut Begründung leiden arme Haushalte unter den Kopfprämien.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande des primes d'assurance-maladie dépendant du revenu et de la fortune.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la loi fédérale sur l'assurance-maladie afin d'introduire des primes dépendant du revenu et de la fortune et de supprimer les primes par tête.
+      facts: [f1, f3]
+    - text: Selon le développement, le financement par des primes par tête nuit particulièrement aux ménages à faible revenu et à la classe moyenne inférieure.
+      facts: [f2]
+    - text: Le Conseil fédéral renvoie à la réduction individuelle des primes comme correctif sociopolitique et propose le rejet de la motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une motion veut supprimer les primes par tête pour l'assurance-maladie.
+      facts: [f3]
+    - text: Les primes doivent dépendre du revenu et de la fortune.
+      facts: [f1]
+    - text: Selon le développement, les ménages pauvres souffrent des primes par tête.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede premi calcolati in funzione del reddito e della sostanza per l'assicurazione malattie.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge federale sull’assicurazione malattie (LAMal) per introdurre premi calcolati in funzione del reddito e della sostanza e abolire i premi individuali.
+      facts: [f1, f3]
+    - text: Secondo la motivazione, il finanziamento tramite premi individuali danneggia in particolare le economie domestiche a basso reddito e il ceto medio inferiore.
+      facts: [f2]
+    - text: Il Consiglio federale rimanda alla riduzione individuale dei premi come correttivo sociopolitico e propone di respingere la mozione.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Una mozione vuole abolire i premi individuali per l'assicurazione malattie.
+      facts: [f3]
+    - text: I premi devono dipendere dal reddito e dalla sostanza.
+      facts: [f1]
+    - text: Secondo la motivazione, i premi individuali pesano sulle famiglie povere.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Vorlage zur Änderung des Krankenversicherungsgesetzes, die einkommens- und vermögensabhängige Prämien vorsieht.
+  quote: Der Bundesrat wird beauftragt, eine Vorlage bezüglich Änderung des Bundesgesetzes über die Krankenversicherung auszuarbeiten und dem Parlament zu unterbreiten, welche einkommens- und vermögensabhängige Krankenkassenprämien vorsieht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Finanzierung über Kopfprämien insbesondere dem unteren Mittelstand und einkommensschwachen Haushalten schadet.
+  quote: Die bevorstehenden Prämienerhöhungen im Herbst 2023 werden denn auch besonders dem unteren Mittelstand schaden. Er und die einkommensschwachen Haushalte mit bescheidenem Einkommen werden unter einer weiter zunehmenden Finanzierung über Kopfprämien besonders leiden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft fordert eine stärkere Finanzierung über Steuern und die öffentliche Hand sowie die Abschaffung der Kopfprämien.
+  quote: Es braucht deshalb eine stärkere Finanzierung über die öffentliche Hand und die allgemeinen Steuern sowie ein Systemwechsel mit der Abschaffung der unsozialen Kopfprämien.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat dient die individuelle Prämienverbilligung als sozialpolitisches Korrektiv zur Kopfprämie.
+  quote: Als sozialpolitisches Korrektiv zur Kopfprämie wurde die individuelle Prämienverbilligung eingeführt.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat verfolgt eine Finanzierungsstrategie, die auf Solidarität zwischen verschiedenen Gruppen und der Prämienverbilligung basiert.
+  quote: 'Nach wie vor vertritt der Bundesrat eine Finanzierungsstrategie mit zwei Komponenten: Eine Solidarität zwischen den Geschlechtern, Jung und Alt sowie Gesund und Krank, und eine sozialpolitische Komponente mit dem Korrektiv der Prämienverbilligung.'
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 346f7954947b
+    kindHashes:
+      teaser: 7f3d7094254b
+      summary: 55ebfda7bd7c
+      summaryEasy: 426b8b391903
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6281
+      outputTokens: 1211
+      seconds: 5.8
+      calls: 3
+      chf: 0.007402
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz sagt nicht «laut Begründung», sondern stellt es als allgemeine Tatsache dar.'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5201/20261211T151354Z
+  downloadedAt: '2026-12-11T15:14:42+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b79e3d43e8e86e5f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233981
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9629
+    outputTokens: 1413
+    seconds: 20.3
+    calls: 4
+    chf: 0.002491
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

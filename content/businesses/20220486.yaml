@@ -1,0 +1,303 @@
+# KI-Texte zu Geschäft 22.486, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220486
+number: '22.486'
+title:
+  de: Transparenz im Mietwesen verbessern
+  fr: Améliorer la transparence des loyers
+  it: Migliorare la trasparenza nel settore locativo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Offenlegung der Vormiete gegenüber Nachmietern mittels eines Formulars.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass das Obligationenrecht so geändert wird, dass die Miete des Vormieters gegenüber dem Nachmieter auf einem Formular offengelegt werden muss.
+      facts: [f1]
+    - text: Laut Begründung erleichtere eine bessere Transparenz Mietern die Wehrhaftigkeit gegen missbräuchliche Mieten.
+      facts: [f2]
+    - text: Die Ausdehnung der bereits in neun Kantonen bestehenden Formularpflicht auf die gesamte Schweiz solle laut Begründung die Rechtssicherheit erhöhen und administrative Vereinfachungen bringen.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Änderung im Obligationenrecht.
+      facts: [f1]
+    - text: Die Miete des Vormieters soll auf einem Formular für den Nachmieter sichtbar sein.
+      facts: [f1]
+    - text: Laut Begründung hilft diese Transparenz gegen missbräuchliche Mieten.
+      facts: [f2]
+    - text: Laut Begründung haben neun Kantone diese Pflicht schon.
+      facts: [f3]
+    - text: Laut Begründung soll die Regel für die ganze Schweiz die Rechtssicherheit erhöhen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande la divulgation du loyer précédent aux nouveaux locataires via un formulaire.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que le code des obligations soit modifié de manière à ce que le loyer du locataire précédent doive être divulgué au nouveau locataire au moyen d'un formulaire.
+      facts: [f1]
+    - text: Selon le développement, une meilleure transparence faciliterait la capacité des locataires à se défendre contre les loyers abusifs.
+      facts: [f2]
+    - text: L'extension à toute la Suisse de l'obligation d'utiliser un formulaire, qui existe déjà dans neuf cantons, devrait, selon le développement, accroître la sécurité du droit et apporter des simplifications administratives.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier le code des obligations.
+      facts: [f1]
+    - text: Le loyer du locataire précédent doit être visible sur un formulaire.
+      facts: [f1]
+    - text: Selon le développement, cette transparence aide contre les loyers abusifs.
+      facts: [f2]
+    - text: Selon le développement, neuf cantons ont déjà cette obligation.
+      facts: [f3]
+    - text: Selon le développement, cette règle pour toute la Suisse doit accroître la sécurité du droit.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede la divulgazione della pigione precedente ai nuovi conduttori tramite un modulo.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che il Codice delle obbligazioni sia modificato affinché la pigione del conduttore precedente debba essere divulgata al conduttore successivo su un modulo.
+      facts: [f1]
+    - text: Secondo la motivazione, una maggiore trasparenza faciliterebbe la capacità dei conduttori di proteggersi dalle pigioni abusive.
+      facts: [f2]
+    - text: L'estensione dell'obbligo di utilizzare un modulo, già esistente in nove Cantoni, a tutta la Svizzera dovrebbe, secondo la motivazione, aumentare la certezza del diritto e portare semplificazioni amministrative.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una modifica del Codice delle obbligazioni.
+      facts: [f1]
+    - text: La pigione del conduttore precedente deve essere visibile su un modulo.
+      facts: [f1]
+    - text: Secondo la motivazione, questa trasparenza aiuta contro le pigioni abusive.
+      facts: [f2]
+    - text: Secondo la motivazione, nove Cantoni hanno già questo obbligo.
+      facts: [f3]
+    - text: Secondo la motivazione, la regola per tutta la Svizzera deve aumentare la certezza del diritto.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Obligationenrecht soll so geändert werden, dass die Miete des Vormieters mittels eines Formulars gegenüber dem Nachmieter offengelegt werden muss.
+  quote: Das Obligationenrecht (OR) ist dahingehend zu ändern, dass die Höhe der Miete des Vormieters, der Vermieterin dem Nachmieter, bzw. der Nachmieterin offengelegt wird. Dies soll auf einem Formular erfolgen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine bessere Transparenz es Mietern erleichtere, sich gegen missbräuchliche Mieten zu wehren.
+  quote: Die Verbesserung der Transparenz ist einerseits präventiv, andererseits ist sie ein erprobtes Instrument, damit sich Mieterinnen und Mieter einfacher gegen missbräuchliche Mieten wehren können.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung gibt es bereits in neun Kantonen eine Pflicht zur Verwendung eines Formulars für die Mitteilung des Anfangsmietzinses.
+  quote: Heute kennen neun Kantone eine Formularpflicht für die Mitteilung des Anfangsmietzinses (Artikel 270 Absatz 2 OR).
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Ausdehnung der Formularpflicht auf die gesamte Schweiz soll laut Begründung die Rechtssicherheit erhöhen und administrative Vereinfachungen bringen.
+  quote: Für eine geografische Ausdehnung der Formularpflicht auf die ganze Schweiz spricht die Rechtssicherheit und auch eine administrative Vereinfachung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.6, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 349dda6ab218
+    kindHashes:
+      teaser: 21b6d8a8f2a8
+      summary: 4b083cc762c5
+      summaryEasy: c4400dc66bba
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6909
+      outputTokens: 1152
+      seconds: 12.4
+      calls: 3
+      chf: 0.007601
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«faciliterebbe la capacità»: Der deutsche Satz sagt, Transparenz erleichtere die Wehrhaftigkeit, nicht dass sie die Fähigkeit dazu erhöht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:01+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:91466d84aa1f1f87
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220486
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661005'
+    business: 20250301
+    de:
+      name: Basel-Stadt
+      abbreviation: BS
+    fr:
+      name: Bâle-Ville
+      abbreviation: BS
+    it:
+      name: Basilea-Città
+      abbreviation: BS
+  - field: authors.canton
+    key: '1661012'
+    business: 20220310
+    de:
+      name: Luzern
+      abbreviation: LU
+    fr:
+      name: Lucerne
+      abbreviation: LU
+    it:
+      name: Lucerna
+      abbreviation: LU
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10318
+    outputTokens: 1489
+    seconds: 28.6
+    calls: 5
+    chf: 0.002659
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,297 @@
+# KI-Texte zu Geschäft 21.4516, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20214516
+number: '21.4516'
+title:
+  de: Hierarchie des Strassennetzes innerorts und ausserorts sichern
+  fr: Consolider la hiérarchie du réseau routier à l'intérieur comme à l'extérieur des localités
+  it: Garantire la gerarchia della rete stradale nei centri abitati e fuori
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Anpassung des Strassenverkehrsgesetzes, um die Hierarchie des Strassennetzes zu wahren.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung des Strassenverkehrsgesetzes, um die Hierarchie und die Funktionen des Strassennetzes innerorts und ausserorts zu wahren.
+      facts: [f1]
+    - text: Insbesondere sollen Tempo 50 auf verkehrsorientierten Strassen innerorts sowie die Möglichkeit von Tempo 30 auf Siedlungsstrassen gesichert werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will das Strassenverkehrsgesetz ändern.
+      facts: [f1]
+    - text: Die Funktionen der Strassen sollen gewahrt bleiben.
+      facts: [f1]
+    - text: Auf verkehrsorientierten Strassen innerorts soll Tempo 50 gelten.
+      facts: [f2]
+    - text: Auf Siedlungsstrassen soll Tempo 30 möglich sein.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande l'adaptation de la LCR pour préserver la hiérarchie du réseau routier.
+      facts: [f1]
+    summary:
+    - text: La motion demande une adaptation de la loi sur la circulation routière afin de préserver la hiérarchie et les fonctions du réseau routier à l'intérieur comme à l'extérieur des localités.
+      facts: [f1]
+    - text: Il s'agit notamment de garantir la limitation à 50 km/h sur les routes à orientation trafic à l'intérieur des localités ainsi que la possibilité de limiter la vitesse à 30 km/h sur les routes d'intérêt local.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut modifier la loi sur la circulation routière.
+      facts: [f1]
+    - text: Les fonctions des routes doivent être préservées.
+      facts: [f1]
+    - text: La vitesse doit être de 50 km/h sur les routes à orientation trafic en localité.
+      facts: [f2]
+    - text: La vitesse de 30 km/h doit être possible sur les routes d'intérêt local.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di adattare la legge federale sulla circolazione stradale per preservare la gerarchia della rete stradale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un adattamento della legge federale sulla circolazione stradale per preservare la gerarchia e le funzioni della rete stradale dentro e fuori dai centri abitati.
+      facts: [f1]
+    - text: In particolare, devono essere garantiti il limite di 50 km/h sulle strade a prevalenza motorizzata nei centri abitati e la possibilità di applicare i 30 km/h sulle strade residenziali.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la legge federale sulla circolazione stradale.
+      facts: [f1]
+    - text: Le funzioni delle strade devono essere preservate.
+      facts: [f1]
+    - text: Sulle strade a prevalenza motorizzata nei centri abitati deve valere il limite di 50 km/h.
+      facts: [f2]
+    - text: Sulle strade residenziali deve essere possibile il limite di 30 km/h.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Strassenverkehrsgesetzes, um die Hierarchie und die Funktionen des Schweizer Strassennetzes innerorts und ausserorts zu wahren.
+  quote: Der Bundesrat wird beauftragt, die Bestimmungen des Strassenverkehrsgesetzes (SVG; SR 741.01) so anzupassen, dass die Hierarchie und die verschiedenen Funktionen des Schweizer Strassennetzes innerorts und ausserorts respektiert werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die neuen Bestimmungen sollen insbesondere Tempo 50 auf verkehrsorientierten Strassen innerorts sowie die Möglichkeit von Tempo 30 auf Siedlungsstrassen sichern.
+  quote: Die neuen Bestimmungen sollen nicht nur die Funktionen der verschiedenen Strassen erhalten, wie sie in den VSS-Normen festgelegt sind, sondern auch die entsprechenden Geschwindigkeitsbegrenzungen, insbesondere 50 km/h auf den innerörtlichen verkehrsorientierten Strassen und die Möglichkeit, die Geschwindigkeit auf 30 km/h auf Siedlungsstrassen zu reduzieren.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass verkehrsorientierte Strassen innerorts dazu dienen, den Verkehr zu leiten, zu verbinden und zu sammeln.
+  quote: Innerorts besteht bei verkehrsorientierten Strassen die Funktion darin, den Verkehr zu leiten, zu verbinden und zu sammeln.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll es künftig einfacher werden, Tempo-30-Zonen auf siedlungsorientierten Strassen innerorts anzuordnen, indem auf ein Gutachten verzichtet werden kann.
+  quote: Für die Anordnung von Tempo-30-Zonen auf siedlungsorientierten Strassen soll künftig auf ein Gutachten verzichtet werden können.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat möchte an den aktuellen Voraussetzungen für Geschwindigkeitsreduktionen auf verkehrsorientierten Strassen festhalten.
+  quote: Auf den verkehrsorientierten Strassen soll weiterhin grundsätzlich Tempo 50 innerorts gelten und an den heutigen Voraussetzungen für Geschwindigkeitsreduktionen, namentlich der Prüfung der Verhältnismässigkeit im Einzelfall, soll festgehalten werden.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: cac56e769b6d
+    kindHashes:
+      teaser: 00370fc0f0cb
+      summary: 8708e9b9ccad
+      summaryEasy: f4166bdb0f8b
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6743
+      outputTokens: 1302
+      seconds: 6.8
+      calls: 3
+      chf: 0.007952
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«ainsi que la possibilité de limiter la vitesse»: Der deutsche Satz sagt, Tempo 30 soll gesichert werden. Die Übersetzung fügt hinzu, dass es um die Möglichkeit der Begrenzung geht, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«la possibilità di applicare»: Der deutsche Satz sagt nur, dass Tempo 30 gesichert werden soll, nicht dass es eine Möglichkeit der Anwendung sein soll.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«essere possibile»: Der deutsche Satz sagt, Tempo 30 soll möglich sein, während die Übersetzung sagt, es muss möglich sein. ''Soll'' vs ''devrebbe'' wäre ok, aber ''deve essere possibile'' ist stärker.'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5202/20261211T151450Z
+  downloadedAt: '2026-12-11T15:15:15+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:24b1882bbd123d8e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20214516
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9721
+    outputTokens: 1532
+    seconds: 17.9
+    calls: 4
+    chf: 0.002557
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

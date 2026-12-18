@@ -1,0 +1,362 @@
+# KI-Texte zu Geschäft 23.3585, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233585
+number: '23.3585'
+title:
+  de: Änderung des Kriegsmaterialgesetzes
+  fr: Modification de la loi sur le matériel de guerre
+  it: Modifica della legge sul materiale bellico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Änderung des Kriegsmaterialgesetzes, um Abweichungen von den Bewilligungskriterien für Auslandsgeschäfte zu ermöglichen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Änderung des Kriegsmaterialgesetzes, um dem Bundesrat Abweichungen von den Bewilligungskriterien für Auslandsgeschäfte zu ermöglichen.
+      facts: [f1]
+    - text: Dies soll möglich sein, wenn ausserordentliche Umstände vorliegen und die aussen- oder sicherheitspolitischen Interessen des Landes dies erfordern.
+      facts: [f2]
+    - text: Eine Abweichung per Verordnung müsste angemessen befristet werden und dürfte maximal vier Jahre gelten.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Die Motion will eine Änderung des Kriegsmaterialgesetzes.
+      facts: [f1]
+    - text: Der Bundesrat soll bei Auslandsgeschäften von den Regeln für Bewilligungen abweichen dürfen.
+      facts: [f1]
+    - text: Das ist möglich bei ausserordentlichen Umständen.
+      facts: [f2]
+    - text: Auch die aussen- oder sicherheitspolitischen Interessen des Landes müssen dies erfordern.
+      facts: [f2]
+    - text: Eine Abweichung per Verordnung darf höchstens vier Jahre gelten.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: La motion demande une modification de la loi sur le matériel de guerre pour permettre des dérogations aux critères d'autorisation pour les affaires avec l'étranger.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la loi sur le matériel de guerre afin de permettre au Conseil fédéral de déroger aux critères d'autorisation pour les affaires avec l'étranger.
+      facts: [f1]
+    - text: Ceci doit être possible en cas de circonstances exceptionnelles et si la sauvegarde des intérêts du pays en matière de politique extérieure ou de politique de sécurité l'exige.
+      facts: [f2]
+    - text: Une dérogation par voie d'ordonnance devrait être limitée dans le temps de manière appropriée et ne pourrait pas dépasser quatre ans.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: La motion veut modifier la loi sur le matériel de guerre.
+      facts: [f1]
+    - text: Le Conseil fédéral pourrait déroger aux règles d'autorisation pour les affaires avec l'étranger.
+      facts: [f1]
+    - text: C'est possible en cas de circonstances exceptionnelles.
+      facts: [f2]
+    - text: Les intérêts du pays en politique extérieure ou de sécurité doivent aussi l'exiger.
+      facts: [f2]
+    - text: Une dérogation par ordonnance peut durer au maximum quatre ans.
+      facts: [f3]
+  it:
+    teaser:
+    - text: La mozione chiede di modificare la legge sul materiale bellico per consentire deroghe ai criteri di autorizzazione per affari con l'estero.
+      facts: [f1]
+    summary:
+    - text: La mozione richiede una modifica della legge sul materiale bellico per consentire al Consiglio federale di derogare ai criteri di autorizzazione per affari con l'estero.
+      facts: [f1]
+    - text: Ciò dovrebbe essere possibile in presenza di eventi straordinari e se lo impone la salvaguardia degli interessi di politica estera o di politica di sicurezza del Paese.
+      facts: [f2]
+    - text: Una deroga mediante ordinanza dovrebbe essere limitata in modo adeguato e avere una durata massima di quattro anni.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: La mozione vuole una modifica della legge sul materiale bellico.
+      facts: [f1]
+    - text: Il Consiglio federale dovrebbe poter derogare alle regole per le autorizzazioni per affari con l'estero.
+      facts: [f1]
+    - text: Ciò è possibile in presenza di eventi straordinari.
+      facts: [f2]
+    - text: Devono inoltre imporlo gli interessi di politica estera o di sicurezza del Paese.
+      facts: [f2]
+    - text: Una deroga tramite ordinanza può valere al massimo quattro anni.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Kriegsmaterialgesetzes, um dem Bundesrat eine Abweichung von den Bewilligungskriterien für Auslandsgeschäfte zu ermöglichen.
+  quote: 'Der Bundesrat wird beauftragt, das Bundesgesetz über das Kriegsmaterial vom 13. Dezember 1996 wie folgt zu ändern: Artikel 22b (neu) Abweichung des Bundesrates von den Bewilligungskriterien für Auslandsgeschäfte'
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Eine Abweichung ist möglich, wenn ausserordentliche Umstände vorliegen und die aussen- oder sicherheitspolitischen Interessen des Landes dies erfordern.
+  quote: 'Der Bundesrat kann unter Einhaltung der Voraussetzungen in Artikel 22 von den Bewilligungskriterien nach Artikel 22a abweichen, wenn: a. ausserordentliche Umstände vorliegen; und b. die Wahrung der aussen- oder der sicherheitspolitischen Interessen des Landes dies erfordert.'
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Bei einer Abweichung mittels Verordnung ist diese angemessen zu befristen, wobei die Geltungsdauer maximal vier Jahre beträgt.
+  quote: Erfolgt die Abweichung mittels Verordnung, so befristet der Bundesrat diese angemessen; ihre Geltungsdauer beträgt höchstens vier Jahre.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll die neue Abweichungskompetenz Flexibilität schaffen, um die Ausfuhrpolitik an aussen- und sicherheitspolitische Gegebenheiten anzupassen.
+  quote: Die Einführung dieser Abweichungskompetenz nach vorgeschlagenem Artikel 22b ermöglicht dem Bundesrat eine gewisse Flexibilität, um die Ausfuhrpolitik für Kriegsmaterial an sich ändernde aussen- und sicherheitspolitische Gegebenheiten anzupassen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass dadurch insbesondere die Aufrechterhaltung einer an die Landesverteidigung angepassten industriellen Kapazität besser berücksichtigt werden kann.
+  quote: Dadurch kann in einem klar abgesteckten Rahmen insbesondere der Aufrechterhaltung einer an die Landesverteidigung angepassten industriellen Kapazität besser Rechnung getragen werden.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 145 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.0, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 164 Zeichen, höchstens 150 (Ziel 120)
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 139 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: fd994b4cc7e3
+    kindHashes:
+      teaser: d2b4332b6e3a
+      summary: 5c802eb002d2
+      summaryEasy: 8afe74d78192
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 21213
+      outputTokens: 5256
+      seconds: 26.5
+      calls: 9
+      chf: 0.028496
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«limitata in modo adeguato»: Der deutsche Satz sagt «angemessen befristet» (zeitlich begrenzt), die Übersetzung sagt «limitata in modo adeguato» (allgemein angemessen begrenzt), was die zeitliche Begrenzung verwischt.'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«è possibile»: Der deutsche Satz sagt «soll möglich sein» (Möglichkeit soll geschaffen werden), die Übersetzung sagt «è possibile» (ist bereits möglich).'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Devono inoltre imporlo»: Der deutsche Satz sagt «müssen dies erfordern» (notwendige Bedingung), die Übersetzung sagt «devono inoltre imporlo» (müssen es auferlegen/erzwingen), was eine aktive Handlung statt einer Bedingung ausdrückt.'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:17+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:89357daedbd203a9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233585
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10021'
+    business: 20253001
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 22411
+    outputTokens: 2754
+    seconds: 46.8
+    calls: 10
+    chf: 0.005584
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«vom Kriegsmaterialgesetz geändert wird»: Der Satz sagt, die Motion verlange, dass der Bundesrat vom Kriegsmaterialgesetz geändert wird. Das Zitat sagt jedoch, der Bundesrat wird beauftragt, das Gesetz zu ändern, nicht dass er selbst geändert wird. Die Formulierung ist ungenau, aber der Kern stimmt: Die Motion will eine Gesetzesänderung. Allerdings behauptet der Satz fälschlich, der Bundesrat solle geändert werden statt das Gesetz.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Eine solche Regelung»: Der Satz sagt, eine solche Regelung dürfe höchstens vier Jahre gelten. Das Zitat bezieht sich jedoch explizit auf die Abweichung mittels Verordnung («Erfolgt die Abweichung mittels Verordnung»), nicht auf «eine solche Regelung» allgemein. Der Satz verallgemeinert die vierjährige Befristung, während das Zitat sie auf den Fall der Verordnung beschränkt.'
+    previous:
+      de.summary.1: Die Motion verlangt, dass der Bundesrat vom Kriegsmaterialgesetz geändert wird, um Abweichungen von den Bewilligungskriterien für Auslandsgeschäfte zu ermöglichen.
+      de.summaryEasy.5: Eine solche Regelung darf höchstens vier Jahre gelten.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.5, it.summary.1, it.summaryEasy.5]
+  firstDate: '2026-12-18'
+  rewrite:
+    date: '2026-12-18'
+    kinds: [teaser]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+    previous:
+      teaser:
+      - Die Motion verlangt eine Änderung des Kriegsmaterialgesetzes, um Abweichungen bei Bewilligungen für Auslandsgeschäfte zu erlauben.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6840
+        outputTokens: 678
+        seconds: 13.5
+        calls: 3
+        chf: 0.001639
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 7087
+        outputTokens: 1591
+        seconds: 7.6
+        calls: 3
+        chf: 0.009025
+        structuredOutput: json_schema

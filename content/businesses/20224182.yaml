@@ -1,0 +1,234 @@
+# KI-Texte zu Geschäft 22.4182, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224182
+number: '22.4182'
+title:
+  de: Schrittweise Erhöhung des Schweizer Beitrags für die internationale Sicherheit
+  fr: Augmentation progressive de la participation de la Suisse à la sécurité internationale
+  it: Aumento graduale del contributo della Svizzera alla sicurezza internazionale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Ausgaben für internationale Zusammenarbeit und Klimafinanzierung bis 2030 mindestens 1 Prozent des BIP erreichen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die Ausgaben für die internationale Zusammenarbeit und Klimafinanzierung schrittweise so zu erhöhen, dass sie bis 2030 mindestens 1 Prozent des BIP erreichen.
+      facts: [f1]
+    - text: Laut Bundesrat ist ein solches Finanzierungsziel aufgrund der prognostizierten Defizite im Bundeshaushalt derzeit nicht realistisch.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert mehr Geld für die internationale Zusammenarbeit und Klimafinanzierung.
+      facts: [f1]
+    - text: Die Ausgaben sollen bis 2030 mindestens 1 Prozent des BIP erreichen.
+      facts: [f1]
+    - text: Der Bundesrat sagt, dass dies wegen Defiziten im Haushalt nicht realistisch ist.
+      facts: [f3]
+    - text: Der Bundesrat will, dass die Motion abgelehnt wird.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande que les dépenses pour la coopération internationale et le financement climatique atteignent au moins 1 % du PIB d'ici 2030.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral d'augmenter progressivement les dépenses pour la coopération internationale et le financement climatique, de sorte qu'elles représentent, d'ici 2030 au plus tard, au moins 1 % du PIB.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, un tel objectif de financement n'est pas réaliste actuellement en raison des déficits prévus dans le budget fédéral.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande plus d'argent pour la coopération internationale et le financement climatique.
+      facts: [f1]
+    - text: Les dépenses doivent atteindre au moins 1 % du PIB d'ici 2030.
+      facts: [f1]
+    - text: Le Conseil fédéral dit que ce n'est pas réaliste à cause des déficits du budget.
+      facts: [f3]
+    - text: Le Conseil fédéral veut que la motion soit rejetée.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che le spese per la cooperazione internazionale e il clima raggiungano l'1% del PIL entro il 2030.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di aumentare gradualmente le spese per la cooperazione internazionale e il finanziamento internazionale per il clima, affinché entro il 2030 costituiscano almeno l'1 per cento del PIL.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, un tale obiettivo di finanziamento non è attualmente realistico a causa dei disavanzi previsti per il bilancio federale.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede più soldi per la cooperazione internazionale e il clima.
+      facts: [f1]
+    - text: Le spese devono raggiungere almeno l'1 per cento del PIL entro il 2030.
+      facts: [f1]
+    - text: Il Consiglio federale dice che non è realistico per via dei deficit del bilancio.
+      facts: [f3]
+    - text: Il Consiglio federale vuole che la mozione sia respinta.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Ausgaben für die internationale Zusammenarbeit und Klimafinanzierung schrittweise so zu erhöhen, dass sie bis 2030 mindestens 1 Prozent des BIP erreichen.
+  quote: Der Bundesrat wird beauftragt, eine schrittweise Erhöhung der Ausgaben für die internationale Zusammenarbeit und die internationale Klimafinanzierung zu beantragen, so dass sie spätestens bis 2030 zusammen mindestens 1 Prozent des BIP betragen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist ein solches Finanzierungsziel aufgrund der prognostizierten Defizite im Bundeshaushalt derzeit nicht realistisch.
+  quote: Angesichts der negativen Perspektiven des Bundeshaushaltes mit prognostizierten Defiziten in den nächsten Jahren hält der Bundesrat es nicht für realistisch, zum jetzigen Zeitpunkt ein derart ambitioniertes nationales Finanzierungsziel für die nächsten acht Jahre zu definieren.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 144 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 142 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 5b330f5a7a25
+    kindHashes:
+      teaser: 87f3f15c9b2d
+      summary: a3f07f99f78f
+      summaryEasy: 63dc07036efb
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6251
+      outputTokens: 1238
+      seconds: 10.8
+      calls: 3
+      chf: 0.007465
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«au plus tard»: Der deutsche Satz sagt ''bis 2030'', nicht ''bis spätestens 2030''. Die Übersetzung fügt eine Frist ein, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«clima»: Der deutsche Satz sagt «Klimafinanzierung», die Übersetzung sagt «cooperazione internazionale e il clima», was «internationale Zusammenarbeit und Klima» bedeutet. Der deutsche Satz hat «internationale Zusammenarbeit und Klimafinanzierung», also zwei separate Bereiche. Die Übersetzung macht aus «Klimafinanzierung» «il clima» als Teil der «cooperazione internazionale», was eine andere Tatsachenbehauptung ist.'
+      kind: addition
+rejectedFacts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Krisen wie die Pandemie, der Ukraine-Krieg und die Klimakrise den Finanzierungsbedarf für die Uno-Ziele und das Pariser Klimaabkommen erhöht haben.
+  quote: Die Corona-Pandemie und deren wirtschaftlichen Folgen, der Krieg in der Ukraine und seine Auswirkungen auf die weltweite Ernährungssicherheit, zahlreiche neue bewaffnete Konflikte und globale Spannungen sowie die sich verschärfende Klimakrise haben den Finanzierungsbedarf zur Erreichung der Uno-Ziele für eine nachhaltige Entwicklung (SDG) und die Ziele des Pariser Klimaabkommens noch einmal erhöht.
+  reason: Zitat hat 401 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:23+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5dce58c5ff271455
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224182
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8824
+    outputTokens: 1333
+    seconds: 20.0
+    calls: 4
+    chf: 0.002298
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

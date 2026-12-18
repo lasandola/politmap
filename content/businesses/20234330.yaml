@@ -1,0 +1,317 @@
+# KI-Texte zu Geschäft 23.4330, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234330
+number: '23.4330'
+title:
+  de: Verursacherprinzip bei Retouren im Online-Versandhandel anwenden
+  fr: Appliquer le principe de causalité pour les retours dans la vente par correspondance en ligne
+  it: Applicare il principio di causalità alle restituzioni effettuate nell'ambito della vendita per corrispondenza online
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Anwendung des Verursacherprinzips bei Online-Retouren.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat, zu prüfen, welche Gesetzesänderungen nötig sind, um das Verursacherprinzip bei Retouren im Online-Versandhandel sicherzustellen.
+      facts: [f1]
+    - text: Dabei sollen auch verpflichtende Regeln sowie finanzielle Anreize wie eine Lenkungsabgabe untersucht werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates, da die ökologischen Gesamtwirkungen unklar seien und die Wirtschaftsfreiheit eingeschränkt würde.
+      facts: [f5, f6, f7]
+    summaryEasy:
+    - text: Ein Postulat fordert eine Prüfung vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um Rücksendungen beim Online-Kauf.
+      facts: [f1]
+    - text: Wer die Rücksendung verursacht, soll dafür bezahlen.
+      facts: [f1]
+    - text: Auch finanzielle Anreize sollen geprüft werden.
+      facts: [f2]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f5]
+    - text: Laut Bundesrat ist der Nutzen für die Umwelt unklar.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur l'application du principe de causalité pour les retours en ligne.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner les modifications législatives nécessaires afin de garantir l'application du principe de causalité pour les retours dans la vente par correspondance en ligne.
+      facts: [f1]
+    - text: Il convient également d'examiner les dispositions obligatoires ainsi que des incitations financières, comme une taxe d'incitation.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet du postulat, car l'incidence écologique globale serait complexe à déterminer et la liberté économique serait restreinte.
+      facts: [f5, f6, f7]
+    summaryEasy:
+    - text: Un postulat demande un examen au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit des retours d'achats en ligne.
+      facts: [f1]
+    - text: Celui qui cause le retour doit payer.
+      facts: [f1]
+    - text: Des incitations financières doivent aussi être examinées.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f5]
+    - text: Selon le Conseil fédéral, l'utilité pour l'environnement est incertaine.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sull'applicazione del principio di causalità per i resi online.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare quali modifiche di legge siano necessarie per garantire l'applicazione del principio di causalità alle restituzioni nell'ambito della vendita per corrispondenza online.
+      facts: [f1]
+    - text: In tale contesto dovrebbero essere esaminate sia le disposizioni vincolanti sia gli incentivi finanziari, come ad esempio una tassa d'incentivazione.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il postulato, poiché l'impatto ecologico complessivo sarebbe incerto e la libertà economica verrebbe limitata.
+      facts: [f5, f6, f7]
+    summaryEasy:
+    - text: Un postulato chiede un esame al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda le restituzioni degli acquisti online.
+      facts: [f1]
+    - text: Chi causa la restituzione deve pagare.
+      facts: [f1]
+    - text: Devono essere esaminati anche incentivi finanziari.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f5]
+    - text: Secondo il Consiglio federale, il beneficio per l'ambiente è incerto.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, welche Gesetzesänderungen nötig sind, um das Verursacherprinzip bei Retouren im Online-Versandhandel sicherzustellen.
+  quote: Der Bundesrat wird beauftragt, zu prüfen und Bericht zu erstatten, welche Gesetzesänderungen nötig sind, um die Anwendung des Verursacherprinzips bei den Retouren im Online-Versandhandel zu gewährleisten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Im Rahmen der Prüfung sollen neben verpflichtenden Regeln auch finanzielle Anreize wie eine Lenkungsabgabe untersucht werden.
+  quote: Dabei sind nebst verpflichtenden Bestimmungen auch finanzielle Anreize wie z. B. eine Lenkungsabgabe zu untersuchen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt eine vorgezogene Retourengebühr vor, die bei Behalten der Ware rückvergütet wird.
+  quote: Die Fehlanreize könnten z.B. mittels Lenkungsabgabe behoben werden, welche bei der Bestellung in Form einer vorgezogenen Retourengebühr erhoben wird, die den Kundinnen und Kunden rückvergütet wird, wenn sie die bestellten Produkte behalten statt zurücksenden.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es keine ausreichende Rechtfertigung für einen Eingriff in die Wirtschaftsfreiheit, da die ökologischen Gesamtwirkungen unklar seien.
+  quote: Der Bundesrat sieht nach wie vor keine ausreichende Rechtfertigung für einen solchen Eingriff in die Wirtschaftsfreiheit, da die ökologischen Gesamtwirkungen solcher Massnahmen unklar sind.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass verpflichtende Bestimmungen und Lenkungsabgaben die unternehmerische Freiheit und den Konsumentennutzen einschränken würden.
+  quote: Verpflichtende Bestimmungen und Lenkungsabgaben würden die unternehmerische Freiheit und den Konsumentennutzen einschränken.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.0, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 621237ea11b4
+    kindHashes:
+      teaser: dfb55378fda9
+      summary: bd1402e99720
+      summaryEasy: 0be16255b24e
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 7053
+      outputTokens: 1366
+      seconds: 7.2
+      calls: 3
+      chf: 0.00833
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«l''incidence écologique globale serait complexe à déterminer»: Der deutsche Satz sagt die ökologischen Gesamtwirkungen seien ''unklar'', nicht dass sie ''komplex zu bestimmen'' wären. ''Unklar'' bedeutet Unsicherheit über das Ergebnis, ''komplex zu bestimmen'' bezieht sich auf die Schwierigkeit der Ermittlung.'
+      kind: addition
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Retourenquote im Schweizer Onlinehandel etwa 7% beträgt, in der Modebranche jedoch deutlich höher liegt.
+  quote: Gemäss einer aktuellen Studie beträgt die Retourenquote im Onlinehandel in der Schweiz rund 7%, d.h. jeder vierzehnte Gegenstand wird zurückgeschickt. In einzelnen Branchen liegt die durchschnittliche Quote deutlich höher,z.b. bei etwa 20% in der Modebranche
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/sr/session_5201/20261211T151354Z
+  downloadedAt: '2026-12-11T15:14:49+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3cac8fc659c27fc5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234330
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661012'
+    business: 20220310
+    de:
+      name: Luzern
+      abbreviation: LU
+    fr:
+      name: Lucerne
+      abbreviation: LU
+    it:
+      name: Lucerna
+      abbreviation: LU
+  - field: authors.organ
+    key: '10020'
+    business: 20264710
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11079
+    outputTokens: 1837
+    seconds: 23.2
+    calls: 4
+    chf: 0.002951
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

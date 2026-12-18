@@ -1,0 +1,351 @@
+# KI-Texte zu Geschäft 23.4091, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234091
+number: '23.4091'
+title:
+  de: Raum der Stille im Bundeshaus
+  fr: Pour une salle de silence dans le Palais fédéral
+  it: Una stanza del silenzio a Palazzo federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Schaffung eines Raumes der Stille und des Gebets im Bundeshaus.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Schaffung eines Raumes der Stille und des Gebets im Bundeshaus.
+      facts: [f1]
+    - text: Laut Begründung seien Atempausen des Gebets und der Kontemplation eine wertvolle Form, um wieder fokussiert an die Arbeit zu gehen.
+      facts: [f2]
+    - text: Die Verwaltungsdelegation (VD) weist darauf hin, dass während der Sessionen keine zusätzlichen geeigneten Räume zur Verfügung stünden und die konfessionelle Neutralität des Staates zu klären wäre.
+      facts: [f4, f5]
+    - text: Die VD beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion fordert einen Raum für Stille und Gebete im Bundeshaus.
+      facts: [f1]
+    - text: Laut Begründung helfen solche Pausen dabei, wieder fokussiert zu arbeiten.
+      facts: [f2]
+    - text: Die Verwaltungsdelegation sagt, dass es keine freien Räume gibt.
+      facts: [f4]
+    - text: Die Verwaltungsdelegation will die Motion ablehnen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande la création d'une salle de silence et de méditation dans le Palais fédéral.
+      facts: [f1]
+    summary:
+    - text: La motion demande la création d'une salle de silence et de méditation dans le Palais fédéral.
+      facts: [f1]
+    - text: Selon le développement, des instants de prière et de contemplation seraient un moyen précieux de se recentrer afin de reprendre le travail.
+      facts: [f2]
+    - text: La Délégation administrative (DA) indique qu'aucune salle adéquate supplémentaire n'est disponible pendant les sessions et que la neutralité confessionnelle de l'État devrait être clarifiée.
+      facts: [f4, f5]
+    - text: La DA propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion demande une salle pour le silence et les prières au Palais fédéral.
+      facts: [f1]
+    - text: Selon le développement, ces pauses aident à travailler avec plus de force.
+      facts: [f2]
+    - text: La Délégation administrative dit qu'il n'y a pas de salles libres.
+      facts: [f4]
+    - text: La Délégation administrative veut rejeter la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede la creazione di una stanza del silenzio e della preghiera a Palazzo federale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede la creazione di una stanza del silenzio e della preghiera a Palazzo federale.
+      facts: [f1]
+    - text: Secondo la motivazione, le pause di preghiera e contemplazione costituirebbero un prezioso espediente per tornare al lavoro con maggiore concentrazione.
+      facts: [f2]
+    - text: La Delegazione amministrativa (VD) fa presente che durante le sessioni non sono disponibili ulteriori locali adeguati e che andrebbe chiarita la neutralità confessionale dello Stato.
+      facts: [f4, f5]
+    - text: La VD propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione chiede una stanza per il silenzio e le preghiere a Palazzo federale.
+      facts: [f1]
+    - text: Secondo la motivazione, queste pause aiutano a lavorare con più concentrazione.
+      facts: [f2]
+    - text: La Delegazione amministrativa dice che non ci sono locali liberi.
+      facts: [f4]
+    - text: La Delegazione amministrativa vuole respingere la mozione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Schaffung eines Raumes der Stille und des Gebets im Bundeshaus.
+  quote: Schaffung eines Raumes der Stille und des Gebets.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Atempausen des Gebets und der Kontemplation eine wertvolle Form seien, um wieder fokussiert an die Arbeit zu gehen.
+  quote: Für einige sind Atempausen des Gebets und der Kontemplation eine wertvolle Form, um wieder fokussiert und gestärkt an die Arbeit zu gehen.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Die Verwaltungsdelegation beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Verwaltungsdelegation stehen im Parlamentsgebäude während der Sessionen keine zusätzlichen geeigneten Räume zur Verfügung.
+  quote: Während den Sessionen steht im Parlamentsgebäude kein zusätzlicher, geeigneter Raum zur Verfügung.
+- id: f5
+  field: response
+  lang: de
+  statement: Die Verwaltungsdelegation weist darauf hin, dass die Nutzung eines solchen Raumes im Hinblick auf die konfessionelle Neutralität des Staates geklärt werden müsste.
+  quote: Selbst wenn ein geeigneter Raum in der Nähe des Parlamentsgebäudes gefunden würde, wäre zu klären, mit welchen Auflagen die Nutzung vor dem Hintergrund des Grundsatzes der konfessionellen Neutralität des Staates zu verbinden wäre.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 73ecdb92eb4a
+    kindHashes:
+      teaser: 335781cef670
+      summary: c75cfb0c51f4
+      summaryEasy: 9b2393236956
+    sentences: 27
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Die Verwaltungsdelegation (VD)»: Die Zuschreibung an die VD ist falsch; die Zitate stammen aus der Stellungnahme des Bundesrats, nicht der Verwaltungsdelegation.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Die VD beantragt»: Die Zuschreibung an die VD ist falsch; das Zitat «Ablehnung» stammt aus dem Antrag des Bundesrats, nicht der Verwaltungsdelegation.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Die Verwaltungsdelegation sagt»: Die Zuschreibung an die Verwaltungsdelegation ist falsch; das Zitat stammt aus der Stellungnahme des Bundesrats.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Die Verwaltungsdelegation will»: Die Zuschreibung an die Verwaltungsdelegation ist falsch; das Zitat «Ablehnung» stammt aus dem Antrag des Bundesrats.'
+    usage:
+      inputTokens: 12336
+      outputTokens: 3317
+      seconds: 16.5
+      calls: 6
+      chf: 0.017353
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«instants de prière et de contemplation»: Der deutsche Satz sagt «Atempausen des Gebets und der Kontemplation», nicht «Momente des Gebets und der Kontemplation».'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«avec plus de force»: Der deutsche Satz sagt «wieder fokussiert zu arbeiten», nicht «mit mehr Kraft zu arbeiten».'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«pas de salles libres»: Der deutsche Satz sagt «keine freien Räume», der französische Satz lässt die Einschränkung «während der Sessionen» und «zusätzliche geeignete» weg.'
+      kind: omission
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«non ci sono locali liberi»: Der deutsche Satz sagt, es gebe keine freien Räume während der Sessionen. Die Übersetzung lässt die Einschränkung «während der Sessionen» weg.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:21+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c22d03c54eaecfea
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234091
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10001'
+    business: 20250500
+    de:
+      name: Büro Nationalrat
+      abbreviation: Bü-N
+    fr:
+      name: Bureau Conseil national
+      abbreviation: Bu-N
+    it:
+      name: Ufficio Consiglio nazionale
+      abbreviation: Uf-N
+  - field: drafts.competentOrgans.organ
+    key: '10027'
+    business: 20250003
+    de:
+      name: Verwaltungsdelegation
+      abbreviation: VD
+    fr:
+      name: Délégation administrative
+      abbreviation: DA
+    it:
+      name: Delegazione amministrativa
+      abbreviation: VD
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 20652
+    outputTokens: 2644
+    seconds: 37.2
+    calls: 9
+    chf: 0.005188
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Die Verwaltungsdelegation (VD)»: Die Zuschreibung an die VD ist falsch; die Zitate stammen aus der Stellungnahme des Bundesrats, nicht der Verwaltungsdelegation.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Die VD beantragt»: Die Zuschreibung an die VD ist falsch; das Zitat «Ablehnung» stammt aus dem Antrag des Bundesrats, nicht der Verwaltungsdelegation.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Die Verwaltungsdelegation sagt»: Die Zuschreibung an die Verwaltungsdelegation ist falsch; das Zitat stammt aus der Stellungnahme des Bundesrats.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Die Verwaltungsdelegation will»: Die Zuschreibung an die Verwaltungsdelegation ist falsch; das Zitat «Ablehnung» stammt aus dem Antrag des Bundesrats.'
+    error: 'gemma-4-31b: keine gültige Antwort (de.summary.4: unverändert, der Befund verlangt eine Änderung)'
+  rewrite:
+    date: '2026-12-18'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Die Motion fordert die Schaffung eines Raumes der Stille und des Gebets im Bundeshaus.
+      - Laut Begründung seien Atempausen des Gebets und der Kontemplation eine wertvolle Form, um wieder fokussiert an die Arbeit zu gehen.
+      - Die Verwaltungsdelegation (VD) weist darauf hin, dass während der Sessionen keine zusätzlichen geeigneten Räume zur Verfügung stünden und die konfessionelle Neutralität des Staates zu klären wäre.
+      - Die VD beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion fordert einen Raum für Stille und Gebete im Bundeshaus.
+      - Laut Begründung helfen solche Pausen dabei, wieder fokussiert zu arbeiten.
+      - Die Verwaltungsdelegation sagt, dass es keine freien Räume gibt.
+      - Die Verwaltungsdelegation will die Motion ablehnen.
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 7554
+        outputTokens: 984
+        seconds: 16.2
+        calls: 3
+        chf: 0.001904
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6306
+        outputTokens: 1962
+        seconds: 10.5
+        calls: 3
+        chf: 0.00967
+        structuredOutput: json_schema

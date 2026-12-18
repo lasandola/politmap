@@ -1,0 +1,296 @@
+# KI-Texte zu Geschäft 22.4175, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224175
+number: '22.4175'
+title:
+  de: Mindestlohn jetzt!
+  fr: Instaurer un salaire minimum sans plus attendre!
+  it: Salario minimo adesso!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt einen nationalen Mindestlohn von mindestens 4000 Franken und die Förderung von Mindestlöhnen in Gesamtarbeitsverträgen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, einen Entwurf für einen nationalen Mindestlohn von mindestens 4000 Franken zu präsentieren und die Festlegung von Mindestlöhnen in Gesamtarbeitsverträgen zu fördern.
+      facts: [f1]
+    - text: Personen in Ausbildungen sollen ausgenommen sein, und der Lohn soll regelmässig analog zur AHV-Rente an die Preis- und Lohnentwicklung angepasst werden.
+      facts: [f2, f3]
+    - text: Laut Bundesrat ist ein staatlicher Mindestlohn angesichts der guten arbeitsmarktlichen Ergebnisse der Schweiz nicht angezeigt; er beantragt die Ablehnung der Motion.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Eine Motion verlangt einen nationalen Mindestlohn von mindestens 4000 Franken.
+      facts: [f1]
+    - text: Lehrlinge und Personen in anderen Ausbildungen sollen nicht dazugehören.
+      facts: [f2]
+    - text: Der Lohn soll regelmässig an die Preise und Löhne angepasst werden.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande un salaire minimum national d'au moins 4000 francs et la promotion de salaires minimums dans les CCT.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de présenter un projet de loi instaurant un salaire minimum national d'au moins 4000 francs et d'encourager la fixation de salaires minimums dans les CCT.
+      facts: [f1]
+    - text: Les personnes en formation seraient exclues, et le salaire devrait être régulièrement adapté à l'évolution des prix et des salaires, à l'instar de la rente AVS.
+      facts: [f2, f3]
+    - text: Selon le Conseil fédéral, un salaire minimum étatique n'est pas indiqué au vu des bons résultats de la Suisse sur le marché du travail ; il propose le rejet de la motion.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Une motion demande un salaire minimum national d'au moins 4000 francs.
+      facts: [f1]
+    - text: Les apprentis et les personnes en formation seraient exclus.
+      facts: [f2]
+    - text: Le salaire doit être adapté régulièrement aux prix et aux salaires.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede un salario minimo nazionale di almeno 4000 franchi e la promozione di salari minimi nei CCL.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di presentare un progetto per un salario minimo nazionale di almeno 4000 franchi e di promuovere la fissazione di salari minimi nei CCL.
+      facts: [f1]
+    - text: Le persone in formazione devono essere escluse e il salario deve essere adeguato regolarmente all'evoluzione dei prezzi e dei salari, analogamente alle rendite AVS.
+      facts: [f2, f3]
+    - text: Secondo il Consiglio federale, un salario minimo statale non è indicato date le buone condizioni del mercato del lavoro svizzero; propone di respingere la mozione.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Una mozione chiede un salario minimo nazionale di almeno 4000 franchi.
+      facts: [f1]
+    - text: Apprendisti e persone in altre formazioni non devono essere inclusi.
+      facts: [f2]
+    - text: Il salario deve essere adeguato regolarmente a prezzi e salari.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, einen Entwurf für einen nationalen Mindestlohn von mindestens 4000 Franken zu präsentieren und die Festlegung von Mindestlöhnen in Gesamtarbeitsverträgen zu fördern.
+  quote: Der Bundesrat wird beauftragt, einen Entwurf für einen nationalen Mindestlohn von mindestens 4000 Franken zu präsentieren, sowie die Festlegung von Mindestlöhne in den GAV fördern.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Von dem geforderten Mindestlohn sollen Personen in Ausbildungen, wie Lehrlinge oder PraktikantInnen, ausgenommen sein.
+  quote: Vom Mindestlohn ausgenommen sind Erwerbstätige mit besonderen Vertragsformen wie Lehrlinge oder Personen in anderen Ausbildungen (PraktikantInnen).
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Mindestlohn soll regelmässig analog zur AHV-Rente an die Preis- und Lohnentwicklung angepasst werden.
+  quote: Der Mindestlohn wird regelmässig an die Lohn- und Preisentwicklung angepasst, analog zur AHV-Rente.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Mindestlöhne ein wichtiges Instrument gegen Lohndumping und für faire Löhne seien.
+  quote: Mindestlöhne sorgen für faire Löhne und sind ein wichtiges Mittel gegen Lohndumping.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Einführung eines staatlichen Mindestlohnes angesichts der guten arbeitsmarktlichen Ergebnisse der Schweiz nicht angezeigt.
+  quote: Der Bundesrat ist allerdings der Meinung, dass die Einführung eines staatlichen Mindestlohnes nicht das geeignete Mittel zur Erreichung dieser Ziele darstellt und angesichts der im internationalen Vergleich guten arbeitsmarktlichen Ergebnisse der Schweiz auch nicht angezeigt ist.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass in der Schweiz primär die Sozialpartner und nicht der Staat die Mindestlöhne festlegen sollten.
+  quote: In der Schweiz sind es in erster Linie und traditionellerweise die Sozialpartner die Mindestlöhne festlegen und nicht der Staat.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 140 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 544fa3857ed3
+    kindHashes:
+      teaser: c7b32ccbd13d
+      summary: 40d8ec956576
+      summaryEasy: b062d1c30cc1
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6544
+      outputTokens: 1236
+      seconds: 9.5
+      calls: 3
+      chf: 0.007634
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«à l''instar de la rente AVS»: Der deutsche Satz sagt nicht, dass die Anpassung analog zur AHV-Rente erfolgt, sondern nur dass sie regelmässig an Preis- und Lohnentwicklung angepasst wird.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Les apprentis»: Der deutsche Satz nennt nur ''Personen in anderen Ausbildungen'', nicht explizit ''Lehrlinge'' als separate Kategorie.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«analogamente alle rendite AVS»: Der deutsche Satz nennt nur die AHV-Rente als Analogie, nicht ''Renditen''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«a prezzi e salari»: Der deutsche Satz sagt ''an die Preise und Löhne'', wobei ''Löhne'' im Plural steht; die Übersetzung lässt den Bezug zur Preis- und Lohnentwicklung als regelmässige Anpassung weg.'
+      kind: omission
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:22+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:4eb881f15555fced
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224175
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661013'
+    business: 20240320
+    de:
+      name: Neuenburg
+      abbreviation: NE
+    fr:
+      name: Neuchâtel
+      abbreviation: NE
+    it:
+      name: Neuchâtel
+      abbreviation: NE
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10688
+    outputTokens: 1706
+    seconds: 20.8
+    calls: 4
+    chf: 0.00282
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

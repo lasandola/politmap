@@ -1,0 +1,300 @@
+# KI-Texte zu Geschäft 21.4161, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20214161
+number: '21.4161'
+title:
+  de: Preisbekanntgabeverordnung. Selbstvergleich vereinfachen
+  fr: Ordonnance sur l’indication des prix. Simplifier l’autocomparaison
+  it: Ordinanza sull’indicazione dei prezzi. Semplificare l’autocomparazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, den Selbstvergleich bei Saisonwaren zeitlich uneingeschränkt zu ermöglichen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung der Preisbekanntgabeverordnung, damit der Selbstvergleich bei Saisonwaren zeitlich uneingeschränkt möglich ist, wenn die Ware zuvor mindestens vier Wochen zum höheren Preis angeboten wurde.
+      facts: [f1]
+    - text: Die aktuelle Halbierungsregel verursache laut Begründung unverhältnismässigen Aufwand ohne Nutzen für die Kunden.
+      facts: [f2]
+    - text: Der Bundesrat hält die bestehenden Bestimmungen zur Vermeidung von Irreführungen für notwendig.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will eine Regel für Preise ändern.
+      facts: [f1]
+    - text: Bei Saisonwaren soll der Selbstvergleich zeitlich nicht mehr begrenzt sein.
+      facts: [f1]
+    - text: Das gilt, wenn die Ware vorher mindestens vier Wochen teurer war.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande de permettre l'autocomparaison pour les articles saisonniers sans limite de temps.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de l'ordonnance sur l'indication des prix afin que l'autocomparaison pour les articles saisonniers soit possible sans limite de temps, si la marchandise a été proposée auparavant au prix plus élevé pendant au moins quatre semaines.
+      facts: [f1]
+    - text: La règle de la moitié actuelle causerait, selon le développement, un effort disproportionné sans bénéfice pour les clients.
+      facts: [f2]
+    - text: Le Conseil fédéral considère les dispositions existantes pour éviter les tromperies comme nécessaires.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut changer une règle sur les prix.
+      facts: [f1]
+    - text: L'autocomparaison pour les articles saisonniers ne doit plus être limitée dans le temps.
+      facts: [f1]
+    - text: Cela s'applique si l'article était plus cher pendant au moins quatre semaines.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di consentire l'autocomparazione per gli articoli di stagione senza limiti di tempo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica dell'ordinanza sull'indicazione dei prezzi affinché l'autocomparazione per gli articoli di stagione sia possibile senza limiti di tempo, a condizione che la merce sia stata precedentemente offerta al prezzo più alto per almeno quattro settimane.
+      facts: [f1]
+    - text: Secondo la motivazione, l'attuale regola del dimezzamento causerebbe un onere sproporzionato senza alcun vantaggio per i clienti.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene necessarie le disposizioni esistenti per evitare il rischio di inganno.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole cambiare una regola sui prezzi.
+      facts: [f1]
+    - text: L'autocomparazione per gli articoli di stagione non deve avere limiti di tempo.
+      facts: [f1]
+    - text: Questo vale se la merce costava di più per almeno quattro settimane.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung der Preisbekanntgabeverordnung, um den Selbstvergleich bei Saisonwaren zeitlich uneingeschränkt zu ermöglichen, sofern die Ware zuvor mindestens vier Wochen zum höheren Preis angeboten wurde.
+  quote: Die Vorschriften über die irreführende Preisbekanntgabe (Art. 16 Abs. 1 Bst. a und Abs. 3 PBV) sind so zu vereinfachen, dass der Selbstvergleich insbesondere bei Saisonware wie Bekleidung, Schuhe, Sportartikel usw. zeitlich uneingeschränkt praktiziert werden kann, wenn die Ware unmittelbar vorher mindestens während vier Wochen zum höheren Preis tatsächlich angeboten wurde.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Halbierungsregel, welche die Dauer der Preisreduktion auf die Hälfte der Zeit des vollen Preisangebots begrenzt, nicht mehr zeitgemäss sei.
+  quote: Die sog. Halbierungsregel verursacht unverhältnismässigen Aufwand für die Anbieter und die Kontrollbehörden, ohne den Kunden einen echten Nutzen zu stiften. Die Halbierungsregel bestimmt, dass die Ware nur halb so lange mit Angabe der Preisreduktion angeboten werden darf, wie sie vorher zum vollen Preis angeboten wurde.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die bestehenden Bestimmungen zur Halbierungs- und Zweimonatsregel notwendig, um die Gefahr einer Irreführung zu vermeiden.
+  quote: Doch diese Bestimmungen sind notwendig, um die Gefahr einer Irreführung zu vermeiden, und sie gewährleisten eine wirksame Umsetzung des Bundesgesetzes gegen den unlauteren Wettbewerb (UWG; SR 241), gemäss dem die Bekanntgabe von Vergleichspreisen in irreführender Weise verboten ist.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine spezielle Regulierung für Saisonwaren aufgrund der Schwierigkeit einer Definition zu einer komplexeren Umsetzung führen würde.
+  quote: Eine besondere Regulierung für "Saisonwaren" würde zu einem weiteren kniffligen Problem führen, nämlich hinsichtlich der Abgrenzung zu den anderen Waren, denn der Begriff "Saisonware" ist ungenau und eine Definition praktisch unmöglich.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 8f4542034cbe
+    kindHashes:
+      teaser: c561d9805afa
+      summary: ddf1eac884ad
+      summaryEasy: a60665f8c8d8
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 14011
+      outputTokens: 2316
+      seconds: 15.0
+      calls: 6
+      chf: 0.015355
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5201/20261211T151354Z
+  downloadedAt: '2026-12-11T15:14:29+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0b3eca4bc4cc3758
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20214161
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19093
+    outputTokens: 1753
+    seconds: 24.5
+    calls: 7
+    chf: 0.00452
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«nicht mehr zeitgemäss»: Das Zitat kritisiert die Halbierungsregel wegen unverhältnismässigem Aufwand, sagt aber nicht, sie sei ''nicht mehr zeitgemäss''.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Halbierungs- und Zweimonatsregel»: Das Zitat nennt ''diese Bestimmungen'' als notwendig zur Vermeidung von Irreführungen, ohne explizit ''Halbierungs- und Zweimonatsregel'' zu benennen.'
+    previous:
+      de.summary.2: Die aktuelle Halbierungsregel sei laut Begründung nicht mehr zeitgemäss.
+      de.summary.3: Der Bundesrat hält die Bestimmungen zur Halbierungs- und Zweimonatsregel zur Vermeidung von Irreführungen für notwendig.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summary.3, it.summary.2, it.summary.3]

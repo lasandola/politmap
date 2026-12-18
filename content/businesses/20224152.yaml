@@ -1,0 +1,321 @@
+# KI-Texte zu Geschäft 22.4152, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224152
+number: '22.4152'
+title:
+  de: Transparenz bei Verstössen gegen die Lohngleichheit schaffen
+  fr: Plus de transparence en cas de non-respect de l'égalité des salaires
+  it: Trasparenza in caso di violazioni della parità salariale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine öffentliche Liste von Betrieben, welche die Lohngleichheitsanalyse missachten oder Diskriminierungen aufweisen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Gleichstellungsgesetzes, um Betriebe, die Analysepflichten missachten oder wiederholt Diskriminierungen aufweisen, in einer öffentlichen Liste aufzuführen.
+      facts: [f1]
+    - text: Laut Begründung würde dies die Kontrolle ermöglichen und einen Anreiz zur Bekämpfung von Lohndiskriminierung schaffen.
+      facts: [f2]
+    - text: Der Bundesrat erläutert, dass im Gleichstellungsgesetz kein behördliches Kontrollverfahren vorgesehen ist.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine öffentliche Liste von Betrieben.
+      facts: [f1]
+    - text: Darin sollen Betriebe stehen, welche die Regeln zur Lohngleichheit nicht einhalten.
+      facts: [f1]
+    - text: Laut Begründung soll dies eine gewisse Kontrolle ermöglichen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande une liste publique des entreprises qui ignorent l'analyse de l'égalité salariale ou présentent des discriminations.
+      facts: [f1]
+    summary:
+    - text: La motion demande de modifier la loi sur l'égalité afin d'inscrire sur une liste publique les entreprises qui ne respectent pas leurs obligations d'analyse ou qui présentent des discriminations répétées.
+      facts: [f1]
+    - text: Selon le développement, cela permettrait d'exercer un certain contrôle et créerait un incitatif à la lutte contre les discriminations salariales.
+      facts: [f2]
+    - text: Le Conseil fédéral explique que la loi sur l'égalité ne prévoit pas de procédure de contrôle par les autorités.
+      facts: [f3]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut une liste publique des entreprises.
+      facts: [f1]
+    - text: Elle doit citer les entreprises qui ne respectent pas l'égalité salariale.
+      facts: [f1]
+    - text: Selon le développement, cela devrait permettre un certain contrôle.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede un elenco pubblico delle imprese che ignorano l'analisi della parità salariale o presentano discriminazioni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge sulla parità dei sessi affinché le imprese che non rispettano gli obblighi di analisi o che presentano ripetutamente discriminazioni siano iscritte in un elenco pubblico.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò consentirebbe un certo controllo e creerebbe un incentivo a contrastare le discriminazioni salariali.
+      facts: [f2]
+    - text: Il Consiglio federale spiega che nella legge sulla parità dei sessi non è previsto alcun procedimento di controllo da parte delle autorità.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole un elenco pubblico di imprese.
+      facts: [f1]
+    - text: Vi devono figurare le imprese che non rispettano la parità salariale.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò dovrebbe consentire un certo controllo.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Gleichstellungsgesetzes, um Betriebe, die Analysepflichten missachten oder wiederholt Diskriminierungen aufweisen, in einer öffentlichen Liste aufzuführen.
+  quote: Der Bundesrat wird beauftragt, das Gleichstellungsgesetz so zu ändern, dass Betriebe, die innert der vorgeschriebenen Frist keine Lohngleichheitsanalyse durchgeführt haben oder deren Durchführung nicht kontrollieren lassen oder bei denen eine Lohngleichheitsanalyse wiederholt eine Diskriminierung aufgrund des Geschlechts festgestellt hat, in einer öffentlich zugänglichen Liste eingetragen werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine solche Liste die Kontrolle ermöglichen und einen Anreiz zur Bekämpfung von Lohndiskriminierung schaffen würde.
+  quote: Dies würde zum einen eine gewisse Kontrolle ermöglichen und einen Anreiz schaffen, dass Unternehmen die Lohngleichheit ernst nehmen und gegen Lohndiskriminierung vorgehen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat fehlt im Gleichstellungsgesetz im Gegensatz zum Gesetz gegen die Schwarzarbeit ein behördliches Kontrollverfahren, das einen Eintrag in eine Liste rechtfertigen würde.
+  quote: Im Gegensatz zum Bundesgesetz gegen die Schwarzarbeit (BGSA; SR 822.41) ist im Gleichstellungsgesetz kein behördliches Kontrollverfahren mit den entsprechenden Kompetenzen vorgesehen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat erläutert, dass Unternehmen mit über 100 Angestellten eine Lohngleichheitsanalyse durchführen, prüfen lassen und die Belegschaft über die Ergebnisse informieren müssen.
+  quote: Unternehmen mit mehr als 100 Arbeitnehmerinnen und Arbeitnehmern müssen eine Lohngleichheitsanalyse durchführen, diese von zugelassenen Revisorinnen und Revisoren formell überprüfen lassen und anschliessend ihre Angestellten über das Analyseergebnis informieren.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, die Wirksamkeit der Bestimmungen zur Lohngleichheitsanalyse voraussichtlich bereits im Jahr 2025 zwischenzubilanzieren.
+  quote: Der Bundesrat hat sich bereit erklärt, bereits früher, voraussichtlich im Jahr 2025, eine Zwischenbilanz zu ziehen
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 137 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 134 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: '«Ablehnung»: amtlich «Rejet»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 06d7e32bdb5c
+    kindHashes:
+      teaser: 696903cdfbd6
+      summary: a0ada9da32ca
+      summaryEasy: f1d0a714537e
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 19862
+      outputTokens: 3923
+      seconds: 21.5
+      calls: 9
+      chf: 0.023686
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«créerait un incitatif à la lutte contre les discriminations salariales»: Der deutsche Satz sagt nur ''einen Anreiz zur Bekämpfung von Lohndiskriminierung schaffen'', nicht dass dies ein zusätzlicher Effekt neben der Kontrolle wäre. Die Übersetzung fügt aber keine neue Tatsache hinzu, die nicht im deutschen Satz steht. Korrektur: Die Übersetzung ist korrekt.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:20+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:56467c5b8d671d55
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224152
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25205
+    outputTokens: 2244
+    seconds: 28.0
+    calls: 10
+    chf: 0.005939
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«die Kontrolle verbessern»: Das Zitat sagt ''eine gewisse Kontrolle ermöglichen'', nicht ''die Kontrolle verbessern''.'
+    previous:
+      de.summaryEasy.3: Laut Begründung soll dies die Kontrolle verbessern.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]
+  firstDate: '2026-12-18'
+  rewrite:
+    date: '2026-12-18'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Die Motion fordert eine Änderung des Gleichstellungsgesetzes, um Betriebe, welche die Analysepflichten missachten oder wiederholt Diskriminierungen aufweisen, in einer öffentlichen Liste aufzuführen.
+      - Laut Begründung würde dies die Kontrolle ermöglichen und einen Anreiz zur Bekämpfung von Lohndiskriminierung schaffen.
+      - Der Bundesrat erläutert, dass im Gleichstellungsgesetz kein behördliches Kontrollverfahren vorgesehen ist, das einen solchen Eintrag rechtfertigen würde.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7912
+        outputTokens: 621
+        seconds: 7.8
+        calls: 3
+        chf: 0.001831
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6580
+        outputTokens: 1267
+        seconds: 6.7
+        calls: 3
+        chf: 0.007749
+        structuredOutput: json_schema

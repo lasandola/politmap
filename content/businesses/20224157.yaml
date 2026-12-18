@@ -1,0 +1,438 @@
+# KI-Texte zu Geschäft 22.4157, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224157
+number: '22.4157'
+title:
+  de: Gleicher Lohn für gleiche Arbeit soll endlich Realität werden
+  fr: À travail égal, salaire enfin vraiment égal!
+  it: Realizzare finalmente la parità salariale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert strengere Regeln für Lohnanalysen zur Vermeidung von Lohnunterschieden zwischen Mann und Frau.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion verlangt, dass Unternehmen bei einer signifikant von null abweichenden Lohndifferenz zwischen Mann und Frau die Lohnanalyse innerhalb von zwei Jahren wiederholen müssen.
+      facts: [f1]
+    - text: Zudem sollen künftig auch Arbeitnehmervertreter und Arbeitnehmervertreterinnen über die Resultate informiert werden.
+      facts: [f2]
+    - text: Laut Begründung müsse die Toleranzschwelle von 5 Prozent abgeschafft werden, während der Bundesrat diese für notwendig hält.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert neue Regeln für die Lohnanalyse.
+      facts: [f1, f2]
+    - text: Unternehmen mit Lohnunterschieden sollen die Analyse innerhalb von zwei Jahren wiederholen.
+      facts: [f1]
+    - text: Auch Arbeitnehmervertreter sollen die Ergebnisse der Analyse erfahren.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande des règles plus strictes pour les analyses salariales afin d'éviter les écarts de salaire.
+      facts: [f1, f2]
+    summary:
+    - text: La motion demande que les entreprises doivent répéter l'analyse de l'égalité des salaires dans un délai de deux ans si un écart salarial significativement différent de zéro est constaté entre hommes et femmes.
+      facts: [f1]
+    - text: En outre, les représentants des travailleurs devraient également être informés des résultats à l'avenir.
+      facts: [f2]
+    - text: Selon le développement, le seuil de tolérance de 5 % devrait être supprimé, alors que le Conseil fédéral le juge nécessaire.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande de nouvelles règles pour l'analyse des salaires.
+      facts: [f1, f2]
+    - text: Les entreprises avec des écarts salariaux doivent répéter l'analyse d'ici deux ans.
+      facts: [f1]
+    - text: Les représentants des travailleurs doivent aussi connaître les résultats de l'analyse.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede regole più severe per le analisi salariali per evitare differenze tra uomo e donna.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede che le imprese, in caso di una differenza salariale tra uomo e donna che diverge in misura significativa da zero, debbano ripetere l'analisi salariale entro due anni.
+      facts: [f1]
+    - text: Inoltre, in futuro dovranno essere informati dei risultati anche i rappresentanti dei lavoratori.
+      facts: [f2]
+    - text: Secondo la motivazione, la soglia di tolleranza del 5 per cento dovrebbe essere abolita, mentre il Consiglio federale la ritiene necessaria.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede nuove regole per l'analisi salariale.
+      facts: [f1, f2]
+    - text: Le imprese con differenze salariali devono ripetere l'analisi entro due anni.
+      facts: [f1]
+    - text: Anche i rappresentanti dei lavoratori devono conoscere i risultati dell'analisi.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Unternehmen mit einer signifikant von null abweichenden Lohndifferenz zwischen Mann und Frau die Lohnanalyse innerhalb von zwei Jahren wiederholen müssen.
+  quote: Unternehmen, die eine signifikant von null abweichende Lohndifferenz zwischen Mann und Frau aufweisen, sollen die Lohnanalyse innerhalb der nächsten zwei Jahre wiederholen müssen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird gefordert, dass künftig auch Arbeitnehmervertreter und Arbeitnehmervertreterinnen über die Resultate der Lohnanalysen informiert werden.
+  quote: Damit Arbeitnehmervertreter und Arbeitnehmervertreterinnen ihre Rolle wahrnehmen können, sollen sie künftig ebenfalls über das Resultat der Lohnanalysen informiert werden müssen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Toleranzschwelle von 5 Prozent bei Lohnanalysen keine methodische oder juristische Rechtfertigung habe und abgeschafft werden müsse.
+  quote: Für die Toleranzschwelle bei Lohnanalysen gibt es weder eine methodische noch eine juristische Rechtfertigung, weshalb sie abgeschafft werden muss.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat trägt die Toleranzschwelle von 5 Prozent dem Einfluss von unternehmensspezifischen, objektiven und nichtdiskriminierenden Faktoren Rechnung.
+  quote: Die Toleranzschwelle trägt dem möglichen Einfluss unternehmensspezifischer, objektiver und nichtdiskriminierender Faktoren Rechnung, die im Modell nicht vollständig abgebildet sind.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält es für verfrüht, weitere Massnahmen oder eine Teilrevision des Gleichstellungsgesetzes zu initiieren.
+  quote: Der Bundesrat hält es deshalb für verfrüht, zusätzliche Massnahmen, insbesondere eine weitere Teilrevision des Gleichstellungsgesetzes, zu initiieren.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summary
+    sentence: 3
+    detail: 'Zahl ohne Beleg: 5'
+  - check: unit_not_in_quotes
+    level: fail
+    lang: de
+    text: summary
+    sentence: 3
+    detail: 'Zahl mit Einheit ohne Beleg: 5 percent'
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 33.5, Richtwert 60
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Zahl ohne Beleg: 5'
+  - check: unit_not_in_quotes
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Zahl mit Einheit ohne Beleg: 5 percent'
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summary
+    sentence: 3
+    detail: 'Zahl ohne Beleg: 5'
+  - check: unit_not_in_quotes
+    level: fail
+    lang: it
+    text: summary
+    sentence: 3
+    detail: 'Zahl mit Einheit ohne Beleg: 5 percent'
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 8e4760eb6d6e
+    kindHashes:
+      teaser: 04ba63df5b49
+      summary: a56ec713cc97
+      summaryEasy: 6c1569893a82
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 13153
+      outputTokens: 2618
+      seconds: 12.4
+      calls: 6
+      chf: 0.015746
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«alors que le Conseil fédéral le juge nécessaire»: Der deutsche Satz sagt, der Bundesrat halte die Toleranzschwelle für notwendig. Die Übersetzung sagt, der Bundesrat halte die Abschaffung für notwendig.'
+      kind: direction
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«avec des écarts salariaux»: Der deutsche Satz sagt nicht, dass Unternehmen mit Lohnunterschieden die Analyse wiederholen sollen, sondern nennt keine Bedingung für die Wiederholung.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:21+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:63979466d539ea0d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224157
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661023'
+    business: 20130308
+    de:
+      name: Waadt
+      abbreviation: VD
+    fr:
+      name: Vaud
+      abbreviation: VD
+    it:
+      name: Vaud
+      abbreviation: VD
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: ebg
+    version: 0.2.0
+    kind: Amt
+    de:
+      name: Eidgenössisches Büro für die Gleichstellung von Frau und Mann
+      abbreviation: EBG
+    fr:
+      name: Bureau fédéral de l'égalité entre femmes et hommes
+      abbreviation: BFEG
+    it:
+      name: Ufficio federale per l'uguaglianza fra donna e uomo
+      abbreviation: UFU
+  usage:
+    inputTokens: 32288
+    outputTokens: 2080
+    seconds: 29.7
+    calls: 12
+    chf: 0.00729
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: 'Zahl ohne Beleg: 5'
+    - check: unit_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: 'Zahl mit Einheit ohne Beleg: 5 percent'
+    changedSentences: 0
+    error: 'gemma-4-31b: keine gültige Antwort (de.summary.3: unverändert, der Befund verlangt eine Änderung)'
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 3
+        detail: 'Zahl ohne Beleg: 5'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 3
+        detail: 'Zahl mit Einheit ohne Beleg: 5 percent'
+      - check: number_not_in_quotes
+        level: fail
+        lang: it
+        text: summary
+        sentence: 3
+        detail: 'Zahl ohne Beleg: 5'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: it
+        text: summary
+        sentence: 3
+        detail: 'Zahl mit Einheit ohne Beleg: 5 percent'
+      sentences: [fr.summary.3, it.summary.3]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«alle zwei Jahre»: Das Zitat sagt ''innerhalb der nächsten zwei Jahre'', der Satz sagt ''alle zwei Jahre''. ''Innerhalb von zwei Jahren'' bedeutet spätestens nach zwei Jahren, ''alle zwei Jahre'' bedeutet regelmäßig alle zwei Jahre – das ist ein anderer Rhythmus.'
+    previous:
+      de.summaryEasy.2: Unternehmen mit Lohnunterschieden zwischen Mann und Frau sollen die Analyse alle zwei Jahre wiederholen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]
+  rewrite:
+    date: '2026-12-18'
+    kinds: [summary]
+    before:
+    - check: number_not_in_quotes
+      lang: de
+      text: summary
+      sentence: 3
+    - check: unit_not_in_quotes
+      lang: de
+      text: summary
+      sentence: 3
+    - check: number_not_in_quotes
+      lang: fr
+      text: summary
+      sentence: 3
+    - check: unit_not_in_quotes
+      lang: fr
+      text: summary
+      sentence: 3
+    - check: number_not_in_quotes
+      lang: it
+      text: summary
+      sentence: 3
+    - check: unit_not_in_quotes
+      lang: it
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Die Motion verlangt, dass Unternehmen bei einer signifikant von null abweichenden Lohndifferenz zwischen Mann und Frau die Lohnanalyse innerhalb von zwei Jahren wiederholen müssen.
+      - Zudem sollen künftig auch Arbeitnehmervertreter und Arbeitnehmervertreterinnen über die Resultate informiert werden.
+      - Laut Begründung müsse die Toleranzschwelle von 5 Prozent abgeschafft werden, während der Bundesrat diese für notwendig hält.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    stopped: deutsche Fassung mit Befund fail in summary
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 2444
+        outputTokens: 289
+        seconds: 4.3
+        calls: 1
+        chf: 0.000604
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

@@ -1,0 +1,253 @@
+# KI-Texte zu Geschäft 22.3771, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223771
+number: '22.3771'
+title:
+  de: Ausgleich der steigenden Brennstoffkosten durch Rückverteilung der höheren Mehrwertsteuereinnahmen direkt an die Bevölkerung über die Verbilligung von Krankenkassenprämien
+  fr: Compenser l'augmentation du prix des carburants en redistribuant à la population les recettes accrues de TVA par le biais d'une réduction des primes d'assurance-maladie
+  it: Compensare gli aumenti dei costi dei combustibili, ridistribuendo il maggior introito dell'IVA direttamente alla popolazione via riduzione dei premi casse malati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass höhere Mehrwertsteuereinnahmen aus Brennstoffkosten zur Verbilligung von Krankenkassenprämien genutzt werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat einen Gesetzesentwurf ausarbeitet, um höhere Mehrwertsteuereinnahmen aus steigenden Brennstoffkosten zur Finanzierung von Krankenkassenprämienverbilligungen an die Bevölkerung zurückzugeben.
+      facts: [f1]
+    - text: Die Begründung schätzt diese Einnahmen durch Gas und Leichtöl auf etwa 150 Millionen Franken pro Jahr und schlägt eine Verbilligung für Kinder oder junge Menschen vor.
+      facts: [f2, f3]
+    - text: Der Bundesrat gibt zu bedenken, dass eine solche Rückverteilung Haushalte in finanziellen Schwierigkeiten nicht gezielt unterstützt.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Hilfe für die Bevölkerung.
+      facts: [f1]
+    - text: Es gibt höhere Mehrwertsteuereinnahmen.
+      facts: [f1]
+    - text: Dieses Geld soll für günstigere Krankenkassenprämien genutzt werden.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande d'utiliser les recettes accrues de TVA sur les combustibles pour réduire les primes d'assurance-maladie.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral présente un projet de loi visant à redistribuer à la population les recettes accrues de TVA provenant de l'augmentation du prix des combustibles pour financer une réduction des primes d'assurance-maladie.
+      facts: [f1]
+    - text: Selon le développement, ces recettes provenant du gaz et de l'huile de chauffage légère sont estimées à environ 150 millions de francs par an, et une réduction pour les enfants ou les jeunes est proposée.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral fait remarquer qu'une telle redistribution ne soutiendrait pas de manière ciblée les ménages en difficulté financière.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande une aide pour la population.
+      facts: [f1]
+    - text: Il y a des recettes de TVA plus élevées.
+      facts: [f1]
+    - text: Cet argent doit servir à baisser les primes d'assurance-maladie.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di usare i maggiori incassi dell'IVA sui combustibili per ridurre i premi cassa malati.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale elabori un disegno di atto legislativo per restituire alla popolazione i maggiori incassi dell'IVA derivanti dall'aumento dei costi dei combustibili, sotto forma di finanziamento per la diminuzione dei premi cassa malati.
+      facts: [f1]
+    - text: Secondo la motivazione, questi incassi per gas e olio leggero sono stimati in circa 150 milioni di franchi all'anno e viene proposta una riduzione per i bambini o i giovani.
+      facts: [f2, f3]
+    - text: Il Consiglio federale fa notare che una tale ridistribuzione non sosterrebbe in modo mirato i nuclei familiari in difficoltà finanziarie.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un aiuto per la popolazione.
+      facts: [f1]
+    - text: Ci sono maggiori entrate dall'IVA.
+      facts: [f1]
+    - text: Questo denaro deve servire per premi cassa malati più bassi.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Gesetzesentwurf ausarbeiten, um höhere Mehrwertsteuereinnahmen aus steigenden Brennstoffkosten zur Finanzierung von Krankenkassenprämienverbilligungen an die Bevölkerung zurückzugeben.
+  quote: Der Bundesrat wird beauftragt, einen Gesetzesentwurf vorzulegen, um diese höheren Mehrwertsteuereinnahmen an die Bevölkerung rückzuverteilen, indem die Verbilligung von Krankenkassenprämien finanziert wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schätzt die jährlichen Mehrwertsteuereinnahmen durch den Kostenanstieg bei Gas und Leichtöl auf etwa 150 Millionen Franken.
+  quote: Bei rund 2,5 Millionen Leichtöl und 32 000 GWh Gas generiert der Kostenanstieg schätzungsweise rund 150 Millionen Franken Mehrwertsteuer pro Jahr.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, die Verbilligung der Krankenkassenprämien beispielsweise für Kinder oder junge Menschen auszugestalten.
+  quote: Die Massnahme könnte so ausgestaltet werden, dass die Krankenkassenprämien für junge Menschen oder für Kinder verbilligt werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat lässt sich nicht zuverlässig ermitteln, wie die Mehreinnahmen bei Brennstoffen das Gesamttotal der Mehrwertsteuereinnahmen beeinflussen, da Konsum in anderen Bereichen sinken könnte.
+  quote: Wie sich die Mehreinnahmen bei der Mehrwertsteuer auf Brennstoffe auf das Total der Mehrwertsteuereinnahmen auswirken, kann deshalb nicht zuverlässig ermittelt werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt zu bedenken, dass eine Rückverteilung an die gesamte Bevölkerung oder an Kinder und junge Menschen nicht gezielt Haushalte in finanziellen Schwierigkeiten unterstützt.
+  quote: Schliesslich führt eine Rückverteilung an die gesamte Bevölkerung oder an junge Menschen und Kinder zu einer breiten Streuwirkung und kommt nicht gezielt denjenigen Haushalten zu Gute, die aufgrund der steigenden Brennstoffkosten in finanziellen Schwierigkeiten geraten.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 638 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 633 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 11507411702d
+    kindHashes:
+      teaser: 4851cf3085dd
+      summary: 8a0b05165731
+      summaryEasy: c8887fffa99a
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 13253
+      outputTokens: 2364
+      seconds: 13.9
+      calls: 6
+      chf: 0.015044
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«viene proposta una riduzione per i bambini o i giovani»: Der deutsche Satz sagt, die Begründung schlägt eine Verbilligung vor, ohne zu erwähnen, für wen. Die Übersetzung behauptet fälschlich, sie gelte spezifisch für Kinder oder junge Menschen.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:12+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7757a8160e21a088
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223771
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18060
+    outputTokens: 1676
+    seconds: 22.9
+    calls: 7
+    chf: 0.004282
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«durch teure Brennstoffe»: Die Zitate erwähnen ''höhere Mehrwertsteuereinnahmen'', aber nicht, dass der Staat diese ''durch teure Brennstoffe'' ein-nimmt; das ist eine Schlussfolgerung, die nicht explizit in den Zitaten oder amtlichen Angaben steht.'
+    previous:
+      de.summaryEasy.2: Der Staat nimmt mehr Mehrwertsteuer durch teure Brennstoffe ein.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

@@ -1,0 +1,312 @@
+# KI-Texte zu Geschäft 22.439, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220439
+number: '22.439'
+title:
+  de: Freiwilliger Direktabzug der Einkommenssteuer vom Lohn
+  fr: Prélèvement direct facultatif des impôts sur le revenu
+  it: Prelievo diretto facoltativo delle imposte sul reddito
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass ein freiwilliger Direktabzug der Einkommenssteuer vom Lohn möglich wird.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass die gesetzlichen Rahmenbedingungen für einen freiwilligen Direktabzug der Einkommenssteuer vom Lohn angepasst werden.
+      facts: [f1]
+    - text: Laut Begründung würden Arbeitgeber einen Teil des Bruttolohns direkt an die Steuerbehörden überweisen, wobei die Angestellten über die Nutzung entscheiden könnten.
+      facts: [f2, f3]
+    - text: Laut Begründung werden ein Opt-out-Verfahren sowie die Prüfung einer staatlichen Entschädigung oder Unterstützung für Arbeitgeber aufgrund des zusätzlichen Aufwands vorgeschlagen.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine neue Regel für die Einkommenssteuer.
+      facts: [f1]
+    - text: Laut Begründung sollen Arbeitgeber einen Teil des Lohns direkt an die Steuerbehörden zahlen.
+      facts: [f2]
+    - text: Laut Begründung entscheiden die Angestellten selbst, ob sie das wollen.
+      facts: [f3]
+    - text: Laut Begründung soll der Abzug automatisch passieren, wenn man nicht widerspricht.
+      facts: [f4]
+    - text: Laut Begründung soll der Staat prüfen, ob er Arbeitgeber für den Aufwand entschädigt.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande de permettre un prélèvement direct facultatif des impôts sur le revenu.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande d'adapter le cadre légal afin de permettre un prélèvement direct facultatif des impôts sur le revenu.
+      facts: [f1]
+    - text: Selon le développement, les employeurs verseraient une partie du salaire brut directement aux services des contributions, les employés pouvant décider de l'utilisation de cette possibilité.
+      facts: [f2, f3]
+    - text: Selon le développement, une procédure « opt-out » ainsi que l'examen d'une indemnisation ou d'un soutien de l'État pour les employeurs en raison de la charge supplémentaire sont proposés.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut une nouvelle règle pour l'impôt sur le revenu.
+      facts: [f1]
+    - text: Selon le développement, les employeurs doivent payer une partie du salaire directement aux impôts.
+      facts: [f2]
+    - text: Selon le développement, les employés décident eux-mêmes s'ils le veulent.
+      facts: [f3]
+    - text: Selon le développement, le prélèvement doit être automatique sans opposition.
+      facts: [f4]
+    - text: Selon le développement, l'État doit examiner s'il indemnise les employeurs pour le travail.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che sia possibile un prelievo diretto facoltativo delle imposte sul reddito dal salario.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che il quadro legale venga adeguato per consentire un prelievo diretto facoltativo delle imposte sul reddito dal salario.
+      facts: [f1]
+    - text: Secondo la motivazione, i datori di lavoro verserebbero una parte del salario lordo direttamente alle autorità fiscali, mentre i dipendenti potrebbero decidere se usufruirne.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, vengono proposti una procedura di opt-out e l'esame di un'indennità o di un sostegno statale per i datori di lavoro a causa dell'onere supplementare.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una nuova regola per l'imposta sul reddito.
+      facts: [f1]
+    - text: Secondo la motivazione, i datori di lavoro devono pagare parte del salario direttamente alle autorità fiscali.
+      facts: [f2]
+    - text: Secondo la motivazione, i dipendenti decidono se vogliono farlo.
+      facts: [f3]
+    - text: Secondo la motivazione, il prelievo deve avvenire automaticamente se non si esprime dissenso.
+      facts: [f4]
+    - text: Secondo la motivazione, lo Stato deve verificare se indennizzare i datori di lavoro per l'onere.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die gesetzlichen Rahmenbedingungen sollen so angepasst werden, dass ein freiwilliger Direktabzug der Einkommenssteuer vom Lohn möglich wird.
+  quote: Die gesetzlichen Rahmenbedingungen sind so zu ändern, dass ein freiwilliger Direktabzug der Einkommenssteuer vom Lohn möglich ist.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Arbeitgeber einen Teil des Bruttolohns direkt an die Steuerbehörden überweisen würden.
+  quote: Die Arbeitgeberin oder der Arbeitgeber würde einen Teil des monatlichen Bruttolohns direkt den jeweiligen Steuerbehörden überweisen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen die Angestellten entscheiden können, ob sie diese Möglichkeit nutzen wollen.
+  quote: Letztere könnten entscheiden, ob sie diese Möglichkeit nutzen wollen oder nicht.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt ein Opt-out-Verfahren vor, bei dem der Direktabzug standardmässig erfolgt, sofern die Person nicht widerspricht.
+  quote: Um deren Nutzung zu erleichtern, könnte ein sogenanntes "Opt-out"-Verfahren vorgesehen werden, wonach der Direktabzug angewendet wird, wenn sich die angestellte Person nicht ausdrücklich dagegen entscheidet.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Aufgrund des zusätzlichen Aufwands für Arbeitgeber, insbesondere kleine Betriebe, wird eine staatliche Entschädigung oder Unterstützung vorgeschlagen.
+  quote: Deshalb sollten auch eine Entschädigung und/oder eine Unterstützung durch den Staat geprüft werden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.7, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 56.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 3cc9a345063f
+    kindHashes:
+      teaser: 027a8f2d9a63
+      summary: 95867cbe5dcb
+      summaryEasy: a01afdead5e0
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6795
+      outputTokens: 1218
+      seconds: 9.3
+      calls: 3
+      chf: 0.007731
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«automatique sans opposition»: Der deutsche Satz sagt, der Abzug soll passieren «wenn man nicht widerspricht» (Opt-out). Die Übersetzung «automatique sans opposition» suggeriert, dass Widerspruch unmöglich ist, statt dass es ein Opt-out-Verfahren gibt.'
+      kind: direction
+source:
+  snapshot: parl_ws/sr/session_5202/20261211T151450Z
+  downloadedAt: '2026-12-11T15:15:19+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:5b0975a7df5eae49
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220439
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    kind: Amt
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  usage:
+    inputTokens: 10752
+    outputTokens: 1702
+    seconds: 24.0
+    calls: 5
+    chf: 0.002831
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 5
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,313 @@
+# KI-Texte zu Geschäft 23.3346, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233346
+number: '23.3346'
+title:
+  de: Autobahn A1 auf sechs Spuren ausbauen
+  fr: Autoroute A1 à six voies
+  it: Autostrada A1. Ampliamento a sei corsie della sede stradale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Autobahn A1 auf bestimmten Abschnitten auf mindestens sechs Spuren ausbaut.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Autobahn A1 auf den Abschnitten Bern-Zürich und Lausanne-Genf auf mindestens sechs Spuren ausbaut.
+      facts: [f1]
+    - text: Laut Begründung gehört die A1 aufgrund des gestiegenen Verkehrsaufkommens zu den chronisch überlasteten Strecken.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert den Ausbau der Autobahn A1.
+      facts: [f1]
+    - text: Die Abschnitte Bern-Zürich und Lausanne-Genf sollen mindestens sechs Spuren haben.
+      facts: [f1]
+    - text: Laut Begründung gibt es auf der A1 zu viele Staus.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion annehmen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral élargisse l'autoroute A1 à au moins six voies sur certains tronçons.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral élargisse l'autoroute A1 à au moins six voies sur les tronçons Berne-Zurich et Lausanne-Genève.
+      facts: [f1]
+    - text: Selon le développement, l'A1 fait partie des tronçons chroniquement surchargés en raison de l'augmentation du volume du trafic.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande l'élargissement de l'autoroute A1.
+      facts: [f1]
+    - text: Les tronçons Berne-Zurich et Lausanne-Genève doivent avoir au moins six voies.
+      facts: [f1]
+    - text: Selon le développement, il y a trop d'embouteillages sur l'A1.
+      facts: [f3]
+    - text: Le Conseil fédéral veut accepter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale amplii l'autostrada A1 a mindestens sei corsie in determinati tratti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale amplii l'autostrada A1 a mindestens sei corsie nei tratti Berna-Zurigo e Losanna-Ginevra.
+      facts: [f1]
+    - text: Secondo la motivazione, a causa dell'aumento del traffico, la A1 appartiene ai tratti cronicamente congestionati.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede l'ampliamento dell'autostrada A1.
+      facts: [f1]
+    - text: I tratti Berna-Zurigo e Losanna-Ginevra devono avere mindestens sei corsie.
+      facts: [f1]
+    - text: Secondo la motivazione, sulla A1 ci sono troppe code.
+      facts: [f3]
+    - text: Il Consiglio federale vuole accogliere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Autobahn A1 auf den Abschnitten Bern-Zürich und Lausanne-Genf auf mindestens sechs Spuren ausbauen.
+  quote: Der Bundesrat wird beauftragt, die Autobahn A1 auf den Streckenabschnitten Bern-Zürich und Lausanne-Genf auf mindestens sechs Spuren auszubauen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die A1 ist mit 410 km die längste Autobahn der Schweiz und verbindet die Zentren Genf, Bern, Zürich und St. Gallen.
+  quote: Mit 410 km ist die A1 die längste Autobahn der Schweiz. Sie macht rund einen Fünftel des gesamten Nationalstrassennetzes aus und verbindet die Schweizer Zentren Genf, Bern, Zürich und St. Gallen auf der Ost-West-Achse.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die A1 aufgrund des gestiegenen Verkehrsaufkommens zu den chronisch überlasteten Strecken gehört.
+  quote: Dennoch gehört die A1 heute zu den chronisch überlasteten Strecken des Landes, wie die täglichen Staumeldungen zwischen Baregg und Zürich, bei Lausanne oder zwischen Kirchberg und Bern belegen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 599f77e5d5be
+    kindHashes:
+      teaser: 3fd0877c6e81
+      summary: e228be2cbce9
+      summaryEasy: c7f1d03fb666
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6464
+      outputTokens: 1153
+      seconds: 9.7
+      calls: 3
+      chf: 0.007337
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«ci sono troppe code»: Der deutsche Satz spricht von «zu vielen Staus», die Übersetzung suggeriert mit «troppe code» eine grössere Intensität («zu viele» vs. «troppe»/«exzessiv viele»). Die Bedeutung ist jedoch im Kern gleich. Bei genauerer Prüfung: «zu viele Staus» und «troppe code» sind semantisch äquivalent.'
+      kind: wording
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«trop d''embouteillages»: Der deutsche Satz sagt, es gibt «zu viele Staus», die Übersetzung sagt «trop d''embouteillages» (zu viele Staus). Das ist inhaltlich gleich, aber die Formulierung «trop» ist eine Bewertung, die im Deutschen durch «zu viele» ebenfalls enthalten ist. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+source:
+  snapshot: parl_ws/sr/session_5201/20261211T151354Z
+  downloadedAt: '2026-12-11T15:14:40+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:8d53f08b4bc95d39
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233346
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7711
+    outputTokens: 1184
+    seconds: 20.3
+    calls: 4
+    chf: 0.002016
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

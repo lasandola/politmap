@@ -1,0 +1,309 @@
+# KI-Texte zu Geschäft 23.3558, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233558
+number: '23.3558'
+title:
+  de: Ressourcenausstattung der Armee mit einer Kosten-Fähigkeiten-Planung sicherstellen
+  fr: Assurer la dotation en ressources de l'armée avec une planification des coûts et des capacités
+  it: Garantire le risorse a disposizione dell'esercito mediante una pianificazione del rapporto costi-capacità
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Sicherstellung der Ressourcenausstattung der Armee.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert, die personelle und finanzielle Ausstattung der Armee durch eine rollende Kosten-Fähigkeits-Planung zu stabilisieren.
+      facts: [f1]
+    - text: Die Planung soll den jährlichen Kostenbedarf pro Fähigkeit ermitteln, einschliesslich Investitionsaufwänden für Updates, Werterhaltungen und Ersatzkosten.
+      facts: [f2]
+    - text: Laut Bundesrat berücksichtigt das Eidgenössische Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS) Betriebskosten und werterhaltende Massnahmen bereits in der Planung.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat fordert eine neue Planung für die Armee.
+      facts: [f1]
+    - text: Die Planung soll die Kosten für Personal und Geld stabilisieren.
+      facts: [f1]
+    - text: Sie soll die jährlichen Kosten für jede Fähigkeit genau berechnen.
+      facts: [f2]
+    - text: Das Eidgenössische Departement für Verteidigung, Bevölkerungsschutz und Sport sagt, dass es solche Kosten schon plant.
+      facts: [f6]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur la dotation en ressources de l'armée.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande de stabiliser la dotation en ressources humaines et financières de l'armée au moyen d'une planification évolutive des coûts et des capacités.
+      facts: [f1]
+    - text: La planification doit déterminer le besoin en coûts annuels par capacité, y compris les frais d'investissement pour les mises à jour, le maintien de la valeur et le remplacement.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, le Département fédéral de la défense, de la protection de la population et des sports (DDPS) tient déjà compte des coûts d'exploitation et des mesures de maintien de la valeur dans la planification.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande une nouvelle planification pour l'armée.
+      facts: [f1]
+    - text: La planification doit stabiliser les coûts pour le personnel et l'argent.
+      facts: [f1]
+    - text: Elle doit calculer précisément les coûts annuels pour chaque capacité.
+      facts: [f2]
+    - text: Le Département fédéral de la défense, de la protection de la population et des sports dit qu'il planifie déjà ces coûts.
+      facts: [f6]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla garanzia delle risorse a disposizione dell'esercito.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede di stabilizzare le risorse di personale e finanziarie dell'esercito attraverso una pianificazione continua del rapporto costi-capacità.
+      facts: [f1]
+    - text: La pianificazione dovrebbe determinare il fabbisogno annuale in termini di costi per ogni capacità, comprese le spese d'investimento per aggiornamenti, misure di mantenimento del valore e costi di sostituzione.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, il Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS) tiene già conto dei costi d'esercizio e delle misure per il mantenimento del valore nella pianificazione.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede una nuova pianificazione per l'esercito.
+      facts: [f1]
+    - text: La pianificazione deve stabilizzare i costi per personale e denaro.
+      facts: [f1]
+    - text: Deve calcolare esattamente i costi annuali per ogni capacità.
+      facts: [f2]
+    - text: Il Dipartimento federale della difesa, della protezione della popolazione e dello sport dice di pianificare già tali costi.
+      facts: [f6]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Postulat fordert den Bundesrat auf, die personelle und finanzielle Ausstattung der Armee durch eine rollende Kosten-Fähigkeits-Planung zu stabilisieren.
+  quote: Der Bundesrat wird beauftragt, die Stabilität der personellen und finanziellen Ressourcenausstattung der Armee mit Hilfe einer rollenden Kosten-Fähigkeits-Planung sicherzustellen und darüber periodisch Bericht zu erstatten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Planung soll den jährlichen Kostenbedarf pro Fähigkeit ermitteln, wobei Investitionsaufwände für Updates, Werterhaltungen und Ersatzkosten enthalten sein müssen.
+  quote: Für jede Fähigkeit ist der jährliche Kostenbedarf (Betriebsaufwand plus Investitionsaufwand) zu ermitteln. Letzterer muss Updates, Werterhaltungen und die Ersatzkosten jedes Systems enthalten
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Ziel ist es, das Technologieniveau, die Armeegrösse sowie die Ressourcen langfristig durch Priorisierung im Gleichgewicht zu halten.
+  quote: Ziel der Kosten-Fähigkeits-Planung ist es, mittels Priorisierung das angestrebte Technologieniveau, die Grösse der Armee und die personelle und finanzielle Ressourcenausstattung der Armee langfristig im Gleichgewicht zu behalten.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Digitalisierung und Technologieentwicklung zu steigenden Kosten bei der Implementierung, dem Betrieb und dem Unterhalt von Rüstungssystemen führen.
+  quote: Aufgrund der raschen Technologieentwicklung und namentlich der Digitalisierung beobachten wir einen starken Anstieg des Aufwandes für die Implementierung neuer Rüstungssysteme, deren Betrieb, Unterhalt und Updates.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden Betriebskosten, werterhaltende Massnahmen und Kosten für Ausserdienststellungen bereits in der Planung berücksichtigt.
+  quote: Im Hinblick auf die Planung der Fähigkeiten der Armee und die dazu nötigen Investitionen berücksichtigt das VBS nicht nur den finanziellen Bedarf an Material, Personal und Infrastruktur, sondern auch die Betriebskosten, die Kosten für werterhaltende Massnahmen und für Ausserdienststellungen.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass ab 2024 einmal pro Legislatur eine fähigkeitsbasierte Armeebotschaft mit einem Zeithorizont von zwölf Jahren vorgelegt wird.
+  quote: Ab 2024 legt er zudem einmal pro Legislatur eine fähigkeitsbasierte Armeebotschaft vor. Diese umfasst im Rahmen der voraussichtlich zur Verfügung stehenden finanziellen Mittel die Eckwerte zur Ausrichtung der Armee über einen Zeithorizont von zwölf Jahren.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 614 Zeichen, Ziel 600
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 21 Wörter, höchstens 18 (Ziel 15)
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 656 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: d1771ff9bef6
+    kindHashes:
+      teaser: 24dec3ac9dab
+      summary: 17786695633c
+      summaryEasy: 273442bbab42
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6848
+      outputTokens: 2171
+      seconds: 17.0
+      calls: 3
+      chf: 0.010622
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Selon le Conseil fédéral»: Der deutsche Satz sagt «Laut Bundesrat», die Übersetzung sagt «Selon le Conseil fédéral». Beide bezeichnen denselben Akteur, aber die amtliche Übersetzung in der Begriffsliste ist gegeben. Doch hier ist die Bedeutung identisch. Bei genauerem Hinsehen: Kein Befund, da Name und Kürzel derselben Bundesstelle als gleich gelten.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«aggiornamenti»: Der deutsche Satz nennt ''Updates'' nicht, sondern spricht allgemein von Investitionsaufwänden.'
+      kind: addition
+    dismissed:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«les coûts pour le personnel et l''argent»: Der deutsche Satz sagt «die Kosten für Personal und Geld», was die Ausstattung mit Personal und Geld bedeutet. Die Übersetzung suggeriert «Kosten für Personal und Geld», was missverständlich ist, aber «les coûts pour» ist eine unglückliche Wiedergabe von «die Kosten für Personal und Geld». Eigentlich: Der deutsche Satz meint die Ausstattung mit Personal und Finanzen, nicht Kosten dafür. Die Übersetzung sagt «les coûts pour le personnel et l''argent», was als «Kosten für Personal und Geld» interpretierbar ist. Aber «Kosten für Personal und Geld» im Deutschen ist bereits die wörtliche Übersetzung. Bei genauerem Hinsehen: Der deutsche Originalsatz «die Kosten für Personal und Geld stabilisieren» ist selbst missverständlich. Die Übersetzung folgt dem Deutschen wörtlich. Kein Befund.'
+      kind: subject
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Le Département fédéral de la défense, de la protection de la population et des sports dit»: Der deutsche Satz sagt «Das Eidgenössische Departement für Verteidigung, Bevölkerungsschutz und Sport sagt», die Übersetzung sagt dasselbe mit dem französischen Namen. Beides ist dieselbe Stelle. Kein Befund.'
+      kind: actor
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«d''esercizio»: Der deutsche Satz nennt ''Betriebskosten'', die Übersetzung sagt ''Kosten des Betriebs'' – das ist eine Hinzufügung, die im Deutschen nicht steht. Tatsächlich: ''Betriebskosten'' ist korrekt übersetzt, aber ''werterhaltende Massnahmen'' wird zu ''misure per il mantenimento del valore'', was korrekt ist. Warte, ''Betriebskosten'' = ''costi d''esercizio'' ist korrekt. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«denaro»: Der deutsche Satz sagt ''finanzielle Ausstattung'', nicht ''Geld''. ''Denaro'' ist zu umgangssprachlich und verändert den Sinn leicht, aber eigentlich ist es dieselbe Bedeutung. Kein Befund.'
+      kind: subject
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b2e0abb887f249f1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233558
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9309
+    outputTokens: 1952
+    seconds: 33.0
+    calls: 4
+    chf: 0.002643
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

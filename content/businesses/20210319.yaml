@@ -1,0 +1,328 @@
+# KI-Texte zu Geschäft 21.319, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20210319
+number: '21.319'
+title:
+  de: Impfungen von öffentlichem Interesse müssen für alle zugänglich sein
+  fr: Des vaccins d'intérêt public qui doivent être accessibles à toutes et tous
+  it: I vaccini di interesse pubblico devono essere accessibili a tutti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Jura verlangt, dass Covid-19-Impfstoffe weltweit für alle zugänglich gemacht werden.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Jura verlangt, dass die Schweiz die Flexibilität der WTO-Abkommen verstärkt nutzt, um Covid-19-Impfstoffe weltweit zugänglich zu machen.
+      facts: [f1]
+    - text: Laut Begründung ist eine Lockerung des Patentschutzes notwendig, um den Zugang zu Impfstoffen zu verbessern.
+      facts: [f3]
+    - text: Die Urheberschaft vertritt die Ansicht, dass Impfstoffe während einer Pandemie ein öffentliches Gut sein sollten und eine vorübergehende Aufhebung des geistigen Eigentums gerechtfertigt ist.
+      facts: [f2, f4]
+    summaryEasy:
+    - text: Der Kanton Jura will, dass Covid-19-Impfstoffe weltweit für alle Menschen zugänglich sind.
+      facts: [f1]
+    - text: Die Schweiz soll dafür Regeln der WTO-Abkommen nutzen.
+      facts: [f1]
+    - text: Laut Begründung muss der Patentschutz gelockert werden.
+      facts: [f3]
+    - text: Laut Begründung könnten Impfstoffe in einer Pandemie ein öffentliches Gut sein.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Le canton du Jura demande que les vaccins contre la COVID-19 soient accessibles à toutes et tous dans le monde.
+      facts: [f1]
+    summary:
+    - text: Le canton du Jura demande que la Suisse utilise davantage la flexibilité prévue par les accords de l'OMC afin de rendre les vaccins contre la COVID-19 accessibles à toutes et tous dans le monde.
+      facts: [f1]
+    - text: Selon le développement, un assouplissement de la protection des brevets est nécessaire pour améliorer l'accès aux vaccins.
+      facts: [f3]
+    - text: L'auteur estime que les vaccins en temps de pandémie doivent être un bien commun et qu'une suspension temporaire de la propriété intellectuelle est justifiée.
+      facts: [f2, f4]
+    summaryEasy:
+    - text: Le canton du Jura veut que les vaccins contre la COVID-19 soient accessibles à tous.
+      facts: [f1]
+    - text: La Suisse doit utiliser pour cela des règles des accords de l'OMC.
+      facts: [f1]
+    - text: Selon le développement, la protection des brevets doit être assouplie.
+      facts: [f3]
+    - text: Selon le développement, les vaccins en temps de pandémie pourraient être un bien commun.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Il Canton Giura chiede che i vaccini anti-COVID siano resi accessibili a tutti a livello mondiale.
+      facts: [f1]
+    summary:
+    - text: Il Canton Giura chiede che la Svizzera utilizzi maggiormente la flessibilità prevista dagli accordi dell'OMC per rendere i vaccini anti-COVID accessibili a livello mondiale.
+      facts: [f1]
+    - text: Secondo la motivazione, è necessario allentare la protezione dei brevetti per migliorare l'accesso ai vaccini.
+      facts: [f3]
+    - text: Secondo la motivazione, l'autore ritiene che i vaccini debbano essere un bene comune durante una pandemia e che una sospensione temporanea della proprietà intellettuale sia giustificata.
+      facts: [f2, f4]
+    summaryEasy:
+    - text: Il Canton Giura vuole che i vaccini anti-COVID siano accessibili a tutti nel mondo.
+      facts: [f1]
+    - text: La Svizzera deve usare per questo le regole degli accordi dell'OMC.
+      facts: [f1]
+    - text: Secondo la motivazione, bisogna allentare la protezione dei brevetti.
+      facts: [f3]
+    - text: Secondo la motivazione, i vaccini in una pandemia potrebbero essere un bene comune.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative verlangt, dass die Schweiz die Flexibilität der WTO-Abkommen verstärkt nutzt, um Covid-19-Impfstoffe weltweit zugänglich zu machen.
+  quote: verlangt, dass die Schweiz ihrer humanitären Tradition Vorrang einräumt und darauf pocht, dass von der in den WTO-Abkommen vorgesehenen Flexibilität verstärkt Gebrauch gemacht wird, damit die Covid-19-Impfstoffe weltweit allen zugänglich sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft vertritt die Ansicht, dass Impfstoffe während einer Pandemie ein öffentliches Gut sein sollten.
+  quote: Sollten Impfstoffe in einer Pandemie nicht ein öffentliches Gut sein?
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist eine Lockerung des Patentschutzes notwendig, um den Zugang zu Impfstoffen zu verbessern.
+  quote: Um den Zugang zu den vorhandenen und künftigen Impfstoffen zu verbessern, scheint eine Lockerung des Patentschutzes unumgänglich.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft hält eine vorübergehende Aufhebung des geistigen Eigentums für gerechtfertigt.
+  quote: Die angeregte vorübergehende Aufhebung des geistigen Eigentums ist daher absolut gerechtfertigt.
+checks:
+  status: fail
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire, amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari, miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: c47247f740d3
+    kindHashes:
+      teaser: e9030284fb71
+      summary: 2929612ca640
+      summaryEasy: c333313de3c6
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«könnten»: Die Begründung stellt die Frage rhetorisch («Sollten Impfstoffe in einer Pandemie nicht ein öffentliches Gut sein?»), der Satz sagt «könnten ein öffentliches Gut sein». Das Zitat ist als rhetorische Frage zu verstehen, die eine Bejahung impliziert, aber der Satz schwächt dies zu «könnten» ab, was nicht dem assertorischen Charakter der Begründung entspricht.'
+    usage:
+      inputTokens: 13258
+      outputTokens: 2575
+      seconds: 22.4
+      calls: 6
+      chf: 0.01568
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Le canton du Jura veut que les vaccins contre la COVID-19 soient accessibles à tous»: Der deutsche Satz sagt «weltweit für alle Menschen», die französische Übersetzung lässt «weltweit» weg.'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Die Urheberschaft vertritt die Ansicht'', nicht ''Laut Begründung''. Die Übersetzung fügt eine nicht vorhandene Quellenangabe hinzu.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:16:55+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:e3148a12d97bc563
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20210319
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 19142
+    outputTokens: 1755
+    seconds: 26.3
+    calls: 9
+    chf: 0.00453
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«sollen Impfstoffe in einer Pandemie ein öffentliches Gut sein»: Der Satz behauptet als Tatsache, was im Zitat als rhetorische Frage steht («Sollten... nicht...?»), nicht als Aussage.'
+    previous:
+      de.summaryEasy.4: Laut Begründung sollen Impfstoffe in einer Pandemie ein öffentliches Gut sein.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-18'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summaryEasy:
+      - Der Kanton Jura will, dass Covid-19-Impfstoffe weltweit für alle Menschen zugänglich sind.
+      - Die Schweiz soll dafür Regeln der WTO-Abkommen nutzen.
+      - Laut Begründung muss der Patentschutz gelockert werden.
+      - Laut Begründung könnten Impfstoffe in einer Pandemie ein öffentliches Gut sein.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 2015
+        outputTokens: 318
+        seconds: 4.1
+        calls: 1
+        chf: 0.00053
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

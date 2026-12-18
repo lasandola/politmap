@@ -1,0 +1,212 @@
+# KI-Texte zu Geschäft 22.3978, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223978
+number: '22.3978'
+title:
+  de: Reaktion der Schweiz auf Erdogans illegale Kriege
+  fr: Réaction de la Suisse face aux guerres illégales menées par le président Erdogan
+  it: Reazione della Svizzera alle guerre illegali condotte dal presidente Erdogan
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert Sanktionen gegen den türkischen Präsidenten und eine Untersuchung zum Einsatz von Giftgas.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion verlangt Finanzsanktionen und Reisesperren gegen den türkischen Präsidenten sowie verantwortliche Personen in seinem Umfeld und ein proaktives Engagement für eine internationale Untersuchung zum Einsatz von Giftgas.
+      facts: [f1, f2]
+    - text: Laut Bundesrat sieht das Embargogesetz keine eigenständigen Sanktionen vor, zudem habe die Organisation für ein Verbot von Chemiewaffen die Anschuldigungen zum Giftgas 2019 nicht erhärten können.
+      facts: [f4, f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert Sanktionen gegen den türkischen Präsidenten.
+      facts: [f1]
+    - text: Sie verlangt eine Untersuchung zum Einsatz von Giftgas.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dass die Schweiz keine eigenen Sanktionen verhängen kann.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande des sanctions contre le président turc et une enquête sur l'utilisation de gaz toxiques.
+      facts: [f1, f2]
+    summary:
+    - text: La motion demande des sanctions financières et des interdictions de voyage contre le président turc ainsi que contre des personnes responsables de son entourage, et un engagement proactif en faveur d'une enquête internationale sur l'utilisation de gaz toxiques.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, la loi sur les embargos ne prévoit pas de sanctions autonomes ; en outre, l'Organisation pour l'interdiction des armes chimiques n'a pas pu étayer les allégations concernant le gaz toxique en 2019.
+      facts: [f4, f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande des sanctions contre le président turc.
+      facts: [f1]
+    - text: Elle demande une enquête sur l'utilisation de gaz toxiques.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que la Suisse ne peut pas imposer ses propres sanctions.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede sanzioni contro il presidente turco e un'indagine sull'uso di gas tossici.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione richiede sanzioni finanziarie e divieti di ingresso in Svizzera contro il presidente turco e le persone responsabili del suo entourage, nonché un impegno proattivo per un'indagine internazionale sull'uso di gas tossici.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale, la legge sugli embarghi non prevede sanzioni autonome; inoltre, l'Organizzazione per la proibizione delle armi chimiche non ha potuto confermare le accuse sull'uso di gas tossici nel 2019.
+      facts: [f4, f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede sanzioni contro il presidente turco.
+      facts: [f1]
+    - text: Chiede un'indagine sull'uso di gas tossici.
+      facts: [f2]
+    - text: Il Consiglio federale dice che la Svizzera non può imporre sanzioni proprie.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Finanzsanktionen und Reisesperren gegen den türkischen Präsidenten sowie verantwortliche Personen in seinem Umfeld.
+  quote: Finanzsanktionen und Reisesperren gegen den türkischen Präsidenten Erdogan und die für die illegalen Angriffshandlungen in Nordsyrien und dem Nordirak verantwortlichen Personen in seinem Umfeld zu verhängen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion verlangt ein proaktives Engagement für eine internationale Untersuchung bezüglich des Einsatzes von Giftgas.
+  quote: sich mit Nachdruck und proaktiv für eine internationale, unabhängige Untersuchung der glaubwürdigen Berichte über den Einsatz von Giftgas bei diesen Angriffen einzusetzen
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Türkei mit Angriffen in Nordsyrien und im Nordirak gegen völkerrechtliche Regeln verstossen hat.
+  quote: Die Türkei, angeführt durch Präsident Erdogan, hat mit Angriffshandlungen in Nordsyrien und im Nordirak gegen diese grundlegenden Regeln des friedlichen Zusammenlebens der Staatengemeinschaft verstossen
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sieht das Embargogesetz keine Möglichkeit vor, dass die Schweiz eigenständig Sanktionen verhängen kann.
+  quote: Es sieht keine Möglichkeit vor, dass die Schweiz eigenständig Sanktionen verhängen kann
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass bisher weder der UNO-Sicherheitsrat noch die EU Massnahmen im Zusammenhang mit der Situation im Nordirak oder in Nordsyrien ergriffen haben.
+  quote: Bisher haben weder der UNO-Sicherheitsrat noch die EU Massnahmen ergriffen, die in direktem Zusammenhang mit der Situation im Nordirak oder in Nordsyrien stehen
+- id: f6
+  field: response
+  lang: de
+  statement: Bezüglich des Giftgaseinsatzes merkt der Bundesrat an, dass die Organisation für ein Verbot von Chemiewaffen die Anschuldigungen 2019 nicht erhärten konnte.
+  quote: Die Organisation für ein Verbot von Chemiewaffen prüfte 2019 gemäss eigenen Angaben die Glaubwürdigkeit der entsprechenden Anschuldigungen und konnte diese nicht erhärten
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 267b6bac0b26
+    kindHashes:
+      teaser: cd324b78e81b
+      summary: d0498c995877
+      summaryEasy: 88130952763d
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6208
+      outputTokens: 1115
+      seconds: 6.5
+      calls: 3
+      chf: 0.00707
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9889504f9971dd11
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223978
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9652
+    outputTokens: 1670
+    seconds: 18.7
+    calls: 4
+    chf: 0.002598
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

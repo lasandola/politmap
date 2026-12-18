@@ -1,0 +1,278 @@
+# KI-Texte zu Geschäft 23.044, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230044
+number: '23.044'
+title:
+  de: IWF. Garantieverpflichtung für ein Darlehen an den Treuhandfonds
+  fr: FMI. Octroi d'une garantie pour un prêt au fonds fiduciaire
+  it: FMI. Iimpegno di garanzia per un prestito al Fondo fiduciario
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will den Treuhandfonds für Resilienz und Nachhaltigkeit des IWF mit einem Darlehen unterstützen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt eine Garantieverpflichtung im Umfang von 750 Millionen Franken für ein Darlehen an den Treuhandfonds für Resilienz und Nachhaltigkeit (RST) des Internationalen Währungsfonds (IWF).
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Der Bundesrat will einen Fonds des Internationalen Währungsfonds unterstützen.
+      facts: [f1]
+    - text: Die Schweizerische Nationalbank soll eine Einlage leisten.
+      facts: [f3]
+    - text: Der Bundesrat übernimmt dafür eine Garantie über 750 Millionen Franken.
+      facts: [f2]
+    - text: Der Fonds gibt Kredite für Reformen, den Klimawandel und gegen Pandemien.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut soutenir le fonds fiduciaire pour la résilience et la durabilité du FMI par un prêt.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose l'octroi d'une garantie à hauteur de 750 millions de francs pour un prêt au fonds fiduciaire pour la résilience et la durabilité (fonds fiduciaire RD) du Fonds monétaire international (FMI).
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut soutenir un fonds du Fonds monétaire international.
+      facts: [f1]
+    - text: La Banque nationale suisse doit effectuer un apport.
+      facts: [f3]
+    - text: Le Conseil fédéral assume pour cela une garantie de 750 millions de francs.
+      facts: [f2]
+    - text: Le fonds accorde des prêts pour des réformes, le climat et contre les pandémies.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole sostenere il Fondo fiduciario per la resilienza e la sostenibilità del FMI con un mutuo.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone un impegno di garanzia pari a 750 milioni di franchi per un mutuo a sostegno del Fondo fiduciario per la resilienza e la sostenibilità (RST) del Fondo monetario internazionale (FMI).
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole sostenere un fondo del Fondo monetario internazionale.
+      facts: [f1]
+    - text: La Banca nazionale svizzera deve effettuare un deposito.
+      facts: [f3]
+    - text: Il Consiglio federale assume una garanzia di 750 milioni di franchi.
+      facts: [f2]
+    - text: Il fondo concede crediti per riforme, il cambiamento climatico e contro le pandemie.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat befürwortet die Unterstützung des Treuhandfonds für Resilienz und Nachhaltigkeit (RST) des IWF durch ein Darlehen.
+  quote: Der Bundesrat sprach sich an seiner Sitzung vom 17. Mai 2023 dafür aus, dass die Schweiz den Treuhandfonds für Resilienz und Nachhaltigkeit (RST) des Internationalen Währungsfonds (IWF) mit einem Darlehen unterstützt.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat eine Botschaft für eine Garantieverpflichtung über 750 Millionen Franken verabschiedet.
+  quote: Er hat die Botschaft für eine Garantieverpflichtung im Umfang von 750 Millionen Franken verabschiedet.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Schweizerische Nationalbank soll eine Einlage von 500 Millionen Sonderziehungsrechten mit einer Laufzeit von 10 Jahren leisten.
+  quote: Das Darlehen der Schweizerischen Nationalbank (SNB) in der Höhe von 500 Millionen Sonderziehungsrechten (SZR, rund 620 Millionen Franken) soll als Einlage mit 10-jähriger Laufzeit geleistet werden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Bundesgarantie beinhaltet eine Reserve von 130 Millionen Franken für mögliche Wechselkursschwankungen des SZR.
+  quote: Die Bundesgarantie im Umfang von 750 Millionen Franken enthält eine Reserve von 130 Millionen Franken zur Abdeckung allfälliger Schwankungen des SZR-Wechselkurses.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der RST dient der Vergabe von Krediten für makroökonomische Reformen, Massnahmen gegen den Klimawandel sowie für die Pandemievorsorge und -bekämpfung.
+  quote: Der RST ermöglicht die Vergabe von IWF-Krediten für makroökonomische Reformen und strukturelle Massnahmen für die Bewältigung des Klimawandels sowie die Pandemievorsorge und -bekämpfung.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.1, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: bc057894f32a
+    kindHashes:
+      teaser: b4a41f634dbc
+      summary: 91489be260e4
+      summaryEasy: 4d9d598e212f
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 12119
+      outputTokens: 1676
+      seconds: 9.0
+      calls: 6
+      chf: 0.012299
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«le climat»: Der deutsche Satz sagt «den Klimawandel», nicht «das Klima». Es geht um Kredite für den Klimawandel, nicht für das Klima an sich.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:05+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:1003b08daa1e1d28
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230044
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14228
+    outputTokens: 1307
+    seconds: 19.5
+    calls: 7
+    chf: 0.003368
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Die Schweizerische Nationalbank soll ein Darlehen geben»: Der Satz behauptet, die SNB soll ein Darlehen geben. Das Zitat sagt, das Darlehen der SNB soll als Einlage geleistet werden, nicht dass die SNB ein Darlehen geben soll. Die SNB leistet selbst die Einlage, sie gibt kein Darlehen an den Fonds.'
+    previous:
+      de.summaryEasy.2: Die Schweizerische Nationalbank soll ein Darlehen geben.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

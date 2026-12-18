@@ -1,0 +1,347 @@
+# KI-Texte zu Geschäft 22.476, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220476
+number: '22.476'
+title:
+  de: Schützen wir die Bäuerinnen und Bauern. Für eine Ombudsstelle in Landwirtschafts- und Ernährungsfragen
+  fr: Protégeons nos agriculteurs et agricultrices. Pour un ombudsman agricole et alimentaire
+  it: Proteggiamo i nostri agricoltori. Per un organo di mediazione agricolo e alimentare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Schaffung einer unabhängigen Ombudsstelle für Landwirtschafts- und Ernährungsfragen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt die Schaffung einer unabhängigen Ombudsstelle, welche unlautere Geschäftspraktiken dokumentiert und gegebenenfalls die Unternehmen, die solche Praktiken anwenden, sanktioniert.
+      facts: [f1]
+    - text: Laut Begründung soll die Stelle als Mediatorin ein ausgeglicheneres Kräfteverhältnis sowie besseren Rechtsschutz für Landwirte gewährleisten und mit der Marktbeobachtung kooperieren, um produktionskosten deckende Preise sicherzustellen.
+      facts: [f2, f4]
+    - text: Laut Begründung stehen Landwirte bei Preisverhandlungen in einer Abhängigkeit und die Schaffung der Stelle soll dazu dienen, die UNO-Deklaration über die Rechte von Bäuerinnen und Bauern (UNDROP) einzuhalten.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative verlangt eine unabhängige Ombudsstelle für die Landwirtschaft.
+      facts: [f1]
+    - text: Diese Stelle soll unfaire Geschäftspraktiken aufschreiben und bestrafen.
+      facts: [f1]
+    - text: Sie soll Landwirten helfen, bessere Preise zu bekommen.
+      facts: [f2]
+    - text: Laut Begründung sind Landwirte bei Preisverhandlungen oft abhängig.
+      facts: [f3]
+    - text: Laut Begründung soll die Stelle auch die UNO-Rechte von Bauern einhalten.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande la création d'un organe de médiation indépendant pour l'agriculture et l'alimentation.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande la création d'un organe de médiation indépendant afin de documenter les pratiques commerciales déloyales et, le cas échéant, de sanctionner les entreprises ayant recours à ce type de pratiques.
+      facts: [f1]
+    - text: Selon le développement, cet organe doit garantir, en tant que médiateur, un meilleur équilibre des forces ainsi qu'une meilleure protection juridique pour les agriculteurs et coopérer avec l'Observatoire du marché pour assurer des prix couvrant les coûts de production.
+      facts: [f2, f4]
+    - text: Selon le développement, les agriculteurs se trouvent dans une situation de dépendance lors des négociations sur les prix et la création de cet organe doit permettre de se conformer à la Déclaration sur les droits des paysannes et des autres personnes travaillant dans les zones rurales (UNDROP) de l'ONU.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Une Iv.pa. demande un organe de médiation indépendant pour l'agriculture.
+      facts: [f1]
+    - text: Cet organe doit documenter et sanctionner les pratiques commerciales déloyales.
+      facts: [f1]
+    - text: Il doit aider les agriculteurs à obtenir de meilleurs prix.
+      facts: [f2]
+    - text: Selon le développement, les agriculteurs sont souvent dépendants lors des négociations de prix.
+      facts: [f3]
+    - text: Selon le développement, l'organe doit aussi respecter les droits de l'ONU pour les paysans.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'istituzione di un organo di mediazione indipendente per l'agricoltura e l'alimentazione.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede l'istituzione di un organo di mediazione indipendente che documenti le pratiche commerciali sleali e, se del caso, sanzioni le aziende che ricorrono a tali pratiche.
+      facts: [f1]
+    - text: Secondo la motivazione, l'organo dovrebbe garantire, in qualità di mediatore, un migliore equilibrio delle forze e una migliore protezione giuridica per gli agricoltori, e collaborare con l'analisi del mercato per assicurare prezzi che coprano i costi di produzione.
+      facts: [f2, f4]
+    - text: Secondo la motivazione, gli agricoltori si trovano in una situazione di dipendenza nelle trattative sui prezzi e l'istituzione dell'organo dovrebbe servire a conformarsi alla Dichiarazione sui diritti dei contadini e delle persone che lavorano nelle zone rurali (UNDROP) dell'ONU.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare chiede un organo di mediazione indipendente per l'agricoltura.
+      facts: [f1]
+    - text: Questo organo deve documentare e punire le pratiche commerciali sleali.
+      facts: [f1]
+    - text: Deve aiutare gli agricoltori a ottenere prezzi migliori.
+      facts: [f2]
+    - text: Secondo la motivazione, gli agricoltori sono spesso dipendenti nelle trattative sui prezzi.
+      facts: [f3]
+    - text: Secondo la motivazione, l'organo deve rispettare anche i diritti ONU dei contadini.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert die Ergänzung des Landwirtschaftsgesetzes durch die Schaffung einer unabhängigen Ombudsstelle.
+  quote: Der Bundesrat ermöglicht die Schaffung einer unabhängigen Ombudsstelle, die unlautere Geschäftspraktiken dokumentiert und gegebenenfalls die Unternehmen, die solche Praktiken anwenden, sanktioniert.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Ombudsstelle soll mit der Marktbeobachtung kooperieren und kostendeckende Preise sicherstellen.
+  quote: Die Ombudsstelle arbeitet eng mit der Marktbeobachtung zusammen und sorgt insbesondere für die Produktionskosten deckende Preise.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Landwirte bei Preisverhandlungen gegenüber Verarbeitern, Verteilern und Detailhändlern in einer Abhängigkeit stehen.
+  quote: Im Nachteil sind die Landwirtinnen und Landwirte, die sich für den Absatz ihrer Produkte zunehmend in einer Situation der Abhängigkeit befinden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll die Ombudsstelle als Mediatorin ein ausgeglicheneres Kräfteverhältnis und besseren Rechtsschutz für Landwirte gewährleisten.
+  quote: Die Ombudsstelle soll als Mediatorin in der Land- und Ernährungswirtschaft ein ausgeglicheneres Kräfteverhältnis sicherstellen, besseren Rechtsschutz für Bäuerinnen und Bauern, die sich unlauteren Praktiken gegenübersehen, ermöglichen und die Anonymität gewährleisten.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Schaffung der Stelle soll dazu dienen, die UNO-Deklaration über die Rechte von Bäuerinnen und Bauern (UNDROP) einzuhalten.
+  quote: Mit deren Schaffung in der schweizerischen Gesetzgebung wird es möglich, die UNO-Deklaration über die Rechte von Bäuerinnen und Bauern und anderen in der Landwirtschaft tätigen Personen (UNDROP) einzuhalten.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 664 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 35.8, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: fr
+    text: summary
+    detail: 805 Zeichen, höchstens 750 (Ziel 600)
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 747 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 53.8, Richtwert 60
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: c73a3f8fe820
+    kindHashes:
+      teaser: 8e1e8958180e
+      summary: 164888c1ce7a
+      summaryEasy: 07faa19de680
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 16509
+      outputTokens: 3176
+      seconds: 24.1
+      calls: 7
+      chf: 0.019433
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«coopérer avec l''Observatoire du marché pour assurer des prix couvrant les coûts de production»: Der deutsche Satz sagt, die Stelle soll mit der Marktbeobachtung kooperieren, um produktionskosten deckende Preise sicherzustellen. Die französische Übersetzung lässt den Zweck «um ... sicherzustellen» weg und stellt die Zusammenarbeit mit der Marktbeobachtung und die Preissicherung als zwei gleichberechtigte Aufgaben dar, nicht als Mittel-Zweck-Beziehung.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«a conformarsi»: Der deutsche Satz sagt, die Schaffung der Stelle soll dazu dienen, UNDROP einzuhalten. Die Übersetzung fügt hinzu, dass die Stelle selbst sich daran anpassen/conformarsi soll, was im Deutschen nicht steht.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5201/20261211T151348Z
+  downloadedAt: '2026-12-11T15:15:00+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:15fdfec9cf076239
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220476
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18220
+    outputTokens: 1984
+    seconds: 29.3
+    calls: 8
+    chf: 0.004438
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Ergänzung des Landwirtschaftsgesetzes»: Der Satz sagt, die Initiative verlange die Ergänzung des Landwirtschaftsgesetzes, was weder im Zitat noch in den amtlichen Angaben steht. Das Zitat nennt nur die Schaffung der Ombudsstelle, nicht das Gesetz.'
+    previous:
+      de.summary.1: Eine parlamentarische Initiative verlangt die Ergänzung des Landwirtschaftsgesetzes durch eine unabhängige Ombudsstelle, welche unlautere Geschäftspraktiken dokumentiert und sanktioniert.
+    changedSentences: 1
+    retranslated: [fr.summary.1, it.summary.1]

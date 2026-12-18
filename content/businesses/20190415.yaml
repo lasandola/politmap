@@ -1,0 +1,333 @@
+# KI-Texte zu Geschäft 19.415, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20190415
+number: '19.415'
+title:
+  de: Den jungen Menschen eine Stimme geben. Aktives Stimm- und Wahlrecht für 16-Jährige als erster Schritt ins aktive politische Leben
+  fr: Donner la parole aux jeunes. Le droit de vote dès 16 ans est un premier pas dans la vie politique active
+  it: Dare voce ai giovani. Diritto di voto e di elezione attivo per i sedicenni come primo passo nella vita politica attiva
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt das aktive Stimm- und Wahlrecht für Schweizerinnen und Schweizer ab 16 Jahren.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass Schweizerinnen und Schweizer ab dem 16. Altersjahr das aktive Wahl- und Stimmrecht erhalten, sofern sie nicht entmündigt sind.
+      facts: [f1]
+    - text: Laut Begründung sollen Jugendliche dadurch früher in politische Entscheidungsprozesse einsteigen und an Nationalratswahlen ohne passives Wahlrecht sowie an Bundesabstimmungen teilnehmen können.
+      facts: [f2, f3]
+    - text: Zudem könnten sie Initiativen oder Referenden unterzeichnen.
+      facts: [f3]
+    - text: Die Begründung nennt demografische Veränderungen und die Zunahme der Stimmberechtigten über fünfzig als Grund für die Änderung.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will das Stimm- und Wahlrecht ab 16 Jahren.
+      facts: [f1]
+    - text: Das gilt für Schweizerinnen und Schweizer, die nicht entmündigt sind.
+      facts: [f1]
+    - text: Laut Begründung sollen Jugendliche so früher an der Politik teilnehmen.
+      facts: [f2]
+    - text: Laut Begründung könnten sie an Nationalratswahlen und Bundesabstimmungen mitmachen.
+      facts: [f3]
+    - text: Sie könnten auch Initiativen oder Referenden unterzeichnen.
+      facts: [f3]
+    - text: Grund sind laut Begründung die demografischen Veränderungen.
+      facts: [f4]
+    - text: Laut Begründung gibt es immer mehr Stimmberechtigte über fünfzig Jahre.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande le droit de vote et d'éligibilité actif dès 16 ans pour les Suisses et les Suissesses.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que les Suisses et les Suissesses reçoivent le droit de vote et d'éligibilité actif dès l'âge de 16 ans, pour autant qu'ils ne soient pas interdits.
+      facts: [f1]
+    - text: Selon le développement, les jeunes devraient ainsi pouvoir entrer plus tôt dans les processus de décision politique et participer aux élections du Conseil national, sans être éligibles, ainsi qu'aux votations fédérales.
+      facts: [f2, f3]
+    - text: De plus, ils pourraient signer des initiatives ou des référendums.
+      facts: [f3]
+    - text: Le développement cite les changements démographiques et l'augmentation du nombre d'électeurs de plus de cinquante ans comme motif de ce changement.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut le droit de vote et d'éligibilité dès 16 ans.
+      facts: [f1]
+    - text: Cela concerne les Suisses et les Suissesses qui ne sont pas interdits.
+      facts: [f1]
+    - text: Selon le développement, les jeunes devraient ainsi participer plus tôt à la politique.
+      facts: [f2]
+    - text: Selon le développement, ils pourraient participer aux élections du Conseil national et aux votations fédérales.
+      facts: [f3]
+    - text: Ils pourraient aussi signer des initiatives ou des référendums.
+      facts: [f3]
+    - text: Le motif sont, selon le développement, les changements démographiques.
+      facts: [f4]
+    - text: Selon le développement, il y a toujours plus d'électeurs de plus de cinquante ans.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede il diritto di voto e di elezione attivo per le cittadine e i cittadini svizzeri a partire dai 16 anni.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che le cittadine e i cittadini svizzeri ricevano il diritto di voto e di elezione attivo a partire dal 16° anno di età, purché non siano interdette.
+      facts: [f1]
+    - text: Secondo la motivazione, i giovani dovrebbero così entrare più precocemente nei processi decisionali politici e poter partecipare alle elezioni del Consiglio nazionale, senza avere diritto di eleggibilità, nonché alle votazioni federali.
+      facts: [f2, f3]
+    - text: Inoltre, secondo la motivazione, potrebbero firmare iniziative o referendum.
+      facts: [f3]
+    - text: La motivazione indica i cambiamenti demografici e l'aumento del numero di aventi diritto di voto con più di cinquant'anni come motivo della modifica.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole il diritto di voto e di elezione dai 16 anni.
+      facts: [f1]
+    - text: Questo vale per le cittadine e i cittadini svizzeri non interdette.
+      facts: [f1]
+    - text: Secondo la motivazione, i giovani dovrebbero così partecipare prima alla politica.
+      facts: [f2]
+    - text: Secondo la motivazione, potrebbero partecipare alle elezioni del Consiglio nazionale e alle votazioni federali.
+      facts: [f3]
+    - text: Secondo la motivazione, potrebbero anche firmare iniziative o referendum.
+      facts: [f3]
+    - text: Il motivo sono, secondo la motivazione, i cambiamenti demografici.
+      facts: [f4]
+    - text: Secondo la motivazione, ci sono sempre più aventi diritto di voto sopra i cinquant'anni.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht vor, dass Schweizerinnen und Schweizer ab dem 16. Altersjahr das aktive Wahl- und Stimmrecht erhalten, sofern sie nicht entmündigt sind.
+  quote: Alle Schweizerinnen und Schweizer, die das 16. Altersjahr zurückgelegt haben und die nicht entmündigt sind, haben das aktive Wahl- und Stimmrecht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll ein aktives Wahl- und Stimmrecht ab 16 Jahren den Jugendlichen einen früheren Einstieg in politische Entscheidungsprozesse ermöglichen.
+  quote: Ein aktives Wahl- und Stimmrecht ab Alter 16 würde den Jugendlichen früher den Einstieg in die politischen Entscheidungsprozesse ermöglichen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt aus, dass Jugendliche dadurch an Nationalratswahlen ohne passives Wahlrecht sowie an Bundesabstimmungen teilnehmen und Initiativen oder Referenden unterzeichnen könnten.
+  quote: Sie könnten an den Nationalratswahlen ohne passives Wahlrecht und an den Abstimmungen des Bundes teilnehmen sowie Volksinitiativen und Referenden in Bundesangelegenheiten ergreifen und unterzeichnen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung nennt demografische Veränderungen und die damit verbundene Zunahme der Stimmberechtigten über fünfzig als Grund für die gewünschte Änderung.
+  quote: Die demografischen Veränderungen bringen es mit sich, dass die Zahl der Stimmberechtigten über fünfzig immer höher wird, was zu einer Verzerrung der politischen Entscheidungen führen kann.
+checks:
+  status: warn
+  rules:
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 620 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 646 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 8cdce1bc10ac
+    kindHashes:
+      teaser: 3d872819e553
+      summary: 2009264b82ad
+      summaryEasy: 10eef70d847a
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 7438
+      outputTokens: 2113
+      seconds: 11.4
+      calls: 3
+      chf: 0.010802
+      structuredOutput: json_schema
+    notes:
+    - check: ai_unclear
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«senza avere diritto di eleggibilità»: Der deutsche Satz sagt «ohne passives Wahlrecht», was bedeutet, dass sie nicht gewählt werden können. Die Übersetzung «senza avere diritto di eleggibilità» ist doppelt verneint: «senza» + «non» fehlt, aber «eleggibilità» impliziert bereits das passive Wahlrecht. Tatsächlich ist die Formulierung irreführend, da «senza avere diritto di eleggibilità» korrekt «ohne Wählbarkeitsrecht» bedeutet. Warte, das ist eigentlich korrekt. Korrektur: Die Übersetzung ist inhaltlich korrekt.'
+      kind: negation
+      originalCheck: ai_contradiction
+      shortDetail: '«senza avere diritto di eleggibilità»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«più di cinquant''anni»: Der deutsche Satz sagt «über fünfzig», was 50+ bedeutet. «Più di cinquant''anni» bedeutet «mehr als fünfzig Jahre», also 51+. Das ist eine andere Zahl.'
+      kind: number
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 7
+      detail: '«sopra i cinquant''anni»: Der deutsche Satz sagt «über fünfzig Jahre», was 50+ bedeutet. «Sopra i cinquant''anni» bedeutet «über fünfzig Jahre», also 51+. Das ist eine andere Zahl.'
+      kind: number
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«sans être éligibles»: Der deutsche Satz sagt «ohne passives Wahlrecht», was bedeutet, dass sie nicht wählbar sind. Die französische Übersetzung sagt «sans être éligibles», was bedeutet, dass sie nicht wählbar sind. Das ist korrekt. Aber die Übersetzung fügt implizit hinzu, dass sie bei Nationalratswahlen nicht wählbar sind – was im Deutschen nur durch «ohne passives Wahlrecht» ausgedrückt wird, was korrekt ist. Warte, das ist keine neue Tatsache. Tatsächlich: Die Übersetzung ist korrekt. «sans être éligibles» = «ohne passives Wahlrecht». Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:16:53+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:5c10524bbfe5c6cd
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20190415
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 10975
+    outputTokens: 1810
+    seconds: 20.8
+    calls: 5
+    chf: 0.002919
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 7
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

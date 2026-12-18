@@ -1,0 +1,259 @@
+# KI-Texte zu Geschäft 22.3225, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223225
+number: '22.3225'
+title:
+  de: Vereinfachung von Bewilligungsverfahren für bestimmte Ausnahmetransporte
+  fr: Faciliter les procédures d'autorisation pour certains transports spéciaux
+  it: Semplificazione dell'iter approvativo per determinati trasporti eccezionali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Aufhebung der Bewilligungspflicht für bestimmte Transporte mit unteilbarem Ladegut.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, die Bewilligungspflicht für Transporte mit unteilbarem Ladegut bis zu 3 Meter Breite, 4 Meter Höhe, 30 Meter Länge, 44 Tonnen Gewicht und einer Achsenbelastung von maximal 12 Tonnen aufzuheben.
+      facts: [f1]
+    - text: Laut Begründung sollen Transporte über diesen Grenzwerten bewilligungspflichtig bleiben.
+      facts: [f3]
+    - text: Laut Bundesrat könnte dies zu mehr Missbrauch, mehr Transporten auf ungeeigneten Strassen sowie geringeren Kontrollmöglichkeiten führen.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will Regeln für Transporte mit unteilbarer Ladung ändern.
+      facts: [f1]
+    - text: Für Fahrzeuge bis zu einer bestimmten Grösse und einem bestimmten Gewicht soll es keine Bewilligung mehr brauchen.
+      facts: [f1]
+    - text: Laut Begründung sollen grössere Transporte weiterhin eine Bewilligung brauchen.
+      facts: [f3]
+    - text: Der Bundesrat befürchtet mehr Missbrauch und weniger Kontrolle.
+      facts: [f4, f5]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande la suppression de l'obligation d'autorisation pour certains transports de chargement indivisible.
+      facts: [f1]
+    summary:
+    - text: La motion demande de supprimer l'obligation d'autorisation pour les transports dont le chargement est indivisible jusqu'à 3 mètres de largeur, 4 mètres de hauteur, 30 mètres de longueur, 44 tonnes de poids et une charge à l'essieu maximale de 12 tonnes.
+      facts: [f1]
+    - text: Selon le développement, les transports dépassant ces valeurs limites devraient rester soumis à autorisation.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, cela pourrait entraîner davantage d'abus, plus de transports sur des routes inadaptées ainsi que des possibilités de contrôle réduites.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut changer les règles pour les transports de chargement indivisible.
+      facts: [f1]
+    - text: Certains véhicules ne devraient plus avoir besoin d'autorisation.
+      facts: [f1]
+    - text: Selon le développement, les transports plus grands doivent garder une autorisation.
+      facts: [f3]
+    - text: Le Conseil fédéral craint plus d'abus et moins de contrôle.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'abrogazione dell'obbligo di autorizzazione per determinati trasporti di merce indivisibile.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di revocare l'obbligo di autorizzazione per i trasporti di merce indivisibile fino a 3 metri di larghezza, 4 metri di altezza, 30 metri di lunghezza, 44 tonnellate di peso e un carico assiale massimo di 12 tonnellate.
+      facts: [f1]
+    - text: Secondo la motivazione, i trasporti che superano questi limiti dovrebbero rimanere soggetti a obbligo di autorizzazione.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, ciò potrebbe portare a più irregolarità, a un aumento dei trasporti su strade non idonee e a minori possibilità di controllo.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare le regole per i trasporti di merce indivisibile.
+      facts: [f1]
+    - text: Per veicoli di certe dimensioni e peso non servirebbe più l'autorizzazione.
+      facts: [f1]
+    - text: Secondo la motivazione, i trasporti più grandi devono continuare ad avere l'autorizzazione.
+      facts: [f3]
+    - text: Il Consiglio federale teme più irregolarità e meno controlli.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Aufhebung der Bewilligungspflicht für Transporte mit unteilbarem Ladegut bei bestimmten Maximalwerten für Breite, Höhe, Länge, Gewicht und Achsenbelastung.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen anzupassen, um die Bewilligungspflicht für Transporte mit unteilbarem Ladegut für Fahrzeuge bis zu 3 Meter Breite, 4 Meter Höhe, 30 Meter Länge, 44 Tonnen Gewicht und einer Achsenbelastung von maximal 12 Tonnen aufzuheben.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Ausstellung der Bewilligungen für diese Fahrzeugmasse eine reine Formalität ohne notwendige besondere Abklärungen sei.
+  quote: Die Ausstellung der Bewilligung ist eine reine Formalität, besondere Abklärungen sind nicht notwendig.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Transporte, welche die genannten Grenzwerte für Masse und Gewicht überschreiten, sollen weiterhin bewilligungspflichtig bleiben.
+  quote: Ausnahmefahrzeuge und Transporte, deren Masse und Gewicht über den erwähnten Grenzwerten liegen, sollen weiterhin bewilligungspflichtig sein.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnte eine teilweise Aufhebung der Bewilligungspflicht zu vermehrtem Missbrauch und einer Zunahme von Ausnahmentransporten auf ungeeigneten Strassen führen.
+  quote: Eine teilweise Aufhebung der Bewilligungspflicht könnte zu vermehrtem Missbrauch führen. Zudem könnte sie eine Zunahme von Ausnahmetransporten nach sich ziehen, möglicherweise auch auf Strassen, die für solche Transporte nicht geeignet sind.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass die Aufhebung der Bewilligungspflicht die statistische Erfassung sowie die Steuerungs- und Kontrollmöglichkeiten verringern würde.
+  quote: Eine Aufhebung der Bewilligungspflicht würde diese Möglichkeiten verringern und den Kontroll- und Verwaltungsaufwand zu Lasten der Polizei verschieben.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.5, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-18'
+    promptVersion: '14'
+    textsHash: 9026a2b8c307
+    kindHashes:
+      teaser: 89eec95e80e1
+      summary: aa861aa3e404
+      summaryEasy: 683d3ae9c95f
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6901
+      outputTokens: 1753
+      seconds: 13.9
+      calls: 3
+      chf: 0.0094
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Certains véhicules»: Der deutsche Satz nennt Grösse und Gewicht als Kriterien, die Übersetzung spricht nur von ''bestimmten Fahrzeugen'' ohne diese spezifischen Kriterien.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«a un aumento dei trasporti su strade non idonee»: Der deutsche Satz nennt nur ''Missbrauch'' und ''geringere Kontrollmöglichkeiten'', nicht aber mehr Transporte auf ungeeigneten Strassen.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:03+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:45026ad195b72f77
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223225
+generated:
+  date: '2026-12-18'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.4
+  promptVersion: '14'
+  promptHash: f38e7bfa1eb8
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10842
+    outputTokens: 1741
+    seconds: 29.2
+    calls: 5
+    chf: 0.002865
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
