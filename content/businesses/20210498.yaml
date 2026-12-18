@@ -118,7 +118,7 @@ facts:
   statement: Der Bundesrat ist der Ansicht, dass die angestrebten Ziele bereits mit dem aktuellen Verfahren erreicht werden können.
   quote: Der Bundesrat erachtet die von der SGK-N vorgebrachten Anliegen als legitim, ist aber der Ansicht, dass das angestrebte Ziel auch mit dem aktuellen Verfahren erreicht werden kann.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -217,46 +217,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 580b05f4a348
     kindHashes:
       teaser: 90ee3e625005
       summary: 0e5c8cc1a40d
       summaryEasy: 8df8e98a3036
     sentences: 33
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«je eine Person für ein gemeinsames Gutachten bezeichnen»: Die Zitate sagen: Die IV-Stelle und die versicherte Person bezeichnen je eine Sachverständige oder einen Sachverständigen, und diese erstellen das Gutachten gemeinsam – nicht dass sie je eine Person für ein gemeinsames Gutachten bezeichnen.'
+    findings: []
     usage:
-      inputTokens: 19873
-      outputTokens: 5219
-      seconds: 78.0
-      calls: 11
-      chf: 0.027581
+      inputTokens: 8972
+      outputTokens: 1474
+      seconds: 7.7
+      calls: 4
+      chf: 0.009805
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«un projet législatif»: Der deutsche Satz sagt ''Ein Gesetzesentwurf'', die Übersetzung sagt ''Un projet législatif'' (ein Gesetzgebungsprojekt) – aber der entscheidende Unterschied ist, dass die Übersetzung mit ''prévoit'' (sieht vor) den Inhalt als bereits festgelegt darstellt, während der Deutsche Satz ''sieht vor'' neutraler ist. Tatsächlich ist ''prévoit'' akzeptabel. Nein, warte: Die Übersetzung sagt ''désignent'' (bezeichnen/présent), während der Deutsche Satz ''bezeichnen'' (bezeichnen) im Konjunktiv-Kontext steht. Die Übersetzung verwendet Indikativ ''désignent'' statt Konjunktiv, was eine Tatsachenbehauptung darstellt. Aber eigentlich ist ''prévoit que... désignent'' korrekter Konjunktiv im Französischen. Prüfung: ''prévoit que'' + Indikativ wäre falsch, aber ''désignent'' ist korrekter Konjunktiv Präsens (identisch mit Indikativ für ''ils/elles''). Die Übersetzung ist korrekt. Aber: Der deutsche Satz sagt ''je eine Person'', die Übersetzung sagt ''chacun un expert''. ''Person'' vs ''expert'' – das ist eine leichte Verschärfung, aber ''expert'' passt zum Kontext. Kein Befund.'
-      kind: addition
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: it
       text: summary
       sentence: 2
-      detail: '«per una perizia congiunta»: Der deutsche Satz sagt ''für ein gemeinsames Gutachten'', nicht ''für ein gemeinsames Gutachten'' als Ziel der Bezeichnung – die italienische Formulierung legt nahe, die Bezeichnung erfolge explizit ''für'' ein gemeinsames Gutachten, was im Deutschen nicht steht. Die Bezeichnung erfolgt für das gemeinsame Gutachten, aber die italienische Formulierung ''per una perizia congiunta'' ist enger gebunden an ''designino''. Allerdings: Prüfung zeigt, dies ist im Grunde dieselbe Bedeutung. Neubewertung: Die Übersetzung sagt nichts hinzu. Aber: ''esperto'' statt ''Person'' – ''Person'' ist allgemeiner. ''Esperto'' ist eine Einschränkung, die im Deutschen nicht steht. Das ist ''new_fact''/''addition''.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«esperto»: Der deutsche Satz sagt ''je eine Fachperson'', nicht ''je einen Experten''. ''Esperto'' ist spezifischer als ''Person''/''Fachperson''.'
-      kind: addition
+      detail: '«progetto di legge»: Der deutsche Satz sagt «Gesetzesentwurf», was «disegno di legge» bedeutet, nicht «progetto di legge» (Projekt/Geschäftsentwurf). Der deutsche Satz bezieht sich auf einen konkreten Gesetzesentwurf, nicht auf ein allgemeines Projekt.'
+      kind: actor
     followUp:
       rounds: 1
       sentences: 1

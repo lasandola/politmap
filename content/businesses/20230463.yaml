@@ -113,7 +113,7 @@ facts:
   statement: Die Begründung schlägt als Lösung die neue E-ID vor, die Parameterabfragen ohne Offenlegung weiterer persönlicher Daten ermöglichen könnte.
   quote: Dies wäre etwa mit der neuen E-ID möglich, die voraussichtlich Parameterabfragen wie «volljährig» oder «älter als 16» ohne weitere Offenlegung weiterer persönlichen Daten vorsieht.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -141,51 +141,38 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 60aa77089445
     kindHashes:
       teaser: 55e323d36f8d
       summary: b1a1abf34e26
       summaryEasy: 6c0bfd5a3c84
     sentences: 33
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«Nutzer»: Das Zitat spricht von «Nutzerinnen und Nutzern», nicht nur von «Nutzern»; der Satz lässt die weibliche Form weg.'
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 4
-      detail: '«ohne Offenlegung»: Das Zitat sagt «ohne weitere Offenlegung», nicht «ohne Offenlegung» – es geht um die Einschränkung auf Parameterabfragen, nicht um vollständige Absenz von Offenlegung.'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 4
-      detail: '«Selbstbestimmung der Nutzer»: Das Zitat spricht von «informationeller Selbstbestimmung» und «Nutzerinnen und Nutzern», der Satz verkürzt beides und lässt die weibliche Form sowie den wichtigen Zusatz «informationell» weg.'
+    findings: []
     usage:
-      inputTokens: 17374
-      outputTokens: 4399
-      seconds: 20.3
-      calls: 9
-      chf: 0.023621
+      inputTokens: 7196
+      outputTokens: 1589
+      seconds: 7.3
+      calls: 3
+      chf: 0.009085
       structuredOutput: json_schema
     notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«limiterebbe»: Der deutsche Satz sagt «aushöhlen» (erodieren/underminieren), die Übersetzung sagt «limitare» (einschränken). Das ist eine schwächere Aussage als im Deutschen.'
+      kind: wording
+    dismissed:
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«doivent prouver»: Der deutsche Satz sagt, alle Menschen müssen ihre Identität beweisen (faktisch, durch das Gesetz). Die Übersetzung macht daraus eine direkte Pflicht (''doivent prouver''), während der deutsche Satz eine faktische Konsequenz beschreibt, nicht eine ausdrückliche Verpflichtung.'
+      detail: '«doivent prouver»: Der deutsche Satz sagt, alle Menschen müssen ihre Identität beweisen (''müssen ... beweisen''). Die Übersetzung sagt dasselbe mit ''doivent prouver''. Kein Befund – warte, prüfe nochmals: Der deutsche Satz lautet ''müssen alle Menschen ihre Identität beweisen'', die Übersetzung ''toutes les personnes doivent prouver leur identité''. Das ist identisch. Verdict ''ok''.'
       kind: direction
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 3
-      detail: '«comprometterebbe»: Der deutsche Satz sagt ''aushöhlen'', nicht ''kompromittieren/beeinträchtigen'''
-      kind: wording
-    rounds: 2
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Verdict ''ok»'
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z
   downloadedAt: '2026-12-11T15:32:10+00:00'

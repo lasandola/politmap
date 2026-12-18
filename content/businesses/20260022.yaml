@@ -118,7 +118,7 @@ facts:
   statement: Zur Unterstützung der betroffenen Kantone bei den Kosten der Opferhilfeleistungen schlägt der Bundesrat eine Beteiligung des Bundes von 8,5 Millionen Franken vor.
   quote: Aus Solidarität mit den Kantonen schlägt der Bundesrat vor, dass sich der Bund mit 8,5 Millionen Franken an diesen ausserordentlichen Ausgaben beteiligt.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -152,42 +152,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: b5f078e227a9
+    kindHashes:
+      teaser: f9176a665b7f
+      summary: df03fb66938d
+      summaryEasy: aff40ecdae35
     sentences: 33
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«vom Bund geleiteten»: Die Zitate sagen, der runde Tisch soll ''unter der Leitung und auf Kosten des Bundes'' sein, nicht ''vom Bund geleitet''. ''Leitung'' und ''Geleitung'' sind unterschiedliche Begriffe; die Leitung kann auch eine neutrale Person/Institution meinen, während der Bund die Kosten trägt.'
+    findings: []
     usage:
-      inputTokens: 28243
-      outputTokens: 12349
-      seconds: 250.0
-      calls: 13
-      chf: 0.053993
-      structuredOutput: none
+      inputTokens: 7881
+      outputTokens: 1619
+      seconds: 9.3
+      calls: 3
+      chf: 0.009586
+      structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 1
-      detail: '«les victimes de l''incendie»: Der deutsche Satz sagt ''Brandkatastrophe'', nicht nur ''Brand'' oder ''Incendie''; die Übersetzung reduziert auf ''l''incendie'', aber dies ist im Kontext akzeptabel. Warte: Kein Befund, da keine Tatsachenänderung.'
-      kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
       sentence: 3
-      detail: '«cet argent est pour les personnes aidées»: Der deutsche Satz sagt das Geld gibt es Personen, die auch Hilfe vom Kanton bekommen (Anspruchsvoraussetzung). Die Übersetzung sagt, das Geld sei ''für'' die vom Kanton Geholften (Zweckbestimmung), nicht dass diese Bedingung für den Anspruch ist.'
-      kind: subject
+      detail: '«cet argent est pour»: Der deutsche Satz sagt nicht, dass das Geld speziell ''für'' diese Personen bestimmt ist, sondern dass diese Personen es erhalten. Die Übersetzung suggeriert einen anderen Zweckbestimmungszusammenhang.'
+      kind: addition
     - check: ai_new_fact
       lang: it
-      text: summaryEasy
+      text: summary
       sentence: 4
-      detail: '«per cercare soluzioni»: Der deutsche Satz sagt nicht, dass der runde Tisch zur Suche nach Lösungen dient, sondern nur dass er finanziert wird.'
+      detail: '«Per solidarietà verso i Cantoni»: Der deutsche Satz sagt «Aus Solidarität mit den Kantonen», die Übersetzung fügt «verso» hinzu, was «gegenüber» bedeutet und eine Richtung impliziert, die im Deutschen nicht steht.'
       kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«il denaro spetta a chi»: Der deutsche Satz sagt «Das Geld gibt es», was eine Gewährung beschreibt. «Spetta a» bedeutet «zusteht», was einen Rechtsanspruch impliziert. Der deutsche Satz sagt aber nicht, dass das Geld zusteht, sondern dass es gegeben wird.'
+      kind: actor
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:46:24+00:00'

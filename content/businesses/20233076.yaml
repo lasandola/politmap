@@ -140,8 +140,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '13'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: da6415714580
     kindHashes:
       teaser: 3b3e46752cc9
@@ -153,38 +153,42 @@ checks:
       lang: de
       text: summary
       sentence: 3
-      detail: '«überproportional»: Die Stellungnahme des Bundesrats sagt, EU/EFTA-Staatsangehörige leisten ''deutlich mehr Beiträge an die soziale Vorsorge'' und beziehen ''hingegen mehr Leistungen der Arbeitslosenversicherung''. Der Satz fügt ''überproportional'' hinzu, was nicht im Zitat steht und eine neue Bewertung impliziert.'
+      detail: '«überproportional»: Die Stellungnahme des Bundesrats sagt, EU/EFTA-Staatsangehörige beziehen ''mehr Leistungen der Arbeitslosenversicherung, als sie Beiträge bezahlen'', nicht ''überproportional''. ''Überproportional'' ist eine neue Behauptung.'
     usage:
-      inputTokens: 21170
-      outputTokens: 4859
-      seconds: 26.4
-      calls: 11
-      chf: 0.027279
+      inputTokens: 6530
+      outputTokens: 1627
+      seconds: 7.9
+      calls: 3
+      chf: 0.008799
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 2
-      detail: '«venir dans le pays pour bénéficier des assurances sociales»: Der deutsche Satz sagt nur ''in die Sozialwerke einzuwandern'', nicht ''ins Land kommen, um Sozialversicherungen zu nutzen'''
+      detail: '«venir dans le pays pour bénéficier des assurances sociales»: Der deutsche Satz sagt «in die Sozialwerke einzuwandern», nicht «ins Land kommen, um Sozialversicherungen zu nutzen». Die Übersetzung fügt den Zweck der Einwanderung hinzu.'
       kind: addition
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 1
-      detail: '«Un postulat»: Der deutsche Satz sagt, das Postulat verlangt vom Bundesrat einen Bericht; die Übersetzung lässt den Bundesrat als Adressaten weg'
-      kind: actor
+      detail: '«demande un rapport»: Der deutsche Satz sagt «vom Bundesrat», der Adressat fehlt in der Übersetzung.'
+      kind: omission
     - check: ai_contradiction
       lang: it
       text: summary
+      sentence: 2
+      detail: '«ridurre gli incentivi a immigrare per beneficiare delle assicurazioni sociali»: Der deutsche Satz spricht von Anreizen ''in die Sozialwerke einzuwandern'', nicht von Anreizen ''für Zuwanderer'' allgemein. Die Übersetzung verschiebt den Fokus auf ''beneficiare'' (profitieren/benefit), während es im Deutschen um die Zuwanderung selbst geht. Zudem wird ''Zuwanderer'' als Zielgruppe der Massnahmen genannt, nicht als Subjekt der Anreize.'
+      kind: direction
+    dismissed:
+    - check: ai_new_fact
+      lang: it
+      text: summary
       sentence: 3
-      detail: '«alla previdenza sociale»: Der deutsche Satz sagt ''soziale Vorsorge'', nicht ''previdenza sociale'' (Sozialversicherung/Altersvorsorge). Die Übersetzung ändert den Bereich von ''soziale Vorsorge'' (allgemeiner) zu ''previdenza sociale'' (spezifischer Alterssystem).'
-      kind: actor
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
+      detail: '«UE o AELS»: Der deutsche Satz nennt ''EU oder EFTA'', die Übersetzung sagt ''UE o AELS''. AELS ist die französische/italienische Abkürzung für EFTA, keine inhaltliche Änderung. Aber: Die Übersetzung fügt ''alla previdenza sociale'' hinzu, was im Deutschen nicht steht – der deutsche Satz sagt ''soziale Vorsorge'', nicht ''previdenza sociale'' als explizite Kategorie. Prüfung: Der deutsche Satz hat ''soziale Vorsorge'', die Übersetzung ''previdenza sociale'' – das ist die korrekte Übersetzung. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 source:
   snapshot: parl_ws/nr/session_5204/20261211T151953Z
   downloadedAt: '2026-12-11T15:22:18+00:00'

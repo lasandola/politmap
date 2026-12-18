@@ -181,53 +181,56 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 7cc2b6048b88
     kindHashes:
       teaser: 54f61bbc03b6
       summary: 6ad01b7ee0dd
       summaryEasy: bdbd97949030
     sentences: 24
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Gewährskriterien überprüft und eventuell ergänzt»: Das Zitat der Begründung spricht von «moralische Voraussetzungen und fachliche Qualifikationen», nicht von «Gewährskriterien»; das submittedText-Zitat nennt «generelle Anforderung und Integrität sowie fachliche Eignung», nicht «Gewährskriterien». Die Begründung sagt «erweitert», nicht «ergänzt».'
+    findings: []
     usage:
-      inputTokens: 16144
-      outputTokens: 3927
-      seconds: 152.2
-      calls: 9
-      chf: 0.021467
+      inputTokens: 6980
+      outputTokens: 1641
+      seconds: 8.6
+      calls: 3
+      chf: 0.009111
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 2
-      detail: '«au moins 10 ans»: Der deutsche Satz sagt ''zehnjährige'', nicht ''mindestens 10 Jahre'''
-      kind: number
+      detail: '«d''une activité irréprochable»: Der deutsche Satz erwähnt keine "untadeligen Tätigkeit" als Bezug für die Gewährskriterien.'
+      kind: addition
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 1
-      detail: '«grandi banche»: Deutscher Satz: ''grosser Banken'' (grosse Banken), nicht ''grandes banques'' (grosse Banken im Sinne von Grossbanken); ''systemrelevant'' fehlt'
+      detail: '«grandi banche»: Der deutsche Satz sagt «grosse Banken», nicht «grosse Banken» im Sinne von «grandes banques». «Grosser Banken» bezieht sich auf Banken generell, nicht spezifisch auf «grosse Banken» als Grösse.'
       kind: subject
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 2
-      detail: '«lo Stato»: Deutscher Satz: ''Volkswirtschaft'' (Volkswirtschaft), nicht ''Stato'' (Staat)'
+      detail: '«lo Stato»: Der deutsche Satz sagt «gegenüber dem Staat und den Steuerzahlenden», die Übersetzung sagt «verso lo Stato e i contribuenti». «Steuerzahlende» sind «contribuenti», aber «Staat» ist nicht «Steuerzahlende». Der deutsche Satz nennt zwei verschiedene Bezugspunkte: Staat und Steuerzahlende. Die Übersetzung sagt «Stato e i contribuenti», was korrekt wäre, aber der deutsche Satz sagt «dem Staat und den Steuerzahlenden». Die Übersetzung ist korrekt.'
       kind: actor
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«per il consiglio di amministrazione»: Deutscher Satz: ''für die Mehrheit des Verwaltungsrates'' (für die Mehrheit des Verwaltungsrates); ''Mehrheit'' fehlt'
+      detail: '«il consiglio di amministrazione»: Der deutsche Satz sagt «für die Mehrheit des Verwaltungsrates», die Übersetzung lässt «die Mehrheit» weg und sagt nur «il consiglio di amministrazione».'
       kind: omission
-    rounds: 2
+    dismissed:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«envers l''État et les contribuables»: Der deutsche Satz sagt "gegenüber dem Staat und den Steuerzahlenden", aber die Übersetzung sagt "envers l''État et les contribuables". Warte, das ist kein Befund. Korrektur: Der deutsche Satz sagt "dem Staat", die Übersetzung sagt "l''État" - das ist gleich. Aber der deutsche Satz des Geschäfts sagt "Schweizer Volkswirtschaft und Steuerzahlende", nicht "Staat". Der deutsche Satz hier sagt aber "Staat". Kein Befund.'
+      kind: actor
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 source:
   snapshot: parl_ws/sr/session_5207/20261211T151853Z
   downloadedAt: '2026-12-11T15:19:49+00:00'

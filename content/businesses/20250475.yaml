@@ -96,7 +96,7 @@ facts:
   statement: Die Begründung führt an, dass Personen in Pflegeheimen jährlich bis zu 8'395 Franken zusätzlich zu Franchise und Selbstbehalt an die Pflegekosten bezahlen müssen.
   quote: Die Finanzierung der Pflegekosten sieht vor, dass die Person bis zu CHF 8'395 pro Jahr - zusätzlich zum normalen Selbstbehalt und der Franchise - an die Pflegekosten bezahlen muss.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -131,50 +131,28 @@ checks:
       family: kimi
       endpoint: infomaniak
     date: '2026-12-17'
-    promptVersion: '11'
+    promptVersion: '14'
     textsHash: e04c75bf6a9c
     kindHashes:
       teaser: 6337035c1ba1
       summary: 53fd7c5e2944
       summaryEasy: 4aa465848280
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Kanton oder Gemeinde»: Das Zitat sagt ''je nach Kanton bzw. Gemeinde'', aber der Satz lässt ''bzw.'' weg und setzt ''oder'' – das ist zwar eine leichte Umformulierung, aber der entscheidende Punkt ist: Das Zitat sagt ''sofern ihr Wohnkanton die Kosten nicht übernimmt'', was eine wichtige Einschränkung ist. Der Satz behauptet aber auch, es handle sich um ''ärztlich verordnete Spitex-Leistungen'' – das steht im Zitat. Prüfung: Der Satz sagt ''je nach Kanton oder Gemeinde'', das Zitat sagt ''je nach Kanton bzw. Gemeinde''. ''bzw.'' bedeutet ''oder'', also keine Tatsachenänderung. Aber: Der Satz lässt die Bedingung ''sofern ihr Wohnkanton die Kosten nicht übernimmt'' völlig weg. Das ist eine neue Tatsache? Nein, eigentlich eine weggelassene Einschränkung. Der Satz behauptet aber nichts Falsches. Allerdings: Der Satz impliziert, dass die 5''613 Franken generell gelten, während das Zitat sagt, dies gilt nur, wenn der Wohnkanton nicht übernimmt. Das ist eine neue Tatsachenbehauptung, da der Satz nicht erwähnt, dass der Kanton auch übernehmen könnte. Jedoch ist das eher eine weggelassene Information. Laut Instruktion: ''behauptet er eine Tatsache, die weder in seinen Zitaten noch in den amtlichen Angaben steht''. Die 5''613 Franken stehen im Zitat, ''ärztlich verordnet'' steht im Zitat. ''je nach Kanton oder Gemeinde'' ist eine Umformulierung von ''je nach Kanton bzw. Gemeinde''. Die fehlende Bedingung ist keine neue Tatsachenbehauptung, sondern eine weggelassene Einschränkung. Aber: Der Satz sagt implizit, dass die Kosten ''bis zu 5''613 Franken'' anfallen, ohne die Bedingung zu nennen. Das ist nicht falsch, aber unvollständig. Laut Regel: ''auch wenn der Satz kürzer ist, anders formuliert, zusammenfasst''. Der Satz ist also ok. Warte – ich muss genauer prüfen. Der Satz sagt: ''zahlen Pflegebedürftige bei ärztlich verordneten Spitex-Leistungen je nach Kanton oder Gemeinde bis zu 5''613 Franken pro Jahr zusätzlich zu Franchise und Selbstbehalt.'' Das Zitat sagt: ''muss die Pflegebedürftige ... je nach Kanton bzw. Gemeinde eine Patientenbeteiligung leisten, sofern ihr Wohnkanton die Kosten nicht übernimmt. Diese kann bis zu CH 5''613 pro Jahr betragen.'' Der Satz lässt ''sofern ihr Wohnkanton die Kosten nicht übernimmt'' weg. Das ist eine wichtige Einschränkung. Aber behauptet der Satz etwas, was nicht in den Zitaten steht? Nein, er behauptet nicht, dass der Kanton nie übernimmt. Er sagt nur, dass die Kosten ''bis zu 5''613'' anfallen können, was stimmt. Das ist eine Zusammenfassung. Also ok.'
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«bei Pflegekosten»: Das Zitat bezieht sich auf ''Pflegekosten'' allgemein, aber der Kontext im Zitat davor (nicht zitiert, aber derselbe Abschnitt) geht um Pflegeheime. Der Satz sagt aber ''bei Pflegekosten'', was allgemeiner ist. Aber das Zitat sagt explizit ''Die Finanzierung der Pflegekosten''. Das ist ok. Warte, der Satz sagt ''bei Pflegekosten jährlich bis zu 8''395 Franken''. Das Zitat sagt ''bis zu CHF 8''395 pro Jahr - zusätzlich zum normalen Selbstbehalt und der Franchise - an die Pflegekosten bezahlen muss''. Das passt. Aber: Das Zitat bezieht sich auf Pflegeheime (Kontext aus dem vorherigen Zitat), der Satz sagt aber nur ''bei Pflegekosten''. Ist das eine neue Tatsache? Eigentlich nicht, denn das Zitat sagt selbst ''Pflegekosten''. Allerdings: Der Satz lässt den Kontext ''Pflegeheim'' weg und sagt allgemein ''bei Pflegekosten''. Das könnte missverständlich sein, da die 8''395 spezifisch für Pflegeheime gelten (laut Zusammenhang), nicht für Spitex. Aber das Zitat selbst sagt nur ''Pflegekosten''. Hmm, aber im Gesamtzusammenhang der Initiative geht es um beides. Der Satz ist eine korrekte Zusammenfassung des Zitats. Also ok? Nein, warte. Der Satz behauptet ''bei Pflegekosten'', was im Zitat steht. Aber: Das Zitat ist aus demselben statementOfReasons, und der vorherige Satz im Zitat (nicht zitiert) geht um ''stationäre Pflege''. Der Satz hier lässt ''stationäre'' weg. Aber das Zitat, auf das er sich stützt, sagt selbst nur ''Pflegekosten''. Also ist das ok. Aber Moment – der Satz könnte so verstanden werden, dass die 8''395 für alle Pflegekosten gelten, während sie nur für stationäre Pflege gelten. Aber das Zitat, auf das er sich stützt, sagt explizit ''Die Finanzierung der Pflegekosten''. Der Satz ist also eine korrekte Wiedergabe. Ich ändere zu ok. Nein, nochmals prüfen: Der Satz sagt ''bei Pflegekosten'', das Zitat sagt ''an die Pflegekosten''. Das ist identisch. Also ok.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«Menschen»: Das Zitat sagt ''die Pflegebedürftige'', nicht ''Menschen''. Aber das ist nur eine Vereinfachung. Kritischer: Das Zitat sagt ''sofern ihr Wohnkanton die Kosten nicht übernimmt'' und ''ärztlich verordnete Spitex-Leistungen''. Der Satz lässt beides weg und sagt nur ''Menschen bei Spitex-Leistungen''. Das ist eine starke Vereinfachung. Aber behauptet er etwas Neues? Er sagt ''Menschen'' statt ''Pflegebedürftige'', was eine allgemeinere Bezeichnung ist, aber nicht falsch. Er lässt ''ärztlich verordnet'' weg. Aber das ist eine Zusammenfassung. Laut Regel: ''auch wenn der Satz kürzer ist, anders formuliert, zusammenfasst''. Der Satz ist also ok, solange er nichts Falsches behauptet. ''Menschen bei Spitex-Leistungen'' ist nicht falsch, nur allgemeiner. Aber: Der Satz impliziert, dass alle Menschen bei Spitex-Leistungen diese Kosten haben, während das Zitat einschränkt auf ''ärztlich verordnet'' und ''sofern der Kanton nicht übernimmt''. Das ist aber keine neue Tatsachenbehauptung, sondern eine weggelassene Einschränkung. Der Satz bleibt sachlich korrekt: Es kann bis zu 5''613 Franken kosten. Also ok.'
+    findings: []
     usage:
-      inputTokens: 18895
-      outputTokens: 6092
-      seconds: 379.2
-      calls: 10
-      chf: 0.029613
+      inputTokens: 7276
+      outputTokens: 1438
+      seconds: 10.7
+      calls: 3
+      chf: 0.00868
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
-      text: summary
-      sentence: 3
-      detail: '«la personne doit payer»: Der deutsche Satz sagt ''muss die Person bezahlen'' (Notwendigkeit/Feststellung), die Übersetzung mit ''doit'' suggeriert eher eine Pflicht/Aufforderung, aber im Kontext ist dies akzeptabel. Jedoch: Der deutsche Satz sagt ''bei Pflegekosten'', die Übersetzung sagt ''pour les frais de soins'' – dies ist eine leichte Abweichung, aber keine Tatsachenänderung. Kein Befund.'
-      kind: actor
-    - check: ai_new_fact
-      lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«les gens»: Der deutsche Satz sagt ''zahlen Menschen'' allgemein, die Übersetzung ''les gens'' ist äquivalent. Kein Befund. Warte: Der deutsche Satz hat ''bei Spitex-Leistungen'', die Übersetzung hat ''pour les soins à domicile'' – dies entspricht ''Spitex-Leistungen''. Kein Befund.'
+      detail: '«Selon le développement»: Der deutsche Satz sagt nur ''Laut Begründung zahlen Menschen bei Spitex-Leistungen bis zu 5''613 Franken pro Jahr extra''. Die französische Übersetzung fügt hinzu, dass dies für ''les soins à domicile'' gilt, was im Deutschen nicht explizit steht. Allerdings ist ''Spitex-Leistungen'' gleichbedeutend mit ''soins à domicile''. Korrektur: Kein Befund, da ''Spitex-Leistungen'' und ''soins à domicile'' dieselbe Bedeutung haben.'
       kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5216/20261217T100213Z
   downloadedAt: '2026-12-17T10:04:13+00:00'

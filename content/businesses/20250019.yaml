@@ -124,7 +124,7 @@ facts:
   statement: Die Kantone sollen verpflichtet werden, den Zugang zu Schulden- und Budgetberatungsstellen während der Sanierungsverfahren zu gewährleisten.
   quote: Die Kantone sollen mit einer neuen Bestimmung verpflichtet werden, den Zugang zu Beratungsstellen im Hinblick auf die neuen Sanierungsverfahren zu gewährleisten, um die nötigen Budgetkompetenzen zu vermitteln.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -157,47 +157,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: ad13de77b6c9
     kindHashes:
       teaser: f4d7db884dfa
       summary: f735cc158322
       summaryEasy: 45105498ba70
     sentences: 36
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«Abzahlungspflicht»: Die Zitate sprechen davon, dass der Schuldner ''alle verfügbaren Mittel an die Gläubiger abgeben'' muss, nicht von einer ''Abzahlungspflicht''.'
+    findings: []
     usage:
-      inputTokens: 18788
-      outputTokens: 4949
-      seconds: 59.0
-      calls: 9
-      chf: 0.02612
+      inputTokens: 7744
+      outputTokens: 2266
+      seconds: 16.8
+      calls: 3
+      chf: 0.011444
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 5
-      detail: '«tout leur argent»: Der deutsche Satz sagt nur ''alles Geld'', nicht ''alles ihr Geld'' im Sinne des gesamten Vermögens; ''tout leur argent'' suggeriert den gesamten Besitz, während der deutsche Satz neutraler ''alles Geld'' (wörtlich: all money) verwendet. Zudem fehlt im Deutschen die Präposition ''an'' bei ''geben'', was im Französischen korrekt wiedergegeben ist, aber ''tout leur argent'' ist stärker als ''alles Geld''.'
-      kind: addition
+      detail: '«donner tout leur argent»: Der deutsche Satz sagt, sie müssen alles Geld abgeben, nicht dass sie es den Gläubigern geben. Die Übersetzung fügt den Empfänger hinzu, der im Deutschen nicht genannt ist.'
+      kind: subject
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«chi ha un reddito regolare»: Der deutsche Satz sagt «Leute mit festem Einkommen», nicht «Chi ha un reddito regolare» (wer ein regelmässiges Einkommen hat). Zwar ist die Bedeutung ähnlich, aber «reddito regolare» suggeriert ein regelmässiges Einkommen aus Arbeit, während «festes Einkommen» auch andere regelmässige Einkünfte meinen kann. Dennoch: Die Übersetzung fügt keine neue Tatsache hinzu, sondern ist inhaltlich gleich. → ok'
-      kind: addition
+      detail: '«chi ha un reddito regolare»: Der deutsche Satz sagt «Leute mit festem Einkommen», während die Übersetzung «chi ha» (wer hat) verwendet, was eine allgemeinere Bedingung ausdrückt statt einer konkreten Personengruppe. Die Bedeutung ist jedoch im Kontext dieselbe.'
+      kind: wording
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 5
-      detail: '«dare tutto il denaro ai creditori»: Der deutsche Satz sagt «alles Geld an die Gläubiger geben», was bedeutet, dass sie ihren Überschuss oder verfügbares Einkommen abgeben müssen. Die Übersetzung «dare tutto il denaro» (alles Geld geben) suggeriert, dass sie ihr gesamtes Vermögen und Einkommen abgeben müssen, was zu absoluter Mittellosigkeit führen würde. Der deutsche Satz meint jedoch eine Abzahlungspflicht über mehrere Jahre, nicht die Hingabe des gesamten Geldes. Zudem fehlt «alles Geld» im Deutschen als absolute Formulierung – es geht um eine Abzahlungspflicht, nicht um die Hingabe des gesamten Geldes.'
+      detail: '«dare tutto il denaro ai creditori»: Der deutsche Satz sagt, andere Personen müssen «alles Geld an die Gläubiger geben», während die Übersetzung «dare tutto il denaro ai creditori» (alles Geld den Gläubigern geben) sagt. Die Übersetzung lässt jedoch die Bedeutung einer Abzahlungspflicht über mehrere Jahre im Sinne eines Sanierungsverfahrens vermissen, was im deutschen Satz durch «mehrere Jahre lang» und den Kontext des Sanierungsverfahrens impliziert ist. Die Übersetzung suggeriert eine totale Hingabe aller Mittel, was nicht dem deutschen Satz entspricht.'
       kind: subject
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:43:30+00:00'

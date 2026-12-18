@@ -118,7 +118,7 @@ facts:
   statement: Die Begründung weist darauf hin, dass die Schweiz Palästina bis zum jetzigen Zeitpunkt nicht als Staat anerkannt hat.
   quote: die Schweiz Palästina bis heute nicht als Staat anerkannt hat
 checks:
-  status: fail
+  status: warn
   rules:
   - check: sentence_over_target
     level: warn
@@ -143,71 +143,57 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: ca44388222aa
     kindHashes:
       teaser: 159e228d95f9
       summary: 20fe55b66ff3
       summaryEasy: 5ebf91ef8e00
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 6
-      detail: '«an der UNO»: Das Zitat sagt «an der UNO-Versammlung vom 29. November 2012», nicht nur «an der UNO».'
+    findings: []
     usage:
-      inputTokens: 10904
-      outputTokens: 3670
-      seconds: 42.0
-      calls: 6
-      chf: 0.017552
+      inputTokens: 8476
+      outputTokens: 1731
+      seconds: 8.2
+      calls: 4
+      chf: 0.010279
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 4
-      detail: '«le 29 novembre 2012»: Der deutsche Satz nennt das Datum nicht als Zeitpunkt der Zustimmung, sondern als Datum der UNO-Versammlung, bei der der Status verliehen wurde. Die Übersetzung suggeriert fälschlich, die Schweiz habe erst am 29. November 2012 zugestimmt.'
+      detail: '«le 29 novembre 2012»: Der deutsche Satz nennt das Datum nicht explizit, sondern nur ''zugestimmt''.'
       kind: addition
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«La Suisse»: Der deutsche Satz sagt, die Schweiz solle Massnahmen treffen; der französische Satz sagt, die Schweiz solle handeln. Das ist inhaltlich ähnlich, aber der deutsche Satz nennt explizit ''Massnahmen'', während die Übersetzung ''agir'' (handeln) verwendet. Allerdings ist der Hauptunterschied, dass der deutsche Satz ''Die Schweiz'' als Akteur hat, was inhaltlich identisch ist. Prüfung: Der deutsche Satz sagt ''Die Schweiz soll Massnahmen... treffen'', der französische ''La Suisse doit agir''. Das ist keine Tatsachenänderung. Doch: Der deutsche Originalsatz in fr.summaryEasy.2 bezieht sich auf ''Die Schweiz'', während fr.summary.2 ''die Bundesversammlung'' als Akteur nennt. Hier ist der Kontext ''summaryEasy'', wo der Akteur tatsächlich ''Die Schweiz'' ist. Kein Befund.'
-      kind: actor
+      detail: '«agir»: Der deutsche Satz sagt ''Massnahmen treffen'', die Übersetzung sagt allgemeiner ''agir'' (handeln), ohne den Aspekt Massnahmen.'
+      kind: addition
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 6
-      detail: '«à l''ONU»: Der deutsche Satz sagt ''an der UNO'', was allgemeiner ist als ''à l''ONU'' (bei der UNO). Allerdings ist das inhaltlich identisch. Wichtiger: Der deutsche Satz nennt ''UNO-Versammlung'' in fr.summary.4, hier in fr.summaryEasy.6 steht nur ''UNO''. Das ist eine Korrektur gegenüber dem deutschen Satz, der ''an der UNO'' ohne ''Versammlung'' sagt. Kein Befund. Doch: Der deutsche Satz in fr.summaryEasy.6 sagt ''stimmte... zu'' (Präteritum), die Übersetzung ''a accepté'' (Perfekt). Das ist Zeitform, kein Befund. Kein Befund insgesamt.'
+      detail: '«permanent»: Der deutsche Satz sagt ''ständiger Beobachterstaat'', die Übersetzung sagt ''Observateur permanent'', was zusätzlich ''permanent'' enthält.'
       kind: addition
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: it
       text: summary
       sentence: 4
-      detail: '«il 29 novembre 2012»: Der deutsche Satz nennt das Datum nicht explizit, sondern nur als Bestandteil des Ereignisnamens «UNO-Versammlung vom 29. November 2012»; die Übersetzung stellt das Datum als separate Tatsache dar.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 2
-      detail: '«La Svizzera»: Der deutsche Satz sagt «Die Schweiz soll», die Übersetzung sagt «La Svizzera deve» (Die Schweiz muss); wichtiger: Der deutsche Satz sagt «sie» (die Bundesversammlung), die Übersetzung sagt «La Svizzera» als Akteurin der Massnahmen, was eine Verschiebung ist. Aber eigentlich ist der Hauptunterschied: Der deutsche Satz sagt «sie» (die Bundesversammlung), die Übersetzung sagt «La Svizzera» – das ist ein anderer Akteur.'
-      kind: actor
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«A tale scopo»: Der deutsche Satz sagt «Dabei soll sie» (die Bundesversammlung), die Übersetzung sagt implizit die Schweiz als Akteurin durch «A tale scopo» ohne klaren Bezug zur Bundesversammlung; aber eigentlich ist der Bezug auf «La Svizzera» aus dem vorherigen Satz, was einen anderen Akteur als «sie» (Bundesversammlung) darstellt.'
-      kind: actor
-    - check: ai_new_fact
+      detail: '«presso l''ONU»: Der deutsche Satz spricht vom «Status als ständiger Beobachterstaat an der UNO-Versammlung», die Übersetzung sagt «presso l''ONU» bei der UNO, nicht bei der UNO-Versammlung.'
+      kind: subject
+    - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 6
-      detail: '«della Palestina presso l''ONU»: Der deutsche Satz sagt «an der UNO», die Übersetzung sagt «presso l''ONU» (bei der UNO); aber der deutsche Satz sagt «ständiger Beobachterstaat», die Übersetzung lässt «ständiger» weg. Das ist eine Omission. Warte: «accettato» statt «stimmte...zu» ist Modus, kein Befund. Aber «Stato osservatore» ohne «permanente»/«ständiger» ist eine Omission.'
-      kind: addition
-    rounds: 2
+      detail: '«presso l''ONU»: Der deutsche Satz sagt «an der UNO», die Übersetzung sagt «presso l''ONU» bei der UNO. Zudem fehlt «ständiger» in der Übersetzung.'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 source:
   snapshot: parl_ws/nr/session_5213/20261211T154013Z
   downloadedAt: '2026-12-11T15:40:58+00:00'

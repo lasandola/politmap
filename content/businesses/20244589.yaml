@@ -162,8 +162,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 8f21966b4aae
     kindHashes:
       teaser: fbcc4d7b6035
@@ -175,34 +175,39 @@ checks:
       lang: de
       text: summaryEasy
       sentence: 3
-      detail: '«wenn er in 20 Prozent der Gewässer vorkommt»: Die Zitate sagen ''überschritten wird'', nicht ''vorkommt''. Zudem fehlt die zweite Bedingung ''in vier von fünf Jahren gemessen wird'', und es muss ''mindestens in 20 Prozent aller untersuchten Gewässer'' sein, nicht einfach ''in 20 Prozent der Gewässer''.'
+      detail: '«wenn er in 20 Prozent der Gewässer vorkommt»: Das Zitat verlangt zusätzlich die Messung in vier von fünf Jahren; der Satz lässt diese zweite Bedingung aus.'
     usage:
-      inputTokens: 16039
-      outputTokens: 3954
-      seconds: 77.1
-      calls: 9
-      chf: 0.021485
+      inputTokens: 6881
+      outputTokens: 1372
+      seconds: 12.1
+      calls: 3
+      chf: 0.008245
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«si elle est constatée dans 20 % des eaux»: Der deutsche Satz sagt ''wenn er in 20 Prozent der Gewässer vorkommt'', nicht ''constatée'' (festgestellt/gemessen). Die Übersetzung ändert die Bedingung von ''vorkommt'' zu ''festgestellt wird''.'
-      kind: subject
+      text: summary
+      sentence: 1
+      detail: '«lors d''au moins quatre ans sur une période de cinq ans consécutifs»: Der deutsche Satz sagt «in vier von fünf Jahren», die Übersetzung sagt «auf mindestens vier Jahren innerhalb von fünf aufeinanderfolgenden Jahren». Das ist enger und verlangt Konsekutivität.'
+      kind: date
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«écologiques»: Der deutsche Satz sagt «öko­logischer Pflanzenschutzmittel», was als «biologische/biologisch-ökologische Pflanzenschutzmittel» zu verstehen ist. Die Übersetzung mit «écologiques» ist irreführend.'
+      kind: addition
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 2
-      detail: '«non è basata sul rischio»: Der deutsche Satz sagt «kaum risikobasiert», die Übersetzung sagt «nicht risikobasiert» – ein wichtiger Bedeutungsunterschied.'
-      kind: negation
-    - check: ai_new_fact
+      detail: '«non è basata sul rischio»: Der deutsche Satz sagt «kaum risikobasiert» (kaum/nur wenig risikobasiert), die Übersetzung sagt «non è basata sul rischio» (nicht risikobasiert). Das ist eine stärkere Verneinung.'
+      kind: direction
+    - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«ripetutamente e ampiamente»: Der deutsche Satz sagt nur «als wiederholt und verbreitet überschritten» nicht, sondern definiert nur die Bedingung «wenn er in 20 Prozent der Gewässer vorkommt». Die Eigenschaft «wiederholt und verbreitet» wird hier nicht als Teil der Definition genannt, sondern fehlt im summaryEasy.3 – doch eigentlich fehlt sie nicht, sie ist im deutschen Satz als «wiederholt und verbreitet überschritten» enthalten. Prüfung: Der deutsche Satz lautet «Ein Grenzwert gilt als wiederholt und verbreitet überschritten, wenn...» – also ist «wiederholt und verbreitet» im Deutschen vorhanden. Die Übersetzung fügt nichts hinzu. Korrektur: verdict ok.'
-      kind: addition
-    rounds: 2
+      detail: '«nel 20 per cento»: Der deutsche Satz sagt «in mindestens 20 Prozent», die Übersetzung lässt «mindestens» weg.'
+      kind: number
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:43:29+00:00'

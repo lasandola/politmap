@@ -123,7 +123,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: caution_term
     level: warn
@@ -160,76 +160,53 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: afa0c40ac80d
     kindHashes:
       teaser: 449a2f180f67
       summary: 8e22bb1ca058
       summaryEasy: 5932b33df6e2
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«befristeter Staatsvertrag»: Der Zitat sagt «mutmasslich bis 2036 befristeter Staatsvertrag», nicht einfach «befristeter Staatsvertrag».'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 4
-      detail: '«befristeten Staatsvertrag»: Der Zitat sagt «mutmasslich bis 2036 befristeter Staatsvertrag», nicht einfach «befristeten Staatsvertrag».'
+    findings: []
     usage:
-      inputTokens: 15257
-      outputTokens: 4381
-      seconds: 176.1
-      calls: 9
-      chf: 0.022297
+      inputTokens: 6668
+      outputTokens: 1613
+      seconds: 7.3
+      calls: 3
+      chf: 0.00884
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 2
-      detail: '«nettement plus faible qu''en cas de loi»: Der deutsche Satz sagt der Spielraum ist gegenüber einem Gesetz geringer, die Übersetzung sagt er ist qu''en cas de loi (im Fall eines Gesetzes) geringer – das ist inhaltlich umgekehrt/verwirrend formuliert, aber tatsächlich meint sie dasselbe. Nein, warte: ''qu''en cas de loi'' = ''als im Fall eines Gesetzes'' – das ist korrekt. Doch ''marge de manœuvre ... plus faible qu''en cas de loi'' = Spielraum geringer als im Fall eines Gesetzes. Der deutsche Satz: ''gegenüber einem Gesetz wesentlich geringer'' = gegenüber einem Gesetz geringer. Das ist identisch. ok.'
+      detail: '«qu''en cas de loi»: Der deutsche Satz sagt der Spielraum ist gegenüber einem Gesetz geringer, die Übersetzung sagt er ist bei einem Gesetz größer («plus faible qu''en cas de loi» bedeutet geringer als bei einem Gesetz, also größer bei einem Vertrag).'
       kind: direction
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 3
-      detail: '«l''Ukraine doit également s''engager»: Der deutsche Satz sagt ''da sich auch die Ukraine verbindlich verpflichten muss'' – die Ukraine muss sich verpflichten. Die Übersetzung sagt ''l''Ukraine doit également s''engager'' – die Ukraine muss sich ebenfalls verpflichten. ''également'' = ''auch/ebenfalls''. Das ist korrekt. ok.'
-      kind: actor
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 1
-      detail: '«nouvelle»: Der deutsche Satz sagt ''eine Rechtsgrundlage'', nicht ''eine neue Rechtsgrundlage''. Das Wort ''neue'' fehlt im Deutschen.'
+      detail: '«nouvelle»: Der deutsche Satz sagt nicht, dass die Rechtsgrundlage neu sein soll.'
       kind: addition
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«avec une loi»: Der deutsche Satz sagt ''bei einem Gesetz geringer'', die Übersetzung sagt ''plus faible avec une loi'' – das ist identisch. ok.'
+      detail: '«plus faible avec une loi»: Der deutsche Satz sagt der Spielraum ist bei einem Gesetz geringer, die Übersetzung sagt mit einem Gesetz (nicht gegenüber).'
       kind: direction
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 5
-      detail: '«des règles»: Der deutsche Satz sagt ''verbindlich an Regeln halten'', die Übersetzung sagt ''respecter des règles de manière contraignante''. Das ist inhaltlich identisch – ''Regeln'' = ''règles''. ok. Warte, nein: Der deutsche Satz hat ''an Regeln halten'', die Übersetzung ''respecter des règles''. Das ist korrekt. Aber ''de manière contraignante'' = ''verbindlich''. ok.'
-      kind: addition
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 3
-      detail: '«anche l''Ucraina deve assumere impegni vincolanti»: Der deutsche Satz sagt, die Ukraine muss sich verbindlich verpflichten; die Übersetzung fügt ''auch'' hinzu, was eine zusätzliche Tatsache behauptet (dass andere ebenfalls verpflichtet sind oder dass dies zusätzlich zu etwas anderem gilt)'
+      detail: '«anche l''Ucraina deve assumere impegni vincolanti»: Der deutsche Satz sagt, die Ukraine müsse sich verbindlich verpflichten, nicht dass sie ''auch'' verpflichtet werden müsse.'
       kind: addition
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 5
-      detail: '«regole»: Der deutsche Satz sagt, die Ukraine muss sich verbindlich verpflichten; die Übersetzung ergänzt ''Regeln'', was eine spezifischere Tatsache behauptet als im Deutschen steht'
-      kind: addition
-    rounds: 2
+      detail: '«regole vincolanti»: Der deutsche Satz sagt, die Ukraine müsse sich verbindlich verpflichten, nicht dass sie sich an Regeln halten müsse.'
+      kind: subject
 source:
   snapshot: parl_ws/nr/session_5207/20261211T152759Z
   downloadedAt: '2026-12-11T15:29:34+00:00'

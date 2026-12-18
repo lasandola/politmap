@@ -117,7 +117,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -235,31 +235,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: b7fe3212b97b
+    kindHashes:
+      teaser: 9bbbd57e7df5
+      summary: 4a71ed9cf878
+      summaryEasy: 091bf833bbeb
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«Gemäss Bundesrat»: Die Zitate stammen aus der Antwort des Bundesrats, aber die Formulierung ''Gemäss Bundesrat'' als Zuschreibung ist nicht falsch. Allerdings behauptet der Satz, die Bestimmungen seien ''notwendig'', während das Zitat ''zeitgemäss, gerechtfertigt und notwendig'' sagt. Der Satz kürzt korrekt. Warte: Der Satz sagt ''Gemäss Bundesrat sind die aktuellen Bestimmungen notwendig'' – das ist eine korrekte Zusammenfassung. Aber: ''das Personal müsse Einsatzorte selbstständig erreichen'' – das Zitat sagt ''müssen sie... selbstständig erreichen können''. Der Konjunktiv ''müsse'' ist eine indirekte Rede-Wiedergabe. Der Satz ist ok.'
+    findings: []
     usage:
-      inputTokens: 11709
-      outputTokens: 2533
-      seconds: 112.0
-      calls: 7
-      chf: 0.014624
+      inputTokens: 6868
+      outputTokens: 1339
+      seconds: 7.6
+      calls: 3
+      chf: 0.008138
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«gli impieghi»: Der deutsche Satz sagt, die Autos sind für Einsätze nötig, nicht für ''Impieghi'' (Beschäftigungen/Arbeitsplätze). ''Einsätze'' bedeutet Einsätze im Sinne von Einsatzorten/Missionen, nicht Beschäftigungen.'
-      kind: subject
-    rounds: 2
+      detail: '«per gli impieghi»: Der deutsche Satz sagt, die Autos seien für Einsätze nötig, nicht dass sie für die Einsatzorte (impieghi) nötig sind. Die italienische Übersetzung fügt eine zusätzliche Bedeutung hinzu.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:43:47+00:00'

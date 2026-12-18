@@ -175,57 +175,56 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: e5b8bceacd91
+    kindHashes:
+      teaser: 1c6e8d0a5072
+      summary: ef432c06db5b
+      summaryEasy: 4cfb14b6af30
     sentences: 24
     findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 1
-      detail: '«im Landwirtschaftsgesetz»: Das Zitat nennt nicht, in welchem Gesetz Art. 164a steht.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 4
-      detail: '«unterteilt»: Das Zitat listet Kategorien auf, sagt aber nicht, dass der Verwendungszweck ''unterteilt'' wird.'
     - check: ai_contradiction
       lang: de
       text: summaryEasy
+      sentence: 2
+      detail: '«verkauft»: Das Zitat spricht von ''Pflanzenschutzmittel'', nicht ''Pflanzenschutzmittel verkaufen''. ''In Verkehr bringen'' ist der korrekte rechtliche Begriff, nicht ''verkaufen''.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
       sentence: 6
-      detail: '«Die Pflicht soll am 1. Januar 2026 beginnen»: Das Zitat sagt, die Mitteilungspflicht für den Handel von Pflanzenschutzmitteln UND Nährstoffen soll 2026 in Kraft treten; die Initiative will aber nur die Mitteilungspflicht für Nährstofflieferungen streichen, nicht die für Pflanzenschutzmittel. Der Satz suggeriert fälschlich, es gehe um eine einzelne Pflicht.'
+      detail: '«Die Pflicht»: Das Zitat bezieht sich auf die ''Mitteilungspflicht für den Handel von Pflanzenschutzmitteln und Nährstoffen'', nicht auf die Pflicht aus de.summaryEasy.2-4. Der Satz behauptet eine Tatsache über eine andere Pflicht als die in den vorherigen Sätzen beschriebene.'
     usage:
-      inputTokens: 13333
-      outputTokens: 2014
-      seconds: 69.0
-      calls: 9
-      chf: 0.014042
+      inputTokens: 6605
+      outputTokens: 1440
+      seconds: 9.5
+      calls: 3
+      chf: 0.008283
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«Quiconque»: Der deutsche Satz sagt ''Wer...verkauft'', nicht ''Wer auch immer/Quiconque'' – die Übersetzung fügt eine Allgemeingültigkeit hinzu, die nicht explizit im Deutschen steht'
-      kind: addition
+      detail: '«Quiconque vend des produits phytosanitaires»: Der deutsche Satz sagt, wer Pflanzenschutzmittel verkauft, soll Daten geben. Die Übersetzung sagt, wer Produkte verkauft, muss Daten geben («doit» statt «soll»). Zudem ist «Quiconque» (jeder/jeder, der) eine allgemeinere Formulierung als «Wer», die einen universellen Anspruch suggeriert.'
+      kind: actor
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 6
-      detail: '«Selon le développement»: Der deutsche Satz enthält keine Quellenangabe ''laut Begründung'', die Übersetzung fügt diese hinzu'
+      detail: '«Selon le développement»: Der deutsche Satz enthält keinen Hinweis auf die Begründung («laut Begründung» fehlt). Die Übersetzung fügt «Selon le développement» hinzu, was eine Tatsache behauptet, die im deutschen Satz nicht steht.'
       kind: addition
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 2
-      detail: '«alla Confederazione»: Der deutsche Satz sagt ''an den Bund'', was korrekt wäre, aber der Kontext des Geschäfts zeigt, dass es um die Mitteilungspflicht für Nährstofflieferungen geht, nicht um Pflanzenschutzmittel. Zudem: Der deutsche Satz sagt ''soll'', die Übersetzung ''deve''.'
-      kind: actor
+      detail: '«prodotti fitosanitari»: Der deutsche Satz spricht von Nährstofflieferungen, die Übersetzung von Pflanzenschutzmitteln ist ein anderer Gegenstand.'
+      kind: subject
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 6
-      detail: '«Secondo la motivazione»: Der deutsche Satz enthält keine Zuschreibung ''laut Begründung'' oder ''secondo la motivazione'', sondern stellt die Pflicht als direkte Feststellung dar.'
+      detail: '«Secondo la motivazione»: Der deutsche Satz enthält keinen Hinweis auf die Begründung; die Pflicht soll einfach am 1. Januar 2026 beginnen.'
       kind: addition
 source:
   snapshot: parl_ws/sr/session_5214/20261211T152512Z

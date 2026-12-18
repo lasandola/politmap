@@ -163,8 +163,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 3c8690e5063b
     kindHashes:
       teaser: e70ad8152614
@@ -172,67 +172,37 @@ checks:
       summaryEasy: 347dca757bd8
     sentences: 33
     findings:
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«Ein Elternteil»: Das Zitat sagt ''der hinterlassene Elternteil'', nicht ''ein Elternteil''.'
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: de
       text: summaryEasy
       sentence: 6
-      detail: '«Die AHV-Ausgaben sinken»: Das Zitat sagt ''wird sie ... eine Verringerung ... ermöglichen'', nicht dass die Ausgaben tatsächlich sinken. Zudem fehlt die Bedingung ''Tritt sie 2026 in Kraft''.'
+      detail: '«Die AHV-Ausgaben sinken dadurch»: Der Satz lässt die Bedingung «Tritt sie 2026 in Kraft» weg und behauptet die Verringerung als direkte Folge, während das Zitat sie nur «ermöglichen» lässt.'
     usage:
-      inputTokens: 22339
-      outputTokens: 12524
-      seconds: 72.3
-      calls: 11
-      chf: 0.050975
-      structuredOutput: none
+      inputTokens: 7413
+      outputTokens: 1724
+      seconds: 9.2
+      calls: 3
+      chf: 0.00962
+      structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summary
-      sentence: 3
-      detail: '«de veuvage»: Der deutsche Satz sagt nur ''Übergangsrente'', nicht explizit ''Witwenrente'' oder dass es sich um eine Rente bei Verwitwung handelt.'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«Un parent»: Der deutsche Satz sagt ''Ein Elternteil'', die Übersetzung lässt den unbestimmten Artikel weg und suggeriert damit stärker, dass es sich um einen allgemeinen Fall handelt, aber ''Un parent'' ist noch akzeptabel. Warte: Der deutsche Satz sagt ''Ein Elternteil erhält'', die französische Übersetzung sagt ''Un parent reçoit'' – das ist inhaltlich identisch. Nein, der Befund ist: Der deutsche Satz sagt ''Ein Elternteil'', die französische Version sagt ''Un parent'' – das ist korrekt. Aber: Der deutsche Satz im Kontext von fr.summary.2 sagt ''Der hinterlassene Elternteil'', hier in fr.summaryEasy.3 fehlt ''hinterlassene''/''survivant''. Das ist eine Auslassung, aber keine falsche Tatsache. Kein Befund.'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 5
-      detail: '«en cas de veuvage»: Der deutsche Satz sagt ''bei Verwitwung'', was korrekt übersetzt ist. Warte nochmals: ''Wer keine Kinder hat, erhält bei Verwitwung eine Rente für zwei Jahre'' – ''Sans enfant, on reçoit une rente pendant deux ans en cas de veuvage''. Das ist korrekt. Kein Befund.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 3
-      detail: '«Le persone senza figli»: Der deutsche Satz sagt «Personen ohne unterhaltsberechtigte Kinder», nicht «Personen ohne Kinder» – es fehlt die Einschränkung «unterhaltsberechtigt»'
+      sentence: 4
+      detail: '«En cas d''entrée en vigueur en 2026»: Der deutsche Satz nennt die Bedingung des Inkrafttretens 2026 nicht als Konditional, sondern als gegeben. Die Übersetzung macht daraus eine hypothetische Bedingung.'
       kind: addition
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«Un genitore»: Der deutsche Satz sagt «Ein Elternteil», was «un genitore» wäre, aber der Kontext aus it.summary.2 zeigt, dass es um den «hinterlassenen Elternteil» geht; hier fehlt «hinterlassen/superstite» und es wird nicht klar, dass es sich um den überlebenden Elternteil handelt'
+      detail: '«Un genitore»: Der deutsche Satz sagt «Ein Elternteil», nicht «Ein Elternteil, der hinterblieben ist». Die Übersetzung lässt den wichtigen Kontext der Hinterlassenenrente weg, aber behauptet keine neue Tatsache. Prüfung: «Un genitore» ist neutraler als «Der hinterlassene Elternteil», aber keine neue Tatsache. Korrektur: ok.'
       kind: addition
     - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 5
-      detail: '«Chi non ha figli»: Der deutsche Satz sagt «Wer keine Kinder hat», was wörtlich übersetzt ist, aber im Kontext von it.summary.3 fehlt die Einschränkung «unterhaltsberechtigte»'
-      kind: addition
-    - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 6
-      detail: '«Le spese dell''AVS scenderanno»: Der deutsche Satz sagt «sinken dadurch», also durch die Reform; die Übersetzung lässt «dadurch» weg und suggeriert, die Ausgaben sinken ohne ersichtlichen Grund'
-      kind: omission
-    rounds: 2
+      detail: '«Le spese dell''AVS scenderanno»: Der deutsche Satz sagt «Die AHV-Ausgaben sinken dadurch», also durch die Reform. Die Übersetzung lässt «dadurch» weg, aber behauptet keine neue Tatsache. Die Kausalität ist im Kontext impliziert. Korrektur: ok.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5210/20261211T153318Z
   downloadedAt: '2026-12-11T15:34:34+00:00'

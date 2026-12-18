@@ -124,8 +124,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: be38f0fec133
     kindHashes:
       teaser: 38defc6c29b3
@@ -133,38 +133,31 @@ checks:
       summaryEasy: 59045674dcd0
     sentences: 24
     findings:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: de
       text: summary
       sentence: 3
-      detail: '«geoklimatische Bedingungen»: Die Zitate sprechen von ''klimatischen Faktoren'', nicht von ''geoklimatischen Bedingungen''.'
+      detail: '«geoklimatische Bedingungen»: Der Satz behauptet, geoklimatische Bedingungen hinderten die Honigbienen (Vergangenheit). Das Zitat sagt ''All diese klimatischen Faktoren hinderten'' – es spricht von klimatischen Faktoren, nicht geoklimatischen Bedingungen, und es ist unklar, ob ''geoklimatisch'' und ''klimatisch'' austauschbar sind. Zudem wird im Zitat nicht explizit ''geoklimatische Bedingungen'' genannt.'
     usage:
-      inputTokens: 10498
-      outputTokens: 2255
-      seconds: 30.1
-      calls: 6
-      chf: 0.013064
+      inputTokens: 6743
+      outputTokens: 1324
+      seconds: 6.3
+      calls: 3
+      chf: 0.008018
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«météorologiques»: Der deutsche Satz sagt «besondere Wetterbedingungen» als Übersetzung von «geoklimatischen Ausnahmebedingungen», «météorologiques» beschränkt auf meteorologisch/wetterlich, während «géoclimatiques» geoklimatisch (geologisch-klimatisch) bedeutet'
-      kind: subject
-    - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 1
-      detail: '«situazioni geoclimatiche avverse»: Der deutsche Satz sagt «geoklimatischen Ausnahmebedingungen», nicht «avverse» (ungünstig/besorgniserregend).'
-      kind: subject
-    - check: ai_contradiction
+      detail: '«météorologiques»: Der deutsche Satz sagt «besondere Wetterbedingungen», die Übersetzung sagt «conditions météorologiques particulières». «Géoclimatiques» im amtlichen Titel und «Wetterbedingungen» im deutschen Satz umfassen mehr als nur «météorologiques». Die Übersetzung schränkt den Geltungsbereich ein.'
+      kind: wording
+    - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«condizioni meteo particolari»: Der deutsche Satz sagt «besondere Wetterbedingungen», was «condizioni meteorologiche particolari» wäre; «meteo» ist umgangssprachlich, aber im Sinne der Prüfung ist die Bedeutung identisch. Jedoch: «geoklimatisch» im Deutschen ist präziser als nur «meteo». Dennoch keine Tatsachenänderung. Warte – der deutsche Original im Geschäft ist «geoklimatischen Ausnahmebedingungen», hier im summaryEasy ist es «besondere Wetterbedingungen», das ist bereits eine Vereinfachung im Deutschen selbst. Die Übersetzung folgt dem deutschen summaryEasy-Satz. verdict: ok'
-      kind: subject
-    rounds: 2
+      detail: '«meteo»: Der deutsche Satz sagt «besondere Wetterbedingungen», die Übersetzung sagt «condizioni meteo particolari» (besondere Wetter-/Meteobedingungen). «Geoklimatisch» im Original bedeutet mehr als nur Wetter.'
+      kind: wording
 source:
   snapshot: parl_ws/sr/session_5212/20261211T152410Z
   downloadedAt: '2026-12-11T15:24:40+00:00'

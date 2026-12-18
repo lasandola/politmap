@@ -111,7 +111,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -160,49 +160,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 9e380867449d
+    kindHashes:
+      teaser: de127526fc98
+      summary: 8bbf83676a06
+      summaryEasy: 06dad7e04904
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 2
-      detail: '«einsatzbereit»: Das Zitat sagt ''schrittweise in Betrieb genommen werden'', nicht ''einsatzbereit''.'
+    findings: []
     usage:
-      inputTokens: 14271
-      outputTokens: 3008
-      seconds: 86.2
-      calls: 9
-      chf: 0.017587
+      inputTokens: 6215
+      outputTokens: 1239
+      seconds: 5.0
+      calls: 3
+      chf: 0.007446
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 1
-      detail: '«meilleure»: Der deutsche Satz sagt nicht ''bessere'' Luftabwehr, sondern nur Luftabwehr allgemein.'
-      kind: addition
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«devrait être prêt»: Der deutsche Satz sagt ''soll einsatzbereit sein'', was eine Planung/Vorschrift ausdrückt; ''devrait'' drückt Vermutung aus und entspricht nicht dem deutschen ''soll''.'
-      kind: direction
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 1
-      detail: '«migliore»: Der deutsche Satz sagt nur ''bessere Luftabwehr'' nicht, sondern ''Luftabwehr'' allgemein; ''migliore'' (bessere) ist eine Hinzufügung.'
-      kind: addition
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 2
-      detail: '«dovrebbe essere pronto»: Der deutsche Satz sagt ''soll voraussichtlich ab 2027 einsatzbereit sein'' – ''dovrebbe'' (sollte/Conditionnel) drückt Unsicherheit aus, während ''soll'' einen Auftrag/Beschluss ausdrückt und ''voraussichtlich'' die Prognose enthält.'
+      detail: '«devrait être prêt»: Der deutsche Satz sagt «soll voraussichtlich ab 2027 einsatzbereit sein» (Planung/Voraussicht), nicht «devrait être prêt» (Vermutung/Konditional). «Devrait» suggeriert Unsicherheit statt Planungsabsicht.'
       kind: wording
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:43:40+00:00'

@@ -101,7 +101,7 @@ facts:
   statement: Der Bundesrat beantragt die Annahme der Motion.
   quote: Annahme
 checks:
-  status: fail
+  status: warn
   rules:
   - check: caution_term
     level: warn
@@ -127,36 +127,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 7d675a09f348
+    kindHashes:
+      teaser: 8d86ffdfee75
+      summary: 1be75099e0a9
+      summaryEasy: d7fb845fa63b
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 1
-      detail: '«neue Regeln für die Landwirtschaft»: Die Motion verlangt rechtliche Grundlagen für Zielvereinbarungen mit der Privatwirtschaft/Detailhandel im Rahmen der Agrarpolitik 2030+, nicht ''neue Regeln für die Landwirtschaft'' allgemein.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 2
-      detail: '«Verträge mit Firmen»: Die Zitate sprechen von ''Zielvereinbarungen'' und ''rechtliche Grundlagen'' dafür, nicht von ''Verträge''.'
+    findings: []
     usage:
-      inputTokens: 23504
-      outputTokens: 10276
-      seconds: 110.1
-      calls: 13
-      chf: 0.04493
-      structuredOutput: none
+      inputTokens: 6782
+      outputTokens: 1295
+      seconds: 5.6
+      calls: 3
+      chf: 0.007954
+      structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 1
-      detail: '«per l''agricoltura»: Der deutsche Satz sagt ''neue Regeln'', nicht spezifisch ''für die Landwirtschaft''; die Regeln betreffen Zielvereinbarungen zwischen Bund und Privatwirtschaft im Rahmen der Agrarpolitik'
+      detail: '«nuove regole»: Der deutsche Satz sagt ''neue Regeln'', der italienische sagt ''nuove regole'' – aber der Kontext der amtlichen Angaben zeigt, dass es um Zielvereinbarungen geht, nicht um allgemeine Regeln. Die Übersetzung vereinfacht zu stark und suggeriert allgemeine Regeln statt Zielvereinbarungen.'
       kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:46:37+00:00'

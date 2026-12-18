@@ -131,55 +131,63 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: c7c826a63455
+    kindHashes:
+      teaser: a4bd64f68546
+      summary: 8a532b1b7fad
+      summaryEasy: 097bbbf7b285
     sentences: 24
     findings:
     - check: ai_new_fact
       lang: de
-      text: summary
+      text: teaser
       sentence: 1
-      detail: '«wovon besonders Länder im Globalen Süden betroffen sind»: Die Zitate sagen, dass Länder im Globalen Süden besonders betroffen sind von USAID''s zentraler Rolle in der Finanzierung humanitärer Projekte, nicht dass sie von den 40 Prozent betroffen sind.'
+      detail: '«Die Motion verlangt eine internationale Koordination»: Die Zitate aus der Begründung beschreiben die Auswirkungen des USAID-Stopps, nicht den Inhalt der Motion. Der Satz behauptet, die Motion verlange eine internationale Koordination, was in den Zitaten nicht steht. Der amtliche Titel der Motion lautet zwar ''Internationale Koordination zur Abfederung der Folgen des USAID-Stopps'', aber die Zitate des Satzes belegen dies nicht.'
     usage:
-      inputTokens: 11165
-      outputTokens: 2996
-      seconds: 73.9
-      calls: 7
-      chf: 0.015687
+      inputTokens: 6344
+      outputTokens: 1740
+      seconds: 11.7
+      calls: 3
+      chf: 0.009026
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 1
-      detail: '«jusqu''à l''arrêt»: Der deutsche Satz sagt ''bis zum Stopp'', die Übersetzung sagt ''jusqu''à l''arrêt'' – dies entspricht sich, aber die Übersetzung lässt ''der weltweiten humanitären Hilfe'' unverändert. Warte, prüfe nochmals: ''40 % de l''aide humanitaire mondiale'' = ''40 Prozent der weltweiten humanitären Hilfe''. Das ist korrekt. Aber ''jusqu''à l''arrêt'' vs ''bis zum Stopp'' – ''arrêt'' ist ''Stop'', korrekt. Kein Befund.'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«ou»: Der deutsche Satz sagt ''in der OECD oder der UNO'', was ''à l''OCDE ou à l''ONU'' entspricht. Aber der deutsche Satz sagt ''eine Koordination'', die Übersetzung sagt ''une coordination existe déjà''. Das ist korrekt. Warte, prüfe: Der deutsche Satz sagt ''gibt es bereits eine Koordination in der OECD oder der UNO''. Die Übersetzung sagt ''une coordination existe déjà à l''OCDE ou à l''ONU''. Das ist korrekt. Aber der deutsche Satz hat ''in der OECD oder der UNO'', die Übersetzung hat ''à l''OCDE ou à l''ONU''. ''à'' entspricht ''in'', ''ou'' entspricht ''oder''. Kein Befund. Aber warte – der deutsche Originalsatz in fr.summary.2 sagt ''in Fora wie der OECD, der UNO oder der Protection Donor Group''. In fr.summaryEasy.3 fehlt die ''Protection Donor Group'', aber das ist eine bewusste Vereinfachung, keine Tatsachenänderung. Kein Befund.'
-      kind: addition
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 2
-      detail: '«OCSE»: Der deutsche Satz sagt OECD, nicht OSZE/OCSE.'
+      detail: '«OCSE»: Der deutsche Satz nennt die OECD, nicht die OSZE (OCSE). Es handelt sich um zwei verschiedene Organisationen.'
       kind: actor
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 2
-      detail: '«i più colpiti»: Der deutsche Satz sagt ''besonders betroffen'', nicht ''am stärksten betroffen''/''i più colpiti''.'
+      detail: '«i più colpiti»: Der deutsche Satz sagt nur, dass Länder im Globalen Süden ''besonders betroffen'' sind, nicht dass sie ''die am meisten Betroffenen'' sind.'
       kind: addition
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«OCSE»: Der deutsche Satz sagt OECD, nicht OSZE/OCSE.'
+      detail: '«OCSE»: Der deutsche Satz nennt die OECD, nicht die OSZE (OCSE). Es handelt sich um zwei verschiedene Organisationen.'
       kind: actor
-    rounds: 2
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«jusqu''à l''arrêt»: Der deutsche Satz sagt «bis zum Stopp», die Übersetzung sagt «jusqu''à l''arrêt» – das ist gleichbedeutend. Aber: Die Übersetzung lässt «des paiements» (Zahlungen) aus, was im deutschen «Zahlungsstopp» steht. Nein, warte – «Zahlungsstopp» = «arrêt des paiements», nicht «arrêt» allein. Die Übersetzung sagt nur «l''arrêt», nicht «l''arrêt des paiements». Das ist eine ungenaue Wiedergabe, aber keine neue Tatsache. Tatsächlich: «bis zum Stopp» vs. «jusqu''à l''arrêt» – «arrêt» ohne «des paiements» ist kürzer, aber im Kontext klar. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le Conseil fédéral»: Der deutsche Satz sagt «Laut Bundesrat», die Übersetzung sagt «Selon le Conseil fédéral» – das ist gleich. Aber: Der deutsche Satz nennt «in der OECD oder der UNO», die Übersetzung sagt «à l''OCDE ou à l''ONU». «ou» = «oder», korrekt. Nein, warte – der deutsche Satz hat «in der OECD, der UNO oder der Protection Donor Group», die Übersetzung hat nur «à l''OCDE ou à l''ONU». Die «Protection Donor Group» fehlt. Das ist eine «omission». Aber: Der deutsche Satz ist «Laut Bundesrat gibt es bereits eine Koordination in der OECD oder der UNO.» – Moment, der deutsche Satz hier ist nur dieser kurze Satz, nicht der längere aus summary.2. Die summaryEasy-Versionen sind verkürzt. Der deutsche Satz für fr.summaryEasy.3 ist tatsächlich «Laut Bundesrat gibt es bereits eine Koordination in der OECD oder der UNO.» – ohne Protection Donor Group. Also ist die Übersetzung korrekt. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 rejectedFacts:
 - id: f1
   field: submittedText

@@ -107,7 +107,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -148,41 +148,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 3ec1edbade07
     kindHashes:
       teaser: 02a48b10fa5b
       summary: 07361399c337
       summaryEasy: cf3e7e2cf981
     sentences: 30
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«oder sich privat versichern müssen»: Das Zitat sagt ''allenfalls privatrechtlich absichern'', was eine Möglichkeit, keine Pflicht ist. Der Satz macht daraus ein ''müssen''.'
+    findings: []
     usage:
-      inputTokens: 17108
-      outputTokens: 5514
-      seconds: 240.1
-      calls: 9
-      chf: 0.026807
+      inputTokens: 7122
+      outputTokens: 1554
+      seconds: 8.5
+      calls: 3
+      chf: 0.008935
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«les épizooties entraînent des coûts élevés»: Der deutsche Satz sagt ''gibt es bei Tierseuchen hohe Kosten'', was bedeutet, dass hohe Kosten auftreten können oder existieren. Die Übersetzung sagt ''les épizooties entraînent des coûts élevés'', was eine allgemeine Ursache-Wirkung-Beziehung behauptet, die stärker ist als der deutsche Satz. Allerdings: Der deutsche Satz ''gibt es hohe Kosten'' wird im Französischen mit ''entraînent des coûts élevés'' übersetzt, was tatsächlich enger ist. Warte – der deutsche Satz sagt ''es gibt hohe Kosten'', die französische Version sagt ''Tierseuchen führen zu hohen Kosten''. Das ist inhaltlich ähnlich, aber ''entraînent'' ist aktiver. Nein, das ist noch ok. Moment – ich prüfe nochmals: ''gibt es bei Tierseuchen hohe Kosten'' = bei Tierseuchen gibt es hohe Kosten. ''les épizooties entraînent des coûts élevés'' = Tierseuchen führen zu hohen Kosten. Das ist inhaltlich gleich. Doch ''laut Begründung'' fehlt? Nein, ''Selon le développement'' ist da. Also ok.'
+      detail: '«entraînent des coûts élevés»: Der deutsche Satz sagt, es gibt hohe Kosten («hohe Kosten gibt es»), während die Übersetzung behauptet, die Tierseuchen selbst verursachen hohe Kosten («les épizooties entraînent»). Die Begründung nennt jedoch den Mehraufwand durch Bekämpfungsmassnahmen, nicht die Seuchen selbst.'
       kind: subject
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«causano costi elevati»: Der deutsche Satz sagt ''gibt es hohe Kosten'', nicht dass die Tierseuchen die Kosten verursachen'
-      kind: addition
-    rounds: 2
 rejectedFacts:
 - id: f3
   field: statementOfReasons

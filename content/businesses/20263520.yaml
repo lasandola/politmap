@@ -115,7 +115,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: glossary_term
     level: warn
@@ -135,36 +135,37 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 41dd2a84a633
+    kindHashes:
+      teaser: abb108524b00
+      summary: a5febdcb3da7
+      summaryEasy: 9ea5f519ac81
     sentences: 24
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Wehrpflichtersatzabgabe»: Das Zitat nennt ''Wehrpflichtersatzabgabe'', nicht ''Wehrpflichtersatzabgabe'' – der Satz hat das Wort falsch geschrieben. Nein, warte: Beide sind identisch. Korrektur: Der Satz sagt ''Wehrpflichtersatzabgabe'', das Zitat sagt ''Wehrpflichtersatzabgabe''. Das ist identisch. Aber: Der Satz sagt ''Wehrpflichtersatzabgabe'', das Zitat sagt ''Wehrpflichtersatzabgabe in der Schweiz''. Nein, auch identisch. Erneute Prüfung: Der Satz hat ''Wehrpflichtersatzabgabe'', das Zitat hat ''Wehrpflichtersatzabgabe'' – das ist derselbe Begriff. Der Satz lässt ''in der Schweiz'' weg, was aber keine neue Tatsache ist. Verdict: ok'
+    findings: []
     usage:
-      inputTokens: 14561
-      outputTokens: 3372
-      seconds: 85.1
-      calls: 9
-      chf: 0.018853
+      inputTokens: 6426
+      outputTokens: 1167
+      seconds: 5.3
+      calls: 3
+      chf: 0.007357
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
+    - check: ai_unclear
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«doivent»: Der deutsche Satz sagt «müssen», was eine Pflicht ausdrückt, aber die Übersetzung verwendet «doivent». Das ist jedoch nicht der Befund. Der deutsche Satz sagt «müssen» (Pflicht), die Übersetzung sagt «doivent» – das ist korrekt. Kein Befund. Warte: Der deutsche Satz lautet «Sonst müssen die Personen die Wehrpflichtersatzabgabe voll bezahlen.» Die Übersetzung sagt «Sinon, ces personnes doivent payer l''intégralité de la taxe d''exemption de servir.» Das ist korrekt. Kein Befund.'
-      kind: negation
-    - check: ai_contradiction
+      detail: '«doivent»: Der deutsche Satz sagt «müssen» (Zwang), die Übersetzung «doivent» entspricht dem deutschen «müssen» – aber der deutsche Satz sagt tatsächlich «müssen», also ist das korrekt. Warte, der deutsche Satz sagt «müssen» und die französische Übersetzung sagt «doivent». Das ist korrekt. Kein Befund. Korrektur: ok.'
+      kind: direction
+      originalCheck: ai_contradiction
+      shortDetail: '«doivent»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_new_fact
       lang: it
-      text: summary
-      sentence: 1
-      detail: '«servizi militari prestati all''estero da persone con doppia cittadinanza»: Der deutsche Satz sagt ''ausländische Militärdienstleistungen von Doppelbürgern'', die Übersetzung sagt ''von Personen mit Doppelbürgerschaft im Ausland geleistete Militärdienste'' – die Dienstleistungen werden im Ausland geleistet, aber ''ausländische Militärdienstleistungen'' bedeutet Dienstleistungen für eine ausländische Armee, nicht nur im Ausland geleistet. Zudem fehlt ''ausländisch'' als Attribut der Dienstleistung selbst.'
-      kind: subject
+      text: summaryEasy
+      sentence: 2
+      detail: '«I servizi all''estero»: Der deutsche Satz sagt, dass Dienste im Ausland anerkannt werden sollen, nicht dass die Dienste selbst vergleichbar sein müssen. Die Übersetzung lässt den Akteur (wer die Vergleichbarkeit prüft) unklar und verschiebt den Fokus.'
+      kind: actor
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:44:15+00:00'

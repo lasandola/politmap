@@ -111,7 +111,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: glossary_form
     level: warn
@@ -161,24 +161,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: c659fb9ba56e
+    kindHashes:
+      teaser: 762a7a36c311
+      summary: a6b2a91d87cd
+      summaryEasy: c90ee3526ee1
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«seit 1995 unveränderten Kontingente und der gesunkene Weinkonsum»: Die Zitate nennen gesunkenen Weinkonsum und unveränderte Kontingente seit 1995, aber nicht, dass diese beiden Faktoren gemeinsam zur Verdrängung führen. Die Verdrängung wird als Folge der Rodungen genannt, nicht direkt als Folge der beiden genannten Faktoren.'
+    findings: []
     usage:
-      inputTokens: 18964
-      outputTokens: 8699
-      seconds: 366.9
-      calls: 10
-      chf: 0.037475
-      structuredOutput: none
-    rounds: 2
+      inputTokens: 7299
+      outputTokens: 1634
+      seconds: 7.1
+      calls: 3
+      chf: 0.009281
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«réduction»: Der deutsche Satz sagt ''Senkung'' der Kontingente, die Übersetzung sagt ''réduction'' (Verringerung/Verminderung). Bei Kontingenten bedeutet Senkung eine Verringerung der Menge, was ''réduction'' entspricht – aber ''réduction'' ist hier korrekt. Tatsächlich: Der deutsche Satz sagt ''höhere Zölle'', die Übersetzung sagt ''augmentation des taxes'' (Erhöhung der Steuern). ''Taxes'' bedeutet Steuern, nicht Zölle. Das ist ein anderer Gegenstand.'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«ridurre»: Der deutsche Satz sagt Senkung (riduzione), die Übersetzung sagt Erhöhung (aumentare).'
+      kind: direction
 source:
   snapshot: parl_ws/sr/session_5214/20261211T152512Z
   downloadedAt: '2026-12-11T15:26:08+00:00'

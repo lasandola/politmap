@@ -116,7 +116,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -139,62 +139,45 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '13'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 22db43e364c7
     kindHashes:
       teaser: 7a7c4a52a787
       summary: daae42d5ec5c
       summaryEasy: 77d06818d0de
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«ein Dokument»: Das Zitat sagt, das BLV analysiert ''das Dokument'' (nicht ''ein Dokument'') und wird ''mögliche Optionen prüfen'' nur unter der Bedingung ''da die Analyse der WHO-Dokumente auf einen Handlungsbedarf hindeutet''. Der Satz lässt diese wichtige Bedingung aus und ersetzt ''das Dokument'' durch ''ein Dokument'', was eine andere Bedeutung hat.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«prüft mögliche Optionen»: Das Zitat sagt, das BLV analysiert ''das Dokument'' und wird ''mögliche Optionen prüfen'' nur unter der Bedingung der WHO-Dokumenten-Analyse mit Handlungsbedarf. Der Satz lässt die Bedingung und die Analysephase aus.'
+    findings: []
     usage:
-      inputTokens: 20967
-      outputTokens: 5161
-      seconds: 40.0
-      calls: 11
-      chf: 0.028063
+      inputTokens: 7865
+      outputTokens: 1278
+      seconds: 5.8
+      calls: 4
+      chf: 0.008553
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 3
-      detail: '«actuellement»: Der deutsche Satz sagt nicht, dass die Analyse ''derzeit'' stattfindet; das ist eine zeitliche Zuschreibung, die im Deutschen fehlt'
+      detail: '«actuellement»: Der deutsche Satz sagt nicht, dass die Analyse ''derzeit'' stattfindet.'
       kind: addition
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 1
-      detail: '«e bambini piccoli»: Der deutsche Satz sagt nur ''Babynahrung und Baby-Tees'', nicht ''Neugeborene und Kleinkinder'''
+      detail: '«e bambini piccoli»: Der deutsche Satz spricht nur von Babynahrung und Baby-Tees, nicht von Kleinkindern.'
       kind: addition
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 3
-      detail: '«sta analizzando un documento e»: Der deutsche Satz sagt nur, dass das BLV mögliche Optionen prüft, nicht dass es ein Dokument analysiert'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«valuta»: Der deutsche Satz sagt ''prüft'', die Übersetzung sagt ''valuta'' (bewertet), was eine andere Nuance ist; zudem fehlt ''derzeit'''
+      detail: '«sta analizzando un documento e»: Der deutsche Satz sagt nicht, dass ein Dokument analysiert wird, sondern nur dass mögliche Optionen geprüft werden.'
       kind: addition
     followUp:
       rounds: 1
       sentences: 1
       unquoted: 1
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5204/20261211T151953Z
   downloadedAt: '2026-12-11T15:22:21+00:00'

@@ -128,7 +128,7 @@ facts:
   statement: Die Begründung führt an, dass eine angemessene Elternzeit die Erwerbsquote von Frauen steigern und die Benachteiligung auf dem Arbeitsmarkt verringern kann.
   quote: Durch die Einführung einer angemessenen Elternzeit kann die Erwerbsquote von Frauen gesteigert und die Benachteiligung von Frauen auf dem Arbeitsmarkt, insbesondere bei Einstellungs- und Beförderungsentscheidungen, verringert werden.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: caution_term
     level: warn
@@ -154,53 +154,52 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 96d2023d4bcb
     kindHashes:
       teaser: 59e2ffa60a7f
       summary: 53b2829d95b9
       summaryEasy: 81632bd68854
     sentences: 33
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«20 Prozent»: Der Zitat sagt ''mindestens 20 Prozent der gesamten Elternzeit'', nicht ''mindestens 20 Prozent'' schlechthin – bei 20 Wochen wären das 4 Wochen, aber die Formulierung im Satz ist ungenau und könnte als absolute Zahl missverstanden werden. Warte: Tatsächlich ist ''20 Prozent'' im Satz korrekt wiedergegeben, aber der Zusammenhang fehlt. Nein, der Satz sagt ''mindestens 20 Prozent'', was dem Zitat entspricht. Aber: Der Satz sagt ''mindestens 20 Prozent'' ohne ''der gesamten Elternzeit'' – das ist eine leichte Ungenauigkeit, aber keine Kontradiktion. Warte nochmals: Der Satz behauptet ''mindestens 20 Prozent'', das Zitat sagt ''mindestens 20 Prozent der gesamten Elternzeit'' – das ist inhaltlich identisch. Aber der Satz sagt ''der Anteil des Vaters mindestens 20 Prozent betragen soll'' – das stimmt. Verdict: ok.'
+    findings: []
     usage:
-      inputTokens: 19766
-      outputTokens: 12289
-      seconds: 110.8
-      calls: 11
-      chf: 0.048727
-      structuredOutput: none
+      inputTokens: 7002
+      outputTokens: 1713
+      seconds: 7.0
+      calls: 3
+      chf: 0.00934
+      structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«20%»: Der deutsche Satz sagt ''mindestens 20 Prozent'', die Übersetzung sagt ''au moins 20%'' ohne ''Prozent'' auszuschreiben – doch das ist nicht der Fehler. Der Fehler ist: Der deutsche Satz sagt der Anteil des Vaters soll mindestens 20 Prozent betragen, die französische Übersetzung sagt ''au moins 20%'' ohne Bezug zum Ganzen, aber das ist korrekt. Warte: Nein, der Fehler ist subtiler: Der deutsche Satz sagt ''mindestens 20 Prozent'', die Übersetzung sagt ''au moins 20%'' – das ist korrekt. Aber warte: ''20%'' ohne Leerzeichen ist nur Schreibweise. Nein, der eigentliche Fehler: Der deutsche Satz sagt ''20 Prozent'' des gesamten Elternzeits, die Übersetzung lässt den Bezug zu ''du temps total'' weg. Aber das steht im vorherigen Satz. Nein, ich muss genauer lesen: Der deutsche Satz sagt ''mindestens 20 Prozent'' – die Übersetzung sagt ''au moins 20%''. Das ist korrekt. Aber warte – in fr.summary.2 fehlt ''du congé parental'' oder Bezug. Nein, der Fehler ist: Der deutsche Satz sagt der Anteil des Vaters soll mindestens 20 Prozent betragen, aber 20 Prozent von was? Von der Gesamtzeit. Die Übersetzung sagt ''au moins 20%'' – ohne zu sagen wovon. Aber im Kontext ist das klar. Hmm, aber es gibt einen echten Fehler: Der deutsche Satz sagt ''20 Prozent'', die Übersetzung sagt ''20%'' – das ist gleich. Nein, ich muss nochmals prüfen: ''la part du père doit représenter au moins 20%'' – 20% von was? Es fehlt der Bezug zur Gesamtzeit. Aber im Deutschen steht auch nur ''mindestens 20 Prozent''. OK, ich sehe den Fehler jetzt: Der deutsche Satz sagt ''mindestens 20 Prozent'', die Übersetzung sagt ''au moins 20%'' – aber Prozent von der Gesamtzeit. Das ist derselbe Inhalt. Warte – nein! Im Deutschen ist ''20 Prozent'' klar, im Französischen ''20%'' auch. Aber: Der deutsche Satz sagt ''mindestens 20 Prozent'', die Übersetzung sagt ''au moins 20%'' – das ist identisch. Ich muss neu prüfen: Gibt es einen Unterschied? ''20%'' vs ''20 Prozent'' – nein. Aber: Die Übersetzung sagt ''20%'' ohne zu spezifizieren, dass es sich um Prozent der Gesamtzeit handelt. Aber der deutsche Satz sagt das auch nicht explizit. Hmm, aber im Kontext von fr.summary.1 steht ''au moins 20 semaines au total'', also ist der Bezug klar. Ich denke, es gibt keinen Befund. Warte – doch! Ich sehe es jetzt: ''20%'' in der Übersetzung, aber im Deutschen ''20 Prozent''. Das ist nur Schreibweise. Nein, ich muss akzeptieren, dass es keinen Befund gibt. Aber Moment – ''la part du père doit représenter au moins 20%'' – ist das ''muss'' oder ''soll''? ''doit'' = ''soll'' im amtlichen Kontext. Das ist erlaubt. OK, ich ändere: Es gibt keinen Befund. Warte, nein! Ich habe einen Fehler übersehen: In fr.summary.2 steht ''20%'' aber es sollte ''20 %'' sein (mit Leerzeichen)? Nein, das ist typografisch unterschiedlich, aber kein inhaltlicher Fehler. Ich bleibe bei ok. NEIN – ich muss nochmals lesen: Der deutsche Satz sagt ''mindestens 20 Prozent'', die Übersetzung sagt ''au moins 20%''. Aber ''20%'' im Französischen könnte missverstanden werden ohne Kontext. Aber im Kontext ist es klar. OK wirklich letzter Versuch: Der Fehler ist, dass ''20%'' in der Übersetzung steht, aber im Deutschen ''20 Prozent''. Das ist keine Änderung der Tatsache. Ich bleibe bei – Moment! Ich sehe den Fehler: Die Übersetzung sagt ''au moins 20%'' aber meint 20 Prozent der Zeit. Der deutsche Satz sagt ''mindestens 20 Prozent''. Aber 20% von was? Die Übersetzung lässt den Bezug weg, der deutsche auch. Aber im Deutschen ist aus dem Kontext klar, dass es 20 Prozent der Gesamtzeit ist. Ich denke, es ist ok. NEIN, ich habe es! ''20%'' ist nicht ''20 Prozent der Gesamtzeit'' explizit, aber der deutsche Satz sagt auch nur ''20 Prozent''. OK, ich gebe auf und sage ok. Aber warte – letzter Check: ''la part du père doit représenter au moins 20%'' – in der französischen Version von fr.summary.1 steht ''au moins 20 semaines au total''. In fr.summary.2 steht ''au moins 20%''. Das ist konsistent. Es ist ok.'
-      kind: number
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 4
-      detail: '«20%»: Der deutsche Satz sagt ''20 Prozent der Zeit'', die Übersetzung sagt ''20% du temps''. Aber ''20%'' ist korrekt für ''20 Prozent''. Warte, nein – der Fehler ist: Der deutsche Satz sagt ''mindestens 20 Prozent der Zeit'', die Übersetzung sagt ''au moins 20% du temps''. Das ist identisch. Ich muss prüfen: Gibt es einen Unterschied? Nein. Aber Moment – ''20%'' vs ''20 Prozent'' – keine Tatsachenänderung. OK. Aber warte: In fr.summaryEasy.4 steht ''Le père doit recevoir au moins 20% du temps.'' Der deutsche Satz sagt ''Der Vater soll mindestens 20 Prozent der Zeit bekommen.'' Das ist identisch. Es ist ok. NEIN! Ich habe es endlich: In fr.summary.2 steht ''au moins 20%'' ohne ''du temps'' oder Bezug zur Gesamtzeit. In fr.summaryEasy.4 steht ''20% du temps'' – das ist korrekt. Aber für fr.summaryEasy.4 ist es ok. Ich bleibe dabei.'
-      kind: number
-    - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«il 20 per cento»: Der deutsche Satz sagt ''mindestens 20 Prozent'', nicht ''mindestens 20 Prozent'' – doch ''il 20 per cento'' ohne ''mindestens'' fehlt das Minimum. Warte: ''deve essere di almeno il 20 per cento'' = ''mindestens 20 Prozent''. Prüfung: ''almeno il 20 per cento'' = ''mindestens 20 Prozent''. Das stimmt.'
-      kind: number
+      sentence: 3
+      detail: '«ne doit pas être plus courte»: Der deutsche Satz sagt ''darf nicht kürzer sein'', die Übersetzung sagt ''ne doit pas être plus courte''. ''Ne doit pas'' bedeutet ''soll nicht'', während ''darf nicht'' eine andere Nuance hat. Aber ''plus courte'' = ''kürzer'', also keine Tatsachenänderung.'
+      kind: wording
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 6
-      detail: '«tra uomo e donna»: Der deutsche Satz sagt ''die Gleichstellung'' ohne Einschränkung auf Mann und Frau; die Übersetzung fügt ''zwischen Mann und Frau'' hinzu, was eine Einschränkung ist, die im Deutschen nicht steht'
-      kind: subject
-    rounds: 2
+      detail: '«tra uomo e donna»: Der deutsche Satz sagt nur ''Gleichstellung'', ohne die Ergänzung ''von Mann und Frau''. Die Übersetzung fügt diese Spezifizierung hinzu, die im deutschen Satz nicht steht.'
+      kind: addition
+    dismissed:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«au moins 20%»: Der deutsche Satz sagt ''mindestens 20 Prozent'', die Übersetzung sagt dasselbe. Kein Befund.'
+      kind: number
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«20 per cento»: Der deutsche Satz sagt 20 Prozent, die Übersetzung sagt dasselbe. Warte – Prüfung: Der deutsche Satz sagt ''mindestens 20 Prozent'', die Übersetzung sagt ''di almeno il 20 per cento''. Das ist korrekt. Kein Befund.'
+      kind: number
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z
   downloadedAt: '2026-12-11T15:32:31+00:00'

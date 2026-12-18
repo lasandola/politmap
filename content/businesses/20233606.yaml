@@ -117,7 +117,7 @@ facts:
   statement: Der Bundesrat sieht aufgrund bestehender Tätigkeiten keinen Bedarf für weitere Strategien in diesem Bereich.
   quote: Aufgrund dieser vielfältigen Tätigkeiten sieht der Bundesrat keinen Bedarf für weitergehende Strategien in diesem Bereich.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -136,53 +136,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: eb75dab560c5
     kindHashes:
       teaser: a9491b39b980
       summary: 9b5d60169a35
       summaryEasy: 6a2885c2b714
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Schwerpunkte sollen»: Die Zitate sagen, der Bundesrat soll den Schwerpunkt seiner Arbeit legen, nicht dass diese Themen selbst Schwerpunkte sind oder sein sollen.'
+    findings: []
     usage:
-      inputTokens: 15991
-      outputTokens: 6862
-      seconds: 84.9
-      calls: 9
-      chf: 0.030181
+      inputTokens: 7049
+      outputTokens: 1727
+      seconds: 12.1
+      calls: 3
+      chf: 0.00941
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 2
-      detail: '«quotidien»: Der deutsche Satz sagt ''täglichen Wetterbericht'', aber ''quotidien'' ist keine Hinzufügung – doch ''chaînes publiques'' entspricht ''öffentlich-rechtlicher Sender'' und ''bulletin météo'' dem ''Wetterbericht''. Warte: ''quotidien'' = täglich, das steht im Deutschen. Prüfung: ''cadre des réseaux sociaux'' vs ''Rahmenbedingungen für soziale Netzwerke'' – ''cadre'' allein ist schwächer als ''Rahmenbedingungen''. Aber keine Tatsachenänderung. Doch: ''l''ajout d''un volet « climat »'' vs ''Erweiterung ... um das Thema Klima'' – ''ajout'' = Hinzufügung, ''Erweiterung'' = Erweiterung. Gleiche Bedeutung. Verdict ok.'
-      kind: addition
-    - check: ai_contradiction
+      detail: '«le cadre des réseaux sociaux»: Der deutsche Satz sagt «Rahmenbedingungen für soziale Netzwerke», die Übersetzung sagt «le cadre des réseaux sociaux», was «der Rahmen der sozialen Netzwerke» bedeutet. Die Übersetzung lässt «Bedingungen» weg und suggeriert, die Rahmenbedingungen selbst seien der Schwerpunkt, nicht Rahmenbedingungen für soziale Netzwerke.'
+      kind: subject
+    - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«dans toutes les écoles»: Der deutsche Satz sagt ''in allen Schulen'' im Sinne von ''in allen Lehrplänen von der Primarschule bis zur Tertiärstufe'', also alle Schulstufen. ''dans toutes les écoles'' bedeutet ''in allen Schulen'' als Institutionen, nicht unbedingt alle Stufen. Aber das ist wohl gleichbedeutend genug. Warte: Der deutsche Satz sagt ''in allen Lehrplänen'', der französische ''dans toutes les écoles''. Das ist ein Unterschied: ''Lehrpläne'' vs ''Schulen''. Aber keine Tatsachenänderung im engeren Sinn. Doch: Der deutsche Originalsatz von summaryEasy.4 ist ''Laut Begründung soll es Kurse über das Klima in allen Schulen geben.'' – das ist der deutsche Satz! Ich muss den deutschen Satz als richtig betrachten. ''in allen Schulen'' = ''dans toutes les écoles''. Das stimmt überein. Verdict ok.'
+      detail: '«dans toutes les écoles»: Der deutsche Satz sagt «in allen Schulen», was im Kontext der Begründung «in allen Lehrplänen von der Primarschule bis zur Tertiärstufe» bedeutet. Die Übersetzung «dans toutes les écoles» beschränkt auf Schulgebäude und schliesst die Tertiärstufe (Hochschulen) aus, die im deutschen Satz explizit genannt ist.'
       kind: subject
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 3
-      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Die Begründung fordert'', nicht ''Laut Begründung sind ... gefordert''. Die italienische Übersetzung fügt eine Zuschreibung hinzu, die im deutschen Satz nicht als solche steht.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Laut Begründung'', nicht ''Secondo la motivazione''. Die italienische Übersetzung verwendet die standardisierte Bezeichnung ''motivazione'' statt der wörtlicheren Übersetzung, aber beides ist korrekt. Warte – ''Secondo'' vs ''Laut'' ist nur Stil. Bei genauerem Hinschauen: Der deutsche Satz hat ''soll es ... geben'', die italienische Version hat ''ci dovrebbero essere''. ''dovrebbero'' ist Konditional, ''soll'' ist Indikativ/Imperativ. Aber Modus ist kein Befund. Kein Befund.'
-      kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5208/20261211T152944Z
   downloadedAt: '2026-12-11T15:30:17+00:00'

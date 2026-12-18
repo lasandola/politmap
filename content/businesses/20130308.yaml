@@ -107,7 +107,7 @@ facts:
   statement: Die Initiative zielt darauf ab, den Zivildienst für Frauen zugänglich zu machen, um Chancen für Frauen, die Wirtschaft, die Umwelt und den sozialen Zusammenhalt zu schaffen.
   quote: Mit dieser Initiative soll der Zivildienst für Frauen zugänglich gemacht werden, was eine Chance für die Frauen, den sozialen Zusammenhalt, die Wirtschaft und die Umwelt darstellt.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -125,46 +125,56 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 63d7cab38544
     kindHashes:
       teaser: 366aa4085df3
       summary: 8cda469a227d
       summaryEasy: f71265d4cdac
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 4
-      detail: '«zielt darauf ab»: Das Zitat spricht von ''soll der Zivildienst für Frauen zugänglich gemacht werden'', nicht davon, dass die Initiative selbst darauf ''zielt'', Chancen zu schaffen. Der Zweck der Initiative ist der Zugang zum Zivildienst; die Chancen sind eine Folge, nicht das Ziel.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 5
-      detail: '«das»: Das Zitat sagt, der Zivildienst für Frauen sei eine Chance; der Satz behauptet, ''das'' (die Initiative? die Änderung?) schaffe Chancen. Zudem lässt ''das'' den sozialen Zusammenhalt weg, der im Zitat explizit genannt ist.'
+    findings: []
     usage:
-      inputTokens: 10886
-      outputTokens: 2709
-      seconds: 13.6
-      calls: 6
-      chf: 0.014659
+      inputTokens: 6903
+      outputTokens: 2036
+      seconds: 12.3
+      calls: 3
+      chf: 0.01025
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«devrait»: Der deutsche Satz sagt «soll» (verbindlich), die Übersetzung «devrait» (sollte, weniger verbindlich).'
+      kind: direction
+    - check: ai_contradiction
       lang: fr
       text: summaryEasy
-      sentence: 5
-      detail: '«l''économie et l''environnement»: Der deutsche Satz nennt nur ''Frauen, Wirtschaft und Umwelt'', die Übersetzung fügt mit ''et'' eine Verknüpfung hinzu, die im Deutschen nicht steht; zudem fehlt ''sozialer Zusammenhalt'' aus fr.summary.4 vollständig, aber hier ist der Bezugssatz der deutsche mit nur drei Elementen'
-      kind: addition
+      sentence: 4
+      detail: '«doit»: Der deutsche Satz sagt «soll» (soll fördern), die Übersetzung «doit» (muss, verpflichtend).'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«non dovrebbe più essere definito primariamente come servizio sostitutivo del servizio militare, bensì anche»: Der deutsche Satz sagt ''nicht mehr primär als ... sondern auch als'' (Umdefinition mit Erweiterung). Die Übersetzung sagt ''non più ... bensì anche'', was ''nicht mehr ... sondern auch'' bedeutet und den Sinn der Umdefinition verfälscht.'
+      kind: negation
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 4
-      detail: '«Secondo la motivazione»: Der deutsche Satz enthält keine Quellenangabe «laut Begründung».'
+      detail: '«Secondo la motivazione»: Der deutsche Satz hat keine Zuschreibung ''Laut Begründung''. Die Übersetzung fügt diese hinzu.'
       kind: addition
-    rounds: 2
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: 'Der deutsche Satz nennt «Frauen, Wirtschaft und Umwelt», die Übersetzung lässt «sozialen Zusammenhalt» aus der vorherigen Zusammenfassung weg und fügt nichts hinzu, aber der deutsche Satz enthält keine «sozialen Zusammenhalt»-Komponente. Die Übersetzung ist korrekt, aber der deutsche Satz sagt etwas anderes als der Kontext der vorherigen Zusammenfassung. Warte – nein: Der deutsche Satz lautet «Frauen, Wirtschaft und Umwelt», die Übersetzung sagt «les femmes, l''économie et l''environnement». Das stimmt überein. Kein Befund.'
+      kind: omission
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 source:
   snapshot: parl_ws/nr/session_5210/20261211T153318Z
   downloadedAt: '2026-12-11T15:34:26+00:00'

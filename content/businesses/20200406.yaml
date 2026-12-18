@@ -190,8 +190,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: ff198db77ff4
     kindHashes:
       teaser: 05442c6f10d9
@@ -199,61 +199,61 @@ checks:
       summaryEasy: f543bae326da
     sentences: 36
     findings:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: de
-      text: summary
+      text: teaser
       sentence: 1
-      detail: '«verlangt, dass Unternehmerinnen und Unternehmer, welche Beiträge an die Arbeitslosenversicherung bezahlen, auch gegen Arbeitslosigkeit und für Kurzarbeit versichert sind»: Die Initiative verlangt nicht automatische Versicherung, sondern gibt die Wahlmöglichkeit, entweder Beiträge zu zahlen und Leistungen zu erhalten, oder zu verzichten. ''Verlangt, dass ... versichert sind'' suggeriert eine Pflichtversicherung.'
+      detail: '«gegen Arbeitslosigkeit versichern»: Die Zitate beziehen sich auf Kurzarbeit und Wahlmöglichkeit zum Verzicht, nicht auf eine Versicherung gegen Arbeitslosigkeit. Der eingereichte Text fordert nicht pauschal eine Versicherung gegen Arbeitslosigkeit, sondern spezifische Regelungen.'
     - check: ai_contradiction
       lang: de
       text: summary
       sentence: 4
-      detail: '«Die Kommission für soziale Sicherheit und Gesundheit des Nationalrates sieht vor»: Das Zitat nennt nicht die Kommission des Nationalrates als Urheberin dieser Prüfpflicht; es ist unklar, wer dies vorsieht. Die Zuschreibung an eine bestimmte Kommission ist nicht belegt.'
+      detail: '«Die Kommission für soziale Sicherheit und Gesundheit des Nationalrates sieht vor»: Das Zitat sagt, der Bundesrat muss prüfen, nicht dass die Kommission dies vorsieht. Die Zuschreibung an die Kommission für soziale Sicherheit und Gesundheit des Nationalrates widerspricht der Herkunft des Zitats (Ausgangslage, die den Bundesrat nennt).'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«besser versichern»: Die Zitate belegen spezifische Regelungen zu Kurzarbeit und Wahlmöglichkeit zum Verzicht, nicht pauschal ''besser versichern''. Der Satz ist eine sehr freie Zusammenfassung, die nichts Falsches behauptet, aber auch nicht direkt belegt ist.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«sollen gegen Arbeitslosigkeit versichert sein»: Das Zitat nennt explizit ALV-Beiträge und Versicherungsleistungen mit Wahlmöglichkeit zum Verzicht, nicht pauschal eine Versicherung gegen Arbeitslosigkeit. Der Satz behauptet eine Pflicht zur Versicherung, während das Zitat eine Wahlmöglichkeit zum Verzicht vorsieht.'
     usage:
-      inputTokens: 17773
-      outputTokens: 4739
-      seconds: 56.2
-      calls: 9
-      chf: 0.024881
+      inputTokens: 7451
+      outputTokens: 2142
+      seconds: 11.2
+      calls: 3
+      chf: 0.010897
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: fr
       text: summary
-      sentence: 2
-      detail: '«personnes ayant une position analogue à celle de l''employeur»: Der deutsche Satz sagt ''arbeitgeberähnliche Personen'', nicht ''personnes ayant une position analogue à celle de l''employeur'' – die französische Formulierung ist weiter und entspricht nicht dem deutschen Fachbegriff.'
+      sentence: 4
+      detail: '«cinq ans après l''entrée en vigueur»: Der deutsche Satz nennt keine Frist von fünf Jahren, sondern lässt den Zeitpunkt der Prüfung offen.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«Commissione della sicurezza sociale e della sanità Consiglio nazionale (CSSS-N)»: Der deutsche Satz nennt die Kommission des Nationalrates, nicht die des Ständerates. Die Übersetzung sagt CSSS-N, was der deutschen Bezeichnung entspricht, aber der deutsche Satz sagt explizit ''des Nationalrates''.'
       kind: actor
     - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 4
-      detail: '«mise en œuvre»: Der deutsche Satz erwähnt nur ''die finanziellen Konsequenzen'', nicht zusätzlich die ''Umsetzung'' als Prüfgegenstand.'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 1
-      detail: '«mieux»: Der deutsche Satz sagt nicht ''besser versichern'', sondern nur ''versichern''.'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«indemnité de chômage partielle»: Der deutsche Satz sagt ''Zugang zur Kurzarbeit'', nicht ''indemnité de chômage partielle'' (Teilzeitarbeitslosengeld).'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 4
-      detail: '«cinque anni dopo l''entrata in vigore»: Der deutsche Satz sagt nicht, dass die Prüfung fünf Jahre nach Inkrafttreten erfolgen soll, sondern nur dass sie erfolgen soll.'
-      kind: addition
-    - check: ai_contradiction
       lang: it
       text: summaryEasy
-      sentence: 4
-      detail: '«possono rinunciare»: Der deutsche Satz sagt ''dürfen verzichten'', was eine Erlaubnis/Ermächtigung ausdrückt, während ''possono'' nur eine Möglichkeit beschreibt, ohne die deontische Komponente von ''dürfen''.'
-      kind: negation
-    rounds: 2
+      sentence: 7
+      detail: '«deve esaminare le conseguenze»: Der deutsche Satz sagt nur, der Bundesrat solle die Folgen prüfen. Die Übersetzung lässt den zeitlichen Rahmen ''fünf Jahre nach Inkrafttreten'' weg, die in it.summary.4 genannte Prüfung durch den Bundesrat ist hier aber nicht explizit gefordert. Die Übersetzung behauptet eine allgemeine Prüfpflicht, die so nicht im deutschen Satz steht.'
+      kind: addition
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 7
+      detail: '«Les conséquences»: Der deutsche Satz sagt, der Bundesrat soll die Folgen prüfen, aber die Übersetzung lässt offen, wer prüft; das Subjekt fehlt nicht, aber es ist keine neue Tatsache. Warte, der deutsche Satz sagt ''Der Bundesrat soll die Folgen prüfen'', die Übersetzung ''Le Conseil fédéral doit examiner les conséquences'' – das ist korrekt. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 rejectedFacts:
 - id: f1
   field: submittedText

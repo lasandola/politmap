@@ -96,7 +96,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -109,28 +109,22 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '12'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 20862a5d871d
     kindHashes:
       teaser: b1ecdfdc0a33
       summary: 0ed57e88935b
       summaryEasy: bb1b2e4d9405
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 1
-      detail: '«Bericht über die Energiestrategie 2050»: Das Zitat beschreibt die Schwankungen bei erneuerbaren Energien, aber es steht weder im Zitat noch in den amtlichen Angaben, dass ein Bericht über die Energiestrategie 2050 gefordert wird. Der amtliche Titel spricht von einem ''Stresstest'', nicht von einem ''Bericht über die Energiestrategie 2050''.'
+    findings: []
     usage:
-      inputTokens: 17147
-      outputTokens: 4350
-      seconds: 60.2
-      calls: 9
-      chf: 0.023338
+      inputTokens: 6560
+      outputTokens: 1248
+      seconds: 5.0
+      calls: 3
+      chf: 0.00768
       structuredOutput: json_schema
-    rounds: 2
 rejectedFacts:
 - id: f1
   field: submittedText

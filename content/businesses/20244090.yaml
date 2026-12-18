@@ -110,7 +110,7 @@ facts:
   statement: Im Rahmen eines Forschungsprogramms des BAKOM soll ein neuer Schwerpunkt zur Wirkung von Desinformation im Kontext der Meinungsbildung gebildet werden.
   quote: In Bezug auf das Thema Desinformation soll im Rahmen eines Forschungsprogramms des BAKOM neu ein Schwerpunkt gebildet werden zur Wirkung von Desinformation in kurz-, mittel- und langfristiger Perspektive, um Desinformation im Kontext der Meinungsbildung zu untersuchen.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -123,47 +123,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: deeb45768727
     kindHashes:
       teaser: 889273278b54
       summary: 2b11816859f2
       summaryEasy: 3ae746477629
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Laut Begründung»: Das Zitat stammt aus der Begründung, aber der Satz behauptet eine Zuschreibung ''Laut Begründung'', die nicht explizit im Zitat selbst steht. Das Zitat ist ein direktes Statement ohne Quellenangabe im Zitat.'
+    findings: []
     usage:
-      inputTokens: 13957
-      outputTokens: 3629
-      seconds: 36.4
-      calls: 9
-      chf: 0.019261
+      inputTokens: 6172
+      outputTokens: 1050
+      seconds: 4.7
+      calls: 3
+      chf: 0.006853
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«développement»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung sagt «Selon le développement» – «développement» ist zwar die amtliche französische Bezeichnung für Begründung eines Vorstosses, aber hier fehlt die Zuschreibung «Laut»/«Selon» korrekt wiedergegeben? Nein, warte: «développement» ist korrekt als amtliche Bezeichnung. Aber der deutsche Satz hat «Laut Begründung» – die Übersetzung hat «Selon le développement». Das ist korrekt. Warte, ich prüfe nochmals: Der deutsche Satz sagt «Laut Begründung», die Übersetzung sagt «Selon le développement». «Développement» ist die amtliche Bezeichnung für «Begründung» bei Vorstössen. Aber der deutsche Satz sagt «Begründung», nicht «Motivierung» oder «Begründung des Vorstosses». Eigentlich ist «développement» korrekt. Aber warte – der Fehler ist: Der deutsche Satz sagt «Laut Begründung», die Übersetzung sagt «Selon le développement». Das ist korrekt laut Begriffsliste? Nein, die Begriffsliste sagt nicht explizit «Begründung» = «développement», aber der System-Prompt sagt: «Im Französischen heisst die Begründung eines Vorstosses amtlich «développement»». Also ist das korrekt. Aber warte, ich muss nochmals prüfen: Gibt es einen Unterschied? Der deutsche Satz sagt «Laut Begründung», die Übersetzung «Selon le développement». Das ist korrekt. Aber – der deutsche Satz bezieht sich auf die Begründung der Motion, und «développement» ist korrekt. Hmm, aber eigentlich ist der Befund: Die Übersetzung sagt «développement» statt explizit «Begründung» – aber das ist laut Anweisung korrekt. Also verdict «ok»? Nein, warte – ich sehe gerade: Der deutsche Satz sagt «Laut Begründung», nicht «Laut Motion» oder «Laut Antrag». Die Übersetzung sagt «Selon le développement». Das ist korrekt. Aber eigentlich ist «développement» die Begründung des Vorstosses, also korrekt. Ich ändere zu «ok». Nein, Moment – ich lese nochmals genau: «Selon le développement» – das ist korrekt. Aber der deutsche Satz hat «Laut Begründung», was allgemeiner ist. Die Übersetzung spezifiziert mit «le développement» die amtliche Bezeichnung. Das ist erlaubt. Also «ok».'
-      kind: actor
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«en priorité»: Der deutsche Satz sagt «Besonders Jugendliche und Mädchen sollen erreicht werden», nicht dass sie «en priorité» (prioritär) erreicht werden sollen. «Besonders» ist schwächer als «en priorité».'
+      detail: '«en priorité»: Der deutsche Satz sagt nicht, dass Jugendliche und Mädchen ''in Priorität'' erreicht werden sollen, sondern nur ''besonders''.'
       kind: addition
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«e le ragazze»: Der deutsche Satz sagt nur ''Jugendliche'', nicht ''Jugendliche und Mädchen'''
+      detail: '«ragazze»: Der deutsche Satz nennt nur «Jugendliche», nicht «Mädchen». Die Übersetzung fügt eine zusätzliche Zielgruppe hinzu.'
       kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5213/20261211T154013Z
   downloadedAt: '2026-12-11T15:41:23+00:00'

@@ -117,7 +117,7 @@ facts:
   statement: Der Bundesrat beantragt die Annahme der Motion.
   quote: Annahme
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -178,65 +178,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 364b9c66f9e9
     kindHashes:
       teaser: 62adc5c34a94
       summary: 6dbd0e33ee0a
       summaryEasy: 9db5e6214a14
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 5
-      detail: '«Der Bundesrat»: Der Antragsteller der Annahme ist nicht genannt; das Zitat «Annahme» stammt aus dem responseProposal, aber es steht nicht, wer diesen Antrag stellt.'
+    findings: []
     usage:
-      inputTokens: 12409
-      outputTokens: 3613
-      seconds: 31.0
-      calls: 8
-      chf: 0.018284
+      inputTokens: 8176
+      outputTokens: 1529
+      seconds: 10.0
+      calls: 4
+      chf: 0.009493
       structuredOutput: json_schema
-    notes:
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«servir à»: Der deutsche Satz sagt ''genutzt werden'', nicht ''dienen zu''; ''servir à'' impliziert einen anderen Zweckbezug. Zudem fehlt ''Integration'' und die Reihenfolge ist anders.'
-      kind: subject
+    dismissed:
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«nouvelle loi»: Der deutsche Satz sagt ''übergeordnetes Rahmengesetz'', nicht einfach ''neues Gesetz'' (nouvelle loi). Ein Rahmengesetz ist eine spezifische Gesetzesart.'
+      detail: '«une nouvelle loi»: Der deutsche Satz sagt «ein neues Gesetz», was allgemeiner ist als «une nouvelle loi» (ein neues Gesetz). Die Übersetzung sagt aber «loi» (Gesetz), was dem deutschen «Gesetz» entspricht. Tatsächlich steht im deutschen Original «ein neues Gesetz», nicht «ein übergeordnetes Rahmengesetz» wie in fr.summary.3. Der deutsche Satz fr.summaryEasy.4 sagt «ein neues Gesetz», die französische Übersetzung sagt «une nouvelle loi» – das ist korrekt. Warte, ich muss prüfen: Der deutsche Satz ist «Laut Begründung braucht es dafür ein neues Gesetz.» Die französische Übersetzung ist «Selon le développement, une nouvelle loi est nécessaire pour cela.» «loi» = Gesetz, «nouvelle» = neu. Das stimmt überein. Aber in fr.summary.3 war vom deutschen «übergeordnetes Rahmengesetz» die Rede, hier nur von «neues Gesetz». Das ist kein Widerspruch, sondern eine andere Zusammenfassung. Verdict: ok.'
       kind: subject
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 2
-      detail: '«i rischi di recidiva»: Der deutsche Satz sagt ''Rückfallrisiken'' (als Objekt von erfassen), der italienische Satz sagt ''i rischi di recidiva'' als zusätzliches Element zu ''profili degli autori'', aber der entscheidende Unterschied ist: Der deutsche Satz nennt auch ''Risikofaktoren analysieren'', was im Italienischen fehlt. Jedoch prüft die Frage nur, ob die Übersetzung eine TATSACHE ändert oder hinzufügt. Die Übersetzung lässt ''Risikofaktoren analysieren'' weg und fügt nichts hinzu. Aber ''devono essere rilevati'' für ''sollen erfasst werden'' ist ok. Warte: Die Frage ist, ob die Übersetzung eine Tatsache behauptet, die nicht im deutschen Satz steht. ''i rischi di recidiva'' steht im Deutschen als ''Rückfallrisiken''. Das ist ok. Aber ''devono'' statt ''sollen'' ist laut Anweisung ok. Kein Befund.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«servire»: Der deutsche Satz sagt ''sollen die Daten für Schutz und Prävention genutzt werden'', der italienische Satz sagt ''i dati devono servire per la protezione e la prevenzione''. ''Servire'' (dienen) ist ähnlich wie ''genutzt werden''. Aber der deutsche Satz hat ''Gemäss Begründung'' statt ''Secondo la motivazione'' – das ist laut Anweisung kein Befund. Der deutsche Satz sagt ''für Schutz und Prävention'', der italienische ''per la protezione e la prevenzione'' – Reihenfolge vertauscht, aber keine Tatsachenänderung. Kein Befund.'
-      kind: addition
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«nuova legge»: Der deutsche Satz sagt ''ein übergeordnetes Rahmengesetz'', der italienische Satz sagt ''una nuova legge'' (ein neues Gesetz). Ein Rahmengesetz ist ein bestimmter Typ von Gesetz, nicht einfach ''ein neues Gesetz''. Die Übersetzung ändert den Gegenstand von ''übergeordnetes Rahmengesetz'' zu ''neues Gesetz'', was eine andere Tatsache ist.'
-      kind: subject
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 5
-      detail: '«Il Consiglio federale propone»: Der deutsche Satz sagt ''Der Bundesrat beantragt'', was bedeutet, dass der Bundesrat die Annahme beantragt. Der italienische Satz sagt ''Il Consiglio federale propone'', was ''vorschlägt'' bedeutet. Aber der entscheidende Punkt ist: Der deutsche Satz sagt ''Es wird die Annahme der Motion beantragt'' bzw. in it.summary.4 ''Viene chiesto di accogliere la mozione''. In it.summaryEasy.5 sagt der deutsche Satz ''Der Bundesrat beantragt die Annahme der Motion''. Der italienische Satz sagt dasselbe: ''Il Consiglio federale propone di accogliere la mozione''. ''Propone'' für ''beantragt'' ist laut Anweisung ok (Stil/Modus). Kein Befund.'
-      kind: actor
-    rounds: 2
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Verdict: ok»'
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 source:
   snapshot: parl_ws/sr/session_5212/20261211T152410Z
   downloadedAt: '2026-12-11T15:24:57+00:00'

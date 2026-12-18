@@ -190,59 +190,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 0cc046ced7de
+    kindHashes:
+      teaser: 8000190314b4
+      summary: 059f21030e48
+      summaryEasy: c76c2c506674
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 1
-      detail: '«höheren Einkommen»: Das Zitat spricht von ''höheren steuerbaren Einkommen'', nicht von höheren Einkommen allgemein.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 4
-      detail: '«diese Summe»: Das Zitat bezieht sich auf ''Mehreinnahmen der Kantone und Gemeinden aus deren Einkommenssteuern und dem Kantonsanteil an der direkten Bundessteuer'', nicht auf eine unbestimmte ''Summe'' im allgemeinen Sinne.'
+    findings: []
     usage:
-      inputTokens: 16439
-      outputTokens: 3658
-      seconds: 118.8
-      calls: 9
-      chf: 0.020837
+      inputTokens: 7147
+      outputTokens: 1466
+      seconds: 6.7
+      calls: 3
+      chf: 0.008686
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 1
-      detail: '«Selon le développement»: Der deutsche Satz sagt nicht ''laut Begründung'', sondern stellt es als allgemeine Tatsache dar.'
+      detail: '«Selon le développement»: Der deutsche Satz enthält keinen Hinweis auf die Begründung. Die 13. AHV-Rente führt zu höheren Einkommen wird als allgemeine Tatsache dargestellt, nicht als Behauptung der Begründung.'
       kind: addition
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«Selon le développement»: Der deutsche Satz sagt nicht ''laut Begründung'', sondern stellt es als allgemeine Tatsache dar.'
+      detail: '«Selon le développement»: Der deutsche Satz enthält keinen Hinweis auf die Begründung. Die höheren Steuereinnahmen der Kantone und Gemeinden wird als allgemeine Folge dargestellt, nicht als Behauptung der Begründung.'
       kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«650 millions»: Der deutsche Satz sagt ''rund 650 Millionen'', die Übersetzung lässt ''rund'' weg und behauptet exakt 650 Millionen.'
-      kind: number
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 1
-      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht ''laut Begründung'', sondern stellt es als allgemeine Tatsache dar.'
-      kind: subject
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 2
-      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht ''laut Begründung'', sondern stellt es als allgemeine Tatsache dar.'
-      kind: subject
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht «laut Begründung», sondern stellt es als allgemeinen Sachverhalt dar. Die Übersetzung fügt eine Quellenangabe hinzu, die im Deutschen nicht steht.'
+      kind: wording
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:44:15+00:00'

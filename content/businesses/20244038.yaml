@@ -116,7 +116,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulats.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -134,47 +134,22 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: b8d572d0db4a
     kindHashes:
       teaser: 6a4ac6fb7a6e
       summary: 9f0daa3b7028
       summaryEasy: 02d407fe39f3
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«und die Wirtschaft»: Die Zitate fügen der Wirtschaft einen wichtigen Zusatz hinzu: ''insbesondere in den Sektoren, in denen wir häufig auf Arbeitskräfte aus dem freien Personenverkehr oder aus Drittstaaten zurückgreifen''. Der Satz kürzt diesen wesentlichen Spezifizierung weg, was eine neue, vereinfachte Tatsache behauptet.'
+    findings: []
     usage:
-      inputTokens: 10254
-      outputTokens: 2166
-      seconds: 83.6
-      calls: 6
-      chf: 0.01265
+      inputTokens: 6663
+      outputTokens: 1069
+      seconds: 7.0
+      calls: 3
+      chf: 0.007205
       structuredOutput: json_schema
-    notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 1
-      detail: '«modélisant les incidences»: Der deutsche Satz verlangt einen Bericht, der die Auswirkungen modelliert; die Übersetzung sagt ''modélisant les incidences'' (die Auswirkungen modellierend), was der deutschen Bedeutung entspricht, aber ''modelliert'' im Deutschen bedeutet, dass der Bericht selbst ein Modell darstellt/enthält, nicht nur ''modélisant''. Tatsächlich ist ''modélisant'' eine korrekte Übersetzung von ''modelliert'' im Sinne von ''darstellt/abbildet''. Nach genauer Prüfung: ''modélisant'' = ''modellierend'', was ''modelliert'' entspricht. Kein Befund.'
-      kind: subject
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«sistema sanitario e previdenziale»: Der deutsche Satz sagt ''Vorsorge'', nicht ''das Vorsorgesystem'' oder ''die Vorsorge'' als System; ''previdenziale'' suggeriert ein System, was stärker als ''Vorsorge'' ist. Zudem fehlt im Deutschen die explizite Nennung von ''sistema'' bei beiden Begriffen.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«anche»: Der deutsche Satz hat ''Auch'' am Satzanfang als Konnektor, nicht als ''auch'' im Sinne von ''zusätzlich noch''. Die Übersetzung mit ''anche'' suggeriert eine zusätzliche Prüfung, während ''Auch'' im Deutschen die Aufzählung fortsetzt.'
-      kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5207/20261211T151853Z
   downloadedAt: '2026-12-11T15:19:40+00:00'

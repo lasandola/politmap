@@ -122,7 +122,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -176,37 +176,43 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: a0223826e944
+    kindHashes:
+      teaser: 565981a65a6b
+      summary: 93532d49eae3
+      summaryEasy: 972bb06027f8
     sentences: 30
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 4
-      detail: '«entstehen dem Bund jährliche Ausgaben von 124 Millionen Franken»: Das Zitat sagt ''exklusiv einer Mitfinanzierung des strukturellen Defizits ab 2030'', der Satz lässt diesen wichtigen Zusatz weg und behauptet so eine unvollständige Tatsache.'
+    findings: []
     usage:
-      inputTokens: 15217
-      outputTokens: 4028
-      seconds: 27.1
-      calls: 9
-      chf: 0.021214
+      inputTokens: 6801
+      outputTokens: 1511
+      seconds: 8.2
+      calls: 3
+      chf: 0.008614
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
+    - check: ai_unclear
       lang: fr
       text: summaryEasy
-      sentence: 2
-      detail: '«L''État»: Der deutsche Satz sagt ''der Staat'', nicht ''L''État'' als Subjekt – im Deutschen ist es eine unbestimmte Aussage über den Staat, im Französischen wird ''L''État'' als bestimmter Akteur eingeführt. Zudem fehlt ''Gleichzeitig''/''parallèlement''.'
-      kind: addition
+      sentence: 1
+      detail: '«sûr»: Der deutsche Satz sagt "sichere Finanzierung", was "financement sûr" bedeutet. "Financement pérenne" im amtlichen Titel bedeutet "nachhaltige Finanzierung", aber hier ist die Übersetzung von "sicher" als "sûr" korrekt. Warte – "sûr" kann auch "sicher" bedeuten, aber im Kontext von Finanzierung ist "pérenne" die üblichere Übersetzung für "nachhaltig". Der deutsche Satz sagt jedoch explizit "sichere Finanzierung", nicht "nachhaltige Finanzierung". Also ist "sûr" eine korrekte Übersetzung von "sicher". Korrektur: ok.'
+      kind: wording
+      originalCheck: ai_new_fact
+      shortDetail: '«sûr»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
     - check: ai_contradiction
-      lang: fr
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«la Confederazione sostiene spese»: Der deutsche Satz sagt, dem Bund entstehen Ausgaben (''dem Bund jährliche Ausgaben''), nicht dass die Confederazione sie trägt. Die Übersetzung verschiebt die finanzielle Last auf die Confederazione.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
       text: summaryEasy
-      sentence: 5
-      detail: '«refuse d''augmenter»: Der deutsche Satz sagt ''lehnt einen weiteren Ausbau ab'', nicht ''verweigert eine Erhöhung''. ''Ausbau'' ist stärker als ''Augmenter'' – es geht um eine Verweigerung der Zustimmung zu einem weiteren Ausbau, nicht um die Verweigerung einer Erhöhung an sich.'
-      kind: negation
-    rounds: 2
+      sentence: 4
+      detail: '«la Confederazione ha spese»: Der deutsche Satz sagt, dem Bund entstehen Ausgaben (''dem Bund jährliche Ausgaben''), nicht dass die Confederazione sie hat. Die Übersetzung ändert den Kostenträger.'
+      kind: actor
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:46:47+00:00'

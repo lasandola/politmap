@@ -104,7 +104,7 @@ facts:
   statement: Der Bundesrat hält fest, dass die Harmonisierung des Vollzugs auf Bundesebene durch den Rahmen der AltlV, Vollzugshilfen des BAFU und den VASA-Altlastenfonds sichergestellt ist.
   quote: Grundsätzlich gibt die AltlV einen klaren Rahmen für einen schweizweit einheitlichen Vollzug vor. Zudem hat das BAFU zu jedem Bearbeitungsschritt eine Vollzugshilfe publiziert. Mit dem VASA-Altlastenfonds verfügt das BAFU als Vollzugsbehörde über ein wirksames Instrument, um den einheitlichen Vollzug durchzusetzen.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -153,58 +153,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 7d19d745d827
     kindHashes:
       teaser: 2835ae66c245
       summary: 5e5b057b4608
       summaryEasy: 17244efddfc6
     sentences: 24
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Konzentrationswerte»: Der Satz spricht von «Konzentrationswerten», das Zitat sagt jedoch «Diese Werte» – gemeint sind die Werte im Anhang der AltlV, also zusätzliche Konzentrationswerte. Zudem behauptet der Satz, der «einheitliche Vollzug» sei «sichergestellt», während die Zitate nur von einem «klaren Rahmen» und «Hilfen» sprechen, nicht von gesicherter Einheitlichkeit.'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«einheitliches System»: Die Zitate sprechen von einem «klaren Rahmen» für einen «schweizweit einheitlichen Vollzug» und von «Hilfen», nicht jedoch davon, dass bereits ein «einheitliches System» existiert. «System» ist stärker und umfassender als «Rahmen» und «Hilfen».'
+    findings: []
     usage:
-      inputTokens: 15902
-      outputTokens: 4808
-      seconds: 24.3
-      calls: 9
-      chf: 0.023965
+      inputTokens: 6682
+      outputTokens: 1116
+      seconds: 7.9
+      calls: 3
+      chf: 0.007357
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: fr
       text: summary
-      sentence: 2
-      detail: '«DETEC»: Der deutsche Satz sagt ''UVEK'', nicht ''DETEC'''
-      kind: actor
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«DETEC»: Der deutsche Satz sagt ''UVEK'', nicht ''DETEC'''
-      kind: actor
-    - check: ai_contradiction
+      sentence: 1
+      detail: '«mise à jour de l''ordonnance sur les sites contaminés (OSites)»: Der deutsche Satz nennt nur die Aktualisierung der Altlastenverordnung allgemein, nicht deren ''mise à jour'' als zusätzlichen Punkt neben den Grenzwerten.'
+      kind: addition
+    - check: ai_new_fact
       lang: it
       text: summary
-      sentence: 2
-      detail: '«Secondo il DATEC»: Der deutsche Satz sagt «Gemäss Antwort des UVEK», nicht «Gemäss DATEC»'
-      kind: actor
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«Secondo il DATEC»: Der deutsche Satz sagt «Gemäss UVEK», nicht «Gemäss DATEC»'
-      kind: actor
-    rounds: 2
+      sentence: 1
+      detail: '«OSiti»: Der deutsche Satz nennt nur ''Altlastenverordnung'', nicht deren Abkürzung.'
+      kind: addition
 rejectedFacts:
 - id: f3
   field: statementOfReasons

@@ -114,7 +114,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: caution_term
     level: warn
@@ -151,49 +151,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: a5b5db148e1d
+    kindHashes:
+      teaser: 7460b50e8562
+      summary: c93d42b5ad31
+      summaryEasy: 3c015564f288
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 1
-      detail: '«Import»: Es geht um den aktiven Veredelungsverkehr, nicht um Import. Die Zitate sprechen von ''Bewilligungsbeurteilung'' im Veredelungsverkehr.'
+    findings: []
     usage:
-      inputTokens: 15295
-      outputTokens: 4303
-      seconds: 42.1
-      calls: 9
-      chf: 0.022086
+      inputTokens: 6804
+      outputTokens: 1358
+      seconds: 6.2
+      calls: 3
+      chf: 0.008156
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
-      text: summary
-      sentence: 3
-      detail: '«et de transformation»: Der deutsche Satz sagt nur ''Produktions- und Verarbeitungsstandorte'', nicht explizit ''et de transformation'' als zusätzliche Tätigkeit; die Verarbeitungsstandorte sind bereits implizit enthalten, aber ''transformation'' suggeriert einen zusätzlichen Aspekt'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
       text: summaryEasy
       sentence: 1
-      detail: '«laitières»: Der deutsche Satz sagt ''Milch-Rohstoffen'', nicht explizit ''laitières'' als Zusatz; ''Milch-Rohstoffen'' ist bereits präzise'
-      kind: addition
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 1
-      detail: '«importazione di materie prime lattiero-casearie»: Der deutsche Satz geht um Regeln für den Import von Milch-Rohstoffen ändern, nicht um Änderung der Regeln für den Import; ''traffico di perfezionamento attivo'' ist spezifischer als allgemeine Importregeln'
+      detail: '«l''importation de matières premières laitières»: Der deutsche Satz spricht von Milch-Rohstoffen, nicht explizit vom Import. Die Übersetzung fügt ''Import'' hinzu.'
       kind: subject
     - check: ai_new_fact
       lang: it
       text: summaryEasy
-      sentence: 4
-      detail: '«produzione in Svizzera»: Der deutsche Satz sagt ''Produktions- und Verarbeitungsstandorte Schweiz'', die Übersetzung lässt ''Verarbeitung'' weg'
+      sentence: 1
+      detail: '«l''importazione»: Der deutsche Satz geht um Regeln für den Import, die Übersetzung behauptet, die Motion wolle Regeln für den Import ändern. Der deutsche Satz sagt nichts über eine Änderung, sondern nur über Regeln für den Import.'
       kind: subject
-    rounds: 2
 rejectedFacts:
 - id: f1
   field: submittedText

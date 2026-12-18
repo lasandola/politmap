@@ -151,50 +151,34 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: b01287b394c3
     kindHashes:
       teaser: 2c1b08afed39
       summary: 8aa6bf658bc3
       summaryEasy: 96b32bdd7695
     sentences: 33
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 1
-      detail: '«2,4 Milliarden»: Das Zitat sagt 2,4 Milliarden, nicht 2,4 Milliarden – der Satz hat ein Komma statt Punkt als Dezimaltrennzeichen verwendet. Warte: Das ist nur Schreibweise. Tatsächlich: Der Satz sagt ''2,4 Milliarden'' mit Komma, das Zitat auch. Nein, beides gleich. Verdict: ok.'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 7
-      detail: '«Die Ausgaben für das Bundespersonal werden bis 2028 gekürzt»: Die Zitate sagen, dass die Eigenausgaben des Bundes insgesamt um 300 Millionen gekürzt werden, davon 190 Millionen bei Personalausgaben. Nicht alle Personalausgaben werden gekürzt, sondern mindestens 100 Millionen durch Anpassungen bei Anstellungsbedingungen. Der Satz behauptet pauschal, die Ausgaben für das Bundespersonal werden gekürzt, was die Zitate so nicht sagen – es sind nur Teile der Personalausgaben betroffen, und Jugend und Sport ist ausgenommen.'
+    findings: []
     usage:
-      inputTokens: 11719
-      outputTokens: 3008
-      seconds: 15.5
-      calls: 6
-      chf: 0.016055
+      inputTokens: 7600
+      outputTokens: 1663
+      seconds: 6.7
+      calls: 3
+      chf: 0.009549
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
-      text: summary
-      sentence: 3
-      detail: '«des réductions pour les installations sportives»: Der deutsche Satz sagt «Kürzungen bei Sportanlagen», die Übersetzung sagt «réductions pour» (Reduktionen für/zugunsten), was den Gegenstand verändert: es geht um Kürzungen der Beiträge, nicht um Reduktionen zugunsten der Anlagen.'
-      kind: subject
-    - check: ai_new_fact
-      lang: fr
       text: summaryEasy
       sentence: 7
-      detail: '«d''ici 2028»: Der deutsche Satz sagt «bis 2028», was eine Frist bis spätestens 2028 bedeutet; «d''ici 2028» bedeutet «bis spätestens 2028» und ist äquivalent. Kein Befund – doch: Der deutsche Satz sagt «werden gekürzt», die Übersetzung «seront réduites» mit «d''ici 2028». Die Zeitangabe ist im Deutschen nicht explizit als «d''ici»/«bis spätestens» formuliert, aber «bis 2028» entspricht «d''ici 2028». Kein Befund.'
-      kind: addition
+      detail: '«Les dépenses pour le personnel de l''administration fédérale»: Der deutsche Satz sagt, die Anstellungsbedingungen des Bundespersonals werden angepasst, nicht dass die Ausgaben für das Personal gekürzt werden.'
+      kind: subject
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 7
-      detail: '«entro il 2028»: Der deutsche Satz nennt keine Jahresfrist für die Kürzung; die Übersetzung fügt ''bis 2028'' hinzu'
+      detail: '«entro il 2028»: Der deutsche Satz nennt keine Frist bis 2028. Die Übersetzung fügt eine zeitliche Einschränkung hinzu, die nicht im Original steht.'
       kind: addition
 source:
   snapshot: parl_ws/nr/session_5212/20261211T153732Z

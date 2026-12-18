@@ -112,7 +112,7 @@ facts:
   statement: Die Finanzierung erfolgt zunächst hälftig über den Bahninfrastrukturfonds (BIF) und den Nationalstrassen- und Agglomerationsverkehrsfonds (NAF).
   quote: Finanziert wird die MODI hälftig aus dem Bahninfrastrukturfonds (BIF) und dem Nationalstrassen- und Agglomerationsverkehrsfonds (NAF), später ergänzt durch eine Nutzerfinanzierung.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -179,48 +179,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 95b684802068
+    kindHashes:
+      teaser: 5fe41c987ef7
+      summary: 8e608d382160
+      summaryEasy: 2cb0fe886ed5
     sentences: 30
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Die nationale Mobilitätsdateninfrastruktur»: Die Zitate nennen «MODI», nicht «nationale Mobilitätsdateninfrastruktur» als Bezeichnung für die aus NADIM und «Verkehrsnetz CH» bestehende Infrastruktur.'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 5
-      detail: '«in zwölf Jahren auf 33 Millionen Franken»: Die Zitate sagen, der Bedarf beträgt zunächst 17 Millionen und steigt in den ersten zwölf Jahren auf 33 Millionen an, nicht dass er erst nach zwölf Jahren auf 33 Millionen steigt.'
+    findings: []
     usage:
-      inputTokens: 26051
-      outputTokens: 10176
-      seconds: 236.1
-      calls: 13
-      chf: 0.046159
+      inputTokens: 7538
+      outputTokens: 1528
+      seconds: 10.7
+      calls: 3
+      chf: 0.009107
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«Un centre de compétence à l''OFT et swisstopo sont responsables»: Der deutsche Satz sagt, das Kompetenzzentrum und swisstopo seien ''zuständig'', nicht dass beide gemeinsam ''responsables'' (verantwortlich) im Sinne einer geteilten Gesamtverantwortung sind. Die Übersetzung suggeriert eine gemeinsame Zuständigkeit beider für die gesamte Infrastruktur, während der Deutsche präziser trennt: Kompetenzzentrum für Umsetzung, swisstopo für Verkehrsnetz CH.'
+      detail: '«et swisstopo sont responsables»: Der deutsche Satz sagt, swisstopo sei zuständig für den Aufbau und Betrieb des «Verkehrsnetz CH», nicht gemeinsam mit dem Kompetenzzentrum für die gesamte Infrastruktur.'
       kind: addition
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 5
-      detail: '«en douze ans»: Der deutsche Satz sagt ''in den ersten zwölf Jahren'' (Zeitraum von 12 Jahren), die Übersetzung sagt ''en douze ans'' (nach 12 Jahren). Der jährliche Bedarf steigt über einen Zeitraum von 12 Jahren, nicht erst nach 12 Jahren.'
+      detail: '«33 millions de francs en douze ans»: Der deutsche Satz sagt, der Bedarf steige in den ersten zwölf Jahren von 17 auf 33 Millionen; die Übersetzung lässt die 17 Millionen und den Anstieg weg, als wären 33 Millionen der Endwert nach zwölf Jahren ohne Ausgangsgrösse.'
       kind: number
     - check: ai_new_fact
       lang: it
-      text: summary
-      sentence: 2
-      detail: '«L''infrastruttura di dati sulla mobilità è costituita»: Der deutsche Satz sagt ''Die nationale Mobilitätsdateninfrastruktur'', die Übersetzung lässt ''nazionale'' weg und behauptet allgemeiner, es gehe um ''die Mobilitätsdateninfrastruktur'''
-      kind: addition
-    rounds: 2
+      text: summaryEasy
+      sentence: 5
+      detail: '«a 33 milioni di franchi in dodici anni»: Der deutsche Satz sagt, der Bedarf steigt in zwölf Jahren auf 33 Millionen Franken, nicht dass er erst nach zwölf Jahren auf diesen Betrag steigt. Der Ausgangsbetrag von 17 Millionen fehlt.'
+      kind: number
 rejectedFacts:
 - id: f2
   field: initialSituation

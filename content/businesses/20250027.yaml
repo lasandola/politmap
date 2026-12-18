@@ -136,8 +136,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 174014fc1efd
     kindHashes:
       teaser: 38982227c60a
@@ -145,32 +145,31 @@ checks:
       summaryEasy: e7e6dfc489ff
     sentences: 30
     findings:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: de
       text: summary
       sentence: 3
-      detail: '«wenn gleichzeitig eine Verwahrung angeordnet wurde»: Die Zitate sagen, dass sich der Strafvollzug bei lebenslanger Freiheitsstrafe deutlich von jenem bei einer Verwahrung unterscheidet, nicht dass eine Verwahrung gleichzeitig angeordnet wurde.'
+      detail: '«wenn gleichzeitig eine Verwahrung angeordnet wurde»: Das Zitat sagt, der Bundesrat schlägt vor, den Vollzug punktuell anzupassen, weil sich der Strafvollzug deutlich von jenem bei einer Verwahrung unterscheidet. Der Satz behauptet, die Anpassung erfolge ''wenn gleichzeitig eine Verwahrung angeordnet wurde''. Das Zitat sagt nicht, dass eine Verwahrung angeordnet sein muss, sondern dass sich die Vollzugsformen unterscheiden.'
     usage:
-      inputTokens: 17030
-      outputTokens: 3940
-      seconds: 17.9
-      calls: 9
-      chf: 0.022038
+      inputTokens: 7213
+      outputTokens: 1684
+      seconds: 7.7
+      calls: 3
+      chf: 0.00938
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: fr
       text: summary
-      sentence: 1
-      detail: '«ne puisse être examinée»: Der deutsche Satz sagt nur, dass die Entlassung ''erstmals nach 17 Jahren'' geprüft werden soll, nicht dass sie ''nur dann'' oder ''nicht früher'' geprüft werden darf. ''Ne puisse être examinée'' fügt eine Einschränkung hinzu, die im Deutschen nicht steht.'
-      kind: addition
-    - check: ai_contradiction
+      sentence: 4
+      detail: '«peine privative de liberté»: Der deutsche Satz sagt "Nach 25 Jahren im Vollzug der Freiheitsstrafe", die Übersetzung aber "Après 25 ans d''exécution de la peine privative de liberté". Es fehlt der Bezug zur lebenslangen Freiheitsstrafe; die Übersetzung könnte jede Freiheitsstrafe meinen.'
+      kind: subject
+    - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 5
-      detail: '«è possibile»: Der deutsche Satz sagt ''soll ... möglich sein'' (Modalverb), die Übersetzung sagt ''è possibile'' (ist möglich), was eine tatsächliche Möglichkeit ausdrückt statt einer Soll-Vorschrift. Zudem fehlt ''soll'' als Ausdruck des Sollens.'
-      kind: omission
-    rounds: 2
+      detail: '«Dopo 25 anni è possibile»: Der deutsche Satz sagt ''Nach 25 Jahren ist eine Unterbringung möglich'', was einen künftigen Zustand ausdrückt. Die Übersetzung ''Dopo 25 anni è possibile'' suggeriert, dass dies bereits heute möglich ist, statt einer zukünftigen Regelung.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5212/20261211T153732Z
   downloadedAt: '2026-12-11T15:39:19+00:00'

@@ -195,47 +195,47 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 435dee55344e
     kindHashes:
       teaser: f416a8d29dfc
       summary: ec3ee3991fe4
       summaryEasy: 78a8d0a348ae
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«Zielkonflikt»: Das Zitat spricht von einem Widerspruch zwischen Investitionen in Friedenspolitik und finanziellem Profit aus Aufrüstung, nicht von einem ''Zielkonflikt'' der Friedensförderung selbst.'
+    findings: []
     usage:
-      inputTokens: 17369
-      outputTokens: 5514
-      seconds: 27.4
-      calls: 9
-      chf: 0.026963
+      inputTokens: 7253
+      outputTokens: 1766
+      seconds: 8.8
+      calls: 3
+      chf: 0.00965
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 2
-      detail: '«l''Armée suisse»: Der deutsche Satz sagt ''Waffen der Schweizer Armee'', nicht ''die Schweizer Armee'' als spezifischen Akteur; die Übersetzung fügt den bestimmten Artikel hinzu, was eine leichte Akzentuierung ist, aber keine neue Tatsache. Prüfung: ''Waffen der Schweizer Armee'' = ''armes utilisées par l''Armée suisse'' — dies ist eine korrekte Übersetzung, keine neue Tatsache.'
+      detail: '«l''Armée suisse»: Der deutsche Satz nennt «Waffen der Schweizer Armee», die Übersetzung fügt «l''Armée suisse» hinzu, was zwar korrekt ist, aber im Deutschen nicht explizit steht.'
       kind: addition
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 2
-      detail: '«Esercito svizzero»: Der deutsche Satz sagt ''Waffen der Schweizer Armee'', die Übersetzung sagt ''Esercito svizzero'' (Schweizer Armee) – dies ist korrekt. Aber: Der deutsche Satz sagt ''bei Einsätzen der militärischen Friedensförderung'', die Übersetzung sagt ''nell''ambito di impieghi militari di promovimento della pace''. Prüfung: ''militärischen Friedensförderung'' = ''promovimento della pace militare'' – die Übersetzung hat ''impieghi militari di promovimento della pace'', was ''militärische Einsätze der Friedensförderung'' bedeutet. Dies ist inhaltlich äquivalent. Warte – nochmals prüfen: Der deutsche Satz hat ''Waffen der Schweizer Armee bei Einsätzen der militärischen Friedensförderung''. Die Übersetzung sagt ''armi utilizzate dall''Esercito svizzero nell''ambito di impieghi militari di promovimento della pace''. ''impieghi militari di promovimento della pace'' = ''militärische Einsätze der Friedensförderung''. Der deutsche Satz sagt ''Einsätzen der militärischen Friedensförderung'', was dasselbe ist. Aber: ''utilizzate'' = ''verwendet/ benutzt'', der deutsche Satz sagt nicht explizit ''verwendet'', sondern ''Waffen der Schweizer Armee bei Einsätzen''. Dies ist eine leichte Hinzufügung, aber nicht sachlich falsch. Nein, eigentlich ist es ''Waffen der Schweizer Armee bei Einsätzen'' = ''armi dell''Esercito svizzero impiegate''. Die Übersetzung ist akzeptabel. Doch warte – ''impieghi militari'' vs ''militärischen Friedensförderung'': ''militärische Friedensförderung'' ist ein spezifischer Begriff, ''impieghi militari di promovimento della pace'' könnte als ''militärische Einsätze zur Friedensförderung'' gelesen werden. Dies ist inhaltlich korrekt. Ich sehe keinen Befund. Warte nochmals: Der deutsche Satz hat ''Sport- und Jagdwaffen'', die Übersetzung hat ''armi da caccia o da tiro sportivo'' – ''o'' statt ''e'', aber ''Sport- und Jagdwaffen'' sind beides Kategorien, die mit ''o'' aufgezählt werden können, da es Ausnahmen für beide gibt. Dies ist stilistisch unterschiedlich, aber nicht sachlich falsch. Tatsächlich: ''Sport- und Jagdwaffen'' = Waffen für Sport und Jagd, ''armi da caccia o da tiro sportivo'' = Waffen für Jagd oder Sportschießen. Inhaltlich identisch. Verdict: ok.'
+      detail: '«Esercito svizzero»: Der deutsche Satz sagt «Waffen der Schweizer Armee», die Übersetzung sagt «Waffen des Schweizer Heeres». Gemäss Begriffsliste ist «Armee» die amtliche Bezeichnung, nicht «Esercito» als Heer.'
       kind: actor
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«possono essere esportati»: Der deutsche Satz sagt ''dürfen weiterhin ausgeführt werden'', was eine Erlaubnis impliziert. ''possono essere esportati'' = ''können exportiert werden'', was Möglichkeit impliziert. Aber der wesentliche Unterschied: Der deutsche Satz sagt ''dürfen weiterhin'', was explizit die Fortsetzung einer bestehenden Erlaubnis ausdrückt. ''possono'' drückt bloße Möglichkeit aus, nicht explizit ''weiterhin''. Doch ist dies ein Befund? ''dürfen weiterhin'' vs ''possono'' – die Übersetzung verliert ''weiterhin'' (fortbestehende Erlaubnis) und ''dürfen'' (Erlaubnis vs Möglichkeit). Aber ''possono essere esportati'' in diesem Kontext (Ausnahmen von einem Verbot) impliziert, dass sie exportiert werden dürfen. Dies ist inhaltlich akzeptabel. Warte – der deutsche Satz sagt ''Auch Geräte zur humanitären Entminung dürfen weiterhin ausgeführt werden''. Die Übersetzung sagt ''Anche i dispositivi per lo sminamento umanitario possono essere esportati''. Der Unterschied ist ''weiterhin'' (fortsetzend) vs bloße Möglichkeit. Im Kontext von Ausnahmen von einem geplanten Verbot bedeutet ''können exportiert werden'' implizit, dass sie von dem Verbot ausgenommen sind. Ich denke, dies ist inhaltlich akzeptabel. Doch: ''dürfen weiterhin'' betont die Beibehaltung des Status quo, während ''possono'' dies nicht tut. Ist dies ein ''new_fact''? Nein, es ist keine neue Tatsache, sondern eine leichte Abschwächung. Aber die Anweisung sagt: ''Andere Wortwahl mit derselben Bedeutung... ist kein Befund''. Ich entscheide: ok. Warte, nochmals überlegen: In [it.summary.2] wurde ''vorgesehen werden'' mit ''prevedere'' übersetzt, was ''vorsehen'' bedeutet. Hier ''dürfen weiterhin'' mit ''possono''. ''Possono'' ist nicht ''dürfen'', aber im Kontext von Ausnahmeregelungen ist es funktional äquivalent. Ich bleibe bei ok. Nein, Moment – ich muss strenger sein. ''dürfen'' = ''è permesso'', ''possono'' = ''können''. ''weiterhin'' = ''continuare a''. Die Übersetzung sagt nicht ''è permesso continuare a esportare'', sondern ''possono essere esportati''. Das ist eine andere Nuance, aber keine andere Tatsache. Bleibe bei ok. Hmm, aber eigentlich: Wenn etwas ''weiterhin dürfen'' wird, bedeutet es, dass es bereits erlaubt ist und bleibt. ''Possono essere esportati'' könnte auch bedeuten, dass es neu möglich wird. Aber im Kontext ist klar, dass es eine Ausnahme von einem Verbot ist. Ich denke, es ist ok.'
+      detail: '«possono essere esportati»: Der deutsche Satz sagt «dürfen weiterhin ausgeführt werden», was eine Fortsetzung bestehender Erlaubnis bedeutet. Die Übersetzung mit «possono» suggeriert lediglich Möglichkeit, nicht die explizite Fortsetzung.'
       kind: direction
-    rounds: 2
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«è inferiore»: Der deutsche Satz steht im Konjunktiv («liege»), die Übersetzung im Indikativ («è inferiore»). Die Übersetzung behauptet die Tatsache als gegeben, statt sie als Behauptung der Begründung wiederzugeben.'
+      kind: negation
 source:
   snapshot: parl_ws/nr/session_5211/20261211T153519Z
   downloadedAt: '2026-12-11T15:36:58+00:00'

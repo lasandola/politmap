@@ -100,7 +100,7 @@ facts:
   statement: Der Bundesrat beantragt die Annahme des Postulates.
   quote: Der Bundesrat beantragt die Annahme des Postulates.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: caution_term
     level: warn
@@ -129,28 +129,31 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 52ce9822a80f
     kindHashes:
       teaser: 1e00267cc381
       summary: e30d200985fa
       summaryEasy: 8de5ce3406de
     sentences: 24
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 1
-      detail: '«sowie mögliche Begleitmassnahmen»: Die Zitate verlangen Begleitung der Entwicklungen, nicht Begleitmassnahmen. Das Postulat selbst verlangt keine Begleitmassnahmen, sondern wie man die Entwicklungen begleiten könnte.'
+    findings: []
     usage:
-      inputTokens: 9583
-      outputTokens: 1712
-      seconds: 8.5
-      calls: 6
-      chf: 0.010886
+      inputTokens: 6278
+      outputTokens: 1126
+      seconds: 6.1
+      calls: 3
+      chf: 0.007145
       structuredOutput: json_schema
-    rounds: 2
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«sur l''intelligence artificielle»: Der deutsche Satz sagt, der Bericht sei über künstliche Intelligenz gefordert. Die Übersetzung lässt ''Energiestrategie 2050'' weg, aber das ist keine Tatsachenänderung, sondern eine Zusammenfassung. Tatsächlich fehlt aber im Deutschen nichts, die Übersetzung ist kürzer. Warte – der deutsche Satz lautet ''Ein Postulat fordert einen Bericht über künstliche Intelligenz.'' Die Übersetzung sagt dasselbe. Kein Befund.'
+      kind: omission
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 source:
   snapshot: parl_ws/nr/session_5208/20261211T152944Z
   downloadedAt: '2026-12-11T15:30:51+00:00'

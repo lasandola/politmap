@@ -123,7 +123,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -159,41 +159,22 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 4acf356ded31
     kindHashes:
       teaser: c520f9ddc5ae
       summary: 117b98d3f265
       summaryEasy: 632ce83e6f5c
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«die Verbindung Nord-Süd»: Die Zitate sprechen von der ''Fernverkehrsverbindung Nord-Süd über das Freiamt'', nicht nur von ''der Verbindung Nord-Süd''.'
+    findings: []
     usage:
-      inputTokens: 13199
-      outputTokens: 4417
-      seconds: 152.4
-      calls: 7
-      chf: 0.02117
+      inputTokens: 7478
+      outputTokens: 1317
+      seconds: 5.7
+      calls: 3
+      chf: 0.008438
       structuredOutput: json_schema
-    notes:
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«veut proposer»: Der deutsche Satz sagt ''will ... anbieten'', nicht ''will vorschlagen'''
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«riesaminato»: Der deutsche Satz sagt ''erneut geprüft'', die Übersetzung lässt ''erneut'' weg.'
-      kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5204/20261211T151953Z
   downloadedAt: '2026-12-11T15:21:42+00:00'

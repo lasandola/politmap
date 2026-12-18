@@ -95,7 +95,7 @@ facts:
   statement: Der Bundesrat stimmt dem Vorschlag der Rechtskommission des Nationalrates inhaltlich zu.
   quote: In seiner Stellungnahme vom 14. August 2024 stimmt der Bundesrat der Vorlage der RK-N zu.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -113,47 +113,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 297ba45354bc
     kindHashes:
       teaser: 56294c3c9c59
       summary: 70ba9a93a145
       summaryEasy: 6165c408e401
     sentences: 24
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«das Bundesgericht»: Das Zitat sagt, das Bundesgericht hat die Jahresfrist eingeführt, nicht die Kommission für Rechtsfragen Nationalrat.'
+    findings: []
     usage:
-      inputTokens: 15760
-      outputTokens: 4708
-      seconds: 47.4
-      calls: 9
-      chf: 0.02358
+      inputTokens: 6733
+      outputTokens: 1111
+      seconds: 7.6
+      calls: 3
+      chf: 0.007373
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 3
-      detail: '«Selon l''initiative»: Der deutsche Satz sagt «Gemäss der Initiative», was der Initiative selbst zugeschrieben wird. Die Übersetzung sagt «Selon l''initiative», was im Französischen ebenfalls «Gemäss der Initiative» bedeutet und keine Änderung darstellt – jedoch prüfe ich nochmals: beide formulieren die Zuschreibung identisch. Nein, das ist korrekt. Warte, ich prüfe erneut: «Gemäss der Initiative» = «Selon l''initiative». Das ist korrekt. Aber der deutsche Satz sagt «soll so sichergestellt werden», die französische Version sagt «cela doit garantir». «doit» für «soll» ist laut Anweisung kein Befund. Kein Befund.'
-      kind: actor
     - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«plus de personnes»: Der deutsche Satz sagt «mehr Personen» im Sinne von «in mehr Fällen» (mehr Situationen), die französische Übersetzung sagt «plus de personnes» im Sinne von «eine grössere Anzahl von Personen». Es geht um mehr Fälle/Situationen, nicht um mehr Personen.'
-      kind: actor
-    - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«più persone»: Der deutsche Satz sagt, dass mehr Personen etwas verhindern können; die Übersetzung sagt, dass mehr Personen etwas verhindern können, was im Deutschen nicht als Zusatz ''mehr Personen'' steht, sondern ''mehr Personen'' ist bereits im Deutschen enthalten als ''mehr Personen''. Nein, warte: Der deutsche Satz sagt ''mehr Personen können verhindern'', die Übersetzung sagt auch ''più persone possono impedire''. Das ist korrekt. Aber warte, ich muss nochmals prüfen: ''So können mehr Personen verhindern, dass andere von einer Betreibung erfahren'' vs ''Così più persone possono impedire che altri sappiano di un''esecuzione''. Das ist identisch. Ich muss meine Analyse korrigieren.'
-      kind: addition
-    rounds: 2
+      detail: '«più persone»: Der deutsche Satz sagt, dass Personen in mehr Fällen verhindern können, nicht dass mehr Personen dies können.'
+      kind: subject
 source:
   snapshot: parl_ws/nr/session_5207/20261211T152759Z
   downloadedAt: '2026-12-11T15:29:00+00:00'

@@ -101,7 +101,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -154,31 +154,22 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 4aa62bd97604
+    kindHashes:
+      teaser: 3ccf81535023
+      summary: e726585db9a7
+      summaryEasy: 565989ee5a74
     sentences: 27
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Terrorismus»: Das Zitat sagt «schwersten Verbrechen und Terrorismus», nicht «selbst bei Terrorismus» als separate Kategorie. Der Satz suggeriert, Terrorismus sei ein eigener Fall neben schwersten Verbrechen, während das Zitat Terrorismus als Beispiel für schwerste Verbrechen nennt.'
+    findings: []
     usage:
-      inputTokens: 24851
-      outputTokens: 4845
-      seconds: 66.4
-      calls: 14
-      chf: 0.029446
+      inputTokens: 6818
+      outputTokens: 1249
+      seconds: 5.5
+      calls: 3
+      chf: 0.007838
       structuredOutput: json_schema
-    notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 3
-      detail: '«Rejet»: Der deutsche Satz sagt ''Ablehnung'', die Übersetzung verwendet ''Rejet'' statt des amtlichen ''Rejet'' – aber ''Rejet'' ist die amtliche Bezeichnung. Warte, ''Rejet'' steht in der Begriffsliste als amtlich. Prüfung: Die Begriffsliste sagt ''Ablehnung'' = ''Rejet''. Die Übersetzung hat ''Rejet'' mit großem R. Das ist die amtliche Bezeichnung. Verdict: ok.'
-      kind: proposal
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5215/20261211T152612Z
   downloadedAt: '2026-12-11T15:27:08+00:00'

@@ -122,7 +122,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -165,40 +165,22 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: e94d257c70c8
     kindHashes:
       teaser: ebb668cacb33
       summary: 6508fb5e51ab
       summaryEasy: 686fa7ece91c
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Case Management, Weiterbildungen und die Finanzierung von Kosten für die Rückkehr ins Erwerbsleben»: Die Zitatquelle ist die Begründung (statementOfReasons), nicht der Antragstext. Der Satz behauptet fälschlich, dies sei ''laut Begründung'' im Sinne einer amtlichen Quelle, aber das Zitat stammt tatsächlich aus der Begründung – das ist korrekt. Allerdings: Der Satz sagt ''die Strategie soll ... beinhalten'', was ''umfassen'' wiedergibt. Prüfung: Die Zuschreibung ''laut Begründung'' ist korrekt, da das Zitat aus statementOfReasons stammt. Der Inhalt stimmt mit dem Zitat überein. Kein Fehler feststellbar.'
+    findings: []
     usage:
-      inputTokens: 16393
-      outputTokens: 4520
-      seconds: 49.8
-      calls: 9
-      chf: 0.023396
+      inputTokens: 6942
+      outputTokens: 1465
+      seconds: 6.4
+      calls: 3
+      chf: 0.00856
       structuredOutput: json_schema
-    notes:
-    - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«le financement des coûts liés au retour sur le marché du travail»: Der deutsche Satz sagt ''die Finanzierung von Kosten für die Rückkehr ins Erwerbsleben'', die französische Übersetzung fügt explizit hinzu, dass diese Kosten ''liés au retour sur le marché du travail'' sind, was im Deutschen nicht steht; jedoch ist dies eine nähere Bestimmung, die im Deutschen implizit ist. Korrektur: Die Übersetzung ergänzt ''liés au retour sur le marché du travail'', was im Deutschen fehlt.'
-      kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«doit offrir»: Der deutsche Satz sagt ''soll... bieten'' (soll bieten), die Übersetzung sagt ''doit offrir'' (muss bieten). ''Soll'' ist ein Soll-Vorgabe, ''doit'' ist ein Muss/Erfordernis. Zudem fehlt ''Case Management'' und wird durch ''accompagnement'' ersetzt, was eine inhaltliche Abweichung ist.'
-      kind: subject
 source:
   snapshot: parl_ws/nr/session_5213/20261211T154013Z
   downloadedAt: '2026-12-11T15:41:17+00:00'

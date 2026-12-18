@@ -129,8 +129,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '13'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 44aa531f1ade
     kindHashes:
       teaser: dfb142cfd487
@@ -142,27 +142,37 @@ checks:
       lang: de
       text: summaryEasy
       sentence: 2
-      detail: '«Luftverschmutzung durch Bremsstaub und Abrieb von Reifen und Strassen»: Das Zitat selbst nennt nicht explizit ''Luftverschmutzung durch Bremsstaub und Abrieb von Reifen und Strassen'', sondern nur allgemein ''welchen gesetzgeberischen Handlungsbedarf er sieht''. Der konkrete Inhalt des Postulats (Feinstaub durch Fahrzeug- und Strassenabrieb) steht zwar im amtlichen Titel und in der Ausgangslage, aber nicht im angegebenen Zitat aus dem eingereichten Text. Der Satz behauptet eine spezifische Tatsache über den Inhalt, die nicht in seinem Zitat steht.'
+      detail: '«Luftverschmutzung durch Bremsstaub und Abrieb von Reifen und Strassen»: Der Satz behauptet, das Postulat gehe um "Luftverschmutzung durch Bremsstaub und Abrieb von Reifen und Strassen". Das Zitat aus dem eingereichten Text nennt jedoch nur die Beauftragung des Bundesrats zur Prüfung und Berichterstattung, nicht die konkrete Thematik. Die Thematik steht zwar im amtlichen Titel, aber das Zitat für diesen Satz ist der eingereichte Text, der die Thematik nicht explizit nennt. Der Satz fügt dem Zitat Informationen hinzu, die zwar aus dem amtlichen Titel stammen, aber nicht aus dem zitierten Feld.'
     usage:
-      inputTokens: 11620
-      outputTokens: 3207
-      seconds: 24.2
-      calls: 6
-      chf: 0.016593
+      inputTokens: 7717
+      outputTokens: 1701
+      seconds: 10.1
+      calls: 4
+      chf: 0.009733
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
+      text: summary
+      sentence: 2
+      detail: '«du revêtement routier usé»: Der deutsche Satz spricht von ''abgeriebenem Strassenbelag'', die Übersetzung von ''revêtement routier usé'' bedeutet jedoch ''abgenutzter/verschlissener Strassenbelag'', was einen anderen Zustand beschreibt.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«cette abrasion»: Der deutsche Satz sagt ''diesen Abrieb'', was Bremsstaub und Abrieb von Reifen und Strassen umfasst; die Übersetzung auf ''cette abrasion'' (nur dieser Abrieb) schränkt ein und lässt Bremsstaub ausser Acht.'
+      detail: '«cette abrasion»: Der deutsche Satz nennt explizit ''diesen Abrieb'', was alle genannten Arten (Bremsstaub, Reifen- und Strassenabrieb) umfasst. Die Übersetzung ''cette abrasion'' bezieht sich nur auf den zuletzt genannten Abrieb von Reifen und Strassen, nicht auf Bremsstaub.'
       kind: subject
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 1
-      detail: '«cũng come»: Der deutsche Satz sagt ''sowie'', die Übersetzung fügt mit ''cũng come'' (vietnamesisch/ungarisch für ''auch wie'') ein fremdsprachiges, offenbar fehlerhaftes Wort ein, das im Deutschen nicht steht'
+      detail: '«cũng come»: Der deutsche Satz sagt «sowie», die Übersetzung enthält mit «cũng come» ein Wort aus einer anderen Sprache (Vietnamesisch für «auch»), das im Deutschen nicht steht und die Bedeutung verändert.'
       kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 source:
   snapshot: parl_ws/nr/session_5204/20261211T151953Z
   downloadedAt: '2026-12-11T15:21:40+00:00'

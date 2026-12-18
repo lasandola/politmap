@@ -118,7 +118,7 @@ facts:
   statement: Die Vertragsparteien prüfen innerhalb von vier Jahren ab dem 1. Januar 2026 die Amtshilfe bei der Einziehung weiterer Steuerforderungen.
   quote: Schliesslich wurde vereinbart, dass die Vertragsparteien innerhalb von vier Jahren ab dem 1. Januar 2026 Möglichkeiten der gegenseitigen Amtshilfe bei der Einziehung anderer Steuerforderungen prüfen werden.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -136,48 +136,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-13'
-    promptVersion: '9'
+    date: '2026-12-17'
+    promptVersion: '14'
     textsHash: b05d9cf7c1fd
+    kindHashes:
+      teaser: 1932acdf3c57
+      summary: 8e552b00b0c1
+      summaryEasy: 2e26180fa870
     sentences: 33
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 6
-      detail: '«Nur Forderungen ab einer bestimmten Höhe werden eingezogen»: Die Zitate sagen, dass durch eine Mindesthöhe die Anzahl der Gesuche und die administrative Belastung begrenzt wird, nicht dass nur Forderungen ab einer bestimmten Höhe eingezogen werden.'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 7
-      detail: '«Innerhalb von vier Jahren ab dem 1. Januar 2026 prüfen sie weitere Steuerforderungen»: Die Zitate sagen, dass Möglichkeiten der gegenseitigen Amtshilfe bei der Einziehung anderer Steuerforderungen geprüft werden, nicht die Steuerforderungen selbst.'
+    findings: []
     usage:
-      inputTokens: 24762
-      outputTokens: 7961
-      seconds: 217.8
-      calls: 12
-      chf: 0.03874
+      inputTokens: 7611
+      outputTokens: 1474
+      seconds: 5.8
+      calls: 3
+      chf: 0.008989
       structuredOutput: json_schema
-    rounds: 2
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 5
-      detail: '«La Suisse et l''UE»: Der deutsche Satz sagt nur, dass sich die Schweiz und die EU bei der Einziehung helfen, nicht explizit, dass beide Seiten einander helfen («s''entraident»). Der deutsche Satz lässt offen, wer hilft; die Übersetzung behauptet eine gegenseitige Hilfeleistung.'
+      detail: '«La Suisse et l''UE s''entraident»: Der deutsche Satz sagt nicht, dass die Schweiz und die EU sich gegenseitig helfen, sondern nur, dass sie sich bei der Einziehung helfen. Die gegenseitige Hilfe ist bereits im Änderungsprotokoll vorgesehen, aber der deutsche Satz beschreibt nur den Inhalt, nicht die bilateralen Beziehungen.'
       kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 7
-      detail: '«D''ici quatre ans dès le 1er janvier 2026»: Der deutsche Satz sagt «innerhalb von vier Jahren ab dem 1. Januar 2026» (Zeitraum von 4 Jahren ab diesem Datum), die Übersetzung sagt «d''ici quatre ans dès» (bis spätestens vier Jahre nach, also Fristende am 31.12.2029 vs. Zeitraum 2026-2030).'
-      kind: date
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 7
-      detail: '«valuteranno»: Der deutsche Satz sagt ''prüfen sie'' (die Vertragsparteien), die Übersetzung lässt den Akteur weg und suggeriert durch die Formulierung, dass Schweiz und EU gemeinsam prüfen werden, was zwar wahrscheinlich ist, aber im Deutschen als allgemeine Aussage über die Vertragsparteien formuliert ist. Jedoch: ''valuteranno'' ist korrekt für ''prüfen''. Bei genauerer Betrachtung: Der deutsche Satz verwendet ''sie'' als Bezug auf ''die Vertragsparteien'', die Übersetzung verwendet ein unpersönliches ''valuteranno'' ohne expliziten Akteur. Kein Befund – ''ok''.'
-      kind: actor
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:33+00:00'

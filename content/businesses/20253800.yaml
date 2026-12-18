@@ -182,48 +182,51 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: da8a0f9c7dc5
+    kindHashes:
+      teaser: 75e07ee5bca4
+      summary: 3fa54dccb39f
+      summaryEasy: 3df0832468d0
     sentences: 33
     findings:
     - check: ai_new_fact
       lang: de
       text: summaryEasy
       sentence: 1
-      detail: '«eine Änderung des Gesetzes»: Die Zitate sprechen nur von einer Verpflichtung zum Zivilschutz, nicht explizit von einer Gesetzesänderung.'
-    - check: ai_new_fact
+      detail: '«eine Änderung des Gesetzes»: Der Satz behauptet, es gehe um eine Gesetzesänderung. Das Zitat nennt keine Gesetzesänderung, sondern eine Pflicht zur Zivilschutzleistung. Dies ist eine neue Tatsache, die weder im Zitat noch in den amtlichen Angaben steht.'
+    - check: ai_contradiction
       lang: de
       text: summaryEasy
       sentence: 6
-      detail: '«die Pflicht»: Der Satz verkürzt zu stark: Es geht nicht um eine Pflicht generell, sondern um die Umsetzung der Motion, die gegen das Diskriminierungsverbot verstossen würde.'
+      detail: '«gegen Abkommen mit der EU und EFTA»: Der Satz verkürzt die Begründung des Bundesrats zu stark: Es geht nicht um «Abkommen mit der EU und EFTA» allgemein, sondern spezifisch um das Diskriminierungsverbot der Freizügigkeitsabkommen. Die Formulierung «gegen Abkommen» ist unzutreffend.'
     usage:
-      inputTokens: 19173
-      outputTokens: 9296
-      seconds: 430.8
-      calls: 10
-      chf: 0.039392
-      structuredOutput: none
+      inputTokens: 7173
+      outputTokens: 1666
+      seconds: 9.0
+      calls: 3
+      chf: 0.009302
+      structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 3
-      detail: '«respectivement de la Convention instituant l''AELE»: Der deutsche Satz sagt ''EFTA-Übereinkommen'', nicht ''Convention instituant l''AELE'' (Gründungskonvention). Es ist unklar, ob dies dasselbe ist; die französische Übersetzung fügt eine spezifische Bezeichnung hinzu, die im Deutschen nicht steht.'
+      detail: '«respectivement»: Der deutsche Satz sagt «bzw.», was eine Alternative bedeutet. «Respectivement» im Französischen bedeutet «jeweils» und legt nahe, dass beide Abkommen gelten, was eine andere Bedeutung ist.'
       kind: addition
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 6
-      detail: '«cette obligation»: Der deutsche Satz sagt ''die Pflicht'' allgemein, die französische Übersetzung spezifiziert mit ''cette obligation'' (diese Pflicht), was sich expliziter auf die Zivilschutzpflicht bezieht; im Kontext ist dies jedoch akzeptabel.'
-      kind: addition
+      detail: '«cette obligation»: Der deutsche Satz sagt «die Pflicht», also eine allgemeine Pflicht. Die französische Übersetzung sagt «cette obligation», also diese spezifische Pflicht aus der Motion. Der deutsche Satz bezieht sich auf die allgemeine Pflicht, nicht spezifisch auf die Motion.'
+      kind: subject
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 3
-      detail: '«rispettivamente»: Der deutsche Satz sagt ''bzw.'' (bzw./oder), nicht ''rispettivamente'' (beziehungsweise/jeweils). Die italienische Übersetzung suggeriert zwei separate Abkommen (Schweiz-EU und AELS), während der deutsche Satz Alternativen nennt (Freizügigkeitsabkommen Schweiz-EU bzw. EFTA-Übereinkommen).'
-      kind: addition
-    rounds: 2
+      detail: '«tra la Svizzera e l''UE rispettivamente della Convenzione istitutiva dell''AELS»: Der deutsche Satz nennt nur «Schweiz-EU» und «EFTA-Übereinkommen», nicht «zwischen der Schweiz und der EU» sowie «Gründungskonvention der EWR».'
+      kind: subject
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:43:46+00:00'

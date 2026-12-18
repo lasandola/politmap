@@ -117,7 +117,7 @@ facts:
   statement: Laut Bundesrat können unter gewissen Voraussetzungen ausländerrechtliche Zwangsmassnahmen zur Einschränkung der Bewegungsfreiheit von Asylsuchenden genutzt werden.
   quote: Auch wenn die ausländerrechtlichen Zwangsmassnahmen nicht der Gewährleistung der Sicherheit der Bevölkerung oder als Schutzmassnahmen vor Gewalt oder Kriminalität dienen, erlauben es diese unter gewissen Voraussetzungen, die Bewegungsfreiheit von Asylsuchenden, welche die öffentliche Ordnung und Sicherheit stören oder gefährden, einzuschränken.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -140,47 +140,22 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 35ffdab16763
     kindHashes:
       teaser: 8f5460984ceb
       summary: b9d846c8b38a
       summaryEasy: ec07ceb9b3ca
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«könne»: Das Zitat sagt ''kann'', nicht ''könne''. Der Konjunktiv ''könne'' suggeriert eine indirekte Rede/Berichterstattung, aber das Zitat steht im Indikativ in der Originalbegründung.'
+    findings: []
     usage:
-      inputTokens: 15743
-      outputTokens: 3987
-      seconds: 17.9
-      calls: 10
-      chf: 0.021407
+      inputTokens: 6412
+      outputTokens: 1216
+      seconds: 4.6
+      calls: 3
+      chf: 0.007495
       structuredOutput: json_schema
-    notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung», die amtliche französische Bezeichnung ist zwar «développement», aber hier wird die Zuschreibung zur Begründung des Vorstosses geändert – im Deutschen steht explizit «Begründung» als Quellenangabe, nicht «développement» als allgemeine Bezeichnung. Allerdings: Gemäss Hinweis in der Anweisung ist «développement» die amtliche Bezeichnung für «Begründung» im Französischen. Daher ok.'
-      kind: actor
-    - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «Laut Begründung», nicht «laut Motivierung». Die amtliche Bezeichnung ist «motivazione», aber hier geht es um die Herkunft der Aussage: «Begründung» bezieht sich auf die Begründung der Motion, nicht auf eine allgemeine «motivazione». Dennoch: «motivazione» ist die amtliche italienische Entsprechung für «développement»/Begründung. Warte – die Anweisung sagt: «Im Italienischen heisst die Begründung eines Vorstosses amtlich ''motivazione''». Also ist das korrekt.'
-      kind: actor
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«alti costi supplementari»: Der deutsche Satz sagt «hohe Zusatzkosten», die Übersetzung sagt «alti costi supplementari». Das ist korrekt. Warte – es gibt keinen Unterschied. «erheblich» vs «hoch»? Nein, in it.summary.4 steht «alti» (hoch), der deutsche Satz sagt «hohe». Also ok.'
-      kind: wording
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z
   downloadedAt: '2026-12-11T15:32:41+00:00'

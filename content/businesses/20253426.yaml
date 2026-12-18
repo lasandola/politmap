@@ -117,7 +117,7 @@ facts:
   statement: Der Bundesrat beantragt die Annahme der Motion.
   quote: Der Bundesrat beantragt die Annahme der Motion.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -151,65 +151,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 81829b567bfd
     kindHashes:
       teaser: 99d709d85b9c
       summary: 7f417c5e5c45
       summaryEasy: c16f2dcca2c0
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«CO2-intensive Baustoffe»: Das Zitat spricht nur von ''Sie'' ohne nähere Bestimmung; die Zuordnung zu ''CO2-intensiven Baustoffen'' steht nicht im Zitat.'
+    findings: []
     usage:
-      inputTokens: 17648
-      outputTokens: 4386
-      seconds: 21.3
-      calls: 9
-      chf: 0.023747
+      inputTokens: 7390
+      outputTokens: 1415
+      seconds: 11.4
+      calls: 3
+      chf: 0.008679
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: teaser
       sentence: 1
-      detail: '«renforce la production durable»: Der deutsche Satz sagt, der Bundesrat solle die nachhaltige Produktion ''über die öffentliche Beschaffung'' stärken; die Übersetzung lässt diesen Mechanismus weg und behauptet allgemein, die Produktion selbst zu stärken'
+      detail: '«renforce la production»: Der deutsche Satz sagt, der Bundesrat solle die Produktion über öffentliche Beschaffung stärken, nicht dass er die Produktion selbst verstärkt.'
       kind: addition
     - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 1
-      detail: '«sur l''innovation et sur le renforcement de la sécurité énergétique»: Der deutsche Satz nennt nur ''Klima- und Innovationsgesetz'', nicht die volle offizielle Bezeichnung mit ''Sicherheit der Energieversorgung'''
+      detail: '«sur l''innovation et sur le renforcement de la sécurité énergétique»: Der deutsche Satz nennt das Gesetz nur als ''Klima- und Innovationsgesetz'', nicht mit dem vollen Titel einschliesslich Energiesicherheit.'
       kind: addition
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 1
-      detail: '«à la Confédération»: Der deutsche Satz sagt ''beim Bund'', was ''bei der Bundesverwaltung/bundeseigenen Stellen'' meint; ''à la Confédération'' suggeriert eher ''für die Eidgenossenschaft'' oder ''durch die Eidgenossenschaft'', nicht unbedingt die öffentliche Beschaffung beim Bund'
-      kind: addition
-    - check: ai_contradiction
-      lang: it
-      text: teaser
-      sentence: 1
-      detail: '«rafforzi la produzione sostenibile»: Der deutsche Satz sagt, der Bundesrat soll die nachhaltige Produktion ''über die öffentliche Beschaffung'' stärken, nicht allgemein die Produktion stärken'
+      detail: '«à la Confédération»: Der deutsche Satz sagt ''beim Bund'', was bedeutet, dass der Bund mehr nachhaltige Baustoffe verwenden soll; die Übersetzung suggeriert, die Confédération sei Ort der Bereitstellung.'
       kind: subject
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 3
-      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Laut Begründung'', was eine Zuschreibung an die Begründung ist; die Übersetzung sagt ''Secondo la motivazione'', was im Italienischen amtlich für Begründung steht (''motivazione''), aber der deutsche Satz hat ''Laut'' (gemäss), nicht ''Secondo'' (laut/zufolge in anderer Bedeutung) – jedoch ist dies keine Tatsachenänderung, sondern Wortwahl. Kein Befund.'
-      kind: actor
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 1
-      detail: '«alla Confederazione»: Der deutsche Satz sagt ''beim Bund'', was eine Forderung an den Bund als Akteur bedeutet; ''alla Confederazione'' bedeutet ''an die Confederazione'', was anders ist als ''beim Bund'' (bei den Bundesbehörden/durch den Bund)'
-      kind: subject
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5210/20261211T153318Z
   downloadedAt: '2026-12-11T15:35:06+00:00'

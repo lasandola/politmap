@@ -177,8 +177,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 4134f12828d6
     kindHashes:
       teaser: 3d59204bb10f
@@ -186,55 +186,61 @@ checks:
       summaryEasy: 2a0cfc0b2e8a
     sentences: 36
     findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«degressiv an der Anzahl der Medienschaffenden orientieren»: Die Zitate sagen, der Beitrag bemisst sich an der Anzahl Medienschaffenden, und die Unterstützung soll degressiv ausgestaltet werden – aber nicht, dass sich die Degressivität an der Anzahl der Medienschaffenden orientiert. Diese Verknüpfung ist neu.'
     - check: ai_contradiction
       lang: de
       text: summaryEasy
       sentence: 6
-      detail: '«durch die indirekte Presseförderung kompensiert»: Die Zitate sagen, die Finanzierung soll durch eine Reduktion oder Abschaffung der indirekten Presseförderung kompensiert werden, nicht durch die indirekte Presseförderung selbst.'
+      detail: '«durch die indirekte Presseförderung kompensiert werden»: Das Zitat nennt Reduktion oder Abschaffung der indirekten Presseförderung als Finanzierungsquelle, nicht bloße Nutzung der indirekten Presseförderung.'
     usage:
-      inputTokens: 18983
-      outputTokens: 6490
-      seconds: 94.1
-      calls: 10
-      chf: 0.03086
+      inputTokens: 7570
+      outputTokens: 1987
+      seconds: 9.6
+      calls: 3
+      chf: 0.010503
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
+      text: summary
+      sentence: 2
+      detail: '«s''orienter de façon dégressive»: Der deutsche Satz sagt nur «degressiv orientieren», nicht «s''orienter de façon dégressive» als feste Regel. Die Übersetzung fügt eine implizite Automatik hinzu, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
       text: summaryEasy
       sentence: 5
-      detail: '«Les petits médias régionaux»: Der deutsche Satz sagt ''Kleine und regionale Medien'', die Übersetzung suggeriert durch ''petits médias régionaux'' eine einheitliche Gruppe kleiner regionaler Medien, was eine andere Bedeutung ist; zudem fehlt ''proportional'' völlig'
+      detail: '«Les petits médias régionaux»: Der deutsche Satz sagt «Kleine und regionale Medien», die Übersetzung macht daraus «Les petits médias régionaux» als eine Gruppe, nicht zwei Kriterien.'
       kind: addition
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 6
-      detail: '«par l''aide indirecte à la presse»: Der deutsche Satz sagt, die Finanzierung soll durch Reduktion oder Abschaffung der indirekten Presseförderung kompensiert werden, nicht durch die indirekte Presseförderung selbst'
+      detail: '«par l''aide indirecte à la presse»: Der deutsche Satz sagt die Finanzierung soll durch die indirekte Presseförderung kompensiert werden, die Übersetzung sagt sie soll durch die Reduktion/Abschaffung dieser Förderung kompensiert werden – Gegenrichtung.'
       kind: direction
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 1
-      detail: '«nuova»: Der deutsche Satz sagt nicht «neu», sondern nur «ein neues Gesetz» wäre eine Interpretation; hier ist die Übersetzung «nuova legge» aber akzeptabel als Stilfrage. Nein, Warte: «neues Gesetz» = «nuova legge» ist ok. Kein Befund.'
-      kind: addition
+      detail: '«nuova legge»: Der deutsche Satz sagt «neues Gesetz», nicht «befristetes Gesetz». Der italienische Satz lässt die Befristung weg.'
+      kind: wording
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«dipende»: Der deutsche Satz sagt die Hilfe «richtet sich nach» der Anzahl (ist degressiv), nicht dass sie «abhängt von» der Anzahl. «Dipende» suggeriert eine Abhängigkeit/Notwendigkeit, während «orientarsi» degressiv eine andere Bedeutung hat. Aber im Kontext ist «dipende» eine Vereinfachung. Warte: Der deutsche Satz sagt «richtet sich nach», die Übersetzung sagt «dipende dal numero» = «hängt ab von». Das ist eine andere Aussage: Der deutsche Satz sagt nicht, dass die Hilfe von der Anzahl abhängt, sondern dass sie sich danach orientiert. «Dipende» ist stärker und sagt etwas anderes. Aber eigentlich ist es eine Nuance. Laut Instruktion: «Andere Wortwahl mit derselben Bedeutung» ist ok. Ist die Bedeutung dieselbe? «Sich orientieren nach» vs «abhängen von» – nicht ganz identisch. Aber in der einfachen Sprache ist das eine Vereinfachung. Ich entscheide: ok als Stil/Nuance in einfacher Sprache.'
+      detail: '«dipende dal numero»: Der deutsche Satz sagt, die Hilfe richte sich «degressiv» nach der Anzahl der Medienschaffenden. Der italienische Satz lässt «degressiv» weg und behauptet nur eine Abhängigkeit, nicht eine abnehmende.'
       kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«piccoli e regionali»: Der deutsche Satz sagt nicht explizit «kleine und regionale Medien», sondern nur dass die proportional mehr Unterstützung erhalten sollen. Die Eigenschaft «klein und regional» ist nicht im deutschen Satz.'
+      kind: addition
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 6
-      detail: '«compensato»: Der deutsche Satz sagt die Finanzierung soll «durch die indirekte Presseförderung kompensiert werden» (die Presseförderung wird reduziert/abgeschafft, um Geld zu sparen). Die Übersetzung sagt «compensato dal sostegno indiretto alla stampa» = kompensiert durch die indirekte Presseförderung. Das ist die umgekehrte Richtung: Der deutsche Satz meint, man spart bei der Presseförderung und verwendet das Geld dafür; die Übersetzung suggeriert, die Presseförderung kompensiert (ausgleicht) die Finanzierung. Das ist eine andere Richtung/Logik.'
+      detail: '«compensato»: Der deutsche Satz sagt «durch die indirekte Presseförderung kompensiert werden», was bedeutet, die Finanzierung wird durch Reduktion/Abschaffung der Presseförderung ausgeglichen. «Compensato dal sostegno» suggeriert, die Presseförderung kompensiert (ersetzt), nicht dass sie reduziert wird.'
       kind: direction
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5212/20261211T153732Z
   downloadedAt: '2026-12-11T15:39:39+00:00'

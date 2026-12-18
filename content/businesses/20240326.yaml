@@ -151,8 +151,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: fc8a0c4dc750
     kindHashes:
       teaser: 8d3cf7c0e75b
@@ -160,50 +160,37 @@ checks:
       summaryEasy: 441324383cd7
     sentences: 30
     findings:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: de
-      text: summaryEasy
-      sentence: 1
-      detail: '«ein neues Gesetz»: Die Zitate sprechen von einer ''Anpassung des Bundesrechts'', nicht von einem neuen Gesetz.'
+      text: summary
+      sentence: 3
+      detail: '«Laut Bundesrat»: Der Satz widerspricht dem Zitat: Das Zitat stammt aus der Begründung, nicht vom Bundesrat selbst. Die Zuschreibung «laut Bundesrat» ist falsch, es müsste «laut Begründung» heissen.'
     usage:
-      inputTokens: 11889
-      outputTokens: 3152
-      seconds: 33.0
-      calls: 6
-      chf: 0.016589
+      inputTokens: 7408
+      outputTokens: 1556
+      seconds: 6.7
+      calls: 3
+      chf: 0.009113
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 1
-      detail: '«contre la déforestation»: Der deutsche Satz sagt nur ''gegen Entwaldung'', nicht ''ein neues Gesetz gegen Entwaldung''. ''Une nouvelle loi'' ist stärker als ''ein neues Gesetz'' – aber die eigentliche Hinzufügung ist, dass im Deutschen ''gegen Entwaldung'' als Adverbiale/Präpositionalphrase fungiert, während im Französischen ''contre la déforestation'' eindeutig zum Gesetz gehört. Allerdings: ''neues Gesetz gegen Entwaldung'' vs. ''nouvelle loi contre la déforestation'' – das ist inhaltlich äquivalent. Warte: Der deutsche Satz ist ''Der Kanton Jura will ein neues Gesetz gegen Entwaldung.'' Die Übersetzung ist ''Le Jura veut une nouvelle loi contre la déforestation.'' Das ist inhaltlich identisch. ''ok''.'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
       sentence: 2
-      detail: '«déboisées»: Der deutsche Satz sagt ''abgeholzten Wäldern'', was ''défrichées'' oder ''abattues'' bedeutet. ''Déboisées'' bedeutet ''entwaldet'', was stärker ist als ''abgeholzt'' (wo Bäume gefällt wurden, aber nicht unbedingt der Wald verschwunden ist). Zudem fehlt ''Export'' im französischen Satz.'
-      kind: addition
+      detail: '«pour le marché suisse»: Der deutsche Satz nennt keinen Export, die französische Übersetzung lässt den Export aus.'
+      kind: omission
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 5
-      detail: '«ainsi»: Der deutsche Satz sagt ''so'', was kausal ist (''dadurch'', ''auf diese Weise''). ''Ainsi'' ist äquivalent. Aber: Der deutsche Satz sagt ''Unternehmen so Arbeit ersparen'', die Übersetzung ''épargner du travail aux entreprises'' – das ist äquivalent. Warte: ''il veut ainsi épargner'' – ''ainsi'' entspricht ''so''. Aber im Deutschen steht ''will er Unternehmen so Arbeit ersparen'', was bedeutet ''will er Unternehmen auf diese Weise Arbeit ersparen''. ''Ainsi'' ist korrekt. Aber: Fehlt etwas? ''der Bundesrat'' = ''le Conseil fédéral'', aber hier steht nur ''il''. Das ist aber kein Faktenunterschied. Allerdings: Im Deutschen steht ''Laut Begründung will er Unternehmen so Arbeit ersparen.'' – die Übersetzung sagt ''Selon le développement, il veut ainsi épargner du travail aux entreprises.'' Das ist inhaltlich identisch. ''ok''.'
-      kind: addition
+      detail: '«aux entreprises»: Der deutsche Satz spezifiziert «Unternehmen, die nicht von der EU-Verordnung betroffen sind», die französische Übersetzung lässt diese Einschränkung aus.'
+      kind: omission
     - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 4
-      detail: '«non soggette al regolamento dell''UE»: Der deutsche Satz sagt ''nicht von der EU-Verordnung betroffen'', nicht ''nicht unterworfen dem EU-Reglement'' – ''betroffen'' und ''soggette a'' sind semantisch unterschiedlich; ''soggette al regolamento'' impliziert eine rechtliche Unterwerfung, die ''betroffen'' nicht enthält.'
-      kind: addition
-    - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 2
-      detail: '«non devono venire da foreste abbattute»: Der deutsche Satz sagt ''sollen nicht mit Entwaldung in Verbindung stehen'', nicht ''sollen nicht aus abgeholzten Wäldern kommen''. Die Übersetzung ändert den Bezug von ''nicht mit Entwaldung assoziiert'' zu ''nicht aus abgeholzten Wäldern''.'
-      kind: subject
-    rounds: 2
+      detail: '«per il mercato svizzero»: Der deutsche Satz nennt keinen Markt, sondern sagt allgemein, Rohstoffe sollen nicht aus abgeholzten Wäldern kommen. Die Übersetzung fügt die Einschränkung «per il mercato svizzero» hinzu, die im deutschen Satz nicht steht.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5213/20261211T154013Z
   downloadedAt: '2026-12-11T15:40:58+00:00'

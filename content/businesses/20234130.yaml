@@ -140,8 +140,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 015545617ef6
     kindHashes:
       teaser: ca6e1b7aaf8f
@@ -153,28 +153,21 @@ checks:
       lang: de
       text: summaryEasy
       sentence: 3
-      detail: '«Sie gelten in der obligatorischen Krankenpflegeversicherung»: Das Zitat erwähnt lediglich ''Rückerstattungen – oder Cashbacks'', nicht die obligatorische Krankenpflegeversicherung. Diese Information findet sich auch nicht in den amtlichen Angaben.'
+      detail: '«obligatorischen Krankenpflegeversicherung»: Der Satz sagt, sie gelten in der obligatorischen Krankenpflegeversicherung. Das Zitat erwähnt nicht explizit die «obligatorische Krankenpflegeversicherung», sondern nur «Rückerstattungen – oder Cashbacks». Die amtlichen Angaben zum Titel «Cashbacks bei der Krankenversicherung» und der Kontext des Postulats beziehen sich auf die Krankenversicherung, aber die spezifische Einschränkung «obligatorische Krankenpflegeversicherung» steht weder im Zitat noch in den amtlichen Angaben.'
     usage:
-      inputTokens: 14631
-      outputTokens: 3462
-      seconds: 24.2
-      calls: 9
-      chf: 0.019165
+      inputTokens: 6478
+      outputTokens: 1767
+      seconds: 9.9
+      calls: 3
+      chf: 0.009188
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
-      lang: it
-      text: teaser
-      sentence: 1
-      detail: '«assicurazione cure»: Der deutsche Satz sagt «obligatorische Krankenpflegeversicherung», die Übersetzung lässt «obbligatoria» weg.'
-      kind: subject
-    - check: ai_contradiction
-      lang: it
+    - check: ai_new_fact
+      lang: fr
       text: summaryEasy
       sentence: 1
-      detail: '«piano»: Der deutsche Satz sagt «Plan gegen Rückerstattungen», die Übersetzung sagt «piano contro le retrocessioni» – «Massnahmenkatalog» vs. «piano» ist akzeptabel, aber «Rückerstattungen» werden nur als «retrocessioni» übersetzt, nicht als «cashback». Der deutsche Satz sagt jedoch «Rückerstattungen» allgemein, was «retrocessioni» entspricht. Prüfung: Der deutsche Satz sagt «Plan gegen Rückerstattungen», die Übersetzung «piano contro le retrocessioni». Das ist inhaltlich gleich. Aber: Der deutsche Satz sagt nichts über «Cashback» als Zusatzbegriff. Die Übersetzung ist korrekt. Warte – der deutsche Satz lautet «Ein Postulat fordert vom Bundesrat einen Plan gegen Rückerstattungen.» Die Übersetzung sagt «Un postulato chiede al Consiglio federale un piano contro le retrocessioni.» Das ist korrekt. Aber: Im Deutschen steht «Rückerstattungen» ohne «Cashbacks», im Italienischen nur «retrocessioni». Das ist gleichbedeutend. Verdict ok.'
-      kind: subject
-    rounds: 2
+      detail: '«plan»: Der deutsche Satz sagt «Massnahmenkatalog», nicht «Plan». «Plan» ist eine Vereinfachung, die nicht im deutschen Satz steht.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5208/20261211T152944Z
   downloadedAt: '2026-12-11T15:30:26+00:00'

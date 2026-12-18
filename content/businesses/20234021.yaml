@@ -117,7 +117,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -154,59 +154,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '12'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 18ac7216d3ff
     kindHashes:
       teaser: 256fc8a35206
       summary: 33448e7d387f
       summaryEasy: 391e6428a739
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 5
-      detail: '«besser»: Das Zitat nennt ''bestrafen und sanktionieren''; der Satz sagt ''besser bestrafen können'', was eine nicht belegte Steigerung (''besser'') hinzufügt, die im Zitat nicht steht.'
+    findings: []
     usage:
-      inputTokens: 18305
-      outputTokens: 6064
-      seconds: 45.9
-      calls: 9
-      chf: 0.029175
+      inputTokens: 6875
+      outputTokens: 1272
+      seconds: 5.2
+      calls: 3
+      chf: 0.007941
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
-      text: summary
-      sentence: 2
-      detail: '«également»: Der deutsche Satz sagt nicht ''zudem'' oder ''auch'', die Übersetzung fügt ''également'' hinzu.'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«dont la demande est rejetée»: Der deutsche Satz sagt ''Abgelehnte Asylsuchende'', nicht explizit ''deren Antrag abgelehnt wurde'' – obwohl im Kontext gleichbedeutend, fügt die Übersetzung eine zusätzliche Relativsatz-Konstruktion hinzu, die im Deutschen nicht steht. Allerdings: ''abgelehnt'' = ''dont la demande est rejetée'' ist inhaltlich identisch. Prüfung: Der deutsche Satz enthält ''abgelehnte'' als Adjektiv, die französische Übersetzung macht daraus einen Relativsatz mit derselben Bedeutung. Kein Befund.'
+      detail: '«dont la demande est rejetée»: Der deutsche Satz sagt nur «Abgelehnte Asylsuchende», nicht explizit «deren Antrag abgelehnt wurde».'
       kind: addition
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 5
-      detail: '«mieux»: Der deutsche Satz sagt ''besser bestrafen können'', die Übersetzung fügt ''mieux'' (besser) hinzu – aber ''besser'' steht auch im Deutschen. Warte: Der deutsche Satz ist ''Kantone sollen Migranten bei Delikten besser bestrafen können.'' Die Übersetzung sagt ''Les cantons doivent mieux punir les migrants en cas d''infractions.'' ''mieux'' = ''besser''. Das ist korrekt. Aber: ''pouvoir'' fehlt in der Übersetzung. Der deutsche Satz hat ''können'', die französische Übersetzung sagt ''doivent... punir'' statt ''doivent pouvoir punir''. Das ist ein Unterschied: ''sollen... können'' vs. ''doivent... punir''. Die Übersetzung lässt das ''können'' weg und macht daraus einen direkten Imperativ. Das ist eine neue Tatsache: Die Übersetzung sagt, Kantone müssen tatsächlich besser bestrafen, nicht nur die Möglichkeit dazu haben.'
+      detail: '«mieux»: Der deutsche Satz sagt «besser bestrafen können», nicht «besser bestrafen» im Sinne von «härter».'
       kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 5
-      detail: '«doivent mieux punir»: Der deutsche Satz sagt ''sollen... besser bestrafen können'' (Möglichkeit, Fähigkeit), die Übersetzung sagt ''doivent mieux punir'' (sollen besser bestrafen, ohne ''können''). Das ''können'' fehlt, was den Sinn ändert: Es geht nicht mehr um die Ermöglichung, sondern um die Pflicht zur Bestrafung.'
-      kind: negation
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 5
-      detail: '«meglio»: Der deutsche Satz sagt ''besser bestrafen können'' nicht; ''meglio'' (besser) ist eine Zusatzinformation, die im Deutschen nicht steht'
-      kind: addition
-    rounds: 2
 rejectedFacts:
 - id: f1
   field: submittedText

@@ -128,8 +128,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '12'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: a3a4e161e618
     kindHashes:
       teaser: fa126289249f
@@ -141,26 +141,45 @@ checks:
       lang: de
       text: summaryEasy
       sentence: 3
-      detail: '«Versicherungen»: Der eingereichte Text nennt keine Fragen zu Versicherungen, sondern nur Fragen zum Selbstversorgungsgrad bei Klimarisiken.'
+      detail: '«Versicherungen»: Der Satz behauptet Fragen zu Versicherungen, aber das Zitat nennt nur Fragen zum Selbstversorgungsgrad und Klimarisiken, nicht Versicherungen.'
     usage:
-      inputTokens: 19347
-      outputTokens: 4489
-      seconds: 49.5
-      calls: 10
-      chf: 0.025075
+      inputTokens: 6645
+      outputTokens: 1339
+      seconds: 7.3
+      calls: 3
+      chf: 0.008004
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«garantir la sécurité alimentaire»: Der deutsche Satz spricht von Versorgung mit Lebensmitteln, nicht von Ernährungssicherheit im weiteren Sinn.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
       text: summary
       sentence: 2
-      detail: '«notamment»: Der deutsche Satz sagt nicht «insbesondere» oder «unter anderem», sondern stellt es als Hauptaufgabe dar, Fragen zu beantworten.'
+      detail: '«nonostante l''aumento dei rischi climatici»: Der deutsche Satz sagt ''steigender Klimarisiken'', die Übersetzung fügt ''nonostante'' (trotz/ungeachtet) hinzu, was eine adversative Beziehung betont, die im Deutschen nicht explizit ist.'
       kind: addition
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«sul cambiamento climatico nell''agricoltura»: Der deutsche Satz sagt ''über den Klimawandel in der Landwirtschaft'', die Übersetzung sagt ''sul cambiamento climatico nell''agricoltura''. Das ist inhaltlich gleich.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«sicurezza alimentare»: Der deutsche Satz sagt ''Versorgung mit Lebensmitteln sicher bleibt'', die Übersetzung verwendet ''sicurezza alimentare'' (Nahrungsmittelsicherheit). Das ist eine andere amtliche Begrifflichkeit als im Deutschen.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«anche»: Der deutsche Satz sagt ''auch Fragen zu Versicherungen beantworten'', die Übersetzung fügt ''anche'' (auch) hinzu. Das ''auch'' ist im Deutschen bereits enthalten (''auch Fragen''), daher kein Zusatz.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5206/20261211T152606Z
   downloadedAt: '2026-12-11T15:27:47+00:00'

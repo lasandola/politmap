@@ -105,7 +105,7 @@ facts:
   statement: Der Bundesrat beantragt, die Motion abzulehnen.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -145,53 +145,47 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: f8b090e6a822
     kindHashes:
       teaser: 1b7e1fe31eb7
       summary: d45793fbd681
       summaryEasy: 0ef8db1849a8
     sentences: 24
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Kantonen»: Das Zitat spricht von «Rückmeldung der Kantone», nicht dass die Kantone selbst eine Präferenz äussern. Die Kommission bevorzugt die Variante aufgrund der Rückmeldungen, nicht gemeinsam mit den Kantonen.'
+    findings: []
     usage:
-      inputTokens: 10214
-      outputTokens: 2724
-      seconds: 16.9
-      calls: 6
-      chf: 0.0143
+      inputTokens: 6663
+      outputTokens: 1216
+      seconds: 10.8
+      calls: 3
+      chf: 0.007646
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 2
-      detail: '«d''après la commission et les cantons»: Der deutsche Satz sagt nur ''laut Kommission und Kantonen'' bzw. ''Laut Kommission'' – die Übersetzung fügt explizit ''d''après la commission et les cantons'' hinzu, was im Deutschen nicht steht. Im Deutschen steht ''Laut Kommission und Kantonen'', was bereits beide enthält. Die Übersetzung ist redundant aber nicht falsch. Warte: Der deutsche Satz lautet ''Laut Kommission und Kantonen ist die Variante...'' – das ist bereits im Deutschen. Die Übersetzung sagt ''d''après la commission et les cantons'', das entspricht ''Laut Kommission und Kantonen''. Aber die Übersetzung hat zusätzlich ''Selon le développement'' am Anfang. Der deutsche Satz hat ''Laut Kommission'' – nicht ''Laut Begründung''. Die Übersetzung fügt ''Selon le développement'' hinzu, was im Deutschen nicht steht.'
+      detail: '«et les cantons»: Der deutsche Satz nennt nur die Kommission als Urheber der Aussage, nicht auch die Kantone.'
       kind: addition
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«Selon le développement»: Der deutsche Satz sagt nur ''Laut Kommission'', nicht ''Laut Begründung''. Die Übersetzung fügt ''Selon le développement'' hinzu, was im deutschen Satz nicht steht.'
+      detail: '«la commission veut»: Der deutsche Satz sagt ''laut Kommission muss'', nicht dass die Kommission selbst will. Die Übersetzung behauptet eine Absicht der Kommission.'
       kind: addition
     - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«signifie»: Der deutsche Satz sagt ''bedeutet'', was ''signifie'' entspricht. Aber der deutsche Satz hat ''Der Bundesrat sagt, dass dies mehr Kosten und Arbeit... bedeutet'', während die Übersetzung ''Le Conseil fédéral dit que cela signifie plus de coûts et de travail...'' sagt. Das ist korrekt. Warte nochmals: Der deutsche Satz lautet ''Der Bundesrat sagt, dass dies mehr Kosten und Arbeit für Bund und Kantone bedeutet.'' Die Übersetzung sagt ''Le Conseil fédéral dit que cela signifie plus de coûts et de travail pour la Confédération et les cantons.'' ''signifie'' = ''bedeutet'', ''plus'' = ''mehr''. Das ist korrekt. Aber: Der deutsche Originaltext des Geschäfts sagt ''Der Bundesrat führt aus, dass dies zusätzliche Kosten und Aufgaben für Bund und Kantone hätte''. Der deutsche Satz hier ist ''Der Bundesrat sagt, dass dies mehr Kosten und Arbeit für Bund und Kantone bedeutet.'' Die Übersetzung entspricht dem deutschen Satz. Aber ''sagt'' statt ''führt aus'' und ''mehr Kosten und Arbeit'' statt ''zusätzliche Kosten und Aufgaben'' sind im deutschen Satz bereits so. Also ok.'
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht «laut Motivazione», sondern stellt die Präferenz der Kommission und Kantone als Tatsache dar.'
       kind: addition
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 2
-      detail: '«la Commissione chiede»: Der deutsche Satz sagt «laut Kommission» (Zuschreibung), nicht dass die Kommission selbst fordert.'
+      detail: '«la Commissione chiede»: Der deutsche Satz sagt, die Alimentierung «muss gesichert werden», nicht dass die Kommission dies fordert. Es fehlt «laut Kommission» als Zuschreibung.'
       kind: actor
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5209/20261211T151955Z
   downloadedAt: '2026-12-11T15:20:45+00:00'

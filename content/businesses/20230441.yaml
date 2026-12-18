@@ -118,7 +118,7 @@ facts:
   statement: Die Initiative will sicherstellen, dass weiterhin Gerichte gestützt auf Artikel 66a Absatz 2 StGB auf eine Ausweisung verzichten können.
   quote: Das Gericht kann gestützt auf Artikel 66a Absatz 2 StGB weiterhin auf eine Ausweisung verzichten, so wie es den verfassungsrechtlichen Anforderungen hinsichtlich der Menschenrechte entspricht.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -159,28 +159,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '13'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: dd78dc75b23e
     kindHashes:
       teaser: f21417bdfd53
       summary: ffb93db84926
       summaryEasy: 4f18cffd8572
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
+    findings: []
+    usage:
+      inputTokens: 7240
+      outputTokens: 1576
+      seconds: 6.6
+      calls: 3
+      chf: 0.009072
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«le juge»: Der deutsche Satz sagt «ein Gericht», die Übersetzung sagt «der Richter». Ein Gericht ist eine Institution, ein Richter eine Person.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«un tribunal»: Der deutsche Satz sagt «ein Gericht», die Übersetzung sagt «ein Tribunal». In der Schweiz ist «Gericht» der Oberbegriff, «Tribunal» bezeichnet bestimmte Gerichtsinstanzen.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
       text: summaryEasy
       sentence: 6
-      detail: '«sollen»: Das Zitat sagt, das Gericht kann gestützt auf Artikel 66a Absatz 2 StGB weiterhin auf eine Ausweisung verzichten; der Satz sagt, Gerichte sollen weiterhin auf eine Ausweisung verzichten können. Das Zitat beschreibt aber den Ist-Zustand («kann»), während der Satz einen Soll-Zustand («sollen können») unterstellt, der im Zitat nicht steht. Die Initiative will die Strafbefehlsanwendung abschaffen, nicht sicherstellen, dass Gerichte weiterhin verzichten können – das «weiterhin» im Zitat bezieht sich auf den verbleibenden Anwendungsbereich nach der Änderung, nicht auf ein Soll der Initiative.'
-    usage:
-      inputTokens: 13581
-      outputTokens: 3690
-      seconds: 30.8
-      calls: 6
-      chf: 0.019219
-      structuredOutput: json_schema
-    rounds: 2
+      detail: '«les tribunaux»: Der deutsche Satz sagt «Gerichte», die Übersetzung sagt «Tribunale». In der Schweiz ist «Gericht» der Oberbegriff, «Tribunal» bezeichnet bestimmte Gerichtsinstanzen.'
+      kind: actor
 source:
   snapshot: parl_ws/nr/session_5205/20261211T152304Z
   downloadedAt: '2026-12-11T15:24:54+00:00'

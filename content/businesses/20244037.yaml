@@ -112,7 +112,7 @@ facts:
   statement: Der Bundesrat beantragt die Annahme der Motion.
   quote: Annahme
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -130,52 +130,47 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 73f595074177
     kindHashes:
       teaser: b3f207ea7a69
       summary: 00f32da87e3c
       summaryEasy: 7196c53f52f3
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Die Vision»: Das Zitat spricht von ''die langfristige Vision für den Fernverkehr'', nicht von einer Vision allgemein ohne nähere Bestimmung.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«Die Vision»: Das Zitat spricht von ''die langfristige Vision für den Fernverkehr'', nicht von einer Vision allgemein.'
+    findings: []
     usage:
-      inputTokens: 13015
-      outputTokens: 2536
-      seconds: 15.3
-      calls: 7
-      chf: 0.015417
+      inputTokens: 7497
+      outputTokens: 1491
+      seconds: 12.9
+      calls: 3
+      chf: 0.008971
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 1
-      detail: '«ferroviaire»: Der deutsche Satz sagt nur «Fernverkehr», nicht spezifisch «Eisenbahn-Fernverkehr».'
-      kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
       sentence: 4
-      detail: '«la croissance dans les régions»: Der deutsche Satz sagt, das Konzept soll das Wachstum einbeziehen; die Übersetzung sagt, das Wachstum soll beachtet werden (ohne dass das Konzept Subjekt ist). Zudem fehlt «Investitionsentscheide» und «Bevölkerungs- und Wirtschafts-» vor Wachstum.'
+      detail: '«la croissance»: Der deutsche Satz sagt "Bevölkerungs- und Wirtschaftswachstum", die Übersetzung nur "Wachstum" ohne Spezifizierung.'
       kind: subject
     - check: ai_new_fact
       lang: it
       text: summary
-      sentence: 3
-      detail: '«nella scelta dei futuri investimenti»: Der deutsche Satz sagt nicht ''bei der Wahl der zukünftigen Investitionen'', sondern allgemein ''bei Investitionsentscheiden'''
+      sentence: 1
+      detail: '«principali»: Der deutsche Satz sagt ''nationale Fernverkehrslinien'', nicht ''die wichtigsten/Haupt-'' nationalen Linien. Die Übersetzung fügt eine Einschränkung hinzu, die nicht im Original steht.'
       kind: addition
-    rounds: 2
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«futuri»: Der deutsche Satz sagt ''Investitionsentscheiden'', nicht ''zukünftigen Investitionsentscheiden''. Das Wort ''futuri'' fügt eine zeitliche Einschränkung hinzu, die nicht im Original steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«bisogna»: Der deutsche Satz sagt ''soll ... beachtet werden'', was eine Verpflichtung/Aufforderung an den Bundesrat im Konzept ist. ''Bisogna'' (''man muss'') drückt eine allgemeine Notwendigkeit aus und lässt den Akteur sowie den Bezug zum Konzept unklar.'
+      kind: addition
 rejectedFacts:
 - id: f5
   field: response

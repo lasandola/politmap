@@ -125,8 +125,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '12'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 8aa1793a97cd
     kindHashes:
       teaser: 9c08b14abcda
@@ -136,29 +136,29 @@ checks:
     findings:
     - check: ai_new_fact
       lang: de
-      text: summary
-      sentence: 1
-      detail: '«Ergänzung des Asylgesetzes»: Der Satz behauptet eine Ergänzung des Asylgesetzes, was weder im Zitat noch in den amtlichen Angaben steht.'
-    - check: ai_new_fact
-      lang: de
       text: summaryEasy
       sentence: 1
-      detail: '«Ergänzung des Asylgesetzes»: Der Satz behauptet eine Ergänzung des Asylgesetzes, was weder im Zitat noch in den amtlichen Angaben steht.'
+      detail: '«eine Ergänzung des Asylgesetzes»: Der Satz behauptet eine Ergänzung des Asylgesetzes, was weder im Zitat noch in den amtlichen Angaben erwähnt wird; das Zitat gibt nur den Inhalt der geplanten Regelung wieder, nicht deren rechtliche Form.'
     usage:
-      inputTokens: 18485
-      outputTokens: 4560
-      seconds: 78.1
-      calls: 9
-      chf: 0.024771
+      inputTokens: 6960
+      outputTokens: 1637
+      seconds: 7.3
+      calls: 3
+      chf: 0.009087
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«ne seraient plus»: Der deutsche Satz sagt ''sollen nicht als Flüchtlinge gelten'' (Zukunft/Vorschrift), die Übersetzung sagt ''ne seraient plus'' (wären nicht mehr, hypothetisch/Konjunktiv), was eine andere Bedeutung hat.'
+      detail: '«ne seraient plus des réfugiés»: Der deutsche Satz sagt «sollen nicht als Flüchtlinge gelten» (Zukunft/Konditional), die Übersetzung sagt «ne seraient plus» (wären nicht mehr), was einen bestehenden Status negiert statt einen neuen zu regeln.'
       kind: negation
-    rounds: 2
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«propone di respingere»: Der deutsche Satz sagt, der Bundesrat lehnt die Motion ab. Die Übersetzung sagt, er schlägt vor, sie abzulehnen. Das ist ein anderer Entscheidungsgrad.'
+      kind: proposal
 source:
   snapshot: parl_ws/nr/session_5205/20261211T152304Z
   downloadedAt: '2026-12-11T15:25:41+00:00'

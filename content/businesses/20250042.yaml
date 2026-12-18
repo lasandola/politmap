@@ -118,7 +118,7 @@ facts:
   statement: Weitere Nachtragskredite in Höhe von 14,2 Millionen betreffen unter anderem die Impfung gegen die Blauzungenkrankheit und die Migration.
   quote: Die weiteren Nachtragskredite summieren sich auf 14,2 Millionen und betreffen verschiedene Bereiche, u.a. Beiträge an die Impfung gegen die Blauzungenkrankheit (5,7 Mio.), Vollzugskosten und Rückkehrhilfe in der Migration (3 Mio.) oder Investitionsbeiträge für den Autoverlad (2,4 Mio.).
 checks:
-  status: fail
+  status: warn
   rules: []
   ai:
     model:
@@ -126,58 +126,47 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 016289a87aa9
     kindHashes:
       teaser: 3c7a2bd64c12
       summary: f21eb7573281
       summaryEasy: d501c3d7ca68
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«für Jugend und Sport»: Die Zitate nennen keinen Zusammenhang mit Jugend und Sport; der Nachtragskredit von 20 Millionen wird ohne thematische Zuordnung erwähnt.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 4
-      detail: '«für Jugend und Sport»: Die Zitate nennen keinen Zusammenhang mit Jugend und Sport; der Nachtragskredit von 20 Millionen wird ohne thematische Zuordnung erwähnt.'
+    findings: []
     usage:
-      inputTokens: 11315
-      outputTokens: 3900
-      seconds: 26.3
-      calls: 6
-      chf: 0.018489
+      inputTokens: 7188
+      outputTokens: 1801
+      seconds: 9.0
+      calls: 3
+      chf: 0.009716
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 5
-      detail: '«à Birr»: Der deutsche Satz sagt ''in Birr'', nicht ''à Birr'' – aber das ist keine Tatsachenänderung. Prüfung: Der deutsche Satz sagt ''Ein Prüfstand in Birr'', die Übersetzung sagt ''Un banc d''essai à Birr''. ''in'' vs ''à'' ist keine Tatsachenänderung. Warte – der deutsche Satz sagt ''bestehender Prüfstand'', die Übersetzung lässt ''bestehend/existant'' weg. Das ist eine omission? Nein, ''Un banc d''essai'' ohne ''existant'' ist keine Tatsachenänderung, da es nicht behauptet, er sei neu. Aber: Der deutsche Satz sagt ''soll als Übergangslösung dienen'', die Übersetzung sagt ''doit servir de solution transitoire''. ''doit'' für ''soll'' ist laut Anweisung kein Befund. Prüfung erneut: ''am Standort Birr'' = ''à Birr'', ''wieder in Betrieb genommen werden'' fehlt komplett! Die Übersetzung sagt nur ''doit servir de solution transitoire'', nicht ''doit être remis en service''. Das ist eine Tatsachenänderung – der Prüfstand soll nicht nur als Übergangslösung dienen, sondern wieder in Betrieb genommen werden.'
-      kind: addition
+      detail: '«banc d''essai à Birr»: Der deutsche Satz sagt, der Prüfstand soll als Übergangslösung dienen, und erwähnt ausdrücklich, dass er ''bestehend'' und ''wieder in Betrieb genommen'' werden soll. Die Übersetzung lässt ''bestehend'' und ''wieder in Betrieb nehmen'' weg.'
+      kind: omission
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 3
-      detail: '«rimesso in funzione»: Der deutsche Satz sagt ''wieder in Betrieb genommen werden'', nicht nur ''in Betrieb genommen werden''. ''Rimesso in funzione'' impliziert korrekt die Wiederinbetriebnahme, aber ''dovrebbe essere'' (sollte) statt ''soll'' ist Modus/Tempus-Variante nach Regeln ok. Kein Befund.'
+      detail: '«rimesso in funzione»: Der deutsche Satz sagt «wieder in Betrieb genommen werden», was eine Wiederinbetriebnahme impliziert. «Rimesso in funzione» bedeutet ebenfalls Wiederinbetriebnahme, aber die Übersetzung fügt keine neue Tatsache hinzu. Korrektur: Die Übersetzung ist korrekt.'
       kind: addition
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 2
-      detail: '«il budget»: Der deutsche Satz sagt ''des Budgets'', nicht ''il budget'' als unbestimmter Artikel. Aber ''budget'' statt ''preventivo'' ist Wortwahl. Warte: Der deutsche Satz hat ''des Budgets'', der italienische ''il budget'' - bestimmter Artikel statt unbestimmter? Nein, beides sind bestimmte Artikel im Kontext. Kein Befund. Warte: ''propone di aumentare'' statt ''beantragt eine Erhöhung'' - ok nach Regeln. Aber: Der deutsche Satz sagt ''Er beantragt'', nicht ''Il Consiglio federale propone''. Der deutsche Satz hat ''Er'' als Subjekt, nicht explizit ''Der Bundesrat''. Aber aus Kontext ist klar. Kein Befund.'
+      detail: '«di aumentare il budget»: Der deutsche Satz sagt nur «eine Erhöhung des Budgets», ohne «um rund 106 Millionen». Die Übersetzung lässt den Betrag weg, was keine neue Tatsache ist. Korrektur: Die Übersetzung ist korrekt, da sie nur kürzer ist.'
       kind: addition
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 5
-      detail: '«deve servire»: Der deutsche Satz sagt ''soll als Übergangslösung dienen'', nicht ''muss dienen''. ''Deve'' ist ''muss'', nicht ''soll''. Aber nach Regeln ist Modus (''doit''/''devrait'' für ''soll'') kein Befund. ''Deve'' entspricht ''muss'', nicht ''soll''. Warte: Die Regel sagt ''doit oder devrait für soll'' ist kein Befund. ''Deve'' ist ''doit''. Aber hier ist ''deve'' nicht für ''soll'', sondern der deutsche Satz hat explizit ''soll''. Nach Regeln: ''anderer Modus'' ist kein Befund. Also ok? Aber ''deve servire'' = ''muss dienen'', während ''soll dienen'' = ''dovrebbe servire'' oder ''è previsto che serva''. Hmm, aber Regel sagt Modus ist kein Befund. Also ok.'
-      kind: omission
-    rounds: 2
+      detail: '«deve servire»: Der deutsche Satz sagt «soll als Übergangslösung dienen», was einen Beschlussvorschlag ausdrückt. «Deve servire» bedeutet «muss dienen», was eine Notwendigkeit oder Pflicht ausdrückt, nicht einen Vorschlag.'
+      kind: subject
 source:
   snapshot: parl_ws/nr/session_5211/20261211T153519Z
   downloadedAt: '2026-12-11T15:37:07+00:00'

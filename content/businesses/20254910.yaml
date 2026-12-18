@@ -168,60 +168,71 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: ee2b535391d9
+    kindHashes:
+      teaser: 620359b40619
+      summary: 102014c6e7d9
+      summaryEasy: c9ea6f64f79f
     sentences: 27
     findings:
     - check: ai_new_fact
       lang: de
       text: summary
       sentence: 2
-      detail: '«Vereinbarkeit»: Das Zitat spricht von ''ermöglichen, ihre beruflichen Aufgaben mit mehr Flexibilität zu erfüllen'', nicht von ''Vereinbarkeit'' als solcher. Der Satz behauptet außerdem, dass parlamentarische Verpflichtungen selbst profitieren würden, während das Zitat sagt, dass die parlamentarische Arbeit nicht beeinträchtigt wird.'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«berufliche Aufgaben»: Das Zitat sagt, dass die Parlamentsmitglieder ihre beruflichen Aufgaben mit mehr Flexibilität erfüllen können, nicht dass die beruflichen Aufgaben selbst profitieren.'
+      detail: '«parlamentarischen Verpflichtungen»: Das Zitat erwähnt «beruflichen Aufgaben» und «parlamentarischen Arbeit», aber nicht «parlamentarischen Verpflichtungen». Der Satz behauptet eine Tatsache, die so nicht in den Zitaten steht.'
     usage:
-      inputTokens: 15766
-      outputTokens: 4446
-      seconds: 200.3
-      calls: 9
-      chf: 0.022798
+      inputTokens: 8673
+      outputTokens: 2350
+      seconds: 12.8
+      calls: 4
+      chf: 0.012254
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 2
-      detail: '«pour les mères et les pères»: Der deutsche Satz sagt ''Mütter und Väter'' (als direkte Objekte, die von der Vereinbarkeit profitieren), nicht ''für Mütter und Väter'' (als zusätzliche Gruppe, für die die Vereinbarkeit gilt). Es geht um die Vereinbarkeit von beruflichen Aufgaben, parlamentarischen Verpflichtungen sowie Müttern und Vätern – die Mütter und Väter sind selbst Gegenstand der Vereinbarkeit, nicht eine separate Gruppe.'
-      kind: subject
+      detail: '«les mères et les pères»: Der deutsche Satz sagt, die Vereinbarkeit von beruflichen Aufgaben, parlamentarischen Verpflichtungen sowie Müttern und Vätern werde verbessert. Die Übersetzung macht aus den Müttern und Vätern eine weitere Kategorie neben den Aufgaben und Verpflichtungen, statt dass auch sie von besserer Vereinbarkeit profitieren.'
+      kind: actor
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«pour le travail»: Der deutsche Satz sagt ''berufliche Aufgaben'' (professionelle/büroliche Aufgaben), nicht ''le travail'' (die Arbeit allgemein). Zudem sagt der deutsche Satz ''profitieren'', nicht ''aide''.'
+      detail: '«cela aide pour le travail»: Der deutsche Satz sagt, berufliche Aufgaben sowie Mütter und Väter profitieren. Die Übersetzung sagt, es helfe für die Arbeit, was anders bedeutet als dass berufliche Aufgaben profitieren.'
       kind: subject
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 5
-      detail: '«la préparation de la session»: Der deutsche Satz sagt nur ''die Vorbereitung der Session'', ohne ''la préparation'' als spezifischen qualitativen Aspekt zu betonen; die Übersetzung ergänzt implizit, dass die Vorbereitung selbst leidet, während der deutsche Satz ''die Vorbereitung der Session'' als Ganzes meint. Allerdings: Der deutsche Satz sagt tatsächlich ''die Vorbereitung der Session'', was im Französischen ''la préparation de la session'' entspricht. Nach genauer Prüfung: ok.'
-      kind: addition
-    - check: ai_new_fact
+      detail: '«la préparation de la session»: Der deutsche Satz sagt, die Vorbereitung der Session würde darunter leiden. Die Übersetzung lässt die Kommissionssitzungsplanung weg und reduziert auf nur die Sessionsvorbereitung.'
+      kind: subject
+    - check: ai_contradiction
       lang: it
       text: summary
       sentence: 2
-      detail: '«vita dei genitori»: Der deutsche Satz sagt ''Müttern und Vätern'', nicht ''Elternleben''. Die Übersetzung behauptet, es gehe um die Vereinbarkeit mit dem Elternleben, nicht mit den Eltern selbst.'
-      kind: addition
+      detail: '«la conciliabilità»: Der deutsche Satz sagt, die Vereinbarkeit werde verbessert; die Übersetzung spricht von ''conciliabilità'' (Vereinbarkeit), aber lässt ''Mütter und Väter'' unübersetzt und ersetzt es durch ''vita dei genitori'' (Leben der Eltern). Das ist eine andere Aussage: Es geht nicht um die Vereinbarkeit mit Müttern und Vätern, sondern um die Vereinbarkeit mit dem Elternleben.'
+      kind: subject
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«il lavoro»: Der deutsche Satz sagt ''berufliche Aufgaben'' (Aufgaben im Beruf), die Übersetzung sagt ''il lavoro'' (die Arbeit/der Job). Zudem fehlt ''beruflich'' als Eigenschaft; es ist eine andere Bedeutungsebene. Außerdem behauptet die Übersetzung ''ne trarrebbero beneficio'', während der deutsche Satz ''profitieren'' ohne ''Nutzen'' sagt – aber das ist Nuance. Hauptbefund: ''il lavoro'' statt ''berufliche Aufgaben'' verschiebt den Bezug.'
+      detail: '«il lavoro e i genitori»: Der deutsche Satz sagt, berufliche Aufgaben sowie Mütter und Väter profitieren; die Übersetzung sagt, ''il lavoro e i genitori'' (die Arbeit und die Eltern) profitieren. ''Lavoro'' (Arbeit) ist nicht gleich ''berufliche Aufgaben'', und ''genitori'' (Eltern) ist allgemeiner als ''Mütter und Väter''.'
       kind: subject
-    rounds: 2
+    dismissed:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«la preparazione della sessione»: Der deutsche Satz sagt, die Vorbereitung der Session leide darunter; die Übersetzung sagt, die Vorbereitung der Session würde darunter leiden. Das ist korrekt, aber der deutsche Satz erwähnt auch die Kommissionssitzungsplanung, die in der Übersetzung fehlt. Die Übersetzung behauptet aber keine neue Tatsache, sondern lässt eine weg. Prüfung: Der deutsche Satz sagt ''die Vorbereitung der Session'', die Übersetzung sagt ''la preparazione della sessione''. Das ist identisch. Kein Befund? Warte, der deutsche Satz ist ''Laut Bundesrat würde die Vorbereitung der Session darunter leiden.'' – das ist eine verkürzte Version. Die Übersetzung stimmt damit überein. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    followUp:
+      rounds: 1
+      sentences: 2
+      unquoted: 2
 rejectedFacts:
 - id: f5
   field: response

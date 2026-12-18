@@ -123,7 +123,7 @@ facts:
   statement: Das bestehende Freihandelsabkommen zwischen den EFTA-Staaten und Chile ist seit 2004 in Kraft.
   quote: Das FHA zwischen den Staaten der Europäischen Freihandelsassoziation EFTA (Island, Liechtenstein, Norwegen und Schweiz) und Chile ist seit 2004 in Kraft.
 checks:
-  status: fail
+  status: warn
   rules: []
   ai:
     model:
@@ -131,26 +131,21 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: e4be861a5632
     kindHashes:
       teaser: 688fe67f6f42
       summary: b40dc36af81c
       summaryEasy: c279000472a3
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 1
-      detail: '«ein Handelsabkommen»: Die Zitate sprechen vom ''Freihandelsabkommen'', nicht von einem allgemeinen ''Handelsabkommen''.'
+    findings: []
     usage:
-      inputTokens: 19904
-      outputTokens: 5107
-      seconds: 24.9
-      calls: 11
-      chf: 0.027263
+      inputTokens: 7378
+      outputTokens: 1929
+      seconds: 9.8
+      calls: 3
+      chf: 0.010214
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
@@ -163,15 +158,23 @@ checks:
       lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«et aux confiseries»: Der deutsche Satz nennt nur Schokolade und Süsswaren, nicht zusätzlich Confiseries als separate Kategorie.'
+      detail: '«désormais»: Der deutsche Satz sagt «neu», die Übersetzung sagt «désormais» (von nun an), was eine zeitliche Nuance hinzufügt, die im Deutschen nicht steht. Zudem fehlt im Deutschen die explizite Erwähnung von «confiseries» (Süsswaren) als eigenständiger Begriff; der deutsche Satz nennt nur «Schokolade und Süsswaren» als zusammengehörige Kategorie. Die Übersetzung trennt «chocolat» und «confiseries» als zwei gleichberechtigte Punkte.'
       kind: addition
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«i dolciumi»: Der deutsche Satz nennt nur Schokolade, nicht auch Süsswaren allgemein.'
+      detail: '«e i dolciumi»: Der deutsche Satz nennt nur Schokolade, nicht auch Süsswaren. Die Übersetzung fügt eine weitere Warenkategorie hinzu.'
       kind: addition
-    rounds: 2
+    dismissed:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«nouvelles règles»: Der deutsche Satz sagt «neue Regeln», die Übersetzung sagt «nouvelles règles». Der deutsche Satz meint, das Abkommen wird um Bestimmungen ergänzt, die Übersetzung sagt, es enthält neue Regeln. Die Bedeutung ist ähnlich, aber «enthält neue Regeln» ist eine andere Aussage als «wird um Bestimmungen ergänzt». Allerdings: Bei genauerer Prüfung ist dies eher eine Paraphrase. Die eigentliche Abweichung: Der deutsche Originalsatz in summary.4 sagt «wird ergänzt», der summaryEasy.6 sagt «enthält neue Regeln» – das ist der deutsche Satz selbst. Die Übersetzung ist korrekt. Warte, ich muss neu prüfen. Der deutsche Satz lautet «Das Abkommen enthält neue Regeln für KMU und den elektronischen Handel.» Die Übersetzung sagt «L''accord contient de nouvelles règles pour les PME et le commerce électronique.» Das ist korrekt. Kein Befund.'
+      kind: subject
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 source:
   snapshot: parl_ws/nr/session_5210/20261211T153318Z
   downloadedAt: '2026-12-11T15:34:58+00:00'

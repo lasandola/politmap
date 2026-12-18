@@ -190,61 +190,62 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 5af5b6face1e
+    kindHashes:
+      teaser: bd02d925e469
+      summary: db78d57a5bc8
+      summaryEasy: '347396966014'
     sentences: 27
     findings:
     - check: ai_new_fact
       lang: de
       text: summary
       sentence: 4
-      detail: '«da der Schutz dieser Gebäude ungenügend sei»: Die Begründung nennt ''Aus diesem Grund'', aber nicht, dass der Schutz ungenügend sei.'
+      detail: '«da der Schutz dieser Gebäude ungenügend sei»: Die Begründung sagt nur ''Aus diesem Grund müssen die strafrechtlichen Sanktionen ... verschärft werden'', aber nicht, dass der Schutz ungenügend sei. Dieser Grund ist eine neue Behauptung.'
     usage:
-      inputTokens: 26750
-      outputTokens: 12197
-      seconds: 155.6
-      calls: 15
-      chf: 0.052641
-      structuredOutput: none
+      inputTokens: 8391
+      outputTokens: 1711
+      seconds: 15.4
+      calls: 4
+      chf: 0.010168
+      structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«faisant l''objet d''une mesure de protection patrimoniale cantonale ou fédérale»: Der deutsche Satz sagt ''geschützte'' ohne Einschränkung auf kantonale oder föderale Denkmalschutz-Massnahmen; die Übersetzung fügt diese Einschränkung hinzu.'
-      kind: subject
     - check: ai_new_fact
       lang: fr
-      text: summaryEasy
-      sentence: 1
-      detail: '«Selon le développement»: Der deutsche Satz enthält keinen Verweis auf die Begründung.'
+      text: summary
+      sentence: 2
+      detail: '«faisant l''objet d''une mesure de protection patrimoniale cantonale ou fédérale»: Der deutsche Satz spricht von ''geschützten'' Gebäuden oder Denkmälern ohne nähere Spezifizierung. Die Übersetzung fügt hinzu, dass es sich um kantonale oder föderale Denkmalschutzmassnahmen handeln muss.'
       kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 2
-      detail: '«bâtiments publics protégés»: Der deutsche Satz nennt ''geschützte öffentliche Gebäude oder Denkmäler''; die Übersetzung lässt die Denkmäler weg.'
-      kind: subject
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: it
       text: summary
       sentence: 2
-      detail: '«di almeno 90 aliquote giornaliere»: Der deutsche Satz sagt «von nicht unter 90 Tagessätzen», die Übersetzung sagt «di almeno 90 aliquote giornaliere» – das ist korrekt. Warte: «non unter» = «almeno». Prüfe nochmals: Der deutsche Satz sagt «nicht unter 90 Tagessätzen», was «mindestens 90» bedeutet. «Di almeno 90» = mindestens 90. Das ist korrekt. Aber: Der deutsche Satz sagt «Freiheitsstrafe bis zu fünf Jahren oder einer Geldstrafe», die Übersetzung sagt «pena detentiva sino a cinque anni o con una pena pecuniaria». Das ist korrekt. Warte, ich muss prüfen: «sino a cinque anni» = «bis zu fünf Jahren», «di almeno 90» = «nicht unter 90». Das scheint korrekt. Aber: Der deutsche Satz sagt «geschützter öffentlicher Gebäude oder Denkmäler», die Übersetzung sagt «edifici pubblici o monumenti protetti» – die Reihenfolge ist anders, aber «pubblici» bezieht sich auf «edifici», «protetti» auf beides? Nein, grammatikalisch bezieht sich «protetti» nur auf «monumenti». Der deutsche Satz sagt «geschützte öffentliche Gebäude oder Denkmäler» – beides ist geschützt und öffentlich. Die Übersetzung sagt «edifici pubblici o monumenti protetti» – nur die Denkmäler sind explizit geschützt, die Gebäude nur öffentlich. Das ist ein Bedeutungsunterschied.'
-      kind: number
-    - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«edifici pubblici o monumenti protetti»: Der deutsche Satz sagt «geschützte öffentliche Gebäude oder Denkmäler» – beides ist geschützt und öffentlich. Die Übersetzung «edifici pubblici o monumenti protetti» lässt nur die Monumente explizit geschützt sein, die Gebäude nur öffentlich.'
-      kind: subject
+      detail: '«pubblici»: Der deutsche Satz sagt "geschützter öffentlicher Gebäude oder Denkmäler", die Übersetzung ergänzt "pubblici" nur bei "edifici", nicht bei "monumenti". Der deutsche Satz meint geschützte öffentliche Gebäude oder geschützte Denkmäler, die Übersetzung suggeriert, nur die Gebäude seien öffentlich.'
+      kind: addition
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 4
-      detail: '«devono essere inasprite»: Der deutsche Satz sagt «müssen... verschärft werden» mit Konjunktiv «sei» in der Begründung, was eine notwendige Konsequenz aus einer hypothetischen Annahme darstellt. Die Übersetzung «devono essere inasprite» mit «sarebbe insufficiente» drückt den Konjunktiv besser aus. Aber «devono» ist Indikativ, während «müssen» im Deutschen auch Indikativ ist. Die Übersetzung «devono» für «müssen» ist korrekt. Warte: Der deutsche Satz hat «müssen... verschärft werden, da... ungenügend sei». Das «sei» ist Konjunktiv II. Die Übersetzung hat «devono... inasprite, poiché... sarebbe insufficiente». «Sarebbe» ist Konditional, nicht Konjunktiv, aber drückt denselben irreellen/hypothetischen Charakter aus. Das ist akzeptabel. Aber: «Secondo la motivazione» für «Laut Begründung» ist korrekt. Hmm, ich muss prüfen, ob «devono» statt «müssen» ein Problem ist. Nein. Aber: Der deutsche Satz sagt «die strafrechtlichen Sanktionen», die Übersetzung «le sanzioni penali» – korrekt. Ich sehe keinen Fehler mehr. Warte nochmals: «poiché la protezione di questi edifici sarebbe insufficiente» – der deutsche Satz sagt «da der Schutz dieser Gebäude ungenügend sei». «Questi edifici» für «dieser Gebäude» – korrekt. Aber: Der deutsche Satz hat «dieser Gebäude» (Genitiv Plural), die Übersetzung «di questi edifici» – korrekt. Ich ändere zu ok.'
-      kind: negation
-    rounds: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt "Laut Begründung", was auf die Begründung der Initiative verweist. "Secondo la motivazione" ist die korrekte amtliche Entsprechung. Kein Befund – die Übersetzung ist korrekt.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«una multa»: Der deutsche Satz sagt "eine Geldstrafe", was im Rechtssystem eine bestimmte Form der Strafe ist. "Multa" bedeutet im Italienischen Bußgeld/Ordnungsbuße, nicht Geldstrafe. Die korrekte Übersetzung wäre "una pena pecuniaria".'
+      kind: number
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Lo Stato»: Der deutsche Satz sagt "Der Staat soll solche Taten von Amtes wegen verfolgen". "Lo Stato" ist eine Hinzufügung, der deutsche Satz hat kein Subjekt, sondern verwendet die unpersönliche Konstruktion "soll...verfolgt werden".'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 source:
   snapshot: parl_ws/nr/session_5211/20261211T153519Z
   downloadedAt: '2026-12-11T15:36:55+00:00'

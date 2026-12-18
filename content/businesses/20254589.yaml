@@ -140,7 +140,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -195,45 +195,22 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 33e3cd957fa0
     kindHashes:
       teaser: 646941bcfde2
       summary: bd2223f8f831
       summaryEasy: d7122a773fe5
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 2
-      detail: '«soll sinken»: Das Zitat spricht von ''Eindämmung der Asylkriminalität'', nicht von ''Sinken''. Eindämmung bedeutet Begrenzung/Bremsung, nicht notwendigerweise eine Reduktion der absoluten Zahlen.'
+    findings: []
     usage:
-      inputTokens: 17403
-      outputTokens: 3809
-      seconds: 20.4
-      calls: 10
-      chf: 0.021869
+      inputTokens: 7006
+      outputTokens: 1348
+      seconds: 9.1
+      calls: 3
+      chf: 0.008248
       structuredOutput: json_schema
-    notes:
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 5
-      detail: '«remplit»: Der deutsche Satz sagt ''erfüllt'', was ''remplit'' entspricht – aber ''remplit'' bedeutet auch ''erfüllt''. Prüfung: ''deckt ab'' in fr.summary.3 vs ''erfüllt'' in fr.summaryEasy.5. Der deutsche Satz sagt ''erfüllt'', nicht ''deckt ab''. Die Übersetzung ist korrekt. Kein Befund.'
-      kind: wording
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 1
-      detail: '«ad opera dei richiedenti l''asilo»: Der deutsche Satz spricht von ''Asylkriminalität'' allgemein, die Übersetzung fügt hinzu, dass diese ''von Asylsuchenden'' begangen wird.'
-      kind: addition
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5212/20261211T153732Z
   downloadedAt: '2026-12-11T15:39:59+00:00'

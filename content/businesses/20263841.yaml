@@ -122,7 +122,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -177,43 +177,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 93fa89da84fc
+    kindHashes:
+      teaser: 993de399f2f1
+      summary: d21ce84a8e17
+      summaryEasy: 462b31a7f450
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Corona-Schulden»: Die Zitate sprechen von der Stärkung der Schuldenbremse und dem Abbau von Schulden, aber nicht explizit von ''Corona-Schulden''. Der Begriff ''Corona-Schulden'' steht nur in der Begründung (statementOfReasons), nicht aber im submittedText-Zitat, auf das sich der Satz explizit beruft mit ''Laut Begründung''. Die Begründung erwähnt Corona-Schulden, aber der Satz verknüpft dies fälschlich mit dem Ausgleichskonto-Mechanismus aus dem submittedText.'
+    findings: []
     usage:
-      inputTokens: 15486
-      outputTokens: 4771
-      seconds: 57.6
-      calls: 9
-      chf: 0.023605
+      inputTokens: 6326
+      outputTokens: 1467
+      seconds: 6.7
+      calls: 3
+      chf: 0.008197
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«pour réduire la dette liée à la pandémie»: Der deutsche Satz sagt nur, dass die Corona-Schulden abgebaut werden sollen; die französische Übersetzung fügt hinzu, dass dies der Zweck der Gutschrift ist (»um die Corona-Schulden abzubauen« bezieht sich auf den allgemeinen Kontext, nicht explizit auf den Zweck der Gutschrift).'
-      kind: addition
-    - check: ai_contradiction
       lang: it
       text: summary
       sentence: 2
-      detail: '«causato dalla pandemia da coronavirus»: Der deutsche Satz sagt ''Corona-Schulden'', nicht ''Schulden durch die Corona-Pandemie'' – aber das ist korrekt. Warte: Der deutsche Satz sagt ''um die Corona-Schulden abzubauen'', die Übersetzung sagt ''per ridurre il debito causato dalla pandemia da coronavirus''. Das ist inhaltlich gleich. Aber: Der deutsche Satz sagt ''Corona-Schulden'', die Übersetzung erklärt das als ''debito causato dalla pandemia da coronavirus''. Das ist keine Tatsachenänderung. Warte nochmals: Der deutsche Satz sagt ''Beträge vom Ausgleichskonto dem Amortisationskonto gutgeschrieben werden''. Die Übersetzung sagt ''importi dal conto di compensazione dovrebbero essere accreditati al conto di ammortamento''. ''dovrebbero'' statt ''sollen'' ist ok. Aber: Die Übersetzung sagt ''dovrebbero essere accreditati'' – das ist Konditional, der deutsche Satz ''sollen...gutgeschrieben werden'' ist Konjunktiv/Jussiv. Das ist im Rahmen von ''doit/devrait'' ok. Kein Befund.'
-      kind: subject
+      detail: '«dal conto di compensazione»: Der deutsche Satz nennt keinen Ausgangskonto; die Übersetzung fügt hinzu, dass die Beträge vom Ausgleichskonto kommen.'
+      kind: addition
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 2
-      detail: '«occorre ridurre»: Der deutsche Satz sagt ''sollen...abgebaut werden'' (sollen = sollen/müssen), die Übersetzung sagt ''occorre ridurre'' (es ist notwendig zu reduzieren/man muss reduzieren). ''Occorre'' ist stärker als ''sollen''. Aber noch wichtiger: Der deutsche Satz sagt ''Laut Begründung sollen...'', die Übersetzung sagt ''Secondo la motivazione, occorre...'' – das ''laut Begründung'' wird zu ''secondo la motivazione'' (ok), aber der Inhalt ''sollen abgebaut werden'' wird zu ''occorre ridurre'' (es ist notwendig). ''Sollen'' drückt einen Vorschlag/Wunsch aus, ''occorre'' drückt Notwendigkeit aus. Das ist eine Nuance, aber keine Tatsachenänderung. Warte: Der deutsche Satz sagt explizit ''sollen...abgebaut werden'' mit dem Subjekt ''Corona-Schulden''. Die Übersetzung sagt ''occorre ridurre il debito'' – das Subjekt der Notwendigkeit ist unbestimmt. Aber das ist keine Tatsachenänderung. Kein Befund? Doch – der deutsche Satz sagt ''sollen'' (eine Forderung), die Übersetzung sagt ''occorre'' (es ist notwendig). Das ist ein Unterschied in der Aussagekraft, aber keine Tatsachenänderung im engeren Sinne. Ich denke ''ok''.'
+      detail: '«occorre ridurre»: Der deutsche Satz sagt, Corona-Schulden sollen abgebaut werden; die Übersetzung sagt, man müsse sie reduzieren, lässt den Modalcharakter (''sollen'') fallen.'
       kind: subject
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:46:45+00:00'

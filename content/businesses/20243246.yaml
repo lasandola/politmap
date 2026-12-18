@@ -128,8 +128,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: d66cc683d080
     kindHashes:
       teaser: f5ed9235ba0e
@@ -139,30 +139,29 @@ checks:
     findings:
     - check: ai_contradiction
       lang: de
-      text: summary
-      sentence: 2
-      detail: '«mehr als ein Drittel der jährlich in der Schweizer Landwirtschaft verwendeten Plastikmengen»: Das Zitat sagt: mehr als ein Drittel der rund 16.000 Tonnen Plastik in der Landwirtschaft stammt aus Silageballen-Verpackungen – nicht, dass ein Drittel der gesamten Plastikmengen auf diese Verpackungen entfällt (das wäre umgekehrt: die Verpackungen sind der Ursprung/Anteil am Gesamtplastik, nicht das Gesamtplastik geht in die Verpackungen).'
+      text: summaryEasy
+      sentence: 3
+      detail: '«soll neue Lösungen prüfen und fördern»: Der eingereichte Text beauftragt den Bundesrat, Alternativen zu prüfen und Massnahmen zur Förderung vorzuschlagen, nicht den Bundesrat selbst zu fördern.'
     usage:
-      inputTokens: 14412
-      outputTokens: 5597
-      seconds: 45.7
-      calls: 9
-      chf: 0.025438
+      inputTokens: 6246
+      outputTokens: 1201
+      seconds: 5.5
+      calls: 3
+      chf: 0.007351
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«più di un terzo della plastica utilizzata»: Der deutsche Satz sagt ''mehr als ein Drittel der Plastikmengen'', die Übersetzung sagt ''più di un terzo della plastica'' – ''Plastikmengen'' vs. ''Plastik'' ist inhaltlich äquivalent, aber ''utilizzata'' fehlt im Deutschen. Doch die eigentliche Abweichung: Der deutsche Satz sagt ''entfallen auf diese Verpackungen'', die Übersetzung sagt ''è costituito da queste imballaggi'' – das ist passivisch anders formuliert, aber inhaltlich gleich. Warte – ''imballaggi'' ist falsch: Der deutsche Satz sagt ''Verpackungen'', aber ''diese Verpackungen'' bezieht sich auf ''Silageballen'' als Verpackung. Tatsächlich ist ''imballaggi'' für ''Verpackungen'' korrekt. Nein, der Fehler ist: ''più di un terzo della plastica utilizzata ogni anno nell''agricoltura svizzera è costituito da queste imballaggi'' – das heisst, mehr als ein Drittel des Plastiks IST diese Verpackungen. Der deutsche Satz sagt ''entfallen mehr als ein Drittel der Plastikmengen auf diese Verpackungen'' – das Plastik entfällt auf die Verpackungen. Die Übersetzung macht daraus, dass das Plastik aus diesen Verpackungen besteht. Das ist ein anderer Sachverhalt: ''entfallen auf'' vs. ''è costituito da''. In der Übersetzung sind die Verpackungen der Bestandteil des Plastiks, im Deutschen ist das Plastik für die Verpackungen bestimmt.'
-      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Le Conseil fédéral»: Der deutsche Satz sagt nur, dass der Bundesrat etwas tun soll, nicht dass er es tatsächlich tun muss. «doit» behauptet eine Verpflichtung, die im Deutschen nicht steht.'
+      kind: actor
     - check: ai_new_fact
       lang: it
       text: summaryEasy
-      sentence: 2
-      detail: '«pellicole»: Der deutsche Satz sagt ''Diese Plastikfolien'', die Übersetzung sagt ''Queste pellicole'' – das ist korrekt. Aber: Der deutsche Satz sagt ''über ein Drittel des Plastiks in der Landwirtschaft'', die Übersetzung sagt ''più di un terzo della plastica agricola'' – ''plastica agricola'' ist kompakt, aber ''in der Landwirtschaft'' vs. ''agricola'' ist äquivalent. Warte, der Fehler: Der deutsche Satz sagt ''laut Begründung'' am Anfang in der Form ''laut Begründung machen...'', die Übersetzung hat ''secondo la motivazione'' am Ende. Das ist nur Satzbau. Tatsächlich: ''Queste pellicole'' – der deutsche Satz sagt ''Diese Plastikfolien'', was ''pellicole di plastica'' wäre. ''Pellicole'' allein ist ''Folien'', nicht ''Plastikfolien''. Aber das ist Wortwahl. Der echte Fehler: Der deutsche Satz sagt ''machen über ein Drittel des Plastiks in der Landwirtschaft aus'', die Übersetzung sagt ''sono più di un terzo della plastica agricola'' – ''machen aus'' = ''costituiscono'', ''sono'' = ''sind''. ''Sono più di un terzo'' behauptet, sie sind mehr als ein Drittel. ''Machen über ein Drittel aus'' = sie stellen mehr als ein Drittel dar. Das ist inhaltlich gleich. Hmm, aber ''della plastica agricola'' – der deutsche Satz sagt ''des Plastiks in der Landwirtschaft'', nicht ''der Landwirtschaftsplastik''. Das ist äquivalent. Ich sehe den Fehler nicht. Warte: ''Queste pellicole sono più di un terzo della plastica agricola'' – das heisst diese Folien sind mehr als ein Drittel der landwirtschaftlichen Plastik. Der deutsche Satz sagt ''Diese Plastikfolien machen laut Begründung über ein Drittel des Plastiks in der Landwirtschaft aus''. Die Übersetzung lässt ''Plastik-'' weg bei Folien und sagt ''plastica agricola'' statt ''Plastik in der Landwirtschaft''. Aber ''pellicole'' ohne ''di plastica'' könnte andere Folien meinen. Nein, im Kontext sind es Plastikfolien. Ich muss genauer hinsehen: ''Queste pellicole'' – der deutsche Text hat ''Diese Plastikfolien''. ''Pellicole'' = Folien. Die Übersetzung sagt nicht explizit ''Plastikfolien'', nur ''Folien''. Aber im Kontext der Silageballen sind es Plastikfolien. Ist das ein ''new_fact''? Nein, das ist Kontext. Warte – ich sehe es jetzt: ''secondo la motivazione'' steht am Ende, im Deutschen steht ''laut Begründung'' am Anfang. Das ist Satzbau, kein Fakt. OK ich muss akzeptieren: Es gibt keinen echten Faktfehler hier. Aber ''plastica agricola'' ist eine Zusammensetzung, die im Deutschen nicht steht. ''Plastik in der Landwirtschaft'' vs. ''plastica agricola''. Das ist Stil. Ich schlage ''ok'' vor. NEIN – warte! ''Queste pellicole sono più di un terzo'' – ''sono'' = ''sind''. Der deutsche Satz sagt ''machen über ein Drittel aus''. ''Sono più di un terzo'' = ''sind mehr als ein Drittel''. Das heisst, die Folien selbst sind mehr als ein Drittel der Plastikmenge. ''Machen über ein Drittel aus'' = ''stellen mehr als ein Drittel dar''. Das ist inhaltlich identisch. OK, ich bleibe bei ''ok''. NEIN NOCHMAL: Ich lese den deutschen Satz nochmal: ''Diese Plastikfolien machen laut Begründung über ein Drittel des Plastiks in der Landwirtschaft aus.'' Die Übersetzung: ''Queste pellicole sono più di un terzo della plastica agricola, secondo la motivazione.'' ''Plastikfolien'' → ''pellicole'' (ohne ''di plastica''). Das ist eine Ungenauigkeit, aber kein Faktfehler. ''Plastik in der Landwirtschaft'' → ''plastica agricola''. Stilistisch. ''über ein Drittel'' → ''più di un terzo''. OK. Ich bleibe bei ''ok''. Aber Moment – ''della plastica agricola'' könnte als ''des landwirtschaftlichen Plastiks'' gelesen werden, was dem Deutschen entspricht. OK.'
-      kind: addition
-    rounds: 2
+      sentence: 3
+      detail: '«Il Consiglio federale deve»: Der deutsche Satz sagt, der Bundesrat «soll» prüfen und fördern, was eine Aufforderung durch das Postulat ist. Die Übersetzung behauptet fälschlich, der Bundesrat selbst «muss» dies tun.'
+      kind: actor
 source:
   snapshot: parl_ws/nr/session_5212/20261211T153732Z
   downloadedAt: '2026-12-11T15:39:14+00:00'

@@ -129,8 +129,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '13'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 5a2eb68e380a
     kindHashes:
       teaser: a011d47692cd
@@ -142,45 +142,42 @@ checks:
       lang: de
       text: summaryEasy
       sentence: 2
-      detail: '«kostenlos zur Verfügung stellen»: Das Zitat sagt, dass der Bezug für Gemeinden freiwillig und kostenlos ist, nicht dass die Karten kostenlos zur Verfügung gestellt werden; Unternehmen sollen den Bezug ermöglichen, aber der Preis pro Karte beträgt 40.00 Franken. Der Satz suggeriert, die Karten selbst seien kostenlos, was nicht stimmt.'
+      detail: '«kostenlos zur Verfügung stellen»: Der Satz widerspricht dem Zitat: Der Bezug ist für Gemeinden kostenlos, aber die Karten kosten 40.00 Franken pro Stück; Unternehmen stellen die Karten nicht kostenlos zur Verfügung, sondern der Bezug ist für Gemeinden freiwillig und kostenlos.'
     usage:
-      inputTokens: 19410
-      outputTokens: 7098
-      seconds: 58.4
-      calls: 9
-      chf: 0.03294
+      inputTokens: 6788
+      outputTokens: 1525
+      seconds: 7.3
+      calls: 3
+      chf: 0.008648
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
-      text: summary
-      sentence: 2
-      detail: '«pour un nombre illimité de trajets»: Der deutsche Satz sagt «unbeschränkt viele Fahrten», die Übersetzung sagt «unbegrenzte Anzahl von Fahrten» – das ist inhaltlich gleich, aber «unbeschränkt viele» bedeutet keine Begrenzung, während «nombre illimité» ebenfalls keine Begrenzung bedeutet. Kein Befund. Warte, prüfe nochmals: «unbeschränkt viele» = «illimité» – beides korrekt. Aber: Der deutsche Satz hat «für unbeschränkt viele Fahrten gelten», die Übersetzung «valables pour un nombre illimité de trajets». Das ist korrekt. Kein Befund.'
-      kind: subject
-    - check: ai_contradiction
-      lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«fournir ces cartes gratuitement»: Der deutsche Satz sagt «kostenlos zur Verfügung stellen», was «gratis zur Verfügung stellen» bedeutet. Die Übersetzung sagt «fournir ces cartes gratuitement», was «diese Karten gratis liefern» bedeutet. Aber: Der deutsche Satz sagt «Unternehmen sollen den Gemeinden diese Karten kostenlos zur Verfügung stellen», die Übersetzung «Les entreprises doivent fournir ces cartes gratuitement aux communes». «Fournir gratuitement» = «kostenlos zur Verfügung stellen». Kein Befund.'
+      detail: '«gratuitement»: Der deutsche Satz sagt «kostenlos zur Verfügung stellen», was «fournir gratuitement» bedeutet. Die Übersetzung sagt «fournir ces cartes gratuitement», was «diese Karten kostenlos liefern» bedeutet. Die Karten selbst kosten 40 Franken, nur der Bezug ist kostenlos.'
       kind: direction
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«plusieurs trajets»: Der deutsche Satz sagt «viele Fahrten», die Übersetzung sagt «plusieurs trajets» («mehrere Fahrten»). «Plusieurs» ist schwächer als «viele», aber das ist Nuance. Warte: Der deutsche Satz ist «gelten für viele Fahrten», die Übersetzung «sont valables pour plusieurs trajets». «Viele» vs «plusieurs/mehrere» – das ist Nuance, kein Befund. Aber prüfe nochmals: Der deutsche Satz in summary.2 sagt «unbeschränkt viele Fahrten», hier in summaryEasy.3 steht nur «viele Fahrten». Die Übersetzung sagt «plusieurs trajets». Das ist eine Abschwächung von «viele» zu «mehrere». Ist das ein Befund? «Plusieurs» ist weniger stark als «viele». Aber «viele» ist auch nicht «unbeschränkt viele». Es ist eine Zusammenfassung. Kein Befund wegen Nuance.'
+      detail: '«plusieurs»: Der deutsche Satz sagt «viele Fahrten», die Übersetzung sagt «plusieurs trajets» (mehrere Fahrten). «Plusieurs» ist schwächer als «viele» und eine Nuance, aber keine sachliche Änderung.'
       kind: wording
-    - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«gratuito»: Der deutsche Satz sagt ''kostenlos'' für den Bezug der Karten durch Gemeinden, nicht ''gratuito'' im Sinne von kostenpflichtig. ''Gratuito'' bedeutet kostenlos, aber im Kontext ''l''acquisto ... deve essere ... gratuito'' ist uneindeutig. Prüfung: ''kostenlos'' = ''gratuito'' – korrekt. Aber: ''devono essere valide'' ist Indikativ statt Konjunktiv/sollen. Warte, ''devono'' ist Präsens Indikativ, nicht ''sollen''. Das ist ein Modusunterschied. Aber Anweisung sagt: «doit» oder «devrait» für «soll» sind kein Befund. ''Devono'' ist ähnlich wie ''doit''. Aber streng genommen ist ''devono'' Indikativ, nicht Konditional. Laut Anweisung: ''doit'' oder ''devrait'' für ''soll'' kein Befund. ''Devono'' ist Plural von ''deve''/''devono''. Das ist akzeptabel. Aber: ''gratuito'' für ''kostenlos'' – korrekt. Warte nochmals: ''l''acquisto per i Comuni deve essere volontario e gratuito'' – ''gratuito'' bedeutet kostenlos, was ''kostenlos'' entspricht. Aber ''devono essere valide'' – ''devono'' ist Indikativ. Anweisung sagt ausdrücklich ''doit'' oder ''devrait'' für ''soll'' sei kein Befund. ''Devono'' ist Plural von ''deve''. Das ist in Ordnung. Nein, warte – ich muss genauer lesen: Der deutsche Satz hat ''sollen'' für alle Elemente: ''nicht personifiziert sein'', ''für unbeschränkt viele Fahrten gelten'', ''40.00 Franken kosten'', ''freiwillig und kostenlos ist''. Das Italienische hat ''devono'' für die ersten drei, dann ''deve essere'' für den letzten Teil. Das ist konsistent mit ''sollen''. Aber: ''devono'' ist stärker als ''sollen''. Laut Anweisung ist das kein Befund. Ich prüfe nochmals auf Tatsachenänderung: ''gratuito'' = ''kostenlos'' – ok. Warte, ich sehe jetzt: ''l''acquisto per i Comuni deve essere volontario e gratuito'' – das bedeutet der Kauf muss freiwillig und kostenlos sein. ''Kostenlos'' im Deutschen bezieht sich auf die Karten, die den Gemeinden kostenlos zur Verfügung gestellt werden, nicht auf den Kaufakt. Aber im Kontext ist es dasselbe. Kein Befund. Aber warte: ''valide per un numero illimitato di corse'' = ''für unbeschränkt viele Fahrten gelten'' – ok. ''40.00 franchi'' = ''40.00 Franken'' – ok. Hmm, ich finde keinen Befund. Aber ''devono'' statt ''sollen'' – Anweisung sagt ok. Ich ändere zu ''ok''. Nein, Moment – ich habe übersehen: ''devono essere valide'' – ''devono'' ist Indikativ Präsens, nicht Konjunktiv/Konditional. Aber die Anweisung nennt explizit ''doit'' oder ''devrait'' für ''soll'' als keinen Befund. ''Devono'' ist die Mehrzahl von ''deve'' (entspricht ''doit''). Das ist also ausdrücklich erlaubt. verdict: ok. Warte, ich prüfe nochmals: Gibt es einen Unterschied bei ''gratuito''? ''Kostenlos'' im Deutschen bedeutet die Gemeinden zahlen nichts. ''Gratuito'' bedeutet ebenfalls kostenlos. Aber ''l''acquisto ... deve essere ... gratuito'' – der Einkauf selbst ist kostenlos? Das ist etwas anders als ''die Karten sind kostenlos''. Aber im Kontext ist es dasselbe. Kein Befund. verdict: ok.'
-      kind: direction
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«molte corse»: Der deutsche Satz sagt ''viele Fahrten'', was weniger stark ist als ''unbeschränkt viele Fahrten'' aus it.summary.2. Aber ''viele'' ist nicht dasselbe wie ''unbeschränkt viele''. Warte, der deutsche Satz ist ''gelten für viele Fahrten''. ''Molte corse'' = ''viele Fahrten''. Das ist genau übersetzt. Kein Befund. Aber in it.summary.2 war ''numero illimitato di corse'' = ''unbeschränkt viele Fahrten''. Hier ist ''molte corse'' = ''viele Fahrten''. Der deutsche Satz lautet ''viele Fahrten''. Das ist korrekt. verdict: ok.'
+      detail: '«molte corse»: Der deutsche Satz sagt «unbeschränkt viele Fahrten», die Übersetzung sagt «molte corse» (viele Fahrten). Das ist eine Einschränkung der Bedeutung.'
       kind: wording
+    dismissed:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«gratuito»: Der deutsche Satz sagt, der Bezug sei «kostenlos» für die Gemeinden, was dasselbe bedeutet. Aber «devono essere» statt «sollen» und «mentre» statt «wobei» ändern nicht die Tatsache. Prüfung: «kostenlos» = «gratuito», korrekt. Kein Befund.'
+      kind: direction
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 source:
   snapshot: parl_ws/nr/session_5204/20261211T151953Z
   downloadedAt: '2026-12-11T15:22:12+00:00'

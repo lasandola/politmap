@@ -117,7 +117,7 @@ facts:
   statement: Das Asylgesetz soll die vorübergehende Festhaltung einer Person für maximal zwei Stunden zur Abwehr einer unmittelbaren Gefahr regeln.
   quote: Schliesslich soll die Möglichkeit der vorübergehenden Festhaltung einer Person während maximal zwei Stunden zur Abwehr einer ernsten und unmittelbaren Gefahr im AsylG geregelt werden.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -171,73 +171,47 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: bfdf6ab7c7c9
     kindHashes:
       teaser: a63fb7eb4fb5
       summary: c0a035e3b651
       summaryEasy: dfe3a37542eb
     sentences: 30
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«zentralen Aufgaben»: Die Zitate sprechen von ''wichtigsten Aufgaben'', nicht von ''zentralen Aufgaben''.'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 2
-      detail: '«neu festlegen»: Die Zitate sprechen von ''geregelt werden'', nicht von ''neu festlegen''. Die Aufgaben werden neu geregelt, nicht neu festgelegt.'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 5
-      detail: '«darf»: Das Zitat sagt, dass die Möglichkeit ''geregelt werden'' soll, nicht dass eine Person ''darf'' festgehalten werden. Es geht um die Schaffung einer Rechtsgrundlage, nicht um eine bestehende Erlaubnis.'
+    findings: []
     usage:
-      inputTokens: 14883
-      outputTokens: 7945
-      seconds: 84.8
-      calls: 8
-      chf: 0.032765
-      structuredOutput: none
+      inputTokens: 7237
+      outputTokens: 1549
+      seconds: 7.6
+      calls: 3
+      chf: 0.008989
+      structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
-      text: summary
-      sentence: 2
-      detail: '«missions principales»: Der deutsche Satz sagt ''zentrale Aufgaben'', nicht ''Hauptaufgaben'' oder ''missions principales''; zudem fehlt im Deutschen ''neu'' die explizite Einschränkung auf Hauptaufgaben'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«La loi doit fixer les tâches»: Der deutsche Satz sagt «neu festlegen», die Übersetzung lässt «neu» weg und behauptet damit nicht, dass es eine Neuregelung ist'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«la police ou à des prestataires»: Der deutsche Satz sagt ''an die Polizei oder Dienstleister'', aber die Übersetzung fügt explizit ''la police'' hinzu, was im deutschen Satz nicht steht – der deutsche Satz sagt nur ''Polizei oder Dienstleister'', was dasselbe ist; jedoch fehlt im Deutschen die explizite Nennung von ''police'' als eigene Kategorie, der deutsche Satz verwendet ''Polizei'' als möglichen Empfänger'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 2
-      detail: '«La legge»: Der deutsche Satz sagt «Das Gesetz», nicht spezifisch «Das Asylgesetz» wie in den anderen Sätzen; hier fehlt die Spezifizierung, aber «La legge» ist allgemeiner als das implizierte Asylgesetz'
+      detail: '«La loi»: Der deutsche Satz sagt «Das Gesetz», nicht spezifisch «Das Asylgesetz». Die Übersetzung nennt den falschen Gesetzesnamen.'
       kind: subject
     - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«peut utiliser»: Der deutsche Satz sagt «darf», was eine Erlaubnis/Ermächtigung bedeutet. Die Übersetzung sagt «peut», was «kann» bedeutet und schwächer ist als «darf».'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Une personne peut être retenue»: Der deutsche Satz sagt «darf ... festgehalten werden», was eine Erlaubnis/Ermächtigung ausdrückt. Die Übersetzung sagt «peut être retenue», was «kann festgehalten werden» bedeutet und schwächer ist als «darf».'
+      kind: addition
+    - check: ai_new_fact
       lang: it
       text: summaryEasy
-      sentence: 4
-      detail: '«fornitori di prestazioni»: Der deutsche Satz sagt «Dienstleister», was «fornitori di servizi» wäre; «fornitori di prestazioni» ist eine unübliche Formulierung, aber die Bedeutung ist ähnlich. Kein Befund wegen Bedeutungsgleichheit.'
-      kind: addition
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
+      sentence: 2
+      detail: '«La legge»: Der deutsche Satz sagt «Das Gesetz», aber das Asylgesetz ist gemeint. «La legge» ohne Spezifizierung ist zu allgemein.'
+      kind: subject
 source:
   snapshot: parl_ws/nr/session_5207/20261211T152759Z
   downloadedAt: '2026-12-11T15:29:11+00:00'

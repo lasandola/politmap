@@ -107,7 +107,7 @@ facts:
   statement: Die Urheberschaft argumentiert, dass die obligatorische Krankenversicherung wie die Miete einen grundlegenden Teil des Haushaltsbudgets ausmacht.
   quote: Warum werden die Ausgaben für eine obligatorische Krankenversicherung, die – wie die Miete, die in der Berechnung des LIK berücksichtigt wird – einen grundlegenden Teil des Haushaltsbudgets ausmachen, nicht auch in die Berechnung der Teuerung miteinbezogen?
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -125,41 +125,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: e2b1d40ab3df
     kindHashes:
       teaser: 97c24da24ae2
       summary: 024c909cb659
       summaryEasy: a02d43a06c43
     sentences: 30
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«höhere Prämien»: Die Begründung spricht von ''steigende Prämien'', nicht ''höhere Prämien'' – ''steigend'' beschreibt einen Trend, ''höher'' einen Vergleich.'
+    findings: []
     usage:
-      inputTokens: 11071
-      outputTokens: 2431
-      seconds: 32.5
-      calls: 6
-      chf: 0.013936
+      inputTokens: 6979
+      outputTokens: 1470
+      seconds: 6.4
+      calls: 3
+      chf: 0.008597
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: fr
-      text: summary
-      sentence: 3
-      detail: '«sont actuellement pris en compte»: Der deutsche Satz sagt ''würden...berücksichtigt'' (Konjunktiv/hypothetisch), die Übersetzung sagt ''sont...pris en compte'' (Indikativ/Tatsache).'
+      text: summaryEasy
+      sentence: 4
+      detail: '«l''assurance»: Der deutsche Satz sagt «die Versicherung», die Übersetzung sagt «l''assurance» (die Versicherung allgemein), während der deutsche Satz «die obligatorische Krankenversicherung» meint. Im Kontext ist dies aber klar. Kein Befund: Die Übersetzung ist im Kontext korrekt und entspricht dem Sinn.'
       kind: subject
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«l''assicurazione»: Der deutsche Satz sagt ''die Versicherung'', meint aber spezifisch die obligatorische Krankenversicherung; die Übersetzung verkürzt zu ''l''assicurazione'', was eine allgemeinere Bedeutung hat, aber der entscheidende Punkt ist: Der deutsche Satz hat ''Laut Begründung'', die Übersetzung hat ''Secondo la motivazione'' – das ist korrekt. Warte, nochmals prüfen: Der deutsche Satz sagt ''die Versicherung'', nicht ''die obligatorische Krankenversicherung''. Die Übersetzung sagt ''l''assicurazione''. Das ist korrekt. Aber: Der deutsche Originalsatz in summary.4 sagt ''die obligatorische Krankenversicherung'', hier in summaryEasy.4 steht nur ''die Versicherung''. Das ist eine bewusste Vereinfachung im deutschen Easy-Text. Die Übersetzung folgt dem deutschen Easy-Text. Alles ok.'
-      kind: addition
-    rounds: 2
+      detail: '«l''assicurazione»: Der deutsche Satz sagt ''die Versicherung'', meint aber die obligatorische Krankenversicherung. Das fehlt im Italienischen, was zu einem anderen Bezug führt.'
+      kind: omission
 source:
   snapshot: parl_ws/nr/session_5207/20261211T152759Z
   downloadedAt: '2026-12-11T15:29:06+00:00'

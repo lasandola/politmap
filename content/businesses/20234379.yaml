@@ -105,7 +105,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -133,51 +133,34 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 425522edca84
     kindHashes:
       teaser: 7c16b5a93620
       summary: 3b875ab6afd4
       summaryEasy: 59e459160119
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«laut Vorschlag»: Das Zitat stammt aus der Begründung zur Befreiung vom Kanalisationsanschluss, nicht aus einem ''Vorschlag'' der Motion selbst. Die Motion enthält keinen Vorschlag mit dieser Definition.'
+    findings: []
     usage:
-      inputTokens: 16798
-      outputTokens: 4320
-      seconds: 28.6
-      calls: 9
-      chf: 0.023039
+      inputTokens: 6606
+      outputTokens: 1011
+      seconds: 4.5
+      calls: 3
+      chf: 0.006997
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«un cheptel d''animaux de rente»: Der deutsche Satz verlangt «erheblicher Nutztierbestand», die Übersetzung lässt «erheblich» weg.'
+      kind: subject
+    - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«Les eaux usées domestiques doivent être utilisées avec les engrais de ferme»: Der deutsche Satz sagt, das Abwasser soll mit Hofdünger in der Landwirtschaft genutzt werden; die Übersetzung lässt den Bezug zur Landwirtschaft weg und behauptet nicht explizit etwas Neues, aber prüft genauer: Der deutsche Satz sagt ''in der Landwirtschaft'', die französische Übersetzung fehlt ''à des fins agricoles/dans l''agriculture''. Doch die Frage ist, ob die Übersetzung eine Tatsache behauptet, die nicht im deutschen Satz steht. Die Übersetzung sagt nichts hinzuzufügend Neues, sondern lässt etwas weg. Aber ''doivent'' statt ''soll'' ist Modus, kein Befund. Kein Befund für fehlende Landwirtschaft? Warte, der deutsche Satz ist ''Häusliches Abwasser soll mit Hofdünger in der Landwirtschaft genutzt werden.'' Die französische Übersetzung ist ''Les eaux usées domestiques doivent être utilisées avec les engrais de ferme.'' Es fehlt ''in der Landwirtschaft''. Das ist eine omission, aber die Übersetzung wird dadurch nicht falsch, nur unvollständig. Laut Anweisung: ''Fehlt eine Zuschreibung («laut Bundesrat», «gemäss Begründung»), ist die Art "actor"; fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie "subject".'' Hier fehlt der Ort/Rahmen ''in der Landwirtschaft''. Das ist keine Zuschreibung und keine Einschränkung. Es ist eine Angabe, die fehlt. Aber wird die Übersetzung dadurch falsch? ''engrais de ferme'' impliziert bereits landwirtschaftliche Nutzung. Ich würde sagen: keine Tatsachenänderung, nur unvollständig. Aber die Anweisung sagt bei omission: ''eine Angabe des deutschen Satzes fehlt, ohne dass die Übersetzung dadurch falsch wird.'' Das wäre ''omission''. Aber ist das hier der Fall? Die Übersetzung sagt nichts Falsches, nur etwas weniger. ''ok'' scheint angemessen, da keine Tatsache geändert oder hinzugefügt wird.'
-      kind: addition
-    - check: ai_contradiction
-      lang: it
-      text: teaser
-      sentence: 1
-      detail: '«aziende con un notevole effettivo di animali da reddito»: Der deutsche Satz sagt ''in Betrieben mit erheblichem Nutztierbestand'', nicht dass die Motion dies fordert – die Übersetzung suggeriert fälschlich, die Forderung gelte nur für solche Betriebe. Zudem fehlt ''darf'' die Erlaubnis-Konnotation.'
-      kind: addition
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 2
-      detail: '«con i concimi aziendali»: Der deutsche Satz sagt ''soll mit Hofdünger in der Landwirtschaft genutzt werden'', die Übersetzung lässt ''in der Landwirtschaft'' weg und formuliert als Feststellung statt als Soll-Vorschrift.'
-      kind: addition
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«almeno otto unità di bestiame grosso-fertilizzante»: Der deutsche Satz sagt ''mindestens acht Düngergrossvieheinheiten'', die Übersetzung sagt ''almeno otto unità'' – ''almeno'' ist korrekt, aber ''bestiame grosso-fertilizzante'' ist eine falsche Wiedergabe von ''Düngergrossvieheinheiten'' (es fehlt die Einheits-Bezugnahme).'
+      detail: '«Les eaux usées domestiques doivent être utilisées»: Der deutsche Satz beschränkt die Nutzung auf Betriebe mit erheblichem Nutztierbestand, die Übersetzung lässt diese Einschränkung weg.'
       kind: subject
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z

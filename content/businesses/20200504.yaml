@@ -112,7 +112,7 @@ facts:
   statement: Ein spezifischer Tatbestand könnte laut Begründung dazu beitragen, Personen, die im Ausland Folter begangen haben, in der Schweiz effektiver zu belangen.
   quote: Personen, die sich im Ausland der Folter schuldig gemacht haben, könnten zudem mit einem spezifischen Foltertatbestand in der Schweiz effektiver belangt werden, dies auch auf Basis der Antifolterkonvention.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -187,33 +187,45 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: dc208f6c9c36
     kindHashes:
       teaser: 27ee3356f86b
       summary: 9890261281d0
       summaryEasy: b9d6fd0680af
     sentences: 30
-    findings:
+    findings: []
+    usage:
+      inputTokens: 8722
+      outputTokens: 1983
+      seconds: 11.4
+      calls: 4
+      chf: 0.011182
+      structuredOutput: json_schema
+    notes:
     - check: ai_contradiction
-      lang: de
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«quelques dispositions»: Der deutsche Satz spricht von ''vereinzelte Bestimmungen'', was auf einzelne, verstreute Vorschriften hinweist. ''Quelques dispositions'' bedeutet ''einige Bestimmungen'', was eine grössere Menge suggeriert. Zudem sagt der deutsche Satz ''nicht alle'' übereinstimmen, die Übersetzung sagt ''ne concordent pas toutes'' – das ist inhaltlich gleich.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«verboten»: Das Zitat sagt ''explizit verboten'', der Satz lässt ''explizit'' weg und behauptet damit pauschal, Folter sei nur in diesen Kontexten verboten, was eine Verschärfung des Zitats ist.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«Lücken»: Das Zitat spricht von nicht konsequenter und nicht effektiver genug Ahndung sowie mangelnder Übereinstimmung mit der UN-Konvention, nicht von ''Lücken'' im Recht.'
-    usage:
-      inputTokens: 11228
-      outputTokens: 2075
-      seconds: 22.8
-      calls: 6
-      chf: 0.012962
-      structuredOutput: json_schema
-    rounds: 2
+      detail: '«est interdite seulement»: Der deutsche Satz sagt, Folter sei nur bei Kriegsverbrechen und Verbrechen gegen die Menschlichkeit verboten. Die Übersetzung sagt, Folter sei nur für diese Fälle verboten, was impliziert, sie sei sonst erlaubt. Der deutsche Satz sagt nicht, dass Folter sonst nicht verboten ist, sondern nur, wo sie verboten ist.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«affinché la pena corrisponda alla gravità di tali crimini»: Der deutsche Satz sagt, das Strafmass solle der Schwere entsprechen (Zweck der Empfehlung). Die Übersetzung behauptet, dies sei bereits erreicht («affinché... corrisponda» als erfüllter Zweck), während das Deutsche ein Ziel ausdrückt, das noch erreicht werden soll.'
+      kind: proposal
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:42:59+00:00'

@@ -105,7 +105,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: glossary_form
     level: warn
@@ -143,35 +143,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 7a7a923959e0
     kindHashes:
       teaser: b89f2297065f
       summary: a91c8efda97f
       summaryEasy: 54e581dd3b10
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 2
-      detail: '«Laut Begründung»: Das Zitat stammt nicht aus der Begründung, sondern aus dem submittedText (Motionstext). Die Begründung (statementOfReasons) sagt etwas anderes: Die LSVA ist das zentrale Instrument zur Verlagerung. Die Zuschreibung «Laut Begründung» ist falsch.'
+    findings: []
     usage:
-      inputTokens: 10211
-      outputTokens: 2986
-      seconds: 34.6
-      calls: 6
-      chf: 0.015085
+      inputTokens: 6598
+      outputTokens: 1144
+      seconds: 6.4
+      calls: 3
+      chf: 0.007391
       structuredOutput: json_schema
     notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«doit déplacer»: Der deutsche Satz sagt ''soll ... verlagern'', was einen Zweck/Ziel angibt. Die Übersetzung mit ''doit déplacer'' suggeriert einen zwingenden Mechanismus, der nicht im deutschen Satz steht.'
+      kind: addition
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 2
-      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung sagt «Secondo la motivazione». «Motivazione» ist die amtliche Bezeichnung für die Begründung eines Vorstosses im Italienischen, aber der deutsche Satz hat «Begründung» und nicht «Motivazione» als Quelle. Die Übersetzung verwendet die amtliche Bezeichnung, was erlaubt ist. Doch der deutsche Satz sagt «Laut Begründung» als Quellenangabe, während die Übersetzung «Secondo la motivazione» sagt – das ist die korrekte Entsprechung. Warte, ich prüfe nochmals: Der deutsche Satz hat «Laut Begründung», die Übersetzung «Secondo la motivazione». Die Begriffsliste sagt: «Im Italienischen heisst die Begründung eines Vorstosses amtlich «motivazione»». Das ist also korrekt. Allerdings: Der deutsche Satz sagt «Laut Begründung», nicht «Laut Motivazione». Aber die Anweisung sagt, amtliche Bezeichnungen aus der Begriffsliste sind kein Befund. Prüfe ich nochmals genauer: Der deutsche Satz ist «Laut Begründung soll die LSVA den Güterverkehr auf die Schiene verlagern.» Die Übersetzung ist «Secondo la motivazione, la TTPCP deve spostare il traffico merci sulla rotaia.» Hier ist «deve» für «soll» – das ist erlaubt laut Anweisung («doit» oder «devrait» für «soll»). «motivazione» für «Begründung» ist amtlich. Aber: Der deutsche Satz sagt «Laut Begründung», was eine Quellenangabe ist. Die Übersetzung sagt «Secondo la motivazione». Das ist korrekt. Doch wartet – der deutsche Satz hat «Begründung» als allgemeinen Begriff, nicht als spezifische Quelle. Die Übersetzung macht daraus «la motivazione», was die spezifische amtliche Bezeichnung ist. Laut Anweisung sind amtliche Bezeichnungen kein Befund. Also ok. Aber ich muss prüfen, ob «deve» für «soll» hier passt. «soll» im Sinne von «soll verlagern» ist ein Sollen, eine Aufgabe. «deve» ist «muss», was stärker ist. Aber die Anweisung sagt ausdrücklich: «anderer Modus («doit» oder «devrait» für «soll»)» sind kein Befund. Also ok. Nein, Moment – ich muss nochmals genauer lesen. Die Anweisung sagt «deve» ist wie «doit», also erlaubt. Aber «deve» bedeutet «muss», nicht «soll». Die Anweisung nennt explizit «doit» oder «devrait» für «soll». «deve» ist das italienische «doit». Also erlaubt. Aber prüfe ich den Inhalt: Der deutsche Satz sagt «die LSVA soll den Güterverkehr auf die Schiene verlagern». Die Übersetzung sagt «la TTPCP deve spostare il traffico merci sulla rotaia». Das ist inhaltlich gleich. Also ok.'
+      detail: '«la motivazione»: Der deutsche Satz sagt «laut Begründung», nicht «laut Motivierung». Die Begründung ist ein spezifischer amtlicher Teil der Motion, während «motivazione» den allgemeinen Begründungsteil meint.'
       kind: actor
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5212/20261211T153732Z
   downloadedAt: '2026-12-11T15:39:52+00:00'

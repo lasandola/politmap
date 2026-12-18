@@ -111,7 +111,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -175,64 +175,22 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 61a373330a93
     kindHashes:
       teaser: c28c86ce00dd
       summary: cbf344dd3a1d
       summaryEasy: e9529664b4bb
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«weniger Ressourcen für schriftliche Urteile»: Die Zitate sagen, dass Ressourcen gebunden werden (durch das Schreiben langer Urteile), nicht dass weniger Ressourcen für schriftliche Urteile gebunden würden. Die mündliche Eröffnung würde Ressourcen freisetzen, aber der Satz formuliert es umgekehrt.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«Zeit sparen»: Die Zitate sprechen von gebundenen Ressourcen und mehr als 10 Seiten pro Urteil, nicht explizit von Zeitersparnis.'
+    findings: []
     usage:
-      inputTokens: 16237
-      outputTokens: 4201
-      seconds: 22.1
-      calls: 10
-      chf: 0.022345
+      inputTokens: 6526
+      outputTokens: 1143
+      seconds: 4.6
+      calls: 3
+      chf: 0.007345
       structuredOutput: json_schema
-    notes:
-    - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«dans les centres fédéraux d''asile»: Der deutsche Satz sagt ''in Bundesasylzentren'', nicht ''dans les centres fédéraux d''asile''. Die französische Übersetzung fügt ''fédéraux'' hinzu, was im Deutschen nicht steht.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«nei centri federali d''asilo»: Der deutsche Satz sagt ''in Bundesasylzentren'', nicht ''nei centri federali d''asilo'' (Bundesasylzentren). Warte – das ist eigentlich dieselbe Bedeutung. Nein, ''Bundesasylzentren'' ist die amtliche Bezeichnung, aber die Bedeutung ist identisch. Doch der deutsche Satz sagt ''Bundesasylzentren'', der italienische sagt ''centri federali d''asilo'' – das ist keine Tatsachenänderung, sondern Wortwahl. Aber Moment: ''Bundesasylzentren'' vs ''centri federali d''asilo'' – ''federali'' für ''Bundes-'', ''d''asilo'' für ''Asyl-'', ''centri'' für ''Zentren''. Das ist korrekt. Aber der deutsche Satz hat ''Bundesasylzentren'' als festen Begriff. Die Übersetzung ist inhaltlich identisch. Verdict: ok. Warte, ich prüfe nochmals: ''nei centri federali d''asilo'' = ''in den Bundesasylzentren''. Ja, korrekt.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«farebbe risparmiare tempo»: Der deutsche Satz sagt ''soll das Zeit sparen'', nicht ''würde Zeit sparen''. ''Soll'' ist eine Forderung/Aussicht, ''farebbe'' ist Konditional. Aber laut Anweisung: Zeitform oder Modus («doit» oder «devrait» für «soll») sind kein Befund. Also ok.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 5
-      detail: '«migliori»: Der deutsche Satz sagt ''besser'', der italienische sagt ''migliori'' (bessere). Aber ''besser'' im Deutschen bezieht sich auf ''sicherer und besser'' – ''migliori'' ist die Übersetzung von ''besser''. Das ist Wortwahl, kein Befund. Warte: Der deutsche Satz sagt ''sicherer und besser'', der italienische ''più sicure e migliori''. ''Più sicure'' = ''sicherer'', ''migliori'' = ''besser''. Das ist korrekt. Aber: Der deutsche Satz hat ''sicherer'' (Komparativ), der italienische ''più sicure'' (Komparativ). Das ist korrekt.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 5
-      detail: '«migliori»: Der deutsche Satz sagt ''besser'' als Prädikativ (''schriftliche Urteile seien sicherer und besser''), der italienische Satz sagt ''più sicure e migliori'' – beides Komparative. Aber ''besser'' ist ein Komparativ, ''migliori'' ist ebenfalls ein Komparativ (Plural Feminin zu ''buono''). Das ist korrekt. Doch: Der deutsche Satz sagt ''sicherer und besser'' ohne Bezug zu etwas anderem explizit, es ist implizit der Vergleich zur mündlichen Form. Der italienische Satz sagt das Gleiche. Verdict: ok. Warte, ich muss nochmals prüfen: ''Er sagt, schriftliche Urteile seien sicherer und besser.'' – ''sicherer'' = Komparativ, ''besser'' = Komparativ. ''più sicure'' = Komparativ, ''migliori'' = Komparativ. Das ist korrekt.'
-      kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5210/20261211T153318Z
   downloadedAt: '2026-12-11T15:34:43+00:00'

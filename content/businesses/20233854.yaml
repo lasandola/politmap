@@ -100,7 +100,7 @@ facts:
   statement: Der Bundesrat verweist auf einen Zusatzkredit von 100 Millionen Franken zur Erhöhung der Abschlüsse in Humanmedizin.
   quote: Dank eines Zusatzkredits von 100 Millionen Franken für das «Sonderprogramm Erhöhung der Abschlüsse in Humanmedizin» zeigt die Anzahl Abschlüsse unter Berücksichtigung der Zahlen bis 2022 einen steigenden Trend und nähert sich dem Ziel von 1‘300 Abschlüssen an.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -118,47 +118,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: a1729e53a9e2
     kindHashes:
       teaser: 33c14085c464
       summary: 4eca8656252b
       summaryEasy: ea6d87606be0
     sentences: 24
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Die Begründung regt an»: Das Zitat stammt aus dem eigentlichen Motionstext (submittedText), nicht aus der Begründung (statementOfReasons). Die Begründung ist ein anderes Dokument.'
+    findings: []
     usage:
-      inputTokens: 10090
-      outputTokens: 2699
-      seconds: 35.9
-      calls: 6
-      chf: 0.014151
+      inputTokens: 6644
+      outputTokens: 1152
+      seconds: 5.7
+      calls: 3
+      chf: 0.007442
       structuredOutput: json_schema
     notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«le personnel médical»: Der deutsche Satz sagt «das ärztliche Personal», also nur Ärztinnen und Ärzte. «Le personnel médical» umfasst auch Pflegepersonal und andere medizinische Berufe.'
+      kind: subject
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 2
-      detail: '«dovrebbero essere adattati»: Der deutsche Satz sagt ''regt an'', die Übersetzung sagt ''sollten angepasst werden'' – das ist stärker als eine Aufforderung/Empfehlung und fügt eine Verpflichtungsnuance hinzu, die im Deutschen nicht steht.'
+      detail: '«dovrebbero essere adattati»: Der deutsche Satz sagt, die Abläufe sollen angepasst werden (Regierung), nicht dass sie angepasst werden sollten (irgendwer).'
       kind: addition
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«i medici»: Der deutsche Satz sagt ''das ärztliche Personal'', die Übersetzung sagt ''i medici'' (die Ärzte), was enger ist und die Ärztinnen nicht explizit einschliesst; zudem fehlt ''Laut Begründung''/''Secondo la motivazione'' im Deutschen steht ''Laut Begründung'', im Italienischen steht ''Secondo la motivazione'' – das ist korrekt. Aber: Der deutsche Satz sagt ''soll...weniger...haben'', die Übersetzung ''devono avere'' – das ist falsch, ''devono'' ist ''müssen'', nicht ''soll''. Warte, ich muss nochmals prüfen: ''soll'' = ''dovrebbe'' oder ''deve'' im Sinne von Soll-Vorschrift? ''devono'' als Übersetzung von ''soll'' ist zu stark. Aber die Frage ist nur: ändert sie eine Tatsache oder behauptet sie eine neue? ''soll'' vs ''devono'' – das ist Modus, kein Faktenunterschied im engeren Sinne. Aber ''das ärztliche Personal'' vs ''i medici'' ist ein anderer Akteur? Nein, eher ''subject''. Lass mich prüfen: ''das ärztliche Personal'' ist breiter als nur Ärzte. Aber im Kontext ist es wahrscheinlich äquivalent. Die eigentliche Abweichung: Der deutsche Satz hat ''Laut Begründung'' am Anfang, das ist korrekt übersetzt. Die Hauptabweichung ist ''soll'' vs ''devono''. Aber das ist Modus. Ich ändere zu ok? Nein, ''devono'' ist ''müssen'', nicht ''sollen''. Das ist eine andere Tatsachenbehauptung. Aber laut Anweisung: ''doit'' oder ''devrait'' für ''soll'' ist kein Befund. ''devono'' entspricht ''doit'', also kein Befund. Dann bleibt nur ''das ärztliche Personal'' vs ''i medici''. Das ist ''subject''? ''ärztliche Personal'' könnte auch Pflegepersonal umfassen, ''i medici'' nicht. Das ist ein anderer Gegenstand/Bezug.'
+      detail: '«Secondo la motivazione, i medici devono avere»: Der deutsche Satz sagt ''Laut Begründung soll das ärztliche Personal weniger administrative Aufgaben haben'', nicht dass die Ärzte dies selbst fordern oder es ihre Forderung ist.'
       kind: actor
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«i medici»: Der deutsche Satz sagt ''das ärztliche Personal'', was breiter ist als nur ''i medici'' (die Ärzte); zudem fehlt die explizite Einbeziehung des weiblichen Personals.'
-      kind: subject
-    rounds: 2
 rejectedFacts:
 - id: f2
   field: statementOfReasons

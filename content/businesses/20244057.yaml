@@ -115,7 +115,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -134,47 +134,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 593c0d4c25ff
     kindHashes:
       teaser: 7672422d0f59
       summary: bfbd70a23127
       summaryEasy: 906b877bb0af
     sentences: 24
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«gibt es dadurch»: Die Zitate sagen, dass Schlafstörungen Produktivitätsverluste verursachen, nicht dass die Aufnahme in die NCD-Strategie diese Verluste verursacht. Der Satz behauptet einen falschen Kausalzusammenhang.'
+    findings: []
     usage:
-      inputTokens: 15621
-      outputTokens: 9022
-      seconds: 49.6
-      calls: 9
-      chf: 0.036439
+      inputTokens: 6719
+      outputTokens: 1631
+      seconds: 9.5
+      calls: 3
+      chf: 0.008924
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«Cela»: Der deutsche Satz sagt, Massnahmen zur Vorbeugung und Behandlung von Schlafstörungen sollen ermöglicht werden; die Übersetzung lässt ''von Schlafstörungen'' weg und bezieht ''Cela'' auf die Aufnahme in die Strategie, nicht auf die Massnahmen selbst.'
+      detail: '«Cela»: Der deutsche Satz sagt, Massnahmen zur Vorbeugung und Behandlung von Schlafstörungen sollen ermöglicht werden. Die Übersetzung lässt das Bezugswort «von Schlafstörungen» aus und suggeriert mit «Cela», die Aufnahme in die Strategie selbst solle Massnahmen ermöglichen, nicht die Schlafstörungen als Gegenstand.'
       kind: subject
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«cela cause»: Der deutsche Satz sagt ''gibt es dadurch'' (es gibt dadurch Verluste), die Übersetzung sagt ''cela cause'' (das verursacht), was eine stärkere kausale Behauptung aufstellt; zudem fehlt der Bezug zum RAND-Bericht als Quelle.'
-      kind: addition
+      detail: '«cela»: Der deutsche Satz sagt, es gebe dadurch (also durch Schlafstörungen) Produktivitätsverluste. Die Übersetzung mit «cela» bezieht sich auf die Aufnahme in die Strategie, nicht auf die Schlafstörungen selbst.'
+      kind: subject
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nur «laut Begründung», nicht dass die 10 Milliarden laut Begründung durch Schlafstörungen verursacht werden. Die Übersetzung fügt «ciò» hinzu, was bedeutet, dass die Schlafstörungen selbst diese Verluste verursachen – eine Tatsache, die im deutschen Satz nicht explizit steht (dort steht nur «dadurch», was sich auf die Einstufung als Krankheit beziehen könnte). Tatsächlich: Im deutschen Satz von summaryEasy.3 steht «dadurch», was sich auf die Einstufung als eigenständige Krankheit aus summary.2 bezieht, nicht direkt auf die Schlafstörungen. Die Übersetzung mit «ciò» (dies) suggeriert, dass die Schlafstörungen selbst die Verluste verursachen, was eine andere Tatsachenbehauptung ist.'
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht ''laut Begründung'', sondern stellt die Produktivitätsverluste als allgemeine Tatsache dar. Die Übersetzung fügt eine Quellenangabe hinzu, die im deutschen Satz fehlt.'
       kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5210/20261211T153318Z
   downloadedAt: '2026-12-11T15:34:46+00:00'

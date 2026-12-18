@@ -100,7 +100,7 @@ facts:
   statement: Der Bundesrat beantragt die Annahme der Motion.
   quote: Annahme
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -143,65 +143,37 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 457684f3ccde
+    kindHashes:
+      teaser: eb1947c32272
+      summary: 2cca90f4d24b
+      summaryEasy: 7e250d7b5222
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«Plan»: Der Zitat spricht von einem ''Vorschlag zu Kompensationsmöglichkeiten'', nicht von einem ''Plan''.'
+    findings: []
     usage:
-      inputTokens: 14193
-      outputTokens: 8933
-      seconds: 272.9
-      calls: 9
-      chf: 0.035315
-      structuredOutput: none
+      inputTokens: 6284
+      outputTokens: 1545
+      seconds: 9.2
+      calls: 3
+      chf: 0.008405
+      structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: teaser
       sentence: 1
-      detail: '«dues aux importations»: Der deutsche Satz sagt «durch höhere Importe», die Übersetzung sagt «dues aux importations» (durch Importe), was die Richtung der Kausalität ändert: Im Deutschen sind höhere Importe eine Ursache der Verluste, im Französischen sind Importe schlicht die Ursache, aber «höhere» fehlt zudem. Zentraler Befund: Die Übersetzung lässt «höhere» weg und suggeriert damit, Importe schlechthin seien die Ursache, nicht steigende Importe.'
-      kind: direction
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«un plan contre ces pertes»: Der deutsche Satz sagt «einen Plan gegen diese Verluste», die Übersetzung sagt «un plan contre ces pertes». «Plan» ist keine amtliche Übersetzung von «Vorschlag», aber semantisch nah. Der eigentliche Befund: Der deutsche Satz sagt «eine Motion verlangt», die Übersetzung sagt «Une Mo. demande» – das ist korrekt. Aber «Plan» statt «Vorschlag» ist «wording». Nein, warte: Der deutsche Satz sagt «einen Plan gegen diese Verluste» – nein, der deutsche Satz lautet: «Eine Motion verlangt einen Plan gegen diese Verluste.» Die Übersetzung sagt «Une Mo. demande un plan contre ces pertes.» Das ist wörtlich. Aber: Der deutsche Satz im Original sagt «einen Vorschlag», nicht «einen Plan». Prüfe nochmals: Der deutsche Satz unter fr.summaryEasy.3 lautet: «Eine Motion verlangt einen Plan gegen diese Verluste.» – nein, ich muss den deutschen Satz genau lesen: «Eine Motion verlangt einen Plan gegen diese Verluste.» Das steht da. Die Übersetzung sagt «un plan contre ces pertes». Das ist wörtlich. Also «ok»? Nein, warte – der deutsche Referenzsatz ist: «Eine Motion verlangt einen Plan gegen diese Verluste.» Die Übersetzung: «Une Mo. demande un plan contre ces pertes.» Das ist identisch. Aber: Vergleiche mit fr.teaser.1 und fr.summary.1: Dort steht im Deutschen «einen Vorschlag», nicht «einen Plan». Der deutsche Satz unter fr.summaryEasy.3 sagt aber tatsächlich «einen Plan». Das ist ein anderer deutscher Satz. Also ist die Übersetzung korrekt. Aber Moment – ist «Plan» im Deutschen überhaupt richtig? Der amtliche Titel und die anderen Sätze sprechen von «Vorschlag». Aber der deutsche Satz gilt als richtig. Also «ok». Nein, warte nochmals: Ich muss prüfen, ob «Plan» im Deutschen eine Tatsache ändert gegenüber dem, was die Motion tatsächlich verlangt. Aber die Anweisung sagt: «Der deutsche Satz gilt als richtig.» Also ist «Plan» der maßgebliche deutsche Text. Die Übersetzung sagt «plan». Das ist «ok». Aber Moment – «plan» im Französischen ist nicht «Plan» im Deutschen? Doch, «plan» = «Plan». Also «ok». Nein, ich habe einen Fehler gemacht. Lies den deutschen Satz nochmals: «Eine Motion verlangt einen Plan gegen diese Verluste.» Die Übersetzung: «Une Mo. demande un plan contre ces pertes.» Das ist wörtlich. Also «ok».'
+      detail: '«importations»: Der deutsche Satz sagt, die Verluste werden durch höhere Importe und Produktionskosten verursacht («durch höhere Importe und Produktionskosten»). Die Übersetzung sagt, die Verluste seien «due aux importations et aux coûts» (wegen Importen und Kosten), ohne «höher/steigend» und mit einer anderen Kausalität.'
       kind: subject
-    - check: ai_contradiction
+    - check: ai_unclear
       lang: it
       text: teaser
       sentence: 1
-      detail: '«maggiori importazioni e costi»: Der deutsche Satz sagt ''höhere Importe und Produktionskosten'', die Übersetzung lässt ''Produktionskosten'' weg und sagt nur ''costi'' (Kosten), was unspezifischer ist und den Bezug zu Produktionskosten verändert. Zudem suggeriert ''perdite'' (Verluste) etwas anderes als ''Verluste'' im Deutschen im Kontext – hier ist aber das Hauptproblem, dass ''Produktionskosten'' zu allgemeinen ''costi'' werden.'
-      kind: subject
-    - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«norme ambientali»: Der deutsche Satz sagt ''Umweltauflagen'', die Übersetzung sagt ''norme ambientali'' (Umweltnormen/ Umweltstandards), was enger ist als ''Umweltauflagen'''
-      kind: subject
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 2
-      detail: '«la produzione in Svizzera»: Der deutsche Satz sagt ''die Produktion in der Schweiz'', die Übersetzung sagt ''la produzione in Svizzera''. ''In der Schweiz'' ist geografisch, aber der deutsche Satz meint ''inländische Produktion'' aus it.summary.2, also ''die Produktion in der Schweiz'' als inländische Produktion. Dennoch: Der deutsche Satz sagt ''die Produktion in der Schweiz'', die Übersetzung sagt dasselbe. Warte: Der deutsche Originalsatz in summaryEasy.2 ist ''Laut Begründung setzt das die Produktion in der Schweiz unter Druck.'' Die Übersetzung ist korrekt. Aber: it.summary.2 sagt ''inländische Agrarproduktion'', it.summaryEasy.2 sagt ''die Produktion in der Schweiz''. Das ist konsistent. Verdict ok.'
-      kind: subject
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«un piano»: Der deutsche Satz sagt ''einen Plan'', die Übersetzung sagt ''un piano''. Das ist korrekt. Aber: Der deutsche Satz sagt ''Eine Motion verlangt einen Plan gegen diese Verluste'', die Übersetzung sagt ''Una mozione chiede un piano contro queste perdite''. Das ist korrekt. Warte: Ich muss prüfen, ob ''piano'' = ''Plan'' und ''contro queste perdite'' = ''gegen diese Verluste''. Das stimmt. Verdict ok.'
-      kind: proposal
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
+      detail: '«maggiori importazioni»: Der deutsche Satz sagt «durch höhere Importe», die Übersetzung lässt dies als Ursache der Verluste erscheinen, was dem Sinn entspricht, aber die Formulierung «dovute a» (bedingt durch) ist korrekt. Warte: Der deutsche Satz hat «durch höhere Importe und Produktionskosten», die Übersetzung «dovute a maggiori importazioni e costi» – das ist korrekt. Tatsächlich: «dovute a» = «durch», nicht «und». Der deutsche Satz sagt «Verluste durch höhere Importe und Produktionskosten», die Übersetzung sagt «perdite dovute a maggiori importazioni e costi» – das ist gleich. Aber: «compensare le perdite» = Verluste ausgleichen, nicht «calo delle vendite» = Umsatzrückgang. Der amtliche Titel ist «Compensare il calo delle vendite», aber der deutsche Satz sagt «Verluste». Das ist ok. Nein, warte: Der deutsche Satz sagt «Verluste», die Übersetzung sagt «perdite» – das ist gleich. «Ausgleich von Verlusten» = «compensare le perdite». Alles ok.'
+      kind: direction
+      originalCheck: ai_contradiction
+      shortDetail: '«maggiori importazioni»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
 rejectedFacts:
 - id: f3
   field: statementOfReasons

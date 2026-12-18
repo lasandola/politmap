@@ -105,7 +105,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -128,47 +128,37 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: bf4c52f1e9ff
     kindHashes:
       teaser: 6191040b14a1
       summary: 1aa1a70ee206
       summaryEasy: 86769669a04f
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Kompetenzverzichten»: Die Zitate sprechen von ''Kompetenzverzichte'' (Plural) bzw. ''Kompetenzverzichte und neue Pflichten'', nicht von ''Kompetenzverzichten'' als Substantivierung im Plural; zudem fehlt im Zitat ''neuen finanziellen Verpflichtungen'' – es heisst ''neue Pflichten'' und ''Verpflichtungen von grosser finanzieller Trageweite'''
+    findings: []
     usage:
-      inputTokens: 12850
-      outputTokens: 7324
-      seconds: 429.9
-      calls: 8
-      chf: 0.029682
-      structuredOutput: none
+      inputTokens: 6372
+      outputTokens: 1404
+      seconds: 7.6
+      calls: 3
+      chf: 0.008035
+      structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 2
-      detail: '«transferts de compétences»: Der deutsche Satz sagt ''Kompetenzverzichten'' (Aufgabe von Kompetenzen), nicht ''transferts de compétences'' (Kompetenzübertragung).'
-      kind: subject
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 1
-      detail: '«il rifiuto di emendamenti»: Der deutsche Satz sagt «sämtliche Änderungen» (alle Änderungen), die Übersetzung lässt «sämtliche»/«tutti» weg'
-      kind: omission
-    - check: ai_new_fact
+      detail: '«transferts de compétences»: Der deutsche Satz sagt ''Kompetenzverzichten'' (Aufgabe von Kompetenzen), nicht ''transferts de compétences'' (Übertragung von Kompetenzen). Das ist die entgegengesetzte Richtung.'
+      kind: direction
+    - check: ai_unclear
       lang: it
       text: summaryEasy
       sentence: 2
-      detail: '«ci sono nuovi obblighi finanziari»: Der deutsche Satz sagt «dadurch» neue finanzielle Pflichten, die Übersetzung lässt den kausalen Bezug («durch die Änderungen») weg'
-      kind: omission
-    rounds: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Laut Begründung'', aber die Übersetzung fügt ''Secondo la motivazione'' hinzu, was im Deutschen nicht steht. Warte – ''Laut Begründung'' und ''Secondo la motivazione'' sind gleichbedeutend. Korrektur: Die Übersetzung ist korrekt.'
+      kind: addition
+      originalCheck: ai_new_fact
+      shortDetail: '«Secondo la motivazione»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
 rejectedFacts:
 - id: f2
   field: submittedText

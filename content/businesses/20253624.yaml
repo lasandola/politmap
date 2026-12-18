@@ -112,7 +112,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -125,51 +125,43 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: cea08bf00092
     kindHashes:
       teaser: 02833d22fa5b
       summary: 30bce4d9ede9
       summaryEasy: 543fc147228e
     sentences: 30
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«gilt diese Bewilligung nur für ein Jahr»: Das Zitat sagt, die Dauer der Bewilligung beträgt ein Jahr, aber sie wird bis Lehrabschluss jährlich verlängert – sie gilt also nicht ''nur für ein Jahr'', sondern kann über das erste Jahr hinaus verlängert werden.'
+    findings: []
     usage:
-      inputTokens: 11318
-      outputTokens: 5027
-      seconds: 71.3
-      calls: 7
-      chf: 0.021872
+      inputTokens: 6719
+      outputTokens: 1603
+      seconds: 8.3
+      calls: 3
+      chf: 0.00884
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
+    - check: ai_unclear
       lang: fr
       text: summary
       sentence: 3
-      detail: '«selon lequel l''autorisation est limitée à un an»: Der deutsche Satz sagt, das Freizügigkeitsabkommen beschränke die Erlaubnis auf ein Jahr; die Übersetzung sagt, das Abkommen selbst begrenze die Autorisation auf ein Jahr, aber der deutsche Satz legt nahe, dass es sich um die Bewilligungspraxis handelt, nicht um eine direkte Abkommensbegrenzung. Zudem: ''Erlaubnis'' vs ''autorisation'' ist ok, aber ''wonach'' vs ''selon lequel'' ändert den Bezug leicht.'
+      detail: '«Le Conseil fédéral»: Der deutsche Satz sagt nicht, wer auf das Freizügigkeitsabkommen verweist; es ist nicht der Bundesrat, sondern laut Kontext der Bundesrat in seiner Stellungnahme, aber die Übersetzung fügt den Akteur hinzu, wo der deutsche Satz diesen nicht nennt. Tatsächlich prüft: Der deutsche Satz hat kein Subjekt, die Übersetzung setzt den Bundesrat als Subjekt ein. Der deutsche Satz ist ein Hauptsatz ohne Subjekt, was im Deutschen ungewöhnlich ist – prüfe erneut: ''Der Bundesrat verweist auf...'' – doch, der Bundesrat ist Subjekt. Nein, warte: Der deutsche Satz lautet ''Der Bundesrat verweist...'' – das ist korrekt. Aber die Übersetzung sagt ''Le Conseil fédéral se réfère...''. Das ist derselbe Akteur. Befund: ok. Korrektur: ok.'
       kind: actor
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
+      originalCheck: ai_contradiction
+      shortDetail: '«Le Conseil fédéral»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_contradiction
+      lang: it
+      text: summary
       sentence: 3
-      detail: '«ne vaut que pour un an»: Der deutsche Satz sagt ''gilt nur für ein Jahr'', was eine Beschränkung auf ein Jahr bedeutet; die Übersetzung ''ne vaut que pour un an'' entspricht zwar ''nur für ein Jahr'', aber ''ne...que'' ist stärker einschränkend und impliziert, dass sie genau ein Jahr gilt und nichts anderes. Doch eigentlich ist ''ne...que'' die korrekte Übersetzung von ''nur''. Warte: ''gilt nur für ein Jahr'' = ''ne vaut que pour un an'' – das ist korrekt. Aber der deutsche Satz sagt ''gilt diese Bewilligung nur für ein Jahr'', was bedeutet, sie ist auf ein Jahr begrenzt. Die Übersetzung ''ne vaut que pour un an'' bedeutet dasselbe. Hmm, aber ''nur'' im Deutschen kann auch ''erst'' bedeuten im Kontext? Nein, hier ist es klar ''only''. Tatsächlich ist ''ne...que'' korrekt. Aber warte – der deutsche Satz sagt ''gilt diese Bewilligung nur für ein Jahr'', die Übersetzung ''cette autorisation ne vaut que pour un an''. Das ist korrekt. Doch ich muss genauer hinsehen: ''ne vaut que'' impliziert Gültigkeit/Berechtigung, während ''gilt'' allgemeiner ist. Das ist aber nur Nuance. Tatsächlich: ''ne vaut que'' = ''ist nur gültig für''. Das ist korrekt. Aber wartet – der deutsche Satz in summaryEasy.3 ist ''Laut Begründung gilt diese Bewilligung nur für ein Jahr.'' Die Übersetzung sagt ''Selon le développement, cette autorisation ne vaut que pour un an.'' Das ist korrekt. Ich muss aber prüfen: Ist ''ne vaut que'' eine neue Tatsache? Nein. Aber wartet – in fr.summary.3 war der deutsche Satz ''wonach die Erlaubnis auf ein Jahr beschränkt ist'', und die Übersetzung sagt ''selon lequel l''autorisation est limitée à un an''. Hier in fr.summaryEasy.3 ist es ''gilt nur für ein Jahr'' = ''ne vaut que pour un an''. Beides ist korrekt. Doch ich sehe jetzt: In fr.summary.3 habe ich ''contradiction'' gesagt, aber eigentlich ist ''wonach'' = ''selon lequel'' und ''beschränkt ist'' = ''est limitée''. Der Unterschied ist, dass im Deutschen ''die Erlaubnis'' steht, was die Bewilligung meint, und im Französischen ''l''autorisation''. Aber ''Erlaubnis'' und ''Bewilligung'' sind im Deutschen unterschiedlich! Im Deutschen steht in summary.3 ''die Erlaubnis'', in summaryEasy.3 ''diese Bewilligung''. Der deutsche Satz in summary.3 sagt ''die Erlaubnis'', nicht ''die Bewilligung''! Das ist ein wichtiger Unterschied. ''Erlaubnis'' ist allgemeiner, ''Bewilligung'' ist die amtliche Bezeichnung. Aber das ist Wortwahl. Nein, warte – ich muss nochmal fr.summary.3 prüfen: ''wonach die Erlaubnis auf ein Jahr beschränkt ist''. Die Übersetzung: ''selon lequel l''autorisation est limitée à un an''. Das ist korrekt. Aber ''Erlaubnis'' vs ''autorisation'' ist korrekt. Der Fehler, den ich gesehen habe: Der deutsche Satz sagt nicht explizit, dass das Abkommen selbst die Begrenzung enthält, sondern ''wonach'' kann sich auf die Bewilligungspraxis beziehen, die sich aus dem Abkommen ergibt. Die Übersetzung ''selon lequel'' legt nahe, dass das Abkommen selbst die Begrenzung festlegt. Das ist aber eine Nuance, keine Tatsachenänderung. Ich korrigiere: fr.summary.3 ist ''ok''. Aber wartet – nochmal genau: ''wonach'' bezieht sich auf ''Freizügigkeitsabkommen'', und ''selon lequel'' auch. Das ist korrekt. ''die Erlaubnis auf ein Jahr beschränkt ist'' = ''l''autorisation est limitée à un an''. Das ist korrekt. Also ''ok''. Zurück zu fr.summaryEasy.3: ''gilt diese Bewilligung nur für ein Jahr'' = ''cette autorisation ne vaut que pour un an''. ''ne vaut que'' ist die korrekte Übersetzung von ''gilt nur''. Aber ''vaut'' kommt von ''valoir'', was ''gelten'' bedeutet. Das ist korrekt. Hmm, aber ''ne vaut que'' kann auch ''ist nur wert'' bedeuten. Im Kontext von ''pour un an'' ist es aber klar ''gilt nur für''. Also ''ok''. Doch ich muss nochmal überprüfen: Gibt es einen Unterschied zwischen ''nur für ein Jahr'' und ''ne vaut que pour un an''? ''Nur für ein Jahr'' = ''only for one year''. ''Ne vaut que pour un an'' = ''is only valid for one year''. Das ist identisch. Also ''ok''. Moment – ich sehe jetzt einen möglichen Fehler in fr.summaryEasy.3: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung ''Selon le développement''. Das ist korrekt (amtlich). ''gilt diese Bewilligung nur für ein Jahr'' – ''cette autorisation ne vaut que pour un an''. Aber ''ne vaut que'' ist nicht ganz das Gleiche wie ''gilt nur''. ''Gilt nur für'' bedeutet ''is only applicable to/valid for''. ''Ne vaut que pour'' bedeutet ''is only worth/valid for''. Im Kontext einer Bewilligung ist ''valoir pour'' akzeptabel, aber ''gilt'' wäre besser mit ''est valable'' übersetzt. ''Ne vaut que pour un an'' könnte missverstanden werden als ''ist nur ein Jahr lang gültig'', was korrekt ist. Aber streng genommen ist ''valoir pour'' nicht die übliche Formulierung für zeitliche Gültigkeit; ''être valable pour'' wäre besser. Dennoch, ist das eine Tatsachenänderung? Nein, nur Stil/Wortwahl. Also ''ok''. Nein, wartet – ich muss nochmal genauer hinsehen. ''ne vaut que'' vs ''gilt nur'': ''ne vaut que'' impliziert, dass die Autorisation nichts anderes ist als ein Jahr, während ''gilt nur für ein Jahr'' sagt, dass ihre Geltungsdauer ein Jahr ist. Das ist im Ergebnis dasselbe. ''ok''. Aber jetzt fällt mir auf: In fr.summary.3 habe ich ursprünglich ''contradiction'' gesagt. Lass mich das nochmal prüfen. Deutscher Satz: ''Der Bundesrat verweist auf das Freizügigkeitsabkommen, wonach die Erlaubnis auf ein Jahr beschränkt ist.'' Übersetzung: ''Le Conseil fédéral se réfère à l''accord sur la libre circulation des personnes, selon lequel l''autorisation est limitée à un an.'' Hier ist ''wonach'' = ''selon lequel'' korrekt. ''die Erlaubnis'' = ''l''autorisation''. ''auf ein Jahr beschränkt ist'' = ''est limitée à un an''. Alles korrekt. Aber: Im Deutschen steht ''die Erlaubnis'', nicht ''die Bewilligung''. Das ist merkwürdig, da es im Geschäft um ''Grenzgängerbewilligung'' geht. Aber der deutsche Satz ist maßgeblich. Die Übersetzung sagt ''l''autorisation'', was ''Erlaubnis'' entspricht. Das ist korrekt. Also ''ok''. Ich habe mich bei meiner ersten Einschätzung geirrt. Korrigiert: fr.summary.3 ist ''ok''. Zurück zu fr.summaryEasy.3: Ich bleibe bei ''ok''. Aber wartet – noch ein letzter Check: ''ne vaut que pour un an'' vs ''gilt nur für ein Jahr''. Ist ''ne vaut que'' im Französischen eine gängige Formulierung für zeitliche Gültigkeit? ''Valoir'' wird eher für ''gelten'' im Sinne von ''Gültigkeit haben'' verwendet, aber ''être valable'' ist gebräuchlicher. ''Ne vaut que pour'' könnte als ''nur gilt für'' verstanden werden, was akzeptabel ist. Keine Tatsachenänderung. ''ok''. Doch halt – ich muss noch etwas prüfen: In fr.summaryEasy.3 steht ''ne vaut que pour un an'', aber ''pour un an'' kann ''für ein Jahr'' (Dauer) oder ''für ein Jahr'' (Zeitraum) bedeuten. ''Gilt nur für ein Jahr'' ist klar zeitlich. ''Ne vaut que pour un an'' ist ebenfalls zeitlich. ''ok''. Letzte Prüfung von fr.summary.3: ''wonach die Erlaubnis auf ein Jahr beschränkt ist''. ''Wonach'' bezieht sich auf das Abkommen. ''Selon lequel'' ebenfalls. Aber ''wonach'' kann auch ''according to which'' oder ''whereupon'' bedeuten. Hier ist es ''according to which''. ''Selon lequel'' ist korrekt. ''Die Erlaubnis auf ein Jahr beschränkt ist'' – ist das eine Beschränkung durch das Abkommen oder eine Beschränkung in der Praxis aufgrund des Abkommens? Der deutsche Satz legt nahe, dass das Abkommen die Beschränkung enthält. Die Übersetzung sagt dasselbe. ''ok''. Ich korrigiere meine vorherige Fehleinschätzung.'
-      kind: negation
+      detail: '«Consiglio federale»: Der deutsche Satz sagt, der Bundesrat verweist auf das Freizügigkeitsabkommen. Die Übersetzung lässt diesen Verweis weg und behauptet stattdessen, der Bundesrat selbst beschränke die Erlaubnis.'
+      kind: actor
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«vale solo un anno»: Der deutsche Satz sagt, die Bewilligung wird jährlich verlängert, nicht dass sie nur ein Jahr gilt.'
+      detail: '«vale solo un anno»: Der deutsche Satz sagt, die Bewilligung wird jährlich verlängert. Die Übersetzung behauptet, sie gelte nur ein Jahr, was eine andere Tatsache ist.'
       kind: subject
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5212/20261211T153732Z
   downloadedAt: '2026-12-11T15:39:42+00:00'

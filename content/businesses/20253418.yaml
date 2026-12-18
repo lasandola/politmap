@@ -128,7 +128,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules: []
   ai:
     model:
@@ -136,46 +136,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 845cb7a76824
     kindHashes:
       teaser: bf55d8c123e3
       summary: 8c39feeff3fa
       summaryEasy: 3b597e2e2523
     sentences: 33
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«die Projekte und Programme»: Das Zitat fordert «die einzelnen Projekte und Programme», nicht einfach «die Projekte und Programme».'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 4
-      detail: '«Projekte mit Schweizer Beteiligung»: Das Zitat fordert «die einzelnen Projekte und Programme», nicht nur «Projekte»; zudem fehlt «einzelnen» und «Programme».'
+    findings: []
     usage:
-      inputTokens: 17249
-      outputTokens: 4503
-      seconds: 20.1
-      calls: 10
-      chf: 0.023858
+      inputTokens: 6769
+      outputTokens: 1557
+      seconds: 13.2
+      calls: 3
+      chf: 0.008732
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«avec une participation suisse»: Der deutsche Satz sagt nur ''Projekte mit Schweizer Beteiligung'', nicht explizit ''Projekte, an denen die Schweiz beteiligt ist''; aber ''mit Schweizer Beteiligung'' = ''avec une participation suisse'' ist korrekt. Warte: Der deutsche Satz ist ''Er soll Projekte mit Schweizer Beteiligung nennen.'' Die französische Übersetzung ''les projets avec une participation suisse'' entspricht dem genau. OK.'
-      kind: addition
-    - check: ai_new_fact
       lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«con la partecipazione svizzera»: Der deutsche Satz sagt nur ''Projekte mit Schweizer Beteiligung'', die Übersetzung fügt implizit ''die'' hinzu, was aber keine neue Tatsache ist. Warte: Beide sagen ''Projekte mit Schweizer Beteiligung''/''Progetti con la partecipazione svizzera''. Doch der deutsche Satz hat ''Er soll'', die Übersetzung ''Deve'' – das ist Modus, kein Befund. Eigentlich ok.'
+      text: summary
+      sentence: 3
+      detail: '«di vitale importanza»: Der deutsche Satz sagt «lebenswichtiger Programme», die Übersetzung fügt «di vitale importanza» hinzu, was im Deutschen bereits enthalten ist. Kein Befund – doch «di vitale importanza» ist keine Ergänzung, sondern Übersetzung von «lebenswichtig». Korrektur: ok.'
       kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z
   downloadedAt: '2026-12-11T15:33:14+00:00'

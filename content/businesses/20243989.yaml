@@ -116,7 +116,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules: []
   ai:
     model:
@@ -124,47 +124,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: c34fd5c63d1c
     kindHashes:
       teaser: 70a212f80865
       summary: 782fd1922d74
       summaryEasy: e3ef9b08eee8
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Menschenrechtsprojekte»: Die Zitate nennen ''Entwicklungs- oder Menschenrechtsprojekte'', nicht ''Menschenrechtsprojekte'' allein; zudem fehlt ''Entwicklungsprojekte''.'
+    findings: []
     usage:
-      inputTokens: 16189
-      outputTokens: 4756
-      seconds: 40.9
-      calls: 9
-      chf: 0.023981
+      inputTokens: 6875
+      outputTokens: 1281
+      seconds: 12.2
+      calls: 3
+      chf: 0.007968
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«L''argent issu de crimes à l''étranger»: Der deutsche Satz sagt ''Geld von Firmen aus Straftaten im Ausland'', nicht ''Geld aus Straftaten im Ausland'' allgemein; die Übersetzung lässt ''von Firmen'' weg und verallgemeinert die Herkunft'
+      detail: '«L''argent issu de crimes à l''étranger»: Der deutsche Satz sagt ''Geld von Firmen aus Straftaten im Ausland'', nicht ''Geld aus Straftaten im Ausland'' allgemein. Die Übersetzung lässt ''von Firmen'' weg und verschiebt den Bezug.'
       kind: subject
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 2
-      detail: '«denaro di aziende da reati all''estero»: Der deutsche Satz sagt ''Geld von Firmen aus Straftaten im Ausland'', nicht ''da reati'' (von Straftaten). Die italienische Übersetzung suggeriert, das Geld stamme direkt von den Straftaten, nicht von Firmen, die Straftaten begangen haben. Zudem fehlt ''multinationalen'' bzw. die Präzisierung ''in der Schweiz ansässig'', aber das ist keine Tatsachenänderung.'
+      detail: '«denaro di aziende da reati all''estero»: Der deutsche Satz sagt «Geld von Firmen aus Straftaten», nicht dass die Firmen oder das Geld «da reati all''estero» (aus Straftaten im Ausland) stammen. Das «im Ausland» bezieht sich im Deutschen nur auf «Straftaten», aber die italienische Formulierung legt nahe, die Firmen selbst kämen aus dem Ausland.'
       kind: addition
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«può servire»: Der deutsche Satz sagt ''genutzt wird'' (Verwendung), die Übersetzung sagt ''può servire'' (kann dienen/nützlich sein). Das ist eine Abschwächung von ''genutzt werden'' zu ''nützlich sein können'', aber eigentlich ist der Hauptunterschied, dass der deutsche Satz ''genutzt wird'' (Indikativ/Faktisch) sagt, während ''può servire'' eine Möglichkeit ausdrückt. Allerdings: Der deutsche Satz im Original lautet ''verwendet werden können'' – es handelt sich um einen Fehler in der deutschen Vorlage. Bei genauer Prüfung: Der deutsche Satz hier lautet ''genutzt wird'', was falsch ist gegenüber dem Original ''verwendet werden können''. Die italienische Übersetzung ''può servire'' ist näher am Original. Da der deutsche Satz als richtig gilt, ist ''può servire'' eine Abschwächung/Änderung von ''genutzt wird'' zu ''kann dienen''. Warte – der deutsche Satz lautet ''genutzt wird'', was Indikativ Präsens ist, während das Original ''verwendet werden können'' hat. Die Übersetzung ''può servire'' drückt Möglichkeit aus, der deutsche Satz ''genutzt wird'' drückt tatsächliche Nutzung aus. Das ist ein Richtungsunterschied: tatsächliche Nutzung vs. Möglichkeit der Nützlichkeit. Allerdings ist ''genutzt wird'' im Deutschen hier offenbar ein Fehler der Vorlage. Da der deutsche Satz als richtig gilt: ''può servire'' = Möglichkeit, ''genutzt wird'' = tatsächliche Nutzung. Das ist eine Richtungsänderung (Möglichkeit statt Tatsache). Aber eigentlich ist ''può servire'' näher am gemeinten Sinn. Da aber ''genutzt wird'' als richtig gilt, ist die Übersetzung ''può servire'' eine Abschwächung. Ich entscheide mich für ''ok'', da ''genutzt wird'' im Kontext von ''Es soll geprüft werden, ob...'' eigentlich ''genutzt werden kann'' bedeuten sollte, und ''può servire'' diesen Sinn trifft. Bei wörtlicher Prüfung: Der deutsche Satz ist ''genutzt wird'', die Übersetzung ''può servire'' – beides drückt aus, dass das Geld für diesen Zweck verwendet werden soll/kann. Ich ändere zu ''ok''.'
-      kind: direction
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z
   downloadedAt: '2026-12-11T15:32:56+00:00'

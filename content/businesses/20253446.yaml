@@ -105,7 +105,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -184,31 +184,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 7bc5ad7bc754
+    kindHashes:
+      teaser: f53df95041e2
+      summary: bf5e8015e06b
+      summaryEasy: 189c660bacea
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Bekämpfung zunehmender ausländischer Desinformation»: Die Zitate sagen, dass ''ausländische totalitäre Desinformation zunimmt'', nicht dass die Motion deren ''Bekämpfung'' zum Ziel hat. Das Ziel ist die Abwehr totalitärer Ideologien durch Betonung Schweizer Werte.'
+    findings: []
     usage:
-      inputTokens: 12978
-      outputTokens: 4955
-      seconds: 248.8
-      calls: 9
-      chf: 0.022652
+      inputTokens: 5773
+      outputTokens: 1155
+      seconds: 5.6
+      calls: 3
+      chf: 0.006929
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 2
-      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung verwendet den amtlichen Terminus «développement» falsch – im Französischen heisst die Begründung eines Vorstosses amtlich «développement», aber hier ist die Übersetzung dennoch ok? Nein, warte: Der deutsche Satz sagt «Laut Begründung», die Übersetzung sagt «Selon le développement» – das ist korrekt nach der Anweisung. Aber prüfe ich nochmals: «développement» ist der amtliche Terminus. Also ok? Nein, Moment – ich prüfe nochmals genau: Der Hinweis sagt «Im Französischen heisst die Begründung eines Vorstosses amtlich «développement»». Also ist das korrekt. Aber warte, es gibt ein anderes Problem: «en affirmant les valeurs de la Suisse» vs «durch die Betonung Schweizer Werte» – das ist gleichbedeutend. «ainsi qu''à lutter» vs «sowie der Bekämpfung» – hier ist «ainsi qu''à» etwas ungeschickt, aber «sowie» = «ainsi que». Die Bedeutung ist gleich. Also ok? Nein, warte – ich sehe gerade: «croissante» (zunehmende) bezieht sich auf «désinformation étrangère», im Deutschen ist «zunehmender» bei «ausländischer Desinformation». Das ist gleich. Aber: «s''opposer aux idéologies totalitaires» vs «der Abwehr totalitärer Ideologien» – «s''opposer» ist «sich widersetzen/entgegenstellen», «Abwehr» ist etwas stärker, aber im Kontext ähnlich. Hmm, aber eigentlich ist das keine Tatsachenänderung. Ich bleibe bei ok. Warte, doch nicht – ich muss nochmals prüfen: «affirmant» ist Partizip Präsens, «Betonung» ist Substantiv. Das ist kein Faktaunterschied. Also ok.'
-      kind: actor
-    rounds: 2
+      detail: '«affirmant les valeurs de la Suisse»: Der deutsche Satz sagt ''durch die Betonung Schweizer Werte'', die Übersetzung macht daraus ''en affirmant les valeurs de la Suisse'' – die Werte selbst werden bekräftigt, nicht durch deren Betonung totalitärer Ideologien abgewehrt.'
+      kind: subject
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:43:43+00:00'

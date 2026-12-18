@@ -105,7 +105,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -178,46 +178,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 3f2ba5956ed1
     kindHashes:
       teaser: b600fccee8a2
       summary: e7216ecfd7a3
       summaryEasy: 1a3029c5b45d
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«Der Bundesrat beantragt»: Die Zitate nennen nur «Ablehnung» ohne Angabe, wer den Antrag stellt. Die amtlichen Angaben nennen den Bundesrat als zuständige Behörde, aber nicht als Urheber des Antrags.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 4
-      detail: '«Der Bundesrat beantragt»: Die Zitate nennen nur «Ablehnung» ohne Angabe, wer den Antrag stellt. Die amtlichen Angaben nennen den Bundesrat als zuständige Behörde, aber nicht als Urheber des Antrags.'
+    findings: []
     usage:
-      inputTokens: 14965
-      outputTokens: 3028
-      seconds: 36.3
-      calls: 9
-      chf: 0.018063
+      inputTokens: 6428
+      outputTokens: 1187
+      seconds: 6.5
+      calls: 3
+      chf: 0.007418
       structuredOutput: json_schema
     notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«بشكل significatif»: Der deutsche Satz sagt «massgeblich», die Übersetzung enthält ein arabisches Wort «بشكل» statt eines französischen Wortes. Die Bedeutung ist unklar und stellt keine korrekte französische Übersetzung dar.'
+      kind: wording
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«cause ces déchets plastiques»: Der deutsche Satz sagt billige Mode sei ''ein Grund für'' den Plastikmüll, die Übersetzung sagt sie ''verursacht'' (''cause'') diesen Plastikmüll – eine stärkere, direktere Kausalität.'
-      kind: wording
-    - check: ai_new_fact
+      detail: '«cause ces déchets plastiques»: Der deutsche Satz sagt, billige Mode sei «ein Grund für» den Plastikmüll. Die Übersetzung sagt, sie «cause» (verursacht) diese Plastikabfälle, was stärker ist und dem deutschen Satz eine nicht enthaltene Tatsache hinzufügt.'
+      kind: addition
+    - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«causa rifiuti di plastica»: Der deutsche Satz sagt ''ist ein Grund für'' (contributing factor), nicht ''verursacht'' (causa). ''Causa'' ist stärker als ''Grund'' und ''rifiuti di plastica'' (Plastikabfälle/Müll) ist etwas anderes als ''Plastikverschmutzung''.'
-      kind: wording
-    rounds: 2
+      detail: '«rifiuti di plastica»: Der deutsche Satz sagt, billige Mode sei ein Grund für Plastikmüll. Die Übersetzung sagt, sie verursache Plastikabfälle, was ein anderer Gegenstand ist.'
+      kind: subject
 source:
   snapshot: parl_ws/nr/session_5213/20261211T154013Z
   downloadedAt: '2026-12-11T15:41:02+00:00'

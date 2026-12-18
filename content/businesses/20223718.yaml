@@ -117,7 +117,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -136,53 +136,56 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 3b198888ec24
     kindHashes:
       teaser: 51315b6260a0
       summary: 1f82ae17540c
       summaryEasy: 78d7d8929bc5
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Deutschland»: Die Zitate sagen, dass Module in Deutschland aus chinesischen Solarzellen zusammengesetzt werden, nicht dass Module in Deutschland verkauft werden.'
+    findings: []
     usage:
-      inputTokens: 16465
-      outputTokens: 4695
-      seconds: 178.5
-      calls: 9
-      chf: 0.023964
+      inputTokens: 7187
+      outputTokens: 1824
+      seconds: 10.0
+      calls: 3
+      chf: 0.009784
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 2
-      detail: '«produites par des Ouïghours soumis au travail forcé»: Der deutsche Satz sagt, Solarzellen stammten ''von uigurischen Zwangsarbeiterinnen und Zwangsarbeitern'', nicht dass sie ''von Uiguren produziert wurden, die Zwangsarbeit unterworfen sind'' – die Formulierung legt nahe, die Produktion selbst werde von Uiguren unter Zwangsarbeit durchgeführt, was eine andere Aussage ist'
-      kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«ou le travail forcé»: Der deutsche Satz sagt ''Kohle genutzt oder Zwangsarbeit eingesetzt'', die Übersetzung sagt ''Kohle oder Zwangsarbeit'' – ''ou'' verbindet beides auf gleicher Ebene, während im Deutschen ''eingesetzt'' nur auf Zwangsarbeit bezogen ist, nicht auf Kohle; Kohle wird genutzt, nicht eingesetzt'
+      detail: '«produites par des Ouïghours soumis au travail forcé»: Der deutsche Satz sagt, die Solarzellen stammten von uigurischen Zwangsarbeiterinnen und Zwangsarbeitern, nicht dass die Uiguren selbst die Zellen produzierten.'
       kind: subject
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 2
-      detail: '«utilizzando il carbone e il lavoro forzato degli Uiguri»: Der deutsche Satz sagt, die Solarzellen stammten von uigurischen Zwangsarbeiterinnen und Zwangsarbeitern, nicht dass Zwangsarbeit ''der Uiguren'' genutzt werde; außerdem fehlt die Zuschreibung ''Solarzellen von'' bei den Uiguren'
+      detail: '«le quali sarebbero spesso prodotte in Cina»: Der deutsche Satz sagt, die Solarzellen stammten von uigurischen Zwangsarbeiterinnen und Zwangsarbeitern, nicht dass die Zellen selbst in China produziert würden. Die Zellen werden in Deutschland zu Modulen zusammengesetzt, was die Herkunft der Zellen impliziert, aber der Fokus liegt auf den Arbeitsbedingungen, nicht auf dem Produktionsort.'
       kind: subject
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«o il lavoro forzato»: Der deutsche Satz sagt ''Kohle genutzt oder Zwangsarbeit eingesetzt'', was zwei separate Sachverhalte (Kohle wird genutzt; Zwangsarbeit wird eingesetzt) sind, während die Übersetzung ''carbone o il lavoro forzato'' suggeriert, dass beides alternative Möglichkeiten wären, die in China vorkommen – aber die eigentliche Abweichung ist, dass der deutsche Satz zwei Aussagen mit ''oder'' verbindet, die Übersetzung aber ''o'' innerhalb einer unklaren Struktur verwendet; genauer: Der deutsche Satz sagt ''wird oft Kohle genutzt oder Zwangsarbeit eingesetzt'' – die Übersetzung macht daraus ''si usa spesso il carbone o il lavoro forzato'', was als ''es wird oft Kohle oder Zwangsarbeit verwendet'' missverständlich ist. Die Tatsachen sind jedoch im Grundsatz dieselben, nur die Formulierung ist unglücklich. Bei genauerem Hinsehen: Der deutsche Satz sagt zwei separate Tatsachen (''Kohle genutzt'' und ''Zwangsarbeit eingesetzt''), die Übersetzung suggeriert durch ''o'' eine Alternative zwischen Kohle und Zwangsarbeit, was eine neue Interpretation ist. Aber eigentlich bleibt der Sachverhalt erhalten. Korrektur: Die Übersetzung ist ''ok'' – beide Tatsachen werden genannt, nur die Satzstruktur ist leicht anders. Warte, der deutsche Satz sagt ''Kohle genutzt oder Zwangsarbeit eingesetzt'' – das ''oder'' ist im Deutschen unklar, ob es zwei getrennte Tatsachen verbindet oder alternatives Vorkommen meint. Die Übersetzung mit ''o'' ist daher akzeptabel.'
-      kind: addition
-    rounds: 2
+      detail: '«o il lavoro forzato»: Der deutsche Satz sagt ''Kohle genutzt oder Zwangsarbeit eingesetzt'', was bedeutet, dass beides vorkommt. Die italienische Übersetzung mit ''o'' (oder) anstelle von ''e'' (und) suggeriert, dass nur eines von beidem zutrifft, was eine Verneinung der Kombination impliziert.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«gli impianti fotovoltaici»: Der deutsche Satz spricht von ''Solaranlagen'', die italienische Übersetzung von ''impianti fotovoltaici'' bezieht sich auf Anlagen/Installationen, nicht auf die Module selbst. Der deutsche Satz meint jedoch die Produkte (Module), nicht die Anlagen.'
+      kind: subject
+    dismissed:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«ou»: Der deutsche Satz sagt ''Kohle oder Zwangsarbeit'', die Übersetzung sagt ''du charbon ou le travail forcé''. Das ist korrekt. Warte – keine, das ist ok. Tatsächlich: Die Übersetzung ist korrekt, ''ou'' entspricht ''oder''. Verdict ok.'
+      kind: negation
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Verdict ok»'
 rejectedFacts:
 - id: f5
   field: response

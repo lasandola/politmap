@@ -178,46 +178,52 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 52e558cfd428
+    kindHashes:
+      teaser: a7935d6c5703
+      summary: 1a646c6f8f47
+      summaryEasy: 962e0ff7775a
     sentences: 30
     findings:
     - check: ai_new_fact
       lang: de
       text: summaryEasy
       sentence: 4
-      detail: '«Vorbeugung»: Die Zitate nennen Probleme bei der Klärung von Herkunft, Legalität, Meldepflicht und Vorgeschichte der tatverdächtigen Person, nicht die Vorbeugung.'
+      detail: '«Vorbeugung»: Die Zitate nennen keine «Vorbeugung», sondern unklare Herkunft, Legalität, Meldepflicht und Bekanntheit der Person; «Vorbeugung» ist eine neue Tatsache.'
     usage:
-      inputTokens: 12779
-      outputTokens: 2355
-      seconds: 30.4
-      calls: 7
-      chf: 0.014732
+      inputTokens: 7229
+      outputTokens: 1512
+      seconds: 7.2
+      calls: 3
+      chf: 0.008873
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 1
-      detail: '«pour la police»: Der deutsche Satz sagt nur ''eine neue Regel'', nicht spezifisch für die Polizei'
-      kind: addition
+      detail: '«pour la police»: Der deutsche Satz sagt nicht, dass die Regel für die Polizei bestimmt ist.'
+      kind: subject
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 1
-      detail: '«per la polizia»: Der deutsche Satz sagt ''eine neue Regel'', nicht spezifisch ''für die Polizei''.'
-      kind: subject
+      detail: '«per la polizia»: Der deutsche Satz sagt nicht, dass die Regel für die Polizei bestimmt ist.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«spesso»: Der deutsche Satz enthält keine Häufigkeitsangabe wie ''oft''.'
+      kind: addition
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«la prevenzione»: Der deutsche Satz sagt ''die Vorbeugung'', nicht allgemein ''die Prävention'' im Sinne von Prävention generell; jedoch ist ''Vorbeugung'' = ''prevenzione''. Prüfung: Der deutsche Satz sagt ''die Vorbeugung'', die Übersetzung ''la prevenzione'' – das ist korrekt. Aber: Der deutsche Satz sagt ''das Fehlen dieser Daten'', die Übersetzung ''la mancanza di questi dati'' – korrekt. Warte, nochmals prüfen: ''erschwere die Vorbeugung'' vs ''rende più difficile la prevenzione'' – ''Vorbeugung'' und ''prevenzione'' sind äquivalent. Aber: Der deutsche Satz hat ''Vorbeugung'' als konkreten Begriff, nicht allgemeine Prävention. Doch das ist dieselbe Bedeutung. Verdict: ok'
-      kind: subject
-    followUp:
-      rounds: 1
-      sentences: 1
-    rounds: 2
+      detail: '«prevenzione»: Der deutsche Satz spricht von ''Vorbeugung'', nicht von ''Prävention'' im Sinne allgemeiner Prävention; hier ist jedoch die Bedeutung ähnlich. Tatsächlich geht es um ''Vorbeugung'' vs. ''Prävention'' als Synonyme. Prüfung: Der deutsche Satz sagt ''Vorbeugung'', der italienische ''prevenzione'' – das ist eine zulässige Übersetzung. Korrektur: Der Befund ist nicht gerechtfertigt.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:46:17+00:00'

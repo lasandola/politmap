@@ -112,7 +112,7 @@ facts:
   statement: Der Bundesrat empfiehlt dem Parlament, die Initiative ohne Gegenvorschlag abzulehnen.
   quote: Der Bundesrat empfiehlt dem Parlament, die Initiative ohne Gegenvorschlag abzulehnen.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: too_long
     level: warn
@@ -172,46 +172,39 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: e605eafd5436
     kindHashes:
       teaser: 5190fd3f152f
       summary: 81d5b4f8c87a
       summaryEasy: ce5c40b64f8d
     sentences: 30
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«falls die Durchführungsbestimmungen nicht innerhalb von drei Jahren nach Annahme in Kraft treten»: Das Zitat sagt ''drei Jahre nach einer Annahme der Initiative'', nicht ''nach Annahme'' allgemein; zudem fordert die Initiative selbst die Aufhebung, nicht nur ''zudem fordert sie'' als zusätzliche Forderung ohne Bedingung – die Bedingung ist zentral.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«auch das Ende der Beitragsbefreiung für Ehepartner ohne Job»: Das Zitat nennt die Bedingung ''wenn die gesetzlichen Durchführungsbestimmungen nicht drei Jahre nach einer Annahme der Initiative in Kraft treten'', die im Satz fehlt.'
+    findings: []
     usage:
-      inputTokens: 19860
-      outputTokens: 4623
-      seconds: 25.4
-      calls: 10
-      chf: 0.025785
+      inputTokens: 9431
+      outputTokens: 1372
+      seconds: 6.8
+      calls: 4
+      chf: 0.009775
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 3
-      detail: '«d''esecuzione»: Der deutsche Satz sagt «Durchführungsbestimmungen», nicht «Gesetzgebung» oder «Esekutivbestimmungen»; «d''esecuzione» ist irreführend, da es sich um Verordnungen handelt, nicht um Gesetze'
-      kind: actor
-    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«en vigueur»: Der deutsche Satz sagt «gelten», die Übersetzung sagt «en vigueur» (in Kraft treten). Neue Regeln können gelten, ohne in Kraft getreten zu sein; «in Kraft treten» ist enger.'
+      kind: direction
+    - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«nuove regole»: Der deutsche Satz sagt nur «wenn ... nicht innerhalb von drei Jahren gelten», nicht «neue Regeln»; die Übersetzung fügt hinzu, dass es um neue Regeln geht'
-      kind: addition
-    rounds: 2
+      detail: '«nuove regole»: Der deutsche Satz sagt «neue Regeln», meint aber die Durchführungsbestimmungen. Die Übersetzung lässt den Bezug zur Gesetzgebung vermissen und suggeriert allgemeine Regeln.'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 source:
   snapshot: parl_ws/nr/session_5211/20261211T153519Z
   downloadedAt: '2026-12-11T15:37:04+00:00'

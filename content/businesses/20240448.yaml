@@ -107,7 +107,7 @@ facts:
   statement: Ziel der vorgeschlagenen Flexibilisierung ist es, die Behandlung von Vorstössen innerhalb der gesetzlichen Frist von zwei Jahren sicherzustellen.
   quote: Es gäbe jedoch andere Möglichkeiten, um die Behandlung der Vorstösse innerhalb der im Parlamentsgesetz vorgeschriebenen Frist von zwei Jahren (Art. 119 Abs. 5 Bst. a ParlG) sicherzustellen.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -206,53 +206,61 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 7a8b45cb3632
     kindHashes:
       teaser: 127831fd7454
       summary: e2aaccfbcd3f
       summaryEasy: 7d1ac620b017
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«versammelt sich»: Das Zitat sagt, dass Art. 33d GRN das ''Versammeln'' vorsieht, nicht dass der Rat sich tatsächlich versammelt; die Initiative will diese Pflicht gerade abschaffen.'
+    findings: []
     usage:
-      inputTokens: 11171
-      outputTokens: 3260
-      seconds: 38.4
-      calls: 6
-      chf: 0.016483
+      inputTokens: 7042
+      outputTokens: 1921
+      seconds: 9.5
+      calls: 3
+      chf: 0.009988
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«le Conseil se réunit»: Der deutsche Satz sagt, der Rat versammelt sich jährlich mindestens einmal zu einer Sondersession, sofern behandlungsreife Gegenstände vorliegen; die Übersetzung lässt die Bedingung «sofern behandlungsreife Gegenstände vorliegen» weg und stellt es als feste Regel dar.'
-      kind: subject
-    - check: ai_contradiction
+      text: summary
+      sentence: 2
+      detail: '«pour autant qu''il y ait des objets prêts à être traités»: Der deutsche Satz enthält die Bedingung «sofern behandlungsreife Gegenstände vorliegen», die in der Übersetzung fehlt. Die französische Version lässt die Sondersession zur Pflicht werden, nicht zur bedingten Regelung.'
+      kind: negation
+    - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 5
-      detail: '«ainsi»: Der deutsche Satz sagt «sollen Vorstösse so innerhalb von zwei Jahren behandelt werden»; das Wort «so» bezieht sich auf die zuvor genannten Alternativen, während «ainsi» im Französischen eine kausale oder konsekutive Bedeutung suggeriert, die im Deutschen nicht steht.'
-      kind: addition
+      sentence: 3
+      detail: '«le Conseil se réunit au moins une fois par an pour une session spéciale»: Der deutsche Satz enthält die Bedingung «sofern behandlungsreife Gegenstände vorliegen», die in der Übersetzung fehlt. Die französische Version behauptet eine unbedingte Pflicht zur Sondersession.'
+      kind: negation
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 2
-      detail: '«la norma»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung setzt diese Zuschreibung nicht fort, sondern behauptet es als allgemeine Regel («la norma»). Zudem fehlt «Laut Begründung» als Zuschreibung.'
-      kind: actor
+      detail: '«a condizione che vi siano oggetti pronti per essere trattati»: Der deutsche Satz enthält keine Bedingung: Die Sondersession findet statt, sofern Gegenstände vorliegen. Die Übersetzung fügt eine zusätzliche Einschränkung hinzu, die im Deutschen nicht steht.'
+      kind: negation
+    - check: ai_unclear
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«entro il termine legale»: Der deutsche Satz spricht von einer "gesetzlichen Frist", die Übersetzung sagt "termine legale" (gesetzliche Frist). Das ist korrekt. Aber: Der deutsche Satz sagt "sicherstellen", die Übersetzung sagt "garantire". Das ist ok. Warte, nochmals prüfen: Der deutsche Satz sagt "die Behandlung von Vorstössen innerhalb der gesetzlichen Frist von zwei Jahren sicherstellen". Die Übersetzung sagt "garantire la trattazione degli interventi entro il termine legale di due anni". "Interventi" statt "Vorstössen" ist eine Nuance, aber "garantire" vs "sicherstellen" ist ok. Tatsächlich ist alles ok.'
+      kind: subject
+      originalCheck: ai_contradiction
+      shortDetail: '«entro il termine legale»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«si riunisce»: Der deutsche Satz sagt «soll sich jährlich mindestens einmal versammeln» (im Konjunktiv/Zielsetzung), die Übersetzung behauptet als Tatsache «si riunisce» (Indikativ, faktisch).'
+      detail: '«si riunisce»: Der deutsche Satz sagt "soll sich... versammeln" (Aufforderung/Ziel), die Übersetzung sagt "si riunisce" (tatsächliches Geschehen). Es fehlt das "soll".'
       kind: negation
-    rounds: 2
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«devono essere trattati»: Der deutsche Satz sagt "sollen... behandelt werden" (Ziel/Auftrag), die Übersetzung sagt "devono essere trattati" (müssen behandelt werden, verpflichtend). Das Modalverb ändert den Charakter von Ziel zu Zwang.'
+      kind: negation
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:43:05+00:00'

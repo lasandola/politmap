@@ -123,7 +123,7 @@ facts:
   statement: Der Bundesrat beantragt die Annahme der Motion.
   quote: Der Bundesrat beantragt die Annahme der Motion.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -166,49 +166,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 92a2b2f0bd6a
+    kindHashes:
+      teaser: aeeb322f8698
+      summary: 6e640bf169a0
+      summaryEasy: 9852e699d8da
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 1
-      detail: '«neues»: Das Zitat spricht nicht von einem ''neuen'' Programm, sondern nur von einem Programm.'
+    findings: []
     usage:
-      inputTokens: 10538
-      outputTokens: 2356
-      seconds: 78.7
-      calls: 6
-      chf: 0.013391
+      inputTokens: 6805
+      outputTokens: 1521
+      seconds: 5.8
+      calls: 3
+      chf: 0.008646
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 3
-      detail: '«l''espace»: Der deutsche Satz sagt «Luftwaffe», nicht «Raumfahrt/Espace»'
-      kind: subject
+      detail: '«l''espace»: Der deutsche Satz sagt «Luftwaffe», die Übersetzung sagt «l''espace» (Weltraum).'
+      kind: actor
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 1
-      detail: '«nouveau»: Der deutsche Satz sagt nicht «neu»'
+      sentence: 3
+      detail: '«le programme doit apporter»: Der deutsche Satz sagt nicht, dass das Programm die Durchbrüche bringen soll, sondern allgemein, dass Durchbrüche das Ziel sind. Die Übersetzung schreibt dies dem Programm zu.'
       kind: addition
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«l''espace»: Der deutsche Satz sagt «Luftwaffe», nicht «Raumfahrt/Espace»'
-      kind: subject
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«il programma»: Der deutsche Satz sagt nicht, dass das Programm die Durchbrüche bringen soll, sondern dass dies das Ziel ist; die Übersetzung fügt hinzu, dass das Programm dies tun soll'
-      kind: subject
-    rounds: 2
+      detail: '«l''espace»: Der deutsche Satz sagt «Luftwaffe», die Übersetzung sagt «l''espace» (Weltraum).'
+      kind: actor
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:44:00+00:00'

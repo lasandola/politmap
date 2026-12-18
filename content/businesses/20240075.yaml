@@ -134,46 +134,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 43edad215f2e
     kindHashes:
       teaser: 92a84eeca019
       summary: 453006fe7a2e
       summaryEasy: 0a6c1054ae3d
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Gaslieferungen aus Deutschland und Italien»: Die Zitate sagen, dass die Schweiz Deutschland und Italien um Solidarität ersuchen kann, nicht dass sie Gaslieferungen aus diesen Ländern ''erbitten'' kann. Die Lieferrichtung ist nicht spezifiziert; es könnte auch Transit oder andere Solidaritätsformen sein.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 4
-      detail: '«auch Gas an die anderen Länder liefern»: Die Zitate sagen, dass die anderen Länder die Schweiz um Gaslieferungen anfragen können, nicht dass die Schweiz selbst liefern kann oder will.'
+    findings: []
     usage:
-      inputTokens: 18026
-      outputTokens: 4130
-      seconds: 48.6
-      calls: 9
-      chf: 0.023206
+      inputTokens: 7348
+      outputTokens: 1249
+      seconds: 7.0
+      calls: 3
+      chf: 0.008156
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 3
-      detail: '«accogliere crediti d''impegno»: Der deutsche Satz sagt ''beantragt Verpflichtungskredite'', die Übersetzung sagt ''propone di accogliere'' (vorschlagen anzunehmen) – der Bundesrat beantragt, nicht er schlägt vor anzunehmen'
+      detail: '«accogliere crediti d''impegno»: Der deutsche Satz sagt «beantragt Verpflichtungskredite», die Übersetzung sagt «propone di accogliere» (vorschlagen anzunehmen), was einen anderen Akteur und Vorgang impliziert.'
       kind: proposal
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 5
-      detail: '«crediti di 300 milioni e 1 miliardo di franchi»: Der deutsche Satz sagt ''Kredite über 300 Millionen Franken und 1 Milliarde Franken'', die Übersetzung lässt ''über'' weg und suggeriert damit, dass es sich um genau diese Beträge handelt, nicht um Obergrenzen'
-      kind: addition
-    rounds: 2
+      detail: '«propone crediti»: Der deutsche Satz sagt «beantragt Kredite», die Übersetzung sagt «propone crediti» (schlägt Kredite vor), was einen anderen Vorgang beschreibt.'
+      kind: proposal
 source:
   snapshot: parl_ws/nr/session_5207/20261211T152759Z
   downloadedAt: '2026-12-11T15:29:17+00:00'

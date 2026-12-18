@@ -117,7 +117,7 @@ facts:
   statement: Die Vorlage sieht vor, dass die Abkommen über die Stabilisierung der Beziehungen zwischen der Schweiz und der EU genehmigt werden und der Bundesrat ermächtigt wird, diese zu ratifizieren.
   quote: Die Abkommen gemäss Art. 1 Abs. 1 Bst. a-n des Bundesbeschlusses 1 der Vorlage 26.023 über die Genehmigung und die Umsetzung der Abkommen über die Stabilisierung der Beziehungen zwischen der Schweiz und der EU (Bilaterale III) werden genehmigt und der Bundesrat wird ermächtigt, diese zu ratifizieren.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: sentence_over_target
     level: warn
@@ -188,24 +188,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-17'
+    promptVersion: '14'
     textsHash: 2244ca9391ae
+    kindHashes:
+      teaser: 5b1cf116dad5
+      summary: 7768b39264d4
+      summaryEasy: b8b71d205e34
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
+    findings: []
+    usage:
+      inputTokens: 7498
+      outputTokens: 1870
+      seconds: 9.5
+      calls: 3
+      chf: 0.010109
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
       text: summary
       sentence: 2
-      detail: '«die Verfassungsmässigkeit der Änderungen des Freizügigkeitsabkommens»: Die Zitate sprechen von der ''Verfassungsmässigkeit des FZA'', nicht von ''Änderungen des Freizügigkeitsabkommens''.'
-    usage:
-      inputTokens: 25838
-      outputTokens: 6197
-      seconds: 63.9
-      calls: 13
-      chf: 0.034094
-      structuredOutput: json_schema
-    rounds: 2
+      detail: '«modifiche dell''Accordo sulla libera circolazione delle persone»: Der deutsche Satz spricht von Änderungen des Freizügigkeitsabkommens, die italienische Übersetzung sagt jedoch, es gehe um Änderungen am Abkommen selbst (''modifiche dell''Accordo''), was eine andere Bedeutung hat.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«per tutti gli accordi del pacchetto Svizzera-UE»: Der deutsche Satz sagt nicht, dass das fakultative Staatsvertragsreferendum für alle Abkommen des Pakets gelten soll, sondern nur, dass es für alle Abkommen des Pakets vorgeschlagen wird.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«questioni sull''Accordo sulla libera circolazione delle persone»: Der deutsche Satz sagt, Fragen zum Freizügigkeitsabkommen sollen geklärt werden, die Übersetzung sagt jedoch, es gehe um Fragen über das Abkommen, was eine andere Bedeutung hat.'
+      kind: subject
 source:
   snapshot: parl_ws/sr/session_5215/20261211T152612Z
   downloadedAt: '2026-12-11T15:27:05+00:00'

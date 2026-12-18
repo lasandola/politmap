@@ -122,7 +122,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -177,41 +177,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 3d3d208499ff
     kindHashes:
       teaser: 0027586e5d33
       summary: be397aad68d0
       summaryEasy: 3221c1f82f99
     sentences: 30
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«erfolgt»: Das Zitat sagt, dass Betreuungs- und Pflegebedürftige die Unterstützung ''erhalten'' (sollen/werden), nicht dass sie ''erfolgt''.'
+    findings: []
     usage:
-      inputTokens: 14361
-      outputTokens: 3467
-      seconds: 31.4
-      calls: 9
-      chf: 0.019018
+      inputTokens: 6324
+      outputTokens: 1631
+      seconds: 7.6
+      calls: 3
+      chf: 0.008687
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
-      text: summary
-      sentence: 2
-      detail: '«service public»: Der deutsche Satz sagt ''im Rahmen des Service Public'', die Übersetzung sagt ''par le service public'' (durch den Service Public), was eine andere Bedeutung hat.'
+      text: summaryEasy
+      sentence: 3
+      detail: '«en home»: Der deutsche Satz sagt «in Heimen», die Übersetzung sagt «en home» (im Heim/Altersheim). «Home» ist im Schweizer Französisch ein Lehnwort für Altersheim, aber «en home» ist ungrammatikalisch und unüblich; korrekt wäre «dans des homes» oder «en maison de retraite». Die Formulierung suggeriert fälschlich ein einziges Heim oder ist missverständlich. Zudem fehlt die Entsprechung zu «zu Hause» als Gegensatz – «à domicile» wäre präziser für «zu Hause». Die Übersetzung ist inhaltlich irreführend.'
       kind: subject
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«nelle case di cura»: Der deutsche Satz sagt nur ''zu Hause und in Heimen'', nicht spezifisch ''in Heimen für Pflege/Krankenpflege'' (case di cura). ''Heime'' ist allgemeiner als ''case di cura''.'
+      detail: '«nelle case di cura»: Der deutsche Satz sagt nur «zu Hause und in Heimen», nicht explizit «in Pflegeheimen» (case di cura). «Heime» ist weiter gefasst.'
       kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5213/20261211T154013Z
   downloadedAt: '2026-12-11T15:40:59+00:00'

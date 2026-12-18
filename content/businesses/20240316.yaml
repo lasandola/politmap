@@ -107,7 +107,7 @@ facts:
   statement: Die Urheberschaft weist darauf hin, dass Zehntausende Pensionierte ihren Anspruch durch Änderungen des ELG per 1. Januar 2024 verloren haben.
   quote: Hinzu kommen Zehntausende von Pensionierten, die ihren Anspruch auf Ergänzungsleistungen mit den Änderungen des ELG per 1. Januar 2024 ganz oder teilweise verloren haben.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -137,53 +137,45 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: be3afdf169ac
     kindHashes:
       teaser: 99322fb1a0d9
       summary: adeaf8173d55
       summaryEasy: 420f47eb9137
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«Laut Pro Senectute»: Das Zitat sagt ''Laut einer Untersuchung der Pro Senectute von 2023'', der Satz lässt das Jahr 2023 weg.'
+    findings: []
     usage:
-      inputTokens: 12797
-      outputTokens: 8264
-      seconds: 117.9
-      calls: 7
-      chf: 0.03247
-      structuredOutput: none
+      inputTokens: 8480
+      outputTokens: 1452
+      seconds: 6.7
+      calls: 4
+      chf: 0.009444
+      structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 5
-      detail: '«Selon le développement»: Der deutsche Satz sagt nur ''Laut Begründung'', die französische Übersetzung fügt ''Selon le développement'' hinzu, was bereits im vorherigen Satz stand, aber hier neu ist gegenüber dem deutschen Original'
-      kind: addition
+      detail: '«ont perdu»: Der deutsche Satz sagt, Zehntausende hätten ihren Anspruch verloren (Konjunktiv, Vermutung). Die Übersetzung behauptet als Tatsache, dass sie ihn verloren haben (Indikativ).'
+      kind: direction
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 2
-      detail: '«aventi diritto»: Der deutsche Satz sagt nicht explizit ''anspruchsberechtigt'', sondern nur ''Pensionierte''.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«circa»: Der deutsche Satz sagt ''rund'', die Übersetzung sagt ''circa'' – beides bedeutet etwa, aber im deutschen Satz fehlt die explizite Angabe des Untersuchungsjahres 2023.'
+      detail: '«aventi diritto»: Der deutsche Satz sagt nicht, dass die 230 000 Pensionierte anspruchsberechtigt sind, sondern nur, dass sie die Leistungen nicht beziehen.'
       kind: addition
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 5
-      detail: '«hanno perso»: Der deutsche Satz verwendet Konjunktiv ''verloren'' (als Vermutung in der Begründung), die Übersetzung sagt Indikativ ''hanno perso'' als feststehende Tatsache.'
-      kind: proposal
-    rounds: 2
+      detail: '«hanno perso»: Der deutsche Satz steht im Präsens und sagt, die Pensionierte verlieren ihren Anspruch per 1. Januar 2024. Die Übersetzung steht im Passato remoto und behauptet, sie hätten den Anspruch bereits verloren.'
+      kind: direction
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 rejectedFacts:
 - id: f1
   field: submittedText

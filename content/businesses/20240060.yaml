@@ -117,7 +117,7 @@ facts:
   statement: Der Bundesrat verlängert die aktuelle Konzession der SRG bis Ende 2028.
   quote: Deshalb verlängert er die laufende SRG-Konzession bis Ende 2028.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -158,35 +158,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 01bc68a56297
     kindHashes:
       teaser: 6d82cbe7685a
       summary: c077f04da313
       summaryEasy: 76a291068fad
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«bis zum Jahr 2029»: Das Zitat sagt «bis zum Jahr 2029», der Satz sagt dasselbe, aber «stattdessen» impliziert eine Alternative zur Initiative, was nicht falsch ist. Kein Widerspruch. Warte – «stattdessen» ist korrekt, da der Bundesrat eine Gegenentwürf-Alternative macht. Aber «bis zum Jahr 2029» steht im Zitat. Kein Problem.'
+    findings: []
     usage:
-      inputTokens: 17806
-      outputTokens: 3150
-      seconds: 13.3
-      calls: 9
-      chf: 0.020134
+      inputTokens: 7458
+      outputTokens: 1690
+      seconds: 8.0
+      calls: 3
+      chf: 0.009545
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
-      lang: fr
+    - check: ai_contradiction
+      lang: it
       text: summary
       sentence: 2
-      detail: '«la part de la redevance allouée à la SSR»: Der deutsche Satz sagt ''der Abgabenanteil der SRG'', nicht dass es sich um den der SRG zugewiesenen Anteil der Abgabe handelt'
-      kind: addition
-    rounds: 2
+      detail: '«la quota del canone destinata alla SSR»: Der deutsche Satz sagt «der Abgabenanteil der SRG», nicht «die Abgabe, die der SRG bestimmt ist». Die Übersetzung ändert den Bezug von der SRG als Empfänger zu einer anderen Zuordnung.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«il limite per il pagamento del canone a carico delle imprese»: Der deutsche Satz spricht von einer «Umsatzgrenze für die Unternehmensabgabe», nicht von einem «Zahlungslimit für die Unternehmensabgabe». Die Übersetzung beschreibt einen anderen Mechanismus.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«il limite di fatturato per il canone delle imprese»: Der deutsche Satz sagt «Umsatzgrenze für die Unternehmensabgabe», nicht «Umsatzlimit für die Unternehmensabgabe». «Limite di fatturato» impliziert ein Limit des Umsatzes selbst, nicht eine Grenze für die Abgabepflicht.'
+      kind: subject
 source:
   snapshot: parl_ws/nr/session_5210/20261211T153318Z
   downloadedAt: '2026-12-11T15:34:32+00:00'

@@ -106,7 +106,7 @@ facts:
   statement: Die Aufgaben der Kommission würden die Prüfung von Vorschlägen zur Vereinfachung von Rechtsvorschriften sowie die Analyse unnötiger Bürokratie umfassen.
   quote: Sie würden insbesondere die Prüfung von Vorschlägen zur Vereinfachung von Rechtsvorschriften sowie von Feststellungen unnötiger oder übermässiger Bürokratie umfassen
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -130,61 +130,40 @@ checks:
       family: kimi
       endpoint: infomaniak
     date: '2026-12-17'
-    promptVersion: '11'
+    promptVersion: '14'
     textsHash: 08f32b86bc01
     kindHashes:
       teaser: ab8e301131e9
       summary: 183df34e0901
       summaryEasy: 002f3accbdcc
     sentences: 27
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«unnötige Bürokratie analysieren»: Die Zitate sprechen von ''Feststellungen unnötiger oder übermässiger Bürokratie'', nicht von ''analysieren''.'
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«jedem Rat»: Das Zitat sagt ''jedes Rates'' (Genitiv), was ''jedes Rates ebendiesem'' bedeutet – es ist unklar, ob ''jedem Rat'' korrekt wiedergegeben ist; das Zitat sagt ''jedes Rates'' im Sinne von ''beider Räte, jedem einzelnen davon''.'
+    findings: []
     usage:
-      inputTokens: 11405
-      outputTokens: 3080
-      seconds: 148.6
-      calls: 7
-      chf: 0.016083
+      inputTokens: 6534
+      outputTokens: 1436
+      seconds: 10.1
+      calls: 3
+      chf: 0.008228
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 3
-      detail: '«propositions de loi»: Der deutsche Satz sagt ''Ergebnisse und Gesetzesvorschläge'', die Übersetzung sagt ''résultats et propositions de loi'' – aber ''Gesetzesvorschläge'' sind nur ein Teil der ''propositions de loi'', die auch Verordnungen etc. umfassen können. Tatsächlich ist ''propositions de loi'' enger als ''Gesetzesvorschläge''. Warte, ''propositions de loi'' bedeutet konkret Gesetzesentwürfe, während ''Gesetzesvorschläge'' im Deutschen ebenfalls Gesetzesentwürfe sind. Prüfung: Der deutsche Satz sagt ''Gesetzesvorschläge'', das ist gleichbedeutend mit ''propositions de loi''. Aber im Kontext des Geschäfts geht es um Vereinfachung von Rechtsvorschriften allgemein. ''Gesetzesvorschläge'' im Deutschen könnte auch ''propositions législatives'' sein. ''Propositions de loi'' ist eine spezifische Form. Laut Begriffsliste nicht definiert. Bei genauerem Hinsehen: ''propositions de loi'' = Gesetzesinitiativen, während ''Gesetzesvorschläge'' = legislative Vorschläge allgemein. Aber im Kontext ist dies wahrscheinlich akzeptabel. Nein, warte – ''Gesetzesvorschläge'' im Deutschen Parlamentssprache bedeutet konkret Vorschläge für Gesetze, was ''propositions de loi'' entspricht. Ich ändere zu ok.'
-      kind: subject
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«montrer ses résultats»: Der deutsche Satz sagt ''ihre Ergebnisse zeigen'', die Übersetzung sagt ''montrer ses résultats'' – aber im Deutschen steht auch ''und Gesetzesvorschläge'', was in der Übersetzung fehlt. ''Gesetzesvorschläge'' ist ausgelassen.'
-      kind: omission
     - check: ai_new_fact
       lang: it
       text: teaser
       sentence: 1
-      detail: '«d''esame della legislazione»: Der deutsche Satz sagt ''ständige Regulierungsprüfungskommission'', nicht ''Gesetzesprüfungskommission'''
+      detail: '«d''esame della legislazione»: Der deutsche Satz sagt «ständige Regulierungsprüfungskommission», die Übersetzung lässt «ständige» und «Regulierungsprüfung» weg und sagt stattdessen «d''esame della legislazione» (Gesetzesprüfung), was eine andere Kommissionsart suggeriert.'
       kind: addition
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 1
-      detail: '«d''esame della legislazione»: Der deutsche Satz sagt ''ständige Regulierungsprüfungskommission'', nicht ''Gesetzesprüfungskommission'''
+      detail: '«d''esame della legislazione»: Der deutsche Satz sagt «ständige Regulierungsprüfungskommission», die Übersetzung lässt «ständige» und «Regulierungsprüfung» weg und sagt stattdessen «d''esame della legislazione» (Gesetzesprüfung).'
       kind: addition
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«le proprie proposte legislative»: Der deutsche Satz sagt «Gesetzesvorschläge», die Übersetzung sagt «le proprie proposte legislative» (ihre eigenen Gesetzesvorschläge), was eine Zuschreibung hinzufügt, die im Deutschen nicht steht.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5216/20261217T100213Z
   downloadedAt: '2026-12-17T10:04:14+00:00'

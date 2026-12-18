@@ -191,8 +191,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '12'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 1fce03f47a52
     kindHashes:
       teaser: a570f3154a91
@@ -200,19 +200,18 @@ checks:
       summaryEasy: 606e1ecb9b32
     sentences: 30
     findings:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: de
       text: summary
       sentence: 4
-      detail: '«um einen wirksamen Wettbewerb zu ermöglichen»: Das Zitat aus der Begründung nennt als Zweck ''gleich lange Spiesse zu schaffen'' zwischen Post und privaten Anbietern im Rahmen des Grundversorgungsauftrags, nicht ''einen wirksamen Wettbewerb zu ermöglichen''.'
+      detail: '«wirksamen Wettbewerb»: Der Satz behauptet, die Meldepflicht diene einem „wirksamen Wettbewerb'
     usage:
-      inputTokens: 13292
-      outputTokens: 2818
-      seconds: 38.8
-      calls: 6
-      chf: 0.016429
+      inputTokens: 7455
+      outputTokens: 1326
+      seconds: 5.4
+      calls: 3
+      chf: 0.008451
       structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5207/20261211T152759Z
   downloadedAt: '2026-12-11T15:28:58+00:00'

@@ -125,7 +125,7 @@ facts:
   statement: Die Revision sieht vor, dass Arbeitsverträge künftig auch mittels fortgeschrittener elektronischer Signaturen rechtskräftig abgeschlossen werden können.
   quote: Arbeitsverträge sollen in Zukunft unter anderem auch mit fortgeschrittenen elektronischen Signaturen rechtskräftig abgeschlossen werden können.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -199,47 +199,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 1b812dc89a23
     kindHashes:
       teaser: 2891c61ce2cb
       summary: c73824df9f46
       summaryEasy: 713bdd17595c
     sentences: 39
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«über soziale Medien»: Das Zitat sagt ''wie die gezielte Suche nach Talenten über soziale Medien'', nicht dass die Rekrutierung selbst über soziale Medien stattfindet.'
+    findings: []
     usage:
-      inputTokens: 18982
-      outputTokens: 4649
-      seconds: 23.1
-      calls: 9
-      chf: 0.025336
+      inputTokens: 7837
+      outputTokens: 1924
+      seconds: 8.2
+      calls: 3
+      chf: 0.010474
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«doivent être valables»: Der deutsche Satz sagt «sollen künftig auch... gültig sein», die Übersetzung lässt «künftig» und «auch» weg'
-      kind: omission
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 6
-      detail: '«L''administration»: Der deutsche Satz sagt «die Verwaltung» allgemein, aber die Übersetzung mit bestimmtem Artikel «L''administration» suggeriert eine spezifische Verwaltung; zudem fehlt «weiterhin»/«ainsi» im Sinne von «weiterhin nutzen»'
+      detail: '«doivent être valables»: Der deutsche Satz sagt «sollen künftig auch... gültig sein», die Übersetzung lässt «künftig» und «auch» weg und behauptet damit eine allgemeinere Gültigkeit ohne zeitliche Einschränkung und ohne die zusätzliche Option.'
       kind: addition
     - check: ai_contradiction
       lang: it
+      text: summary
+      sentence: 4
+      detail: '«il Consiglio federale si concentrerà»: Der deutsche Satz sagt, der Bundesrat konzentriert sich, nicht dass er sich in Zukunft konzentrieren wird. Die Übersetzung verwendet Futur statt Präsens.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«saranno validi»: Der deutsche Satz sagt «sollen künftig ... gültig sein», nicht «werden gültig sein». Die Übersetzung lässt «künftig» weg und verwendet Futur statt Konjunktiv, was den modischen Charakter der Aussage verwischt.'
+      detail: '«saranno validi»: Der deutsche Satz enthält «künftig» (in Zukunft), in der Übersetzung fehlt diese zeitliche Einschränkung. «Saranno validi» ohne «künftig» suggeriert, dass es bereits gilt oder allgemein gilt.'
       kind: omission
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z
   downloadedAt: '2026-12-11T15:32:24+00:00'

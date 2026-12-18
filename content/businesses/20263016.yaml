@@ -217,70 +217,62 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: c4e099cf6bf0
+    kindHashes:
+      teaser: fb0634c71bab
+      summary: 02ab70d39bdd
+      summaryEasy: 8d9c9bf3e86f
     sentences: 33
     findings:
     - check: ai_new_fact
       lang: de
-      text: summary
-      sentence: 2
-      detail: '«hinterfragt die Angemessenheit»: Zitat steht nicht im Satz. Das Zitat beschreibt nur, dass VBS und EFV gemeinsam Verantwortung tragen, nicht dass die Kommission die Angemessenheit dieses Modells hinterfragt.'
+      text: teaser
+      sentence: 1
+      detail: '«verlangt eine Überprüfung der Corporate Governance des Bundes über die verselbstständigten Einheiten»: Der Satz behauptet, das Postulat verlange eine Überprüfung der Corporate Governance, aber das Zitat spricht nur von einer Umstellung auf ein monistisches System. Die amtlichen Angaben nennen zwar den Titel mit ''Überprüfung der Corporate Governance'', aber das Zitat des eingereichten Textes enthält dies nicht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«die Führung von verselbstständigten Einheiten prüfen»: Der Satz behauptet, das Postulat wolle ''die Führung von verselbstständigten Einheiten prüfen'', aber das Zitat spricht nur von einer Umstellung auf ein monistisches System. Weder das Zitat noch die amtlichen Angaben enthalten diese Formulierung.'
     - check: ai_new_fact
       lang: de
       text: summaryEasy
       sentence: 3
-      detail: '«prüft»: Das Zitat beschreibt nur das Modell, nicht dass die GPK-S es prüft.'
+      detail: '«prüft»: Der Satz behauptet, die Begründung prüfe das duale Steuerungsmodell, aber das Zitat beschreibt nur, wie das Modell funktioniert (VBS und EFV nehmen gemeinsam Verantwortung wahr). Es wird nicht gesagt, dass die GPK-S dies prüft.'
     usage:
-      inputTokens: 16892
-      outputTokens: 4985
-      seconds: 216.9
-      calls: 10
-      chf: 0.02509
+      inputTokens: 6980
+      outputTokens: 1889
+      seconds: 8.4
+      calls: 3
+      chf: 0.009855
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 2
-      detail: '«le DDPS et l''AFF»: Der deutsche Satz nennt das VBS und die EFV, nicht das DDPS und die AFF. Die EFV (Eidgenössische Finanzverwaltung) ist nicht identisch mit der AFF (Administration fédérale des finances) in dieser Funktion; zudem ist die französische Abkürzung AFF laut Begriffsliste die Übersetzung von EFV, aber hier wird sie fälschlich für die Finanzverwaltung statt für das Finanzdepartement verwendet, während das deutsche Original EFV (Finanzverwaltung) und VBS (Verteidigungsdepartement) nennt.'
+      detail: '«l''AFF»: Der deutsche Satz nennt die EFV (Eidgenössische Finanzverwaltung), nicht das DFF (Département fédéral des finances). Die französische Übersetzung verwendet die Abkürzung AFF, die in der Begriffsliste für die Eidgenössische Finanzverwaltung steht, aber im deutschen Satz steht EFV, nicht EFD.'
       kind: actor
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 1
-      detail: '«la direction d''entités devenues autonomes»: Der deutsche Satz sagt ''die Führung von verselbstständigten Einheiten'', die Übersetzung sagt ''la direction'' (die Leitung/Direktion), was eine andere Bedeutung hat als ''Führung'' im Kontext von Governance/Corporate Governance. Zudem fehlt der Bezug zur Corporate Governance des Bundes.'
-      kind: subject
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«le DDPS et l''AFF»: Der deutsche Satz nennt das VBS und die EFV. Die Übersetzung nennt DDPS (richtig) und AFF (Administration fédérale des finances), aber AFF ist laut Begriffsliste die Übersetzung von EFV, nicht von EFD. Die EFV ist die Eidgenössische Finanzverwaltung, nicht das Finanzdepartement. Im deutschen Original steht EFV, was korrekt mit AFF übersetzt wäre, aber im Kontext des dualen Steuerungsmodells ist die Akteursangabe falsch, da das deutsche VBS und EFV gemeinsam nennt, während DDPS und AFF nicht die korrekten Gegenstücke sind (DDPS ist korrekt für VBS, aber AFF für EFV ist die Verwaltung, nicht das Departement).'
+      detail: '«l''AFF»: Der deutsche Satz nennt die EFV, nicht das DFF. Die französische Übersetzung verwendet AFF, was laut Begriffsliste der Eidgenössischen Finanzverwaltung entspricht, aber im deutschen Satz steht EFV.'
       kind: actor
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 2
-      detail: '«DDPS e l''AFF»: Der deutsche Satz nennt VBS und EFV, nicht DDPS und AFF. Die Übersetzung verwendet die italienischen Abkürzungen für VBS (DDPS) und EFV (AFF), aber die Begriffsliste gibt für die Eidgenössische Finanzverwaltung (EFV) die italienische Bezeichnung ''Amministrazione federale delle finanze (AFF)'' an, nicht EFV. Allerdings: Die Begriffsliste gibt für EFV tatsächlich AFF an, nicht EFV. Die Übersetzung verwendet AFF korrekt. Aber die deutsche Vorlage nennt ''EFV'', nicht ''Eidgenössische Finanzverwaltung'' ausgeschrieben. Die Übersetzung nennt ''AFF'', die korrekte italienische Abkürzung. DDPS ist die korrekte italienische Abkürzung für VBS. Prüfung: Die Übersetzung ist korrekt nach Begriffsliste. Aber: Der deutsche Satz hat ''EFV'' und die Übersetzung ''AFF'' – dies ist die amtliche italienische Bezeichnung. Entscheidung: ok, da amtliche Bezeichnungen aus der Begriffsliste verwendet werden.'
+      detail: '«DDPS e l''AFF»: Der deutsche Satz nennt VBS und EFV, nicht DDPS und AFF. Die Begriffsliste weist DDPS/EFD und AFF/EFV als unterschiedliche Stellen aus.'
       kind: actor
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 3
-      detail: '«in modo soddisfacente»: Der deutsche Satz sagt ''weitgehend gut'', die Übersetzung sagt ''in modo soddisfacente'' (zufriedenstellend). ''Weitgehend gut'' ist stärker als ''zufriedenstellend''. Allerdings: Ist dies ein neuer Fakt oder nur Nuance? ''Weitgehend gut'' vs ''soddisfacente'' – ''soddisfacente'' entspricht eher ''befriedigend'', was schwächer ist als ''weitgehend gut''. Aber die Anweisung sagt: ''Andere Wortwahl mit derselben Bedeutung... sind kein Befund.'' Ist die Bedeutung dieselbe? ''Weitgehend gut'' impliziert ''nicht überall gut'', ''soddisfacente'' impliziert ''ausreichend, aber nicht gut''. Dies ist eine Nuance. Entscheidung nach strenger Auslegung: ok, da keine Tatsachenänderung. Aber ''grundsätzlich bewährt'' = ''ha dato buoni risultati'' ist auch eine leichte Abschwächung? Nein, ''grundsätzlich bewährt'' = ''im Grundsatz bewährt'', ''ha dato buoni risultati'' = ''hat gute Ergebnisse gebracht''. Das ist ähnlich. ''Weitgehend gut'' vs ''soddisfacente'' – ich entscheide ''ok'' als Nuance ohne Tatsachenänderung.'
-      kind: wording
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«DDPS e AFF»: Der deutsche Satz nennt VBS und EFV. Die Übersetzung nennt DDPS und AFF. Nach der Begriffsliste ist DDPS die korrekte italienische Abkürzung für VBS, aber AFF ist die Abkürzung für EFV (Eidgenössische Finanzverwaltung), nicht für EFD (Eidgenössisches Finanzdepartement). Der deutsche Satz hat ''EFV'', nicht ''EFD''. Die Übersetzung hat ''AFF'', was korrekt ist. Warte – ich muss nochmals prüfen: Der deutsche Satz lautet ''VBS und die EFV''. Die Übersetzung lautet ''DDPS e AFF''. Nach Begriffsliste: VBS = DDPS, EFV = AFF. Die Übersetzung ist korrekt. Entscheidung: ok.'
+      detail: '«DDPS e AFF»: Der deutsche Satz nennt VBS und EFV. DDPS und AFF sind laut Begriffsliste andere Stellen als VBS und EFV.'
       kind: actor
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
 rejectedFacts:
 - id: f1
   field: submittedText

@@ -106,7 +106,7 @@ facts:
   statement: In den Jahren 2025 und 2026 werden die Rückzahlungen von Darlehen an die Stiftung FIPOI für bestimmte Organisationen ausgesetzt.
   quote: Zudem werden im Sinne einer dringlichen Stabilisierungsmassnahme in den Jahren 2025 und 2026 für bestimmte internationale Organisationen die Rückzahlungen von Darlehen an die Stiftung FIPOI (Immobilienstiftung für die internationalen Organisationen) ausgesetzt (19,3 bzw. 19,4 Mio. CHF).
 checks:
-  status: fail
+  status: warn
   rules:
   - check: sentence_over_target
     level: warn
@@ -137,47 +137,47 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 3166a7e3d1ff
     kindHashes:
       teaser: 44e31b0f98e8
       summary: b10b5cf3d2dc
       summaryEasy: 900855437e67
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 4
-      detail: '«Gebäuden»: Die Zitate sprechen von ''Liegenschaften'', nicht von ''Gebäuden''. ''Liegenschaft'' ist ein rechtlicher Begriff, der Grundstücke mit allen darauf befindlichen Bauten umfasst, nicht nur Gebäude.'
+    findings: []
     usage:
-      inputTokens: 17263
-      outputTokens: 3408
-      seconds: 24.8
-      calls: 9
-      chf: 0.020582
+      inputTokens: 7299
+      outputTokens: 1488
+      seconds: 6.9
+      calls: 3
+      chf: 0.008843
       structuredOutput: json_schema
     notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«auprès du Parlement»: Der deutsche Satz nennt das Parlament nicht als Adressaten des Antrags. Die Übersetzung fügt hinzu, dass der Kredit ''beim Parlament'' beantragt wird.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«propose»: Der deutsche Satz sagt ''beantragt'', die Übersetzung sagt ''propose'' (schlägt vor). ''Proposer'' ist schwächer als ''solliciter''/''beantragen''.'
+      kind: proposal
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 2
-      detail: '«sanificazione»: Der deutsche Satz sagt ''Liegenschaftssanierungen'' (Gebäudesanierungen), nicht ''Sanificazione'' (Reinigung/Desinfektion im Hygiene-Sinn). Die Übersetzung suggeriert eine andere Art von Massnahme.'
+      detail: '«alla Fondazione per gli immobili delle organizzazioni internazionali (FIPOI)»: Der deutsche Satz nennt nur «Stiftung FIPOI», nicht «Stiftung für die Immobilien der internationalen Organisationen (FIPOI)». Die Übersetzung fügt eine erklärende Bezeichnung hinzu, die im Deutschen nicht steht.'
       kind: addition
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«Propone»: Der deutsche Satz sagt ''beantragt'' (chiede), nicht ''propone'' (schlägt vor). Es geht um einen Antrag des Bundesrats ans Parlament, nicht um einen Vorschlag an die FIPOI.'
-      kind: direction
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«sanare»: Der deutsche Satz sagt ''Sanierung'' (Instandsetzung, Renovierung), nicht ''sanare'' (heilen, finanziell sanieren). Die Übersetzung suggeriert finanzielle Sanierung statt baulicher Sanierung.'
-      kind: addition
-    rounds: 2
+      detail: '«Propone»: Der deutsche Satz sagt «beantragt», die Übersetzung sagt «propone» (schlägt vor). Ein Antrag ist formeller und konkreter als ein Vorschlag.'
+      kind: proposal
 rejectedFacts:
 - id: f3
   field: initialSituation

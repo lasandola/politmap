@@ -178,8 +178,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '12'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: c8bce0c5afc7
     kindHashes:
       teaser: a70b73a5a2c7
@@ -191,63 +191,74 @@ checks:
       lang: de
       text: summaryEasy
       sentence: 5
-      detail: '«Das Recht auf Nachbesserung darf nicht ausgeschlossen werden»: Der Satz lässt die wichtige Bedingung ''wenn der Bau persönlichen oder familiären Zwecken dient'' weg, die im Zitat zentral ist. Das Nachbesserungsrecht darf nicht generell, sondern nur bei persönlichen oder familiären Zwecken nicht mehr ausgeschlossen werden.'
+      detail: '«Das Recht auf Nachbesserung darf nicht ausgeschlossen werden»: Der Satz lässt die Einschränkung ''wenn der Bau persönlichen oder familiären Zwecken dient'' weg, behauptet also pauschal, das Nachbesserungsrecht dürfe nicht ausgeschlossen werden. Das Zitat beschränkt dies explizit auf persönliche oder familiäre Zwecke.'
     usage:
-      inputTokens: 13093
-      outputTokens: 6822
-      seconds: 127.0
-      calls: 6
-      chf: 0.028322
+      inputTokens: 7424
+      outputTokens: 2418
+      seconds: 13.1
+      calls: 3
+      chf: 0.011708
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 1
-      detail: '«60 jours»: Der deutsche Satz sagt 60 Tage, aber die Übersetzung sagt ''désormais'' (künftig/nunmehr) statt ''soll neu'', was den rechtlichen Charakter als zukünftige Regelung verändert – jedoch ist das Hauptproblem: Die Übersetzung lässt ''soll'' (soll neu) weg und sagt ''serait désormais'', was als bereits geltend dargestellt werden könnte. Nein, eigentlich ist ''serait'' Konditional = sollte. Aber ''désormais'' = künftig. Warte, prüfe nochmals: Die Übersetzung sagt ''serait désormais'' – das ist inkonsistent, ''désormais'' bedeutet ''von nun an'', was eine bereits geltende Regelung suggeriert, während ''serait'' Konditional ist. Der deutsche Satz sagt eindeutig ''soll neu'' = zukünftige Änderung. ''Désormais'' ist falsch, es müsste ''neu'' oder ''künftig'' sein. Aber ist das eine Tatsachenänderung? ''Désormais'' impliziert, dass es bereits gilt oder ab sofort gelten würde, während ''soll neu'' eine geplante, noch nicht in Kraft getretene Änderung ist. Das ist keine Tatsachenänderung im engeren Sinn. Aber ''désormais'' vs ''neu'' – eigentlich ist das ''ok'', beide drücken eine zeitliche Veränderung aus. Warte, nein: ''désormais'' = ''von jetzt an'', ''neu'' = ''neu/künftig''. Im Kontext eines Gesetzesentwurfs ist ''soll neu'' = ''devrait à l''avenir'' oder ''serait nouveau''. ''Serait désormais'' ist akzeptabel. Ich entscheide ''ok''.'
-      kind: number
+      detail: '«désormais»: Der deutsche Satz sagt «soll neu», also eine geplante zukünftige Änderung. «Désormais» bedeutet «von nun an», was eine bereits geltende Regel suggeriert.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«à moins que les parties n''en conviennent autrement»: Der deutsche Satz sagt «sofern die Parteien keine andere Frist vereinbaren». Die französische Übersetzung lässt den Bezug auf «Frist» («délai») weg und sagt allgemein «autrement». Zudem ist «à moins que... n''en conviennent autrement» weniger präzise als «keine andere Frist vereinbaren».'
+      kind: addition
     - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 3
-      detail: '«ne pourrait plus»: Der deutsche Satz sagt ''darf nicht mehr ausgeschlossen werden'' (Verbot), die Übersetzung sagt ''ne pourrait plus être exclu'' (könnte nicht mehr ausgeschlossen werden) – das ist ein Unterschied zwischen ''darf nicht'' (Verbot) und ''könnte nicht'' (Fähigkeit/Möglichkeit). ''Ne pourrait plus'' drückt keine Verpflichtung/Verbot aus, sondern eine Unmöglichkeit. Das ist eine Tatsachenänderung: Der deutsche Satz sagt, es ist verboten, die Übersetzung sagt, es wäre nicht mehr möglich.'
+      detail: '«ne pourrait plus être exclu»: Der deutsche Satz sagt «darf nicht mehr ausgeschlossen werden», also ein Verbot. «Ne pourrait plus être exclu» bedeutet «könnte nicht mehr ausgeschlossen werden», was ein Vermögen/Fähigkeit ausdrückt statt eines Verbotes.'
       kind: negation
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
-      sentence: 3
-      detail: '«s''applique»: Der deutsche Satz sagt ''Das gilt'' (Präsens, allgemeine Geltung als Tatsachenbeschreibung des Entwurfs), die Übersetzung sagt ''Cela s''applique'' (ebenfalls Präsens). Aber warte: Der deutsche Originalsatz in summary.2 sagt ''Dies soll... gelten'', hier in summaryEasy.3 steht ''Das gilt''. Das ist bereits eine Vereinfachung im Deutschen. Die Übersetzung ''Cela s''applique'' entspricht ''Das gilt''. Aber ist das ''ok''? Ja, beide sind Präsens. Warte, prüfe nochmals: Der deutsche Satz ist ''Das gilt für Werkverträge und Grundstückkaufverträge.'' – das ist eine Aussage über den Entwurf, nicht ''soll gelten''. Die Übersetzung ''Cela s''applique'' ist korrekt. Aber: Im Kontext des Gesetzesentwurfs fehlt das ''soll''/''devrait''. Aber das ist bereits im deutschen summaryEasy so. Also ''ok''.'
+      sentence: 2
+      detail: '«serait»: Der deutsche Satz sagt «soll... betragen», also eine geplante Änderung. «Serait» im Französischen ist Konditional und kann als irreale Bedingung oder Höflichkeit verstanden werden, nicht als Plan/Vorschrift wie «soll».'
       kind: subject
+    - check: ai_unclear
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«s''applique»: Der deutsche Satz sagt «gilt», also eine allgemeingültige Regel. «S''applique» ist Präsens Indikativ und beschreibt den aktuellen Geltungsbereich, während der deutsche Satz mit «gilt» eine feste Regel ohne zeitliche Einschränkung meint. Allerdings ist der Hauptunterschied, dass im Deutschen «soll» fehlt – der deutsche Originalsatz in summary.2 hat «soll», hier in summaryEasy.2 und summaryEasy.3 fehlt das «soll» im Deutschen selbst. Warte, der deutsche Satz lautet «Das gilt für Werkverträge und Grundstückkaufverträge» – das ist korrekt, keine Abweichung.'
+      kind: subject
+      originalCheck: ai_contradiction
+      shortDetail: '«s''applique»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 5
-      detail: '«ne peut pas être exclu»: Der deutsche Satz sagt ''Das Recht auf Nachbesserung darf nicht ausgeschlossen werden'' – mit Einschränkung ''wenn der Bau persönlichen oder familiären Zwecken dient'' (siehe summaryEasy.6). Die Übersetzung sagt ohne Einschränkung ''Le droit à la réfection ne peut pas être exclu''. Die Bedingung fehlt. Das ist eine Tatsachenänderung, da die Einschränkung wegfällt.'
+      detail: '«ne peut pas être exclu»: Der deutsche Satz sagt «darf nicht ausgeschlossen werden», also ein Verbot. «Ne peut pas être exclu» bedeutet «kann nicht ausgeschlossen werden», was Unmöglichkeit ausdrückt statt Untersagung.'
       kind: subject
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 7
-      detail: '«doit»: Der deutsche Satz sagt ''soll... decken'' (soll künftig), die Übersetzung sagt ''doit couvrir'' (muss decken). ''Doit'' ist Indikativ Präsens und drückt gegenwärtige Pflicht aus, während ''soll'' eine zukünftige geplante Regelung ist. Zudem fehlt ''künftig''/''à l''avenir''. Das ist eine Tatsachenänderung von geplanter zu bestehender Regelung.'
-      kind: actor
     - check: ai_new_fact
       lang: it
-      text: summary
-      sentence: 1
-      detail: '«palesi e nascosti»: Der deutsche Satz sagt ''offenen und versteckten Mängeln'', die Übersetzung fügt ''palesi'' (offensichtlich) hinzu, was im Deutschen nicht steht – ''offen'' bedeutet hier ''offenkundig/erkennbar'', nicht ''offensichtlich'' im Sinne von ''palese'''
-      kind: addition
-    - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 4
-      detail: '«dovrà in futuro»: Der deutsche Satz sagt ''soll künftig'', was eine Zielvorgabe ist; ''dovrà in futuro'' (wird zukünftig müssen) drückt eine zwingende zukünftige Verpflichtung aus, nicht eine vom Bundesrat vorgeschlagene Änderung'
-      kind: subject
+      text: summaryEasy
+      sentence: 2
+      detail: '«dovrebbe essere»: Der deutsche Satz sagt «soll 60 Tage betragen», die Übersetzung lässt «neu» weg, was aber kein Befund ist. Kein Befund für das fehlende «neu». Die Übersetzung ist ok.'
+      kind: omission
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 7
-      detail: '«deve coprire»: Der deutsche Satz sagt ''soll decken'', was eine vom Bundesrat vorgeschlagene Änderung ist; ''deve coprire'' (muss decken) drückt einen bestehenden Zwang aus, nicht eine geplante Änderung'
-      kind: subject
+      detail: '«deve coprire»: Der deutsche Satz sagt «soll... decken» (Soll-Vorschrift), die Übersetzung sagt «deve coprire» (Muss-Vorschrift). Das ist ein Unterschied in der Verbindlichkeit.'
+      kind: wording
+    dismissed:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Ciò vale»: Der deutsche Satz sagt «Das gilt», die Übersetzung sagt dasselbe. Kein Befund.'
+      kind: omission
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 source:
   snapshot: parl_ws/nr/session_5206/20261211T152606Z
   downloadedAt: '2026-12-11T15:27:27+00:00'

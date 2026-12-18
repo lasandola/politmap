@@ -123,7 +123,7 @@ facts:
   statement: Der Bundesrat beantragt die Annahme des Postulates.
   quote: Annahme
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -156,58 +156,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: e06329517625
     kindHashes:
       teaser: 8cf2efaea697
       summary: d17c2fcf4b5a
       summaryEasy: 39a1db8d810d
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Verbrauchsoptimierungen»: Im Zitat steht ''Verbrauchsoptimierungen (Solarmanager)'', nicht nur ''Verbrauchsoptimierungen'' ohne den Zusatz.'
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«berücksichtigt die Versorgungssicherheit nicht ausreichend»: Die Zitate sagen, dass die Jahresproduktion ''kein allein entscheidender Parameter bezüglich Versorgungssicherheit'' ist, nicht dass die Versorgungssicherheit ''nicht ausreichend'' berücksichtigt wird.'
+    findings: []
     usage:
-      inputTokens: 17738
-      outputTokens: 4224
-      seconds: 20.4
-      calls: 10
-      chf: 0.023315
+      inputTokens: 7009
+      outputTokens: 1590
+      seconds: 6.6
+      calls: 3
+      chf: 0.008975
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«mieux prévenir»: Der deutsche Satz sagt ''stärker gewichtet werden kann'', nicht ''besser verhindert werden kann''. Die Übersetzung ändert den Gegenstand der Prüfung von Gewichtung zu Verbesserung der Prävention.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
       text: summary
       sentence: 2
-      detail: '«à la construction de»: Der deutsche Satz sagt nicht, dass Beiträge an die Errichtung gekoppelt werden sollen, sondern Beiträge an Speichermöglichkeiten, Verbrauchsoptimierungen oder Fassaden-PV gekoppelt werden sollen – die Koppelung selbst ist das Thema, nicht die Koppelung an die Errichtung.'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«pourraient être couplées»: Der deutsche Satz sagt «sollen eventuell gekoppelt werden», was eine Prüfung und mögliche Anordnung bedeutet; «pourraient» suggeriert eine reine Möglichkeit oder Option, nicht die gleiche Verbindlichkeit von «sollen» plus «eventuell».'
+      detail: '«e della penuria di energia elettrica nel periodo invernale»: Der deutsche Satz nennt nur ''Winterstromlücken'', nicht zusätzlich ''Strommangel im Winterzeitraum'' als zwei getrennte Phänomene.'
       kind: addition
     - check: ai_contradiction
       lang: it
-      text: summary
-      sentence: 2
-      detail: '«e se i contributi possano essere vincolati»: Der deutsche Satz sagt ''Beiträge... gekoppelt werden'' als Prüfgegenstand, die Übersetzung fügt mit ''possano'' eine Möglichkeit ein, die im Deutschen nicht steht – der deutsche Satz stellt dies als Prüfgegenstand dar, nicht als bloße Möglichkeit'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
       text: summaryEasy
       sentence: 2
-      detail: '«sia più prioritario»: Der deutsche Satz sagt ''stärker gewichtet werden kann'', die Übersetzung sagt ''prioritario'' – dies ist eine Nuance, aber ''più prioritario'' impliziert einen Vergleich mit anderen Prioritäten, der im Deutschen nicht explizit steht'
-      kind: wording
-    rounds: 2
+      detail: '«sia più prioritario»: Der deutsche Satz sagt ''stärker gewichtet werden kann'', nicht dass es ''mehr prioritär'' sein soll.'
+      kind: subject
 source:
   snapshot: parl_ws/nr/session_5210/20261211T153318Z
   downloadedAt: '2026-12-11T15:35:04+00:00'

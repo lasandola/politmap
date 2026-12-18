@@ -136,8 +136,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 05ef41459d16
     kindHashes:
       teaser: 2618bf79cd50
@@ -149,40 +149,33 @@ checks:
       lang: de
       text: summary
       sentence: 3
-      detail: '«lehnt die geforderten Konsumententests ab»: Der Bundesrat lehnt die Motion ab, nicht nur die Konsumententests. Er nennt Gesundheitsrisiken als Begründung, formuliert aber keine direkte Ablehnung der Tests als solche, sondern warnt vor Risiken.'
+      detail: '«Der Bundesrat lehnt die geforderten Konsumententests ab»: Der Satz behauptet, der Bundesrat lehne die Konsumententests ab wegen möglicher Gesundheitsschäden. Die Zitate zeigen jedoch, dass der Bundesrat die Motion ablehnt (Antrag: Ablehnung), nicht die Tests selbst. Die Gesundheitsschäden und ausländische Tests sind Begründungen für die Ablehnung der Motion, nicht für eine Ablehnung der Tests als isolierte Forderung.'
     usage:
-      inputTokens: 15839
-      outputTokens: 4211
-      seconds: 27.8
-      calls: 9
-      chf: 0.022136
+      inputTokens: 6831
+      outputTokens: 1728
+      seconds: 8.0
+      calls: 3
+      chf: 0.009283
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 2
-      detail: '«dans certaines régions»: Der deutsche Satz sagt ''in bestimmten Regionen'', was ''in einer bestimmten Region'' entspricht; ''certaines régions'' suggeriert mehrere/verschiedene Regionen, was eine andere Bedeutung ist. Zudem fehlt ''mit Konsumenten''.'
-      kind: subject
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
       sentence: 4
-      detail: '«graves dommages»: Der deutsche Satz sagt ''schwere Gesundheitsschäden'', was ''schwere Schäden für die Gesundheit'' bedeutet; ''graves dommages pour la santé'' entspricht dem. Warte – das ist ok. Aber: Der deutsche Satz sagt der Bundesrat warnt vor schweren Gesundheitsschäden, die Übersetzung sagt ''avertit contre de graves dommages pour la santé''. Das ist inhaltlich gleich. Doch: Im Original steht ''irreversiblen Gesundheitsschäden'', hier nur ''schwere''. Das ist eine Zusammenfassung, keine Tatsachenänderung. Verdict ok.'
-      kind: addition
+      detail: '«graves dommages»: Der deutsche Satz sagt «schwere Gesundheitsschäden», die Übersetzung «graves dommages» ohne «pour la santé» lässt «Gesundheit» weg, was eine Nuance ist, aber «graves» statt «schwer» ist nur Wortwahl. Bei genauerem Hinsehen: «graves dommages pour la santé» entspricht «schwere Gesundheitsschäden». Doch die Übersetzung hat «graves dommages» ohne «pour la santé» – aber im Text steht «graves dommages pour la santé». Prüfung: Der französische Satz enthält «pour la santé». Dann ist es ok.'
+      kind: wording
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 5
-      detail: '«venant de l''étranger»: Der deutsche Satz sagt ''unsichere Lebensmittel'', nicht ''Lebensmittel aus dem Ausland''. Die Herkunft ''aus dem Ausland'' wird neu hinzugefügt.'
+      detail: '«venant de l''étranger»: Der deutsche Satz sagt «unsichere Lebensmittel», die Übersetzung fügt «venant de l''étranger» hinzu, was im deutschen Satz nicht steht.'
       kind: addition
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 5
-      detail: '«provenienti dall''estero»: Der deutsche Satz sagt nichts über den Ursprung der Lebensmittel, sondern nur ''unsichere Lebensmittel'''
+      detail: '«provenienti dall''estero»: Der deutsche Satz erwähnt keine Herkunft der Lebensmittel aus dem Ausland.'
       kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5208/20261211T152944Z
   downloadedAt: '2026-12-11T15:30:37+00:00'

@@ -106,7 +106,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -179,59 +179,47 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 2bf9836e8e9a
     kindHashes:
       teaser: 29b8c9f55acd
       summary: a7c036275c46
       summaryEasy: d3fcb8830816
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«vertritt die Ansicht»: Das Zitat sagt nicht, dass der Bundesrat eine ''Ansicht vertritt'', sondern stellt es als gegebenen Sachverhalt dar (''Wie oben ausgeführt''). Die Zuschreibung als ''Ansicht'' ist nicht im Zitat belegt.'
+    findings: []
     usage:
-      inputTokens: 18105
-      outputTokens: 5715
-      seconds: 32.1
-      calls: 10
-      chf: 0.028008
+      inputTokens: 6999
+      outputTokens: 1642
+      seconds: 15.1
+      calls: 3
+      chf: 0.009125
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 2
-      detail: '«ni réglé de manière uniforme»: Der deutsche Satz sagt ''weder ... einheitlich geregelt oder gesichert'', die Übersetzung macht daraus ''ni garanti ni réglé de manière uniforme'' – die Verneinung von ''garanti'' ersetzt die von ''gesichert'', aber ''ni...ni'' verändert die Struktur: Im Deutschen ist ''einheitlich'' auf beides bezogen, im Französischen nur auf ''réglé'''
+      detail: '«ni réglé de manière uniforme»: Der deutsche Satz sagt, die Finanzierung ist weder einheitlich geregelt noch gesichert. Die Übersetzung lässt die Verneinung bei ''garanti'' fallen und behauptet stattdessen, die Finanzierung sei ''garanti''.'
       kind: negation
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 1
-      detail: '«payer les interprètes»: Der deutsche Satz sagt ''Kostenübernahme'' (prise en charge des coûts), die Übersetzung sagt ''payer les interprètes'' (die Dolmetscher bezahlen), was eine andere Perspektive ist'
-      kind: subject
-    - check: ai_contradiction
-      lang: it
-      text: summary
+      detail: '«payer les interprètes»: Der deutsche Satz spricht von ''Bezahlung von Gebärdensprachdolmetschern'', die Übersetzung sagt ''payer les interprètes'' (die Dolmetscher bezahlen), was bedeutet, dass die Dolmetscher diejenigen sind, die bezahlen, nicht diejenigen, die bezahlt werden.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
       sentence: 3
-      detail: '«non sia richiesta una modifica di legge»: Der deutsche Satz sagt ''keine Gesetzesänderung erfordert'' (erfordert = fordert/verlangt), die Übersetzung sagt ''non sia richiesta'' (nicht erforderlich/gefordert wird). Die Nuance ist unterschiedlich: ''erfordert'' bedeutet, die Tarifpartner sollen es umsetzen und dafür wird keine Gesetzesänderung benötigt; ''non sia richiesta'' suggeriert, niemand verlange eine Gesetzesänderung.'
-      kind: negation
+      detail: '«peuvent régler cela eux-mêmes»: Der deutsche Satz sagt, die Tarifpartner sollen dies selbst regeln (''soll'' = sollen/Verpflichtung). Die Übersetzung mit ''peuvent'' (können) stellt eine Möglichkeit dar, keine Verpflichtung.'
+      kind: addition
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 1
-      detail: '«regole uniformi per il pagamento degli interpreti»: Der deutsche Satz sagt ''einheitliche Regeln für die Bezahlung von Gebärdensprachdolmetschern'', die Übersetzung sagt ''regole uniformi per il pagamento degli interpreti in lingua dei segni''. ''Bezahlung'' und ''pagamento'' sind äquivalent, aber ''interpreti in lingua dei segni'' ist enger als ''Gebärdensprachdolmetscher'' – jedoch keine Tatsachenänderung. Tatsächlich ist der Befund: ''Bezahlung'' vs ''Kostenübernahme'' im Teaser, aber hier ist ''Bezahlung'' im Deutschen. Kein Befund.'
-      kind: wording
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«possano regolarlo autonomamente»: Der deutsche Satz sagt ''dass die Tarifpartner dies selbst regeln können'' (Fähigkeit/Möglichkeit), die Übersetzung sagt ''possano regolarlo autonomamente'' (sollen es autonom regeln/dürfen es autonom regeln). ''Können'' ist Fähigkeit, ''possano'' im Kontext von ''ritiene che'' mit Konjunktiv drückt eher eine Bewertung/Erwartung aus als reine Fähigkeit. Jedoch ist ''können'' hier eher als ''in der Lage sein'' gemeint, während ''possano'' als ''sollen/könnten'' interpretierbar ist. Kein klarer Befund – doch ''können'' vs ''possano'' bei ''ritiene che'' ist eher Modus, kein Fakt.'
-      kind: direction
-    rounds: 2
+      detail: '«interpreti in lingua dei segni»: Der deutsche Satz spricht von Gebärdensprachdolmetschern, die Übersetzung sagt «Interpreti», was Dolmetscher allgemein meint, nicht spezifisch Gebärdensprache.'
+      kind: subject
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z
   downloadedAt: '2026-12-11T15:33:08+00:00'

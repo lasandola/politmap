@@ -123,7 +123,7 @@ facts:
   statement: Das Abkommen benötigt die Genehmigung der Parlamente beider Länder, um in Kraft zu treten.
   quote: Das Abkommen, das Bundesrätin Karin Keller-Sutter und der damalige britische Schatzkanzler Jeremy Hunt am 21. Dezember 2023 unterzeichnet haben, bedarf der Genehmigung durch die Parlamente beider Länder, bevor es in Kraft treten kann.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -166,35 +166,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 384b81bb3ee1
     kindHashes:
       teaser: dc083f1a178c
       summary: 93941b7c02da
       summaryEasy: 6d79567cc2c2
     sentences: 33
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«Das gilt für Banken, Versicherungen und die Vermögensverwaltung»: Das Zitat nennt zusätzlich Wertpapierdienstleistungen und Finanzmarktinfrastrukturen für professionelle Kunden; der Satz lässt diese Bereiche aus'
+    findings: []
     usage:
-      inputTokens: 18103
-      outputTokens: 3817
-      seconds: 53.7
-      calls: 9
-      chf: 0.022313
+      inputTokens: 7533
+      outputTokens: 1609
+      seconds: 7.1
+      calls: 3
+      chf: 0.009347
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«ricchi»: Der deutsche Satz sagt nicht, dass die Kunden ''reich'' sind, sondern nennt nur die objektive Schwelle von 2 Millionen Pfund in summaryEasy.5.'
+      detail: '«ricchi»: Der deutsche Satz sagt nicht, dass die Kunden ''reich'' sind, sondern nennt nur die objektive Vermögensgrenze von 2 Millionen Pfund.'
       kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5207/20261211T152759Z
   downloadedAt: '2026-12-11T15:29:15+00:00'

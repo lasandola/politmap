@@ -128,8 +128,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: e839356cf061
     kindHashes:
       teaser: 3674d083da9f
@@ -137,17 +137,17 @@ checks:
       summaryEasy: b5e537e9e0d1
     sentences: 9
     findings:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: de
       text: summaryEasy
       sentence: 1
-      detail: '«neues Gesetz»: Die Zitate sprechen von einem neuen Tatbestand im StGB, nicht von einem neuen Gesetz.'
+      detail: '«neues Gesetz»: Das Zitat spricht von einem eigenständigen Tatbestand im StGB, nicht von einem neuen Gesetz. Der Satz behauptet eine andere Rechtsform.'
     usage:
-      inputTokens: 16728
-      outputTokens: 3723
-      seconds: 23.5
-      calls: 10
-      chf: 0.021206
+      inputTokens: 5189
+      outputTokens: 403
+      seconds: 4.1
+      calls: 3
+      chf: 0.004322
       structuredOutput: json_schema
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z

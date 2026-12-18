@@ -153,8 +153,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 117b654e61af
     kindHashes:
       teaser: 80d7cf098548
@@ -165,45 +165,36 @@ checks:
     - check: ai_new_fact
       lang: de
       text: summary
-      sentence: 3
-      detail: '«unter anderem»: Das Zitat nennt sechs konkrete Gesetze, aber nicht ''unter anderem''; es ist eine abschliessende Aufzählung. Die Formulierung ''unter anderem'' deutet an, es gäbe noch weitere, was weder in den Zitaten noch in den amtlichen Angaben steht.'
+      sentence: 4
+      detail: '«eine einheitliche Regelung für die Zustellung von Steuersachen»: Das Zitat sagt, dass eine einheitliche Regelung für die Zustellung von Steuersachen an Wochenenden und Feiertagen auf Bundes- und Kantonsebene gelten soll. Der Satz lässt ''an Wochenenden und Feiertagen'' weg, was eine wesentliche Einschränkung des Geltungsbereichs auslässt. Der Satz behauptet eine allgemeinere Regelung als im Zitat vorgesehen.'
     - check: ai_new_fact
       lang: de
-      text: summary
-      sentence: 4
-      detail: '«Laut Bundesrat»: Das Zitat sagt ''Damit soll künftig'', nicht ''Laut Bundesrat soll''. Die Zuschreibung an den Bundesrat steht nicht im Zitat, sondern im vorhergehenden Satz des Zitats (''gemäss dem Vorschlag des Bundesrats''), der aber nicht als Zitat für diesen Satz angegeben ist.'
-    usage:
-      inputTokens: 17658
-      outputTokens: 4642
-      seconds: 21.1
-      calls: 9
-      chf: 0.024521
-      structuredOutput: json_schema
-    notes:
-    - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 4
-      detail: '«également»: Der deutsche Satz enthält kein «auch» oder «zudem» in der Bedeutung von «également»; «zudem» am Satzanfang bezieht sich auf den vorherigen Satz, nicht auf die Regelung selbst'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
       text: summaryEasy
       sentence: 6
-      detail: '«aussi»: Der deutsche Satz enthält kein «auch»; «soll dies auch» wäre die entsprechende Übersetzung, aber «soll dies» ohne «auch» steht im Deutschen'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«dovrà»: Der deutsche Satz sagt «soll», nicht «muss/wird müssen» - die Übersetzung behauptet eine stärkere Notwendigkeit/Zukunftspflicht als im Original'
-      kind: addition
+      detail: '«dies auch für Steuersachen auf Bundes- und Kantonsebene gelten»: Das Zitat sagt, eine einheitliche Regelung für die Zustellung von Steuersachen ''an Wochenenden und Feiertagen'' auf Bundes- und Kantonsebene soll gelten. Der Satz lässt ''an Wochenenden und Feiertagen'' vollständig weg und behauptet damit einen allgemeineren Geltungsbereich als im Zitat vorgesehen.'
+    usage:
+      inputTokens: 7154
+      outputTokens: 1986
+      seconds: 10.1
+      calls: 3
+      chf: 0.01025
+      structuredOutput: json_schema
+    notes:
     - check: ai_contradiction
       lang: it
       text: summary
+      sentence: 2
+      detail: '«dovrà valere»: Der deutsche Satz sagt «soll gelten», was eine Absicht ausdrückt. «Dovrà» (Zukunftsform von «dovere») drückt eine Notwendigkeit oder zwingende Zukunft aus, nicht die gewünschte Soll-Regelung.'
+      kind: wording
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
       sentence: 3
-      detail: '«la legge sul Tribunale federale»: Der deutsche Satz nennt das «Bundesgerichtsgesetz», nicht «das Gesetz über das Bundesgericht/Tribunale federale» - es handelt sich um ein Gesetz, nicht um eine Verfassungsbestimmung über das Gericht selbst'
-      kind: actor
+      detail: '«notamment»: Der deutsche Satz sagt «unter anderem», die Übersetzung mit «notamment» suggeriert eine beispielhafte Auswahl ohne Anspruch auf Vollständigkeit, was dem deutschen «unter anderem» entspricht. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 source:
   snapshot: parl_ws/nr/session_5210/20261211T153318Z
   downloadedAt: '2026-12-11T15:34:56+00:00'

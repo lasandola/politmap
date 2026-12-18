@@ -100,7 +100,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -123,35 +123,31 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 1006dd90092f
     kindHashes:
       teaser: 0a83c3a0119a
       summary: 1709b9e92c63
       summaryEasy: 1f138d601055
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«im Einklang mit dem internationalen Recht»: Das Zitat sagt ''im Einklang mit dem internationalen Recht'', der Satz lässt das ''könnte'' fallen und stellt es als feste Aussage dar.'
+    findings: []
     usage:
-      inputTokens: 14623
-      outputTokens: 6872
-      seconds: 41.0
-      calls: 9
-      chf: 0.02939
+      inputTokens: 6459
+      outputTokens: 1053
+      seconds: 4.6
+      calls: 3
+      chf: 0.007034
       structuredOutput: json_schema
-    notes:
+    dismissed:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 1
-      detail: '«un examen de la Commission de la concurrence»: Der deutsche Satz sagt ''eine Prüfung'', nicht ''ein Examen''; ''examen'' ist hier akzeptabel, aber ''Prüfung'' im Deutschen ist umfassender als nur ''examen''. Jedoch: Der deutsche Satz sagt ''eine Prüfung der Wettbewerbskommission'', die Übersetzung sagt ''un examen de la Commission de la concurrence'' – das ist inhaltlich gleich. Kein Befund. Warte: ''Prüfung'' vs ''examen'' ist gleichbedeutend. Aber: Der deutsche Satz hat keine ''Struktur, Vorrechte und Mittel'' wie in fr.summary.1, sondern nur ''eine Prüfung der Wettbewerbskommission''. Das ist korrekt gekürzt. Kein Befund.'
-      kind: subject
-    rounds: 2
+      detail: '«un examen»: Der deutsche Satz sagt "eine Prüfung", die Übersetzung sagt "un examen" (eine Prüfung), aber der deutsche Satz sagt nicht nur "Prüfung" sondern es fehlt "Struktur, Vorrechte und Mittel" – doch tatsächlich sagt der deutsche Satz nur "eine Prüfung der Wettbewerbskommission", was dem französischen "un examen de la Commission de la concurrence" entspricht. Kein Befund.'
+      kind: omission
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z
   downloadedAt: '2026-12-11T15:32:12+00:00'

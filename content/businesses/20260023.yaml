@@ -129,7 +129,7 @@ facts:
   statement: Laut Bundesrat dient das Paket als Grundlage zur langfristigen Sicherung von Stabilität, Wettbewerbsfähigkeit und institutioneller Unabhängigkeit der Schweiz.
   quote: Der Bundesrat betrachtet das Paket als zukunftsweisende Grundlage, um Stabilität, Wettbewerbsfähigkeit und die institutionelle Unabhängigkeit der Schweiz langfristig zu sichern.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -201,43 +201,37 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-13'
-    promptVersion: '9'
+    date: '2026-12-17'
+    promptVersion: '14'
     textsHash: 4f5c685f7484
+    kindHashes:
+      teaser: 20f228822901
+      summary: d9046712e3d0
+      summaryEasy: 50255a04c307
     sentences: 36
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 7
-      detail: '«langfristig»: Das Zitat sagt ''langfristig zu sichern'', der Satz lässt ''institutionelle Unabhängigkeit der Schweiz'' weg. Das ist keine neue Tatsache, aber ''langfristig'' steht im Zitat als Adverb zum Sichern, nicht als Adjektiv. Kein Widerspruch, aber ''langfristig'' als Eigenschaft des Sollens ist ok. Prüfung: Der Satz sagt ''langfristig Stabilität und Wettbewerbsfähigkeit sichern'' statt ''Stabilität, Wettbewerbsfähigkeit und institutionelle Unabhängigkeit langfristig zu sichern''. Das Weglassen von ''institutionelle Unabhängigkeit'' ist eine Kürzung, keine neue Tatsache. Verdict: ok.'
+    findings: []
     usage:
-      inputTokens: 35501
-      outputTokens: 8746
-      seconds: 136.8
-      calls: 13
-      chf: 0.047539
+      inputTokens: 9800
+      outputTokens: 2313
+      seconds: 16.5
+      calls: 3
+      chf: 0.012819
       structuredOutput: json_schema
-    rounds: 2
     notes:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 2
-      detail: '«la participation aux programmes de l''UE»: Der deutsche Satz sagt ''EU-Programme'', nicht ''Teilnahme an EU-Programmen'' – die Übersetzung fügt ''participation'' hinzu, was im Deutschen nicht steht'
-      kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 1
-      detail: '«la collaboration avec l''UE»: Der deutsche Satz sagt ''die Zusammenarbeit mit der EU sichern'', die Übersetzung sagt ''sécuriser la collaboration'' – doch der Kontext des Geschäfts ist der bilaterale Weg, nicht generell ''Zusammenarbeit''; zudem fehlt ''bilateralen Weg'''
+      detail: '«des adaptations des accords sur le marché intérieur»: Der deutsche Satz sagt ''Anpassungen von Binnenmarktabkommen'', die Übersetzung sagt ''Anpassungen der Abkommen über den Binnenmarkt''. Die Übersetzung suggeriert, es gehe um Anpassungen bestehender Abkommen, während der deutsche Satz von Anpassungen (neuer/durch neuer) Binnenmarktabkommen spricht. Zudem fehlt ''neue'' bei den Abkommen zu Strom, Lebensmittelsicherheit und Gesundheit im Französischen nicht, aber die Formulierung ''de nouveaux accords'' bezieht sich nur auf die letztgenannten, während ''Anpassungen von Binnenmarktabkommen'' im Deutschen keine neuen Abkommen impliziert.'
       kind: subject
-    - check: ai_contradiction
+    - check: ai_unclear
       lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«Il y a de nouvelles règles»: Der deutsche Satz sagt ''Es gibt neue Regeln'', die Übersetzung sagt ''Il y a de nouvelles règles'' – aber im Deutschen steht ''neue Regeln für staatliche Beihilfen und EU-Programme'' als Beschreibung des Paketinhalts, während ''Il y a'' allgemeiner ''es gibt'' bedeutet; die eigentliche Abweichung ist, dass der deutsche Satz die Inhalte des Pakets aufzählt (Anpassungen, Regeln, Programme etc.), während die Übersetzung ''de nouvelles règles'' nur für Beihilfen und Programme behauptet, was eine Verengung ist. Doch genauer: Der deutsche Satz sagt ''Es gibt neue Regeln für staatliche Beihilfen und EU-Programme'' – das ist falsch wiedergegeben, da im Deutschen die Inhalte des Pakets beschrieben werden, nicht dass es neue Regeln gibt. Warte – der deutsche Satz lautet ''Es gibt neue Regeln für staatliche Beihilfen und EU-Programme''. Die Übersetzung sagt ''Il y a de nouvelles règles pour les aides d''État et les programmes de l''UE''. Das ist inhaltlich gleich. Doch: Im Deutschen ist das Teil der Aufzählung der Paketinhalte, im Französischen auch. Tatsächlich ist ''Il y a'' eine freiere Übersetzung von ''Es gibt''. Aber: Der deutsche Satz steht im Kontext der Vereinfachten Sprache und beschreibt was das Paket enthält. ''Il y a'' ist akzeptabel. Doch – der deutsche Originalsatz ''fr.summaryEasy.4'' übersetzt ''Es gibt neue Regeln für staatliche Beihilfen und EU-Programme''. Die französische Übersetzung ''Il y a de nouvelles règles pour les aides d''État et les programmes de l''UE'' entspricht dem inhaltlich. Aber: Der deutsche Satz in ''fr.summary.2'' sagt ''Regeln zu staatlichen Beihilfen, EU-Programme'' – dort ist ''EU-Programme'' kein Regelgegenstand. In ''fr.summaryEasy.4'' wird behauptet, es gebe neue Regeln für BEIDES, Beihilfen UND EU-Programme. Der deutsche Satz sagt das explizit so. Also ok? Nein, warte – ich prüfe nochmals: Der deutsche Satz ''Es gibt neue Regeln für staatliche Beihilfen und EU-Programme'' behauptet, es gäbe Regeln für EU-Programme. Das ist eine neue Tatsache gegenüber dem deutschen Original in ''fr.summary.2'', wo ''EU-Programme'' als eigener Punkt ohne ''Regeln'' steht. Aber hier in summaryEasy ist der deutsche Satz selbst der Maßstab, und der sagt explizit ''neue Regeln für ... EU-Programme''. Also muss ich den deutschen Satz als richtig annehmen. Dann ist die Übersetzung ''ok''. Korrigiere mich: Die Übersetzung sagt ''les programmes de l''UE'', der deutsche Satz sagt ''EU-Programme'' – das ist gleich. ''Il y a'' für ''Es gibt'' – gleiche Bedeutung. Also ok.'
-      kind: subject
+      detail: '«de nouvelles règles»: Der deutsche Satz sagt ''Es gibt neue Regeln'', die Übersetzung sagt ''Il y a de nouvelles règles''. Beide sagen ''neue Regeln''. Aber der deutsche Satz sagt ''Es gibt neue Regeln für staatliche Beihilfen und EU-Programme'', während die Übersetzung ''de nouvelles règles pour les aides d''État et les programmes de l''UE'' sagt. Die Übersetzung fügt explizit ''règles'' hinzu, wo der deutsche Satz nur ''neue Regeln für'' sagt. Warte, das ist gleich. Tatsächlich: Der deutsche Satz sagt ''neue Regeln für staatliche Beihilfen und EU-Programme'', die Übersetzung sagt ''de nouvelles règles pour les aides d''État et les programmes de l''UE''. Das ist korrekt. Aber der deutsche Satz beginnt mit ''Es gibt'', die Übersetzung mit ''Il y a''. Das ist gleichbedeutend. Korrektur: ok.'
+      kind: addition
+      originalCheck: ai_new_fact
+      shortDetail: '«de nouvelles règles»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
 source:
   snapshot: parl_ws/nr/session_5216/20261213T060116Z
   downloadedAt: '2026-12-13T06:02:23+00:00'

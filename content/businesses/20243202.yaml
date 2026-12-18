@@ -158,8 +158,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: c07cc49a5425
     kindHashes:
       teaser: e1726d88087a
@@ -171,62 +171,37 @@ checks:
       lang: de
       text: summaryEasy
       sentence: 1
-      detail: '«neue Pflicht»: Die Zitate sprechen von Ergänzung einer bestehenden Zusammenarbeitspflicht (Art. 11 BGSA), nicht von einer neuen Pflicht'
+      detail: '«neue Pflicht»: Der Satz behauptet eine «neue Pflicht zur Zusammenarbeit», aber es geht um die Erweiterung einer bestehenden Zusammenarbeitspflicht (Art. 11 BGSA) auf weitere Ämter, nicht um eine völlig neue Pflicht. Das Zitat spricht von «ergänzt» und «auch», was eine Ausweitung impliziert.'
     usage:
-      inputTokens: 13311
-      outputTokens: 3624
-      seconds: 23.9
-      calls: 8
-      chf: 0.018859
+      inputTokens: 8579
+      outputTokens: 1514
+      seconds: 8.3
+      calls: 4
+      chf: 0.009689
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 2
-      detail: '«transferts de cadres d''actions»: Der deutsche Satz sagt «Mantelhandel» (Handel mit Mantelfirmen), die Übersetzung sagt «transferts de cadres d''actions» (Übertragungen von Aktienrahmen/Aktienstrukturen), was ein anderer Gegenstand ist.'
-      kind: subject
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 1
-      detail: '«nouvelle»: Der deutsche Satz sagt ''eine neue Pflicht zur Zusammenarbeit'', die Übersetzung sagt ''une nouvelle obligation de collaborer'' – ''nouvelle'' bezieht sich auf ''obligation'', im Deutschen bezieht sich ''neu'' auf die Art der Pflicht, nicht darauf, dass es eine völlig neue Pflicht ist. Der deutsche Satz sagt, es gehe um eine neue Pflicht zur Zusammenarbeit (die Art ist neu), die Übersetzung suggeriert, es werde eine neue Verpflichtung eingeführt (die es vorher nicht gab).'
+      detail: '«et d''autorisation»: Der deutsche Satz nennt nur «Melde- und Bewilligungspflichten», die Übersetzung fügt «et d''autorisation» hinzu, was eine zusätzliche Kategorie suggeriert.'
       kind: addition
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 3
-      detail: '«doit aider»: Der deutsche Satz sagt ''soll dies helfen'' (Zweck/Ziel), die Übersetzung sagt ''doit aider'' (muss helfen/stärkere Notwendigkeit). ''Soll'' drückt den beabsichtigten Zweck aus, ''doit'' drückt eine Verpflichtung oder stärkere Notwendigkeit aus.'
+      sentence: 1
+      detail: '«nouvelle»: Der deutsche Satz sagt «eine Pflicht», nicht «eine neue Pflicht».'
       kind: addition
     - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«e di autorizzazione»: Der deutsche Satz nennt nur ''Melde- und Bewilligungspflichten'', die Übersetzung fügt ''e di autorizzazione'' hinzu, was ''Bewilligung'' bereits abdeckt und keine neue Tatsache hinzufügt – jedoch prüfe ich: ''Melde- und Bewilligungspflichten'' = ''obblighi di annuncio e di autorizzazione''. Das ist korrekt.'
-      kind: addition
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 1
-      detail: '«nuovo obbligo»: Der deutsche Satz sagt ''eine neue Pflicht zur Zusammenarbeit'', die Übersetzung sagt ''un nuovo obbligo di collaborazione'' – das ist korrekt. Warte: ''fordert'' vs ''chiede'', ''Pflicht'' vs ''obbligo''. Beides passt. Doch ''nuovo obbligo'' = ''neue Pflicht'', nicht ''neue Pflicht zur Zusammenarbeit'' als Ganzes? Nein, ''obbligo di collaborazione'' = ''Pflicht zur Zusammenarbeit''. Das stimmt.'
-      kind: subject
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«deve aiutare»: Der deutsche Satz sagt ''soll dies helfen'' (Aussage über den Zweck/Ziel), die Übersetzung sagt ''deve aiutare'' (muss helfen), was stärker ist und eine Notwendigkeit behauptet, die im Deutschen nicht steht.'
-      kind: direction
-    - check: ai_contradiction
-      lang: it
+      lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«così»: Der deutsche Satz sagt ''sollen so Umgehungen von Meldepflichten einfacher aufgedeckt werden'', die Übersetzung sagt ''le elusioni degli obblighi di annuncio sarebbero più facili da scoprire'' – ''sarebbero'' ist Konditional statt ''sollen'', und ''così'' ersetzt ''so''. Aber ''sarebbero'' = Konjunktiv/Konditional, im Deutschen ''soll...einfacher aufgedeckt werden'' ist eigentlich auch ein Soll-Zustand. Doch ''sarebbero più facili da scoprire'' = ''wären einfacher aufzudecken'', was eine Möglichkeit ausdrückt, während ''sollen...einfacher aufgedeckt werden'' einen Zweck ausdrückt. Das ist ein Unterschied in der Modalität. Aber die Frage ist: behauptet die Übersetzung eine Tatsache, die nicht im deutschen Satz steht? ''sarebbero'' ist nicht ''sollen'', aber ''sollen'' ist auch keine Tatsache. Die Übersetzung lässt ''Bewilligungspflichten'' weg – ''Melde- und Bewilligungspflichten'' vs nur ''obblighi di annuncio''. Das ist eine ''omission''.'
-      kind: omission
+      detail: '«ainsi»: Der deutsche Satz sagt «soll so», was eine beabsichtigte Wirkung ausdrückt; «ainsi» suggeriert eine bereits bestehende oder sich ergebende Folge, was leicht abweicht.'
+      kind: addition
     followUp:
-      rounds: 2
-      sentences: 2
-      unquoted: 2
-    rounds: 2
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 source:
   snapshot: parl_ws/nr/session_5205/20261211T152304Z
   downloadedAt: '2026-12-11T15:25:51+00:00'

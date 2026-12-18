@@ -150,8 +150,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: afca86305351
     kindHashes:
       teaser: 58cce842e201
@@ -163,33 +163,26 @@ checks:
       lang: de
       text: summary
       sentence: 2
-      detail: '«nur noch ausgerichtet werden können, wenn»: Das Zitat sagt das Gegenteil: Entschädigungen sollen nur noch ausgerichtet werden können, wenn ein Streitfall vorliegt ODER eine ausserordentliche Kündigung vorliegt (beides zusammen nicht erforderlich). Der Satz behauptet fälschlich, dass beides gleichzeitig gelten muss (''und'' statt ''oder''), und sagt ''nur noch ... wenn'' statt ''keine ... wenn nicht''.'
+      detail: '«nur noch ausgerichtet werden können, wenn die Beendigung des Arbeitsverhältnisses einen Streitfall darstellt oder es sich um eine ausserordentliche Kündigung handelt»: Das Zitat sagt, dass keine Entschädigungen ausgerichtet werden können, wenn es KEINEN Streitfall oder KEINE ausserordentliche Kündigung gibt. Der Satz kehrt die Logik um und behauptet, Entschädigungen sollen möglich sein bei Streit oder ausserordentlicher Kündigung.'
     - check: ai_contradiction
       lang: de
       text: summaryEasy
       sentence: 4
-      detail: '«nur bei Streit oder besonderen Kündigungen»: Das Zitat sagt ''oder'', nicht ''und/oder'' als gemeinsame Bedingung. Der Satz suggeriert, dass beides alternative gleichwertige Bedingungen sind, aber das Zitat verwendet ''oder'' im Sinne von mindestens eine Bedingung. Zudem fehlt der wichtige Zusatz ''und eine Entschädigung daher gerechtfertigt sind''.'
+      detail: '«nur bei Streit oder besonderen Kündigungen gerechtfertigt sein»: Das Zitat sagt, keine Entschädigungen wenn KEIN Streitfall oder KEINE ausserordentliche Kündigung. Der Satz behauptet das Gegenteil: Zahlungen sollen nur bei Streit oder besonderen Kündigungen gerechtfertigt sein.'
     usage:
-      inputTokens: 16809
-      outputTokens: 5730
-      seconds: 307.2
-      calls: 9
-      chf: 0.027275
+      inputTokens: 7123
+      outputTokens: 1350
+      seconds: 7.2
+      calls: 3
+      chf: 0.008324
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 2
-      detail: '«litigieuse»: Der deutsche Satz sagt ''einen Streitfall darstellt oder es sich um eine ausserordentliche Kündigung handelt'', die Übersetzung sagt ''litigieuse'' (streitig) statt ''extraordinaires'' für den zweiten Fall – die ausserordentliche Kündigung wird zu ''litigieuse'' verändert, was die Bedingung umkehrt: statt Entschädigung bei Streit ODER ausserordentlicher Kündigung sagt die Übersetzung Entschädigung nur bei streitiger ODER ausserordentlicher Kündigung, aber ''litigieuse'' ersetzt falsch den zweiten Teil. Genauer: Der deutsche Satz meint zwei Fälle: (1) Streitfall oder (2) ausserordentliche Kündigung. Die Übersetzung sagt: (1) litigieuse oder (2) extraordinaires – aber ''litigieuse'' steht anstelle von ''Streitfall'' im ersten Teil, nicht im zweiten. Die Übersetzung vertauscht: ''résiliation litigieuse'' (streitige Kündigung) und ''résiliation dans des circonstances extraordinaires'' – der deutsche Satz hat ''Beendigung einen Streitfall darstellt'' (nicht unbedingt ''Kündigung'') und ''ausserordentliche Kündigung''. Die Übersetzung macht aus beiden ''résiliation'', was eine Ungenauigkeit ist, aber keine Tatsachenänderung. Warte: ''litigieuse'' ist ''streitig'', nicht ''Streitfall''. Der deutsche Satz sagt ''die Beendigung des Arbeitsverhältnisses einen Streitfall darstellt'' – das ist ein Streitfall, nicht unbedingt eine ''streitige Kündigung''. Aber das ist nuanciert. Der entscheidende Punkt: Der deutsche Satz sagt ''Entschädigungen nur noch ausgerichtet werden können'' – die Übersetzung sagt ''des indemnités ne puissent plus être versées que'' – das ist ''nur noch''. Aber ''ne puissent plus être versées que'' ist doppelt verneint und heisst ''dürfen nur noch''. Das stimmt. Doch: Der deutsche Satz hat ''wenn... oder... und eine Entschädigung daher gerechtfertigt ist''. Die Übersetzung hat ''justifiant le versement d''indemnités'' nur beim zweiten Teil, nicht beim ersten. Das ist ''omission'' der Zuschreibung beim ersten Teil. Aber eigentlich: Die Übersetzung sagt ''lorsqu''une résiliation... est litigieuse ou qu''il s''agit d''une résiliation... justifiant le versement''. Die Konstruktion ''lorsqu''... ou qu''... justifiant'' hängt ''justifiant'' nur an den zweiten Teil, während der deutsche Satz ''und eine Entschädigung daher gerechtfertigt ist'' als allgemeine Bedingung für beide Fälle hat. Das ist eine Tatsachenänderung: Nur im zweiten Fall wird die Entschädigung als gerechtfertigt dargestellt, nicht im ersten. Aber eigentlich ist das grammatikalisch im Deutschen auch so: ''wenn... oder... und eine Entschädigung daher gerechtfertigt ist'' – das ''und'' könnte sich auf beide beziehen oder nur auf den zweiten. Die Regel ''letztes Glied'' würde sagen nur auf den zweiten. Das ist im Deutschen mehrdeutig. Ich denke, das ist keine Tatsachenänderung. Aber es gibt einen klaren Fehler: Die Übersetzung sagt ''des indemnités ne puissent plus être versées que'' – das ist ''dass Entschädigungen nur noch ausgerichtet werden können''. Aber der deutsche Satz sagt ''dass Entschädigungen nur noch ausgerichtet werden können''. ''Ne puissent plus être versées que'' ist korrekt für ''nur noch ausgerichtet werden können''. Doch: Der deutsche Satz sagt ''wenn die Beendigung des Arbeitsverhältnisses einen Streitfall darstellt''. ''Beendigung'' ist ''résiliation'' – korrekt. ''Streitfall'' ist ''litige'', nicht ''litigieuse''. ''Litigieuse'' ist ein Adjektiv, das heisst ''streitig, umstritten''. ''Einen Streitfall darstellt'' ist ''constitue un litige''. Die Übersetzung sagt ''est litigieuse'' – das ist ''ist streitig'', nicht ''stellt einen Streitfall dar''. Das ist eine Nuance, aber keine Tatsachenänderung. Der Hauptfehler ist: Der deutsche Satz sagt ''oder es sich um eine ausserordentliche Kündigung handelt und eine Entschädigung daher gerechtfertigt ist''. Die Übersetzung sagt ''ou qu''il s''agit d''une résiliation dans des circonstances extraordinaires justifiant le versement d''indemnités''. ''Ausserordentliche Kündigung'' ist ''résiliation extraordinaire'', nicht ''résiliation dans des circonstances extraordinaires''. ''Dans des circonstances extraordinaires'' ist ''in ausserordentlichen Umständen'', was etwas anderes ist als ''ausserordentliche Kündigung'' (eine Kündigungsart im Arbeitsrecht). Das ist ein ''subject''-Fehler: Es geht nicht um ''Kündigung in ausserordentlichen Umständen'', sondern um ''ausserordentliche Kündigung'' als Rechtsbegriff. Das ist eine Tatsachenänderung.'
-      kind: direction
-    - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«disdetta straordinaria»: Der deutsche Satz sagt «ausserordentliche Kündigung» (Kündigung durch den Arbeitgeber), die Übersetzung sagt «disdetta straordinaria» (ausserordentliche Kündigung im Sinne von Auflösung des Vertrags, aber typischerweise von beiden Seiten möglich – im Kontext jedoch problematischer: «disdetta» ist eher ordentliche Kündigung, «licenziamento» wäre korrekter für Kündigung durch Arbeitgeber). Genauer: Der deutsche Text meint eine ausserordentliche Kündigung durch den Arbeitgeber, «disdetta straordinaria» ist im italienischen Arbeitsrecht missverständlich.'
-      kind: subject
-    rounds: 2
+      detail: '«litigieuse»: Der deutsche Satz sagt, Entschädigungen sollen nur bei einem Streitfall oder einer ausserordentlichen Kündigung möglich sein. Die Übersetzung sagt, Entschädigungen sollen nur noch möglich sein, wenn die Kündigung NICHT streitig ist («litigieuse» statt «non litigieuse» wäre korrekt, aber so steht es umgekehrt).'
+      kind: negation
 source:
   snapshot: parl_ws/nr/session_5205/20261211T152304Z
   downloadedAt: '2026-12-11T15:26:00+00:00'

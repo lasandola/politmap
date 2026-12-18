@@ -105,7 +105,7 @@ facts:
   statement: Der Bundesrat beantragt die Annahme der Motion.
   quote: Annahme
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -157,48 +157,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 611b8a7629e2
+    kindHashes:
+      teaser: 5256bb3d12f5
+      summary: 892a47ecd141
+      summaryEasy: cfccbd19bab2
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 2
-      detail: '«das nationale Programm»: Der Zitat spricht vom ''Nachfolgeprogramm'', nicht vom bestehenden ''nationalen Programm''.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«oft»: Die Begründung nennt Hepatitis B und C als ''wichtigste Grund'', nicht ''oft'' führend zu Leberkrebs.'
+    findings: []
     usage:
-      inputTokens: 10373
-      outputTokens: 2140
-      seconds: 19.0
-      calls: 6
-      chf: 0.012644
+      inputTokens: 6700
+      outputTokens: 1092
+      seconds: 8.7
+      calls: 3
+      chf: 0.007296
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«souvent»: Der deutsche Satz sagt nicht ''oft'', sondern stellt allgemein fest, dass diese Krankheiten zu Leberkrebs führen.'
+      detail: '«souvent»: Der deutsche Satz sagt nicht ''oft'', sondern nur, dass die Krankheiten zu Leberkrebs führen.'
       kind: addition
-    - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«cancro e trapianto di fegato»: Der deutsche Satz sagt ''Leberkrebs und Lebertransplantationen'', die Übersetzung macht daraus ''cancro e trapianto di fegato'' (Krebs und Lebertransplantation), wobei ''cancro'' ohne Spezifizierung auf Leberkrebs nicht dem deutschen ''Leberkrebs'' entspricht'
-      kind: subject
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«spesso»: Der deutsche Satz sagt nicht ''oft'' (spesso), sondern stellt es als Tatsache dar, dass diese Krankheiten zu Leberkrebs führen'
+      detail: '«spesso»: Der deutsche Satz sagt nicht ''oft'', sondern stellt den Zusammenhang allgemein dar.'
       kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5215/20261211T152612Z
   downloadedAt: '2026-12-11T15:26:45+00:00'

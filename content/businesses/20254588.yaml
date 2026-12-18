@@ -165,8 +165,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-17'
+    promptVersion: '14'
     textsHash: 8f818c10877f
     kindHashes:
       teaser: 21a5bcf317e8
@@ -176,24 +176,36 @@ checks:
     findings:
     - check: ai_new_fact
       lang: de
-      text: summary
-      sentence: 2
-      detail: '«registrierten Straftaten»: Das Zitat spricht von ''Straftaten registriert'', nicht von ''registrierten Straftaten'' – möglicherweise ist gemeint, dass die Zahl der registrierten Straftaten steigt, aber die Formulierung ''registrierten Straftaten'' als Nomen suggeriert einen offiziellen Straftatenbegriff, der im Zitat nicht so steht. Allerdings: Das ist keine inhaltliche Differenz. Neubewertung: Die Formulierung ist inhaltlich identisch, ''registriert'' bezieht sich auf die Erfassung durch die Polizei. Daher ok.'
+      text: summaryEasy
+      sentence: 3
+      detail: '«wenn Personen die Sicherheit gefährden oder ein Strafverfahren läuft»: Der Satz lässt das erste Kriterium aus dem Zitat weg (Ausgangsbestimmungen nicht einhalten) und erwähnt nur zwei der drei Kriterien.'
     usage:
-      inputTokens: 17639
-      outputTokens: 3394
-      seconds: 22.8
-      calls: 10
-      chf: 0.020765
+      inputTokens: 8578
+      outputTokens: 1300
+      seconds: 8.7
+      calls: 4
+      chf: 0.009047
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 1
-      detail: '«pour les requérants d''asile»: Der deutsche Satz sagt ''für Asylsuchende in Bundesasylzentren'', die Übersetzung lässt ''in Bundesasylzentren'' weg.'
-      kind: omission
-    rounds: 2
+      detail: '«pour les requérants d''asile»: Der deutsche Satz spezifiziert ''für Asylsuchende in Bundesasylzentren'', die Übersetzung lässt ''in Bundesasylzentren'' weg.'
+      kind: addition
+    dismissed:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«che violano le regole d''uscita»: Der deutsche Satz nennt als Bedingung nur ''Ausgangsbestimmungen missachten'', was dasselbe ist. Die Übersetzung ist korrekt. Warte – ''Ausgangsbestimmungen missachten'' = ''violano le regole d''uscita''. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 source:
   snapshot: parl_ws/nr/session_5212/20261211T153732Z
   downloadedAt: '2026-12-11T15:39:59+00:00'

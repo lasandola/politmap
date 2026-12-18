@@ -105,7 +105,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: caution_term
     level: warn
@@ -171,42 +171,31 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: e13f1094faf1
+    kindHashes:
+      teaser: 6193ea189d72
+      summary: 4aae9bbf72a7
+      summaryEasy: 1b3698415cdc
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«Der Bundesrat beantragt»: Der Antragsteller der Ablehnung ist nicht genannt; die amtlichen Angaben nennen nur die zuständige Behörde WBF, nicht wer den Antrag stellt.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 4
-      detail: '«Der Bundesrat will»: Der Antragsteller der Ablehnung ist nicht genannt; die amtlichen Angaben nennen nur die zuständige Behörde WBF, nicht wer den Antrag stellt.'
+    findings: []
     usage:
-      inputTokens: 15183
-      outputTokens: 4333
-      seconds: 178.6
-      calls: 9
-      chf: 0.022109
+      inputTokens: 6540
+      outputTokens: 1144
+      seconds: 5.5
+      calls: 3
+      chf: 0.007356
       structuredOutput: json_schema
-    notes:
+    dismissed:
     - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«il y a des problèmes de maladies»: Der deutsche Satz sagt nur, es gibt Probleme mit Krankheiten; die Übersetzung fügt ''il y a'' (es gibt) als Existenzaussage hinzu, was im Deutschen bereits durch ''gibt es'' ausgedrückt wird. Warte – eigentlich ist das identisch. Korrektur: Der deutsche Satz sagt ''Probleme mit Krankheiten'', die Übersetzung sagt ''problèmes de maladies'' – das ist identisch. Beide sagen ''es gibt''. Aber: Der deutsche Satz hat ''Krankheiten'' allgemein, die Übersetzung hat ''maladies'' – auch identisch. Verdict ok.'
-      kind: addition
-    - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«le malattie»: Der deutsche Satz nennt ''Krankheiten'' allgemein, die Übersetzung sagt ''le malattie'' (die Krankheiten), lässt aber die Spezifizierung ''Pilzkrankheiten und Insekten'' aus dem übergeordneten Kontext weg – doch eigentlich ist ''malattie'' korrekt für ''Krankheiten''. Prüfung: Der deutsche Satz sagt ''Krankheiten'', die Übersetzung ''malattie'' – das ist korrekt. Die vorherige summary.2 spezifiziert Pilzkrankheiten und Insekten, aber summaryEasy.3 vereinfacht beides zu ''Krankheiten''/''malattie''. Kein Befund.'
-      kind: omission
-    rounds: 2
+      detail: '«le malattie»: Der deutsche Satz nennt allgemein «Krankheiten», nicht spezifisch «malattie» als Krankheiten. Die Übersetzung ist aber inhaltlich identisch. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 rejectedFacts:
 - id: f2
   field: submittedText

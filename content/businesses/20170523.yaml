@@ -117,7 +117,7 @@ facts:
   statement: Der Bundesrat regt an, dass die Ehegatten die Reihenfolge der Doppelnamen selbst wählen können.
   quote: So soll es beispielsweise möglich sein, die Reihenfolge der Doppelnamen den Ehegatten zu überlassen. Jeder Ehegatte könnte für sich entscheiden, welcher der erste und welcher der zweite Name sein soll.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -150,56 +150,56 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 2887353eb71f
     kindHashes:
       teaser: 05f885e6ddc6
       summary: 5dc9af411ce8
       summaryEasy: b6f8ae9d0e03
     sentences: 30
-    findings:
+    findings: []
+    usage:
+      inputTokens: 7312
+      outputTokens: 1933
+      seconds: 10.1
+      calls: 3
+      chf: 0.010186
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Les personnes déjà mariées et les enfants mineurs»: Der deutsche Satz nennt ''Bereits verheiratete Personen und minderjährige Kinder'', die Übersetzung lässt die eingetragenen Partnerschaften weg, die im deutschen Satz durch ''dies'' (Rückbezug auf fr.summary.3) mitgemeint sind.'
+      kind: subject
     - check: ai_new_fact
-      lang: de
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«indipendentemente l''uno dall''altro»: Der deutsche Satz sagt nicht, dass Ehegatten oder Partner unabhängig voneinander entscheiden können; er sagt nur, dass beide Gruppen sowie Kinder einen Doppelnamen tragen können.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«in un''unione domestica registrata»: Der deutsche Satz verwendet ''eingetragene Partnerschaften'', nicht ''eingetragene häusliche Gemeinschaft''. Die italienische Übersetzung führt eine andere rechtliche Kategorie ein.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
       text: summary
       sentence: 4
-      detail: '«regt an»: Die Zitate sagen, dass der Bundesrat den Vorschlag begrüsst und dass die Reihenfolge den Ehegatten überlassen werden soll; nicht dass der Bundesrat dies anregt. Die Formulierung «regt an» ist eine Zuschreibung, die so nicht in den Zitaten steht.'
-    usage:
-      inputTokens: 20827
-      outputTokens: 11151
-      seconds: 75.8
-      calls: 11
-      chf: 0.045949
-      structuredOutput: none
-    notes:
+      detail: '«suggerisce che i coniugi possano scegliere autonomamente l''ordine dei cognomi»: Der deutsche Satz sagt, Ehegatten können die Reihenfolge der Namen selbst wählen; die Übersetzung fügt ''autonomamente'' hinzu, was eine selbstständige Entscheidung ohne Einigung suggeriert.'
+      kind: addition
+    dismissed:
     - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 2
-      detail: '«indépendamment l''un de l''autre»: Der deutsche Satz sagt nur ''unabhängig voneinander'', was im Kontext bedeutet, dass Ehegatten und eingetragene Partner jeweils für sich einen Doppelnamen tragen können; die französische Übersetzung fügt ''indépendamment l''un de l''autre'' hinzu, was eine wechselseitige Unabhängigkeit suggeriert, die im Deutschen nicht explizit ausgedrückt ist. Allerdings: ''unabhängig voneinander'' bedeutet im Deutschen tatsächlich, dass jeder Partner unabhängig vom anderen entscheiden kann. Nach genauer Prüfung: keine neue Tatsache. Korrektur: ok'
+      detail: '«les époux ou les partenaires enregistrés»: Der deutsche Satz sagt ''Ehegatten oder eingetragene Partner'', die Übersetzung ergänzt ''ou'' als Alternative statt als Aufzählung, was nicht falsch ist. Aber: Die Übersetzung lässt ''sowie Kinder'' als eigenständige Regelung erscheinen statt als gleichrangige Aufzählung. Prüfung: Nein, ''et que les enfants'' entspricht ''sowie Kinder''. Kein Befund.'
       kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«i partner registrati»: Der deutsche Satz sagt ''eingetragene Partner'', aber die Übersetzung fügt ''registrati'' hinzu, was im Deutschen nicht explizit steht – allerdings ist ''eingetragen'' = ''registrato'' korrekt. Kein Befund. Warte: ''registrati'' ist korrekte Übersetzung von ''eingetragen''. Prüfung: ''unabhängig voneinander'' = ''indipendentemente l''uno dall''altro'' – korrekt. ''Kinder auf Wunsch der Eltern'' = ''figli, se i genitori lo desiderano'' – korrekt. Kein Befund.'
-      kind: addition
-    - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 3
-      detail: '«unione domestica registrata»: Der deutsche Satz sagt ''eingetragenen Partnerschaften'', die Übersetzung sagt ''unione domestica registrata'' (eingetragene häusliche Gemeinschaft), was ein anderer Begriff ist als ''eingetragene Partnerschaft''.'
-      kind: subject
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«chi è già sposato»: Der deutsche Satz sagt ''Bereits verheiratete Personen'', die Übersetzung sagt ''chi è già sposato'' (wer bereits verheiratet ist). Prüfung: ''Personen'' fehlt, aber ''chi'' = ''wer'' ist korrekt. Kein Befund. Warte: ''Bereits verheiratete Personen und minderjährige Kinder'' vs ''chi è già sposato e i figli minorenni''. ''Personen'' ist weggelassen, aber das ändert nichts. Kein Befund. Nein, warte: ''Partner in eingetragenen Partnerschaften'' fehlt komplett! Der deutsche Satz nennt ''Bereits verheiratete Personen'' (und implizit die Partner), aber der deutsche Originalsatz lautet: ''Bereits verheiratete Personen, Partner in eingetragenen Partnerschaften sowie minderjährige Kinder''. Die Übersetzung sagt nur ''chi è già sposato e i figli minorenni'' – die Partner in eingetragenen Partnerschaften fehlen! Das ist ''omission''.'
-      kind: addition
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 source:
   snapshot: parl_ws/nr/session_5212/20261211T153732Z
   downloadedAt: '2026-12-11T15:39:04+00:00'

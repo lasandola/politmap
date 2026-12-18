@@ -104,7 +104,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: sentence_count
     level: warn
@@ -169,31 +169,22 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: c979cf220878
+    kindHashes:
+      teaser: 1a52323eb102
+      summary: b5a64309cfab
+      summaryEasy: f6c9ba33050f
     sentences: 21
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«Personen ohne Wohnsitz in der Schweiz»: Das Zitat nennt zwei Gruppen: Drittstaatsangehörige mit Wohnsitz in der Schweiz UND Personen ohne Wohnsitz in der Schweiz. Der Satz lässt die erste Gruppe weg und suggeriert, es gälte nur für Personen ohne Wohnsitz.'
+    findings: []
     usage:
-      inputTokens: 20150
-      outputTokens: 3710
-      seconds: 75.7
-      calls: 12
-      chf: 0.02322
+      inputTokens: 6349
+      outputTokens: 952
+      seconds: 6.3
+      calls: 3
+      chf: 0.006665
       structuredOutput: json_schema
-    notes:
-    - check: ai_new_fact
-      lang: fr
-      text: teaser
-      sentence: 1
-      detail: '«lex Koller»: Der deutsche Satz nennt den vollständigen Gesetzestitel ''Bundesgesetz über den Erwerb von Grundstücken durch Personen im Ausland'', nicht die Kurzbezeichnung ''lex Koller'''
-      kind: subject
-    rounds: 2
 rejectedFacts:
 - id: f4
   field: submittedText

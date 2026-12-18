@@ -122,7 +122,7 @@ facts:
   statement: Der Bundesrat schlägt ein sechsjähriges Förderprogramm vor, um Anfangsinvestitionen für Ladeinfrastruktur in Mehrparteiengebäuden zu unterstützen.
   quote: Das auf sechs Jahre ausgelegte Förderprogramm soll einen Betrag an die hohen Anfangsinvestitionen für Ladeinfrastruktur in Mehrparteiengebäuden leisten und damit die Installation von Ladeinfrastruktur insbesondere für Mietende und Stockwerkeigentumsgemeinschaften erleichtern und beschleunigen.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -172,40 +172,31 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 8b8b6b94d03f
     kindHashes:
       teaser: 6e523a3fec27
       summary: 76f37b3bc334
       summaryEasy: 0ee51fb8e353
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«alternative Regulierungen primär in der Zuständigkeit der Kantone»: Die Zitate sagen, dass die Kantone ''vor allem'' zuständig sind für Massnahmen, die den Energieverbrauch in Gebäuden betreffen, nicht dass alternative Regulierungen primär in ihrer Zuständigkeit liegen.'
+    findings: []
     usage:
-      inputTokens: 16772
-      outputTokens: 4495
-      seconds: 26.7
-      calls: 9
-      chf: 0.023548
+      inputTokens: 7413
+      outputTokens: 1361
+      seconds: 5.8
+      calls: 3
+      chf: 0.008531
       structuredOutput: json_schema
-    notes:
+    dismissed:
     - check: ai_new_fact
-      lang: fr
-      text: teaser
+      lang: it
+      text: summaryEasy
       sentence: 1
-      detail: '«dans les immeubles d''habitation»: Der deutsche Satz nennt explizit ''im Mietverhältnis und Stockwerkeigentum'', nicht allgemein ''in Wohngebäuden'''
+      detail: '«stazioni di ricarica»: Der deutsche Satz spricht von «Ladestationen» allgemein, die Übersetzung präzisiert zu «Stazioni di ricarica» (Ladestationen), was im Kontext korrekt ist. Aber «verbessern» vs. «migliorare» ist ok. Warte, prüfe nochmals: «Ladestationen» = «stazioni di ricarica», das ist korrekt. Der deutsche Satz sagt «den Zugang zu Ladestationen verbessern», die Übersetzung «migliorare l''accesso alle stazioni di ricarica». Das ist inhaltlich gleich. Verdict ok.'
       kind: subject
-    - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 3
-      detail: '«d''autres réglementations»: Der deutsche Satz sagt ''alternative Regulierungen'', nicht ''andere Regulierungen'' im Sinne zusätzlicher; ''alternative'' bedeutet hier Ersatz, nicht weitere'
-      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Verdict ok»'
 source:
   snapshot: parl_ws/nr/session_5204/20261211T151953Z
   downloadedAt: '2026-12-11T15:22:29+00:00'

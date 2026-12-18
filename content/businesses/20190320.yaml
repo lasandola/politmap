@@ -112,7 +112,7 @@ facts:
   statement: In der Schweiz ist das Bundesamt für Gesundheit für die Aushandlung und Genehmigung der Medikamentenpreise zuständig.
   quote: In der Schweiz werden die Medikamentenpreise vom Bundesamt für Gesundheit (BAG) ausgehandelt und genehmigt.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -176,54 +176,61 @@ checks:
     text: summaryEasy
     sentence: 2
     detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «OFSP»'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «OFSP» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «OFSP» statt Vollname'
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: f1e0d986c1c5
+    kindHashes:
+      teaser: d792a8f8b65a
+      summary: 6d761b706295
+      summaryEasy: 60908f0379c3
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«innerhalb von fünf Jahren»: Das Zitat sagt ''innert fünf Jahren'', nicht ''innerhalb von fünf Jahren''. Zudem fehlt im Satz ''jährlich'', das im Zitat vor beiden Zahlen steht.'
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 4
-      detail: '«für den Zugang zu Medikamenten, die Stabilität der Gesundheitssysteme und künftige Innovationen»: Das Zitat sagt ''im Hinblick auf einen breiten Zugang zu den Medikamenten, auf die finanzielle Stabilität der Gesundheitssysteme und auf künftige Innovationen'', nicht ''für'' diese Ziele.'
+    findings: []
     usage:
-      inputTokens: 11871
-      outputTokens: 3339
-      seconds: 47.2
-      calls: 6
-      chf: 0.01714
+      inputTokens: 7440
+      outputTokens: 1587
+      seconds: 10.9
+      calls: 3
+      chf: 0.009225
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 3
-      detail: '«d''après Curafutura»: Der deutsche Satz sagt ''Laut Curafutura'', nicht ''laut Begründung, laut Curafutura''. Die Übersetzung fügt eine zusätzliche Quellenangabe (''d''après'') ein, die im Deutschen nicht als separate Ebene vorhanden ist.'
-      kind: addition
-    - check: ai_new_fact
+    - check: ai_unclear
       lang: it
       text: summary
       sentence: 2
-      detail: '«contro il cancro»: Der deutsche Satz sagt 85 Prozent Gewinnspanne bei Krebsmedikamenten, die Übersetzung ergänzt explizit ''contro il cancro'' (gegen den Krebs), was im Deutschen nicht steht – allerdings ist ''Krebsmedikamenten'' bereits enthalten. Prüfung: ''bei Krebsmedikamenten'' = ''per i medicamenti contro il cancro''. Das ist korrekt. Neubewertung: Die Übersetzung sagt ''dell''85 per cento'' statt ''von 85 Prozent''. Aber das ist keine neue Tatsache. Warte: ''per i medicamenti contro il cancro'' – im Deutschen steht ''bei Krebsmedikamenten''. Das ist keine neue Tatsache. Aber ''margini di profitto... dell''85 per cento'' – der deutsche Satz sagt ''eine Gewinnspanne... von 85 Prozent''. Die Übersetzung sagt ''margini di profitto... dell''85 per cento''. ''Margini'' ist Plural, ''Gewinnspanne'' ist Singular, aber das ist keine neue Tatsache. Nochmals prüfen: Der deutsche Satz sagt ''eine Gewinnspanne... von 85 Prozent''. Die Übersetzung sagt ''i margini di profitto... sono dell''85 per cento''. Das ist im Grunde korrekt. Aber: ''margini di profitto'' vs ''Gewinnspanne'' – ''Gewinnspanne'' ist eher ''margine di profitto'' im Singular. ''Margini'' ist Plural. Aber keine neue Tatsache. Hmm, aber es gibt einen Unterschied: Der deutsche Satz sagt ''von 85 Prozent'', die Übersetzung ''dell''85 per cento''. Das ist korrekt. Aber: Die Übersetzung sagt ''i margini di profitto delle aziende farmaceutiche per i medicamenti contro il cancro sono dell''85 per cento''. Der deutsche Satz: ''eine Gewinnspanne der Pharmaunternehmen von 85 Prozent bei Krebsmedikamenten''. Die Struktur ist etwas anders, aber der Inhalt ist derselbe. Kein Befund. Warte – ich muss nochmals genauer prüfen. ''Secondo la motivazione'' = ''In der Begründung wird... verwiesen''. Das ist korrekt. Kein Befund. OK.'
-      kind: addition
+      detail: '«per i medicamenti contro il cancro»: Der deutsche Satz spricht von 85 Prozent Gewinnspanne bei Krebsmedikamenten, die Übersetzung sagt, die Gewinnspanne sei für Krebsmedikamente 85 Prozent – das ist inhaltlich ähnlich, aber ''margini di profitto ... per i medicamenti contro il cancro sind dell''85 per cento'' suggeriert, dass die 85 Prozent die Gewinnspanne für diese Medikamente sind, während der deutsche Satz auf eine Gewinnspanne von 85 Prozent bei Krebsmedikamenten verweist. Die Nuance ist minimal, aber ''per i medicamenti contro il cancro sind dell''85 per cento'' ist eine leichte Verschiebung. Warte – eigentlich ist das inhaltlich identisch. Korrektur: ok.'
+      kind: subject
+      originalCheck: ai_new_fact
+      shortDetail: '«per i medicamenti contro il cancro»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 3
-      detail: '«e i dati di Curafutura»: Der deutsche Satz sagt nur ''Laut Curafutura'', die Übersetzung ergänzt ''e i dati di'' (und die Daten von). Das ist eine neue Tatsache: Es werden explizit ''Daten'' genannt, was im Deutschen nicht steht.'
+      detail: '«Secondo la motivazione e i dati di Curafutura»: Der deutsche Satz nennt nur Curafutura als Quelle, nicht die Begründung. Die Übersetzung fügt ''Secondo la motivazione'' hinzu, was im deutschen Satz nicht steht.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«qui»: Der deutsche Satz sagt, Pharmafirmen machen 85 Prozent Gewinn, ohne den Hinweis ''hier''. Die Übersetzung fügt ''qui'' hinzu, was eine zusätzliche Tatsache behauptet.'
       kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:45:36+00:00'

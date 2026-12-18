@@ -95,7 +95,7 @@ facts:
   statement: Laut Bundesrat ist ein automatischer Datenaustausch zwischen Sozialversicherungs- und Migrationsbehörden in der Praxis wenig wirkungsvoll, da sich Betroffene bei Entdeckungsgefahr meist nicht anmelden.
   quote: Da sich Sans-Papiers in der Regel nicht bei den Behörden anmelden, wenn sie eine Entdeckung befürchten müssen, erachtet der Bundesrat einen automatischen Datenaustausch zwischen den mit dem Vollzug der Sozialversicherungsgesetze und den mit dem Vollzug des AIG betrauten Organen in der Praxis als wenig wirkungsvoll.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -113,47 +113,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 5e2034859b9d
     kindHashes:
       teaser: 335d1bd08530
       summary: ecedc90daaec
       summaryEasy: fd0fbe46819d
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«um die Attraktivität der Schweiz zu senken»: Im Zitat steht «die Attraktivität der Schweiz für illegale Migranten zu reduzieren», nicht «die Attraktivität der Schweiz zu senken» ohne Bezug zu illegalen Migranten.'
+    findings: []
     usage:
-      inputTokens: 14677
-      outputTokens: 3216
-      seconds: 16.2
-      calls: 9
-      chf: 0.018454
+      inputTokens: 6378
+      outputTokens: 1107
+      seconds: 5.9
+      calls: 3
+      chf: 0.007148
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung sagt «Selon le développement» – dies ist die korrekte amtliche französische Bezeichnung gemäss Anweisung, daher ok'
-      kind: actor
     - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«afin de réduire l''attrait de la Suisse»: Der deutsche Satz sagt «um die Attraktivität der Schweiz zu senken», die Übersetzung sagt «afin de réduire l''attrait de la Suisse» – dies ist dieselbe Bedeutung, daher ok'
-      kind: addition
-    - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«doit»: Der deutsche Satz sagt «sollen» (Indikativ/Modalverb der Auftrags/Nicht-Gewissheit), die Übersetzung sagt «doit» (Muss/Notwendigkeit) statt «devrait» oder «doivent» – «doit» drückt eine andere Notwendigkeit aus als «sollen»'
-      kind: negation
-    rounds: 2
+      detail: '«doit permettre»: Der deutsche Satz sagt «sollen ermittelt und ausgeschafft werden», nicht «doit permettre» (muss ermöglichen). Die Übersetzung behauptet, dies müsse ermöglichen, statt dass es dazu dienen soll.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z
   downloadedAt: '2026-12-11T15:32:44+00:00'

@@ -106,7 +106,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: several_sentences
     level: warn
@@ -147,53 +147,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 027c8de79980
     kindHashes:
       teaser: 91010750774d
       summary: e77f70d69903
       summaryEasy: 823bd3186fb1
     sentences: 27
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«geschätzten Hunderten Millionen»: Die Zitate sagen ''Hunderte Millionen'', nicht ''geschätzten Hunderten Millionen''. Die Schätzung bezieht sich auf die Steuereinnahmen, nicht auf die Hunderten Millionen.'
+    findings: []
     usage:
-      inputTokens: 15632
-      outputTokens: 4417
-      seconds: 33.2
-      calls: 9
-      chf: 0.02263
+      inputTokens: 6756
+      outputTokens: 1364
+      seconds: 12.5
+      calls: 3
+      chf: 0.008146
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 2
-      detail: '«serait ainsi privée de»: Der deutsche Satz sagt ''entgehen'' (fehlen), die Übersetzung suggeriert ''privée de'' (beraubt sein/verlieren), was einen aktiveren Verlust impliziert; zudem fehlt ''geschätzt'' vor den Hunderten Millionen'
-      kind: wording
+      detail: '«serait ainsi privée de»: Der deutsche Satz sagt, dem Bund entgehen Steuereinnahmen. Die Übersetzung fügt hinzu, die Confédération würde dadurch ''privée de'' (beraubt), was eine zusätzliche Kausalkonstruktion impliziert.'
+      kind: addition
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«perd»: Der deutsche Satz sagt ''fehlen'' (entgehen), die Übersetzung sagt ''perd'' (verliert) – ''fehlen'' ist passiv (Steuereinnahmen fehlen), ''perd'' ist aktiv (die Confédération verliert)'
+      detail: '«perd»: Der deutsche Satz sagt, dem Bund fehlen Steuern (''fehlen''). Die Übersetzung sagt, die Confédération verliert Steuern (''perd''), was eine aktive Verlusthandlung statt eines passiven Fehlens ausdrückt.'
       kind: direction
     - check: ai_new_fact
       lang: it
-      text: summary
-      sentence: 1
-      detail: '«federale»: Der deutsche Satz sagt ''Steuerrecht des Bundes'', nicht ''diritto fiscale federale'' mit zusätzlicher Betonung; aber eigentlich ist ''des Bundes'' = ''federale''. Prüfung: ''diritto fiscale federale'' ist korrekte Übersetzung. Jedoch: ''nonché proposte di correzione'' - der deutsche Satz sagt ''Vorschläge für Korrekturen'', nicht ''und Vorschläge''. ''nonché'' = ''sowie''. ''modifiche legislative al diritto fiscale e al diritto privato'' - der deutsche Satz sagt ''Gesetzesänderungen im Steuer- und Privatrecht'', nicht ''legislative''. ''modifiche legislative'' fügt ''legislative'' hinzu. Das ist eine Zusatzinformation.'
-      kind: addition
-    - check: ai_contradiction
-      lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«mancano alla Confederazione»: Der deutsche Satz sagt ''entgehen dem Bund'' (gehen verloren), nicht ''fehlen dem Bund'' (sind nicht vorhanden). ''mancare'' bedeutet ''fehlen'', was eine andere Bedeutung ist als ''entgehen''.'
-      kind: direction
-    rounds: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht, dass die fehlenden Steuereinnahmen laut Begründung geschätzt werden. Die Übersetzung lässt «geschätzt» weg und behauptet als Tatsache, dass Hunderte Millionen fehlen.'
+      kind: addition
 source:
   snapshot: parl_ws/sr/session_5209/20261211T151955Z
   downloadedAt: '2026-12-11T15:20:42+00:00'

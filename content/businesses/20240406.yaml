@@ -95,7 +95,7 @@ facts:
   statement: Die Begründung schlägt vor, die Massnahme teilweise durch eine Kürzung der Ergänzungsleistungen und durch andere Steuereinnahmen zu finanzieren.
   quote: Diese Massnahme könnte teilweise finanziert werden über eine Kürzung der Ergänzungsleistungen sowie über verschiedene von dieser Initiative nicht betroffene Steuereinnahmen
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -119,40 +119,43 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 32c99d0c9fa2
     kindHashes:
       teaser: e55ebb250247
       summary: fdee108134f9
       summaryEasy: 7e6699e9b4eb
     sentences: 24
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«weniger benachteiligt»: Die Zitate sprechen von ''bevorteilt'' (im Ausland lebende Pensionierte) und ''Benachteiligung... verringert'', nicht von ''weniger benachteiligt'' für die genannten Gruppen. Die Rentner in der Schweiz werden als ''zur Kasse gebeten'' dargestellt, nicht als weniger benachteiligt.'
-    - check: ai_contradiction
-      lang: de
+    findings: []
+    usage:
+      inputTokens: 6748
+      outputTokens: 3717
+      seconds: 23.8
+      calls: 3
+      chf: 0.0152
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«hilft dies Rentnern in der Schweiz und Personen mit einem Nebenjob»: Die Zitate sagen, dass Rentner in der Schweiz ''zur Kasse gebeten werden'' (benachteiligt sind) und dass die Benachteiligung von Rentnern mit Nebenerwerbstätigkeit ''verringert'' würde – es wird nicht behauptet, dass die Initiative beiden Gruppen ''hilft''.'
-    usage:
-      inputTokens: 12371
-      outputTokens: 8350
-      seconds: 62.8
-      calls: 7
-      chf: 0.032473
-      structuredOutput: none
-    notes:
-    - check: ai_contradiction
+      detail: '«aide»: Der deutsche Satz sagt ''weniger benachteiligt'', die Übersetzung sagt ''hilft''. Das ist eine andere Nuance: weniger benachteiligt sein ist nicht gleich geholfen werden.'
+      kind: wording
+    - check: ai_unclear
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«moins de prestations complémentaires»: Der deutsche Satz sagt ''weniger Ergänzungsleistungen'', was eine Kürzung der Leistungen bedeutet. Die Übersetzung sagt ''moins de'', was weniger Leistungsempfänger implizieren könnte, aber im Kontext ist die Bedeutung gleich. Jedoch: Der deutsche Satz sagt ''andere Steuern'', die Übersetzung ''d''autres impôts'' – das ist gleich. Aber ''weniger Ergänzungsleistungen'' vs ''moins de prestations complémentaires'': ''moins de'' ist mehrdeutig (weniger Geld oder weniger Personen). Tatsächlich ist ''moins de'' hier akzeptabel. Warte, nochmals prüfen: Der deutsche Satz sagt ''Kürzung der Ergänzungsleistungen'', die vorherige Übersetzung in fr.summary.3 sagt ''réduction des prestations complémentaires''. Hier in fr.summaryEasy.4 steht ''moins de prestations complémentaires'', was ''weniger Ergänzungsleistungen'' bedeutet, was einer Kürzung entspricht. Aber ''moins de'' kann auch ''weniger'' im Sinne von geringerer Anzahl bedeuten. Im Kontext ist es jedoch klar. Trotzdem: Der deutsche Satz sagt ''andere Steuern'', die Übersetzung ''d''autres impôts''. Das ist korrekt. Aber ''d''autres impôts'' könnte auch ''andere Steuerarten'' meinen, was ''andere Steuern'' entspricht. Alles in Ordnung? Nein, warte: Der deutsche Satz in fr.summaryEasy.4 lautet ''andere Steuern und weniger Ergänzungsleistungen''. Die Übersetzung sagt ''d''autres impôts et moins de prestations complémentaires''. Das ist inhaltlich gleich. Aber: ''d''autres impôts'' = andere Steuern, ''moins de prestations complémentaires'' = weniger Ergänzungsleistungen. Das scheint ok. Aber ich muss nochmals fr.summary.3 vergleichen: dort steht ''réduction des prestations complémentaires'' für ''Kürzung der Ergänzungsleistungen''. Hier in fr.summaryEasy.4 steht ''moins de prestations complémentaires'' für ''weniger Ergänzungsleistungen''. ''Weniger Ergänzungsleistungen'' ist nicht gleich ''Kürzung der Ergänzungsleistungen'' – ''weniger'' bezieht sich auf die Menge, ''Kürzung'' auf die Handlung. Aber im deutschen Satz von fr.summaryEasy.4 steht tatsächlich ''weniger Ergänzungsleistungen'', nicht ''Kürzung''. Also ist die Übersetzung korrekt. Hmm, aber gibt es einen Unterschied zwischen fr.summary.3 und fr.summaryEasy.4? In fr.summary.3 ist der deutsche Satz ''Kürzung der Ergänzungsleistungen'', übersetzt als ''réduction des prestations complémentaires''. In fr.summaryEasy.4 ist der deutsche Satz ''weniger Ergänzungsleistungen'', übersetzt als ''moins de prestations complémentaires''. Das ist konsistent. Also ok? Warte, ich muss nochmals genau lesen. Der deutsche Satz fr.summaryEasy.4: ''andere Steuern und weniger Ergänzungsleistungen die Kosten decken''. Die Übersetzung: ''d''autres impôts et moins de prestations complémentaires pourraient couvrir les coûts''. ''Andere Steuern'' = ''d''autres impôts'' – korrekt. ''Weniger Ergänzungsleistungen'' = ''moins de prestations complémentaires'' – korrekt. Aber: ''pourraient couvrir'' = ''könnten decken''. Das ist korrekt. Alles scheint ok. Aber warte – ich hatte bei fr.summaryEasy.3 ein Problem. Lass mich das nochmals prüfen. Deutscher Satz: ''Laut Begründung hilft dies Rentnern in der Schweiz und Personen mit einem Nebenjob.'' Übersetzung: ''Selon le développement, cela aide les rentiers en Suisse et les personnes avec un emploi accessoire.'' ''Hilft'' = ''aide''. ''Rentner'' = ''rentiers'' (oder ''retraités''). ''Personen mit einem Nebenjob'' = ''personnes avec un emploi accessoire''. Das scheint korrekt. Aber in fr.summary.2 war der deutsche Satz ''weniger benachteiligt'', hier in fr.summaryEasy.3 ''hilft''. Das sind unterschiedliche deutsche Sätze! fr.summary.2 und fr.summaryEasy.3 sind unterschiedliche Zusammenfassungen auf unterschiedlichen Niveaus. Also ist ''hilft'' im deutschen Satz korrekt, und ''aide'' ist die korrekte Übersetzung. Alles ok. Moment, ich muss nochmals alle Sätze durchgehen. fr.summaryEasy.3: Deutscher Satz ''Laut Begründung hilft dies Rentnern in der Schweiz und Personen mit einem Nebenjob.'' – ''Rentnern'' ist Dativ Plural von ''Rentner''. ''Rentner'' = ''retraité'' oder ''rentier''. ''rentiers'' ist eigentlich ''Rentier'' im Sinne von jemand, der von Kapitalerträgen lebt, nicht unbedingt ''Rentner'' im Sinne von Pensionär. Aber im Kontext der AHV-Renten ist ''rentier'' im Französischen durchaus verwendbar, wenn auch ''retraité'' gebräuchlicher ist. Laut den Regeln ist das jedoch nur ''wording'', kein Befund, solange die Bedeutung ähnlich ist. ''Rentier'' und ''retraité'' sind jedoch nicht exakt gleich – ein ''rentier'' lebt von Renten (allgemein), ein ''retraité'' ist im Ruhestand. Aber im Kontext der AHV ist ''retraité'' korrekter. Trotzdem gilt laut Anweisung: ''Andere Wortwahl mit derselben Bedeutung'' ist kein Befund. Ist die Bedeutung dieselbe? Ein ''rentier'' könnte auch jemand sein, der von privaten Renten lebt, nicht unbedingt ein AHV-Rentner. Aber im Kontext ist klar, dass es um AHV-Rentner geht. Also eher ''wording'', kein Befund. Aber warte – ich hatte ursprünglich bei fr.summaryEasy.3 ein ''new_fact'' mit ''aide'' identifiziert, aber das war falsch, da der deutsche Satz tatsächlich ''hilft'' sagt. Ich muss korrigieren. Lass mich nochmals alle Sätze systematisch prüfen. fr.teaser.1: ok fr.summary.1: ok fr.summary.2: ''Selon le développement'' = ''Laut Begründung'' – korrekt (laut Begriffsliste). ''les retraités domiciliés en Suisse'' = ''Rentner mit Wohnsitz in der Schweiz'' – korrekt. ''personnes exerçant une activité lucrative accessoire'' = ''Personen, die einer Nebenerwerbstätigkeit nachgehen'' – korrekt. ''moins désavantagés'' = ''weniger benachteiligt'' – korrekt. ''seraient ainsi moins désavantagés'' = ''würden dadurch weniger benachteiligt'' – korrekt. ok. fr.summary.3: ''Selon le développement'' = ''Laut Begründung''. ''le financement pourrait être partiellement assuré'' = ''könnte die Finanzierung teilweise erfolgen'' – korrekt, Passiv vs Aktiv ist erlaubt. ''par une réduction des prestations complémentaires'' = ''über eine Kürzung der Ergänzungsleistungen'' – korrekt. ''et d''autres recettes fiscales'' = ''und andere Steuereinnahmen'' – korrekt. ok. fr.summaryEasy.1: ok fr.summaryEasy.2: ''Pour cela'' = ''Dafür''. ''la loi sur l''impôt fédéral direct'' = ''das Gesetz über die direkte Bundessteuer'' – korrekt. ''et d''autres règles'' = ''und andere Regeln'' – korrekt. ''doivent être changées'' = ''sollen geändert werden'' – korrekt (''doivent'' für ''sollen'' ist laut Anweisung erlaubt). ok. fr.summaryEasy.3: ''Selon le développement'' = ''Laut Begründung''. ''cela aide'' = ''hilft dies''. ''les rentiers en Suisse'' = ''Rentnern in der Schweiz''. ''et les personnes avec un emploi accessoire'' = ''und Personen mit einem Nebenjob''. ok. fr.summaryEasy.4: ''Selon le développement'' = ''Laut Begründung''. ''d''autres impôts'' = ''andere Steuern''. ''et moins de prestations complémentaires'' = ''und weniger Ergänzungsleistungen''. ''pourraient couvrir les coûts'' = ''könnten die Kosten decken''. ok. Alle Sätze sind ok? Dann ist meine ursprüngliche Einschätzung bei fr.summaryEasy.3 und fr.summaryEasy.4 falsch gewesen. Ich korrigiere auf ''ok'' für alle. Warte, aber bei fr.summaryEasy.4: ''d''autres impôts'' = ''andere Steuern''. Im Deutschen steht ''andere Steuern'', im Französischen ''d''autres impôts''. Das ist korrekt. Aber in fr.summary.3 stand ''autres recettes fiscales'' für ''andere Steuereinnahmen''. Hier in fr.summaryEasy.4 ist es ''d''autres impôts'' für ''andere Steuern''. Das ist ein leichter Unterschied – ''Steuern'' vs ''Steuereinnahmen''. Aber der deutsche Satz in fr.summaryEasy.4 sagt tatsächlich ''andere Steuern'', also ist die Übersetzung korrekt. Kein Befund. Ich bestätige: Alle Sätze sind ok.'
+      kind: addition
+      originalCheck: ai_new_fact
+      shortDetail: '«moins de prestations complémentaires»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_new_fact
       lang: it
       text: summary
       sentence: 2
-      detail: '«ridurre la penalizzazione»: Der deutsche Satz sagt ''weniger benachteiligt'', nicht ''die Benachteiligung reduzieren'' – es geht um einen Vergleichszustand, nicht um eine aktive Reduktion einer Strafe.'
-      kind: subject
-    rounds: 2
+      detail: '«che esercitano un''attività lucrativa accessoria»: Der deutsche Satz sagt ''Nebenerwerbstätigkeit'', nicht ''lucrativa accessoria''. Die Übersetzung fügt ''lucrativa'' (erwerbswirtschaftlich/lukrativ) hinzu, was im Deutschen nicht steht.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5207/20261211T152759Z
   downloadedAt: '2026-12-11T15:29:21+00:00'

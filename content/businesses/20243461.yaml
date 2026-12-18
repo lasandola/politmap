@@ -197,65 +197,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: e174c31ae1b0
     kindHashes:
       teaser: 8317c60f252c
       summary: 483bd9817a21
       summaryEasy: 509a13bfbe42
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«Das Postulat prüft»: Das Postulat verlangt einen Bericht des Bundesrats zur Prüfung, es prüft nicht selbst. Die Prüfung soll durch den Bundesrat im Bericht erfolgen.'
+    findings: []
     usage:
-      inputTokens: 16540
-      outputTokens: 4510
-      seconds: 21.8
-      calls: 9
-      chf: 0.023454
+      inputTokens: 7174
+      outputTokens: 1406
+      seconds: 6.7
+      calls: 3
+      chf: 0.008522
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 2
-      detail: '«Conférence des évêques suisses»: Der deutsche Satz nennt die ''Schweizer Bischofskonferenz'', nicht die ''Conférence des évêques suisses''. Dies sind zwar ähnliche Bezeichnungen, aber die amtliche französische Bezeichnung der Organisation ist ''Conférence des évêques suisses'' – doch hier geht es um die Übersetzung des deutschen Textes, und der deutsche Text sagt ''Schweizer Bischofskonferenz''. Warte: ''Conférence des évêques suisses'' ist die direkte Übersetzung von ''Schweizer Bischofskonferenz'', also korrekt. Nochmals prüfen: ''Schweizer Bischofskonferenz'' = ''Conférence des évêques suisses''. Das ist korrekt. Aber der deutsche Satz sagt ''grundsätzlich nicht anzuzeigen'', die französische Übersetzung sagt ''de ne pas dénoncer les abus'' ohne ''grundsätzlich''. Das ist eine Auslassung. ''kind'': ''omission'', ''words'': ''de ne pas dénoncer les abus'', ''reason'': ''Der deutsche Satz enthält ''grundsätzlich nicht anzuzeigen'', die Übersetzung lässt ''grundsätzlich'' weg.'
+      detail: '«la Conférence des évêques suisses»: Der deutsche Satz spricht von der ''Schweizer Bischofskonferenz'', nicht von der ''Conférence des évêques suisses''. Die amtliche französische Bezeichnung lautet ''Conférence des évêques suisses''.'
       kind: actor
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 2
-      detail: '«actes sexuels»: Der deutsche Satz sagt ''sexuelle Taten'', die Übersetzung sagt ''actes sexuels''. Das ist inhaltlich ähnlich, aber ''Taten gegen die sexuelle Integrität'' vs ''actes sexuels'' – der deutsche Satz im Original lautet ''sexuellen Taten'', was ''actes sexuels'' entspricht. Warte: Der deutsche Satz lautet ''Es geht um den Schutz vor sexuellen Taten in Religionsgemeinschaften.'' – ''sexuelle Taten'' = ''actes sexuels''. Aber im Kontext des Geschäfts geht es um ''Taten gegen die sexuelle Integrität''. Die Zusammenfassung vereinfacht zu ''sexuelle Taten''. Das ist ok. Nochmals prüfen: ''actes sexuels'' vs ''sexuelle Taten'' – das ist korrekt.'
-      kind: subject
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 5
-      detail: '«doivent examiner»: Der deutsche Satz sagt ''dass die Kantone dies prüfen müssen'' – die Übersetzung sagt ''les cantons doivent examiner cela''. Das ist korrekt. Warte: ''müssen'' = ''doivent''. ''prüfen'' = ''examiner''. Das ist korrekt.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«porterebbe»: Der deutsche Satz sagt ''führe'' (Indikativ), die Übersetzung sagt ''porterebbe'' (Konditional ''würde führen''). Der deutsche Satz stellt es als Tatsache dar, die Übersetzung als Vermutung.'
-      kind: addition
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«Il postulato esamina»: Der deutsche Satz sagt, das Postulat prüft eine Anzeigepflicht (das Postulat ist das Prüfende). Die Übersetzung sagt ''Il postulato esamina'', was bedeutet, das Postulat selbst untersucht – aber ein Postulat kann nicht prüfen, es verlangt eine Prüfung. Der deutsche Satz sagt ''Das Postulat prüft'' im Sinne von ''verlangt die Prüfung von'', die Übersetzung macht das Postulat selbst zum aktiven Prüfenden.'
-      kind: subject
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 5
-      detail: '«debbano esaminare»: Der deutsche Satz sagt ''die Kantone dies prüfen müssen'' als Ansicht des Bundesrats über die Zuständigkeit. Die Übersetzung ''i Cantoni debbano esaminare'' (die Kantone müssen prüfen) suggeriert einen Auftrag oder eine Verpflichtung, während der deutsche Satz nur die Zuständigkeit ausdrückt (''liege primär in der Zuständigkeit der Kantone'').'
-      kind: proposal
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z
   downloadedAt: '2026-12-11T15:32:43+00:00'

@@ -88,7 +88,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: sentence_count
     level: warn
@@ -139,35 +139,22 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: f4ad7526806a
     kindHashes:
       teaser: f72999b3656c
       summary: f55b71d0f31f
       summaryEasy: faec39c9b96d
     sentences: 18
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 1
-      detail: '«unabhängig von einem elektrischen Antrieb»: Die Zitate sagen nichts über einen elektrischen Antrieb oder dessen Irrelevanz.'
+    findings: []
     usage:
-      inputTokens: 13309
-      outputTokens: 2932
-      seconds: 19.9
-      calls: 9
-      chf: 0.016781
+      inputTokens: 5847
+      outputTokens: 845
+      seconds: 4.2
+      calls: 3
+      chf: 0.006043
       structuredOutput: json_schema
-    notes:
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung sagt ''Secondo la motivazione'' (Laut der Motivazione/Begründung). ''Motivazione'' ist die amtliche italienische Bezeichnung für ''développement'' im Französischen, aber der deutsche Satz verwendet ''Begründung'', nicht ''Motivazione''. Allerdings: Die Übersetzung verwendet ''motivazione'' in der Bedeutung ''Begründung'', was inhaltlich korrekt ist. Bei genauer Prüfung: Der deutsche Text sagt ''Laut Begründung'', der italienische ''Secondo la motivazione''. Da ''motivazione'' die amtliche Übersetzung für ''développement'' ist (nicht für ''Begründung''), aber inhaltlich bedeutet ''motivazione'' hier ''Begründung'', ist dies keine Tatsachenänderung. Warte – die Instruktion sagt: ''Im Französischen heisst die Begründung eines Vorstosses amtlich «développement», im Italienischen «motivazione».'' Der deutsche Satz sagt ''Begründung'', nicht ''développement''. Die Übersetzung verwendet ''motivazione'' für ''Begründung''. Das ist die korrekte amtliche Bezeichnung im Italienischen für die Begründung eines Vorstosses. Kein Befund.'
-      kind: actor
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5211/20261211T152303Z
   downloadedAt: '2026-12-11T15:24:02+00:00'

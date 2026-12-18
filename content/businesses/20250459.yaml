@@ -112,7 +112,7 @@ facts:
   statement: Personen, die aufgrund binationaler Ehen oder als Auslandschweizer über zwei Staatsbürgerschaften verfügen, sollen nicht betroffen sein.
   quote: Wer binationalen Ehen entstammt und daher ohne eigenes Zutun über zwei Staatsbürgerschaften verfügt, ist nicht betroffen. Ebenso Auslandschweizer, die eine weitere Staatsbürgerschaft erlangen.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -153,49 +153,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: f8553816071f
+    kindHashes:
+      teaser: 7095c9dd0843
+      summary: 753987bb844a
+      summaryEasy: 27831c80f581
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 4
-      detail: '«gilt das nicht für»: Die Begründung sagt, diese Personen ''sind nicht betroffen'', was bedeutet, sie fallen nicht unter die Regelung. Der Satz behauptet, die Regelung ''gilt nicht für'' sie, was eine andere Aussage ist – die Regelung gilt für niemanden, da sie nicht umgesetzt wurde. Zudem fehlt ''Ebenso Auslandschweizer'' im Satz.'
+    findings: []
     usage:
-      inputTokens: 11302
-      outputTokens: 4072
-      seconds: 36.5
-      calls: 6
-      chf: 0.018997
+      inputTokens: 7129
+      outputTokens: 1243
+      seconds: 7.9
+      calls: 3
+      chf: 0.008006
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«doivent»: Der deutsche Satz sagt «sollen», die Übersetzung sagt «doivent» (müssen), was eine Pflicht statt einer Soll-Vorschrift ausdrückt.'
+      detail: '«doivent»: Der deutsche Satz sagt «sollen», die Übersetzung verwendet «doivent» (müssen), was eine Pflicht statt einer Soll-Vorschrift ausdrückt.'
       kind: negation
     - check: ai_contradiction
       lang: it
-      text: summary
-      sentence: 2
-      detail: '«inefficace»: Der deutsche Satz sagt ''unwirksam'' (nicht wirksam), die Übersetzung sagt ''inefficace'' (nicht effektiv/ohne Wirkung) – aber ''unwirksam'' bedeutet rechtlich ''nicht rechtswirksam'', während ''inefficace'' eher ''wirkungslos'' bedeutet. Die italienische Übersetzung sagt, der Verzicht sei ''inefficace'', was ''ohne Erfolg/wirkungslos'' bedeutet, während ''unwirksam'' im Deutschen ''rechtsungültig'' bedeutet. Tatsächlich ist ''inefficace'' hier aber die korrekte Übersetzung für ''unwirksam'' im rechtlichen Sinne. Prüfung: ''inefficace'' = nicht rechtswirksam = unwirksam. Das ist korrekt.'
-      kind: direction
-    - check: ai_new_fact
-      lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«dichiarare la rinuncia»: Der deutsche Satz sagt ''den Verzicht erklären'', die Übersetzung sagt ''dichiarare la rinuncia'' (die Rückgabe erklären). ''La rinuncia'' ist bestimmt, als ob es sich um eine spezifische, bereits bekannte Rückgabe handelt. Der deutsche Satz hat keinen Artikel. Zudem: ''devono'' statt ''sollen'' – das ist Modus, kein Befund. Aber ''la rinuncia'' fügt eine Bestimmtheit hinzu, die nicht im Deutschen steht.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 5
-      detail: '«non sono interessati anche»: Der deutsche Satz sagt ''sind auch ... nicht betroffen'' (auch nicht betroffen), die Übersetzung sagt ''non sono interessati anche'' (sind auch nicht betroffen / sind nicht auch betroffen). Die Wortstellung ''non ... anche'' ist mehrdeutig und kann bedeuten ''auch nicht'' oder ''nicht auch''. Im Kontext ist die Bedeutung wahrscheinlich gleich, aber ''non sono interessati anche'' ist stilistisch unglücklich. Bei genauer Betrachtung: ''anche'' nach dem Verb in der Negation bedeutet normalerweise ''auch nicht''. Das ist korrekt. Warte – nochmals prüfen: ''non sono interessati anche'' = ''sind auch nicht betroffen''. Das stimmt mit dem Deutschen überein. Aber: ''interessati'' = ''betroffen'' ist korrekt. Hmm, aber der deutsche Satz hat ''sind ... nicht betroffen'', die Übersetzung ''non sono interessati''. Das ist korrekt. ''Anche'' = ''auch''. Position ist akzeptabel. Aber: Ist ''non sono interessati anche'' vielleicht ''sind nicht auch betroffen'' (im Sinne von ''sind unter anderem nicht betroffen'')? In der italienischen Syntax bedeutet ''non ... anche'' normalerweise ''auch nicht''. Also: keine Tatsachenänderung. Verdict: ok. Warte, ich muss nochmals prüfen. Tatsächlich ist ''non sono interessati anche'' grammatikalisch korrekt für ''sind auch nicht betroffen''. Kein Befund. Aber halt – der ursprüngliche deutsche Satz ist ''Laut Begründung sind auch Auslandschweizer nicht betroffen.'' Die Übersetzung ''Secondo la motivazione, non sono interessati anche gli Svizzeri all''estero.'' – ''anche'' steht hier vor dem Subjekt, was in der italienischen Syntax durchaus ''auch'' bedeutet. Das ist korrekt. Kein Befund.'
+      detail: '«non è efficace»: Der deutsche Satz sagt «unwirksam», die Übersetzung sagt «nicht effektiv» – das Gegenteil. «Inefficace» bedeutet wirkungslos/unwirksam, aber «non è efficace» bedeutet «ist nicht effektiv», was dem deutschen «unwirksam» widerspricht.'
       kind: negation
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:46:05+00:00'

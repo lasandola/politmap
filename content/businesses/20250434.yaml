@@ -147,7 +147,7 @@ checks:
       family: kimi
       endpoint: infomaniak
     date: '2026-12-17'
-    promptVersion: '11'
+    promptVersion: '14'
     textsHash: 85c3e4dddfc5
     kindHashes:
       teaser: edf4249d2bcc
@@ -155,44 +155,73 @@ checks:
       summaryEasy: be419481dfeb
     sentences: 33
     findings:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: de
       text: summary
       sentence: 2
-      detail: '«zu einem Verlust an Planungssicherheit»: Die Zitate sagen, die Veranstalter ''verlieren jegliche Planungssicherheit'', nicht dass es ''zu einem Verlust an Planungssicherheit führt'' – das ist schwächer formuliert, aber im Kern keine widersprüchliche Zahl/Datum/Akteur. Nein, warte: ''verlieren jegliche'' vs ''zu einem Verlust'' – das ist keine contradiction im Sinne der Anweisung. Prüfung: ''führen'' statt ''verlieren'' – keine contradiction. Aber ''Direktlizenzierungen'' als Ursache – im Zitat sind es ''diese Akteure'' (die Direktlizenzierer mit unvollständigen Portfolios). Der Satz verkürzt. Keine contradiction. Doch: ''führen zu'' vs ''verlieren/tragen das Risiko'' – das ist Zuschreibung/Begründung. verdict ok.'
+      detail: '«Die Begründung»: Der Satz schreibt der Begründung etwas zu, das im Zitat (Ausgangslage) steht. Die Zuschreibung ist nicht korrekt, da das Zitat aus der Ausgangslage stammt, nicht aus der Begründung.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Die Begründung schlägt vor»: Der Satz schreibt der Begründung etwas zu, das im Zitat (Ausgangslage) steht. Die Zuschreibung ist nicht korrekt, da das Zitat aus der Ausgangslage stammt, nicht aus der Begründung.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«oft Doppelzahlungen»: Der Satz sagt «oft Doppelzahlungen», das Zitat sagt «Risiko teurer Doppelzahlungen» und «oft unvollständige Rechteportfolios». Das «oft» bezieht sich im Zitat auf die unvollständigen Portfolios, nicht direkt auf die Doppelzahlungen.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Die Begründung will»: Der Satz schreibt der Begründung etwas zu, das im Zitat (Ausgangslage) steht. Die Zuschreibung ist nicht korrekt, da das Zitat aus der Ausgangslage stammt, nicht aus der Begründung.'
     usage:
-      inputTokens: 17656
-      outputTokens: 4559
-      seconds: 53.0
-      calls: 9
-      chf: 0.024271
+      inputTokens: 7451
+      outputTokens: 2672
+      seconds: 23.5
+      calls: 3
+      chf: 0.012487
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
+    - check: ai_unclear
       lang: fr
       text: summary
       sentence: 3
-      detail: '«surcroît de travail et des risques financiers»: Der deutsche Satz nennt ''Mehraufwand und Kostenrisiken'', nicht ''surcroît de travail'' (Mehrarbeit/Arbeitszunahme) und ''risques financiers'' (finanzielle Risiken). ''Kostenrisiken'' sind Risiken bezüglich Kosten, nicht allgemeine finanzielle Risiken.'
+      detail: '«surcroît de travail et des risques financiers»: Der deutsche Satz nennt ''Mehraufwand und Kostenrisiken'', während die Übersetzung ''surcroît de travail'' (Mehrarbeit/Arbeitszunahme) und ''risques financiers'' (finanzielle Risiken) sagt. ''Kostenrisiken'' sind nicht dasselbe wie ''risques financiers'' allgemein, aber entscheidend: Der deutsche Satz sagt ''durch die Abklärung von Rechteinhaberschaften und Gebührenverhandlungen'', die Übersetzung sagt ''liés à la clarification de la propriété des droits et aux négociations sur les redevances''. Das ist inhaltlich gleich. Jedoch: Die Übersetzung sagt ''surcroît de travail'' für ''Mehraufwand'' – das ist akzeptabel. Aber ''risques financiers'' für ''Kostenrisiken'' ist eine Verallgemeinerung. Nein, warte – das ist keine geänderte Tatsache. Tatsächlich ist die Übersetzung inhaltlich identisch. ''Mehraufwand'' = ''surcroît de travail'', ''Kostenrisiken'' = ''risques financiers''. Korrektur: ok.'
       kind: subject
-    - check: ai_new_fact
+      originalCheck: ai_contradiction
+      shortDetail: '«surcroît de travail et des risques financiers»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_unclear
       lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«les frais entraînent aussi un effort élevé»: Der deutsche Satz sagt, die Begründung nenne ''einen hohen Aufwand bei den Gebühren'', nicht dass ''die Gebühren einen hohen Aufwand verursachen''. Die Übersetzung macht die Gebühren zum Ursache des Aufwands, im Deutschen ist der Aufwand bei den Gebühren (also im Zusammenhang mit Gebühren).'
+      detail: '«les frais entraînent aussi un effort élevé»: Der deutsche Satz sagt, die Begründung nennt ''einen hohen Aufwand bei den Gebühren''. Die Übersetzung sagt ''les frais entraînent aussi un effort élevé'' (die Gebühren verursachen auch einen hohen Aufwand). Der deutsche Satz sagt, die Begründung nennt dies als Tatsache; die Übersetzung stellt es als Tatsache dar, nicht als Nennung durch die Begründung. Zudem: ''Selon le développement'' am Satzanfang fehlt in der Übersetzung – nein, es steht ''Selon le développement'' nicht im deutschen Satz. Der deutsche Satz beginnt mit ''Die Begründung nennt zudem...''. Die Übersetzung sagt ''Selon le développement, les frais entraînent...''. Das ''Selon'' ist hinzugefügt, aber das ändert nichts. Warte: Der deutsche Satz sagt ''Die Begründung nennt ... einen hohen Aufwand bei den Gebühren''. Die Übersetzung sagt ''Selon le développement, les frais entraînent aussi un effort élevé''. Der Unterschied: Der deutsche Satz sagt die Begründung ''nennt'' (erwähnt) dies; die Übersetzung sagt ''les frais entraînent'' (die Gebühren verursachen). Das ist ein ''subject''-Fehler: Die Übersetzung macht aus einer Nennung durch die Begründung eine direkte Kausalbehauptung. Zudem fehlt ''zudem''/''aussi'' im Sinne von – nein, ''aussi'' ist da. Aber ''bei den Gebühren'' vs ''les frais entraînent'' ist der Fehler.'
       kind: subject
+      originalCheck: ai_contradiction
+      shortDetail: '«les frais entraînent aussi un effort élevé»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«costi elevati»: Der deutsche Satz sagt ''hohen Aufwand'', nicht ''costi elevati'' (hohe Kosten). ''Aufwand'' und ''Kosten'' sind unterschiedliche Konzepte.'
+      kind: wording
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«souvent»: Der deutsche Satz sagt ''nennt oft'', die Übersetzung sagt ''mentionne souvent'' – warte, das ist gleich. Korrektur: Der deutsche Satz sagt ''Die Begründung nennt oft Doppelzahlungen'', die Übersetzung sagt ''Le développement mentionne souvent des doubles paiements''. Das ist identisch. ok.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «ok»'
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«spesso»: Der deutsche Satz sagt ''nennt oft'', was nicht ''zitiert oft'' bedeutet, sondern ''erwähnt häufig''. ''Cita'' bedeutet ''zitiert'', was eine andere Tatsache behauptet als ''nennt'' (erwähnt/nennt als Punkt).'
+      detail: '«spesso»: Der deutsche Satz sagt ''oft'', was ''spesso'' bedeutet. Das ist keine neue Tatsache, sondern eine Übersetzung. Warte – ''oft'' ist im Deutschen gegeben, ''spesso'' ist die direkte Übersetzung. Kein Befund.'
       kind: wording
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«costi elevati»: Der deutsche Satz sagt ''hoher Aufwand'' (hoher Arbeitsaufwand/Mehraufwand), nicht ''hohe Kosten''. Die Übersetzung behauptet hohe Kosten statt hohen Aufwand.'
-      kind: direction
-    rounds: 2
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 rejectedFacts:
 - id: f5
   field: submittedText

@@ -109,55 +109,52 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: d13f5ff88b59
+    kindHashes:
+      teaser: a17caf3f154c
+      summary: 2ca903b0f374
+      summaryEasy: 73c56e902db9
     sentences: 24
     findings:
     - check: ai_new_fact
       lang: de
       text: summaryEasy
       sentence: 3
-      detail: '«oft»: Die Zitate sprechen nicht von ''oft'', sondern von einem Risikofaktor bei bestimmten Konstellationen mit älteren Männern, ohne eine Häufigkeit zu quantifizieren.'
+      detail: '«oft»: Das Zitat sagt ''einen Risikofaktor dar'', nicht ''oft ein Risiko''. ''Oft'' ist eine Verstärkung, die nicht im Zitat steht.'
     usage:
-      inputTokens: 9809
-      outputTokens: 2829
-      seconds: 158.5
-      calls: 6
-      chf: 0.014372
+      inputTokens: 6469
+      outputTokens: 1232
+      seconds: 5.7
+      calls: 3
+      chf: 0.007577
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«si elles ne sont plus utilisées depuis dix ans»: Der deutsche Satz sagt ''seit über zehn Jahren nicht mehr im Schiesssport genutzt'', die Übersetzung lässt ''im Schiesssport'' weg'
-      kind: omission
+      detail: '«si elles ne sont plus utilisées depuis dix ans»: Der deutsche Satz sagt «seit über zehn Jahren nicht mehr im Schiesssport genutzt», die Übersetzung lässt «im Schiesssport» weg.'
+      kind: subject
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«souvent»: Der deutsche Satz sagt ''sind ein Risiko'', die Übersetzung fügt ''souvent'' (oft) hinzu, was im deutschen Satz nicht steht'
+      detail: '«souvent»: Der deutsche Satz sagt «ein Risiko», die Übersetzung fügt «souvent» hinzu, was im Deutschen nicht steht.'
       kind: addition
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 1
-      detail: '«confiscare»: Der deutsche Satz sagt ''Wiedereinzug'' (Rückgabe an den Staat), nicht ''Beschlagnahmung'''
-      kind: subject
-    - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«potrebbe contribuire»: Der deutsche Satz sagt ''könnte... zur Prävention beitragen'' als Möglichkeit, die Übersetzung fügt eine zusätzliche ''potrebbe'' ein, die den Modalcharakter verändert – aber hauptsächlich: Der deutsche Satz sagt ''könnten... ein Risikofaktor sein'', die Übersetzung sagt ''potrebbero essere un fattore di rischio'', was ''Möglichkeit'' statt ''Fakt'' suggeriert. Korrektur: Die Übersetzung sagt ''potrebbero essere'' (könnten sein) statt ''könnten... sein'', was gleichbedeutend ist. Aber: ''la restituzione allo Stato potrebbe contribuire'' – der deutsche Satz sagt ''die Rückgabe an den Staat'', die Übersetzung sagt ''la restituzione allo Stato'' (Rückgabe an den Staat). Warte, das ist korrekt. Neuer Befund: Die Übersetzung fügt ''potrebbe'' bei ''contribuire'' ein, wo der deutsche Satz ''könnte... beitragen'' sagt – das ist gleichwertig. Aber: Der deutsche Satz sagt ''bei Tötungen von Partnerinnen'', die Übersetzung sagt ''negli omicidi di partner'' – ''Partnerinnen'' ist weiblich, ''partner'' ist geschlechtsneutral. Das ist eine Tatsachenänderung.'
-      kind: addition
-    - check: ai_contradiction
+      detail: '«confiscare»: Der deutsche Satz sagt «Wiedereinzug», die Übersetzung sagt «confiscare» (beschlagnahmen/confisquer). Das ist ein anderer rechtlicher Vorgang.'
+      kind: wording
+    - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«spesso»: Der deutsche Satz sagt nicht ''oft'', sondern nur dass sie ein Risiko sind'
-      kind: addition
-    rounds: 2
+      detail: '«spesso»: Der deutsche Satz sagt nicht «oft», sondern nur dass die Waffen ein Risiko sein könnten. «Spesso» (häufig/oft) ist eine neue Tatsachenbehauptung.'
+      kind: wording
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:43:47+00:00'

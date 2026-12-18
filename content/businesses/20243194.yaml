@@ -112,7 +112,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: sentence_over_target
     level: warn
@@ -126,50 +126,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 3eeedda4e0f7
     kindHashes:
       teaser: 083334e9c50f
       summary: 7a0d00db631b
       summaryEasy: 360d86cb6c3b
     sentences: 30
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Hamas-Sympathisanten»: Die Zitate sprechen von ''Hamas-Sympathisanten'' (Plural), nicht von ''Hamas-Sympathisanten'' (Singular/Plural unbestimmt). Der Satz verwendet den Plural korrekt. Aber: Das Zitat sagt ''Die UNRWA ist infiltriert mit Hamas-Sympathisanten'', der Satz sagt ''mit Hamas-Sympathisanten infiltriert'' – das ist nur Wortstellung. Korrektur: Der Satz behauptet ''würden an Schulen Lehrer eingesetzt'', das Zitat sagt ''setzt die UNRWA an ihren Schulen Lehrer ein'' – ''würden'' statt ''setzt'' ist ein Unterschied im Modus. Nein, ''würden'' ist Konjunktiv der indirekten Rede (''sei... infiltriert''). Prüfung: ''Hamas-Terroristen als Märtyrer glorifizieren'' fehlt im Satz, der nur ''Hamas-Terroristen glorifizieren'' sagt. Das ist keine neue Tatsache, nur verkürzt. Der Satz behauptet aber ''Hamas-Sympathisanten'' (ohne Artikel) – das Zitat hat ''mit Hamas-Sympathisanten''. Kein Widerspruch. Aber: Der Satz sagt ''würden an Schulen Lehrer eingesetzt'', das Zitat sagt ''setzt die UNRWA an ihren Schulen Lehrer ein''. ''würden... eingesetzt'' ist Passiv/Indirekte Rede, ''setzt... ein'' ist Aktiv. Kein Widerspruch inhaltlich. Warte: Der Satz behauptet ''sei... infiltriert'', das Zitat sagt ''ist infiltriert''. Konjunktiv in indirekter Rede ist ok. Aber der Satz sagt ''würden... Lehrer eingesetzt'' – das Zitat sagt ''setzt... ein'', nicht ''werden eingesetzt''. Das ist ein Unterschied: Aktiv vs. Passiv. Inhaltlich gleich. Kein Widerspruch. Neuer Check: Der Satz sagt ''Hamas-Sympathisanten'', Zitat auch. Der Satz sagt ''an Schulen'', Zitat ''an ihren Schulen''. Der Satz sagt ''Lehrer eingesetzt'', Zitat ''Lehrer ein''. Der Satz sagt ''Hamas-Terroristen glorifizieren'', Zitat ''Hamas-Terroristen als Märtyrer glorifizieren''. ''als Märtyrer'' fehlt. Ist das ein Widerspruch? Nein, nur verkürzt. Aber: Der Satz behauptet ''oder zu Gewalt gegen Juden aufrufen'' – das Zitat sagt ''oder gar zu Gewalt gegen Juden aufrufen''. ''gar'' fehlt, kein Widerspruch. Ich sehe keinen Widerspruch und keine neue Tatsache. Aber warte: Der Satz sagt ''sei die UNRWA... infiltriert'', beide Zitate sind im Indikativ. ''laut Begründung'' rechtfertigt Konjunktiv. Ok.'
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«Ablehnung»: Das Zitat ''responseProposal'' sagt ''Ablehnung'', aber das Zitat ''response'' sagt nicht, dass der Bundesrat empfiehlt. Der Satz behauptet ''Der Bundesrat empfiehlt die Ablehnung'', aber das Zitat ''response'' enthält die Begründung ohne explizite Empfehlungsformulierung. Die amtlichen Angaben zeigen ''responseProposal: Ablehnung'', was die Empfehlung belegt. Aber: Das Zitat ''response'' beginnt mit ''In Ermangelung...'', nicht mit ''Der Bundesrat empfiehlt''. Die amtlichen Angaben enthalten ''responseProposal: Ablehnung'', was die Empfehlung belegt. Der Satz ist also korrekt. Warte, nochmal: Der Satz sagt ''Der Bundesrat empfiehlt die Ablehnung der Motion''. Das Zitat ''responseProposal'' ist ''Ablehnung''. Die amtlichen Angaben belegen, dass dies die Stellungnahme des Bundesrats ist. Ok.'
+    findings: []
     usage:
-      inputTokens: 18200
-      outputTokens: 5381
-      seconds: 235.3
-      calls: 10
-      chf: 0.027063
+      inputTokens: 7141
+      outputTokens: 1513
+      seconds: 6.6
+      calls: 3
+      chf: 0.008824
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
-      text: summary
-      sentence: 2
-      detail: '«dans ses écoles»: Der deutsche Satz sagt nicht, dass die Lehrer an Schulen eingesetzt werden, sondern nur allgemein, dass Lehrer eingesetzt werden.'
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz sagt nicht «laut Begründung», sondern stellt die Tatsache als gegeben dar. Die Übersetzung fügt eine Zuschreibung hinzu, die im Deutschen fehlt.'
       kind: addition
     - check: ai_new_fact
       lang: it
-      text: summary
-      sentence: 2
-      detail: '«glorificano i terroristi di Hamas»: Der deutsche Satz sagt nur ''Hamas-Terroristen'', nicht dass diese glorifiziert werden – die Übersetzung fügt ''glorificano'' hinzu, was eine zusätzliche Tatsache behauptet'
+      text: summaryEasy
+      sentence: 3
+      detail: '«vi sono insegnanti»: Der deutsche Satz sagt «gibt es dort Lehrer», wobei «dort» sich auf die UNRWA bezieht. Die Übersetzung lässt «dort» weg und behauptet allgemein, es gäbe Lehrer, ohne den Bezug zur UNRWA herzustellen.'
       kind: addition
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
 rejectedFacts:
 - id: f4
   field: response

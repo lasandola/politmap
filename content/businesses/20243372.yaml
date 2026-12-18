@@ -89,7 +89,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -117,40 +117,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 6b2b884a1585
     kindHashes:
       teaser: ca042ac744f0
       summary: 020fc066e062
       summaryEasy: 8cc4f11ab590
     sentences: 21
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Ungleichbehandlung»: Das Zitat nennt nur die Ausnahmen, nicht dass eine Ungleichbehandlung bestehe.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 2
-      detail: '«Ungleichbehandlung»: Das Zitat nennt nur die Ausnahmen, nicht dass eine Ungleichbehandlung bestehe.'
+    findings: []
     usage:
-      inputTokens: 13970
-      outputTokens: 2736
-      seconds: 15.4
-      calls: 9
-      chf: 0.01659
+      inputTokens: 6128
+      outputTokens: 1483
+      seconds: 9.5
+      calls: 3
+      chf: 0.008126
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 2
-      detail: '«propres à une entreprise»: Der deutsche Satz sagt ''Betriebseigene'', nicht ''Betriebseigene einer Unternehmung'' – die Wendung ''propres à une entreprise'' fügt eine Spezifizierung hinzu, die im Deutschen nicht steht.'
+      detail: '«institutions de prévoyance propres à une entreprise, les institutions d''associations professionnelles et les institutions de prévoyance de groupe»: Der deutsche Satz nennt ''Betriebseigene, Verbandseinrichtungen und Konzernpensionskassen''. Die Übersetzung sagt ''institutions de prévoyance propres à une entreprise'' (betriebs eigene Vorsorgeeinrichtungen) statt ''Betriebseigene'' im Sinne von betriebseigenen Vorsorgeeinrichtungen, und ''institutions d''associations professionnelles'' (Berufsverbandseinrichtungen) statt ''Verbandseinrichtungen'' im Sinner von Verbandseinrichtungen. Die französische Übersetzung verwendet ''institutions de prévoyance de groupe'' für ''Konzernpensionskassen'', was eine andere Kategorie ist als im Deutschen. Die französische Version spricht von drei verschiedenen Typen von Institutionen, während der deutsche Satz drei spezifische Typen von Pensionskassen nennt, die von der Beschränkung ausgenommen sind. Die Übersetzung ändert die Art der ausgenommenen Einrichtungen.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«pour une restriction»: Der deutsche Satz sagt ''bei einer Beschränkung'' (es gibt eine Ungleichbehandlung bei einer Beschränkung). Die französische Übersetzung ''pour une restriction'' suggeriert, dass die Ungleichbehandlung für eine Beschränkung existiert oder zugunsten einer Beschränkung besteht, was eine andere Bedeutung ist. ''Bei'' im Deutschen bedeutet ''in Bezug auf'' oder ''im Kontext von'', während ''pour'' im Französischen ''für'' oder ''zugunsten von'' bedeutet. Die Übersetzung behauptet eine Tatsache, die im deutschen Satz nicht steht.'
       kind: addition
-    rounds: 2
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«quelle di associazioni e quelle di gruppi aziendali»: Der deutsche Satz nennt ''Verbandseinrichtungen und Konzernpensionskassen'', die italienische Übersetzung fügt ''quelle di associazioni'' hinzu, was im Deutschen nicht steht.'
+      kind: addition
 rejectedFacts:
 - id: f2
   field: submittedText

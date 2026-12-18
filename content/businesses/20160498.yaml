@@ -166,8 +166,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '13'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 25fb7d19bf97
     kindHashes:
       teaser: c6c4af18b546
@@ -179,34 +179,31 @@ checks:
       lang: de
       text: summary
       sentence: 3
-      detail: '«für eine unabhängige Versorgungssicherheit von strategisch existentieller Bedeutung»: Die Begründung fordert einen Verkauf an Personen im Ausland grundsätzlich auszuschließen, aus ordnungspolitischen Gründen. Der Satz fügt die Begründung ''für eine unabhängige Versorgungssicherheit von strategisch existentieller Bedeutung'' hinzu, die weder im Zitat noch in den amtlichen Angaben steht.'
+      detail: '«unabhängige Versorgungssicherheit von strategisch existentieller Bedeutung»: Der Satz behauptet, die Infrastrukturen seien für eine ''unabhängige Versorgungssicherheit von strategisch existentieller Bedeutung'', was weder im Zitat noch in den amtlichen Angaben steht.'
     usage:
-      inputTokens: 20972
-      outputTokens: 4865
-      seconds: 50.9
-      calls: 9
-      chf: 0.027178
+      inputTokens: 8935
+      outputTokens: 1480
+      seconds: 10.1
+      calls: 4
+      chf: 0.009801
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
-      lang: fr
+    - check: ai_contradiction
+      lang: it
       text: summary
-      sentence: 3
-      detail: '«pour des raisons d''ordre public»: Der deutsche Satz sagt ''aus ordnungspolitischen Gründen'', nicht ''aus Gründen der öffentlichen Ordnung/Sicherheit'''
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«doit être exclue»: Der deutsche Satz sagt ''soll grundsätzlich ausgeschlossen werden'', das wörtliche ''doit'' und das fehlende ''grundsätzlich'' ändern den Modus und die Einschränkung'
-      kind: omission
+      sentence: 2
+      detail: '«Consiglio nazionale»: Der deutsche Satz nennt den Nationalrat (UREK-N), die Übersetzung sagt ''Consiglio nazionale'', was korrekt ist, aber die deutsche Quelle sagt ''des Nationalrates''. Die Übersetzung ist korrekt gemäss Begriffsliste.'
+      kind: actor
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 3
-      detail: '«per motivi d''ordine politico-istituzionale»: Der deutsche Satz sagt ''aus ordnungspolitischen Gründen'', nicht ''politisch-institutionellen Gründen'''
+      detail: '«per motivi d''ordine politico-istituzionale»: Der deutsche Satz sagt ''aus ordnungspolitischen Gründen'', die Übersetzung sagt ''per motivi d''ordine politico-istituzionale'' (politisch-institutionell). ''Ordnungspolitisch'' und ''politisch-institutionell'' sind nicht dasselbe.'
       kind: addition
-    rounds: 2
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 source:
   snapshot: parl_ws/nr/session_5205/20261211T152304Z
   downloadedAt: '2026-12-11T15:24:39+00:00'

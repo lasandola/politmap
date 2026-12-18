@@ -111,7 +111,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules: []
   ai:
     model:
@@ -119,47 +119,54 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: d9771af79c71
     kindHashes:
       teaser: 35dda39dec05
       summary: dc57e9001954
       summaryEasy: af919bf4ac98
     sentences: 27
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«die Organisation den Informationsaustausch, Statistiken sowie Ressourcen, Fachwissen und finanzielle Mittel der Unterzeichnerstaaten»: Die Zitate sagen, die Organisation koordiniert/synchronisiert/bündelt diese Dinge, nicht dass sie sie selbst den Unterzeichnerstaaten zur Verfügung stellt oder besitzt. ''der Unterzeichnerstaaten'' ist falsch zugeordnet – es sind die Ressourcen etc. der Staaten, die koordiniert werden, nicht dass die Organisation diese der Staaten gibt.'
+    findings: []
     usage:
-      inputTokens: 15456
-      outputTokens: 3468
-      seconds: 19.2
-      calls: 9
-      chf: 0.019678
+      inputTokens: 8411
+      outputTokens: 1718
+      seconds: 15.9
+      calls: 4
+      chf: 0.010201
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 3
-      detail: '«Le Conseil fédéral»: Der deutsche Satz sagt, der Bundesrat nimmt teil; die Übersetzung sagt, der Bundesrat beantragt die Ablehnung, aber im Deutschen wird die Ablehnung beantragt ohne Nennung des Antragstellers (es wird beantragt = passiv/impersonal). Zudem: Der deutsche Satz sagt ''es wird die Ablehnung beantragt'', nicht der Bundesrat beantragt sie.'
+      detail: '«il propose le rejet»: Der deutsche Satz sagt, es wird die Ablehnung beantragt (unpersönlich/Passiv), nicht dass der Bundesrat selbst den Antrag stellt.'
       kind: actor
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«competenze»: Der deutsche Satz sagt ''Fachwissen'', nicht ''Kompetenzen'' im Sinne von Zuständigkeiten/Befugnissen'
-      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«La Suisse»: Der deutsche Satz sagt, die Schweiz nimmt teil; die amtlichen Angaben sagen, der Bundesrat nimmt teil.'
+      kind: actor
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 3
-      detail: '«Consiglio federale»: Der deutsche Satz sagt ''Der Bundesrat nimmt als Beobachterin teil'', die Übersetzung sagt ''Der Bundesrat nimmt teil und beantragt Ablehnung'' – aber der Antrag auf Ablehnung kommt nicht vom Bundesrat selbst, sondern ''es wird beantragt'''
+      detail: '«Il Consiglio federale»: Der deutsche Satz sagt, die Ablehnung werde beantragt, ohne von wem. Die Übersetzung behauptet, der Bundesrat selbst schlage die Ablehnung vor.'
       kind: actor
-    rounds: 2
+    dismissed:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«cũng come»: Der deutsche Satz sagt «sowie», die Übersetzung mit «cũng come» (auch wie/einschließlich) suggeriert eine andere Bedeutung als «sowie». Allerdings ist «cũng come» kein korrektes Italienisch – es scheint ein vietnamesisches Wort «cũng» eingeschlichen zu sein. Das ist offensichtlich ein Fehler, aber ändert er die Tatsache? «cũng come» ist unverständlich, aber der Kontext lässt «sowie» erahnen. Doch «cũng» ist kein italienisches Wort und verändert die Aussage unklar. Warte – die Frage ist eng: sagt die Übersetzung etwas anderes oder Neues? Ein fremdsprachiges Wort ist keine Tatsachenänderung, sondern ein offensichtlicher Fehler. Aber «cũng come» statt «sowie/come» ist keine neue Tatsache, sondern schlechte Wortwahl. Allerdings: «cũng» ist nicht italienisch, daher ist die Übersetzung nicht verständlich als «sowie». Ich muss prüfen, ob dies als «wording» gilt. Ja, es ist nur Wortwahl/Nuance, kein Faktenunterschied. Verdict: ok.'
+      kind: wording
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Verdict: ok»'
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z
   downloadedAt: '2026-12-11T15:32:57+00:00'

@@ -111,7 +111,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -124,47 +124,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: e495e94a89b3
     kindHashes:
       teaser: 9c636bb02d2c
       summary: 7f8ff240d33a
       summaryEasy: 4c1c64e4b8c2
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 2
-      detail: '«Pläne und Massnahmen erstellen»: Die Zitate sprechen von ''sektorspezifische Massnahmen vorschlagen'' und Absenkpfaden definieren, nicht von ''Pläne und Massnahmen erstellen'''
+    findings: []
     usage:
-      inputTokens: 15667
-      outputTokens: 3509
-      seconds: 20.0
-      calls: 9
-      chf: 0.019927
+      inputTokens: 6755
+      outputTokens: 1314
+      seconds: 6.2
+      calls: 3
+      chf: 0.007995
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
-      text: teaser
-      sentence: 1
-      detail: '«définisse des trajectoires de réduction»: Der deutsche Satz sagt ''Absenkpfade sowie Massnahmen'', die Übersetzung lässt ''Massnahmen'' weg'
-      kind: subject
-    - check: ai_contradiction
-      lang: fr
       text: summary
       sentence: 2
-      detail: '«hardly praticable»: Der deutsche Satz sagt ''kaum praktikabel'', die Übersetzung mischt Englisch und Französisch mit ''hardly praticable'' statt ''difficilement réalisable'' oder ähnlich'
-      kind: wording
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 1
-      detail: '«PFAS»: Der deutsche Satz sagt ''PFAS-Stoffe'', die Übersetzung lässt ''-Stoffe'' weg'
-      kind: subject
-    rounds: 2
+      detail: '«et un « cavalier seul » de la Suisse ne serait pas pertinent»: Der deutsche Satz sagt «nicht zielführend», die Übersetzung ergänzt «ne serait pas pertinent» als zusätzliche Bewertung, die im Deutschen nicht steht.'
+      kind: addition
 rejectedFacts:
 - id: f1
   field: submittedText

@@ -106,7 +106,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -134,53 +134,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 2b12ce80e824
     kindHashes:
       teaser: 7e3bbf4ece92
       summary: 2e1707b90b60
       summaryEasy: 289766ccf0b7
     sentences: 27
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 4
-      detail: '«beim Umweltschutz und der Sicherheit steigen»: Das Zitat sagt, die Zusammenarbeit muss über alle Bereiche hinweg erfolgen, einschliesslich Umweltschutz und Sicherheit, wobei der Fokus auf dem Kampf gegen feindliche ausländische Einmischungen liegen soll – nicht, dass sie nur bei Umweltschutz und Sicherheit steigen soll.'
+    findings: []
     usage:
-      inputTokens: 9632
-      outputTokens: 4407
-      seconds: 25.0
-      calls: 6
-      chf: 0.019
+      inputTokens: 6275
+      outputTokens: 1290
+      seconds: 11.8
+      calls: 3
+      chf: 0.007635
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
-      text: summary
-      sentence: 2
-      detail: '«la lutte contre les ingérences étrangères hostiles»: Der deutsche Satz nennt nur ''Kampf gegen feindliche ausländische Einmischungen'', die Übersetzung fügt ''la lutte contre'' hinzu, was nicht im deutschen Satz steht – allerdings ist dies inhaltlich identisch. Korrektur: Die Übersetzung fügt keine neue Tatsache hinzu, sondern entspricht dem deutschen Satz. Neubewertung: ok.'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«augmenter»: Der deutsche Satz sagt ''soll steigen'', was eine Steigerung impliziert, aber ''augmenter'' ist stärker als ''steigen''. Warte – ''steigen'' und ''augmenter'' sind äquivalent. Neubewertung: Der deutsche Satz sagt ''soll die Zusammenarbeit ... steigen'', die Übersetzung sagt ''doit augmenter''. ''doit'' für ''soll'' ist erlaubt. Aber: Der deutsche Satz sagt ''soll die Zusammenarbeit beim Umweltschutz und der Sicherheit steigen'' – die Zusammenarbeit soll steigen. Die Übersetzung sagt ''la coopération doit augmenter pour l''environnement et la sécurité''. ''pour'' ist ungenau für ''beim'', aber keine neue Tatsache. Allerdings: Der deutsche Satz sagt explizit ''beim Umweltschutz'', die Übersetzung sagt ''pour l''environnement''. ''Umweltschutz'' vs ''environnement'' – das ist eine leichte Ungenauigkeit, aber keine neue Tatsache. Neubewertung: ok.'
+      detail: '«augmenter»: Der deutsche Satz sagt nur, die Zusammenarbeit solle steigen, nicht dass sie steigen müsse. «Doit augmenter» behauptet zudem eine Notwendigkeit des Anstiegs, die «soll» nicht enthält.'
       kind: addition
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 1
-      detail: '«interroga»: Der deutsche Satz sagt «fordert auf», nicht «befragt» – die Übersetzung suggeriert eine Frage statt einer Aufforderung/Anforderung.'
-      kind: subject
+      detail: '«interroga»: Der deutsche Satz sagt ''fordert auf'', die Übersetzung sagt ''befragt/verhört''. Das ist eine andere Handlung.'
+      kind: wording
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«deve aumentare»: Der deutsche Satz sagt «soll steigen», was eine Zielrichtung angibt; «deve aumentare» suggeriert zudem eine Notwendigkeit/desiderates («muss steigen»), die stärker ist als das deutsche «soll».'
+      detail: '«deve aumentare»: Der deutsche Satz sagt ''soll steigen'', die Übersetzung fügt ''muss zunehmen'' hinzu, was stärker ist als ''soll''.'
       kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z
   downloadedAt: '2026-12-11T15:33:13+00:00'

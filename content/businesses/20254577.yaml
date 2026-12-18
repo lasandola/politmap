@@ -122,7 +122,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -170,41 +170,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: e35060bca705
+    kindHashes:
+      teaser: ca4d71c4d90d
+      summary: ede063ff6390
+      summaryEasy: 606ce1011c0b
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 1
-      detail: '«mehr Schutz für die Bevölkerung»: Dieser Titel steht zwar als amtlicher Titel in den amtlichen Angaben, aber nicht im Zitat des submittedText. Der Satz behauptet dies als Inhalt der Motion, aber das Zitat der Motion selbst nennt nur die Massnahmen gegen Asylsuchende, nicht den Titel oder das Ziel der Motion.'
+    findings: []
     usage:
-      inputTokens: 19172
-      outputTokens: 4038
-      seconds: 160.9
-      calls: 11
-      chf: 0.023617
+      inputTokens: 7069
+      outputTokens: 1386
+      seconds: 11.3
+      calls: 3
+      chf: 0.008399
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
-      text: summary
-      sentence: 2
-      detail: '«à l''extérieur des centres»: Der deutsche Satz sagt nicht ''ausserhalb der Zentren'', sondern lässt offen, wo die Gefährdung stattfindet.'
+      text: summaryEasy
+      sentence: 3
+      detail: '«ou de danger pour la sécurité»: Der deutsche Satz nennt nur ''Missachtung von Regeln'' und ''Gefährdung der Sicherheit'', aber die französische Übersetzung lässt die Gefährdung der öffentlichen Ordnung und das Strafverfahren weg und formuliert pauschaler ''danger pour la sécurité''.'
       kind: addition
     - check: ai_new_fact
       lang: it
-      text: summary
-      sentence: 2
-      detail: '«all''esterno dei centri»: Der deutsche Satz sagt nicht explizit, dass die Gefährdung der öffentlichen Sicherheit und Ordnung ausserhalb der Zentren erfolgen muss; die italienische Übersetzung fügt diese räumliche Einschränkung hinzu, die im Deutschen nur bei der Ausgangssperre steht, nicht aber bei der Gefährdung der Sicherheit und Ordnung.'
-      kind: addition
-    followUp:
-      rounds: 2
-      sentences: 2
-      unquoted: 2
-    rounds: 2
+      text: summaryEasy
+      sentence: 3
+      detail: '«mancato rispetto delle regole o pericolo per la sicurezza»: Der deutsche Satz nennt auch ein Strafverfahren als Bedingung («oder Gefährdung der Sicherheit» ist unvollständig; es fehlt «oder ein Strafverfahren eröffnet wurde»).'
+      kind: omission
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:43:59+00:00'

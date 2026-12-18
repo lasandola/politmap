@@ -141,8 +141,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: a28fa1de6ecd
     kindHashes:
       teaser: 3100f65a2f28
@@ -154,57 +154,43 @@ checks:
       lang: de
       text: summary
       sentence: 1
-      detail: '«Strafprozessordnung»: Die Zitate sprechen von einer Änderung, die die Kantone vorsehen können, nicht explizit von der Strafprozessordnung als geändertem Gesetz.'
+      detail: '«Änderung der Strafprozessordnung»: Der Satz behauptet eine Änderung der Strafprozessordnung, aber das Zitat nennt keine spezifische Gesetzesänderung, sondern nur eine Ergänzung im eingereichten Text ohne Bezug zur StPO.'
     - check: ai_new_fact
       lang: de
       text: summaryEasy
+      sentence: 2
+      detail: '«ein Gesetz ändern»: Der Satz behauptet allgemein ''ein Gesetz ändern'', aber das Zitat nennt keine spezifische Gesetzesänderung.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
       sentence: 6
-      detail: '«mutwillige»: Das Zitat spricht von ''offensichtlich schikanösen'' Anzeigen, nicht von ''mutwilligen'' Anzeigen.'
+      detail: '«mutwillige Anzeigen»: Der Satz behauptet ''mutwillige Anzeigen'', das Zitat sagt ''offensichtlich schikanöse Strafanzeigen''.'
     usage:
-      inputTokens: 11126
-      outputTokens: 4856
-      seconds: 28.1
-      calls: 6
-      chf: 0.021244
+      inputTokens: 6951
+      outputTokens: 1520
+      seconds: 6.6
+      calls: 3
+      chf: 0.008731
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«crimes ou des délits»: Der deutsche Satz sagt ''Verbrechen oder Vergehen'', die Übersetzung vertauscht die Reihenfolge (''crimes ou des délits'' = Verbrechen oder Vergehen), aber das ist keine Tatsachenänderung. Warte: ''crimes'' = Verbrechen, ''délits'' = Vergehen. Die Reihenfolge ist anders, aber inhaltlich identisch. Prüfung: ''ouverture d''une poursuite pénale'' = Eröffnung einer Strafverfolgung, nicht ''Strafverfolgung'' allgemein. Aber ''Eröffnung'' ist implizit. Keine Tatsachenänderung. ok.'
-      kind: actor
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 1
-      detail: '«les chicanes»: Der deutsche Satz sagt ''Schikanen'', die Übersetzung sagt ''les chicanes'' = die Schikanen. Aber im deutschen Titel steht ''rechtlichen Schikanen''. Hier fehlt ''rechtlichen'' bzw. ''juridiques''. Prüfung: Ist das eine Tatsachenänderung? ''Schikanen'' vs ''rechtlichen Schikanen'' - die Einschränkung fehlt. Art: ''subject'' wegen fehlender Einschränkung? Oder ''omission''? Laut Anweisung: Fehlt eine Einschränkung (''nur'', ''mindestens'', ''höchstens'', ''bis zu''), ist sie ''subject''. Aber ''rechtlichen'' ist keine quantitative Einschränkung. Es ist eine qualitative Einschränkung. ''subject'' passt besser: Der Gegenstand ist allgemeiner. Warte, die Anweisung sagt explizit: ''fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie «subject»''. ''rechtlichen'' ist nicht in dieser Liste. Aber es ist eine inhaltliche Einschränkung. Ich entscheide ''subject''.'
-      kind: omission
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
       sentence: 3
-      detail: '«décider si une autorité autorise»: Der deutsche Satz sagt, die Kantone sollen die Strafverfolgung ''von der Ermächtigung einer nicht richterlichen Behörde abhängig machen können'' = die Bedingung stellen. Die Übersetzung sagt, die Kantone sollen ''décider si une autorité autorise'' = entscheiden können, ob eine Behörde erlaubt. Das ist inhaltlich anders: Nicht die Kantone entscheiden über die Erlaubnis, sondern sie machen die Strafverfolgung von der Ermächtigung abhängig. Die Übersetzung suggeriert, die Kantone hätten die Entscheidungsbefugnis selbst.'
-      kind: subject
-    - check: ai_contradiction
+      detail: '«Les cantons devraient pouvoir décider»: Der deutsche Satz sagt, Kantone sollen entscheiden können, ob eine Behörde die Strafverfolgung erlaubt. Die Übersetzung fügt hinzu, dass die Kantone selbst entscheiden sollen, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 6
-      detail: '«dénonciations malintentionnées»: Der deutsche Satz sagt ''mutwillige Anzeigen'', die Übersetzung sagt ''dénonciations malintentionnées'' = boswillige/böswillige Denunziationen. ''Mutwillig'' = ''fait avec intention de nuire, par esprit de contradiction'' vs ''malintentionné'' = ''qui a de mauvaises intentions''. Das ist inhaltlich nah, aber ''mutwillig'' ist stärker als ''malintentionné''. Allerdings: Der deutsche Satz in fr.summary.4 sagt ''offensichtlich schikanöse Strafanzeigen'', hier in summaryEasy.6 sagt er ''mutwillige Anzeigen''. Das ist ein anderer deutscher Ausgangssatz! Der deutsche Satz für fr.summaryEasy.6 lautet: ''Laut Begründung soll eine unabhängige Stelle mutwillige Anzeigen abweisen können.'' ''Mutwillig'' = ''vorsätzlich und böswillig'', ''malintentionné'' = ''böswillig''. Das ist akzeptabel. Aber warte: In fr.summary.4 ist der deutsche Satz ''offensichtlich schikanöse Strafanzeigen'', die Übersetzung ''plaintes pénales manifestement chicanières'' - das passt. In fr.summaryEasy.6 ist der deutsche Satz ''mutwillige Anzeigen'', die Übersetzung ''dénonciations malintentionnées''. ''Mutwillig'' und ''malintentionné'' sind nicht identisch, aber keine Tatsachenänderung. ok? Nein, warte: ''mutwillig'' = ''mutwillig, vorsätzlich schädlich'', ''malintentionné'' = ''böswillig''. Das ist nah genug. Aber: ''Anzeigen'' = ''dénonciations'', ''abweisen'' = ''rejeter''. Das passt. Ich prüfe nochmals: Gibt es einen Unterschied zwischen ''mutwillig'' und ''malintentionné''? ''Mutwillig'' betont die Schikane, das Nichtige, das Böswillige. ''Malintentionné'' betont die schlechte Absicht. Im Kontext von Anzeigen gegen Polizisten ist ''mutwillig'' eher ''aus Rache, ohne Rechtsgrund''. ''Malintentionné'' ist ähnlich. Ich entscheide ''ok''.'
-      kind: subject
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«I Cantoni dovrebbero poter decidere se un''autorità permetta»: Die Kantone sollen die Strafverfolgung von einer Behörde abhängig machen können, nicht entscheiden, ob eine Behörde die Strafverfolgung erlaubt.'
-      kind: actor
-    - check: ai_contradiction
+      detail: '«malintentionnées»: Der deutsche Satz sagt «mutwillige Anzeigen», was «Anzeigen mit böser Absicht» bedeutet. «Malintentionnées» ist schwächer und bedeutet nur «böse gesinnt», nicht zwingend «mutwillig» im rechtlichen Sinne.'
+      kind: wording
+    - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 6
-      detail: '«mutwillige»: Im Deutschen steht «mutwillige Anzeigen» als Substantivierung, im Italienischen ist «mutwillige» als Adjektiv nachgestellt und grammatisch fehlerhaft; die Bedeutung ist jedoch erkennbar dieselbe (mutwillige/malvagie Anzeigen).'
-      kind: subject
-    rounds: 2
+      detail: '«mutwillige»: Der deutsche Satz sagt «mutwillige Anzeigen», die Übersetzung hat das Adjektiv nachgestellt und ungrammatisch ins Italienische übernommen («denunce mutwillige» statt eines korrekten italienischen Äquivalents).'
+      kind: wording
 source:
   snapshot: parl_ws/nr/session_5210/20261211T153318Z
   downloadedAt: '2026-12-11T15:34:28+00:00'

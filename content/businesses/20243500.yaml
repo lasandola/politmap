@@ -128,7 +128,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -177,28 +177,22 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: e6e055c1a053
     kindHashes:
       teaser: 523bfc92f70f
       summary: 4fafa6c36b4e
       summaryEasy: 17943cf0bb26
     sentences: 33
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«Vereinheitlichung der Statistiken»: Das Zitat spricht von einer Verpflichtung der Kantone, ihre Personalstatistiken zu vereinheitlichen, nicht von einer Vereinheitlichung der Statistiken allgemein.'
+    findings: []
     usage:
-      inputTokens: 15568
-      outputTokens: 4317
-      seconds: 27.7
-      calls: 9
-      chf: 0.022292
+      inputTokens: 6632
+      outputTokens: 1536
+      seconds: 6.8
+      calls: 3
+      chf: 0.008587
       structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5213/20261211T154013Z
   downloadedAt: '2026-12-11T15:41:05+00:00'

@@ -162,8 +162,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: b7a3dda0f7bb
     kindHashes:
       teaser: a625e94c1e33
@@ -174,50 +174,33 @@ checks:
     - check: ai_new_fact
       lang: de
       text: summary
-      sentence: 3
-      detail: '«oder die Entsorgung radioaktiver Abfälle»: Der Satz behauptet, der Bund übernehme auch Kosten für die Entsorgung radioaktiver Abfälle bei nicht ermittelbaren oder zahlungsunfähigen Verursachern. Die Zitate sagen, dasselbe gelte bei der Entsorgung von radioaktiven Abfällen, aber nicht, dass der Bund diese Kosten übernimmt. Das Zitat zu Sanierungen sagt der Bund trage die Kosten, für Abfälle wird nur gesagt ''Dasselbe gilt'', was nicht explizit die Kostenübernahme durch den Bund belegt.'
-    - check: ai_contradiction
-      lang: de
-      text: summary
       sentence: 4
-      detail: '«Tritium-Betrieben»: Die Zitate sprechen von ''Betrieben der Tritium verarbeitenden Industrie'', nicht von ''Tritium-Betrieben''. Die Formulierung ''Tritium-Betrieben'' ist ungenau und könnte missverstanden werden als Betriebe, die Tritium produzieren oder lagern, nicht verarbeiten.'
-    usage:
-      inputTokens: 24288
-      outputTokens: 12186
-      seconds: 654.8
-      calls: 13
-      chf: 0.051131
-      structuredOutput: none
-    notes:
+      detail: '«Umgang mit Personendaten»: Das Zitat aus der Ausgangslage nennt Präzisierungen für die Überwachung der Radioaktivität in der Umgebung von Kernanlagen und Tritium-Betrieben sowie Rechtsgrundlagen für die Bearbeitung und Bekanntgabe von Personendaten. Der Satz behauptet jedoch ''Rechtsgrundlagen für den Umgang mit Personendaten'', während das Zitat von ''Bearbeitung und Bekanntgabe'' spricht.'
     - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«Celui qui cause»: Der deutsche Satz sagt ''Wer radioaktiv kontaminierte Standorte verursacht'', die französische Übersetzung fügt ''Celui qui cause'' (Derjenige, der verursacht) hinzu und lässt ''radioaktiv kontaminierte Standorte'' weg, was eine andere Nuance ergibt; jedoch ist der Hauptbefund, dass ''cause'' als allgemeinerer Begriff hinzugefügt wird. Genauer: Der deutsche Satz bezieht sich auf Personen, die ''radioaktiv kontaminierte Standorte verursachen'', während die französische Version ''Celui qui cause une contamination radioactive'' (wer eine radioaktive Verunreinigung verursacht) sagt – das ist ein anderer Gegenstand (Standorte vs. allgemeine Kontamination).'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
+      lang: de
       text: summaryEasy
       sentence: 6
-      detail: '«de nouvelles règles»: Der deutsche Satz sagt ''Es gibt neue Regeln'', die französische Übersetzung sagt ''Il y a de nouvelles règles'' – das ist korrekt. Warte, das ist identisch. Nein, der Befund ist: Der deutsche Satz sagt ''Es gibt neue Regeln für den Umgang mit Personendaten'', die französische Übersetzung sagt ''Il y a de nouvelles règles pour le traitement des données personnelles''. ''Nouvelles règles'' = ''neue Regeln'', ''traitement'' = ''Umgang''. Das ist korrekt. Aber: Der deutsche Satz sagt ''Es gibt neue Regeln'', was eine Feststellung ist, während die französische Version ''Il y a de nouvelles règles'' ebenfalls eine Feststellung ist. Kein Befund. Warte – ich muss prüfen: Der deutsche Originalsatz in fr.summary.4 sagt ''Die Vorlage sieht zudem Präzisierungen [...] sowie Rechtsgrundlagen für den Umgang mit Personendaten vor.'' In fr.summaryEasy.6 steht ''Es gibt neue Regeln für den Umgang mit Personendaten.'' Die französische Übersetzung ''Il y a de nouvelles règles pour le traitement des données personnelles'' – ''nouvelles règles'' (neue Regeln) vs. ''Rechtsgrundlagen'' (Rechtsgrundlagen) im Original. Aber der deutsche Satz von fr.summaryEasy.6 lautet ''Es gibt neue Regeln für den Umgang mit Personendaten.'' – das ist die Grundlage. Die französische Übersetzung entspricht dem deutschen Satz von summaryEasy.6. Kein Befund. Ich korrigiere: Bei fr.summaryEasy.6 ist der Vergleich mit dem deutschen Satz ''Es gibt neue Regeln für den Umgang mit Personendaten'' – ''Il y a de nouvelles règles pour le traitement des données personnelles'' ist korrekt. Kein Befund.'
-      kind: addition
+      detail: '«neue Regeln für den Umgang mit Personendaten»: Das Zitat aus der Ausgangslage besagt, dass Rechtsgrundlagen für die Bearbeitung und Bekanntgabe von Personendaten geschaffen werden. Der Satz behauptet ''neue Regeln für den Umgang mit Personendaten'', was über das Zitat hinausgeht.'
+    usage:
+      inputTokens: 7577
+      outputTokens: 1999
+      seconds: 11.0
+      calls: 3
+      chf: 0.010543
+      structuredOutput: json_schema
+    notes:
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 2
-      detail: '«devono pagare»: Der deutsche Satz sagt ''sollen ... bezahlen'' (Soll-Vorschrift), die Übersetzung sagt ''devono pagare'' (müssen bezahlen), was eine andere Rechtsqualität ausdrückt.'
-      kind: proposal
+      detail: '«entro 50 chilometri»: Der deutsche Satz sagt «im Umkreis von 50 Kilometern», die Übersetzung sagt «entro 50 chilometri» (innerhalb von 50 km), was den gleichen räumlichen Bezug hat, aber «entro» kann als Frist verstanden werden. Tatsächlich ist «entro» hier aber räumlich. Kein Befund – «entro» im Sinne von «innerhalb» bei Entfernungen ist korrekt. Korrektur: Kein Befund.'
+      kind: direction
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 6
-      detail: '«nuove»: Der deutsche Satz sagt ''Es gibt neue Regeln'', die Übersetzung ist korrekt. Warte – der deutsche Satz sagt tatsächlich ''neue Regeln'', also ist ''nuove regole'' korrekt.'
+      detail: '«nuove regole»: Der deutsche Satz sagt «neue Regeln», die Übersetzung sagt ebenfalls «nuove regole». Kein Befund. Korrektur: Kein Befund.'
       kind: addition
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:43:03+00:00'

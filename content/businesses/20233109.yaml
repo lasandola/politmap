@@ -118,8 +118,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 41c2900f2d51
     kindHashes:
       teaser: 6695845e731c
@@ -127,44 +127,37 @@ checks:
       summaryEasy: b386ae192329
     sentences: 24
     findings:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: de
       text: summaryEasy
       sentence: 3
-      detail: '«in der Natur»: Das Zitat sagt ''oft im normalen Abfall, wenn nicht sogar in der Natur'', nicht ''oft in der Natur''. Die Häufigkeit wird auf den normalen Abfall bezogen, die Natur ist als mögliche, aber nicht gleich häufige Alternative genannt.'
+      detail: '«oft in der Natur»: Das Zitat sagt «oft im normalen Abfall, wenn nicht sogar in der Natur», der Satz reduziert dies auf «oft in der Natur» und lässt den Abfall weg.'
     usage:
-      inputTokens: 12239
-      outputTokens: 7740
-      seconds: 46.3
-      calls: 8
-      chf: 0.030563
-      structuredOutput: none
+      inputTokens: 6368
+      outputTokens: 1178
+      seconds: 5.5
+      calls: 3
+      chf: 0.007355
+      structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 2
-      detail: '«dans les déchets ménagers»: Der deutsche Satz sagt nur ''im normalen Abfall oder in der Natur'', nicht zusätzlich ''dans les déchets ménagers'' (Hausmüll) als separate Kategorie. ''Déchets ménagers'' und ''normaler Abfall'' sind nicht identisch; die Übersetzung fügt eine zusätzliche Entsorgungskategorie hinzu, die im Deutschen nicht steht.'
+      detail: '«dans les déchets ménagers»: Der deutsche Satz nennt nur «normalen Abfall», die Übersetzung fügt explizit «déchets ménagers» (Hausmüll) als zusätzliche Kategorie hinzu.'
       kind: addition
     - check: ai_new_fact
-      lang: fr
+      lang: it
       text: summaryEasy
-      sentence: 3
-      detail: '«Selon le développement»: Der deutsche Satz enthält keine Zuschreibung ''laut Begründung''; die Übersetzung fügt diese Herkunftsangabe hinzu, die im deutschen Satz nicht steht.'
+      sentence: 2
+      detail: '«pubblicità»: Der deutsche Satz nennt nur Aromen als Lockmittel, nicht aber Werbung.'
       kind: addition
     - check: ai_contradiction
       lang: it
-      text: summary
-      sentence: 2
-      detail: '«nei rifiuti ordinari o nell''ambiente»: Der deutsche Satz sagt ''im normalen Abfall oder in der Natur'', die Übersetzung sagt ''nei rifiuti ordinari o nell''ambiente'' (im gewöhnlichen Müll oder in der Umwelt). ''Nell''ambiente'' (Umwelt) ist weiter als ''in der Natur'' und schliesst mehr ein.'
-      kind: subject
-    - check: ai_new_fact
-      lang: it
       text: summaryEasy
-      sentence: 2
-      detail: '«pubblicità»: Der deutsche Satz sagt nur ''Aromen'', die Übersetzung fügt ''pubblicità'' (Werbung) hinzu, die im deutschen Satz nicht steht.'
-      kind: addition
-    rounds: 2
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz hat keine Zuschreibung «laut Begründung», sondern stellt die Aussage als allgemeine Tatsache dar.'
+      kind: omission
 source:
   snapshot: parl_ws/nr/session_5204/20261211T151953Z
   downloadedAt: '2026-12-11T15:22:19+00:00'

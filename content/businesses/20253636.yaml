@@ -135,7 +135,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -163,35 +163,45 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: ba1a30e729d8
     kindHashes:
       teaser: fddc7f1f0844
       summary: eb7ba5e473f7
       summaryEasy: '906319186895'
     sentences: 39
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«sofern die Personen unter 20 Jahren»: Die Zitate sagen, dass die Bedingung für alle angehenden Lenkerinnen und Lenker gilt, die eine einjährige Lernphase durchlaufen – nicht spezifisch für Personen unter 20 Jahren bei Erhalt des Lernfahrausweises. Die Altersgrenze ''unter 20 Jahren'' bezieht sich auf die Bedingung für die Lernphase, nicht auf die Erteilung des Lernfahrausweises mit 17 Jahren.'
+    findings: []
     usage:
-      inputTokens: 12632
-      outputTokens: 4705
-      seconds: 21.7
-      calls: 6
-      chf: 0.021694
+      inputTokens: 7797
+      outputTokens: 1982
+      seconds: 8.1
+      calls: 3
+      chf: 0.010624
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
+    - check: ai_unclear
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«les personnes de moins de 20 ans»: Der deutsche Satz sagt «Personen unter 20 Jahren», die französische Übersetzung «les personnes de moins de 20 ans» entspricht dem deutschen Text – jedoch prüft nochmals: Der deutsche Satz sagt «Personen unter 20 Jahren», die französische Übersetzung sagt «les personnes de moins de 20 ans». Das ist identisch. Warte, keine Selbstkorrektur. Die Übersetzung ist korrekt.'
+      kind: subject
+      originalCheck: ai_contradiction
+      shortDetail: '«les personnes de moins de 20 ans»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_new_fact
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«senza corso introduttivo»: Der deutsche Satz erwähnt keinen Einführungskurs. Die Übersetzung fügt hinzu, dass das begleitete Fahren ohne Einführungskurs stattfindet.'
+      kind: addition
+    - check: ai_unclear
       lang: it
       text: summary
       sentence: 2
-      detail: '«le persone sotto i 20 anni»: Der deutsche Satz sagt ''Personen unter 20 Jahren'', die Übersetzung sagt ''le persone sotto i 20 anni'' – das ist korrekt. Warte, ich prüfe nochmals: ''sotto i 20 anni'' = ''unter 20 Jahren''. Das ist korrekt. Aber warte – ''Personen unter 20 Jahren'' im Deutschen, ''le persone sotto i 20 anni'' im Italienischen. Das ist identisch. Hmm, aber der deutsche Satz sagt ''Personen unter 20 Jahren'', nicht ''die Personen unter 20 Jahren''. Das ist kein Unterschied in der Bedeutung. Ich prüfe nochmals: Der deutsche Satz hat ''die Personen unter 20 Jahren'' – warte nein, es steht ''sofern die Personen unter 20 Jahren eine einjährige Lernphase durchlaufen''. Das ist korrekt übersetzt als ''a condizione che le persone sotto i 20 anni attraversino una fase di apprendimento di un anno''. Aber Moment – im Deutschen steht ''die Personen unter 20 Jahren'', im Italienischen ''le persone sotto i 20 anni''. Das ist korrekt. Hmm, aber es gibt einen Unterschied: Der deutsche Satz sagt ''sofern die Personen unter 20 Jahren eine einjährige Lernphase durchlaufen'' – das bezieht sich auf die Personen, die den Lernfahrausweis mit 17 erhalten. Die Übersetzung sagt ''a condizione che le persone sotto i 20 anni attraversino...'' – das ist korrekt. Warte, ich lese nochmals genau: Der deutsche Satz hat ''sofern die Personen unter 20 Jahren eine einjährige Lernphase durchlaufen'' – aber das ''die'' bezieht sich auf diejenigen, die den Ausweis mit 17 erhalten. Die Übersetzung sagt ''le persone sotto i 20 anni'', was allgemeiner klingt. Aber inhaltlich ist das gleich. Nein, ich muss genauer sein: Der deutsche Satz sagt ''sofern die Personen unter 20 Jahren eine einjährige Lernphase durchlaufen'' – das impliziert, dass alle Personen unter 20, die den Lernfahrausweis mit 17 erhalten, diese Lernphase durchlaufen müssen. Die Übersetzung sagt dasselbe. Aber Moment – ''attraversino'' ist etwas ungewöhnlich für ''durchlaufen'', aber nicht falsch. Ich glaube, das ist ok. Warte, ich prüfe nochmals: Gibt es einen Unterschied zwischen ''die Personen unter 20 Jahren'' und ''le persone sotto i 20 anni''? Nein. Aber im Deutschen steht ''Personen unter 20 Jahren'', im Italienischen ''persone sotto i 20 anni''. ''Sotto i 20 anni'' = ''unter 20 Jahren''. Das ist korrekt. Ich ändere zu ok. Nein warte – ich sehe jetzt: Der deutsche Satz sagt ''sofern die Personen unter 20 Jahren eine einjährige Lernphase durchlaufen''. Die Übersetzung sagt ''a condizione che le persone sotto i 20 anni attraversino una fase di apprendimento di un anno''. Das ist korrekt. Aber ''attraversino'' für ''durchlaufen'' – ''attraversare'' bedeutet eher ''queren'', ''überqueren''. ''Durchlaufen'' im Sinne von ''eine Phase durchlaufen'' wäre besser ''percorrere'', ''seguire'', ''completare''. Aber ''attraversare'' kann auch ''durchmachen'' bedeuten. Ist das ein Bedeutungsunterschied? Eher nicht stark genug für einen Befund. Ich bleibe bei ok. Nein, Moment – ich muss nochmals prüfen: Der deutsche Satz hat ''sofern die Personen unter 20 Jahren eine einjährige Lernphase durchlaufen''. Die Übersetzung hat ''a condizione che le persone sotto i 20 anni attraversino una fase di apprendimento di un anno''. ''Attraversino'' ist das Subjunktiv von ''attraversare''. Aber ''attraversare una fase'' ist nicht idiomatisch im Italienischen. Trotzdem, die Bedeutung ist klar. Kein Tatsachenunterschied. ok.'
-      kind: actor
-    rounds: 2
+      detail: '«sotto i 20 anni»: Der deutsche Satz sagt «unter 20 Jahren», die Übersetzung sagt «sotto i 20 anni» – beides bedeutet unter 20 Jahren. Warte, das ist gleich. Tatsächlich: Der deutsche Satz sagt «unter 20 Jahren», die Übersetzung sagt «sotto i 20 anni». Das ist korrekt. Aber: Der deutsche Satz sagt «Personen unter 20 Jahren», die Übersetzung sagt «le persone sotto i 20 anni». Das ist gleich. Korrektur: ok.'
+      kind: number
+      originalCheck: ai_contradiction
+      shortDetail: '«sotto i 20 anni»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
 source:
   snapshot: parl_ws/sr/session_5210/20261211T152047Z
   downloadedAt: '2026-12-11T15:22:50+00:00'

@@ -107,7 +107,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -141,53 +141,53 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 1fa4e16556bb
     kindHashes:
       teaser: 2a5f1ba1852e
       summary: fdd36dbf8cac
       summaryEasy: d428111745c5
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 1
-      detail: '«neues Instrument»: Das Zitat spricht von ''ein Instrument einzuführen'', nicht von einem ''neuen Instrument''; ''neu'' steht weder im Zitat noch in den amtlichen Angaben.'
+    findings: []
     usage:
-      inputTokens: 15379
-      outputTokens: 3907
-      seconds: 184.4
-      calls: 9
-      chf: 0.020948
+      inputTokens: 6785
+      outputTokens: 1633
+      seconds: 6.8
+      calls: 3
+      chf: 0.00897
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
-      text: summaryEasy
-      sentence: 1
-      detail: '«nouvel»: Der deutsche Satz sagt nicht ''neu'', sondern nur ''ein Instrument'''
+      text: summary
+      sentence: 2
+      detail: '«l''Association Suisse d''Assurances (ASA)»: Der deutsche Satz nennt nur ''den Schweizerischen Versicherungsverband'', ohne die Abkürzung ASA.'
       kind: addition
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 3
-      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut Begründung'', nicht ''Selon le développement'' – aber gemäss Begriffsliste ist ''développement'' die amtliche französische Bezeichnung für ''Begründung'''
-      kind: actor
+      sentence: 1
+      detail: '«nouvel»: Der deutsche Satz sagt nicht, dass das Instrument neu sein soll.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«personnes lésées»: Der deutsche Satz sagt ''geschädigte Personen'', was dem entspricht, aber ''élargir le droit'' ist ungenau: Es geht um das Informationsrecht, nicht um ein allgemeines Recht.'
+      kind: addition
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 2
-      detail: '«Associazione Svizzera d''Assicurazioni»: Der deutsche Satz sagt ''Schweizerischen Versicherungsverband'', nicht ''Schweizerische Versicherungsvereinigung'' oder ähnliches; ''Verband'' ist allgemeiner als ''Associazione'' im spezifischen Namen'
+      detail: '«Associazione Svizzera d''Assicurazioni»: Der deutsche Satz nennt den ''Schweizerischen Versicherungsverband'', nicht die ''Associazione Svizzera d''Assicurazioni''. Dies sind verschiedene Organisationen.'
       kind: actor
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«il diritto per le persone danneggiate»: Der deutsche Satz sagt ''das Recht für geschädigte Personen ausweiten'', meint aber das Informationsrecht (aus it.summary.3 ''diritto all''informazione''), nicht ein allgemeines ''Recht''; die Übersetzung lässt ''Information'' weg und suggeriert ein allgemeineres Recht'
-      kind: subject
-    rounds: 2
+      detail: '«per le persone danneggiate»: Der deutsche Satz sagt ''das Recht für geschädigte Personen ausweiten'', nicht das Recht der geschädigten Personen. Die Übersetzung behauptet, es gehe um ein Recht der geschädigten Personen, was im Deutschen nicht steht.'
+      kind: addition
 rejectedFacts:
 - id: f4
   field: response

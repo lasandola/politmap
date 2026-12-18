@@ -107,7 +107,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulats.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: glossary_term
     level: warn
@@ -127,76 +127,47 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: d3616a009206
     kindHashes:
       teaser: 165d8f0344a8
       summary: 54e77170d078
       summaryEasy: d9a423ec24cd
     sentences: 30
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 4
-      detail: '«Der Bundesrat beantragt»: Das Zitat «Ablehnung» gibt keinen Akteur an; der Bundesrat beantragt die Ablehnung nicht, sondern die zuständige Behörde EDI stellt den Antrag.'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 5
-      detail: '«Der Bundesrat will»: Das Zitat «Ablehnung» gibt keinen Akteur an; der Bundesrat will die Ablehnung nicht selbst, sondern die zuständige Behörde EDI beantragt sie.'
+    findings: []
     usage:
-      inputTokens: 10782
-      outputTokens: 3113
-      seconds: 16.6
-      calls: 6
-      chf: 0.015808
+      inputTokens: 6876
+      outputTokens: 1472
+      seconds: 9.7
+      calls: 3
+      chf: 0.008542
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«quelle base légale a été créée»: Der deutsche Satz sagt, es soll geprüft werden, welche Grundlage geschaffen wurde; die Übersetzung behauptet, es solle geprüft werden, welche Rechtsgrundlage geschaffen wurde – der deutsche Satz sagt nicht explizit ''Rechtsgrundlage'', sondern nur ''Grundlage'''
-      kind: subject
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 1
-      detail: '«Une liste de lois»: Der deutsche Satz verlangt eine ''Liste von Gesetzen'', die Übersetzung sagt ''Une liste de lois'' – ''Gesetze'' sind nicht dasselbe wie ''lois'' im engeren Sinne, aber im Kontext amtlicher Übersetzungen ist dies akzeptabel; jedoch ist ''Auslegeordnung''/''état des lieux'' nicht ''Liste'', sondern Bestandsaufnahme. Die Übersetzung reduziert ''Auslegeordnung'' auf ''liste'', was eine Vereinfachung ist, aber bei summaryEasy zulässig. Neubewertung: ''Liste von Gesetzen'' vs ''liste de lois'' ist ok, aber ''Auslegeordnung zu den gesetzlichen Grundlagen'' wurde zu ''liste de lois'' – der deutsche Originalsatz in teaser.1 ist ''Auslegeordnung zu den gesetzlichen Grundlagen'', nicht ''Liste von Gesetzen''. Der deutsche Satz hier ist ''Es wird eine Liste von Gesetzen gefordert'' – das ist bereits die summaryEasy-Version. Vergleich: ''Liste von Gesetzen'' = ''liste de lois'' ist inhaltlich akzeptabel für Easy Language.'
-      kind: subject
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«l''initiative populaire « Enfants sans tabac » doit être examinée»: Der deutsche Satz sagt, es soll geprüft werden, welche Grundlage durch die Annahme der Initiative geschaffen wurde; die Übersetzung sagt, die Initiative selbst solle geprüft werden, nicht die geschaffene Grundlage'
+      detail: '«Une liste de lois»: Der deutsche Satz verlangt eine Auslegeordnung, nicht bloß eine Liste von Gesetzen.'
       kind: subject
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«Selon une étude»: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung sagt ''Selon une étude'' – eine Studie wird erwähnt, die im deutschen Satz nicht steht'
+      detail: '«Selon une étude»: Der deutsche Satz nennt als Quelle die Begründung, nicht eine Studie.'
       kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«l''iniziativa popolare «Giovani senza tabacco»»: Der deutsche Satz sagt, die Volksinitiative soll geprüft werden, nicht dass die Initiative selbst untersucht werden soll. Die italienische Übersetzung lässt den Aspekt der Prüfung der durch die Annahme geschaffenen Grundlage weg.'
+      kind: subject
     - check: ai_new_fact
       lang: it
-      text: summary
-      sentence: 2
-      detail: '«inoltre»: Der deutsche Satz sagt nicht ''auch'', sondern nur dass geprüft werden soll.'
+      text: summaryEasy
+      sentence: 4
+      detail: '«Secondo uno studio»: Der deutsche Satz sagt «Laut Begründung», nicht «Laut einer Studie». Die Übersetzung führt eine neue Quelle ein, die im deutschen Satz nicht steht.'
       kind: addition
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«va esaminata anche l''iniziativa popolare»: Der deutsche Satz sagt, die Initiative soll geprüft werden, nicht dass die Initiative selbst zu prüfen ist.'
-      kind: subject
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«Secondo uno studio»: Der deutsche Satz sagt ''Laut Begründung'', nicht ''Laut einer Studie''.'
-      kind: actor
-    rounds: 2
 rejectedFacts:
 - id: f2
   field: submittedText

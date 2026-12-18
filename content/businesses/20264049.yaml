@@ -118,7 +118,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -141,76 +141,39 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-13'
-    promptVersion: '9'
+    date: '2026-12-17'
+    promptVersion: '14'
     textsHash: 33bf86af08bb
+    kindHashes:
+      teaser: b8b3e3ad8b40
+      summary: d68ca999d3c4
+      summaryEasy: 3c7486a5671b
     sentences: 33
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 4
-      detail: '«Der Bundesrat beantragt»: Das Zitat «Ablehnung» stammt aus der Antwort des Bundesrats (responseProposal), der beantragt also nicht die Ablehnung, sondern die Antwort des Bundesrats lautet «Ablehnung». Der Akteur ist falsch zugeschrieben.'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 6
-      detail: '«Der Bundesrat beantragt»: Das Zitat «Ablehnung» stammt aus der Antwort des Bundesrats (responseProposal), der beantragt also nicht die Ablehnung, sondern die Antwort des Bundesrats lautet «Ablehnung». Der Akteur ist falsch zugeschrieben.'
+    findings: []
     usage:
-      inputTokens: 27789
-      outputTokens: 7858
-      seconds: 157.9
-      calls: 14
-      chf: 0.040247
+      inputTokens: 9257
+      outputTokens: 1589
+      seconds: 8.0
+      calls: 4
+      chf: 0.010321
       structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Confédération»: Der deutsche Satz sagt «Bund oder seine Einheiten», die Übersetzung sagt nur «Confédération» ohne die Einheiten des Bundes.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«devono essere informati»: Der deutsche Satz sagt nur, dass Bevölkerung und Eigentümer informiert werden sollen, nicht dass sie es ''müssen'' (''devono''). Die Übersetzung fügt eine Notwendigkeit hinzu, die im Deutschen nicht steht.'
+      kind: addition
     followUp:
       rounds: 1
       sentences: 1
       unquoted: 1
-    rounds: 2
-    notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«ne doivent être considérés»: Der deutsche Satz sagt ''sollen nur dann als Sachplan gelten'' (positive Bedingung), die Übersetzung sagt ''ne doivent être considérés que si'' (doppelte Verneinung/Negation), was bedeutet, dass sie nur dann betrachtet werden dürfen – sachlich falsch, da es um die Gleichsetzung mit Sachplan geht, nicht um ein Verbot der Betrachtung'
-      kind: negation
-    - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 3
-      detail: '«ou des entités de la Confédération devenues autonomes»: Der deutsche Satz sagt ''verselbständigte Einheiten des Bundes'', die Übersetzung sagt ''entités devenues autonomes'' (geworden autonom), was eine zusätzliche Tatsache über den Prozess der Verselbständigung behauptet, die im Deutschen nicht steht'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«et les propriétaires»: Der deutsche Satz sagt nur ''Eigentümer'', die Übersetzung fügt ''les propriétaires'' hinzu, aber im Deutschen fehlt ''betroffene'' – dennoch ist ''Eigentümer'' allgemein, während die Übersetzung ''et les propriétaires'' als separate Gruppe hinzufügt, was im Deutschen nicht explizit als separate Gruppe steht. Warte: Der deutsche Satz sagt ''Die Bevölkerung und Eigentümer'', die Übersetzung ''La population et les propriétaires'' – das ist korrekt. Aber: Der deutsche Originalsatz in summary.2 sagt ''die Bevölkerung und betroffene Eigentümer'', hier in summaryEasy.3 fehlt ''betroffene''. Das ist aber ein anderer deutscher Satz. Für diesen deutschen Satz ''Die Bevölkerung und Eigentümer sollen informiert werden'' ist die Übersetzung korrekt.'
-      kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«Seulement alors les objets doivent être considérés»: Der deutsche Satz sagt ''Nur dann sollen die Objekte als Sachplan gelten'', die Übersetzung sagt ''Seulement alors les objets doivent être considérés comme des plans sectoriels'' – ''doivent'' statt ''sollen'', aber das ist Modus und kein Befund. Warte: Der deutsche Satz sagt ''sollen als Sachplan gelten'', die Übersetzung ''doivent être considérés comme des plans sectoriels'' – ''gelten als'' vs ''être considérés comme'' ist äquivalent. Aber: Die Satzstellung ''Seulement alors les objets doivent'' ist ungrammatisch im Französischen, sollte ''Seuls les objets doivent alors'' oder ''Les objets doivent alors seulement'' sein. Das ist aber kein sachlicher Fehler. Nein, warte: ''Seulement alors les objets doivent'' bedeutet ''Nur dann die Objekte müssen'' – das ist keine korrekte französische Satzstellung, aber sachlich? Der deutsche Satz sagt ''Nur dann sollen die Objekte als Sachplan gelten'', die Übersetzung sagt im Kern dasselbe. Aber ''Seulement alors'' am Satzanfang ohne Inversion ist falsch, sollte ''Seuls les objets doivent alors être considérés'' oder ''Les objets ne doivent être considérés que si''. Hmm, aber das ist Grammatik, kein Faktenfehler. Lassen wir es bei ok.'
-      kind: proposal
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 5
-      detail: '«la Confédération est maîtresse d''ouvrage»: Der deutsche Satz sagt ''für den Bund oder seine Einheiten als Bauherr'', die Übersetzung lässt ''oder seine Einheiten'' weg und spricht nur von der Confédération als maîtresse d''ouvrage'
-      kind: actor
-    - check: ai_contradiction
-      lang: it
-      text: teaser
-      sentence: 1
-      detail: '«riportare l''ISOS alla sua funzione originaria»: Der deutsche Satz sagt «Bedeutung... auf den Kerngehalt zurückzuführen», nicht «ISOS an seine ursprüngliche Funktion zurückführen». Es geht um die Bedeutung/normative Bedeutung, nicht um die Funktion des ISOS selbst.'
-      kind: subject
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«devono essere informati»: Der deutsche Satz sagt «sollen informiert werden», nicht «müssen informiert werden» (sollen vs. müssen, Modalverb geändert).'
-      kind: addition
 rejectedFacts:
 - id: f6
   field: response

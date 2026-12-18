@@ -148,8 +148,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 14552e7fe42a
     kindHashes:
       teaser: 2c8009025299
@@ -159,30 +159,33 @@ checks:
     findings:
     - check: ai_new_fact
       lang: de
+      text: teaser
+      sentence: 1
+      detail: '«unter bestimmten Bedingungen»: Der Satz sagt, eine Motion verlange Schichtzulagen unter bestimmten Bedingungen auszunehmen. Das Zitat aus dem eingereichten Text nennt keine Bedingungen, sondern eine pauschale Ausnahme.'
+    - check: ai_contradiction
+      lang: de
       text: summary
       sentence: 2
-      detail: '«hoher Anteil an Schichtarbeit»: Die Zitat bezieht sich auf einen ''starken Männerüberhang'' in Betrieben mit hohem Schichtarbeits-Anteil, nicht auf den hohen Anteil an Schichtarbeit selbst als Ursache der Verzerrung.'
+      detail: '«ein hoher Anteil an Schichtarbeit»: Der Satz sagt, ein hoher Anteil an Schichtarbeit könne das Ergebnis verzerren. Das Zitat sagt, der starke Männerüberhang verzerre das Ergebnis, nicht der Schichtarbeits-Anteil selbst.'
     usage:
-      inputTokens: 16571
-      outputTokens: 4699
-      seconds: 272.7
-      calls: 10
-      chf: 0.02404
+      inputTokens: 7952
+      outputTokens: 1116
+      seconds: 7.3
+      calls: 4
+      chf: 0.008119
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: teaser
       sentence: 1
-      detail: '«de l''analyse de l''égalité salariale»: Der deutsche Satz sagt ''unter bestimmten Bedingungen'', die französische Übersetzung lässt diese Einschränkung weg und behauptet pauschal die Ausnahme von der Analyse'
+      detail: '«non discriminatoires»: Zitat steht nicht im Satz. Der deutsche Satz erwähnt keine nichtdiskriminierende Bedingung, sondern nur ''bestimmte Bedingungen''.'
       kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«ces indemnités»: Der deutsche Satz sagt ''Schichtzulagen verzerren sonst das Ergebnis'', die französische Übersetzung fügt ''ces'' (diese) hinzu, was eine bestimmte, bereits erwähnte Art von Schichtzulagen impliziert, was im deutschen Satz nicht steht'
-      kind: addition
-    rounds: 2
+      unconfirmable: Zitat steht nicht im Satz
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 source:
   snapshot: parl_ws/nr/session_5208/20261211T152944Z
   downloadedAt: '2026-12-11T15:30:27+00:00'

@@ -147,8 +147,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: ac6ad31421c5
     kindHashes:
       teaser: db337ae9907c
@@ -156,35 +156,18 @@ checks:
       summaryEasy: 8b92936fdd48
     sentences: 36
     findings:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: de
       text: summary
       sentence: 3
-      detail: '«50 Jahren rückzahlbar»: Das Zitat sagt «innerhalb von 50 Jahren rückzahlbare», nicht «innerhalb von 50 Jahren rückzahlbar». Der Satz behauptet eine grammatikalische Form, die nicht in den Zitaten steht.'
+      detail: '«2026 bis 2029»: Die Zitate nennen eine Rückzahlbarkeit innerhalb von 50 Jahren und eine Bauzeit von fünf Jahren (2026–2029). Der Satz behauptet jedoch, die Bauzeit werde ''auf 2026 bis 2029 geschätzt'', was eine fünfjährige Dauer impliziert, aber das Zitat sagt ''fünf Jahre geschätzt (2026–2029)''. Der Zeitraum 2026–2029 ist vier Jahre, nicht fünf. Der Satz übernimmt die Jahresangaben aus dem Zitat, widerspricht aber der expliziten Angabe ''fünf Jahre''.'
     usage:
-      inputTokens: 13500
-      outputTokens: 2441
-      seconds: 12.6
-      calls: 8
-      chf: 0.015423
+      inputTokens: 7891
+      outputTokens: 1864
+      seconds: 7.7
+      calls: 3
+      chf: 0.010327
       structuredOutput: json_schema
-    notes:
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 1
-      detail: '«veut accorder»: Der deutsche Satz sagt ''will ... geben'', nicht ''will gewähren/accorder''. ''Accorder'' impliziert eine formale Bewilligung/Genehmigung, die stärker ist als ''geben''.'
-      kind: subject
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 1
-      detail: '«concedere»: Der deutsche Satz sagt ''geben'', nicht ''gewähren'' oder ''bewilligen'' – ''concedere'' impliziert eine formale Bewilligung, die im Deutschen nicht steht.'
-      kind: addition
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z
   downloadedAt: '2026-12-11T15:32:26+00:00'

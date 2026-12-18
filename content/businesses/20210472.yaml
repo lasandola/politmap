@@ -100,7 +100,7 @@ facts:
   statement: Die Begründung führt an, dass die formelle Rehabilitierung keine Wiedergutmachung einschliesst.
   quote: Diese formelle Rehabilitierung, die keine Wiedergutmachung einschliesst, erlaubt es uns, unsere Anerkennung dieser Kämpferinnen und Kämpfer zu zeigen
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -154,51 +154,50 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 3d7625cb291d
     kindHashes:
       teaser: 2c28ca9f678b
       summary: 71071cb00677
       summaryEasy: 4d1784df1b80
     sentences: 24
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Freiwilligen im Widerstand»: Die Zitate sprechen von ''Rehabilitierung'' der Kämpfer der französischen Résistance, nicht von ''Freiwilligen im Widerstand''.'
+    findings: []
     usage:
-      inputTokens: 18843
-      outputTokens: 9110
-      seconds: 169.4
-      calls: 12
-      chf: 0.038636
-      structuredOutput: none
+      inputTokens: 6243
+      outputTokens: 1353
+      seconds: 6.3
+      calls: 3
+      chf: 0.007805
+      structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
-      text: summary
-      sentence: 2
-      detail: '«volontaires»: Der deutsche Satz sagt ''Freiwillige im Widerstand'', nicht ''Freiwilligen der Résistance'' – die französische Übersetzung fügt den spezifischen Bezug zur Résistance hinzu, der im Deutschen nicht explizit steht'
-      kind: addition
-    - check: ai_new_fact
+      text: summaryEasy
+      sentence: 4
+      detail: '«Selon le développement»: Der deutsche Satz nennt nur die Begründung, nicht den Bundesrat. Die Übersetzung fügt «le développement» hinzu, was im Deutschen nicht steht.'
+      kind: actor
+    - check: ai_contradiction
       lang: it
       text: summary
       sentence: 2
-      detail: '«volontari della resistenza»: Der deutsche Satz sagt ''Freiwilligen im Widerstand'', die Übersetzung sagt ''volontari della resistenza'' (Freiwilligen der Resistenza), was einen spezifischeren Bezug zur Resistenza-Bewegung herstellt, aber im Kontext des Geschäfts akzeptabel'
-      kind: subject
+      detail: '«volontari della resistenza»: Der deutsche Satz sagt ''Freiwilligen im Widerstand'', nicht ''Resistenza''. Die Übersetzung ändert den Bezug von allgemeinem Widerstand zur spezifischen französischen Résistance.'
+      kind: actor
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 2
-      detail: '«Resistenza della Seconda guerra mondiale»: Der deutsche Satz sagt ''im Widerstand im Zweiten Weltkrieg'', die Übersetzung spezifiziert ''Resistenza'' statt allgemein ''Widerstand'', was eine andere Bedeutung hat'
+      detail: '«Resistenza della Seconda guerra mondiale»: Der deutsche Satz sagt ''im Widerstand im Zweiten Weltkrieg'', nicht spezifisch ''Resistenza''. Die Übersetzung fügt den Bezug zur französischen Résistance hinzu, der im deutschen Satz nicht steht.'
       kind: subject
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
+    dismissed:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nur ''Laut Begründung'', die Übersetzung fügt ''Secondo'' hinzu, was ''gemäss'' bedeutet. Das ist aber kein Befund. Tatsächlich: Der deutsche Satz hat ''Laut Begründung'', die Übersetzung ''Secondo la motivazione'' – das ist korrekt. Kein Befund.'
+      kind: actor
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 rejectedFacts:
 - id: f6
   field: statementOfReasons

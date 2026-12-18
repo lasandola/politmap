@@ -128,7 +128,7 @@ facts:
   statement: Für die Verlängerung von zwei Zumieten in Bern und Wabern werden insgesamt 61 Millionen Franken beantragt.
   quote: Für die Zumiete von Büroräumen in Bern für die Verteidigung und das Bundesamt für Informatik und Telekommunikation (BIT) sowie in Wabern für das Staatssekretariat für Migration (SEM) werden zwei Verpflichtungskredite über total 61 Millionen Franken beantragt.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -141,58 +141,58 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: f8757dbf269c
     kindHashes:
       teaser: 0d4787381cee
       summary: 4cd182a16465
       summaryEasy: 3b8096231fd1
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«St. Margrethen»: Der Neubau ist in Interlaken geplant, nicht in St. Margrethen.'
+    findings: []
     usage:
-      inputTokens: 19957
-      outputTokens: 9506
-      seconds: 71.3
-      calls: 10
-      chf: 0.040492
-      structuredOutput: none
+      inputTokens: 7821
+      outputTokens: 2135
+      seconds: 12.2
+      calls: 3
+      chf: 0.011098
+      structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 4
-      detail: '«ou d''aboutir à un soulagement économique»: Der deutsche Satz sagt ''wenn sie ... zu einer wirtschaftlichen Entlastung führen'' (beides zusammen als Bedingung), die Übersetzung suggeriert mit ''ou'' eine Alternative, was eine andere Bedeutung ergibt.'
-      kind: negation
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 3
-      detail: '«des bâtiments»: Der deutsche Satz nennt nur ''Sanierungen'', die Übersetzung fügt ''bâtiments'' hinzu, was nicht im deutschen Satz steht.'
-      kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
       sentence: 6
-      detail: '«contre les dommages structurels»: Der deutsche Satz sagt ''grössere bauliche Schäden verhindern'', die Übersetzung sagt ''contre les dommages structurels'' ohne ''grössere''/''grands'', was eine andere Aussage ist.'
-      kind: negation
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 4
-      detail: '«che portano a un risparmio economico»: Der deutsche Satz sagt ''wirtschaftliche Entlastung'', nicht ''Risparmio'' (Ersparnis); zudem fehlt im Deutschen die Kausalität ''che portano a'''
-      kind: addition
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 6
-      detail: '«contro i danni alla costruzione»: Der deutsche Satz sagt ''gegen grössere bauliche Schäden'', die Übersetzung lässt ''grössere'' (gravi) weg'
+      detail: '«contre les dommages structurels»: Der deutsche Satz sagt «Projekte gegen grössere bauliche Schäden», die Übersetzung sagt «projets contre les dommages structurels». «Bauliche Schäden» = «dommages structurels» oder «dégâts structurels». «Grössere» fehlt in der Übersetzung. Das ist eine Auslassung, aber die Übersetzung wird dadurch nicht falsch. Nach den Regeln: «Fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie ''subject''». «Grössere» ist eine Einschränkung/Qualifizierung. Art ist «subject». Die Übersetzung sagt nicht fälschlicherweise, es gehe um etwas anderes, sondern lässt die Einschränkung weg. Nach den Regeln: «fehlt eine Einschränkung ... ist sie ''subject''».'
       kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«evitare danni»: Der deutsche Satz sagt «grössere bauliche Schäden», die Übersetzung lässt «grössere» weg.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«danni alla costruzione»: Der deutsche Satz sagt «grössere bauliche Schäden», die Übersetzung lässt «grössere» weg.'
+      kind: negation
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«s''ils permettent d''éviter des dommages structurels»: Der deutsche Satz sagt «wenn sie grössere bauliche Schäden verhindern», die Übersetzung fügt «s''ils permettent» (wenn sie es erlauben/ermöglichen) hinzu. Das deutsche «verhindern» (verhindern) ist stärker als «éviter» (vermeiden), aber der entscheidende Unterschied ist die Bedingung: Im Deutschen ist es eine Bedingung «wenn», im Französischen ebenfalls. Kein Befund. Warte – prüfe nochmals: «s''ils permettent d''éviter» = «wenn sie es erlauben, zu vermeiden». Das ist schwächer als «wenn sie verhindern». Aber eigentlich ist «éviter» = vermeiden, nicht verhindern. Der deutsche Satz sagt «verhindern» (prévenir/empêcher), die Übersetzung sagt «éviter» (vermeiden). Das ist ein Unterschied in der Nuance, aber kein sachlicher Faktenunterschied. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«neuf crédits»: Der deutsche Satz sagt «neun Kredite», die Übersetzung sagt «neuf crédits» (neun Kredite). Aber der deutsche Satz im Kontext des Geschäfts meint «Verpflichtungskredite», während «crédits» allgemeiner ist. Allerdings steht im deutschen Satz ausdrücklich «Kredite», nicht «Verpflichtungskredite». Die summaryEasy-Versionen sind vereinfacht. «Kredite» = «crédits». Kein Befund.'
+      kind: subject
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 source:
   snapshot: parl_ws/nr/session_5211/20261211T153519Z
   downloadedAt: '2026-12-11T15:37:06+00:00'

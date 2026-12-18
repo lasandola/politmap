@@ -123,7 +123,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -141,41 +141,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 96f2b7abd414
     kindHashes:
       teaser: 16f9c807916b
       summary: b7974c7bdf2c
       summaryEasy: 16ca76c7e2a3
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«kritisiert»: Das Zitat nennt diesen Punkt als neutrale Konsequenz, nicht als Kritik. Der Bundesrat führt aus, dass Personen mit hohen Einkommen stärker profitieren würden, ohne dies explizit zu kritisieren.'
+    findings: []
     usage:
-      inputTokens: 11158
-      outputTokens: 2355
-      seconds: 13.3
-      calls: 6
-      chf: 0.01376
+      inputTokens: 7085
+      outputTokens: 1474
+      seconds: 11.4
+      calls: 3
+      chf: 0.008673
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«doivent dépenser»: Der deutsche Satz sagt ''sollen ausgeben'' (Aufforderung/Forderung), die Übersetzung sagt ''doivent dépenser'' (müssen ausgeben, Zwang).'
-      kind: direction
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«il s''agit de»: Der deutsche Satz sagt nur ''sind das naturnahe Wiesen oder Gewässer'', die Übersetzung fügt ''il s''agit de'' (es handelt sich um) hinzu, was eine interpretierende Verknüpfung schafft, die im Deutschen nicht steht.'
+      detail: '«doivent dépenser»: Der deutsche Satz sagt ''sollen ausgeben'' (Möglichkeit/Aufforderung), die Übersetzung sagt ''doivent dépenser'' (Müssen/Zwang).'
       kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5209/20261211T151955Z
   downloadedAt: '2026-12-11T15:20:35+00:00'

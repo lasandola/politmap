@@ -129,7 +129,7 @@ facts:
   statement: Alternativ schlägt der Bundesrat ein spezielles Verfahren für Notfallsituationen vor, welches auf Gesuch basiert und die Anerkennung von Entscheidungen der Referenzmitgliedstaaten der EU nutzt.
   quote: Als Alternative schlägt er vor, ein spezielles Verfahren für Notfallsituationen einzuführen, das auf dem Grundsatz der Anerkennung von Entscheidungen der zuständigen Behörden der Referenzmitgliedstaaten der EU basiert und auf Gesuch und nicht automatisch eingeleitet wird.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -185,64 +185,53 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 48d9bba2da3c
     kindHashes:
       teaser: 9303f78ba79f
       summary: 3813c571ed9e
       summaryEasy: f03cf4d15020
     sentences: 36
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 4
-      detail: '«Kommission»: Der Zitat spricht vom Entwurf der WAK-N, nicht der Kommission.'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 6
-      detail: '«Kommission»: Der Zitat spricht vom Entwurf der WAK-N, nicht der Kommission.'
+    findings: []
     usage:
-      inputTokens: 20635
-      outputTokens: 6209
-      seconds: 92.7
-      calls: 10
-      chf: 0.031008
+      inputTokens: 7688
+      outputTokens: 1867
+      seconds: 13.9
+      calls: 3
+      chf: 0.010214
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
-      text: summary
-      sentence: 2
-      detail: '«reconnaître les homologations en cas de situation d''urgence»: Der deutsche Satz sagt ''Notfallzulassungen anerkennen'', nicht ''Zulassungen in Notfallsituationen anerkennen'' – aber eigentlich ist das gleich gemeint. Warte: ''Notfallzulassungen'' sind ein spezifischer Begriff (Notfallzulassung als Verfahren), während ''homologations en cas de situation d''urgence'' eher ''Zulassungen im Falle einer Notsituation'' bedeutet. Das ist ein leichter Bedeutungsunterschied, aber keine neue Tatsache. Doch eigentlich: ''Notfallzulassung'' ist ein technischer Begriff, ''homologation en cas de situation d''urgence'' beschreibt die Situation. Das ist keine neue Tatsache, sondern andere Wortwahl. -> ok'
-      kind: addition
-    - check: ai_contradiction
-      lang: fr
       text: summaryEasy
-      sentence: 6
-      detail: '«ne veut pas accepter»: Der deutsche Satz sagt ''nicht auf den Entwurf einzutreten'', was ein formelles Verfahren ist, nicht ''nicht annehmen''. ''Nicht eintreten'' bedeutet, das Geschäft wird nicht behandelt; ''nicht annehmen'' würde bedeuten, es wird behandelt und abgelehnt. Das ist ein anderer Antrag/Entscheid.'
-      kind: proposal
-    - check: ai_contradiction
+      sentence: 4
+      detail: '«produits de Belgique, des Pays-Bas ou des pays voisins»: Der deutsche Satz sagt, die Mittel seien in Belgien, den Niederlanden oder EU-Nachbarländern zugelassen. Die Übersetzung behauptet fälschlich, die Mittel kämen aus diesen Ländern.'
+      kind: subject
+    - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 7
-      detail: '«Une nouvelle ordonnance»: Der deutsche Satz sagt ''die Totalrevision der Pflanzenschutzmittelverordnung'', was eine Revision einer bestehenden Verordnung ist, nicht eine ''neue Verordnung''. Das ist ein anderer Gegenstand/Bezug.'
+      detail: '«nouvelle ordonnance»: Der deutsche Satz spricht von einer neuen Verordnung, die dies bereits realisiert. Die Übersetzung behauptet fälschlich, es sei eine neue Verordnung; es handelt sich um eine Totalrevision der bestehenden Pflanzenschutzmittelverordnung.'
       kind: subject
     - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«riconoscere le omologazioni in situazioni d''emergenza»: Der deutsche Satz sagt nur "Notfallzulassungen anerkennen", nicht "Zulassungen in Notsituationen anerkennen". Die italienische Formulierung suggeriert, dass es um die Anerkennung von regulären Zulassungen in Notsituationen geht, was eine andere Bedeutung sein kann.'
+      kind: addition
+    - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«prodotti di Belgio, Paesi Bassi o Paesi UE vicini»: Der deutsche Satz sagt, die Mittel seien in Belgien, den Niederlanden oder EU-Nachbarländern zugelassen, nicht dass sie aus diesen Ländern stammen.'
+      detail: '«prodotti di Belgio, Paesi Bassi o Paesi UE vicini»: Der deutsche Satz sagt "Mittel aus Belgien, den Niederlanden oder EU-Nachbarländern", also Mittel, die dort zugelassen sind. Die Übersetzung suggeriert "Produkte aus Belgien...", also Herkunftsort statt Zulassungsort.'
       kind: subject
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 7
-      detail: '«nuova ordinanza»: Der deutsche Satz spricht von einer Verordnung, nicht explizit von einer ''neuen'' Verordnung.'
-      kind: addition
-    rounds: 2
+      detail: '«nuova ordinanza»: Der deutsche Satz spricht von der "Totalrevision der Pflanzenschutzmittelverordnung", nicht von einer "neuen Verordnung". Es handelt sich um eine Überarbeitung einer bestehenden, nicht um eine neue Verordnung.'
+      kind: subject
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:42:59+00:00'

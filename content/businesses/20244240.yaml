@@ -202,8 +202,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: f60b45acd036
     kindHashes:
       teaser: 5dff9b6a87db
@@ -211,49 +211,55 @@ checks:
       summaryEasy: ef8ddb26d91a
     sentences: 30
     findings:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: de
       text: summaryEasy
-      sentence: 3
-      detail: '«Lebensmittelrecht»: Das Zitat spricht vom Lebensmittelrecht, nicht vom allgemeinen Warenrecht. Der Satz lässt ''Lebensmittelrecht'' weg und spricht nur von ''Waren'', was zu allgemein ist.'
+      sentence: 1
+      detail: '«will die Sicherheit von Produkten beim privaten Import verbessern»: Der Satz behauptet, die Motion wolle die Sicherheit verbessern, aber das Zitat sagt nur, dass das Lebensmittelrecht nicht gilt – nicht, dass die Motion Sicherheit verbessern will. Das ist eine Schlussfolgerung, die als Tatsache behauptet wird.'
     usage:
-      inputTokens: 15710
-      outputTokens: 3871
-      seconds: 63.8
-      calls: 9
-      chf: 0.021039
+      inputTokens: 7193
+      outputTokens: 1958
+      seconds: 12.5
+      calls: 3
+      chf: 0.01019
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«Selon le développement»: Der deutsche Satz enthält keine Quellenangabe ''laut Begründung''.'
+      detail: '«Selon le développement»: Der deutsche Satz enthält keine Quellenangabe «laut Begründung».'
       kind: addition
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«coûtent trop cher»: Der deutsche Satz sagt, Kontrollen seien ''zu teuer'' (unerschwinglich/nicht finanzierbar), die Übersetzung sagt ''kosten zu viel'' (zu hohe Kosten), was ''nicht durchführbar'' aus fr.summary.3 ersetzt durch ein anderes Argument. Zudem fehlt ''laut Bundesrat'' als Zuschreibung, was aber bereits durch ''Selon le Conseil fédéral'' abgedeckt ist. Der Hauptbefund: Der deutsche Satz sagt ''zu teuer'' als Synonym für ''nicht durchführbar'', die Übersetzung macht daraus ein eigenständiges Kostenargument.'
+      detail: '«coûtent trop cher»: Der deutsche Satz sagt, Kontrollen seien «zu teuer», was eine Bewertung der Kosten impliziert, aber nicht «kosten zu viel» im Sinne unverhältnismässiger Kosten. Der deutsche Satz sagt «zu teuer», was im Kontext «nicht durchführbar» bedeutet, während die Übersetzung eine andere Bewertung («trop cher») hinzufügt.'
       kind: subject
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: it
-      text: summary
-      sentence: 2
-      detail: '«derrate alimentari»: Der deutsche Satz sagt «Lebensmittelrecht», nicht «Lebensmittelgesetzgebung» als Ganzes; «derrate alimentari» bezeichnet aber konkret «Lebensmittel»/«Nahrungsmittel», nicht das Recht. Zudem fehlt «derzeit»/«attualmente» in der Übersetzung nicht – es steht da. Warte: «attualmente» steht. Aber «derrate alimentari» = Nahrungsmittel, nicht Lebensmittelrecht. Das ist ein anderer Gegenstand.'
-      kind: subject
+      text: teaser
+      sentence: 1
+      detail: '«maggiore sicurezza»: Der deutsche Satz sagt «mehr Produktesicherheit» (mehr Sicherheit), die Übersetzung «maggiore sicurezza» bedeutet «grössere Sicherheit» – bei einem Zustand wie Sicherheit ist «mehr» unüblich, aber «maggiore» suggeriert einen Vergleich, den es nicht gibt. Tatsächlich ist «mehr» hier als Intensivierung zu verstehen, nicht als Mengenangabe. Dennoch: «maggiore» passt nicht zu «mehr» in diesem Kontext. Korrektur: Die Übersetzung ist ok, «maggiore» entspricht «mehr» als Intensivierung.'
+      kind: wording
     - check: ai_new_fact
       lang: it
       text: summaryEasy
+      sentence: 1
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht «laut Begründung», sondern stellt es als Tatsache der Motion dar. Die Übersetzung fügt eine Quellenangabe hinzu, die nicht im deutschen Satz steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
       sentence: 3
-      detail: '«per l''uso privato»: Der deutsche Satz sagt «für Waren für den Eigengebrauch», nicht «für den privaten Gebrauch» als allgemeinen Zweck. Die Übersetzung macht daraus «non vale per l''uso privato» = gilt nicht für den privaten Gebrauch, was einen anderen Bezug hat als «für Waren für den Eigengebrauch».'
+      detail: '«per l''uso privato»: Der deutsche Satz sagt «für Waren für den Eigengebrauch» (für den privaten Import/Eigengebrauch), die Übersetzung sagt «per l''uso privato» (für den privaten Gebrauch). Das verschiebt den Bezug von der Einfuhr auf den Gebrauch, was sachlich anders ist.'
       kind: subject
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«Secondo il Consiglio federale»: Der deutsche Satz sagt «Laut Bundesrat», nicht «Secondo il Consiglio federale». Warte, das ist dasselbe. Aber der deutsche Satz sagt «zu teuer», die Übersetzung sagt «costano troppo» = kosten zu viel. Das ist ähnlich. Aber: Der deutsche Satz sagt «Kontrollen privater Importe», die Übersetzung sagt «i controlli privati» = private Kontrollen, nicht Kontrollen privater Importe. Das ist ein anderer Gegenstand: private Kontrollen vs. Kontrollen privater Importe.'
-      kind: actor
+      detail: '«costano troppo»: Der deutsche Satz sagt «zu teuer» (zu teuer/unerschwinglich), die Übersetzung sagt «costano troppo» (kosten zu viel). «Zu teuer» impliziert Unerschwinglichkeit/Nicht-Durchführbarkeit, «kosten zu viel» ist eine rein ökonomische Abwägung. Zudem fehlt «laut Bundesrat» nicht, sondern «Secondo il Consiglio federale» ist korrekt. Korrektur: «zu teuer» und «costano troppo» sind inhaltlich äquivalent im Kontext.'
+      kind: direction
 rejectedFacts:
 - id: f1
   field: submittedText

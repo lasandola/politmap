@@ -83,7 +83,7 @@ facts:
   statement: Aufgrund der Referendumsunterständigkeit treten das Abkommen und die gesetzlichen Anpassungen nicht vor Januar 2025 in Kraft.
   quote: Da das Abkommen mit dem Vereinigten Königreich und die damit verbundenen gesetzlichen Anpassungen dem Referendum unterstehen, werden sie nicht vor Januar 2025 in Kraft treten.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: sentence_count
     level: warn
@@ -116,28 +116,22 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '12'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 9f0b416796a4
     kindHashes:
       teaser: e0700f8ea6cb
       summary: a5e10845a16e
       summaryEasy: 49047e42ad07
     sentences: 18
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 1
-      detail: '«wollen ein Abkommen abschliessen»: Das Zitat beschreibt ein bestehendes Abkommen, nicht eine künftige Absicht; es steht nicht, dass die Länder es ''abschliessen wollen''.'
+    findings: []
     usage:
-      inputTokens: 18466
-      outputTokens: 2941
-      seconds: 39.8
-      calls: 10
-      chf: 0.019903
+      inputTokens: 6267
+      outputTokens: 775
+      seconds: 3.9
+      calls: 3
+      chf: 0.006085
       structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5205/20261211T152304Z
   downloadedAt: '2026-12-11T15:25:31+00:00'

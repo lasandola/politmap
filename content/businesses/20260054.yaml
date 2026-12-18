@@ -148,69 +148,38 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-17'
+    promptVersion: '14'
     textsHash: 42e5860696e5
+    kindHashes:
+      teaser: b07d2d0e3639
+      summary: 65968e7ebcc2
+      summaryEasy: 0437962345ca
     sentences: 39
     findings:
     - check: ai_new_fact
       lang: de
-      text: summaryEasy
-      sentence: 4
-      detail: '«Das Geld ist für»: Der Zitat sagt, der Bundesbeitrag wird für vier verschiedene Zwecke verwendet, nicht nur für die Paralympischen Spiele. Der Satz behauptet fälschlich, das gesamte Geld sei nur für diesen einen Zweck bestimmt.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 5
-      detail: '«Es ist für»: Der Zitat sagt, der Bundesbeitrag wird für vier verschiedene Zwecke verwendet, nicht nur für die Verbilligung der ÖV-Nutzung. Der Satz behauptet fälschlich, das gesamte Geld sei nur für diesen einen Zweck bestimmt.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 6
-      detail: '«Es ist für»: Der Zitat sagt, der Bundesbeitrag wird für vier verschiedene Zwecke verwendet, nicht nur für Aufwände der Trägerorganisation. Der Satz behauptet fälschlich, das gesamte Geld sei nur für diesen einen Zweck bestimmt.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 7
-      detail: '«Es ist für»: Der Zitat sagt, der Bundesbeitrag wird für vier verschiedene Zwecke verwendet, nicht nur für unvorhergesehene Kosten. Der Satz behauptet fälschlich, das gesamte Geld sei nur für diesen einen Zweck bestimmt.'
+      text: teaser
+      sentence: 1
+      detail: '«will ... unterstützen»: Zitat steht nicht im Satz. Das Zitat sagt, der Bundesrat steht den Spielen ''positiv gegenüber'', der Satz sagt, er will sie ''unterstützen''. ''Positiv gegenüberstehen'' ist nicht gleich ''unterstützen wollen'', aber es widerspricht sich nicht direkt. Allerdings behauptet der Satz eine aktive Unterstützungsabsicht, die im Zitat nicht ausgedrückt wird.'
     usage:
-      inputTokens: 27527
-      outputTokens: 7727
-      seconds: 150.3
-      calls: 14
-      chf: 0.039697
+      inputTokens: 9810
+      outputTokens: 1759
+      seconds: 9.5
+      calls: 4
+      chf: 0.011163
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 3
-      detail: '«charges de l''organisation responsable»: Der deutsche Satz sagt ''Aufwände der Trägerorganisation'', nicht ''charges de l''organisation responsable''. ''Responsable'' ist nicht im deutschen Satz enthalten; die amtliche Übersetzung wäre ''Trägerorganisation''.'
-      kind: subject
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«L''argent sert»: Der deutsche Satz sagt nur, das Geld ist für etwas bestimmt, nicht dass es ''dient'' oder ''verwendet wird'' für diesen Zweck. ''sert'' behauptet eine Verwendung, die im deutschen Satz nicht steht.'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 5
-      detail: '«Il sert à»: Der deutsche Satz sagt nur, das Geld ist für etwas bestimmt, nicht dass es ''dient'' oder ''verwendet wird''. ''sert à'' behauptet eine Verwendung, die im deutschen Satz nicht steht.'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 6
-      detail: '«Il sert aux»: Der deutsche Satz sagt nur, das Geld ist für etwas bestimmt, nicht dass es ''dient'' oder ''verwendet wird''. ''sert aux'' behauptet eine Verwendung, die im deutschen Satz nicht steht.'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 7
-      detail: '«Il sert aux»: Der deutsche Satz sagt nur, das Geld ist für etwas bestimmt, nicht dass es ''dient'' oder ''verwendet wird''. ''sert aux'' behauptet eine Verwendung, die im deutschen Satz nicht steht.'
-      kind: addition
+      detail: '«charges de l''organisation responsable»: Der deutsche Satz nennt «Aufwände der Trägerorganisation», nicht «charges de l''organisation responsable». Die Übersetzung verwendet eine andere Bezeichnung für die Organisation.'
+      kind: wording
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 source:
   snapshot: parl_ws/nr/session_5216/20261213T060116Z
   downloadedAt: '2026-12-13T06:02:28+00:00'

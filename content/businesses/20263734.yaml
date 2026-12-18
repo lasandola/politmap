@@ -113,7 +113,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -155,49 +155,22 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 08651baf90fa
+    kindHashes:
+      teaser: 566ca9c7e825
+      summary: 6560332acfb0
+      summaryEasy: 344cafd569b5
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 1
-      detail: '«den Wettbewerb im Bildungsmarkt verbessern»: Die Zitate sprechen von strukturellen Vorteilen der EHB und Wettbewerbsschutz im EHB-Gesetz, nicht von Verbesserung des Wettbewerbs im Bildungsmarkt allgemein.'
+    findings: []
     usage:
-      inputTokens: 11950
-      outputTokens: 2986
-      seconds: 35.3
-      calls: 6
-      chf: 0.016128
+      inputTokens: 7527
+      outputTokens: 1444
+      seconds: 5.4
+      calls: 3
+      chf: 0.008848
       structuredOutput: json_schema
-    notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 3
-      detail: '«moins de trois pour cent de l''effectif»: Der deutsche Satz sagt ''weniger als drei Prozent des Personalbestands'', die Übersetzung sagt ''moins de trois pour cent de l''effectif'' (des Personals/des Bestands). ''Effectif'' ist akzeptabel, aber der deutsche Satz sagt explizit ''Personalbestand'', nicht nur ''Bestand'' allgemein. Doch das ist keine Tatsachenänderung. Warte: Der deutsche Satz sagt ''umfasst'', die französische Übersetzung sagt ''concerne''. Das ist keine Tatsachenänderung. Aber: ''effectif'' vs ''Personalbestand'' - ''effectif'' kann auch ''Mitarbeiterzahl'' bedeuten. Keine Tatsachenänderung. OK.'
-      kind: subject
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 1
-      detail: '«améliorer la concurrence sur le marché de la formation»: Der deutsche Satz sagt ''den Wettbewerb im Bildungsmarkt verbessern'', die Übersetzung sagt ''améliorer la concurrence'' (die Konkurrenz verbessern). ''Wettbewerb'' (concurrence) vs ''Konkurrenz'' (concurrence) - im Deutschen ist ''Wettbewerb'' gemeint, im Französischen ''concurrence'' bedeutet beides. Aber ''améliorer la concurrence'' bedeutet ''die Konkurrenz verbessern'', was anders ist als ''den Wettbewerb verbessern''. Der deutsche Satz meint das Wettbewerbsumfeld, die Übersetzung suggeriert, die Konkurrenz selbst zu verbessern. Doch das ist Nuance. Warte: Der deutsche Originalsatz im Geschäft lautet ''Rétablir l''égalité sur le marché de la formation''. Der deutsche Satz hier ist ''Eine Motion will den Wettbewerb im Bildungsmarkt verbessern''. ''Wettbewerb verbessern'' ist etwas anderes als ''Wettbewerbsschutz stärken''. Aber der deutsche Satz gilt als richtig. Die Frage ist nur, ob die Übersetzung den deutschen Satz korrekt wiedergibt. ''améliorer la concurrence'' = ''den Wettbewerb verbessern''. Das ist eine Übertragung, keine Tatsachenänderung. OK.'
-      kind: subject
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 5
-      detail: '«L''activité commerciale de la HEFP»: Der deutsche Satz sagt ''Die gewerbliche Arbeit der EHB'', die Übersetzung sagt ''L''activité commerciale de la HEFP''. ''gewerbliche Arbeit'' vs ''activité commerciale'' - ''gewerblich'' bedeutet kommerziell, gewerblich, ''commerciale'' ist kommerziell. Aber ''Arbeit'' vs ''activité'' - das ist keine Tatsachenänderung. ''betrifft'' vs ''concerne'' - keine Änderung. OK.'
-      kind: subject
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 1
-      detail: '«nel mercato della formazione»: Der deutsche Satz sagt ''den Wettbewerb... verbessern'', nicht ''die Konkurrenz im Bildungsmarkt verbessern''; die Übersetzung ändert zu ''Konkurrenz im Ausbildungsmarkt'' statt ''Wettbewerb'' allgemein'
-      kind: subject
-    rounds: 2
 rejectedFacts:
 - id: f1
   field: submittedText

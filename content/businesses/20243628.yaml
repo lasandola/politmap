@@ -131,8 +131,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: ccb4b328f5b3
     kindHashes:
       teaser: 1742aeae903f
@@ -142,57 +142,57 @@ checks:
     findings:
     - check: ai_contradiction
       lang: de
-      text: summary
-      sentence: 3
-      detail: '«als beendet erklärt»: Das Zitat sagt «als für beendet erklärt», nicht «als beendet erklärt». Der Bundesrat sagt, Starmer erklärte es «als für beendet», nicht dass es tatsächlich beendet wurde.'
-    - check: ai_new_fact
-      lang: de
       text: summaryEasy
       sentence: 4
-      detail: '«Laut Bundesrat»: Das Zitat nennt den britischen Premier Keir Starmer als Akteur, nicht den Bundesrat.'
+      detail: '«Laut Bundesrat»: Das Zitat sagt, dass der britische Premier Starmer das Abkommen als für beendet erklärt hat, nicht der Bundesrat. Der Satz schreibt dies fälschlich dem Bundesrat zu.'
     usage:
-      inputTokens: 15757
-      outputTokens: 6654
-      seconds: 44.0
-      calls: 10
-      chf: 0.029416
+      inputTokens: 8155
+      outputTokens: 2293
+      seconds: 21.1
+      calls: 4
+      chf: 0.011772
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 2
-      detail: '«pour le domaine de l''asile»: Der deutsche Satz spricht von Kosten für das «Asylchaos», nicht generell für den Asylbereich'
+      detail: '«pour le domaine de l''asile»: Der deutsche Satz spricht von «Asylchaos», die französische Übersetzung sagt dagegen «pour le domaine de l''asile» (für den Asylbereich). Das ist eine abweichende, mildernde Formulierung ohne das Werturteil «Chaos».'
       kind: addition
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
+      sentence: 1
+      detail: '«un changement»: Der deutsche Satz sagt «Änderung bei den Asylverfahren», die französische Übersetzung sagt «un changement des procédures d''asile». «Changement» ist zu vage; der deutsche Satz meint eine konkrete Verlagerung, nicht nur irgendeine Änderung.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
       sentence: 4
-      detail: '«a pris fin»: Der deutsche Satz sagt, Starmer erklärte das Abkommen als beendet; die Übersetzung lässt den Akteur Starmer weg und behauptet, das Abkommen selbst sei beendet worden'
+      detail: '«a pris fin»: Der deutsche Satz sagt «wurde ... als beendet erklärt», die französische Übersetzung sagt «a pris fin» (ist zu Ende gegangen). Starmer erklärte es für beendet, aber das Abkommen war bereits zuvor vom Obersten Gerichtshof blockiert worden; die Übersetzung behauptet fälschlich, es sei tatsächlich beendet gewesen.'
       kind: actor
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 2
-      detail: '«ammontano a quattro miliardi di franchi»: Der deutsche Satz sagt, es werde auf Kosten in Höhe von vier Milliarden Franken für das «Asylchaos» verwiesen; die Übersetzung lässt «Asylchaos» weg und stellt die Kosten als festen Betrag dar, nicht als Verweis.'
+      detail: '«i costi annuali della Confederazione per l''asilo ammontano a quattro miliardi di franchi»: Der deutsche Satz sagt, es werde auf Kosten «für das Asylchaos» verwiesen. Die italienische Übersetzung lässt «Asylchaos» weg und stellt die Kosten als neutralen Fakt dar.'
       kind: omission
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 3
-      detail: '«dal premier britannico Starmer»: Der deutsche Satz nennt den vollständigen Namen «Keir Starmer», die Übersetzung sagt «Starmer» ohne Vornamen; zudem fehlt «als beendet erklärt» und wird durch «dichiarato concluso» ersetzt, was keine Änderung der Tatsache ist, aber die Formulierung «dal premier britannico Starmer» ohne Vornamen ist eine leichte Abweichung. Nein, das ist keine Tatsachenänderung. Warte: Der deutsche Satz sagt «vom britischen Premier Keir Starmer als beendet erklärt», die Übersetzung sagt «dal premier britannico Starmer». Das Fehlen von «Keir» ist keine Tatsachenänderung. «dichiarato concluso» = «als beendet erklärt». Verdict: ok.'
+      detail: '«dal premier britannico Starmer»: Der deutsche Satz nennt den Vornamen «Keir Starmer», die Übersetzung nur «Starmer». Zudem fehlt «Keir» als Unterscheidungsmerkmal.'
       kind: addition
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«è terminato»: Der deutsche Satz sagt «wurde... beendet» (Passiv, durch Starmer), die Übersetzung sagt «è terminato» (intransitiv, ohne Akteur), was eine andere Tatsache behauptet.'
+      detail: '«Secondo il Consiglio federale»: Der deutsche Satz sagt «Laut Bundesrat», die Übersetzung sagt «Secondo il Consiglio federale». Das ist die gleiche Stelle, aber im deutschen Satz steht implizit, dass der Bundesrat berichtet, nicht selbst beendet hat. Die Übersetzung suggeriert, der Bundesrat sei die Quelle der Information, was stimmt – aber «wurde beendet» vs. «è terminato» lässt den Urheber offen. Die Formulierung «è terminato» ohne Passiv verschleiert, wer beendet hat.'
       kind: actor
     followUp:
       rounds: 1
       sentences: 1
       unquoted: 1
-    rounds: 2
 rejectedFacts:
 - id: f5
   field: response

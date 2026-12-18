@@ -131,60 +131,45 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: c5af56ee4f97
+    kindHashes:
+      teaser: c39879cb05c1
+      summary: 62b21acbd422
+      summaryEasy: 83ae2f1877d7
     sentences: 30
     findings:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: de
       text: summary
       sentence: 2
-      detail: '«Ausbürgerung»: Das Zitat erwähnt nur die Einstufung als terroristische Gefährder, nicht die Ausbürgerung dafür. Die Ausbürgerung ist im Zitat nur bei schwersten Verbrechen erwähnt.'
-    - check: ai_contradiction
+      detail: '«soll auch erfolgen»: Der Satz sagt ''auch erfolgen'', was eine Erweiterung suggeriert, aber das Zitat ''als terroristische Gefährder eingestuft wurden'' ist ein separater, nicht näher kontextualisierter Auszug. Ohne weiteren Zusammenhang ist die Zuschreibung ''soll auch erfolgen'' nicht belegt.'
+    - check: ai_new_fact
       lang: de
       text: summaryEasy
       sentence: 4
-      detail: '«Es gilt auch für»: Das Zitat erwähnt terroristische Gefährder, aber nicht, dass die Regelung (Ausbürgerung und Ausweisung) auch für sie gelten soll. Der Zusammenhang bleibt unklar im Zitat.'
+      detail: '«Es gilt auch»: Der Satz behauptet ''Es gilt auch für terroristische Gefährder'', aber das Zitat ''als terroristische Gefährder eingestuft wurden'' ist ohne Kontext ein isolierter Auszug. Die Zuschreibung ''Es gilt auch'' ist nicht belegt.'
     usage:
-      inputTokens: 25170
-      outputTokens: 4842
-      seconds: 66.4
-      calls: 14
-      chf: 0.029628
+      inputTokens: 6988
+      outputTokens: 1494
+      seconds: 7.3
+      calls: 3
+      chf: 0.008675
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 1
-      detail: '«condamnés par une décision exécutoire»: Der deutsche Satz sagt ''rechtskräftig'', was auf ein rechtskräftiges Urteil hindeutet; ''décision exécutoire'' bezeichnet eine vollstreckbare Entscheidung, was nicht dasselbe ist.'
-      kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«considérées comme des terroristes potentiels»: Der deutsche Satz sagt ''terroristische Gefährder eingestuft'', was eine formelle Einstufung bedeutet; ''considérées comme'' ist schwächer und weniger formell.'
-      kind: subject
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«terroristes potentiels»: Der deutsche Satz sagt ''terroristische Gefährder'', was eine spezifische rechtliche Kategorie ist; ''terroristes potentiels'' ist allgemeiner und weniger präzise.'
-      kind: subject
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 2
-      detail: '«potenziali terroristi»: Der deutsche Satz sagt ''terroristische Gefährder'', nicht ''potenzielle Terroristen''. Das sind unterschiedliche rechtliche Kategorien.'
+      detail: '«potenziali terroristi»: Der deutsche Satz spricht von ''terroristische Gefährder'', die Übersetzung von ''potenziali terroristi'' bedeutet ''potenzielle Terroristen''. Das ist ein anderer rechtlicher Begriff.'
       kind: subject
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«potenziali terroristi»: Der deutsche Satz sagt ''terroristische Gefährder'', nicht ''potenzielle Terroristen''. Das sind unterschiedliche rechtliche Kategorien.'
+      detail: '«potenziali terroristi»: Der deutsche Satz spricht von ''terroristische Gefährder'', die Übersetzung von ''potenziali terroristi'' bedeutet ''potenzielle Terroristen''. Das ist ein anderer rechtlicher Begriff.'
       kind: subject
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:46:43+00:00'

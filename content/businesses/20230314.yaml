@@ -113,7 +113,7 @@ facts:
   statement: Ziel eines solchen Klimatickets ist es, möglichst viele Menschen zur Nutzung des öffentlichen Verkehrs zu bewegen und den Verzicht auf das Auto zu fördern.
   quote: Ziel dieses «Klimatickets» ist es, möglichst viele Menschen zur Benutzung des öffentlichen Verkehrs zu bewegen, sodass diese nach und nach auf das Auto verzichten.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: caution_term
     level: warn
@@ -148,47 +148,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: ffdb841f75f9
     kindHashes:
       teaser: 1c8725d404ce
       summary: d8ffd8db5242
       summaryEasy: 4d9b8bba9348
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«Die Urheberschaft»: Die Urheberschaft ist der Kanton Jura, nicht Österreich. Österreich wird in der Begründung als Vergleich genannt.'
+    findings: []
     usage:
-      inputTokens: 11519
-      outputTokens: 2905
-      seconds: 42.3
-      calls: 6
-      chf: 0.015626
+      inputTokens: 7257
+      outputTokens: 1561
+      seconds: 7.5
+      calls: 3
+      chf: 0.009037
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 3
-      detail: '«l''auteur»: Der deutsche Satz sagt ''Die Urheberschaft'', nicht ''der Autor''. ''Urheberschaft'' bezieht sich auf den Kanton Jura als Urheber der Initiative, ''l''auteur'' suggeriert eine Einzelperson.'
-      kind: actor
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 3
-      detail: '«l''autore»: Der deutsche Satz sagt ''Die Urheberschaft'', nicht ''der Autor''.'
+      detail: '«l''autore»: Der deutsche Satz sagt «Die Urheberschaft», die Übersetzung sagt «l''autore» (der Autor). Die Urheberschaft ist der Kanton Jura, nicht eine Einzelperson.'
       kind: actor
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«scoraggiano»: Der deutsche Satz sagt ''hindern'', nicht ''entmutigen/schrecken ab''.'
-      kind: wording
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5207/20261211T152759Z
   downloadedAt: '2026-12-11T15:29:05+00:00'

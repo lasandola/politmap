@@ -100,7 +100,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -129,41 +129,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 39ff6d922609
     kindHashes:
       teaser: bccf872e2b30
       summary: 98e838e05856
       summaryEasy: 1f703eddd241
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«ob eine neue Task-Force nötig ist»: Das Zitat verlangt nicht eine Prüfung der Nötigkeit, sondern die Darlegung, wie der Bundesrat die Schaffung eines solchen Organs beurteilt.'
+    findings: []
     usage:
-      inputTokens: 14115
-      outputTokens: 4486
-      seconds: 21.8
-      calls: 9
-      chf: 0.021927
+      inputTokens: 6107
+      outputTokens: 1174
+      seconds: 5.7
+      calls: 3
+      chf: 0.007186
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
-      text: summary
-      sentence: 2
-      detail: '«présenter l''appréciation du Conseil fédéral concernant»: Der deutsche Satz sagt, der Bericht soll darlegen, wie der Bundesrat etwas beurteilt; die französische Übersetzung sagt, er soll die Bewertung des Bundesrates präsentieren, was eine zusätzliche explizite Tatsachenbehauptung ist, die im Deutschen als Funktion des Berichts, nicht als separate Präsentation formuliert ist. Zudem fehlt ''zur Reaktion auf'' / ''pour faire face à'' als Zweck der Task-Force nicht ganz exakt: ''pour faire face aux évolutions internationales'' ist ähnlich aber nicht identisch. Hauptbefund: ''présenter l''appréciation'' impliziert, die Bewertung sei bereits vorhanden und werde präsentiert, während ''darlegen, wie der Bundesrat ... beurteilt'' den Vorgang der Beurteilung beschreibt.'
-      kind: addition
+      text: summaryEasy
+      sentence: 3
+      detail: '«doit examiner si une nouvelle Task-Force est nécessaire»: Der deutsche Satz sagt, der Bundesrat soll die Schaffung einer Task-Force beurteilen, nicht ob sie nötig ist. Die Übersetzung ändert den Gegenstand der Prüfung.'
+      kind: subject
     - check: ai_new_fact
       lang: it
-      text: summary
-      sentence: 2
-      detail: '«creazione di una nuova «task force»»: Der deutsche Satz sagt «die Schaffung einer neuen Task-Force», nicht «die Schaffung» als solche, sondern wie der Bundesrat die Schaffung beurteilt; die Übersetzung fügt implizit hinzu, dass es um die Bewertung der Erstellung geht, aber «valuti la creazione» ist eine leichte Verschiebung. Genauer: Der deutsche Satz sagt «wie der Bundesrat die Schaffung ... beurteilt», die Übersetzung sagt «illustrare come il Consiglio federale valuti la creazione» – dies ist korrekt. Kein Befund.'
-      kind: addition
-    rounds: 2
+      text: summaryEasy
+      sentence: 3
+      detail: '«deve verificare se serve»: Der deutsche Satz sagt, der Bundesrat soll prüfen, ob eine neue Task-Force nötig ist. Die Übersetzung lässt die Task-Force weg und sagt nur, der Bundesrat solle prüfen, ob eine nötig ist.'
+      kind: subject
 rejectedFacts:
 - id: f3
   field: submittedText

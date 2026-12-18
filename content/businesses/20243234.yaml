@@ -100,7 +100,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules: []
   ai:
     model:
@@ -108,47 +108,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 9aa55787280e
     kindHashes:
       teaser: d749c5946c8a
       summary: 5508be500afb
       summaryEasy: 7a6ed8c24f93
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Bruttolohn»: Das Zitat sagt ''sehr gutes Gehalt'', nicht ''Bruttolohn''; der Satz behauptet eine spezifische Bezeichnung, die im Zitat nicht steht.'
+    findings: []
     usage:
-      inputTokens: 14094
-      outputTokens: 3737
-      seconds: 21.8
-      calls: 9
-      chf: 0.019667
+      inputTokens: 6221
+      outputTokens: 1129
+      seconds: 5.4
+      calls: 3
+      chf: 0.00712
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summary
-      sentence: 1
-      detail: '«et les abonnements de ski financés par le contribuable»: Der deutsche Satz erwähnt keine Ski-Abonnementen'
-      kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summary
       sentence: 2
-      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut Begründung'', die amtliche französische Bezeichnung ist zwar ''développement'', aber gemäss Begriffsliste fehlt die Zuschreibung – jedoch ist ''développement'' die amtliche Bezeichnung für ''Begründung'', daher ok. Nein, warte: Die Zuschreibung ''laut Begründung'' ist vorhanden. Prüfung: ''neben einem Bruttolohn von zirka 473 000 Franken im Jahr plus 30 000 Franken Spesenpauschale'' vs. ''en plus d''un traitement brut d''environ 473 000 francs par an et d''un forfait de frais de 30 000 francs''. ''en plus de'' = ''neben/zusätzlich zu'', ''plus'' = ''und''. Das ist inhaltlich gleich. Aber: Der deutsche Satz sagt ''zirka'', der französische ''environ'' – gleich. ''2024'' ist am Ende in beiden. Kein Befund. Warte: ''d''un traitement brut'' vs ''einem Bruttolohn'' – gleich. ''forfait de frais'' vs ''Spesenpauschale'' – gleich. Kein Befund.'
-      kind: actor
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung verwendet ''développement'' – aber das ist die amtliche Bezeichnung. Kein Befund? Doch, warte: Der deutsche Satz sagt ''Laut Begründung'', die französische Übersetzung sagt ''Selon le développement''. Das ist korrekt laut Anweisung. Aber prüfe ich nochmal: ''ces avantages'' vs ''diese Vorteile'' – ''avantages'' ist nicht ''privilèges'', aber im Kontext synonym. ''ne sont plus adaptés aujourd''hui'' vs ''passen nicht mehr in die heutige Zeit'' – gleiche Bedeutung. Kein Befund.'
-      kind: actor
-    rounds: 2
+      detail: '«et d''un forfait de frais de 30 000 francs»: Der deutsche Satz sagt "plus 30 000 Franken Spesenpauschale", die Übersetzung fügt "et" hinzu, was eine Addition statt einer Aufzählung suggeriert. Zudem fehlt "im Jahr" bei der Spesenpauschale.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z
   downloadedAt: '2026-12-11T15:32:39+00:00'

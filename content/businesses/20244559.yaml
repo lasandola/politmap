@@ -182,41 +182,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 2125ae25891c
     kindHashes:
       teaser: 2e50c7434b61
       summary: 2f43505f1fe0
       summaryEasy: d912f903825b
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«was die Wehrbereitschaft und die Attraktivität der Armee für Frauen negativ beeinflusse»: Das Zitat sagt, die Massnahmen wirken sich negativ aus; der Satz behauptet zusätzlich, dass dies in der Begründung als Folge der Ressourcenverschwendung dargestellt wird, was die Kausalität verschärft.'
+    findings: []
     usage:
-      inputTokens: 14195
-      outputTokens: 3127
-      seconds: 40.1
-      calls: 9
-      chf: 0.017898
+      inputTokens: 6543
+      outputTokens: 1402
+      seconds: 8.1
+      calls: 3
+      chf: 0.008132
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«trop»: Der deutsche Satz sagt ''zu viele Ressourcen'', die Übersetzung fügt ''trop'' (zu viel/zu teuer) hinzu, was im Deutschen nicht steht; der deutsche Satz sagt nur, dass sie Ressourcen kosten, nicht dass es zu viel/too much ist'
+      detail: '«coûtent trop de ressources»: Der deutsche Satz sagt nur, dass Ressourcen verschwendet werden, nicht dass die Massnahmen ''zu viel'' kosten.'
       kind: addition
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: it
       text: summary
       sentence: 3
-      detail: '«per le donne»: Der deutsche Satz sagt ''die Attraktivität der Armee für Frauen'', die Übersetzung sagt zusätzlich, dass die Wehrbereitschaft ''per le donne'' (für Frauen) negativ beeinflusst werde, was im Deutschen nicht steht.'
+      detail: '«per le donne»: Der deutsche Satz spricht von der Attraktivität der Armee allgemein, nicht spezifisch für Frauen.'
       kind: addition
-    rounds: 2
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Secondo la motivazione»: Der deutsche Satz hat keine Zuschreibung «laut Begründung», die Übersetzung fügt sie hinzu.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:43:29+00:00'

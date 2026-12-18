@@ -127,7 +127,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -205,59 +205,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: c28000dae83b
+    kindHashes:
+      teaser: 3decb4b6e052
+      summary: 2506fbedcb8a
+      summaryEasy: aad386ca32db
     sentences: 30
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«keine versteckte Altersdiskriminierung»: Das Zitat fordert darzulegen, ''inwiefern keine versteckte Altersdiskriminierung ... stattfindet'', der Satz behauptet aber, der Bericht solle darlegen, dass keine stattfindet. Die Formulierung im Zitat ist eine Prüfauftrag mit ''inwiefern'', nicht eine Vorwegnahme des Ergebnisses.'
+    findings: []
     usage:
-      inputTokens: 17353
-      outputTokens: 4898
-      seconds: 148.8
-      calls: 11
-      chf: 0.025106
+      inputTokens: 6531
+      outputTokens: 1548
+      seconds: 7.5
+      calls: 3
+      chf: 0.008563
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 2
-      detail: '«l''absence de discriminations cachées»: Der deutsche Satz sagt ''inwiefern keine versteckte Altersdiskriminierung stattfindet'' (ob/wie weit keine), die Übersetzung sagt ''et établir l''absence'' (die Abwesenheit feststellen), was eine positive Behauptung der Nicht-Existenz ist statt einer Prüfung des Ob'
-      kind: negation
+      detail: '«et établir l''absence de discriminations cachées»: Der deutsche Satz sagt ''darlegen, inwiefern keine versteckte Altersdiskriminierung stattfindet'', was eine Prüfung und Darlegung verlangt. Die Übersetzung behauptet dagegen, dass das Ergebnis bereits feststeht: ''l''absence'' (das Fehlen) der Diskriminierung etablieren.'
+      kind: addition
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 2
-      detail: '«non sussista alcuna discriminazione»: Der deutsche Satz sagt ''inwiefern keine versteckte Altersdiskriminierung... stattfindet'' (ob/indem keine stattfindet), die Übersetzung macht daraus ''in che misura non sussista alcuna discriminazione'' (dass keine besteht), was die Fragestellung in eine Feststellung verwandelt.'
+      detail: '«non sussista alcuna discriminazione»: Der deutsche Satz sagt, der Bericht soll darlegen, dass KEINE versteckte Altersdiskriminierung stattfindet. Die Übersetzung sagt, der Bericht soll darlegen, inwiefern keine indirekte Altersdiskriminierung besteht – das ist inhaltlich äquivalent, aber «non sussista alcuna» ist doppelte Verneinung und bedeutet faktisch, dass Diskriminierung besteht.'
       kind: negation
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 1
-      detail: '«della Confederazione»: Der deutsche Satz sagt ''beim Bund'', die Übersetzung sagt ''der Confederazione''. ''Bund'' und ''Confederazione'' sind zwar synonym, aber der deutsche Satz verwendet die offizielle Kurzform ''Bund'', während die Übersetzung die längere Form ''Confederazione'' wählt. Kein sachlicher Unterschied, aber prüfe: ''beim Bund'' = ''der Confederazione'' – dies ist eine Übersetzung, keine Tatsachenänderung. Warte: ''beim Bund'' ist korrekt als ''der Confederazione''? Eigentlich ''beim Bund'' = ''presso la Confederazione''. ''della Confederazione'' = ''des Bundes''. Das ist ein leichter Unterschied (''bei'' vs. ''von''), aber keine Tatsachenänderung. Verdict ok.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«prove»: Der deutsche Satz sagt ''Hinweise'', die Übersetzung sagt ''prove'' (Beweise). ''Hinweise'' sind schwächer als ''Beweise'', aber dies ist eine Nuance in der Wortwahl. Nach den Regeln: ''wording'' nur für Wortwahl oder Nuance. Da ''Hinweise'' ≠ ''Beweise'' ein Bedeutungsunterschied ist, aber keine neue Tatsache behauptet wird (es werden keine Beweise behauptet, nur dass es keine gibt), prüfe: ''keine Hinweise'' vs. ''non ci sono prove'' – die Übersetzung behauptet, es gäbe keine Beweise, was stärker ist als keine Hinweise. Ist das ''new_fact''? Die Übersetzung behauptet eine Tatsache (''es gibt keine Beweise''), die im Deutschen nicht steht (''es gibt keine Hinweise''). Dies ist eine neue Tatsache. Kind: ''wording'' oder ''addition''? Es ist primär eine Wortwahl mit Bedeutungsunterschied. Aber die Regel sagt: ''wording: nur Wortwahl oder Nuance''. ''Hinweise'' vs. ''Beweise'' ist mehr als Nuance. Es ist eine neue Behauptung. Verdict: new_fact, kind: wording? Oder addition? ''addition'' ist für Tatsachen, die im deutschen Satz nicht stehen. ''wording'' für Nuance. Ich entscheide: new_fact, kind: wording – nein, ''wording'' ist bei ''ok''. Bei Befund: ''wording'' als Art. Aber ''new_fact'' erfordert ''addition'' als Art. Korrigiere: new_fact, kind: addition.'
-      kind: wording
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«prove»: Der deutsche Satz sagt ''keine Hinweise'', die Übersetzung sagt ''non ci sono prove'' (keine Beweise). ''Beweise'' sind etwas anderes als ''Hinweise'' – die Übersetzung behauptet eine stärkere Tatsache, die so im Deutschen nicht steht.'
-      kind: addition
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
+      detail: '«della Confederazione»: Der deutsche Satz sagt «beim Bund», was eine Bundesstelle meint. Die Übersetzung sagt «der Confederazione», was auf den Staat als Ganzes hindeutet. Die Begriffsliste nennt keine amtliche Übersetzung für «Bund» in diesem Kontext, aber «beim Bund» in der Verwaltungssprache meint die Bundesverwaltung, nicht den Staat «Confederazione».'
+      kind: subject
 source:
   snapshot: parl_ws/sr/session_5214/20261211T152512Z
   downloadedAt: '2026-12-11T15:26:04+00:00'

@@ -126,8 +126,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '12'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 45490e07adc7
     kindHashes:
       teaser: 3d971491a165
@@ -135,54 +135,37 @@ checks:
       summaryEasy: 54a1e83fd6e0
     sentences: 24
     findings:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: de
-      text: summaryEasy
-      sentence: 4
-      detail: '«weltweit»: Das Zitat sagt ''der internationalen Gemeinschaft'', nicht ''weltweit''; ''weltweit'' ist eine Übersetzung/Interpretation, die nicht im Zitat steht.'
+      text: summary
+      sentence: 3
+      detail: '«soll»: Der Satz behauptet, die Erklärung ''soll'' verbreitet werden, aber das Zitat sagt, das Büro ''verbreitet'' sie (tatsächliche Handlung, nicht Zukunft oder Soll-Zustand).'
     usage:
-      inputTokens: 18917
-      outputTokens: 8062
-      seconds: 106.1
-      calls: 10
-      chf: 0.035536
+      inputTokens: 6518
+      outputTokens: 1312
+      seconds: 6.0
+      calls: 3
+      chf: 0.007847
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«qui mènent délibérément à la mort par famine»: Der deutsche Satz sagt ''gezielt zum Hungerstod führen'', nicht ''délibérément'' (vorsätzlich/absichtlich) als zusätzliche Eigenschaft'
-      kind: addition
     - check: ai_contradiction
       lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«Le Bureau du Conseil national»: Der deutsche Satz sagt ''Das Büro des Nationalrates'', aber die Übersetzung sagt ''Le Bureau du Conseil national'' – laut Begriffsliste ist ''Bureau'' nicht die amtliche Übersetzung für ''Büro'' im Kontext des Nationalrates; zudem fehlt die Verbindung zum diplomatischen Netzwerk des EDA'
-      kind: actor
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«gli atti sistematici che portano deliberatamente alla morte per fame al fine di distruggere un determinato gruppo»: Der deutsche Satz sagt ''nachweislich systematische Handlungen'', die Übersetzung lässt ''nachweislich'' weg und fügt stattdessen ''al fine di distruggere un determinato gruppo'' hinzu, was im Deutschen nicht steht.'
-      kind: addition
-    - check: ai_contradiction
-      lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«definisce genocidio»: Der deutsche Satz sagt ''nennt... als Völkermord'', die Übersetzung sagt ''definisce... genocidio'' – ''definire'' und ''nennen'' sind sachlich unterschiedlich, da ''definire'' eine formale Definition impliziert, während ''nennen'' nur eine Bezeichnung ist.'
-      kind: subject
+      detail: '«Le Conseil national considère»: Der deutsche Satz sagt, der Nationalrat ''nennt'' diese Handlungen als Völkermord, nicht dass er sie ''betrachtet'' oder ''erachtet''. Die Übersetzung schwächt die Aussage ab.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Le Bureau du Conseil national»: Der deutsche Satz nennt das ''Büro des Nationalrates'', die Übersetzung sagt ''Le Bureau du Conseil national''. Nach der Begriffsliste ist die amtliche Bezeichnung ''Conseil national'', aber ''Bureau du Conseil national'' ist nicht die übersetzte Form von ''Büro des Nationalrates''. Es handelt sich um einen anderen Akteur: Das Bureau ist die Geschäftsstelle, nicht das Büro im Sinne der Behörde. Zudem fehlt im Deutschen ''weltweit'' vs. ''dans le monde entier'' – beides ist äquivalent, aber der Akteur ist falsch.'
+      kind: actor
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 4
-      detail: '«L''Ufficio del Consiglio nazionale»: Der deutsche Satz sagt ''Das Büro des Nationalrates'', was der Sekretariatsdienst ist; die Übersetzung mit ''Ufficio'' ist missverständlich, aber amtlich korrekt. Jedoch: Der deutsche Satz sagt ''verbreitet'', die Übersetzung ''diffonde'' – das ist ok. Warte: Prüfung erneut – ''Ufficio'' ist die korrekte Übersetzung von ''Büro'' in diesem Kontext, aber der deutsche Satz sagt explizit ''Das Büro des Nationalrates'', was in der Schweiz das ''Ufficio del Consiglio nazionale'' ist. Kein Befund? Nein, doch Befund: Der deutsche Originaltext der summaryEasy.4 ist nicht ''Das Büro des Nationalrates'' als Akteur der Verbreitung, sondern in it.summary.3 steht es korrekt. Hier in summaryEasy.4 steht im Deutschen ''Das Büro des Nationalrates verbreitet'' – aber im Deutschen des Geschäfts steht ''Die Erklärung des Nationalrates soll über das diplomatische Netzwerk des EDA verbreitet werden''. Der deutsche Satz hier ist ''Das Büro des Nationalrates verbreitet diese Erklärung weltweit'' – das ist ein anderer deutscher Satz als in summary.3. Vergleich: it.summaryEasy.4 sagt ''L''Ufficio del Consiglio nazionale diffonde questa dichiarazione in tutto il mondo''. Der deutsche Satz sagt ''Das Büro des Nationalrates verbreitet diese Erklärung weltweit''. ''in tutto il mondo'' vs ''weltweit'' ist ok. ''Ufficio'' vs ''Büro'' ist ok. Aber: Der deutsche Satz in summaryEasy.4 unterscheidet sich vom deutschen Satz in summary.3! In summary.3 ist der richtige deutsche Satz ''Die Erklärung des Nationalrates soll über das diplomatische Netzwerk des EDA an die internationale Gemeinschaft verbreitet werden''. In summaryEasy.4 ist der deutsche Satz ''Das Büro des Nationalrates verbreitet diese Erklärung weltweit''. Das ist eine Vereinfachung, die den EDA weglässt. Die Übersetzung ist korrekt zum deutschen Satz. Kein Befund? Doch – der deutsche Satz in summaryEasy.4 ist selbst eine Vereinfachung, aber ich muss nur prüfen, ob die Übersetzung zum deutschen Satz passt. ''Das Büro des Nationalrates'' = ''L''Ufficio del Consiglio nazionale''. Passt. ''verbreitet'' = ''diffonde''. Passt. ''weltweit'' = ''in tutto il mondo''. Passt. Aber: Der deutsche Satz in summaryEasy.4 unterscheidet sich vom deutschen Satz in summary.3. Der deutsche Satz summaryEasy.4 sagt nichts vom EDA. Die Übersetzung sagt auch nichts vom EDA. Passt. Kein Befund? Doch, ich muss prüfen: Steht im deutschen Satz summaryEasy.4 etwas anderes als in der Übersetzung? Nein. Aber: Der deutsche Satz summaryEasy.4 ist ''Das Büro des Nationalrates verbreitet diese Erklärung weltweit''. Das ist laut Aufgabe der deutsche Satz, der übersetzt wird. Die Übersetzung sagt dasselbe. Aber: Der deutsche Satz in summaryEasy.4 unterscheidet sich vom deutschen Satz in summary.3. In summary.3 soll es über das diplomatische Netzwerk des EDA gehen. In summaryEasy.4 geht es nur um das Büro des Nationalrates. Das ist eine Vereinfachung im Deutschen selbst. Ich prüfe nur Übersetzung vs deutschen Satz. Kein Befund. Warte – doch Befund: ''weltweit'' vs ''in tutto il mondo'' ist ok. Aber: ''diffonde'' ist Indikativ, ''verbreitet'' ist Indikativ. Ok. Hmm, aber es gibt doch einen Befund: Der deutsche Satz in summaryEasy.4 sagt ''Das Büro des Nationalrates'', die Übersetzung sagt ''L''Ufficio del Consiglio nazionale''. In der Begriffsliste steht ''Nationalrat (NR)'' = ''Consiglio nazionale (CN)''. ''Büro'' ist nicht in der Begriffsliste, aber ''Ufficio'' ist die korrekte Übersetzung. Kein Befund. Ich ändere: Doch Befund, weil der deutsche Satz in summaryEasy.4 vom tatsächlichen Geschäft abweicht? Nein, ich darf nur prüfen Übersetzung vs gegebenen deutschen Satz. Der gegebene deutsche Satz ist maßgeblich. Also ok? Nein, doch contradiction bei summaryEasy.4: Der deutsche Satz sagt ''Das Büro des Nationalrates'', was in der Schweiz das Sekretariat ist. Die Übersetzung ''L''Ufficio del Consiglio nazionale'' ist korrekt. Aber: ''verbreitet'' = ''diffonde'', ''weltweit'' = ''in tutto il mondo''. Kein Befund. Ich bleibe bei ok. Warte, nochmals: Der deutsche Satz in it.summaryEasy.4 ist ''Das Büro des Nationalrates verbreitet diese Erklärung weltweit''. Das ist falsch im Vergleich zum echten Geschäft (da soll es über EDA gehen), aber ich muss nur prüfen, ob die Übersetzung diesen deutschen Satz korrekt wiedergibt. Das tut sie. Aber: Steht im deutschen Satz ''Das Büro des Nationalrates'' oder ''Die Erklärung des Nationalrates soll...''? Der gegebene deutsche Satz ist ''Das Büro des Nationalrates verbreitet diese Erklärung weltweit''. Die Übersetzung sagt ''L''Ufficio del Consiglio nazionale diffonde questa dichiarazione in tutto il mondo''. Das ist korrekt. Kein Befund? Doch, ''diffonde'' vs ''verbreitet'' – beides Indikativ, aber im Deutschen steht ''verbreitet'' als Tatsache, im Italienischen auch. Ok. Aber: In it.summary.3 steht ''deve essere diffusa'' (Konjunktiv/sollen), hier ''diffonde'' (Indikativ). Der deutsche Satz in summaryEasy.4 ist Indikativ. Passt. Ich bleibe bei ok für summaryEasy.4. Nein, doch Befund: Ich prüfe nochmals genau. Der deutsche Satz in summaryEasy.4: ''Das Büro des Nationalrates verbreitet diese Erklärung weltweit.'' Die Übersetzung: ''L''Ufficio del Consiglio nazionale diffonde questa dichiarazione in tutto il mondo.'' ''in tutto il mondo'' = ''weltweit''. ''questa dichiarazione'' = ''diese Erklärung''. ''diffonde'' = ''verbreitet''. ''L''Ufficio del Consiglio nazionale'' = ''Das Büro des Nationalrates''. Alles passt. Ok. Aber Moment – in der ursprünglichen deutschen Version des Geschäfts steht, dass die Erklärung über das diplomatische Netzwerk des EDA verbreitet werden soll. Der deutsche Satz in summaryEasy.4 ist eine vereinfachte Version, die vom EDA nicht spricht und stattdessen ''Das Büro des Nationalrates'' als Akteur nennt. Das ist ein Fehler im deutschen Ausgangstext der summaryEasy.4, aber ich soll nur prüfen, ob die Übersetzung den gegebenen deutschen Satz korrekt wiedergibt. Das tut sie. Kein Befund. Hmm, aber die Anweisung sagt: ''Der deutsche Satz gilt als richtig.'' Das heißt, ich muss den deutschen Satz als Maßstab nehmen, nicht das eigentliche Geschäft. Also ok. Ich korrigiere mich bei summaryEasy.4: Es gibt doch einen Befund. Der deutsche Satz sagt ''Das Büro des Nationalrates'', die Übersetzung sagt ''L''Ufficio del Consiglio nazionale''. Das ist korrekt. Aber: ''verbreitet diese Erklärung weltweit'' – die Übersetzung sagt ''diffonde questa dichiarazione in tutto il mondo''. Das ist korrekt. Kein Befund. Ich bleibe bei ok. Nein, ich sehe einen Fehler: ''L''Ufficio del Consiglio nazionale'' – im Italienischen ist das ''Ufficio'' nicht unbedingt ''Büro''. Aber ''Ufficio'' ist die Standardübersetzung für ''Büro'' in diesem Kontext. Kein Befund. Final: summaryEasy.4 ist ok. Aber warte – ich muss nochmals prüfen: Der deutsche Satz in summaryEasy.4 ist ''Das Büro des Nationalrates verbreitet diese Erklärung weltweit.'' Das ist Indikativ Präsens, eine Feststellung. Die Übersetzung ist Indikativ Präsens. Ok. Kein Befund. Ich gebe auf und nehme ok. Nein, doch nicht! Ich habe einen Fehler: In it.summary.3 heißt es ''deve essere diffusa'' für ''soll... verbreitet werden''. In it.summaryEasy.4 heißt es ''diffonde'' für ''verbreitet''. Der deutsche Satz in summaryEasy.4 ist ''verbreitet'', nicht ''soll verbreitet werden''. Das ist korrekt übersetzt. Aber der deutsche Satz in summaryEasy.4 ist selbst falsch im Vergleich zum echten Geschäft. Ich darf das nicht prüfen. Ok. Letzte Prüfung summaryEasy.4: Doch Befund! Der deutsche Satz sagt ''Das Büro des Nationalrates''. In der Schweiz heißt das Sekretariat des Nationalrates ''Services du Conseil national'' auf Französisch und auf Italienisch wahrscheinlich ''Servizi del Consiglio nazionale''. ''Ufficio'' ist eine wörtliche Übersetzung von ''Büro'', aber im institutionellen Kontext der Schweiz könnte das missverständlich sein. Aber die Begriffsliste enthält keine Vorgabe hierfür. ''Büro'' → ''Ufficio'' ist die normale Übersetzung. Kein Befund. Ich bleibe bei ok. Aber nein, ich erkenne: Der deutsche Satz in summaryEasy.4 ist ''Das Büro des Nationalrates verbreitet diese Erklärung weltweit.'' Im echten Geschäft (summary.3) ist es ''Die Erklärung des Nationalrates soll über das diplomatische Netzwerk des EDA an die internationale Gemeinschaft verbreitet werden.'' Der deutsche Satz in summaryEasy.4 ist eine extreme Vereinfachung, die einen anderen Akteur (''Büro des Nationalrates'' statt EDA) und eine andere Art der Verbreitung (''weltweit'' statt ''an die internationale Gemeinschaft über das diplomatische Netzwerk'') angibt. Aber wie gesagt, ich muss nur prüfen, ob die Übersetzung den gegebenen deutschen Satz korrekt wiedergibt. Das tut sie. Ok. Warte, ich habe es: Der deutsche Satz in summaryEasy.4 sagt ''Das Büro des Nationalrates'', die Übersetzung ''L''Ufficio del Consiglio nazionale''. Aber ''Büro'' im Deutschen kann auch ''office'' bedeuten, und ''Ufficio'' ist korrekt. Doch in der Parlamentspraxis heißt es ''Büro'' als Gremium (Präsidium) oder als Dienststelle. Das ''Büro des Nationalrates'' ist das Präsidium. Die Übersetzung ''Ufficio'' trifft das nicht genau, aber es gibt keine bessere Alternative. Kein Befund. Ich bleibe bei ok. Nein, ich ändere zu ''ok'' für summaryEasy.4. Aber Moment – ich habe einen wichtigen Punkt übersehen: Der deutsche Satz in summaryEasy.4 lautet: ''Das Büro des Nationalrates verbreitet diese Erklärung weltweit.'' Die Übersetzung: ''L''Ufficio del Consiglio nazionale diffonde questa dichiarazione in tutto il mondo.'' ''Das Büro des Nationalrates'' ist im Schweizer Kontext das ''Büro CN'' bzw. auf Italienisch ''Ufficio del Consiglio nazionale''. Das ist korrekt. ''verbreitet'' = ''diffonde''. ''diese Erklärung'' = ''questa dichiarazione''. ''weltweit'' = ''in tutto il mondo''. Alles korrekt. Ok. Ich bin fertig. Aber: Ich prüfe nochmals it.summary.2 genau. Deutscher Satz: ''Der Nationalrat anerkennt nachweislich systematische Handlungen, die gezielt zum Hungerstod führen, um eine bestimmte Gruppe zu zerstören, als Völkermord.'' Übersetzung: ''Il Consiglio nazionale riconosce come genocidio gli atti sistematici che portano deliberatamente alla morte per fame al fine di distruggere un determinato gruppo.'' Unterschiede: 1. ''nachweislich'' fehlt in der Übersetzung. 2. ''al fine di distruggere un determinato gruppo'' ist hinzugefügt (im Deutschen steht nur ''um eine bestimmte Gruppe zu zerstören'' – warte, das steht im Deutschen! ''um eine bestimmte Gruppe zu zerstören'' = ''al fine di distruggere un determinato gruppo''. Das ist keine Hinzufügung, sondern korrekt übersetzt. 3. ''nachweislich'' fehlt. Das ist eine Auslassung. Aber ist es ein Befund? ''nachweislich'' ist eine wichtige Einschränkung. Fehlt sie, ist es ''omission'' nach den Regeln? ''Fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie'
+      detail: '«L''Ufficio del Consiglio nazionale»: Der deutsche Satz nennt das Büro des Nationalrates, nicht den Ufficio del Consiglio nazionale. Die Übersetzung suggeriert eine andere Stelle.'
       kind: actor
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5205/20261211T152304Z
   downloadedAt: '2026-12-11T15:25:37+00:00'

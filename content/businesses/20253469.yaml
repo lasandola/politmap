@@ -111,7 +111,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -184,46 +184,44 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 98305c8d755d
+    kindHashes:
+      teaser: 9e731700fc86
+      summary: 34c37e770501
+      summaryEasy: c3e0173464c9
     sentences: 27
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«aufgrund eines Parlamentsentscheids»: Die Zitate sagen, dass der Bundesrat 2007 beauftragt wurde, auf die Abgabe zu verzichten, nicht dass die Abgabe aufgrund eines Parlamentsentscheids beendet wurde. Die Motion wurde angenommen, der Bundesrat wurde beauftragt – es wird nicht gesagt, dass der Parlamentsentscheid selbst die Abgabe beendete.'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«dass diese Abgabe seit 2007 beendet ist»: Die Zitate sagen, dass der Bundesrat 2007 beauftragt wurde, auf die Abgabe zu verzichten, nicht dass die Abgabe seit 2007 beendet ist. Der Zeitpunkt der tatsächlichen Beendigung wird nicht genannt.'
+    findings: []
     usage:
-      inputTokens: 16529
-      outputTokens: 3931
-      seconds: 167.1
-      calls: 10
-      chf: 0.02171
+      inputTokens: 6557
+      outputTokens: 1511
+      seconds: 6.7
+      calls: 3
+      chf: 0.008467
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 3
-      detail: '«depuis 2007»: Der deutsche Satz sagt ''seit 2007 beendet'', die französische Übersetzung sagt ''terminée depuis 2007'' – aber der deutsche Satz enthält keine Information über den Grund (Parlamentsentscheid), während die französische Version impliziert, die Abgabe sei 2007 beendet worden; jedoch ist ''seit 2007'' vs. ''depuis 2007'' inhaltlich gleich. Der deutsche Originalsatz [fr.summaryEasy.3] ist verkürzt gegenüber [fr.summary.2], enthält aber ''seit 2007''. Die französische Übersetzung entspricht dem deutschen Satz.'
-      kind: addition
-    - check: ai_contradiction
+      sentence: 1
+      detail: '«munitions de poche»: Der deutsche Satz erwähnt explizit «für ihre persönliche Waffe», was im Französischen fehlt.'
+      kind: omission
+    - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«è terminata nel 2007»: Der deutsche Satz sagt ''seit 2007 beendet'', nicht ''im Jahr 2007 beendet''. Die Abgabe wurde 2007 beendet, aber die Übersetzung suggeriert mit ''terminata nel 2007'' ein Abschlussdatum, während ''seit 2007'' den Zustand ab diesem Zeitpunkt betont. Zudem fehlt der Grund (''aufgrund eines Parlamentsentscheids'').'
-      kind: date
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
+      detail: '«nel 2007»: Der deutsche Satz sagt «seit 2007», nicht «im Jahr 2007». Die Übersetzung behauptet, die Abgabe sei im Jahr 2007 beendet worden, statt dass sie seit 2007 beendet ist.'
+      kind: addition
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«depuis 2007»: Der deutsche Satz sagt nur, dass die Abgabe «seit 2007 beendet ist» (Zustand), während die Übersetzung «est terminée depuis 2007» suggeriert, der Vorgang habe 2007 aufgehört. Allerdings: Der deutsche Satz sagt tatsächlich «seit 2007 beendet ist», was zeitlich dasselbe bedeutet. Bei genauerem Hinsehen: Der deutsche Satz sagt «seit 2007 beendet ist», die französische Übersetzung «est terminée depuis 2007» — beides drückt aus, dass der Zustand seit 2007 anhält. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:43:44+00:00'

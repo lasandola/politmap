@@ -166,51 +166,47 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: be709425ed53
     kindHashes:
       teaser: a5732d1b3ad7
       summary: 773e088e4510
       summaryEasy: 9470ef4a108b
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«der Bundesrat beantragt die Ablehnung»: Die Zitate zeigen, dass die zuständige Behörde EJPD ist, nicht der Bundesrat selbst. Der response stammt vom EJPD, nicht vom Bundesrat als Antragsteller.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 5
-      detail: '«Der Bundesrat beantragt»: Die Zitate zeigen, dass die zuständige Behörde EJPD ist, nicht der Bundesrat. Der responseProposal «Ablehnung» stammt vom EJPD.'
+    findings: []
     usage:
-      inputTokens: 11411
-      outputTokens: 3049
-      seconds: 65.2
-      calls: 7
-      chf: 0.015994
+      inputTokens: 8402
+      outputTokens: 1593
+      seconds: 14.4
+      calls: 4
+      chf: 0.00982
       structuredOutput: json_schema
     notes:
+    - check: ai_new_fact
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«per i difetti»: Der deutsche Satz erwähnt keine Mängel/Gewährleistung für Difetti, sondern nur Erfüllungs- und Gewährleistungsgarantien allgemein.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«mettere a rischio»: Der deutsche Satz sagt «können kleine Firmen gefährden», was «in Gefahr bringen» bedeutet. «Mettere a rischio» suggeriert ein Risiko, nicht unbedingt die konkrete Gefährdung; zudem fehlt in der Übersetzung «unberechtigt»/«ingiustificate» aus it.summary.2.'
+      kind: addition
+    dismissed:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«mettre en danger»: Der deutsche Satz sagt ''gefährden'' im Sinne von ''in Gefahr bringen'', was ''mettre en danger'' entspricht, aber die Übersetzung lässt ''unberechtigt'' weg. Allerdings steht im deutschen Satz ''Forderungen'' statt ''unberechtigte Forderungen'' – die Prüfung zeigt: Der deutsche Satz hat ''Forderungen über mehrere 10''000 oder 100''000 Franken'', der französische ''demandes de plusieurs 10''000 ou 100''000 francs''. Beide lassen ''unberechtigt'' weg, das war fr.summary.2. Hier ist ''gefährden'' vs ''mettre en danger'' gleichbedeutend. Prüfung erneut: Kein Befund, ''ok''.'
-      kind: subject
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«PMI»: Der deutsche Satz sagt ''KMU'', die Übersetzung verwendet ''PMI'' (kleine und mittlere Unternehmen), was dem deutschen ''KMU'' entspricht – aber ''PMI'' ist italienisch für ''piccole e medie imprese'', was ''KMU'' entspricht. Doch: Der deutsche Satz sagt ''KMU'', die Übersetzung sagt ''PMI'', was korrekt ist. Warte – ''PMI'' ist die korrekte Übersetzung von KMU. Aber der Befund: Die Übersetzung behauptet ''PMI'', was ''KMU'' entspricht. Das ist kein Befund. Doch: Der deutsche Satz hat ''KMU'', die Übersetzung hat ''PMI'' – beides sind Abkürzungen für kleine und mittlere Unternehmen. Kein Befund. Warte nochmals: ''KMU'' = kleine und mittlere Unternehmen, ''PMI'' = piccole e medie imprese. Das ist korrekt. Aber: Stimmt ''PMI'' als Übersetzung von ''KMU''? Ja. Aber ist das ein amtlicher Begriff? Nein. Doch das ist keine Tatsachenänderung. Hmm, aber ''PMI'' ist nicht in der Begriffsliste. Aber es ist keine Tatsachenänderung, nur eine andere Abkürzung. verdict: ok. Warte – ich muss genauer sein. ''KMU'' ist im Deutschen geläufig, ''PMI'' im Italienischen. Es ist keine Tatsachenänderung. ok.'
+      detail: '«mettre en danger»: Der deutsche Satz sagt ''gefährden'', was ''mettre en danger'' entspricht, aber die Übersetzung sagt ''des demandes'' statt ''Forderungen'' ohne ''unberechtigte'' – das fehlende ''unberechtigte''/''injustifiées'' ist keine neue Tatsache. Warte, prüfe nochmals: ''Forderungen'' vs ''demandes'' ist gleichbedeutend. Kein Befund.'
       kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«richieste»: Der deutsche Satz sagt ''Forderungen'', die Übersetzung sagt ''richieste'' (Anforderungen/Ansprüche). Aber der deutsche Satz sagt ''unberechtigte Einforderungen'' in summary.2, hier in summaryEasy.4 sagt der deutsche Satz ''Forderungen'' ohne ''unberechtigt''. Warte – ich muss vergleichen: ''Laut Begründung können Forderungen über mehrere 10''000 oder 100''000 Franken kleine Firmen gefährden.'' vs ''Secondo la motivazione, richieste di diverse decine o centinaia di migliaia di franchi possono mettere a rischio le piccole imprese.'' ''Forderungen'' = ''richieste''? ''Forderung'' ist eher ''richiesta di pagamento'', ''credito''. ''Richiesta'' ist eher ''Anfrage'', ''Anspruch''. Aber ''richiesta'' kann auch ''Forderung'' bedeuten. Ist das eine Tatsachenänderung? Nein, eher ''wording''. Aber: Der deutsche Satz in summary.2 hat ''unberechtigte Einforderungen'', hier in summaryEasy.4 hat er nur ''Forderungen''. Die Übersetzung hat ''richieste''. Kein Befund. Doch: ''mettere a rischio'' vs ''gefährden'' – ''gefährden'' bedeutet ''in Gefahr bringen'', ''mettere a rischio'' bedeutet ''riskieren'', ''in Risiko bringen''. Das ist ähnlich. Kein Befund. ok.'
-      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    followUp:
+      rounds: 1
+      sentences: 1
 source:
   snapshot: parl_ws/nr/session_5205/20261211T152304Z
   downloadedAt: '2026-12-11T15:25:25+00:00'

@@ -123,7 +123,7 @@ facts:
   statement: Der Bundesrat beantragt die Annahme der Motion.
   quote: Annahme
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -173,41 +173,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: b87498af3d09
     kindHashes:
       teaser: 86bb399e5d73
       summary: 521d51c74c50
       summaryEasy: ef2f58dcd00e
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«stattdessen»: Das Zitat nennt kein ''stattdessen''; die eigenständigen Regelungen sind zusätzliche Forderung, nicht Ersatz für etwas anderes.'
+    findings: []
     usage:
-      inputTokens: 18932
-      outputTokens: 3845
-      seconds: 24.0
-      calls: 9
-      chf: 0.022894
+      inputTokens: 7938
+      outputTokens: 1482
+      seconds: 6.4
+      calls: 3
+      chf: 0.009209
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 3
-      detail: '«pour garantir la production agricole»: Der deutsche Satz sagt nur, dass eigenständige Regelungen die landwirtschaftliche Produktion sicherstellen sollen, nicht dass die EU-Richtlinie deshalb nicht übernommen werden soll; der französische Satz fügt einen Zweck hinzu, der im Deutschen nicht als Begründung für die Nichtübernahme steht.'
+      detail: '«pour garantir la production agricole»: Der deutsche Satz sagt, eigenständige Regelungen sollen die landwirtschaftliche Produktion sicherstellen. Die Übersetzung fügt hinzu, dass dies der Zweck ist («pour garantir»), was im Deutschen nicht steht.'
       kind: addition
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: it
       text: summary
-      sentence: 2
-      detail: '«ordinanza del DFI»: Der deutsche Satz sagt ''in der Kontaminantenverordnung'', nicht ''in der Verordnung des DFI''. Die Verordnung wird vom Bundesrat erlassen, nicht vom DFI.'
-      kind: actor
-    rounds: 2
+      sentence: 1
+      detail: '«oltre che dei rischi per la salute e l''ambiente»: Der deutsche Satz nennt keine Gesundheits- und Umweltrisiken als zu berücksichtigende Faktoren.'
+      kind: addition
 rejectedFacts:
 - id: f6
   field: statementOfReasons

@@ -180,8 +180,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: fd20473ea346
     kindHashes:
       teaser: c49b923e884c
@@ -191,22 +191,16 @@ checks:
     findings:
     - check: ai_contradiction
       lang: de
-      text: summary
-      sentence: 3
-      detail: '«der Bundesrat»: Der Zitatgeber ist die zuständige Behörde VBS, nicht der Bundesrat. Die amtlichen Angaben nennen das VBS als zuständige Behörde, nicht den Bundesrat.'
-    - check: ai_contradiction
-      lang: de
       text: summaryEasy
-      sentence: 4
-      detail: '«Der Bundesrat»: Der Zitatgeber ist die zuständige Behörde VBS, nicht der Bundesrat. Die amtlichen Angaben nennen das VBS als zuständige Behörde.'
+      sentence: 3
+      detail: '«verboten»: Das Zitat aus der Begründung sagt, solche Massnahmen seien explizit ausgeschlossen, nicht verboten. ''Ausgeschlossen'' und ''verboten'' sind nicht identisch; ein Ausschluss in einem Gesetz ist eine rechtliche Sperre, aber ''verboten'' suggeriert eine Strafbarkeit oder ein generelles Verbot, das so nicht im Zitat steht.'
     usage:
-      inputTokens: 14690
-      outputTokens: 3264
-      seconds: 35.9
-      calls: 9
-      chf: 0.018606
+      inputTokens: 6657
+      outputTokens: 1323
+      seconds: 10.4
+      calls: 3
+      chf: 0.007963
       structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5212/20261211T153732Z
   downloadedAt: '2026-12-11T15:40:01+00:00'

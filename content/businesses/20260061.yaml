@@ -149,8 +149,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-17'
+    promptVersion: '14'
     textsHash: 818cc76aa1fa
     kindHashes:
       teaser: fc6094925daf
@@ -160,24 +160,37 @@ checks:
     findings:
     - check: ai_new_fact
       lang: de
+      text: summary
+      sentence: 1
+      detail: '«beantragt»: Das Zitat sagt, der Vertrag soll Zusammenarbeit vereinfachen und beschleunigen; der Satz behauptet, der Bundesrat beantrage das Abkommen, aber es gibt kein Zitat aus dem Antrag des Bundesrats, der den Antrag bestätigt. Die amtlichen Angaben nennen den Geschäftstyp ''Geschäft des Bundesrats'', aber nicht, was der Bundesrat beantragt.'
+    - check: ai_new_fact
+      lang: de
       text: summaryEasy
       sentence: 3
-      detail: '«Das Ziel ist die Verfolgung von Geldwäscherei und Finanzkriminalität»: Das Zitat nennt Geldwäscherei und Finanzkriminalität als einen wichtigen Anwendungsbereich, nicht als das alleinige Ziel des Abkommens.'
+      detail: '«Das Ziel ist»: Das Zitat nennt die Verfolgung und Bestrafung von Wirtschafts- und Finanzkriminalität sowie von Geldwäscherei als Beispiel, wofür eine gute Zusammenarbeit wichtig ist, nicht als das alleinige Ziel des Vertrags.'
     usage:
-      inputTokens: 14272
-      outputTokens: 2591
-      seconds: 23.7
-      calls: 9
-      chf: 0.016336
+      inputTokens: 6105
+      outputTokens: 1162
+      seconds: 6.9
+      calls: 3
+      chf: 0.007149
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«L''obiettivo è»: Der deutsche Satz sagt nur, dass das Ziel die Verfolgung von Geldwäscherei und Finanzkriminalität ist, nicht dass dies der Hauptzweck des Abkommens ist. Die Übersetzung suggeriert mit ''L''obiettivo è'', dass dies das Ziel des Abkommens sei, was im Deutschen nicht so steht.'
+      detail: '«è perseguire il riciclaggio di denaro e la criminalità finanziaria»: Der deutsche Satz nennt kein konkretes Ziel; die Übersetzung behauptet, das Ziel sei die Verfolgung von Geldwäscherei und Finanzkriminalität.'
       kind: addition
-    rounds: 2
+    dismissed:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«le blanchiment d''argent et la criminalité financière»: Der deutsche Satz nennt nur ''Geldwäscherei und Finanzkriminalität'' als allgemeines Ziel. Die Übersetzung spezifiziert dies als ''le but'' (das Ziel), was eine Einengung darstellt, aber keine neue Tatsache hinzufügt. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 source:
   snapshot: parl_ws/sr/session_5216/20261216T193102Z
   downloadedAt: '2026-12-16T19:32:11+00:00'

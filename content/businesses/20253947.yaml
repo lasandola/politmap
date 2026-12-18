@@ -110,7 +110,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -133,52 +133,49 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 1619c8240be3
     kindHashes:
       teaser: 44873a3dc850
       summary: 4e174b59a67c
       summaryEasy: d0dad351b9bc
     sentences: 24
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Computerchips»: Computerchips sind in der Begründung kein Beispiel für Rohstoffe, sondern ein Beispiel für Halbfabrikate, in denen die genannten Rohstoffe verwendet werden.'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«Computerchips»: Computerchips sind in der Begründung kein Beispiel für Rohstoffe, sondern ein Beispiel für Halbfabrikate, in denen die genannten Rohstoffe verwendet werden.'
+    findings: []
     usage:
-      inputTokens: 11442
-      outputTokens: 2204
-      seconds: 12.6
-      calls: 7
-      chf: 0.013477
+      inputTokens: 6527
+      outputTokens: 1351
+      seconds: 8.3
+      calls: 3
+      chf: 0.007969
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
-      text: teaser
-      sentence: 1
-      detail: '«négocier»: Der deutsche Satz sagt ''verbindlich in Freihandelsabkommen zu verhandeln'', die Übersetzung lässt ''verbindlich'' weg'
-      kind: subject
-    - check: ai_new_fact
+      text: summaryEasy
+      sentence: 2
+      detail: '«de l''approvisionnement»: Der deutsche Satz sagt nicht, worüber verhandelt werden soll; die Übersetzung fügt ''de l''approvisionnement'' hinzu.'
+      kind: addition
+    - check: ai_unclear
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung sagt ''Selon le développement'' – das ist korrekt, aber die Übersetzung fügt ''des exemples'' hinzu, was im Deutschen nicht steht; zudem wird ''sowie'' zu ''ou'''
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut Begründung'', was als Zuschreibung gilt; die Übersetzung hat ''Selon le développement'', was derselbe Inhalt ist. Aber ''ou'' statt ''sowie'' ist ok. Warte: ''Laut Begründung'' ist eine Zuschreibung, die fehlt wäre ''actor'', aber sie fehlt nicht. Tatsächlich: Der deutsche Satz hat ''Laut Begründung'', die Übersetzung hat ''Selon le développement'' – das ist gleich. ''ou'' statt ''sowie'' ist ok. Aber: Der deutsche Satz hat ''sind Beispiele'', die Übersetzung hat ''des exemples sont''. Das ist ok. Korrektur: Kein Befund.'
       kind: addition
-    - check: ai_contradiction
+      originalCheck: ai_new_fact
+      shortDetail: '«Selon le développement»: KI-Begründung widersprüchlich, bitte von Hand prüfen'
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«litio»: Der deutsche Satz nennt nur Seltene Erden und Computerchips als Beispiele, nicht Lithium.'
+      kind: addition
+    - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«o i chip»: Der deutsche Satz sagt «Seltene Erden oder Computerchips», die Übersetzung lässt Lithium aus und ändert «sowie» zu «o»'
-      kind: omission
-    rounds: 2
+      detail: '«terre rare o i chip per computer»: Der deutsche Satz nennt Seltene Erden und Computerchips, nicht Seltene Erden oder Computerchips. Die Übersetzung macht daraus eine alternative Aufzählung statt einer kumulativen.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5210/20261211T153318Z
   downloadedAt: '2026-12-11T15:35:15+00:00'

@@ -100,7 +100,7 @@ facts:
   statement: Der Bundesrat beantragt die Annahme des Postulates.
   quote: Annahme
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -113,40 +113,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: df729abfea0d
     kindHashes:
       teaser: c547f448bfa8
       summary: 81b7e1d09825
       summaryEasy: a75532186e86
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 1
-      detail: '«neue»: Die Zitate sprechen von ''Lösungen'' allgemein, nicht von ''neuen Lösungen''.'
+    findings: []
     usage:
-      inputTokens: 14125
-      outputTokens: 2741
-      seconds: 13.7
-      calls: 9
-      chf: 0.016698
+      inputTokens: 6210
+      outputTokens: 1258
+      seconds: 5.8
+      calls: 3
+      chf: 0.0075
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
-      lang: it
+    - check: ai_contradiction
+      lang: fr
       text: summary
       sentence: 2
-      detail: '«di riscossione»: Der deutsche Satz sagt «Pfandpflicht», nicht «Pfanderhebungspflicht» – die Übersetzung fügt das Element der Erhebung/Eintreibung hinzu, das im Deutschen nicht explizit steht.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 1
-      detail: '«nuove»: Der deutsche Satz sagt «Lösungen», nicht «neue Lösungen».'
-      kind: addition
+      detail: '«exemption de la consigne obligatoire»: Der deutsche Satz sagt ''Befreiung von der Pfandpflicht'', die Übersetzung sagt ''Befreiung von der obligatorischen Pfandpflicht'' – aber es gibt keine ''obligatorische Pfandpflicht'' im Deutschen, sondern nur ''Pfandpflicht''. Die Übersetzung fügt ''obligatoire'' hinzu, was eine andere Bedeutung suggeriert.'
+      kind: subject
 source:
   snapshot: parl_ws/nr/session_5208/20261211T152944Z
   downloadedAt: '2026-12-11T15:30:49+00:00'

@@ -183,24 +183,27 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
+    date: '2026-12-17'
+    promptVersion: '14'
     textsHash: de940de02c5e
+    kindHashes:
+      teaser: 6cc28466cae9
+      summary: 855ffcc782fe
+      summaryEasy: d3633f7c25ff
     sentences: 27
     findings:
     - check: ai_new_fact
       lang: de
       text: summary
       sentence: 1
-      detail: '«in der nationalen Wassermanagementstrategie»: Die Zitate erwähnen keine „nationale Wassermanagementstrategie“, sondern nur die Stärkung von Massnahmen zur Wasserspeicherung allgemein.'
+      detail: '«in der nationalen Wassermanagementstrategie»: Die Zitate nennen die Stärkung von Massnahmen zur Wasserspeicherung und den Aufbau eines nationalen Wasserressourcen-Managements. Der Satz fügt «in der nationalen Wassermanagementstrategie» hinzu, was in den Zitaten nicht steht.'
     usage:
-      inputTokens: 20644
-      outputTokens: 4009
-      seconds: 71.5
-      calls: 12
-      chf: 0.024413
+      inputTokens: 6544
+      outputTokens: 1252
+      seconds: 5.3
+      calls: 3
+      chf: 0.007682
       structuredOutput: json_schema
-    rounds: 2
 rejectedFacts:
 - id: f5
   field: response

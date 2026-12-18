@@ -113,7 +113,7 @@ facts:
   statement: Zur Vermeidung vergessener Guthaben sollen zusätzliche Melde- und Einforderungspflichten eingeführt werden.
   quote: Ebenso sprach sich die Mehrheit der Teilnehmenden für die zusätzlichen Melde- und Einforderungspflichten zur Vermeidung von vergessenen Guthaben aus.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -156,37 +156,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-13'
-    promptVersion: '9'
+    date: '2026-12-17'
+    promptVersion: '14'
     textsHash: 2b2c0a6a6c5a
+    kindHashes:
+      teaser: 23ec6fc1e57c
+      summary: 45d5fb392728
+      summaryEasy: 68d388a87b0e
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Damit sollen Versicherte»: Der Satz schreibt den Zweck (''Damit'') den Versicherten selbst zu, während das Zitat sagt, dass die versicherte Person durch die Wahl einer Einrichtung dies kann – es ist eine Möglichkeit, keine Pflicht oder Zielsetzung für Versicherte.'
+    findings: []
     usage:
-      inputTokens: 28131
-      outputTokens: 6605
-      seconds: 147.7
-      calls: 13
-      chf: 0.036694
+      inputTokens: 8055
+      outputTokens: 1561
+      seconds: 12.3
+      calls: 3
+      chf: 0.009516
       structuredOutput: json_schema
-    rounds: 2
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 6
-      detail: '«signalement»: Der deutsche Satz spricht von ''Melden'', was allgemein ist; ''signalement'' impliziet spezifisch eine Anzeige/Signalement-Pflicht, aber dies ist noch keine Tatsachenänderung. Jedoch: ''obligations de signalement'' als Übersetzung für ''Pflichten zum Melden'' ist akzeptabel. Kein Befund.'
+      detail: '«De nouvelles obligations de signalement»: Der deutsche Satz nennt nur "Pflichten zum Melden", die französische Übersetzung sagt "neue" Pflichten, was im Deutschen nicht steht.'
       kind: addition
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 6
-      detail: '«obblighi di notifica»: Der deutsche Satz spricht von ''Pflichten zum Melden'', was Melde- und Einforderungspflichten umfasst; ''obblighi di notifica'' bedeutet nur Benachrichtigungspflichten, nicht Einforderungspflichten.'
-      kind: subject
+      detail: '«Nuovi obblighi di notifica»: Der deutsche Satz nennt nur "Pflichten zum Melden", die Übersetzung fügt "neu" hinzu, was im Deutschen nicht steht.'
+      kind: actor
 rejectedFacts:
 - id: f2
   field: initialSituation

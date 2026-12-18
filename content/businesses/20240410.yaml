@@ -107,7 +107,7 @@ facts:
   statement: Laut Begründung könnte die Redezeit in diesem Bereich durch die Änderung praktisch halbiert werden.
   quote: Immerhin könnte so die Redezeit in diesem Bereich praktisch halbiert werden.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -120,46 +120,39 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 817837e7eaed
     kindHashes:
       teaser: 58f181f9b737
       summary: e9068c0eadd6
       summaryEasy: 39bceac9aff5
     sentences: 30
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«eine lateinische Sprache»: Das Zitat sagt ''eine romanische Sprache'', nicht ''eine lateinische Sprache''.'
+    findings: []
     usage:
-      inputTokens: 15287
-      outputTokens: 3211
-      seconds: 16.0
-      calls: 9
-      chf: 0.018805
+      inputTokens: 8126
+      outputTokens: 1476
+      seconds: 8.0
+      calls: 4
+      chf: 0.009304
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«une langue latine»: Der deutsche Satz sagt «eine lateinische Sprache», die Übersetzung suggeriert mit dem Artikel «une» eine bestimmte lateinische Sprache, was nicht dem Deutschen entspricht; zudem ist «langue latine» im Schweizer Kontext missverständlich, da es sich um die Landessprachen handelt, nicht um Latein'
-      kind: subject
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«augmente»: Der deutsche Satz sagt «steigt», was Futur oder Konditional impliziert («würde steigen»/«steigt» als Folge), die Übersetzung verwendet das Präsens «augmente» als festgestellte Tatsache statt einer erwarteten Wirkung'
-      kind: direction
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 2
-      detail: '«una lingua latina»: Der deutsche Satz sagt ''eine lateinische Sprache'', was im Kontext eine romanische Landessprache (Französisch oder Italienisch) meint, nicht ''eine lateinische Sprache'' im Sinne von Latein.'
+      detail: '«una lingua latina»: Der deutsche Satz sagt «eine lateinische Sprache», was eine romanische Sprache bedeutet. Die Übersetzung sagt «una lingua latina», was die tote Sprache Latein bedeutet.'
       kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«del Parlamento»: Der deutsche Satz sagt «Effizienz des Ratsbetriebs», die Übersetzung sagt «efficienza del Parlamento». «Parlamento» ist weiter als «Ratsbetrieb» und nicht identisch.'
+      kind: actor
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 source:
   snapshot: parl_ws/nr/session_5209/20261211T153056Z
   downloadedAt: '2026-12-11T15:32:33+00:00'

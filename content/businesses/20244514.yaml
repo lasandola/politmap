@@ -135,8 +135,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 4887b4014c8d
     kindHashes:
       teaser: 0cc1b9570efe
@@ -144,58 +144,37 @@ checks:
       summaryEasy: f7bf1225a025
     sentences: 24
     findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Organisationen, die offenlegungspflichtig sind und regelmässig Beiträge von über CHF 50''000 an Kampagnen leisten»: Das Zitat nennt «Juristische Personen und Personengesellschaften», nicht «Organisationen» allgemein. Zudem sagt das Zitat «mehr als CHF 50''000», nicht «über CHF 50''000» (obwohl dies synonym ist). Wesentlicher ist, dass das Zitat die Offenlegungspflicht gemäss Art. 76c Abs. 1 BPR präzisiert, während der Satz «offenlegungspflichtig» ohne diesen gesetzlichen Bezug lässt.'
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: de
       text: summaryEasy
       sentence: 3
-      detail: '«Offenlegungspflichtige Personen»: Das Zitat nennt «Juristische Personen und Personengesellschaften», nicht «Personen» allgemein. Der Satz verschiebt die Kategorie zu «Personen», was auch natürliche Personen einschliessen würde, während das Zitat ausdrücklich auf juristische Personen und Personengesellschaften beschränkt ist.'
+      detail: '«Offenlegungspflichtige Personen»: Das Zitat nennt ''Juristische Personen und Personengesellschaften'', der Satz sagt ''Offenlegungspflichtige Personen''. Das Zitat bezieht sich auf juristische Personen und Personengesellschaften, nicht auf natürliche Personen, aber ''Personen'' im Satz ist ungenau und könnte natürliche Personen einschliessen, die das Zitat nicht meint. Zudem sagt das Zitat ''mehr als CHF 50''000'', der Satz ''über CHF 50''000'' – das ist derselbe Wert. Die Hauptabweichung ist ''Personen'' statt die spezifischeren Rechtsträger.'
     usage:
-      inputTokens: 17364
-      outputTokens: 7869
-      seconds: 447.9
-      calls: 10
-      chf: 0.034025
+      inputTokens: 6639
+      outputTokens: 1518
+      seconds: 7.5
+      calls: 3
+      chf: 0.008537
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Les personnes soumises à l''obligation de déclarer»: Der deutsche Satz spricht von ''Offenlegungspflichtige Personen'', meint aber Organisationen (wie im Kontext der Motion). Die Übersetzung mit ''personnes'' ist irreführend, da im Deutschen ''Personen'' im Kontext von Organisationen steht, aber die französische Übersetzung suggeriert natürliche Personen statt juristischer Personen/Organisationen.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
       text: summary
       sentence: 2
-      detail: '«ne devraient plus pouvoir être»: Der deutsche Satz sagt ''sollen nicht steuerbefreit sein können'' (Verbot), die Übersetzung sagt ''ne devraient plus pouvoir être'' (sollten nicht mehr können), was eine Abschwächung mit ''devraient'' statt ''doit'' hinzufügt'
-      kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«Les personnes soumises à l''obligation de déclarer»: Der deutsche Satz sagt ''Offenlegungspflichtige Personen'', was juristische Personen meint; ''personnes'' im Französischen kann auch natürliche Personen meinen, aber im Kontext ist dies akzeptabel. Jedoch: Der deutsche Satz sagt ''Personen'' als Übersetzung für ''Organisationen'', die Übersetzung sagt ''Les personnes''. Warte - der deutsche Satz lautet ''Offenlegungspflichtige Personen'', was korrekt ist. Aber im Vergleich zu fr.summary.2 wo ''Organisationen'' steht, hier ''Personen''. Der deutsche Satz hat ''Personen'', also ok. Aber: ''ne doivent pas être exonérées'' vs ''sollen nicht steuerbefreit sein'' - ''doivent'' ist stärker als ''sollen''. Nein, ''sollen'' = ''doivent'' im amtlichen Kontext. Aber: Der deutsche Satz sagt ''wenn sie regelmässig über CHF 50''000 an Kampagnen zahlen'', die Übersetzung ''si elles versent régulièrement plus de 50 000 francs pour des campagnes''. ''plus de'' = ''über'', ok. Aber: ''ne doivent pas être exonérées'' - das ist ein Verbot (''dürfen nicht''), während ''sollen nicht steuerbefreit sein'' eine Soll-Vorschrift ist. ''Doivent pas être'' = ''müssen nicht sein'' oder ''dürfen nicht sein''? ''Ne doivent pas être exonérées'' bedeutet ''dürfen nicht steuerbefreit sein'', was ''sollen nicht steuerbefreit sein'' entspricht. OK.'
-      kind: actor
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«Chi deve rendere pubblico il finanziamento»: Der deutsche Satz sagt «Offenlegungspflichtige Personen», die Übersetzung sagt «Chi deve rendere pubblico il finanziamento» (wer die Finanzierung offenlegen muss). Das ist eine andere Formulierung ohne Veränderung der Bedeutung, aber «Personen» fehlt. Allerdings: Die Übersetzung sagt implizit «Chi» = wer, was allgemeiner ist. Nein, das ist inhaltlich gleich. Warte: Der deutsche Satz sagt «Offenlegungspflichtige Personen», die Übersetzung «Chi deve rendere pubblico il finanziamento» = «wer die Finanzierung offenlegen muss». Das ist inhaltlich gleich. Aber: «Personen» vs. allgemeines «Chi» – keine Tatsachenänderung. Doch: Der deutsche Satz sagt «Personen», die Übersetzung lässt «Personen» weg und verwendet «Chi». Das ist keine Tatsachenänderung. Aber prüfe nochmals: «Offenlegungspflichtige Personen» = Personen, die offenlegen müssen. «Chi deve rendere pubblico il finanziamento» = wer die Finanzierung offenlegen muss. Das ist gleichbedeutend. Verdict: ok.'
+      detail: '«organizzazioni soggette all''obbligo di rendere pubblico il finanziamento»: Der deutsche Satz sagt «Organisationen, die offenlegungspflichtig sind», nicht «Organisationen, die verpflichtet sind, ihre Finanzierung öffentlich zu machen». Die italienische Formulierung suggeriert eine allgemeinere Offenlegungspflicht der Finanzierung, während der deutsche Satz die spezifische Offenlegungspflicht nach Parteiengesetz meint.'
       kind: actor
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«Chi deve rendere pubblico il finanziamento»: Der deutsche Satz sagt «Offenlegungspflichtige Personen», die Übersetzung sagt «Chi deve rendere pubblico il finanziamento» (wer die Finanzierung offenlegen muss). Das ist zunächst gleichbedeutend. Aber: Der deutsche Satz spricht von «Personen», die Übersetzung von «Chi» (wer). Allerdings ist das keine Tatsachenänderung. Nein, warte – ich muss genauer prüfen: Der deutsche Satz lautet «Offenlegungspflichtige Personen sollen nicht steuerbefreit sein, wenn sie regelmässig über CHF 50''000 an Kampagnen zahlen.» Die Übersetzung: «Chi deve rendere pubblico il finanziamento non deve essere esentato dall''imposta se paga regolarmente più di 50 000 franchi per le campagne.» Hier fehlt «Personen» – aber «Chi» impliziert Personen. Keine Tatsachenänderung. Doch: «non deve essere esentato» ist Indikativ, nicht Konditional. Der deutsche Satz hat «sollen nicht steuerbefreit sein können» = Konditional. «non deve essere esentato» = Indikativ, aber gemäss Anweisung: «doit» oder «devrait» für «soll» ist kein Befund. Hier ist «dovrebbe» nicht verwendet, sondern «deve». Aber die Anweisung sagt: «anderer Satzbau, Stil, Zeitform oder Modus («doit» oder «devrait» für «soll») sind kein Befund». «deve» ist nicht explizit erwähnt, aber es ist ähnlich wie «doit». Dennoch: «deve» ist stärker als «doit». Aber gemäss Anweisung sind Modusänderungen kein Befund. Ich ändere zu ok. Nein, warte – ich hatte zuerst contradiction. Lass mich nochmals prüfen: Die Anweisung sagt «doit» oder «devrait» für «soll» sind kein Befund. «deve» entspricht «doit». Also kein Befund. Aber: «Chi deve rendere pubblico il finanziamento» – ist das «Offenlegungspflichtige Personen»? Ja, das ist die Übersetzung desselben Konzepts. Verdict: ok. Aber Moment – in it.summary.2 war die Übersetzung korrekt mit «dovrebbero», hier ist es «deve». Die Anweisung sagt explizit, dass Modusänderungen kein Befund sind. Also ok. Doch ich muss nochmals lesen: «Chi deve rendere pubblico il finanziamento non deve essere esentato» – das ist doppeltes «deve». Der deutsche Satz hat «sollen nicht steuerbefreit sein können». Das ist ein deutlicher Unterschied im Modus, aber gemäss Anweisung kein Befund. Verdict: ok.'
+      detail: '«Chi deve rendere pubblico il finanziamento»: Der deutsche Satz sagt «Offenlegungspflichtige Personen», die Übersetzung sagt «Wer verpflichtet ist, die Finanzierung öffentlich zu machen». Das ist eine ungenauere, allgemeinere Formulierung statt des spezifischen Rechtsbegriffs.'
       kind: actor
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«Chi deve rendere pubblico il finanziamento»: Der deutsche Satz sagt «Offenlegungspflichtige Personen», die Übersetzung verwendet «Chi» (wer) ohne «persone». Allerdings ist das keine Tatsachenänderung. NEIN – ich muss nochmals genau lesen: Der deutsche Satz lautet «Offenlegungspflichtige Personen sollen nicht steuerbefreit sein, wenn sie regelmässig über CHF 50''000 an Kampagnen zahlen.» Die italienische Übersetzung: «Chi deve rendere pubblico il finanziamento non deve essere esentato dall''imposta se paga regolarmente più di 50 000 franchi per le campagne.» Der kritische Unterschied: Der deutsche Satz sagt «Personen» (juristische Personen im Kontext), die Übersetzung sagt «Chi» (wer). Aber im Kontext des Geschäfts geht es um «Organisationen» und «persone giuridiche» (juristische Personen). «Chi» ist ungenau, aber nicht falsch. Doch: Der deutsche Satz sagt «zahlen», die Übersetzung «paga» (Singular). Der deutsche Satz verwendet «Personen» (Plural), also «zahlen». Die Übersetzung mit «Chi» (Singular) und «paga» (Singular) ändert die grammatische Zahl, aber nicht unbedingt die Tatsache. Hmm. Ich bleibe bei: Keine Tatsachenänderung. Verdict: ok. Aber warte – es gibt einen wichtigen Unterschied: Der deutsche Satz sagt «Offenlegungspflichtige Personen», die Übersetzung «Chi deve rendere pubblico il finanziamento». Das ist keine amtliche Bezeichnung, sondern eine Umschreibung. Das ist erlaubt. Ich entscheide: ok. NEIN, ich sehe jetzt den Fehler: In it.summary.2 war die korrekte Übersetzung «Le organizzazioni soggette all''obbligo di rendere pubblico il finanziamento» = Organisationen, die der Offenlegungspflicht unterliegen. In it.summaryEasy.3 ist es «Chi deve rendere pubblico il finanziamento» = Wer die Finanzierung offenlegen muss. Der deutsche Satz sagt aber «Offenlegungspflichtige Personen». Das ist ein Unterschied: «Personen» vs. allgemeines «Wer». Aber keine Tatsachenänderung. Ich bleibe bei ok. Doch: Der deutsche Originalsatz in summaryEasy.3 lautet «Offenlegungspflichtige Personen sollen nicht steuerbefreit sein, wenn sie regelmässig über CHF 50''000 an Kampagnen zahlen.» Die Übersetzung sagt «Chi deve rendere pubblico il finanziamento non deve essere esentato dall''imposta se paga regolarmente più di 50 000 franchi per le campagne.» Der Unterschied «Personen» → «Chi» und «zahlen» → «paga» (Singular statt Plural). Aber das ist keine Tatsachenänderung, sondern Stil/Satzbau. Verdict: ok. Ich habe mich umentschieden. Letzte Prüfung: Gibt es eine Tatsachenänderung? «Offenlegungspflichtige Personen» = Personen, die offenlegen müssen. «Chi deve rendere pubblico il finanziamento» = Wer die Finanzierung offenlegen muss. Das ist identisch inhaltlich. «sollen nicht steuerbefreit sein können» vs. «non deve essere esentato» – Modusunterschied, kein Befund. «wenn sie regelmässig über CHF 50''000 an Kampagnen zahlen» vs. «se paga regolarmente più di 50 000 franchi per le campagne» – «über» vs. «più di» = gleich, «an Kampagnen zahlen» vs. «per le campagne» = gleich. Verdict: ok.'
-      kind: actor
-    followUp:
-      rounds: 1
-      sentences: 1
-    rounds: 2
 rejectedFacts:
 - id: f2
   field: submittedText

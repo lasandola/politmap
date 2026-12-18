@@ -112,7 +112,7 @@ facts:
   statement: Die Begründung führt an, dass die fehlende Standardisierung bei der Übermittlung von Wahldaten durch die Kantone zu Fehlern bei der Errechnung der eidgenössischen Wahlergebnisse führte.
   quote: Dass dies zu Problemen führt, zeigte jüngst die fehlerhafte Errechnung der Ergebnisse der eidgenössischen Wahlen, die u.a. darauf zurückzuführen war, dass die Kantone Daten in 13 verschiedenen Standards übermittelten.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -159,53 +159,35 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 9f9a44cbadfa
     kindHashes:
       teaser: 9bfaf32081e2
       summary: 823173b01e9c
       summaryEasy: be37c1477180
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 4
-      detail: '«muss diesen Regeln zustimmen»: Das Zitat sagt, die Zustimmung bedarf für Standards, die für Kantone und Gemeinden verbindlich sind; der Satz suggeriert, die Organisation müsse allen Regeln zustimmen, nicht nur den verbindlichen.'
+    findings: []
     usage:
-      inputTokens: 18944
-      outputTokens: 8580
-      seconds: 78.2
-      calls: 10
-      chf: 0.037106
-      structuredOutput: none
+      inputTokens: 7134
+      outputTokens: 1359
+      seconds: 6.5
+      calls: 3
+      chf: 0.008357
+      structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 3
-      detail: '«devraient être approuvées»: Der deutsche Satz sagt «müssten zugestimmt werden» (Notwendigkeit), die Übersetzung sagt «devraient être approuvées» (Sollenswürdigkeit/Vermutlichkeit)'
-      kind: proposal
+      detail: '«Les normes contraignantes pour les cantons et les communes»: Der deutsche Satz sagt, verbindliche Standards müssten zugestimmt werden, nicht dass nur für Kantone und Gemeinden verbindliche Standards zugestimmt werden müssten. Die Übersetzung schränkt ein auf Standards, die nur für Kantone und Gemeinden verbindlich sind.'
+      kind: subject
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 3
-      detail: '«approvati dall''organizzazione «Amministrazione Digitale Svizzera»»: Die Standards müssen von der Organisation zugestimmt werden, nicht von ihr genehmigt/approvati werden'
-      kind: actor
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 1
-      detail: '«statali»: Der deutsche Satz sagt nicht «staatlich/vom Staat», sondern nur «bessere elektronische Dienste»'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«devono valere»: Der deutsche Satz sagt «sollen gelten», nicht «müssen gelten/devono valere»'
-      kind: addition
-    rounds: 2
+      detail: '«dovrebbero essere approvati»: Der deutsche Satz sagt «müssten zugestimmt werden», die Übersetzung sagt «dovrebbero essere approvati» (sollten genehmigt werden). «Müssen» ist stärker als «dovrebbero/sollten».'
+      kind: proposal
 source:
   snapshot: parl_ws/nr/session_5213/20261211T154013Z
   downloadedAt: '2026-12-11T15:40:56+00:00'

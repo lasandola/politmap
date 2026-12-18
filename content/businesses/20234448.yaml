@@ -103,7 +103,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -116,47 +116,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: efa63454273e
     kindHashes:
       teaser: 75e74c322846
       summary: 90f82806b57d
       summaryEasy: 6dd089b91bec
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«der Bundesrat beantragt»: Die Zitate nennen nur «Ablehnung» als Antwortvorschlag, aber nicht, dass der Bundesrat selbst den Antrag stellt. Der Antragsteller der Motion ist nicht der Bundesrat.'
+    findings: []
     usage:
-      inputTokens: 15229
-      outputTokens: 3626
-      seconds: 65.0
-      calls: 9
-      chf: 0.020015
+      inputTokens: 6668
+      outputTokens: 1116
+      seconds: 5.5
+      calls: 3
+      chf: 0.007349
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: fr
-      text: summary
-      sentence: 2
-      detail: '«knapp 19 000»: Der deutsche Satz sagt ''knapp 19''000'', die Übersetzung gibt ''19 000'' ohne ''knapp'' wieder, was einen anderen Betrag darstellt.'
-      kind: number
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz hat keinen Hinweis auf die Begründung; die Übersetzung fügt «laut Begründung» hinzu.'
+      kind: addition
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 2
-      detail: '«è passato da»: Der deutsche Satz sagt ''stieg'' (Zunahme), die Übersetzung ''è passato da'' impliziert einen Wechsel/Übergang, nicht unbedingt eine Zunahme – doch tatsächlich ist ''passare da... a...'' im Italienischen für Zahlen ebenfalls steigend. Bei genauerer Prüfung: ''è passato da poco meno di 19''000... a 52''000'' drückt dieselbe Zunahme aus. Kein Befund.'
-      kind: direction
+      detail: '«poco meno di 19''000»: Der deutsche Satz sagt «knapp 19''000», was «fast 19''000» bedeutet. «Poco meno di» bedeutet «etwas weniger als», also leicht unter 19''000. Das ist eine andere Zahl.'
+      kind: number
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«nel 2022 c''erano»: Der deutsche Satz sagt ''im Jahr 2022 gab es 52''000 illegale Aufenthalte'' als Vergleichswert zur Entwicklung; die Übersetzung lässt den Bezug zur Entwicklung von 2021 weg und stellt die 52''000 als isolierte Jahreszahl dar. Allerdings ist dies keine Tatsachenänderung, sondern eine redaktionelle Kürzung. Kein Befund nach den strengen Kriterien.'
-      kind: omission
-    rounds: 2
+      detail: '«nel 2022 c''erano»: Der deutsche Satz sagt nur, dass es 52''000 illegale Aufenthalte gab, ohne dass diese alle im Jahr 2022 stattfanden. Die Übersetzung behauptet, sie hätten alle im Jahr 2022 stattgefunden («c''erano»). Zudem fehlt der Hinweis «Laut Begründung».'
+      kind: addition
 rejectedFacts:
 - id: f5
   field: response

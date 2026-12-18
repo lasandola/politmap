@@ -143,8 +143,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '13'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: efd26a58a9e4
     kindHashes:
       teaser: 4bbb115b9efe
@@ -152,32 +152,25 @@ checks:
       summaryEasy: d23d2a2c5fc1
     sentences: 15
     findings:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: de
       text: summaryEasy
       sentence: 3
-      detail: '«das Gleichgewicht im Bundesstaat prüfen»: Das Zitat sagt, der Bericht soll den Fokus insbesondere auf das bundesstaatliche Gleichgewicht legen; der Satz behauptet, der Bericht soll ''das Gleichgewicht im Bundesstaat prüfen''. Das Zitat spricht vom ''bundesstaatlichen Gleichgewicht'' als Fokus des Berichts, nicht als Prüfgegenstand. Der Satz verdreht dies zu ''prüfen'' statt ''Fokus legen'', und verwendet ''Gleichgewicht im Bundesstaat'' statt ''bundesstaatliches Gleichgewicht''.'
+      detail: '«Bericht soll das Gleichgewicht im Bundesstaat prüfen»: Das Zitat fordert den Fokus auf das bundesstaatliche Gleichgewicht, nicht das Gleichgewicht im Bundesstaat zu prüfen. Der Bericht soll den Fokus legen, nicht das Gleichgewicht prüfen.'
     usage:
-      inputTokens: 15879
-      outputTokens: 2709
-      seconds: 24.4
-      calls: 9
-      chf: 0.017654
+      inputTokens: 5757
+      outputTokens: 741
+      seconds: 3.8
+      calls: 3
+      chf: 0.005677
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 2
-      detail: '«possibilità»: Der deutsche Satz sagt nicht, dass die Möglichkeit geprüft werden soll, sondern dass die Aufwertung selbst geprüft werden soll.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
+      lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«deve»: Der deutsche Satz sagt ''soll prüfen'', nicht ''muss prüfen''.'
-      kind: addition
-    rounds: 2
+      detail: '«l''équilibre confédéral»: Der deutsche Satz spricht vom «Gleichgewicht im Bundesstaat», die Übersetzung sagt «l''équilibre confédéral» (Gleichgewicht der Eidgenossenschaft/Bund). Das ist ein anderer Bezug.'
+      kind: subject
 source:
   snapshot: parl_ws/nr/session_5204/20261211T151953Z
   downloadedAt: '2026-12-11T15:21:57+00:00'

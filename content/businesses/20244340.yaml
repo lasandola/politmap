@@ -123,8 +123,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: a2ad2db8417b
     kindHashes:
       teaser: a80d2147270c
@@ -132,32 +132,35 @@ checks:
       summaryEasy: 2df15a7354cb
     sentences: 24
     findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Das Eidgenössische Finanzdepartement beantragt»: Der Satz schreibt das Eidgenössische Finanzdepartement als Antragsteller der Ablehnung zu. Der Antrag des Bundesrats stammt jedoch vom Bundesrat, nicht vom Departement als solchem.'
     - check: ai_new_fact
       lang: de
       text: summaryEasy
       sentence: 3
-      detail: '«entlastet dies die Personen, die die Prämien bezahlen»: Das Zitat sagt, der Steuerabzug sei ''ein geeignetes Mittel'' dafür, aber nicht dass er die Prämienzahler entlastet. Die Entlastung wird nicht explizit behauptet.'
+      detail: '«entlastet dies die Personen, die die Prämien bezahlen»: Der Satz schreibt der Begründung zu, dass der Abzug die Prämienzahler entlastet. Das Zitat sagt, der vollumfängliche Steuerabzug sei ein geeignetes Mittel, aber nicht explizit, dass er die Prämienzahler entlastet.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Das Finanzdepartement beantragt»: Der Satz schreibt dem Finanzdepartement die Ablehnung zu. Der Antrag des Bundesrats stammt jedoch vom Bundesrat, nicht vom Departement.'
     usage:
-      inputTokens: 16175
-      outputTokens: 11952
-      seconds: 98.4
-      calls: 10
-      chf: 0.045561
-      structuredOutput: none
+      inputTokens: 6337
+      outputTokens: 1307
+      seconds: 8.2
+      calls: 3
+      chf: 0.007723
+      structuredOutput: json_schema
     notes:
     - check: ai_new_fact
-      lang: fr
-      text: teaser
-      sentence: 1
-      detail: '«privée»: Der deutsche Satz sagt nur ''obligatorische'', nicht ''private'' Krankenversicherung; die Übersetzung fügt ''privée'' hinzu, was im Deutschen fehlt.'
-      kind: addition
-    - check: ai_new_fact
       lang: it
-      text: summary
-      sentence: 2
-      detail: '«e creerebbe un incentivo»: Der deutsche Satz sagt «schaffe einen Anreiz» (Indikativ), nicht «creerebbe» (Konditional). Die Übersetzung fügt eine Irrealis-/Möglichkeitsnuance hinzu, die im Deutschen nicht steht.'
-      kind: addition
-    rounds: 2
+      text: summaryEasy
+      sentence: 3
+      detail: '«aiuta»: Der deutsche Satz sagt ''entlastet'' (sgrava), nicht ''hilft'' (aiuta). ''Aiutare'' ist schwächer und allgemeiner als ''entlasten''.'
+      kind: wording
 rejectedFacts:
 - id: f5
   field: response

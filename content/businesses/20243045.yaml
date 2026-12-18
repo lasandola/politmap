@@ -110,7 +110,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -134,35 +134,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 9a3c6236022e
     kindHashes:
       teaser: 1d814c1b106e
       summary: 101ef9a3bb1d
       summaryEasy: 13b6067905a1
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«chemische Dünger»: Die Zitate sagen ''offenbar chemische Dünger'', nicht dass Landwirte chemische Dünger verwenden. Der Satz behauptet dies als Tatsache.'
+    findings: []
     usage:
-      inputTokens: 14753
-      outputTokens: 2766
-      seconds: 23.1
-      calls: 9
-      chf: 0.01715
+      inputTokens: 6423
+      outputTokens: 1034
+      seconds: 4.6
+      calls: 3
+      chf: 0.006956
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «laut Begründung», nicht «laut Motivazione» – die Begründung eines Vorstosses heisst im Italienischen amtlich «motivazione», aber hier geht es um die Angabe zur Herkunft der Information. Die Übersetzung verwendet die amtliche Bezeichnung «motivazione» statt «Begründung», was gemäss Anweisung kein Befund ist.'
-      kind: actor
-    rounds: 2
+      detail: '«queste attrezzature»: Der deutsche Satz sagt, die Geräte für diese Technik seien teuer. Die Übersetzung behauptet, diese Geräte seien teuer, lässt aber den Bezug ''für diese Technik'' weg, was den Gegenstand verallgemeinert.'
+      kind: subject
 source:
   snapshot: parl_ws/nr/session_5212/20261211T153732Z
   downloadedAt: '2026-12-11T15:39:10+00:00'

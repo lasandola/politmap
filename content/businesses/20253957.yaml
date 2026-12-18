@@ -111,7 +111,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -129,46 +129,41 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 50ebf930da34
     kindHashes:
       teaser: af9e654350b3
       summary: 898cb84ff7d8
       summaryEasy: bd508050640d
     sentences: 27
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Firmen und Haushalte»: Das Zitat sagt «unsere Firmen und Haushalte», nicht «Firmen und Haushalte».'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 2
-      detail: '«Wirtschaft»: Das Zitat nennt «Volkswirtschaft, den Finanzplatz, die betroffenen Banken, unsere Firmen und Haushalte sowie auf die Wettbewerbsfähigkeit», nicht «Wirtschaft» als Oberbegriff.'
+    findings: []
     usage:
-      inputTokens: 20223
-      outputTokens: 5069
-      seconds: 39.5
-      calls: 12
-      chf: 0.027341
+      inputTokens: 6753
+      outputTokens: 1447
+      seconds: 8.3
+      calls: 3
+      chf: 0.008393
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«l''économie et la stabilité financière»: Der deutsche Satz nennt ''die Wirtschaft und die Finanzstabilität'' als zwei getrennte Prüfgegenstände, aber die Übersetzung lässt ''Volkswirtschaft'', ''Finanzplatz'', ''betroffenen Banken'', ''Firmen'', ''Haushalte'' und ''Wettbewerbsfähigkeit'' weg und reduziert auf nur zwei Aspekte.'
+      detail: '«l''économie et la stabilité financière»: Der deutsche Satz nennt ''die Wirtschaft und die Finanzstabilität'' als zwei getrennte Punkte unter vielen. Die Übersetzung reduziert auf nur zwei Aspekte und lässt Volkswirtschaft, Finanzplatz, Banken, Firmen, Haushalte und Wettbewerbsfähigkeit weg.'
       kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«ne doivent pas être adoptées»: Der deutsche Satz verwendet ''sollen nicht'' (sollen mit Verneinung), die Übersetzung verwendet ''ne doivent pas'' (dürfen nicht). Das ist ein anderer Modus: ''sollen nicht'' drückt einen Sollensauftrag aus, ''dürfen nicht'' ein Verbot.'
+      kind: negation
     - check: ai_new_fact
       lang: it
-      text: summary
+      text: summaryEasy
       sentence: 2
-      detail: '«sulle imprese e sulle economie domestiche»: Der deutsche Satz sagt ''Firmen und Haushalte'', nicht ''Unternehmen und Haushaltswirtschaften'' – ''economie domestiche'' ist eine Addition, die eine falsche Nuance erzeugt (Haushaltswirtschaften statt Haushalte), aber die eigentliche Addition ist die Interpretation als separate Kategorie; jedoch prüft ''imprese'' vs ''Firmen'' und ''economie domestiche'' vs ''Haushalte'' zeigt: ''economie domestiche'' suggeriert ''Haushaltswirtschaften'' was nicht im Deutschen steht. Aber eigentlich: ''sulle imprese e sulle economie domestiche'' entspricht ''auf Firmen und Haushalte'' – ''imprese'' = Firmen, ''economie domestiche'' = Haushalte. Keine Addition. Warte: Der deutsche Satz hat ''Firmen und Haushalte'', der italienische ''imprese e economie domestiche''. ''Economie domestiche'' ist eine ungewöhnliche Übersetzung für ''Haushalte'', aber keine Tatsachenänderung. Aber es gibt ''sulla competitività'' – ''die Wettbewerbsfähigkeit'' – passt. Nein, Moment: Der deutsche Satz hat ''die betroffenen Banken, Firmen und Haushalte'', der italienische hat ''le banche interessate, sulle imprese e sulle economie domestiche''. Aber ''sulle imprese'' vs ''Firmen'' – ''imprese'' ist breiter als ''Firmen''. Aber keine Tatsachenänderung. Ich muss prüfen: Gibt es eine Addition? ''Economie domestiche'' ist eine seltsame Übersetzung, aber ''Haushalte'' = ''famiglie'' oder ''nuclei familiari'', nicht ''economie domestiche''. Aber das ist wording, keine Tatsache. Tatsächlich: Der italienische Satz hat ''sulle imprese e sulle economie domestiche'' – das entspricht ''Firmen und Haushalte''. Keine Addition. Aber Moment – der deutsche Satz hat ''die betroffenen Banken'', der italienische ''le banche interessate'' – passt. Alles ok? Nein, warte: ''economie domestiche'' ist falsch für ''Haushalte'', aber keine Tatsachenänderung, nur wording. Aber eigentlich: Im Deutschen steht ''Haushalte'', was Privathaushalte meint. ''Economie domestiche'' würde ''domestic economies'' bedeuten, also nationale Volkswirtschaften – das wäre eine Tatsachenänderung! ''Economie domestiche'' = inländische Volkswirtschaften, nicht Privathaushalte. Das ist eine Tatsachenänderung – es geht nicht mehr um Privathaushalte, sondern um nationale Wirtschaften. Aber es gibt bereits ''l''economia nazionale'' = ''die Volkswirtschaft''. ''Economie domestiche'' wäre dann redundant oder falsch. Tatsächlich: ''Haushalte'' = ''famiglie'' oder ''nuclei familiari''. ''Economie domestiche'' ist eine Fehlübersetzung, die ''domestic economies'' (nationale Wirtschaften) meint, was bereits durch ''economia nazionale'' abgedeckt ist. Das ist eine Tatsachenänderung: Statt Privathaushalte werden nationale Wirtschaften genannt, die bereits genannt sind. verdict: contradiction, kind: subject, words: ''economie domestiche'', reason: ''Haushalte'' meint Privathaushalte, nicht nationale Wirtschaften'
-      kind: addition
-    rounds: 2
+      detail: '«l''economia e la stabilità finanziaria»: Der deutsche Satz nennt auch den Finanzplatz, betroffene Banken, Firmen, Haushalte und Wettbewerbsfähigkeit.'
+      kind: omission
 source:
   snapshot: parl_ws/sr/session_5210/20261211T152047Z
   downloadedAt: '2026-12-11T15:23:02+00:00'

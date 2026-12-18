@@ -105,7 +105,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -123,35 +123,22 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 63e544639dad
     kindHashes:
       teaser: c1b545476dbc
       summary: c1e3d5691894
       summaryEasy: 29354d6f9384
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«sollen»: Der Satz behauptet mit «sollen», der Bundesrat wolle die Einschränkung. Das Zitat sagt, die Administrative Leitlinie «ist darauf ausgerichtet», nicht dass der Bundesrat dies will oder soll.'
+    findings: []
     usage:
-      inputTokens: 15831
-      outputTokens: 3477
-      seconds: 23.4
-      calls: 9
-      chf: 0.01993
+      inputTokens: 6810
+      outputTokens: 864
+      seconds: 4.5
+      calls: 3
+      chf: 0.006678
       structuredOutput: json_schema
-    notes:
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«noti anche come Integrity Rule»: Der deutsche Satz sagt ''auch bekannt als Integrity Rule'', was eine Bekanntheit impliziert, aber ''noti anche come'' suggeriert stärker, dass dies der allgemein anerkannte Name ist. Dennoch: Der deutsche Satz enthält keine Aussage dazu, dass die Leitlinie ''dazu dient'' (servono a), sondern sagt ''dient dazu'' (dient... dazu). Warte, das ist ähnlich. Aber ''servono a limitare'' vs ''dient dazu... einzuschränken'' – das ist ok. Die ''noti anche come'' vs ''auch bekannt als'' ist auch ähnlich. Nein, warte – ich prüfe nochmals: Der deutsche Satz sagt ''dient dazu'', der italienische ''servono a'' – beides Zweck. Aber ''servono'' ist Plural, bezogen auf ''orientamenti amministrativi'', während ''dient'' Singular ist, bezogen auf ''Administrative Leitlinie''. Das ist ein grammatischer Unterschied, aber keine Tatsachenänderung. Das eigentliche Problem: ''noti anche come'' entspricht ''auch bekannt als'' – das ist ok. Aber warte – der deutsche Satz sagt ''die Administrative Leitlinie'' (Singular), der italienische ''gli orientamenti amministrativi'' (Plural). Das ist eine Übersetzungsentscheidung, keine Tatsachenänderung. Hmm, aber ich muss prüfen, ob ''noti anche come Integrity Rule'' eine Tatsache hinzufügt. ''Auch bekannt als'' = ''noti anche come''. Keine neue Tatsache. Aber Moment – der deutsche Satz hat ''Administrative Leitlinie'', der italienische ''orientamenti amministrativi''. Das ist eine andere Übersetzung, aber keine Tatsachenänderung. Ich bleibe bei ok.'
-      kind: addition
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5211/20261211T152303Z
   downloadedAt: '2026-12-11T15:24:08+00:00'

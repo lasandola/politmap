@@ -107,7 +107,7 @@ facts:
   statement: Der Bundesrat weist darauf hin, dass im europäischen AI Act eine ähnliche Meldepflicht vorgesehen ist, die nicht auf Verwaltung und bundesnahe Betriebe limitiert wäre.
   quote: Eine ähnliche Meldepflicht ist im europäischen AI Act vorgesehen, der bis Ende 2023 oder Anfang 2024 noch in der EU verhandelt wird. Eine solche Meldepflicht wäre aber nicht auf Verwaltung und bundesnahe Betriebe limitiert.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -140,53 +140,39 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '13'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 95495e30a2bc
     kindHashes:
       teaser: f8a66f0b5863
       summary: 40049c99d3cd
       summaryEasy: 59a12bf2b336
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«insbesondere für künstliche Intelligenz gelte»: Die Begründung zitiert, dass der Bundesrat im Bericht festhält, dass Transparenz über Algorithmen geschaffen werden muss. Der Satz behauptet zusätzlich ''was insbesondere für künstliche Intelligenz gelte'', was weder im Zitat noch in den amtlichen Angaben steht.'
+    findings: []
     usage:
-      inputTokens: 20225
-      outputTokens: 5151
-      seconds: 54.5
-      calls: 10
-      chf: 0.027588
+      inputTokens: 8510
+      outputTokens: 1620
+      seconds: 10.1
+      calls: 4
+      chf: 0.009966
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«souhaite déjà créer»: Der deutsche Satz sagt ''will ... schaffen'', nicht ''souhaite déjà créer'' (möchte bereits schaffen). Das ''déjà''/''bereits'' ist im Deutschen nur im nachfolgenden Relativsatz ''was ... gelte'' impliziert, nicht beim Verb ''will schaffen''.'
-      kind: addition
     - check: ai_contradiction
       lang: fr
-      text: summaryEasy
-      sentence: 2
-      detail: '«doivent»: Der deutsche Satz sagt ''sollen'' (Aufforderung/Postulat), die Übersetzung sagt ''doivent'' (müssen, bestehende Pflicht).'
-      kind: proposal
+      text: summary
+      sentence: 3
+      detail: '«obligation d''informer»: Der deutsche Satz spricht von einer ''Meldepflicht'', die Übersetzung von einer ''Informationspflicht''. Das sind unterschiedliche Pflichtenarten.'
+      kind: subject
     - check: ai_new_fact
       lang: it
       text: summary
-      sentence: 3
-      detail: '«e alle imprese parastatali»: Der deutsche Satz sagt ''nicht nur auf Verwaltung und bundesnahe Betriebe limitiert'', die Übersetzung fügt mit ''e alle imprese parastatali'' eine zusätzliche explizite Nennung hinzu, die im Deutschen nicht steht.'
+      sentence: 2
+      detail: '«intende già garantire»: Der deutsche Satz sagt ''will ... schaffen'' (Ziel/Absicht), die Übersetzung behauptet ''intende già garantire'' (beabsichtigt bereits zu gewährleisten), was eine stärkere Vermutung über den aktuellen Stand der Umsetzung suggeriert.'
       kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 1
-      detail: '«un esame»: Der deutsche Satz sagt ''eine Prüfung'', die Übersetzung fügt den unbestimmten Artikel ''un'' hinzu, was ''eine Prüfung'' vs. ''eine Prüfung'' entspricht – jedoch ist ''un esame'' im Italienischen gegenüber ''eine Prüfung'' im Deutschen inhaltlich gleich. Kein Befund.'
-      kind: addition
-    rounds: 2
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 rejectedFacts:
 - id: f4
   field: response

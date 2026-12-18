@@ -118,8 +118,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '11'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 993e97ebe029
     kindHashes:
       teaser: 4172652880c7
@@ -129,17 +129,45 @@ checks:
     findings:
     - check: ai_contradiction
       lang: de
+      text: teaser
+      sentence: 1
+      detail: '«VVG»: Das Zitat fordert ein Verbot von Vermittlungen gegen Entgelt im KVG und WG (nicht VVG). Der Satz behauptet VVG statt WG.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«VVG»: Das Zitat fordert ein Verbot im KVG und WG, nicht VVG. Der Satz behauptet fälschlich VVG.'
+    usage:
+      inputTokens: 6404
+      outputTokens: 1498
+      seconds: 11.7
+      calls: 3
+      chf: 0.008336
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«loi fédérale sur la réglementation de l''activité des intermédiaires d''assurance»: Der deutsche Satz nennt kein ''Bundesgesetz über die Regulierung der Versicherungsvermittlertätigkeit'', sondern nur ''eine Anpassung'' ohne Spezifizierung des Gesetzes.'
+      kind: addition
+    dismissed:
+    - check: ai_contradiction
+      lang: it
       text: summary
       sentence: 2
-      detail: '«bis zu 12 Monatsprämien»: Die Zitate sagen ''bis zu 12 (!) Monatsprämien'', nicht ''bis zu 12 Monatsprämien'' – das Ausrufezeichen fehlt, was die besondere Betonung der hohen Zahl ausdrückt.'
-    usage:
-      inputTokens: 14563
-      outputTokens: 2659
-      seconds: 13.8
-      calls: 9
-      chf: 0.016715
-      structuredOutput: json_schema
-    rounds: 2
+      detail: '«alla fine devono essere pagati dagli assicurati»: Der deutsche Satz sagt, die Prämien ''müssen'' von den Versicherten bezahlt werden. Die Übersetzung mit ''devono essere pagati'' ist passivisch und lässt den Zwang (''müssen'') unklar, aber stärker: Sie suggeriert, die Versicherten ''müssen'' sie zahlen, was im Deutschen steht. Tatsächlich ist die Übersetzung ''alla fine devono essere pagati dagli assicurati'' äquivalent. Warte – nein, ''welche schlussendlich durch die Versicherten bezahlt werden müssen'' = ''che alla fine devono essere pagati dagli assicurati''. Das ist korrekt. Kein Befund.'
+      kind: negation
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«alla fine»: Der deutsche Satz sagt ''am Ende selbst'', was ''selbst'' (die Versicherten selbst) bedeutet. Die Übersetzung ''alla fine'' bedeutet nur ''schlussendlich'' und lässt ''selbst'' weg. Damit behauptet sie nichts Neues. Warte – ''alla fine sono gli assicurati a pagare'' entspricht ''am Ende sind es die Versicherten, die zahlen''. Das ist korrekt. Kein Befund. Tatsächlich: Die Übersetzung ''alla fine'' für ''am Ende'' ist korrekt, und ''sono gli assicurati a pagare'' entspricht ''zahlen... selbst''. Kein Befund.'
+      kind: addition
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 source:
   snapshot: parl_ws/nr/session_5208/20261211T152944Z
   downloadedAt: '2026-12-11T15:30:29+00:00'

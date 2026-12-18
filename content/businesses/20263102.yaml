@@ -191,28 +191,27 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: 813699d6ebee
+    kindHashes:
+      teaser: 82e3d19e516f
+      summary: 7f6127336238
+      summaryEasy: bfce7be1c27f
     sentences: 24
     findings:
     - check: ai_new_fact
       lang: de
       text: summaryEasy
       sentence: 5
-      detail: '«Vereinten Nationen»: Das Zitat spricht von einem fehlenden Beschluss für ein Organisationsverbot nach Art. 74 NDG, nennt aber nicht die Vereinten Nationen. Im Zitat geht es um einen Beschluss gemäss Art. 74 NDG, nicht um einen UN-Beschluss.'
+      detail: '«Ein Beschluss der Vereinten Nationen fehlt»: Das Zitat sagt «kein solcher vorliegt», aber nicht explizit, dass ein UNO-Beschluss fehlt. Der Satz behauptet eine spezifische Ursache («Beschluss der Vereinten Nationen fehlt»), die nicht im Zitat steht und nicht aus den amtlichen Angaben hervorgeht.'
     usage:
-      inputTokens: 18576
-      outputTokens: 3260
-      seconds: 114.3
-      calls: 13
-      chf: 0.020926
+      inputTokens: 6308
+      outputTokens: 1053
+      seconds: 6.0
+      calls: 3
+      chf: 0.006944
       structuredOutput: json_schema
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:44:12+00:00'

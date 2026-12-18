@@ -207,8 +207,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: be087641a3f3
     kindHashes:
       teaser: cc10f63f05fb
@@ -216,62 +216,57 @@ checks:
       summaryEasy: a5f674a35eca
     sentences: 30
     findings:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: de
       text: summary
       sentence: 1
-      detail: '«Kosten im Gesundheitswesen zu senken»: Das Zitat spricht von ''Zielen erreichen'', nicht von Kosten senken; der amtliche Titel nennt ''effiziente und soziale Massnahmen gegen den Kostenanstieg'', nicht Kostensenkung'
+      detail: '«um die Kosten im Gesundheitswesen zu senken»: Das Zitat sagt, die Postulant:innen bitten um einen Aktionsplan, um Ziele zu erreichen, nicht explizit ''Kosten zu senken''. Der Aktionsplan soll Ziele erreichen, was breiter ist als nur Kostensenkung.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Apotheken und Ärzte»: Das Zitat nennt ''Apotheker:innen und selbstdispensierende Ärzt:innen'', nicht allgemein ''Apotheken und Ärzt:innen''. ''Apotheken'' ist ungenau, da Apotheker:innen Personen sind, nicht Institutionen.'
     usage:
-      inputTokens: 15957
-      outputTokens: 6097
-      seconds: 59.4
-      calls: 10
-      chf: 0.027865
+      inputTokens: 6450
+      outputTokens: 1879
+      seconds: 9.1
+      calls: 3
+      chf: 0.009507
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summary
-      sentence: 1
-      detail: '«réduire les coûts»: Der deutsche Satz sagt ''senken'' (niedriger machen), nicht ''réduire'' im Sinne von verringern; hier ist die Bedeutung gleich, aber ''réduire'' ist schwächer als ''senken''. Warte – ''senken'' und ''réduire'' sind Bedeutungsgleich. Nein, der deutsche Satz sagt ''die Kosten... zu senken'', die Übersetzung sagt ''pour réduire les coûts''. Das ist inhaltlich gleich. Aber: Der deutsche Satz hat ''das Postulat'' (bestimmter Artikel), die Übersetzung hat ''Le Postulat'' – auch gleich. OK.'
-      kind: subject
-    - check: ai_contradiction
-      lang: fr
-      text: summary
       sentence: 2
-      detail: '«une obligation de délivrer des génériques moins chers»: Der deutsche Satz sagt ''zur Abgabe günstigerer Generika'', die Übersetzung sagt ''obligation de délivrer des génériques moins chers''. ''Günstiger'' heisst preiswerter/billiger, nicht zwingend ''moins chers'' im Vergleich. Aber ''günstiger'' = ''moins chers'' ist OK. Warte: ''Verpflichtung zur Abgabe'' = ''obligation de délivrer'' – hier ist ''délivrer'' (ausgeben/abgeben) korrekt. Aber im Deutschen steht ''günstigerer Generika'' (Komparativ: günstigere), im Französischen ''génériques moins chers'' – auch Komparativ. Das ist gleich. Aber: ''Verpflichtung zur Abgabe'' wird zu ''obligation de délivrer'' – das ist korrekt. Hmm, aber es gibt einen Unterschied: Im Deutschen ist es ''eine Verpflichtung zur Abgabe günstigerer Generika'', im Französischen ''une obligation de délivrer des génériques moins chers''. Das scheint gleich zu sein. Warte – ich prüfe nochmals: ''günstigerer Generika'' = Genitiv Plural von ''günstigeres Generikum'', also ''günstigere Generika''. ''génériques moins chers'' = ''billigere Generika''. Ja, das passt. Aber: Der deutsche Satz sagt ''günstigerer Generika'', was ''preiswertere Generika'' bedeutet, im Vergleich zu den nicht-generischen Originalen. Die Übersetzung sagt ''génériques moins chers'' – das ist gleichbedeutend. OK, ich ändere meine Einschätzung.'
+      detail: '«des génériques moins chers»: Der deutsche Satz spricht von ''günstigerer Generika'', nicht ''günstigeren Generika'' als eigenständiger Kategorie. Die Übersetzung suggeriert, es gehe um besonders preiswerte Generika, während der Deutsche von günstigeren Alternativen im Allgemeinen spricht.'
       kind: subject
     - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 3
-      detail: '«n''est pas nécessaire»: Der deutsche Satz sagt ''nicht zielführend'' (nicht zweckdienlich/nicht effektiv), die Übersetzung sagt ''n''est pas nécessaire'' (nicht nötig). Das ist ein unterschiedlicher Sachverhalt: Etwas kann zielführend sein, aber nicht nötig, oder nötig sein, aber nicht zielführend.'
-      kind: negation
+      detail: '«pour promouvoir les génériques et les biosimilaires»: Der deutsche Satz sagt ''zur Förderung von Generika und Biosimilars'', die Übersetzung sagt ''pour promouvoir''. Das ist inhaltlich gleich, aber der deutsche Satz sagt ''nicht zielführend'', die Übersetzung sagt ''pas nécessaire''. Das ist eine Nuance, aber ''nicht zielführend'' und ''nicht notwendig'' sind unterschiedlich.'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«cure mediche di base»: Der deutsche Satz sagt «Grundversorgung», nicht «medizinische Grundversorgung» (cure mediche di base). Die Übersetzung fügt «medizinisch» hinzu, was im Deutschen nicht steht.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«dovrebbero dare»: Der deutsche Satz sagt «sollen» (Verpflichtung), die Übersetzung sagt «dovrebbero» (sollten), was eine Empfehlung statt einer Verpflichtung ausdrückt.'
+      kind: direction
+    dismissed:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«Les pharmacies et médecins»: Der deutsche Satz sagt ''Apotheken und Ärzte sollen günstigere Medikamente abgeben'', die Übersetzung sagt ''Les pharmacies et médecins doivent donner des médicaments moins chers''. ''Doivent'' ist stärker als ''sollen'', aber das ist Modus und daher OK. Aber: ''donner'' (geben) ist ungenauer als ''abgeben'' (in pharmazeutischem Sinne ausgeben/dispensieren), aber das ist Wortwahl. Warte – der deutsche Satz sagt ''sollen günstigere Medikamente abgeben'', die Übersetzung sagt ''doivent donner des médicaments moins chers''. ''Médicaments moins chers'' = ''günstigere Medikamente'' – das passt. Aber es gibt einen Unterschied: Im Deutschen steht nicht explizit, dass die Apotheken und Ärzte selbst die Medikamente geben müssen, sondern dass sie ''günstigere Medikamente abgeben sollen''. Die Übersetzung macht daraus ''Les pharmacies et médecins doivent donner'' – das ist inhaltlich gleich. Aber: ''doivent'' statt ''sollen'' – Modus, OK. Hmm, ich sehe keinen Befund. Warte – doch: Der deutsche Satz sagt ''Apotheken und Ärzte sollen günstigere Medikamente abgeben''. Die Übersetzung sagt ''Les pharmacies et médecins doivent donner des médicaments moins chers''. ''Donner'' ist nicht falsch, aber weniger präzise als ''délivrer'' oder ''abgeben''. Aber das ist Wortwahl. Ich bleibe bei OK. Nein, warte: Es gibt einen Fehler! Der deutsche Satz sagt ''günstigere Medikamente'', die Übersetzung sagt ''médicaments moins chers''. Aber im Kontext des Postulats geht es um ''Generika'' (früherer Satz). Hier im summaryEasy.2 steht aber allgemein ''Medikamente'', nicht ''Generika''. Der deutsche Satz des summaryEasy.2 sagt aber auch ''Medikamente'', nicht ''Generika''. Das ist also konsistent mit der Vereinfachung. OK.'
+      detail: '«Les pharmacies et médecins»: Der deutsche Satz nennt nur ''Apotheken und Ärzte'' als Subjekte, die ''sollen'' etwas tun. Die Übersetzung macht daraus ''doivent'', was stärker ist als ''sollen'', aber das ist Modus. Die Übersetzung fügt keine neuen Akteure hinzu, ''Apotheken und Ärzte'' sind korrekt übersetzt. Warte, ich prüfe nochmals: Der deutsche Satz sagt ''Apotheken und Ärzte sollen günstigere Medikamente abgeben''. Die Übersetzung sagt ''Les pharmacies et médecins doivent donner des médicaments moins chers''. ''doivent'' für ''sollen'' ist erlaubt. Kein Befund.'
       kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«inutile»: Der deutsche Satz sagt ''nicht sinnvoll'' (nicht sinnvoll/nicht zweckmässig), die Übersetzung sagt ''inutile'' (nutzlos, zwecklos). ''Nicht sinnvoll'' bedeutet, dass es keinen Sinn ergibt oder nicht zweckmässig ist; ''inutile'' bedeutet, dass es keinen Nutzen bringt oder überflüssig ist. Das ist eine Nuance, aber ''inutile'' ist stärker und bedeutet eher ''nutzlos'' als ''nicht sinnvoll''. Allerdings: ''nicht sinnvoll'' und ''inutile'' können in bestimmten Kontexten nah beieinander liegen. Aber ''inutile'' entspricht eher ''zwecklos'' oder ''nutzlos'', während ''nicht sinnvoll'' eher ''pas sûr de sens'' oder ''non pertinent'' wäre. Das ist eine Bedeutungsverschiebung. Hmm, aber ist das ein Befund? ''Nicht sinnvoll'' = pas logique, pas raisonnable; ''inutile'' = sans utilité. Der Bundesrat sagt, ein neuer Plan sei ''nicht zielführend'' (früherer Satz) bzw. hier ''nicht sinnvoll''. ''Inutile'' ist eine andere Bewertung. Ich entscheide: Das ist ein Befund, aber welcher? ''wording'' oder ''subject''? Es geht um die Bewertung des Plans, also um den Gegenstand/subject der Aussage. Nein, eigentlich ist es die gleiche Bewertung, nur anders formuliert. ''Nicht sinnvoll'' vs ''inutile'' – das ist Nuance. Ich bleibe bei ''wording''... nein, bei ''ok''. Warte, ich prüfe nochmals: Der deutsche Satz in summaryEasy.4 ist ''Der Bundesrat hält einen neuen Plan für nicht sinnvoll.'' Die Übersetzung: ''Le Conseil fédéral juge un nouveau plan inutile.'' ''Nicht sinnvoll'' = ''pas sensé'' oder ''peu judicieux''; ''inutile'' = ''nutzlos''. Das ist tatsächlich ein Unterschied. Aber ist es ein Befund? Ich denke, das ist ''wording'' – nur Wortwahl oder Nuance. Daher OK.'
-      kind: subject
-    - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«cure mediche di base»: Der deutsche Satz sagt ''Grundversorgung'', nicht ''medizinische Grundversorgung'' im Sinne von medizinischen Behandlungen; ''cure mediche'' fügt ''medizinische Behandlungen'' hinzu, was über ''Grundversorgung'' hinausgeht und den Gegenstand verändert'
-      kind: subject
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«Le cure mediche di base»: Der deutsche Satz sagt ''Die Grundversorgung'', nicht ''die medizinische Grundversorgung''; ''cure mediche'' fügt den Aspekt ''medizinische Behandlungen'' hinzu, was den Gegenstand verändert'
-      kind: subject
-    rounds: 2
+      dismissedBy: reason_ok
+      reason: 'Letzter Satz der Begründung ist ein Urteil ok: «Kein Befund»'
 source:
   snapshot: parl_ws/nr/session_5213/20261211T154013Z
   downloadedAt: '2026-12-11T15:41:02+00:00'

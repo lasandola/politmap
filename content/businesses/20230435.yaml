@@ -157,8 +157,8 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-17'
-    promptVersion: '13'
+    date: '2026-12-18'
+    promptVersion: '14'
     textsHash: e5f92b4f2174
     kindHashes:
       teaser: f5af4b6bc487
@@ -166,25 +166,25 @@ checks:
       summaryEasy: 988f5c6e5c90
     sentences: 27
     findings:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: de
       text: summary
       sentence: 3
-      detail: '«des Kantons Basel-Stadt»: Das Zitat nennt das Bundesgericht, nicht den Kanton Basel-Stadt, als Urheber des Urteils; es war ein Urteil des Bundesgerichts gegen den Kanton, nicht ein Rückkehrrecht des Kantons, das für ungültig erklärt wurde.'
+      detail: '«des Kantons Basel-Stadt»: Das Zitat nennt nicht, dass das Rückkehrrecht «des Kantons Basel-Stadt» war. Der Satz behauptet eine zusätzliche Tatsache über den konkreten Kanton, die nicht in den Zitaten oder amtlichen Angaben steht.'
     usage:
-      inputTokens: 20095
-      outputTokens: 4650
-      seconds: 33.3
-      calls: 9
-      chf: 0.026007
+      inputTokens: 7073
+      outputTokens: 1294
+      seconds: 6.5
+      calls: 3
+      chf: 0.008126
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 3
-      detail: '«les relations entre locataires et bailleurs sont régies par le droit fédéral»: Der deutsche Satz sagt, das Verhältnis sei ''bundesrechtlich abschliessend geklärt'', nicht nur ''durch Bundesrecht geregelt''. Die französische Übersetzung schwächt dies zu ''régies par le droit fédéral'' ab und lässt den abschliessenden Charakter weg.'
-      kind: subject
+      detail: '«car les relations entre locataires et bailleurs sont régies par le droit fédéral»: Der deutsche Satz sagt, das Verhältnis sei bundesrechtlich abschliessend geklärt. Die Übersetzung sagt nur, es werde durch Bundesrecht geregelt, was schwächer ist.'
+      kind: wording
 source:
   snapshot: parl_ws/nr/session_5204/20261211T151953Z
   downloadedAt: '2026-12-11T15:22:08+00:00'
