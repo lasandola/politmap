@@ -40,8 +40,8 @@ const Chevron = () => (
 )
 
 // Auswahl als schmales Band (neue Vision): Zeitraum (Session ▾ | Legislatur) | Thema ▾, auf der
-// Liste davor der Rat, fixiert unter dem Kopf, weil sie alle Grafiken darunter bestimmt. Session,
-// Thema und Filter öffnen ein Feld darunter, das beim Scrollen von selbst schliesst (7.12.2026).
+// Liste davor der Rat. Seit 17.12.2026 nicht mehr fixiert, es klebt nur der Kopf. Session, Thema und
+// Filter öffnen ein Feld darunter, das beim Scrollen von selbst schliesst (7.12.2026).
 // Seit 11.12.2026 ohne Rat am Seitentitel (CouncilSwitch) und ohne gewähltes Muster.
 export function ScopePanel({ sessions, council, scope, report, page = 'report', withCouncil = false, filters, filterText = [], brand = false }: Props) {
   const { lang, m } = useI18n()
@@ -85,38 +85,19 @@ export function ScopePanel({ sessions, council, scope, report, page = 'report', 
     touched.current = performance.now()
   }
 
-  // «stuck»: das Band liegt an seiner festen Stelle und die Seite ist gescrollt (nur eine Linie
-  // darunter). --scope-h hält die Höhe des Bands für die Sprungziele fest (ohne offenes Feld).
-  const [stuck, setStuck] = useState(false)
+  // Das Band scrollt mit der Seite (nur der Kopf klebt oben, Entscheid 17.12.2026). --scope-h hält seine
+  // Höhe fest (ohne offenes Feld), damit die offene Karte darunter ins Fenster passt.
   useEffect(() => {
-    const el = ref.current
-    if (!el) return
+    const bar = barRef.current
+    if (!bar) return
     const root = document.documentElement
-    let raf = 0
-    const check = () => {
-      raf = 0
-      const top = parseFloat(getComputedStyle(el).top) || 0
-      setStuck(window.scrollY > 0 && el.getBoundingClientRect().top <= top + 0.5)
-      if (barRef.current) root.style.setProperty('--scope-h', `${barRef.current.offsetHeight + 1}px`)
-    }
-    const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(check)
-    }
-    check()
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
+    const ro = new ResizeObserver(() => root.style.setProperty('--scope-h', `${bar.offsetHeight + 1}px`))
+    ro.observe(bar)
     return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
+      ro.disconnect()
+      root.style.removeProperty('--scope-h')
     }
   }, [])
-  useEffect(
-    () => () => {
-      document.documentElement.style.removeProperty('--scope-h')
-    },
-    [],
-  )
 
   // Session-Seite: Sessionen beider Räte, jede einmal (Nationalrat vor Ständerat, wie im Index)
   const own = isSession
@@ -163,7 +144,7 @@ export function ScopePanel({ sessions, council, scope, report, page = 'report', 
   const topicButton = topicName ? (page === 'votes' ? topicName : m.scope.topicHighlighted(topicName)) : m.scope.allTopicsPill
 
   return (
-    <section className={`scope${brand ? ' on-brand' : ''}${stuck ? ' stuck' : ''}${pop ? ' open' : ''}`} ref={ref} aria-label={withCouncil ? m.scope.labelWithCouncil : isSession ? m.scope.labelPeriod : m.scope.label} onPointerDown={touch} onKeyDown={touch}>
+    <section className={`scope${brand ? ' on-brand' : ''}${pop ? ' open' : ''}`} ref={ref} aria-label={withCouncil ? m.scope.labelWithCouncil : isSession ? m.scope.labelPeriod : m.scope.label} onPointerDown={touch} onKeyDown={touch}>
       <div className="wrap scope-row" ref={barRef}>
         {withCouncil && (
         <div className="segmented" role="group" aria-label={m.scope.council}>

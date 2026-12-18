@@ -27,11 +27,13 @@
   --ki-ganz: #c9dae3; --ki-teil: #4f7e96; --ki-nichts: #ff8c96; --ki-abgelehnt: #ababab; --ki-ohne: #6b6b6b; --ki-offen: #333333;
   --ki-quelle-a: #ff8c96; --ki-quelle-b: #3a1418; --ki-acc-approve: #a9c9dd; --ki-acc-reject: #f2b8be;
 }
-/* Fokus nie verdeckt (WCAG 2.4.11): oben der klebende Geschäftskopf (--ki-bh) und der Kopf der Karte,
-   unten die Entwurfsleiste (--ki-draft-h) und, solange sie steht, die Meldung (--ki-toast-h); alle
-   Höhen misst KiTexte.tsx */
-html { scroll-padding-top: calc(var(--ki-bh, 64px) + 104px); scroll-padding-bottom: calc(var(--ki-draft-h, 72px) + var(--ki-toast-h, 0px) + 8px); }
-@media (max-width: 719px) { html { scroll-padding-top: calc(var(--ki-bh, 56px) + 8px); } }
+/* Fokus nie verdeckt (WCAG 2.4.11): oben die klebende Pille der Navigation (--rn-clear, editor.css),
+   der klebende Geschäftskopf (--ki-bh) und der Kopf der Karte, unten die Entwurfsleiste (--ki-draft-h)
+   und, solange sie steht, die Meldung (--ki-toast-h); die Höhen messen RedNav.tsx und KiTexte.tsx */
+html { --rs-spt: calc(var(--rn-clear) + var(--ki-bh, 64px) + 104px); scroll-padding-top: var(--rs-spt); scroll-padding-bottom: calc(var(--ki-draft-h, 72px) + var(--ki-toast-h, 0px) + 8px); }
+@media (max-width: 719px) { html { --rs-spt: calc(var(--rn-clear) + var(--ki-bh, 56px) + 8px); } }
+/* Sehr niedrige Fenster: Pille (editor.css) und Kartenköpfe kleben nicht, nur der Geschäftskopf */
+@media (max-height: 500px) { html { --rs-spt: calc(var(--ki-bh, 56px) + 8px); } }
 .ki-wrap { max-width: calc(var(--rs-page) + 2 * var(--rs-gutter)); margin: 0 auto; padding-inline: var(--rs-gutter); }
 .ki-wrap > * { min-width: 0; }
 .ki-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -61,8 +63,8 @@ html { scroll-padding-top: calc(var(--ki-bh, 64px) + 104px); scroll-padding-bott
 .ki-pop[hidden] { display: none; }
 .ki-pop-h { margin: 0 0 6px; font: 700 16px var(--font); }
 .ki-pop .ki-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.on-brand :is(.ki-pop, .ki-overview) a { color: var(--ink); }
-.on-brand :is(.ki-pop, .ki-overview) :focus-visible { outline-color: var(--focus); }
+.ki-pop a, .on-brand .ki-overview a { color: var(--ink); }
+.ki-pop :focus-visible, .on-brand .ki-overview :focus-visible { outline-color: var(--focus); }
 
 /* Übersicht: Stand der Freigabe, Filter nach Stand, Session und Grund (weisse Karte) */
 .ki-overview {
@@ -177,7 +179,7 @@ html { scroll-padding-top: calc(var(--ki-bh, 64px) + 104px); scroll-padding-bott
 
 .ki-rail { background: var(--surface); border: var(--hairline); border-radius: var(--r-m); box-shadow: var(--shadow-card); }
 @media (min-width: 1100px) {
-  .ki-rail { position: sticky; top: 12px; max-height: calc(100vh - var(--ki-draft-h, 72px) - 24px); overflow: auto; overscroll-behavior: contain; }
+  .ki-rail { position: sticky; top: var(--rn-clear); max-height: calc(100vh - var(--ki-draft-h, 72px) - var(--rn-clear) - 12px); overflow: auto; overscroll-behavior: contain; }
 }
 .ki-rail-h { padding: 10px 12px; border-bottom: var(--hairline); }
 .ki-rail-count { margin: 0 0 8px; font-size: 14px; color: var(--sec); }
@@ -212,9 +214,11 @@ html { scroll-padding-top: calc(var(--ki-bh, 64px) + 104px); scroll-padding-bott
 .ki-rail .ki-btn.ki-more { display: flex; margin: 8px auto 12px; }
 
 /* --- Geschäft ---------------------------------------------------------------------------------------- */
+/* Klebt unter der Pille der Navigation (--rn-clear, editor.css), die Kartenköpfe darunter. Der Schatten
+   nach oben deckt die 12 px zwischen Pille und Kopf (ungeklebt liegt dort der Rand von .ki-work). */
 .ki-bizhead {
-  position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 8px 12px; min-height: 64px; padding: 10px 0;
-  background: var(--bg); border-bottom: var(--hairline);
+  position: sticky; top: var(--rn-clear); z-index: 30; display: flex; align-items: center; gap: 8px 12px; min-height: 64px; padding: 10px 0;
+  background: var(--bg); border-bottom: var(--hairline); box-shadow: 0 -12px 0 var(--bg);
 }
 .ki-biz-h { margin: 0; font: 700 22px/1.2 var(--font); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ki-biz-h:focus { outline: none; }
@@ -263,7 +267,7 @@ html { scroll-padding-top: calc(var(--ki-bh, 64px) + 104px); scroll-padding-bott
 .ki-kcard.is-reset { border: 1px dashed var(--muted-line); }
 .ki-kcard.is-reset::before { background: repeating-linear-gradient(180deg, var(--muted-line) 0 6px, transparent 6px 10px); }
 .ki-kcard-h {
-  position: sticky; top: var(--ki-bh, 64px); z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  position: sticky; top: calc(var(--rn-clear) + var(--ki-bh, 64px)); z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
   padding: 10px 16px 10px 20px; background: var(--surface); border-bottom: var(--hairline); border-radius: var(--r-m) var(--r-m) 0 0;
 }
 .ki-kcard.is-collapsed .ki-kcard-h { border-bottom: 0; border-radius: var(--r-m); }
@@ -570,3 +574,5 @@ button.ki-stext:hover .ki-pen, button.ki-stext:focus-visible .ki-pen { opacity: 
   }
   .ki-pen { transition: opacity var(--motion-feedback); }
 }
+/* Sehr niedrige Fenster (siehe oben bei scroll-padding): Kartenköpfe scrollen mit */
+@media (max-height: 500px) { .ki-kcard-h { position: relative; top: auto; } }

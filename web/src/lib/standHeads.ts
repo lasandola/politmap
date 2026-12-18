@@ -22,7 +22,7 @@ export function useStandHeads(src: Partial<Record<CouncilKey, StandSource>>): St
     if (!x) return []
     const h = c === 'nr' ? nr : sr
     const head = h?.state === 'ready' ? h.data : null
-    return [{ council: KEY[c], status: x.status, source: { downloadedAt: x.downloadedAt }, end: x.end, sittingDays: head?.sittingDays, lastSittingDay: head?.lastSittingDay, lastVoteAt: head?.lastVoteAt }]
+    return [{ council: KEY[c], status: x.status, source: { downloadedAt: x.downloadedAt }, end: x.end, sittingDays: head?.sittingDays, lastSittingDay: head?.lastSittingDay, lastVoteAt: head?.lastVoteAt, id: head?.id }]
   })
 }
 
@@ -39,6 +39,6 @@ export function useStoriesStandHeads(stories: Stories): StandHead[] {
     if (!src || !own) return []
     const h = c === 'nr' ? nr : sr
     const head = h?.state === 'ready' ? h.data : null
-    return [{ council: KEY[c], status: stories.status, source: src, sittingDays: own.sittingDays.length ? own.sittingDays : stories.sittingDays, end: stories.end, lastVoteAt: head?.lastVoteAt }]
+    return [{ council: KEY[c], status: stories.status, source: src, sittingDays: own.sittingDays.length ? own.sittingDays : stories.sittingDays, end: stories.end, lastVoteAt: head?.lastVoteAt, id: head?.id }]
   })
 }

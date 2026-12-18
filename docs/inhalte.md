@@ -145,7 +145,10 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   steht.
 - **Aufbau** (Bedienung nach dem Entwurf vom 16.12.2026): Die Seite ist die Scrollfläche für die
   Arbeit; für sich scrollen nur die Leiste am Desktop (klebend, so hoch wie das Fenster über der
-  Entwurfsleiste), die Liste «Im Entwurf» und die Warnung beim Speichern. Kopf kompakt: Navigation mit
+  Entwurfsleiste), die Liste «Im Entwurf» und die Warnung beim Speichern. Wie in Status klebt nur die
+  Glas-Pille der Navigation oben (12 px vom Rand, über Inhalt mit roter Glasfläche), der rote Kopf
+  scrollt weg; Leiste, Geschäftskopf und Kartenköpfe kleben unter ihr (`--rn-clear` in
+  `editor.css`, Höhe misst `RedNav.tsx`). Kopf kompakt: Navigation mit
   «Letzte Läufe» und «Jetzt veröffentlichen» als Fenster am Knopf (Fokus beim Öffnen auf seinem
   Titel; Esc oder Klick daneben schliesst, Esc gibt den Fokus an den Knopf zurück), «Kürzel», Session-Wahl («Alle», vorgewählt: alle Geschäfte der
   Datei, auch über mehrere Legislaturen, mit Auswahl der Session; «Aktuelle Session»: die neuste

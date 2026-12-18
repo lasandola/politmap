@@ -136,10 +136,11 @@ export function Status({ session, onSwitch }: { session: Session | null; onSwitc
       <a className="sd-skip" href="#sd-main">
         Zum Inhalt
       </a>
-      <div className="sd-brand on-brand">
-        <header className="rs-head">
-          <RedNav view="status" onSwitch={onSwitch} session={session} />
-        </header>
+      {/* Nur die Pille klebt: Kopf ausserhalb des roten Bands, das Band liegt darunter (editor.css) */}
+      <header className="rs-head">
+        <RedNav view="status" onSwitch={onSwitch} session={session} />
+      </header>
+      <div className="sd-brand on-brand rs-band">
         <section className="rs-hero" aria-labelledby="sd-h1">
           <div className="rs-hero-in">
             <div className="rs-kaps">

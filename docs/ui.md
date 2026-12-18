@@ -38,11 +38,18 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Logo «Kippender Sitz»: Wortmarke mit punktlosem ı und farbigem Punkt, auf Weiss Cornflower, auf Rot Tacha.
 - Lila nur für «Kurz erklärt» (Häppchen und ihre Bilder).
 - Kopf auf allen Seiten (Tafeln DS*, DSRat, DSGeschaeftMobil, 16.12.2026; ohne Fläche seit 17.12.2026): Navigation
-  ohne eigene Fläche direkt auf dem roten Verlauf, bündig mit dem Inhalt (60 px hoch, am Handy 56 px), darunter die Statusleiste mit
-  dem Datenstand als kleine Glas-Kapsel (`.stand-bar`, die Seiten geben `StandCapsule` ab, ein Portal setzt sie dorthin).
-  Kopf, Leiste und roter Seitenkopf malen einen gemeinsamen Verlauf (`lib/useBrandBox.ts`, keine Kante). Am Handy die
-  Tab-Leiste als schwebendes Glas (12 px vom Rand, Ecken 26 px, Weiss 72 %). Ohne `backdrop-filter` und bei
-  `prefers-reduced-transparency` volle Flächen. Pilot-Plakette im Kopf erst ab 1201 px. Daten bleiben auf Weiss.
+  ohne eigene Fläche direkt auf dem roten Verlauf, bündig mit dem Inhalt (60 px hoch, am Handy 56 px). Der Kopf klebt auf
+  allen Breiten oben (17.12.2026): Gescrollt malt er kein Rot mehr, nur die Navigation schwebt als Glas-Pille (Rot
+  `--brand-from` 82 %, Unschärfe, weisse Linie 22 %), die nach aussen wächst, damit ihr Inhalt nicht springt; daneben
+  gehen Klicks auf den Inhalt durch. Die aktuelle Seite trägt im Menü die weisse Pille, am Handy die Farbe in der
+  Tab-Leiste. Unter der Navigation, im Kopf, die Statusleiste mit dem Datenstand als kleine Glas-Kapsel
+  (`.stand-bar` in `layout/Header.tsx`, die Seiten geben `StandCapsule` ab, ein Portal setzt sie dorthin). Sie klebt
+  mit (Entscheid 17.12.2026), damit der Datenstand immer sichtbar ist: ganz oben wie bisher (Weiss 10 % auf Rot),
+  gescrollt im selben roten Glas wie die Pille (Weiss darauf über weissem Inhalt hell 8.0:1, dunkel 9.2:1).
+  Seiten ohne Kapsel: Leiste ohne Höhe. `--header-h` misst Kopf samt Leiste (Sprungziele, Inhaltsverzeichnisse).
+  Sonst klebt nichts oben. Kopf und roter Seitenkopf malen einen gemeinsamen Verlauf (`lib/useBrandBox.ts`, keine Kante). Am Handy die
+  Tab-Leiste als schwebendes Glas (12 px vom Rand, Ecken 26 px, Weiss 72 %). Ohne `backdrop-filter` (Glas-Pille 95 %)
+  und bei `prefers-reduced-transparency` volle Flächen. Pilot-Plakette im Kopf erst ab 1201 px. Daten bleiben auf Weiss.
 - Kopf jeder Unterseite gleich (`components/PageHero.tsx`): rot, oben die Brotkrume, darunter Kapseln
   (Zeitraum, Datenstand), Titel, Unterzeile; die Aussage rechts als weisse Karte (ab 1000 px, sonst
   darunter). Abschnitte mit `components/PageSection.tsx` (Titel, Unterzeile, «Teilen» nur als Link).
@@ -51,8 +58,8 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   `layout/ScopePills.tsx`, Tafeln DSSession, DSRat, 16.12.2026); ein Auswahlband über dem Kopf nur noch
   in der Werkstatt und der Abstimmungsliste der Legislatur.
 - Hell/Dunkel: Schalter im Kopf, sonst gespeicherte Wahl, sonst System. `?theme=` für Einbettungen.
-- Feine Linien (`--rule`), Pillen-Knöpfe und -Segmente, Kopf am Desktop sticky, Auswahlband (wo es
-  noch steht) sticky darunter, eine offene Auswahl klappt beim Scrollen ein (A27, A28). Übergänge und
+- Feine Linien (`--rule`), Pillen-Knöpfe und -Segmente, Kopf auf allen Breiten sticky, das Auswahlband (wo es
+  noch steht) scrollt mit der Seite (17.12.2026), eine offene Auswahl klappt beim Scrollen ein (A27, A28). Übergänge und
   Bewegung nach dem Abschnitt «Bewegung».
 
 ## Fraktionen
@@ -106,7 +113,19 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   ohne `lastVoteAt` (ältere Exporte) nur der letzte Sitzungstag. «Abgeschlossen · Stand ‹letzter
   Sitzungstag mit Jahr›». Die genaue Angabe je Rat (letzte Abstimmung mit Uhrzeit, Abruf) steht nur auf
   der Seite Daten (Kachel «Abgerufen»); die Abrufzeit sonst nur in der Quellenzeile im Fuss und auf
-  der Seite Daten. Beschreibungen vorläufiger Seiten: «Satz. (Vorläufig, Stand …)». Die geplanten
+  der Seite Daten. Beschreibungen vorläufiger Seiten: «Satz. (Vorläufig, Stand …)». Verhalten der Kapsel
+  (Entscheid 17.12.2026): ein Knopf mit `aria-expanded`. Nach dem Laden offen, nach 7 s weich zugeklappt auf Symbol
+  und Zustandswort («Vorläufig», «Abgeschlossen»); Maus darüber (nur Geräte mit Überfahren) klappt auf und sie
+  bleibt offen, Tippen, Klicken oder Enter schaltet um. Die Wahl gilt für den ganzen Besuch. Zugeklappt wird nur
+  abgeschnitten (Spalte 0fr), der ganze Satz bleibt für Leseprogramme im Baum; Bewegung in `--motion-switch`,
+  bei reduzierter Bewegung sofort (Ausnahme zu «Bedienelemente bewegen sich nie»). Vorrendern und Einbettungen:
+  immer offen, kein Zeitgeber. Neue Daten (`lib/standUpdate.ts`, `lib/useStandUpdate.ts`): Solange die Seite
+  sichtbar ist und vorläufige Daten zeigt, holt sie alle 5 Minuten die Kopfdateien der gezeigten Sessionen
+  (`<id>.head.json`, `cache: 'no-cache'`). Ist die letzte Abstimmung dort später (ältere Exporte ohne
+  `lastVoteAt`: die Abrufzeit), stehen neben dem Symbol kreisende Pfeile (drei Umdrehungen, dann still;
+  reduziert: still), die Kapsel klappt auf, sagt «Neue Daten · neu laden» (am Handy statt des Stands) und lädt
+  beim Klick die Seite neu; Leseprogramme hören den Hinweis einmal über die Live-Region. Eine neue Abrufzeit
+  ohne neue Abstimmung ist kein Hinweis. Fehler bleiben still. Die geplanten
   Abrufe und der Zustand der Prüfung (aktiv, Nachlauf, pausiert, verzögert, `lib/checkState.ts`, Probe
   `scripts/checkState.test.mjs`) stehen nur auf der Seite Daten: Glas-Tafel im roten Kopf und Abschnitt «Abruf heute»
   (Zeitleiste 06–24 Uhr, Zustände als Karten). Gerechnet im Browser nach dem Laden aus `updates.checks`, den Sessionen,
@@ -280,7 +299,8 @@ Tokens:
   (`pathLength` und `stroke-dashoffset`), Verblassen (nicht gewählte Marken 25 % Deckkraft),
   Vorher-Marke, Seitenwechsel. Nur `transform` und `opacity` animieren, nie Breite, Höhe oder Layout.
   Zustandswechsel als CSS-Übergang, Staffeln und FLIP mit der Web Animations API, keine Bibliothek und
-  keine d3-transition. `will-change` nur während einer Bewegung. Bedienelemente bewegen sich nie.
+  keine d3-transition. `will-change` nur während einer Bewegung. Bedienelemente bewegen sich nie; einzige
+  Ausnahme ist das Auf- und Zuklappen der Kapsel Datenstand (Breite über `grid-template-columns`, Entscheid 17.12.2026).
 - Seitenwechsel (`navigate` in `lib/route.ts`): View Transition nur, wenn der Browser sie kennt,
   Bewegung erlaubt ist und sich der Seitentyp ändert. Bleibt er gleich (anderer Rat, andere Session,
   anderer Zeitraum, andere Sprache), wechselt die Seite ohne Übergang. Die Seite überblendet in

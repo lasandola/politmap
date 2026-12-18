@@ -97,7 +97,7 @@ export default function App() {
   // Startseite und Begleitseiten brauchen nur den Kopf (Sitze, Sätze, Quelle), nicht die Abstimmungen
   const nrHead = useReportHead(!reportId && (docSection || isHome) ? (latestNr?.id ?? null) : null)
   const srHead = useReportHead(!reportId && (docSection || isHome) ? (latestSr?.id ?? null) : null)
-  // Statusleiste unter dem Kopf: Ziel der Kapsel Datenstand (layout/StandCapsule.tsx)
+  // Statusleiste im Kopf (layout/Header.tsx): Ziel der Kapsel Datenstand (layout/StandCapsule.tsx)
   const [standSlot, setStandSlot] = useState<HTMLElement | null>(null)
   useBrandBox()
   // Session beider Räte und Geschäft über Räte und Sessionen (11.12.2026)
@@ -428,7 +428,7 @@ export default function App() {
     <I18nContext.Provider value={{ lang, m }}>
       <StandSlotContext.Provider value={standSlot}>
       <PageLinksContext.Provider value={links}>
-        <Header path={path} homeHref={`${import.meta.env.BASE_URL}${lang}/`} reportHref={reportHref} votesHref={votesHref} businessesHref={businessesHref} active={active} />
+        <Header path={path} homeHref={`${import.meta.env.BASE_URL}${lang}/`} reportHref={reportHref} votesHref={votesHref} businessesHref={businessesHref} active={active} standSlot={setStandSlot} />
         {/* Auswahlband nur noch in der Werkstatt; Rats-, Legislatur- und Session-Seiten tragen den
             Zeitraum als Pillen im roten Kopf (layout/ScopePills.tsx) */}
         {route.page === 'workshop' &&
@@ -438,15 +438,11 @@ export default function App() {
             // Platz des Auswahlbands, bis der Index da ist (CLS)
             index.state === 'loading' && <div className="scope scope-wait" aria-hidden="true" />
           ))}
-        {/* Mindestens so hoch wie das Fenster: Die Fusszeile steht beim Laden unter dem Rand und springt nicht (CLS) */}
-        {/* Statusleiste: Datenstand als Glas-Kapsel unter dem Kopf, auf jeder Seite am selben Ort */}
-        <div className="stand-bar" role="region" aria-label={m.status.standRegion}>
-          <div className="wrap" ref={setStandSlot} />
-        </div>
         {/* Begleitseiten: Datenstand der neusten Sessionen beider Räte */}
         {docSection && (
           <StandCapsule heads={[nrHead, srHead].flatMap((h) => (h?.state === 'ready' && h.data ? [h.data] : []))} />
         )}
+        {/* Mindestens so hoch wie das Fenster: Die Fusszeile steht beim Laden unter dem Rand und springt nicht (CLS) */}
         <div className="app-body">
           <Suspense fallback={<p className="state wrap" aria-busy="true">{m.state.loading}</p>}>{body}</Suspense>
         </div>

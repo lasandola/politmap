@@ -295,6 +295,13 @@ function DraftPill({ children, reject }: { children: ReactNode; reject?: boolean
 
 // --- Seite --------------------------------------------------------------------------------------
 
+// Oberkante der klebenden Köpfe: unter der Pille der Navigation (top von .ki-bizhead, aus --rn-clear
+// in editor.css; RedNav misst die Pille). Ohne geöffnetes Geschäft 8 px wie bisher.
+function stuckTop(): number {
+  const head = document.querySelector('.ki-bizhead')
+  return head ? parseFloat(getComputedStyle(head).top) || 0 : 8
+}
+
 export function KiTexte(props: KiTexteProps) {
   const { session, draft, setDraft, undo, setUndo, submitted, setSubmitted, sent, setSent, started, setStarted, translating, setTranslating, onSwitch } = props
   const [data, setData] = useState<KiData | null>(cache)
@@ -471,7 +478,8 @@ export function KiTexte(props: KiTexteProps) {
     afterOpen.current = null
     const work = workRef.current
     if (work) {
-      const top = work.getBoundingClientRect().top + scrollY - 8
+      // Geschäftskopf genau an seiner klebenden Stelle unter der Pille der Navigation
+      const top = work.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(work).paddingTop) - stuckTop()
       if (scrollY > top || narrow) scrollTo({ top: Math.max(0, top) })
     }
     if (mode === 'focus' || narrow) titleRef.current?.focus({ preventScroll: true })
@@ -487,7 +495,7 @@ export function KiTexte(props: KiTexteProps) {
     const card = document.getElementById(`ki-card-${k}`)
     if (!card) return
     const bh = document.querySelector('.ki-bizhead')?.getBoundingClientRect().height ?? 0
-    scrollTo({ top: Math.max(0, card.getBoundingClientRect().top + scrollY - bh - 8) })
+    scrollTo({ top: Math.max(0, card.getBoundingClientRect().top + scrollY - stuckTop() - bh - 8) })
     document.getElementById(`ki-card-h-${k}`)?.focus({ preventScroll: true })
   }
 
@@ -871,64 +879,65 @@ export function KiTexte(props: KiTexteProps) {
       <a className="ki-skip" href="#ki-biz">
         Zum Geschäft
       </a>
-      <div className="ki-band on-brand">
-        <header className="rs-head">
-          <div className="ki-top">
-            <RedNav view="ki" onSwitch={onSwitch} session={session}>
-              <button
-                type="button"
-                id="ki-pop-btn-runs"
-                className="rn-btn ki-pop-btn"
-                aria-expanded={pop === 'runs'}
-                aria-controls="ki-pop-runs"
-                onClick={() => openPop('runs')}
-              >
-                <span className="ki-lg">Letzte&nbsp;</span>Läufe
-              </button>
-              <button
-                type="button"
-                id="ki-pop-btn-publish"
-                className="rn-btn ki-pop-btn ki-hide-s"
-                aria-expanded={pop === 'publish'}
-                aria-controls="ki-pop-publish"
-                onClick={() => openPop('publish')}
-              >
-                Jetzt veröffentlichen
-              </button>
-              <button type="button" className="rn-btn" onClick={() => setHelp(true)}>
-                Kürzel
-              </button>
-            </RedNav>
-            <div className="ki-pop" id="ki-pop-runs" hidden={pop !== 'runs'}>
-              <Runs runs={runs} busy={runsBusy} onRefresh={refreshRuns} />
-            </div>
-            <div className="ki-pop" id="ki-pop-publish" hidden={pop !== 'publish'} aria-labelledby="ki-pub-h">
-              <h2 id="ki-pub-h" className="ki-pop-h" tabIndex={-1}>
-                Auf der Website
-              </h2>
-              <p className="ki-text">
-                Gespeicherte Freigaben, Ablehnungen und Bearbeitungen prüft der Workflow «Inhalte» und übernimmt sie nach main. Auf der Website erscheinen sie erst mit dem
-                nächsten Datenlauf oder mit «Jetzt veröffentlichen».
-              </p>
-              {pop === 'publish' && (
-                <RunButton
-                  kind="publish"
-                  label="Jetzt veröffentlichen"
-                  what="Startet den Datenlauf: Er rechnet den Export mit allen Textänderungen auf main neu, prüft ihn und lädt die Website hoch, wenn der Prüfbericht grün ist. Danach sind die Texte online."
-                  req={{ type: 'veroeffentlichen' }}
-                  session={session}
-                  lock={lock}
-                  onDone={refreshRuns}
-                  bare
-                  onCancel={() => {
-                    setPop(null)
-                    focusLater('ki-pop-btn-publish')
-                  }}
-                />
-              )}
-            </div>
+      {/* Nur die Pille klebt: Kopf ausserhalb des roten Bands, das Band liegt darunter (editor.css) */}
+      <header className="rs-head">
+        <div className="ki-top">
+          <RedNav view="ki" onSwitch={onSwitch} session={session}>
+            <button
+              type="button"
+              id="ki-pop-btn-runs"
+              className="rn-btn ki-pop-btn"
+              aria-expanded={pop === 'runs'}
+              aria-controls="ki-pop-runs"
+              onClick={() => openPop('runs')}
+            >
+              <span className="ki-lg">Letzte&nbsp;</span>Läufe
+            </button>
+            <button
+              type="button"
+              id="ki-pop-btn-publish"
+              className="rn-btn ki-pop-btn ki-hide-s"
+              aria-expanded={pop === 'publish'}
+              aria-controls="ki-pop-publish"
+              onClick={() => openPop('publish')}
+            >
+              Jetzt veröffentlichen
+            </button>
+            <button type="button" className="rn-btn" onClick={() => setHelp(true)}>
+              Kürzel
+            </button>
+          </RedNav>
+          <div className="ki-pop" id="ki-pop-runs" hidden={pop !== 'runs'}>
+            <Runs runs={runs} busy={runsBusy} onRefresh={refreshRuns} />
           </div>
-        </header>
+          <div className="ki-pop" id="ki-pop-publish" hidden={pop !== 'publish'} aria-labelledby="ki-pub-h">
+            <h2 id="ki-pub-h" className="ki-pop-h" tabIndex={-1}>
+              Auf der Website
+            </h2>
+            <p className="ki-text">
+              Gespeicherte Freigaben, Ablehnungen und Bearbeitungen prüft der Workflow «Inhalte» und übernimmt sie nach main. Auf der Website erscheinen sie erst mit dem
+              nächsten Datenlauf oder mit «Jetzt veröffentlichen».
+            </p>
+            {pop === 'publish' && (
+              <RunButton
+                kind="publish"
+                label="Jetzt veröffentlichen"
+                what="Startet den Datenlauf: Er rechnet den Export mit allen Textänderungen auf main neu, prüft ihn und lädt die Website hoch, wenn der Prüfbericht grün ist. Danach sind die Texte online."
+                req={{ type: 'veroeffentlichen' }}
+                session={session}
+                lock={lock}
+                onDone={refreshRuns}
+                bare
+                onCancel={() => {
+                  setPop(null)
+                  focusLater('ki-pop-btn-publish')
+                }}
+              />
+            )}
+          </div>
+        </div>
+      </header>
+      <div className="ki-band on-brand rs-band">
         <section className="rs-hero" aria-labelledby="ki-h1">
           <div className="rs-hero-in">
             <div className="rs-kaps">

@@ -91,8 +91,16 @@ button.ed-link { border: 0; background: none; padding: 0; text-decoration: under
 .rn-btn.is-local:hover { background: transparent; }
 .rn-pill .theme-toggle { width: 44px; height: 44px; border-color: rgb(255 255 255 / 45%); }
 .rn-pill :focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+/* Über Inhalt (is-over, RedNav.tsx): rote Glasfläche wie die Pille der Website. Weisse Schrift und
+   Fokusring über weissem Inhalt (schlechtester Fall) hell 8.0:1, dunkel 9.2:1; über dunklem mehr.
+   Ohne backdrop-filter und ohne color-mix fast deckend, bei reduzierter Transparenz deckend. */
+.rn-pill.is-over { background: var(--brand-from); background: color-mix(in srgb, var(--brand-from) 82%, transparent); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .rn-pill.is-over { background: color-mix(in srgb, var(--brand-from) 95%, transparent); }
+}
 @media (prefers-reduced-transparency: reduce) {
   .rn-pill { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(60 0 8 / 55%); }
+  .rn-pill.is-over { background: var(--brand-from); }
 }
 /* Zweizeilig: oben Bereiche und Hell/Dunkel, darunter rechtsbündig die Werkzeuge und das Konto.
    Am Handy immer, in KI-Texte bis 1023 px (dort passen die Werkzeuge nicht neben die Bereiche). */
@@ -120,7 +128,7 @@ button.ed-link { border: 0; background: none; padding: 0; text-decoration: under
   .rn-nav a { padding-inline: 8px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .rn-nav a, .rn-btn, .rn-pill .theme-toggle { transition: background-color var(--motion-feedback), color var(--motion-feedback); }
+  .rn-pill, .rn-nav a, .rn-btn, .rn-pill .theme-toggle { transition: background-color var(--motion-feedback), color var(--motion-feedback); }
 }
 
 /* Vorschau der Seitentexte: Die Seitenleiste nimmt 380 px (--ed-w) weg, die Media Queries der Website
@@ -153,12 +161,35 @@ button.ed-link { border: 0; background: none; padding: 0; text-decoration: under
 /* --- Seitenraster der Redaktion: KI-Texte und Status gleich (17.12.2026) ---------------------------
    Wie die Website (styles.css, Tafeln DS*): Inhalt 1120 px, Rand 80 px bei 1280 px, darunter
    schmaler, am Handy 16 px. Kopf 16 px über der Pille, Hero 32 px darunter und 48 px bis zum Inhalt,
-   Abschnitte darunter 64 px (Handy 40 px). Im Hero: Kapsel mit Bereich und Stand, Titel, Satz, Bedienung. */
-:root { --rs-page: 1120px; --rs-gutter: clamp(32px, 6.25vw, 80px); --rs-sec: 64px; }
-@media (max-width: 640px) { :root { --rs-gutter: 16px; } }
+   Abschnitte darunter 64 px (Handy 40 px). Im Hero: Kapsel mit Bereich und Stand, Titel, Satz, Bedienung.
+   Nur die Pille klebt (17.12.2026): Der Kopf .rs-head steht ausserhalb des roten Bands .rs-band und
+   klebt 12 px unter dem Fensterrand (--rn-top); das Band rückt um Kopfabstand und Pillenhöhe (--rn-h,
+   misst RedNav.tsx) unter ihn und scrollt weg. Klicks neben der Pille gehen auf den Inhalt durch.
+   Klebende Köpfe darunter (KI-Texte) und scroll-padding beginnen bei --rn-clear. */
+:root {
+  --rs-page: 1120px; --rs-gutter: clamp(32px, 6.25vw, 80px); --rs-sec: 64px; --rs-head-pt: 16px;
+  --rn-top: 12px; --rn-clear: calc(var(--rn-top) + var(--rn-h, 62px) + 12px);
+}
+@media (max-width: 640px) { :root { --rs-gutter: 16px; --rs-head-pt: 12px; } }
 @media (max-width: 719px) { :root { --rs-sec: 40px; } }
-.rs-head { padding: 16px var(--rs-gutter) 0; }
+.rs-head {
+  position: sticky; top: calc(var(--rn-top) - var(--rs-head-pt)); z-index: 70; padding: var(--rs-head-pt) var(--rs-gutter) 0;
+  color: var(--on-brand); pointer-events: none;
+}
+.rs-head .rn-pill, .rs-head .ki-pop { pointer-events: auto; }
 .rs-head .rn-pill { max-width: var(--rs-page); margin: 0 auto; }
+/* Fokus auf Teile der klebenden Pille scrollt die Seite nicht zurück: Der negative Rand hebt den Abstand
+   oben (scroll-padding-top = --rs-spt, kiTexte.css und status.css) für sie auf. Nicht für das
+   Aufklappfeld .ki-pop: Es hängt unter der Pille und muss beim Fokus ganz sichtbar werden. */
+.rs-head *:not(.ki-pop, .ki-pop *) { scroll-margin-top: calc(-1 * var(--rs-spt, 0px)); }
+/* Sehr niedrige Fenster (Handy quer, 400 % Zoom): Die Pille klebt nicht, wie der Kopf der Website
+   (WCAG 1.4.10); was sonst unter ihr klebt, beginnt am Fensterrand */
+@media (max-height: 500px) {
+  :root { --rn-clear: 0px; }
+  .rs-head { position: relative; top: auto; }
+  .rs-head *:not(.ki-pop, .ki-pop *) { scroll-margin-top: 0; }
+}
+.rs-band { margin-top: calc(-1 * (var(--rs-head-pt) + var(--rn-h, 62px))); padding-top: calc(var(--rs-head-pt) + var(--rn-h, 62px)); }
 .rs-hero { padding: 32px var(--rs-gutter) 48px; }
 .rs-hero-in { max-width: var(--rs-page); margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
 .rs-hero-in > * { min-width: 0; }
@@ -172,7 +203,4 @@ button.ed-link { border: 0; background: none; padding: 0; text-decoration: under
   .rs-hero { padding: 24px var(--rs-gutter) 32px; }
   .rs-h1 { font-size: 34px; }
   .rs-lead { font-size: 18px; }
-}
-@media (max-width: 640px) {
-  .rs-head { padding-top: 12px; }
 }

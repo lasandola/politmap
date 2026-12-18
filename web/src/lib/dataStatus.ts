@@ -16,6 +16,9 @@ export interface StatusReport {
 export interface StandHead extends StatusReport {
   council: 'NR' | 'SR'
   end?: string
+  // Session, aus deren Kopfdatei lastVoteAt stammt (z. B. 'nr-5216'): Ziel der Abfrage auf neue Daten
+  // (lib/standUpdate.ts). Ohne id keine Abfrage.
+  id?: string
 }
 
 // Wortlaut eines Stands: absolut «Stand 15. Dezember, 13:15 Uhr» bzw. «Stand 2. Oktober 2026»;

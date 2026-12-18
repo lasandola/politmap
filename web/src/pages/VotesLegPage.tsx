@@ -227,7 +227,7 @@ export function VotesLegPage({ council, scope, sessions, title }: { council: Cou
   const newestHead = headData?.get(own.at(-1)?.id ?? '')
   const standHeads: StandHead[] =
     newestHead && fetched
-      ? [{ council: newestHead.council, status, source: { downloadedAt: fetched }, end: newestHead.end, sittingDays: newestHead.sittingDays, lastSittingDay: newestHead.lastSittingDay, lastVoteAt: newestHead.lastVoteAt }]
+      ? [{ council: newestHead.council, status, source: { downloadedAt: fetched }, end: newestHead.end, sittingDays: newestHead.sittingDays, lastSittingDay: newestHead.lastSittingDay, lastVoteAt: newestHead.lastVoteAt, id: newestHead.id }]
       : []
   const counts = structural && headData ? visible.map((s) => filterCount(s.id)) : []
   const filterTotal = counts.length && counts.every((n) => n != null) ? counts.reduce<number>((a, n) => a + (n ?? 0), 0) : null
