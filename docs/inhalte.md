@@ -174,8 +174,7 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   nur Sprachen, die noch nicht freigegeben sind und sich ohne Übersteuern freigeben lassen;
   automatisch freigegebene bleiben unberührt (`approveAllLangs`, `approveAll`). Eine Freigabe von
   Hand lässt die Textart in dieser Sprache trotz KI-Befund oder weicher Regel erscheinen und verfällt,
-  sobald sich ihr Text ändert. Harte Regeln (Name eines Ratsmitglieds, Satz ohne Beleg, Beleg
-  unbekannt, Belegmarke, Zitat nicht im amtlichen Text, Text fehlt, falsche Sprache) sperren weiter,
+  sobald sich ihr Text ändert. Harte Regeln (Satz ohne Beleg, Beleg unbekannt, Belegmarke, Zitat nicht im amtlichen Text, Text fehlt, falsche Sprache) sperren weiter,
   ausser die Freigabe übersteuert sie ausdrücklich, pro Sprache und Regel (seit `config/texts.yaml`
   0.19.0, Entscheid der Redaktion vom 16.12.2026, `override` im Entwurf, docs/texte.md «Freigabe von
   Hand»). Nie übersteuerbar sind «Text fehlt» und «Zitat steht nicht im amtlichen Text»
@@ -198,23 +197,17 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
     Grund auf neu schreiben lassen» (nach dem Ablehnen einer Textart). Eine Sprache ohne Text lässt
     sich nie freigeben.
   - Übersteuern nur, wenn die Regel irrt; sonst den Satz bearbeiten oder neu schreiben lassen. Das
-    Beispiel mit dem gleichlautenden Wort steht nur da, wo die Namensregel greift. Das Übersteuern
-    verfällt wie die Freigabe mit jeder Änderung des Texts, eine andere harte Regel sperrt wieder.
-  - **Voller Name:** «Name eines Ratsmitglieds» übersteuern hilft nur bei Fehlalarmen der
-    Nachnamen, nie bei einem vollen Namen (Vor- und Nachname) in einem Satz oder einem zitierten
-    Beleg dieser Sätze: Die Pipeline lässt ihn nie übersteuern, weil die unabhängige Nachrechnung
-    sonst die ganze Veröffentlichung sperrt (docs/texte.md, «`person_name` übersteuern»). Die
-    Sprachen mit vollem Namen stehen in den Daten unter `kinds[K].fullName` (seit
-    `config/texts.yaml` 0.19.0, nur mit Rohdaten gebaut, wie auf dem Hosting; nie der Name). Dort
-    ist die Textart gesperrt, ein gespeichertes Übersteuern von `person_name` steht als «ohne
-    Wirkung (voller Name)», und die Spalte bietet ohne Bearbeitung weder Freigeben noch Übersteuern
-    an (auch nicht für andere Regeln, die Sprache bliebe gesperrt), mit dem Grund «Satz oder Beleg
-    nennt ein Ratsmitglied mit vollem Namen: nur Bearbeiten ohne Namen hilft» und einem Hinweis,
-    was hilft (`fullNameHint`): den Satz ohne den Namen bearbeiten und nur Belege ohne Namen
-    wählen. Auch eine bearbeitete Sprache hat dort kein «Namensregel übersteuern», und der
-    Entwurf nennt `person_name` für sie nie im `override` (`setEditOverride`, `setLang`);
-    andere harte Regeln lassen sich dort weiter übersteuern. Der Befund ist in dieser Sprache nie
-    «übersteuert» (`overriddenIn`), auch wenn die Datei es so speichert.
+    Übersteuern verfällt wie die Freigabe mit jeder Änderung des Texts, eine andere harte Regel
+    sperrt wieder.
+  - **Namen von Ratsmitgliedern** (seit `config/texts.yaml` 0.22.0, Entscheid vom 19.12.2026):
+    «Name eines Ratsmitglieds» ist ein Hinweis wie «Form einer Bundesstelle» und sperrt nichts,
+    auch nicht bei Vor- und Nachnamen. Im Mittelpunkt steht die Sache; ein Name gehört nur in den
+    Text, wenn er für die Sache relevant ist, etwa die Urheberin oder der Urheber eines Vorstosses,
+    sonst die Rolle (Urheberschaft, Kommission, Minderheit). Ob das so ist, entscheidet die
+    Redaktion beim Lesen: Steht ein Name ohne Grund da, den Satz bearbeiten. Es gibt kein
+    Übersteuern der Namensregel mehr, kein Häkchen «Namensregel übersteuern» und kein
+    `kinds[K].fullName` in den Daten (bis 0.21.0 sperrte ein voller Name die Textart in dieser
+    Sprache, ohne Übersteuern).
   - Anzeige: Ob ein harter Befund «übersteuert» oder «hart» ist, rechnet das Dashboard pro Textart
     und Sprache aus `kinds[K].overridden` (docs/texte.md, «Übersteuert erkennen»; `overriddenIn`),
     nicht aus `findings[].overridden`: Ein Befund ohne Textart kann in einer Textart übersteuert sein
@@ -256,21 +249,13 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   bearbeiteter Satz steht mit «bearbeitet», dem Wortlaut von vorher und «zurücknehmen» da; Befunde
   des alten Satzes stehen durchgestrichen. Die Bearbeitung zählt als Prüfung: Die Textart gilt danach in
   dieser Sprache als von Hand freigegeben, ohne zweite KI-Prüfung; die Regeln laufen nach dem Speichern
-  neu, und ein bisheriges Übersteuern dieser Sprache fällt weg. Nennt eine Bearbeitung ein
-  Ratsmitglied (mehr Befunde `person_name` als vorher), übernimmt der Workflow den ganzen Entwurf
-  nicht, damit kein Name ins öffentliche Repo kommt; ausser derselbe Entwurf gibt diese Textart in
-  dieser Sprache frei und übersteuert «Name eines Ratsmitglieds». Das hilft nur bei Fehlalarmen
-  der Nachnamen (ein Nachname, der auch ein gewöhnliches Wort ist); die Regel findet seit
-  `config/texts.yaml` 0.19.0 auch volle Namen, und einen vollen Namen lässt die Pipeline nie
-  übersteuern (oben, Voller Name). Darum
-  hat eine bearbeitete Sprache in ihrer Spalte ein eigenes Häkchen «Namensregel übersteuern»
-  («Nur bei Fehlalarm, etwa wenn ein Nachname auch ein gewöhnliches Wort ist. Ein voller Name lässt
-  sich nie übersteuern.»), sofern die Namensregel hart ist und die Sprache nicht unter
-  `kinds[K].fullName` steht; es schickt `person_name` im `override`. Steht sie dort, sagt das
-  Bearbeitungsfeld stattdessen: den Namen aus jedem Satz entfernen und nur Belege ohne Namen
-  wählen, übersteuern lässt er sich nie.
-  Das Häkchen «harte Regel übersteuern» nennt auch hier nur Regeln mit aktuellem hartem Befund, ohne
-  die Namensregel. Bei einer bearbeiteten Sprache schreiben beide Häkchen sofort in den Entwurf
+  neu, und ein bisheriges Übersteuern dieser Sprache fällt weg. Eine Bearbeitung darf ein
+  Ratsmitglied nennen (seit 0.22.0, oben, Namen von Ratsmitgliedern); das Bearbeitungsfeld sagt:
+  «Im Mittelpunkt steht die Sache: Namen von Ratsmitgliedern nur, wenn sie dazugehören (etwa die
+  Urheberin oder der Urheber); ein Name erscheint danach als Hinweis.» Bis 0.21.0 lehnte der
+  Workflow einen Entwurf ab, der mehr Namen brachte, ausser mit «Namensregel übersteuern».
+  Das Häkchen «harte Regel übersteuern» nennt auch hier nur Regeln mit aktuellem hartem Befund.
+  Bei einer bearbeiteten Sprache schreibt es sofort in den Entwurf
   («steht sofort im Entwurf»; `setEditOverride`), weil die Bearbeitung die Sprache ohnehin freigibt. Mit der ersten
   Regel kommt die Sprache in die Freigabe (`override` gilt nur dort), mit der letzten geht sie
   wieder hinaus, ausser sie stand schon vorher darin. Fällt die letzte Bearbeitung
@@ -279,7 +264,7 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   verworfener Satz eine Sprache still frei. «Rückgängig» der Karte nimmt auch dieses Übersteuern
   weg. Einen harten Befund, den erst die Bearbeitung erzeugt, bietet das Feld noch
   nicht an: Er erscheint nach dem nächsten Website-Lauf und lässt sich dann mit «harte Regel
-  übersteuern» bzw. «Übersteuern …» freigeben (ausser der Namensregel, die hat das eigene Häkchen).
+  übersteuern» bzw. «Übersteuern …» freigeben.
   Das Bearbeitungsfeld sagt es. Satznummern zählen ab 1 im Stand der Datei, wie in den Befunden.
 - **Satz hinzufügen und Belege markieren** (Entscheid der Redaktion vom 17.12.2026, «Stelle im
   amtlichen Text markieren»; Methode in [texte.md](texte.md)): In de hat jede Textart unter dem
@@ -316,8 +301,8 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
     Leerzeichen und Satzzeichen oder markiere die Stelle im Text oben.» Zeilenumbrüche im Zitat
     werden zu einem Leerzeichen, sonst bleibt es wörtlich. Der Hinweis zur Auswahl wechselt still
     (beschreibt den Knopf); das Ergebnis («übernommen», was fehlt) meldet ein Status, der immer da
-    ist. Eine markierte Stelle, die ein Ratsmitglied nennt, übernimmt der Workflow nie (der ganze
-    Entwurf scheitert, auch übersteuert); das Dashboard sagt es in der Bearbeitung.
+    ist. Eine markierte Stelle darf ein Ratsmitglied nennen (seit 0.22.0); der Beleg bekommt
+    danach einen Hinweis «Name eines Ratsmitglieds».
   - Neue Belege stehen pro Geschäft im Entwurf (`facts` = `[{ref, field, quote}]`, nach Nummer).
     Sie kommen erst mit «Übernehmen» in den Entwurf; fällt die letzte Bearbeitung, die einen nennt,
     fällt er mit (keine losen Belege, `keepFacts`). «Verwerfen» nimmt sie weg. Ob das Zitat im
@@ -405,8 +390,7 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   `source.fields`), `tests/redaktion_test.php` `NOT_OVERRIDABLE` mit `NO_OVERRIDE` in
   `kiModel.ts` (ebenso die Grenzen und Felder neuer Belege). Ob neue Sätze lückenlos hinten
   anhängen, kann der Zugang nicht prüfen (er kennt die Zahl der Sätze nicht); das tun
-  `apply-draft.mjs` und die Pipeline. Das Dashboard schickt im `override` nur Regeln mit aktuellem hartem Befund (und
-  `person_name` über «Namensregel übersteuern»); die Pipeline behält beim Übernehmen ohnehin nur
+  `apply-draft.mjs` und die Pipeline. Das Dashboard schickt im `override` nur Regeln mit aktuellem hartem Befund; die Pipeline behält beim Übernehmen ohnehin nur
   Übersteuern einer Regel, die dann einen Befund fail für diese Textart und Sprache hat. Wartet schon eine Übernahme «Inhalte», startet der Zugang nichts (409, ein neuer Start
   verdrängte sie still); der Editor behält Entwurf bzw. Änderungen und zeigt die Meldung. Das gilt auch
   für die Seitentexte. Die Rückmeldung richtet sich nach dem Teil: Seitentexte sind nach der Übernahme
@@ -440,19 +424,11 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   gelöscht werden (die Zahl der Sätze zählt es zeilenweise aus der Datei auf main, ohne
   YAML-Parser; leere Textarten `[]`, leere Sprachen `{}`, `null` und `texts: {}` zählen als 0
   Sätze, Probe mit Ausgaben von `store.dump` in `web/scripts/fixtures/store/`; eine andere Form
-  der Datei bricht ab, statt zu raten). Namen prüft es
-  nicht (es hat keine Rohdaten, die lädt der Job erst danach); das tut `pipeline.texts
-  apply-draft` und lehnt dann den ganzen Entwurf ab, ohne Satztext und ohne Namen, mit dem Grund in
-  der Zusammenfassung des Laufs (im Dashboard steht «Inhalte» unter «Letzte Läufe» als
-  fehlgeschlagen, mit Link): «<Nummer> <Textart> <Sprache>: Bearbeitung nennt vermutlich ein
-  Ratsmitglied, nicht übernommen», «<Nummer> <Textart> <Sprache>: Satz oder Beleg nennt ein
-  Ratsmitglied mit Vor- und Nachnamen, person_name lässt sich nicht übersteuern, nicht
-  übernommen» (das Dashboard bietet dieses Übersteuern mit aktuellen Daten gar nicht an; mit
-  Daten ohne Rohdaten oder veralteten Namen kann es vorkommen: Satz und Belege ohne den Namen
-  bearbeiten, ohne «Namensregel übersteuern») und «Geschäft <Nummer>: override person_name ohne
-  Namen der Ratsmitglieder aus den Rohdaten nicht prüfbar, nicht übernommen» (die geladenen
-  Rohdaten liefern keine Einzelstimmen; Freigaben ohne dieses Übersteuern und ohne Bearbeitung
-  brauchen keine Namen). Danach baut der Website-Lauf neu (frische
+  der Datei bricht ab, statt zu raten). Namen prüfen weder es noch `pipeline.texts apply-draft`
+  (seit 0.22.0); scheitert der Entwurf in der Pipeline, steht der Grund in der Zusammenfassung des
+  Laufs, ohne Satztext (im Dashboard steht «Inhalte» unter «Letzte Läufe» als fehlgeschlagen, mit
+  Link). Ein `override` mit «Name eines Ratsmitglieds» ist seit 0.22.0 ungültig («nur harte
+  Regeln»); das Dashboard schickt es nicht mehr. Danach baut der Website-Lauf neu (frische
   Daten im Dashboard), die KI-Texte der Website ändern sich dabei nicht.
 - **Übersetzen im Workflow «Inhalte»:** `apply-draft.mjs` prüft `translate` wie der Zugang und nennt
   es im Commit («26.4901: Zusammenfassung de bearbeitet, fr und it danach neu übersetzen»).

@@ -153,7 +153,6 @@ def loaded(tmp_path, monkeypatch):
         store.write(_record(id=bid), content)
     sources = {1: SOURCE, 2: SOURCE}
     monkeypatch.setattr(export_texts, "load_sources", lambda *a, **k: sources)
-    monkeypatch.setattr(export_texts, "names_for", lambda *a: None)
 
     def load(withhold=None):
         return BusinessTexts.load([], content, withhold=withhold)

@@ -189,7 +189,7 @@ Jede Datei in `content/businesses/` lässt sich mit einem Texteditor öffnen. Ob
    | `unit_not_in_quotes` | Zahl mit Einheit stimmt nicht mit dem Zitat überein, z. B. Millionen statt Milliarden oder Prozent statt Prozentpunkte |
    | `federal_council_position_missing` | Vorstoss: Die Zusammenfassung nennt den Antrag des Bundesrats nicht |
    | `ai_check_missing`, `ai_check_outdated` | `check-ai` laufen lassen (auch nach Änderungen von Hand) |
-   | `person_name` | Ein Name eines Ratsmitglieds. Entfernen, oder bei Fehlalarm notieren. |
+   | `person_name` | Hinweis (seit 0.22.0): Name eines Ratsmitglieds. Stehen lassen, wenn er für die Sache relevant ist (etwa Urheberschaft), sonst durch die Rolle ersetzen. |
    | `banned_term`, `loaded_term`, `caution_term` | wertendes Wort, Kampfbegriff oder Wort mit möglicher Wertung |
    | `too_long`, `sentence_too_long` | Grenze (`limit_*` in `config/texts.yaml`) überschritten |
    | `over_target`, `sentence_over_target` | nur Hinweis: über dem Zielwert, unter der Grenze |

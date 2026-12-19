@@ -10,7 +10,6 @@ from zoneinfo import ZoneInfo
 from .config import Rules, Tolerances
 from .findings import Findings
 from .raw import NO_GROUP
-from .texts import target_for_path
 
 ZURICH = ZoneInfo("Europe/Zurich")
 # Schlüssel, die auf Einzelpersonen hinweisen (Teilwort, ohne Gross-/Kleinschreibung), z. B.
@@ -21,8 +20,13 @@ PERSON_KEY_PATTERN = re.compile(
     re.IGNORECASE,
 )
 # Amtliche Texte der Schnittstelle: Ein Name darin ist zitiert (z. B. «Antrag der Minderheit …»),
-# nicht ausgewertet. Nur Warnung, damit Methode und Anzeige es ausweisen.
+# nicht ausgewertet, und wird unverändert gezeigt (docs/methode.md, Entscheid vom 19.12.2026):
+# kein Befund. draft deckt auch die Ratsbeschlüsse (drafts[].decisions[].name).
 OFFICIAL_TEXT_KEYS = ("officialSummaryHtml", "meaningYes", "meaningNo", "subject", "title", "draft")
+# KI-Texte eines Geschäfts (Sätze, Belege): Namen von Ratsmitgliedern dürfen dort stehen, wo sie
+# zur Sache gehören (config/texts.yaml 0.22.0, docs/texte.md «Namen von Ratsmitgliedern»); den
+# Hinweis person_name gibt der Export selbst (checks.warnings) und `checks texts`.
+AI_TEXT_PATH = re.compile(r"businesses\.[^.\[]+\.texts(?:[.\[]|$)")
 LANGS = {"de", "fr", "it"}
 
 
@@ -501,8 +505,12 @@ def check_report(
 
     _check_update_checks(rep.get("updates"), err)
 
-    # Keine Personen
-    name_hits: dict[str, bool] = {}
+    # Keine Personen: kein Feld mit Personenbezug (Fehler). Namen von Ratsmitgliedern dürfen seit
+    # dem Entscheid vom 19.12.2026 in amtlichen Texten und KI-Texten stehen; an jeder anderen
+    # Stelle bleibt ein voller Name ein Fehler, denn die Website zeigt keine Namen aus den
+    # Stimmlisten (docs/methode.md), und ein Name in einem anderen Feld wäre ein Weg zur
+    # Auswertung einzelner Ratsmitglieder.
+    name_hits: set[str] = set()
     for path, obj in _walk(rep):
         if isinstance(obj, dict):
             for key, value in obj.items():
@@ -514,25 +522,16 @@ def check_report(
                     )
         elif isinstance(obj, str) and member_names and any(n in obj for n in member_names):
             field = path.rsplit(".", 1)[0] if path.rsplit(".", 1)[-1] in LANGS else path
-            name_hits[field] = any(k in field for k in OFFICIAL_TEXT_KEYS)
-    for field, official in sorted(name_hits.items()):
-        if official:
-            findings.warning(
-                "P4",
-                "person_name_official",
-                f"{rid}: {field}",
-                "Name eines Ratsmitglieds in amtlichem Text (zitiert, nicht ausgewertet)",
-            )
-        else:
-            # Ziel für --text-findings nur in einem Satz oder Beleg einer Textart
-            err(
-                "person_name",
-                field,
-                "Name eines Ratsmitglieds im Export",
-                expected="kein voller Name",
-                actual="voller Name (nicht im Log)",
-                target=target_for_path(rep, field),
-            )
+            if not (any(k in field for k in OFFICIAL_TEXT_KEYS) or AI_TEXT_PATH.match(field)):
+                name_hits.add(field)
+    for field in sorted(name_hits):
+        err(
+            "person_name",
+            field,
+            "Name eines Ratsmitglieds ausserhalb amtlicher Texte und KI-Texte",
+            expected="amtlicher Text, KI-Text oder kein voller Name",
+            actual="voller Name (nicht im Log)",
+        )
 
 
 CLOCK_TIME = re.compile(r"([01][0-9]|2[0-3]):[0-5][0-9]")

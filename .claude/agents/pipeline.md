@@ -11,7 +11,7 @@ zugehörige Tests in `tests/`.
 
 Regeln:
 - Schwellen nur in `config/rules.yaml`, Version erhöhen. Keine Zahl aus einem Sprachmodell.
-- Keine Auswertung einzelner Ratsmitglieder, keine Personennamen.
+- Keine Auswertung einzelner Ratsmitglieder; Namen nur, wo sie zur Sache gehören (CLAUDE.md).
 - `checks/` änderst du nie. Ändert sich eine Regel oder ein Exportfeld, beschreibst du die neue Regel
   in `docs/methode.md` so genau, dass sie ohne deinen Code nachgerechnet werden kann, und meldest dem
   Hauptthread, was checks nachziehen muss.

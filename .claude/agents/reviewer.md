@@ -14,7 +14,7 @@ Vorgehen:
 2. Testdaten wie in `docs/pruefen.md`, `npm run build`, `npx vite preview --port 4173`.
 3. Checkliste abarbeiten: Navigation, Responsiv (Überlauf, Bilder 390/768/1280, dunkel, fr/it),
    Tippflächen, WCAG 2.2 AA, SEO, Betrieb (`.kpis`, `a.home-cta`, CSP, Dateizahl), Inhalt
-   (Wortlaut, Rechtsregeln, Zeitbezug der Zahlen, unter 30 nur Anzahlen, keine Personennamen).
+   (Wortlaut, Rechtsregeln, Zeitbezug der Zahlen, unter 30 nur Anzahlen, Namen von Ratsmitgliedern nur, wo sie zur Sache gehören).
 4. Bei Dateien, die ins Repo kommen: keine Hostnamen, Zugänge, Geräte, Personendaten und keine
    Notizen, die nicht den Monitor selbst betreffen.
 

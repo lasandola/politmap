@@ -77,7 +77,9 @@ def test_recheck_due(record):  # noqa: F811
     assert runner.recheck_due(stored(rec, [de]), SETTINGS)
     assert runner.recheck_due(stored(rec, [de], prompt_version=None), SETTINGS)
     assert runner.recheck_due(stored(rec, [de], prompt_version="9"), SETTINGS)  # als Zahl
-    assert not runner.recheck_due(stored(rec, [de], prompt_version="14"), SETTINGS)
+    assert not runner.recheck_due(
+        stored(rec, [de], prompt_version=SETTINGS.prompt_version), SETTINGS
+    )
     assert not runner.recheck_due(stored(rec, []), SETTINGS)
     assert not runner.recheck_due(stored(rec, [NOTE_FR]), SETTINGS)  # nur de zählt
     approved = stored(rec, [de])

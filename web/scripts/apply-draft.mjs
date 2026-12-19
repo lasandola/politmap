@@ -4,9 +4,9 @@
 // Schreibt nur src/content/seiten/<seite>.json für Seiten aus schema.json; alles andere bricht ab.
 // KI-Texte (Teil `businesses`, Dashboard): hier nur Form und Stand prüfen und die Aktionen ohne
 // Satztext auflisten (Commit-Text, mit übersteuerten harten Regeln); die Dateien ändert danach
-// `python -m pipeline.texts apply-draft`. Namen von Ratsmitgliedern (neue Namen in einer
-// Bearbeitung, ein voller Name bei override person_name) prüft erst die Pipeline: Die Namen
-// kommen aus den Rohdaten, und die lädt der Workflow erst nach diesem Schritt. `translate` (fr und
+// `python -m pipeline.texts apply-draft`. Namen von Ratsmitgliedern sperren seit
+// config/texts.yaml 0.22.0 nicht mehr; die Pipeline meldet sie danach als Hinweis person_name
+// (mit den Namen aus den Rohdaten, die der Workflow erst nach diesem Schritt lädt). `translate` (fr und
 // it nach einer Bearbeitung in de neu übersetzen) steht in der Liste als Auftrag; welche Aufträge
 // gelten, schreibt danach `pipeline.texts apply-draft --translate-out`. Neue Belege (`facts`,
 // im amtlichen Text markiert) und neue Sätze (hinten angehängt) prüft es hier nur in der Form;

@@ -406,7 +406,7 @@ def test_offline_without_raw_fails(raw, tmp_path):
 
 
 def test_config_and_prompts():
-    assert SETTINGS.version == "0.21.0" and SETTINGS.prompt_version == "14"
+    assert SETTINGS.version == "0.22.0" and SETTINGS.prompt_version == "15"
     writer, checker = V.probe_models(SETTINGS, CFG)
     assert writer.key == "gemma-4-31b" and checker.key == "kimi-k2.6"
     assert float(CFG["max_chf"]) == 0.5

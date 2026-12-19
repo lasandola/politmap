@@ -3,14 +3,13 @@
 `python -m pipeline.texts dashboard --export <Ordner> --out <Datei> [--raw <Rohdaten>]` liest
 content/businesses/, die Exporte der Sessionen (<rat>-<session>.json) und auf Wunsch die
 Rohdaten. Es schreibt eine JSON-Datei, die nur hinter dem Login der Redaktion liegt: Sie
-enthält alle Sätze, auch solche mit einem Befund person_name, damit man sie bearbeiten kann.
+enthält alle Sätze, auch gesperrte, damit man sie bearbeiten kann.
 Kein Sprachmodell, keine Kennzahl. Ausgang pro Textart und Sprache aus release_state, wie im
 Export. Von Hand übersteuerte harte Regeln (seit 0.19.0) stehen pro Textart und Sprache unter
 kinds[K].overridden, ein übersteuerter Befund hat overridden true und behält hard. Die Regeln
 unter review.not_overridable stehen oben unter notOverridable und gelten nie als übersteuert.
-Mit --raw rechnet es wie der Export mit den Namen der Ratsmitglieder: Ein voller Name (Vor- und
-Nachname) in einem Satz oder Beleg sperrt die Textart in dieser Sprache, person_name gilt dort
-nicht als übersteuert, und kinds[K].fullName nennt die Sprachen (nie den Namen).
+Namen von Ratsmitgliedern sperren seit 0.22.0 nicht mehr (person_name ist ein Hinweis); das Feld
+kinds[K].fullName (bis 0.21.0) entfällt.
 Seit 0.19.4 nennt kinds[K].handLanguages die gültig von Hand freigegebenen Sprachen
 (checks.hand_languages) und kinds[K].translateDue die Sprachen, die ein Lauf mit
 --translate K jetzt neu übersetzen würde (checks.translate_due, dieselbe Regel wie der Lauf).
@@ -43,10 +42,8 @@ from .checks import (
     ai_findings_as_rules,
     facts_error_count,
     finding_overridden,
-    full_name_kinds,
     hand_languages,
     hand_overrides,
-    names_for,
     release_state,
     translate_due,
 )
@@ -244,11 +241,11 @@ def _why(record: dict, kind: str, kr: KindRelease, settings: TextSettings) -> li
     return labels + [r for r in reasons if r not in labels]
 
 
-def _findings(record: dict, settings: TextSettings, names=None) -> list[dict]:
+def _findings(record: dict, settings: TextSettings) -> list[dict]:
     """Befunde fail und warn aus Regeln und KI-Prüfung, mit Bezeichnung, «hard» und
     «overridden» (harter Befund überall, wo er gilt, von Hand übersteuert). Das Detail nennt
-    keine Namen (person_name speichert nur «nennt ein Ratsmitglied»); mit shortDetail (ai_unclear,
-    seit 0.20.4) steht dieser kurze Text statt der Begründung."""
+    keine Namen (der Hinweis person_name speichert nur «nennt ein Ratsmitglied»); mit
+    shortDetail (ai_unclear, seit 0.20.4) steht dieser kurze Text statt der Begründung."""
     checks = record.get("checks") or {}
     out = []
     for source, items in (
@@ -266,7 +263,7 @@ def _findings(record: dict, settings: TextSettings, names=None) -> list[dict]:
                     "label": settings.review_text("labels", check),
                     "level": level,
                     "hard": level == "fail" and settings.is_hard(check),
-                    "overridden": finding_overridden(record, x, settings, names),
+                    "overridden": finding_overridden(record, x, settings),
                     "source": source,
                     "lang": x.get("lang"),
                     "kind": x.get("text"),
@@ -399,15 +396,12 @@ def business_entry(
     online: set[str],
     source_hash: str | None,
     url: str | None,
-    names=None,
 ) -> dict:
-    """Eintrag eines Geschäfts mit Datei. names: Namen der Ratsmitglieder aus den Rohdaten
-    (nur mit --raw), wie im Export. source_hash: Fingerabdruck der Quelle aus den Rohdaten,
-    sonst None (dann zählt für translateDue nur review.status)."""
+    """Eintrag eines Geschäfts mit Datei. source_hash: Fingerabdruck der Quelle aus den
+    Rohdaten, sonst None (dann zählt für translateDue nur review.status)."""
     review = record.get("review") or {}
     family = _checker_family(settings)
-    rel = release_state(record, settings, source_hash, names)
-    named = full_name_kinds(record, settings, names)
+    rel = release_state(record, settings, source_hash)
     changed = source_hash is not None and (record.get("source") or {}).get("hash") != source_hash
     if record.get("error"):
         state = "ohne"
@@ -425,17 +419,13 @@ def business_entry(
     for kind in TEXT_KINDS:
         kr = rel.kinds[kind]
         kind_state = {"ohne": "ohne", "abgelehnt": "abgelehnt"}.get(state, STATES[kr.state])
-        over = (
-            hand_overrides(record, kind, settings, names=names) if settings.release_per_kind else {}
-        )
-        full = [lang for lang in settings.languages if (kind, lang) in named]
+        over = hand_overrides(record, kind, settings) if settings.release_per_kind else {}
         kinds[kind] = {
             "state": kind_state,
             "online": kind in online,
             "why": [] if state == "ohne" else _why(record, kind, kr, settings),
             "langs": {} if state == "ohne" else {k: STATES[v] for k, v in kr.langs.items()},
             "overridden": {} if state == "ohne" else over,
-            "fullName": [] if state == "ohne" else full,
             "handLanguages": [] if state == "ohne" else hand_languages(record, kind, settings),
             "translateDue": (
                 []
@@ -471,7 +461,7 @@ def business_entry(
             x["id"]: {"quote": x.get("quote", ""), "field": x.get("field"), "lang": x.get("lang")}
             for x in record.get("facts") or []
         },
-        "findings": _findings(record, settings, names),
+        "findings": _findings(record, settings),
         "review": review,
         "history": _history(record, settings),
         "previous": {
@@ -622,7 +612,6 @@ def build_with_sources(
         if snapshots
         else {}
     )
-    names = names_for(snapshots, settings) if snapshots else None
     businesses = []
     for bid in sorted(catalog.members):
         sessions = sorted(catalog.members[bid])
@@ -642,7 +631,6 @@ def build_with_sources(
                 online,
                 src.hash() if src else None,
                 info.get("url"),
-                names,
             )
         )
     businesses.sort(

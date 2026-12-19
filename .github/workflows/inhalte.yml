@@ -8,10 +8,11 @@ name: Inhalte
 # - Job «pruefen» holt den Entwurf von der Website, schreibt nur web/src/content/seiten/*.json
 #   und prüft wie die CI (check-content, npm test, Build). Er hat kein Schreibrecht.
 # - KI-Texte (Teil `businesses` aus dem Dashboard, docs/inhalte.md): Derselbe Job lädt die
-#   Rohdaten der Legislaturen der Geschäfte im Entwurf (Regeln wie «Name eines Ratsmitglieds»,
-#   Quelle) und übernimmt Freigaben, Ablehnungen und Bearbeitungen mit
-#   `pipeline.texts apply-draft` (Basis-Hash wie auf main, sonst Abbruch; Abbruch auch, wenn eine Bearbeitung ein Ratsmitglied nennt;
-#   Regeln und Status neu), danach tests/test_texts_content.py.
+#   Rohdaten der Legislaturen der Geschäfte im Entwurf (Regeln wie «Zitat im amtlichen Text»,
+#   Hinweis «Name eines Ratsmitglieds», Quelle) und übernimmt Freigaben, Ablehnungen und
+#   Bearbeitungen mit `pipeline.texts apply-draft` (Basis-Hash wie auf main, sonst Abbruch; Namen
+#   von Ratsmitgliedern sperren seit config/texts.yaml 0.22.0 nicht mehr, Entscheid vom
+#   19.12.2026; Regeln und Status neu), danach tests/test_texts_content.py.
 #   Erlaubt sind danach nur web/src/content/seiten/*.json und content/businesses/<id>.yaml der
 #   Geschäfte im Entwurf, nur geändert, nichts neu.
 # - fr und it neu übersetzen (Häkchen «fr und it danach neu übersetzen» im Dashboard, Entscheid
@@ -42,10 +43,10 @@ name: Inhalte
 #   Entwurfs und ob die Variable SITE_URL gesetzt ist (nur ob, nicht der Wert) und nennt, was
 #   fehlt. Secrets braucht der Workflow nicht, Pull Requests legt er keine an.
 # - checks texts (M1, 17.12.2026): Nach «KI-Texte übernehmen und prüfen» prüft checks/ die
-#   geänderten Dateien gegen die Rohdaten (Zitat im amtlichen Text, Name eines Ratsmitglieds).
-#   Ein Befund, den die Datei auf main noch nicht hatte, lässt den Entwurf scheitern (Meldung
-#   mit Nummer, Textart, Sprache und Code, nie Satztext). checks ist keine KI; Zitat- und
-#   Namensregeln lassen sich nie übersteuern (docs/texte.md). Alte Befunde der Datei sperren den
+#   geänderten Dateien gegen die Rohdaten (Zitat im amtlichen Text und die übrigen Regeln aus
+#   docs/texte.md). Ein Befund, den die Datei auf main noch nicht hatte, lässt den Entwurf
+#   scheitern (Meldung mit Nummer, Textart, Sprache und Code, nie Satztext). checks ist keine KI;
+#   die Zitatregel lässt sich nie übersteuern (docs/texte.md). Alte Befunde der Datei sperren den
 #   Entwurf nicht, sie stehen nur als Hinweis da.
 # - Störungen (M7): Der Job «Störungen» meldet einen roten Lauf als Issue «Störung: Inhalte …»
 #   und schliesst es mit dem nächsten grünen. Kein Nachversuch: Ein Mensch schickt den Entwurf
@@ -148,7 +149,7 @@ jobs:
         run: |
           uv sync --locked
           # Legislaturen der Geschäfte im Entwurf und die neuste mit KI-Texten (Namen neu Gewählter
-          # für person_name), gerechnet wie im Dashboard (pipeline/texts/dashboard.py)
+          # für den Hinweis person_name), gerechnet wie im Dashboard (pipeline/texts/dashboard.py)
           legislatures=$(uv run python - "$RUNNER_TEMP/ids.txt" <<'PY'
           import sys
           from pathlib import Path
@@ -169,10 +170,10 @@ jobs:
             uv run python -m pipeline.texts download --legislature "$legislature"
           done
       # Freigaben und Bearbeitungen übernehmen und neu prüfen. Ein Exit-Code ungleich 0 bricht ab,
-      # main bleibt unverändert: z. B. Datei inzwischen geändert, oder eine Bearbeitung nennt
-      # vermutlich ein Ratsmitglied (mehr Befunde person_name als vorher; Namen dürfen nie ins
-      # öffentliche Repo). Andere neue harte Befunde sind erlaubt, sperren die Textart und stehen
-      # in der Zusammenfassung (docs/texte.md, Entwurf übernehmen).
+      # main bleibt unverändert: z. B. Datei inzwischen geändert. Ein Name eines Ratsmitglieds
+      # ergibt seit config/texts.yaml 0.22.0 nur den Hinweis person_name. Neue harte Befunde sind
+      # erlaubt, sperren die Textart und stehen in der Zusammenfassung (docs/texte.md, Entwurf
+      # übernehmen).
       - name: KI-Texte übernehmen und prüfen
         id: ki
         if: steps.apply.outputs.ids != ''

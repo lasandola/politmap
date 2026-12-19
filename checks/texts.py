@@ -11,10 +11,11 @@ Export», «Freigabe pro Textart» mit «Nachrechnung», «Freigabe von Hand», 
 Textart»). Die Hashes der Sätze und der Datei (texts.fileHash) rechnet diese Datei selbst nach
 der Doku.
 
-Voller Name (seit 0.19.0, nur mit Rohdaten): V(K) nach «Freigabe pro Textart», die Namen in
-der Form von raw.full_names aus denselben Einzelstimmen wie die Namensprüfung in invariants.py,
-nur im Speicher. Eine Textart aus V(K) ist gesperrt wie mit einem harten Befund person_name,
-den nichts aufhebt; ihre Sperre braucht dann keine KI-Prüfung.
+Namen von Ratsmitgliedern (seit config/texts.yaml 0.22.0, Entscheid vom 19.12.2026): V(K), die
+Sperre einer Textart mit vollem Namen (0.19.0 bis 0.21.0), entfällt. Die Freigabe hängt nur
+von Datei und Konfiguration ab, nicht von den Rohdaten; person_name ist ein Hinweis (warn),
+keine harte Regel, und steht es unter overrides, hebt es nichts auf. FullNames und
+full_name_places braucht nur noch `checks texts` (text_files.py) für seine Hinweise.
 
 KI-Prüfung nur, wo sie sperren kann (seit 0.19.5, Entscheid K37): A(K) und S(K) nach «Freigabe
 pro Textart». Ist jede Sprache aus ai_check.blocking_languages in K gültig von Hand freigegeben,
@@ -32,7 +33,7 @@ import json
 import re
 import unicodedata
 from collections.abc import Iterable
-from functools import cache, lru_cache
+from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import NamedTuple
@@ -51,10 +52,6 @@ REVIEW_STATUS = {"unreviewed", "reviewed"}
 # Zurückgehalten von checks): a-z, 0-9 und _, beginnend mit einem Buchstaben, höchstens 64
 FINDING_CODE = re.compile(r"[a-z][a-z0-9_]{0,63}")
 BUSINESS_KEY = re.compile(r"[1-9][0-9]*")
-# Pfad eines Satzes in einem Bericht (invariants._walk): businesses.<id>.texts.<Textart>.<L>[i]
-TEXT_PATH = re.compile(
-    r"businesses\.([^.\[]+)\.texts\.(" + "|".join(KINDS) + r")\.(" + "|".join(LANGS) + r")\["
-)
 
 
 def business_id(key: object, b: object) -> int | None:
@@ -77,16 +74,6 @@ def text_target(key: object, b: object, kind: object, lang: object = None) -> Te
     if bid is None or kind not in KINDS:
         return None
     return TextTarget(bid, str(kind), lang if lang in LANGS else None)
-
-
-def target_for_path(rep: dict, path: str) -> TextTarget | None:
-    """Ziel eines Befunds im ganzen Bericht nach seinem Pfad (person_name in invariants.py):
-    nur ein Satz einer Textart (Text oder Beleg), sonst None."""
-    m = TEXT_PATH.match(path)
-    if m is None:
-        return None
-    b = (rep.get("businesses") or {}).get(m[1])
-    return text_target(m[1], b, m[2], m[3]) if isinstance(b, dict) else None
 
 
 def source_fields(path: Path = CONFIG / "texts.yaml") -> dict[str, str]:
@@ -182,12 +169,6 @@ class FullNames:
         if self._raw is not None and self._raw.search(text):
             return True
         return self._comparable is not None and bool(self._comparable.search(comparable(text)))
-
-
-@lru_cache(maxsize=4)
-def full_names_matcher(names: frozenset[str]) -> FullNames:
-    """Ein Abgleich pro Namensmenge (die Berichte eines Laufs teilen meist dieselbe)."""
-    return FullNames(names)
 
 
 def _get(data: dict, path: str):
@@ -629,7 +610,8 @@ def facts_by_id(stored: dict) -> dict[str, list[dict]]:
 
 def full_name_places(stored: dict, kind: str, lang: str, names: FullNames) -> list[str]:
     """Stellen von K in L mit vollem Namen, ohne den Namen: «[i]» für Satz i, «[i].facts[<id>]»
-    für Zitat oder Aussage (quote, statement) eines Fakts, den Satz i unter facts nennt."""
+    für Zitat oder Aussage (quote, statement) eines Fakts, den Satz i unter facts nennt. Seit
+    config/texts.yaml 0.22.0 nur für Hinweise (text_files.py), nie für die Freigabe."""
     facts = facts_by_id(stored)
     out = []
     for i, s in enumerate(((stored.get("texts") or {}).get(lang) or {}).get(kind) or []):
@@ -644,21 +626,6 @@ def full_name_places(stored: dict, kind: str, lang: str, names: FullNames) -> li
             ):
                 out.append(f"[{i}].facts[{fid}]")
     return list(dict.fromkeys(out))
-
-
-def full_name_languages(
-    stored: dict, kind: str, langs: tuple[str, ...], names: FullNames
-) -> list[str]:
-    """V(K) seit config/texts.yaml 0.19.0 (docs/texte.md, Freigabe pro Textart): die Sprachen L,
-    in denen ein Satz von K in L oder Zitat oder Aussage (quote, statement; Form der Belegliste
-    in config/prompts/facts.md) eines Fakts aus facts, dessen ID ein Satz von K in L unter facts
-    nennt, einen vollen Namen enthält. Ein Fakt, den kein Satz nennt, zählt nicht."""
-    return [lang for lang in langs if full_name_places(stored, kind, lang, names)]
-
-
-def named_kinds(stored: dict, langs: tuple[str, ...], names: FullNames) -> dict[str, list[str]]:
-    """V(K) für jede Textart K der Datei."""
-    return {kind: full_name_languages(stored, kind, langs, names) for kind in KINDS}
 
 
 def finding_blocks(stored: dict, kind: str, released: dict[str, list[str]], cfg: dict) -> list[str]:
@@ -741,24 +708,12 @@ def release_blocks(
     released: dict[str, list[str]],
     cfg: dict,
     withheld=(),
-    named: dict[str, list[str]] | None = None,
 ) -> list[str]:
     """Gründe, aus denen K nach der Freigaberegel (docs/texte.md, Freigabe pro Textart) nicht
     erscheinen darf; leer: Die Datei erlaubt K. withheld: checks.withheld des Exports (für
-    Regel 8). named: V(K) jeder Textart (nur mit Rohdaten, sonst None). Ohne Satztext, ohne
-    Namen und ohne Detail der Befunde."""
+    Regel 8). Nur aus Datei und Konfiguration, seit 0.22.0 ohne V(K) und ohne Rohdaten. Ohne
+    Satztext und ohne Detail der Befunde."""
     reasons: list[str] = []
-    if named:
-        # Schritt 3, Voller Name: gesperrt wie mit einem harten Befund person_name an K in L,
-        # den weder Freigabe noch Übersteuern aufheben; ohne release.per_kind nichts
-        if not _per_kind_release(cfg):
-            if any(named.values()):
-                reasons.append("voller Name eines Ratsmitglieds (V(K)) ohne release.per_kind")
-        elif named.get(kind):
-            reasons.append(
-                f"voller Name eines Ratsmitglieds ({', '.join(named[kind])}, V(K), "
-                "nicht übersteuerbar)"
-            )
     status = (stored.get("checks") or {}).get("status")
     if status is not None and status not in ("ok", "warn", "fail"):
         # Ohne Eintrag (unvollständige Datei) folgt aus dem Status nichts
@@ -942,14 +897,12 @@ def _check_key_order(kinds: object, err) -> None:
             )
 
 
-def _check_shown(
-    stored: dict, released, withheld, shown, cfg, err, blocks, named=None, target=None
-) -> None:
+def _check_shown(stored: dict, released, withheld, shown, cfg, err, blocks, target=None) -> None:
     """Jede erschienene Textart gegen die Freigaberegel der Datei (blocks: release_blocks oder
-    nur finding_blocks; named: V(K) oder None). target: Textart -> Ziel des Befunds (Geschäft
-    und Textart, für --text-findings) oder None."""
+    nur finding_blocks). target: Textart -> Ziel des Befunds (Geschäft und Textart, für
+    --text-findings) oder None."""
     for kind in shown:
-        reasons = blocks(stored, kind, released, cfg, withheld, named)
+        reasons = blocks(stored, kind, released, cfg, withheld)
         if reasons:
             err(
                 "text_withheld",
@@ -973,15 +926,13 @@ def _compare_file(
     err,
     findings: Findings,
     where: str,
-    names: FullNames | None = None,
     by_checks=(),
     target=None,
 ) -> None:
     """Export gegen content/businesses/<id>.yaml, je nach texts.fileHash (docs/texte.md,
-    Freigabe pro Textart, Nachrechnung): voll, eingeschränkt oder gar nicht. names: volle Namen
-    aus den Rohdaten (None: ohne Rohdaten, V(K) nicht nachrechenbar). by_checks: Textarten
-    unter checks.withheldByChecks (von checks zurückgehalten, seit texts.yaml 0.20.0). target:
-    Textart -> Ziel eines Befunds (für --text-findings)."""
+    Freigabe pro Textart, Nachrechnung): voll, eingeschränkt oder gar nicht. by_checks:
+    Textarten unter checks.withheldByChecks (von checks zurückgehalten, seit texts.yaml 0.20.0).
+    target: Textart -> Ziel eines Befunds (für --text-findings)."""
     langs = _languages(cfg)
     checks = t.get("checks") or {}
     review = t.get("review") or {}
@@ -1009,14 +960,13 @@ def _compare_file(
                 actual=f"{m.in_export} Sätze",
             )
         released = hand_released(stored, langs)
-        named = None if names is None else named_kinds(stored, langs, names)
         if no_ai:
             # Ohne KI-Prüfung darf eine Textart nur gesperrt sein, wenn sie abgelehnt ist, Regel
-            # 8 die einfache Sprache sperrt oder sie einen vollen Namen nennt (V(K), nur mit
-            # Rohdaten), checks sie zurückhielt (withheldByChecks, seit 0.20.0; Regel 8 mit
-            # zurückgehaltener Zusammenfassung zählt oben mit), oder jede erschienene voll von
-            # Hand freigegeben ist oder A(K) mit leerem S(K) erfüllt (seit 0.19.5; sie braucht
-            # dann keine).
+            # 8 die einfache Sprache sperrt, checks sie zurückhielt (withheldByChecks, seit
+            # 0.20.0; Regel 8 mit zurückgehaltener Zusammenfassung zählt oben mit), oder jede
+            # erschienene voll von Hand freigegeben ist oder A(K) mit leerem S(K) erfüllt (seit
+            # 0.19.5; sie braucht dann keine). Ein voller Name (V(K)) erklärt seit 0.22.0
+            # nichts mehr, mit und ohne Rohdaten.
             unexplained = [
                 kind
                 for kind in withheld
@@ -1024,7 +974,6 @@ def _compare_file(
                     kind in by_checks
                     or _rejected(stored, kind)
                     or (kind == "summaryEasy" and rule8_blocks_easy(stored, withheld, langs))
-                    or (named is not None and named.get(kind))
                 )
             ]
             excused = all(
@@ -1035,32 +984,18 @@ def _compare_file(
                 )
                 for kind in shown
             )
-            if unexplained and not excused and named is None:
-                # Ohne Rohdaten bleibt offen, ob ein voller Name sie sperrt: nur ein Hinweis,
-                # entschieden wird mit Rohdaten (Datenlauf und Website-Bau prüfen mit --raw)
-                findings.warning(
-                    "P4",
-                    "text_withheld_unverified",
-                    f"{where}.checks.aiCheck",
-                    "Gesperrte Textart ohne KI-Prüfung, weder abgelehnt noch nach Regel 8 "
-                    "gesperrt, und nicht jede erschienene voll von Hand freigegeben oder mit "
-                    "A(K) und leerem S(K): ohne Rohdaten nicht entscheidbar, ob ein voller "
-                    "Name (V(K)) sie sperrt",
-                    expected="Ausnahme mit Rohdaten nachgerechnet (--raw)",
-                    actual=unexplained,
-                )
-            elif unexplained and not excused:
+            if unexplained and not excused:
                 err(
                     "text_withheld",
                     "checks.aiCheck",
                     "Gesperrte Textart ohne KI-Prüfung, weder abgelehnt noch nach Regel 8 "
-                    "gesperrt noch mit vollem Namen (V(K)), und nicht jede erschienene voll von "
+                    "gesperrt noch von checks zurückgehalten, und nicht jede erschienene voll von "
                     "Hand freigegeben oder mit A(K) und leerem S(K) (content/businesses; "
                     f"{', '.join(unexplained)})",
                     expected=True,
                     actual=checks.get("aiCheck"),
                 )
-        _check_shown(stored, released, withheld, shown, cfg, err, release_blocks, named, target)
+        _check_shown(stored, released, withheld, shown, cfg, err, release_blocks, target)
         file_status = (stored.get("checks") or {}).get("status")
         expected_status = "warn" if withheld or file_status == "fail" else file_status
         if file_status is not None and checks.get("status") != expected_status:
@@ -1118,10 +1053,8 @@ def _compare_file(
         )
 
 
-def _finding_blocks_only(
-    stored: dict, kind: str, released, cfg: dict, withheld, named=None
-) -> list[str]:
-    """Export ohne fileHash (vor 0.17.0): nur Befunde fail, V(K) gab es noch nicht."""
+def _finding_blocks_only(stored: dict, kind: str, released, cfg: dict, withheld) -> list[str]:
+    """Export ohne fileHash (vor 0.17.0): nur Befunde fail."""
     return finding_blocks(stored, kind, released, cfg)
 
 
@@ -1130,17 +1063,14 @@ def check_texts(
     findings: Findings,
     content: Path | None = None,
     cfg: dict | None = None,
-    member_names: Iterable[str] | None = None,
 ) -> None:
     """Kennzeichnung und Form der KI-Texte, gegen content/businesses.
 
     content: Ordner der gespeicherten Texte (Standard content/businesses), cfg: Inhalt von
-    config/texts.yaml (Standard die Datei). Beides nur für Tests. member_names: volle Namen aus
-    den Einzelstimmen der Rohdaten des Berichts (raw.full_names, dieselben wie für die
-    Namensprüfung in invariants.py); None ohne Rohdaten, dann ist V(K) nicht nachrechenbar.
+    config/texts.yaml (Standard die Datei). Beides nur für Tests. Seit config/texts.yaml 0.22.0
+    ohne Namen der Ratsmitglieder: Die Freigabe hängt nicht von den Rohdaten ab.
     """
     cfg = _text_config() if cfg is None else cfg
-    names = None if member_names is None else full_names_matcher(frozenset(member_names))
     rid = rep.get("id", "?")
     for key, b in sorted((rep.get("businesses") or {}).items()):
         t = b.get("texts")
@@ -1282,7 +1212,6 @@ def check_texts(
             err,
             findings,
             where,
-            names,
             by_checks,
             lambda kind, k=key, e=b: text_target(k, e, kind),
         )

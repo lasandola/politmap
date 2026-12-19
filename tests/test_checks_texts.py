@@ -10,9 +10,9 @@ schreibt die Datei und setzt fileHash im Export auf den Hash ihrer Bytes (voller
 ausser ein Fall gibt ihn vor (None: fehlt, eingeschränkter Vergleich; anderer Wert: Datei neuer
 als der Export, kein Vergleich).
 
-Volle Namen (V(K), seit 0.19.0): `run` prüft wie mit Rohdaten, mit den Namen erfundener
-Ratsmitglieder (wie in den Testdaten der Pipeline, nie echte), die in keinem Satz stehen;
-names=None prüft ohne Rohdaten.
+Namen von Ratsmitgliedern (config/texts.yaml 0.22.0, Entscheid vom 19.12.2026): V(K), die
+Sperre mit vollem Namen (0.19.0 bis 0.21.0), entfällt, person_name ist ein Hinweis (warn) und
+keine harte Regel. Die Namen in den Fällen gehören erfundenen Ratsmitgliedern, nie echten.
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ from checks.texts import (
     FullNames,
     check_texts,
     file_hash,
-    full_name_languages,
+    full_name_places,
     hand_released,
     kind_hash,
     lang_hash,
@@ -202,11 +202,9 @@ def run(
     folder: Path,
     cfg: dict | None = None,
     file_hash: object = MATCH,
-    names: object = NAMES,
 ) -> Findings:
     """Datei schreiben und den Export prüfen. file_hash MATCH: der Hash der geschriebenen Datei
-    (ohne Datei: kein fileHash), None: kein fileHash, sonst dieser Wert. names: volle Namen aus
-    den Rohdaten, None: ohne Rohdaten."""
+    (ohne Datei: kein fileHash), None: kein fileHash, sonst dieser Wert."""
     folder.mkdir(parents=True, exist_ok=True)
     rep = copy.deepcopy(rep)
     texts = rep["businesses"][str(BID)]["texts"]
@@ -219,7 +217,7 @@ def run(
     elif file_hash is not None:
         texts["fileHash"] = file_hash
     f = Findings()
-    check_texts(rep, f, content=folder, cfg=CFG if cfg is None else cfg, member_names=names)
+    check_texts(rep, f, content=folder, cfg=CFG if cfg is None else cfg)
     return f
 
 
@@ -356,7 +354,7 @@ def test_soft_finding_without_lang_needs_all_languages(tmp_path):
 def test_hard_finding_released_by_hand_is_error(tmp_path):
     file = stored(
         "fail",
-        [rule("person_name", "summary", "de")],
+        [rule("unknown_fact", "summary", "de")],
         kinds={"summary": approved("summary")},
     )
     kinds = {"summary": {"date": "2026-12-16", "languages": ["de", "fr", "it"]}}
@@ -365,8 +363,29 @@ def test_hard_finding_released_by_hand_is_error(tmp_path):
     # Meldung ohne Satztext und ohne Detail, mit Regel, Sprache und «hart»
     f = run(report(export_texts(file, review_kinds=kinds)), file, tmp_path / "b")
     msg = f.errors()[0].message
-    assert "person_name (de, hart, nicht übersteuert)" in msg
+    assert "unknown_fact (de, hart, nicht übersteuert)" in msg
     assert "Testbefund" not in msg and "Satz" not in msg
+
+
+@pytest.mark.parametrize("kind", ["summary", None], ids=["an_k", "ohne_textart"])
+def test_person_name_is_no_hard_rule(tmp_path, kind):
+    """Seit config/texts.yaml 0.22.0: person_name ist warn und nicht unter review.hard_checks.
+    Als Hinweis sperrt er nichts, auch ohne Freigabe. Ein Befund fail aus einer älteren Datei
+    ist weich: Eine Freigabe von Hand hebt ihn ohne Übersteuern auf."""
+    assert CFG["checks"]["levels"]["person_name"] == "warn"
+    assert "person_name" not in CFG["review"]["hard_checks"]
+    file = stored("warn", [rule("person_name", kind, "de", level="warn")])
+    assert errors(run(report(export_texts(file)), file, tmp_path)) == {}
+    full = {k: approved(k) for k in KINDS}
+    file = stored("fail", [rule("person_name", kind, "de")], kinds=full)
+    rep = report(export_texts(file, review_kinds={k: ALL for k in KINDS}))
+    assert errors(run(rep, file, tmp_path / "frei")) == {}
+    # Mutationsprobe: ohne Freigabe von Hand sperrt der alte Befund fail wie jeder weiche
+    file["review"].pop("kinds")
+    f = run(report(export_texts(file)), file, tmp_path / "ohne")
+    shown = ["summary"] if kind else list(KINDS)
+    assert errors(f) == {"text_withheld": [KIND_WHERE[k] for k in shown]}
+    assert "person_name" in f.errors()[0].message and "weich" in f.errors()[0].message
 
 
 def test_soft_finding_without_kind_needs_full_release(tmp_path):
@@ -554,15 +573,15 @@ def test_other_hard_rule_blocks_again(tmp_path):
     """Übersteuert ist nur die genannte Regel: ein harter Befund einer anderen Regel sperrt."""
     file = stored(
         "fail",
-        [rule("sentence_without_fact", "summary", "de"), rule("person_name", "summary", "de")],
+        [rule("sentence_without_fact", "summary", "de"), rule("fact_marker", "summary", "de")],
         kinds={"summary": approved("summary", overrides={"de": ["sentence_without_fact"]})},
     )
     f = run(report(export_texts(file, review_kinds={"summary": ALL})), file, tmp_path)
     assert errors(f) == {"text_withheld": [SUMMARY]}
     msg = f.errors()[0].message
-    assert "person_name (de, hart, nicht übersteuert)" in msg and "sentence_without_fact" not in msg
+    assert "fact_marker (de, hart, nicht übersteuert)" in msg and "sentence_without_fact" not in msg
     entry = file["review"]["kinds"]["summary"]
-    entry["overrides"] = {"de": ["person_name", "sentence_without_fact"]}
+    entry["overrides"] = {"de": ["fact_marker", "sentence_without_fact"]}
     rep = report(export_texts(file, review_kinds={"summary": ALL}))
     assert errors(run(rep, file, tmp_path / "beide")) == {}
 
@@ -585,16 +604,16 @@ def test_hard_finding_without_lang_needs_override_in_every_language(tmp_path):
 
 
 def test_hard_finding_without_kind_needs_full_release_and_every_language(tmp_path):
-    """Harter Befund ohne Textart (Schritt 4, z. B. person_name in einem Fakt): K muss voll von
+    """Harter Befund ohne Textart (Schritt 4, z. B. unknown_fact in einem Fakt): K muss voll von
     Hand freigegeben sein und den check in O(K, L) jeder Sprache haben; die Sprache des Befunds
     spielt dafür keine Rolle."""
-    every = {lang: ["person_name"] for lang in LANGS}
+    every = {lang: ["unknown_fact"] for lang in LANGS}
     full = {kind: approved(kind, overrides=every) for kind in KINDS}
-    file = stored("fail", [rule("person_name", None, "de")], kinds=full)
+    file = stored("fail", [rule("unknown_fact", None, "de")], kinds=full)
     rep = report(export_texts(file, review_kinds={kind: ALL for kind in KINDS}))
     assert errors(run(rep, file, tmp_path)) == {}
     # Mutationsprobe: summaryEasy übersteuert nur in de (der Sprache des Befunds)
-    file["review"]["kinds"]["summaryEasy"]["overrides"] = {"de": ["person_name"]}
+    file["review"]["kinds"]["summaryEasy"]["overrides"] = {"de": ["unknown_fact"]}
     f = run(rep, file, tmp_path / "nur_de")
     assert errors(f) == {"text_withheld": ["nr-5216: businesses[26.001].texts.summaryEasy"]}
     assert "nicht übersteuert in fr, it" in f.errors()[0].message
@@ -675,11 +694,11 @@ def test_not_overridable_rule_under_overrides_lifts_nothing(tmp_path, code, kind
     else:
         assert f"{code} (ohne Textart, hart, nicht übersteuert in de, fr, it)" in msg
     assert "Testbefund" not in msg
-    # Gegenprobe der Doku: mit person_name statt der Regel aus N dürfen alle Textarten erscheinen
-    file["checks"]["rules"] = [rule("person_name", kind, "de")]
-    every = {lang: ["person_name"] for lang in LANGS}
+    # Gegenprobe der Doku: mit fact_marker statt der Regel aus N dürfen alle Textarten erscheinen
+    file["checks"]["rules"] = [rule("fact_marker", kind, "de")]
+    every = {lang: ["fact_marker"] for lang in LANGS}
     file["review"]["kinds"] = {k: approved(k, overrides=every) for k in KINDS}
-    assert errors(run(rep, file, tmp_path / "person_name")) == {}
+    assert errors(run(rep, file, tmp_path / "fact_marker")) == {}
 
 
 @pytest.mark.parametrize("kind", ["summary", None], ids=["an_k", "ohne_textart"])
@@ -857,7 +876,7 @@ def test_review_kinds_only_for_shown_kinds(tmp_path):
     """Freigabe von Hand einer gesperrten Textart steht nicht im Export."""
     file = stored(
         "fail",
-        [rule("person_name", "summary", "de")],
+        [rule("unknown_fact", "summary", "de")],
         kinds={"summary": approved("summary")},
     )
     rep = report(export_texts(file, withheld=("summary",)))
@@ -1230,7 +1249,7 @@ def test_rule8_shown_easy_without_response_is_error(tmp_path):
     assert "Regel 8" in msg and "(it)" in msg and "Satz" not in msg
 
 
-# Voller Name (V(K), seit 0.19.0, nur mit Rohdaten) -------------------------------------------
+# Namen von Ratsmitgliedern (seit 0.22.0 keine Sperre, V(K) entfällt) -----------------------
 
 FULL_NAME = "Laut Anna Muster soll das Gesetz gelten."  # erfundenes Ratsmitglied
 AI_WHERE = "nr-5216: businesses[26.001].texts.checks.aiCheck"
@@ -1238,7 +1257,7 @@ AI_WHERE = "nr-5216: businesses[26.001].texts.checks.aiCheck"
 
 def chat_file() -> dict:
     """Text ohne KI-Prüfung mit Status warn (etwa aus dem Chat), ohne gespeicherten Befund
-    person_name: Der volle Name taucht erst in neueren Rohdaten auf."""
+    person_name."""
     return stored("warn", [rule("ai_check_missing", None, level="warn")], ai={})
 
 
@@ -1268,163 +1287,137 @@ def put_name(file: dict, kind: str, where: str) -> None:
         ("Laut Anna\u00a0Muster soll", True),  # Vergleichsform: festes Leerzeichen
         ("Laut Anna  Muster soll", True),  # Vergleichsform: Leerraum
         ("laut anna muster soll", False),  # Gross/klein zählt
-        ("Laut Muster soll", False),  # Nachname allein ist Form (a), nicht V(K)
+        ("Laut Muster soll", False),  # Nachname allein ist Form (a), kein voller Name
         ("Anna und Muster", False),
     ],
 )
 def test_full_name_forms(text, hit):
     """Form (b) unter «Namen von Ratsmitgliedern»: Vorname Nachname und Nachname Vorname als
-    Teilstring oder in der Vergleichsform."""
+    Teilstring oder in der Vergleichsform (für die Hinweise von `checks texts`)."""
     assert FullNames(NAMES).found(text) is hit
     assert FullNames([]).found(text) is False
 
 
-def test_full_name_languages_follow_doc():
-    """V(K): Sprachen, in denen ein Satz von K oder Zitat oder Aussage eines Fakts, den ein Satz
-    von K in dieser Sprache nennt, einen vollen Namen enthält; ein Fakt ohne Satz zählt nicht."""
+def test_full_name_places_follow_doc():
+    """Stellen mit vollem Namen (Hinweise von `checks texts`): Satz von K in L, oder Zitat oder
+    Aussage eines Fakts, den ein Satz von K in L nennt; ein Fakt ohne Satz zählt hier nicht."""
     names = FullNames(NAMES)
     file = stored()
-    assert all(full_name_languages(file, kind, LANGS, names) == [] for kind in KINDS)
+    assert all(full_name_places(file, k, lang, names) == [] for k in KINDS for lang in LANGS)
     put_name(file, "summary", "andere_sprache")
-    assert full_name_languages(file, "summary", LANGS, names) == ["it"]
+    assert full_name_places(file, "summary", "it", names) == ["[1]"]
     put_name(file, "summary", "satz")
-    assert full_name_languages(file, "summary", LANGS, names) == ["de", "it"]
+    assert full_name_places(file, "summary", "de", names) == ["[0]"]
     file = stored()
     put_name(file, "summary", "ungenannt")
-    assert all(full_name_languages(file, kind, LANGS, names) == [] for kind in KINDS)
+    assert all(full_name_places(file, k, lang, names) == [] for k in KINDS for lang in LANGS)
     file["texts"]["de"]["summaryEasy"][1]["facts"] = ["f7"]
-    assert full_name_languages(file, "summaryEasy", LANGS, names) == ["de"]
-    assert full_name_languages(file, "summary", LANGS, names) == []
+    assert full_name_places(file, "summaryEasy", "de", names) == ["[1].facts[f7]"]
+    assert full_name_places(file, "summary", "de", names) == []
     # Fakt mit Zahl als ID, der Satz nennt ihn als Text
     file = stored()
     file["facts"] = [{"id": 3, "field": "submittedText", "lang": "de", "statement": FULL_NAME}]
     file["texts"]["fr"]["teaser"][0]["facts"] = ["3"]
-    assert full_name_languages(file, "teaser", LANGS, names) == ["fr"]
+    assert full_name_places(file, "teaser", "fr", names) == ["[0].facts[3]"]
 
 
-@pytest.mark.parametrize("where", ["satz", "andere_sprache", "zitat", "aussage"])
-def test_withheld_for_full_name_without_ai_check_is_allowed(tmp_path, where):
-    """Der Randfall: Datei ohne KI-Prüfung, Status warn, kein gespeicherter Befund, ein voller
-    Name erst in neueren Rohdaten. Der Export sperrt die Zusammenfassung nach V(K): kein
-    text_withheld."""
+@pytest.mark.parametrize("where", ["satz", "andere_sprache", "zitat", "aussage", "ungenannt"])
+def test_full_name_does_not_excuse_withheld_without_ai_check(tmp_path, where):
+    """Mutationsprobe (seit 0.22.0): Datei ohne KI-Prüfung, kein Befund, ein voller Name in der
+    Zusammenfassung. Bis 0.21.0 erklärte V(K) ihre Sperre; heute erklärt der Name nichts, und
+    die Sperre ohne KI-Prüfung ist ein Fehler, ohne Hinweis text_withheld_unverified (es gibt
+    keine Ausnahme mehr, die erst die Rohdaten entscheiden). Abgelehnt erklärt sie weiter."""
     file = chat_file()
     put_name(file, "summary", where)
     rep = report(export_texts(file, withheld=("summary",), ai=False))
-    assert errors(run(rep, file, tmp_path)) == {}
-    # Mutationsprobe: Dieses Ratsmitglied fehlt in den Rohdaten, nichts erklärt die Sperre: rot
-    other = frozenset(full_names(MEMBERS[1]))
-    found = errors(run(rep, file, tmp_path / "andere", names=other))
-    assert found == {"text_withheld": [AI_WHERE]}
-
-
-@pytest.mark.parametrize("where, kind", [("ungenannt", "summary"), ("satz", "summaryEasy")])
-def test_full_name_elsewhere_does_not_excuse(tmp_path, where, kind):
-    """Mutationsprobe: Der Name steht in einem Fakt, den kein Satz nennt, oder in einer anderen
-    (erschienenen) Textart: Die Sperre der Zusammenfassung bleibt ohne Grund, rot."""
-    file = chat_file()
-    put_name(file, kind, where)
-    rep = report(export_texts(file, withheld=("summary",), ai=False))
-    found = errors(run(rep, file, tmp_path))
-    assert AI_WHERE in found["text_withheld"]
-
-
-def test_withheld_without_ai_check_and_raw_data_is_a_hint(tmp_path):
-    """Ohne Rohdaten ist V(K) nicht nachrechenbar: Dieselbe Sperre ist nur ein Hinweis
-    (text_withheld_unverified), ohne Namen. Abgelehnt erklärt sie auch ohne Rohdaten."""
-    file = chat_file()
-    put_name(file, "summary", "satz")
-    rep = report(export_texts(file, withheld=("summary",), ai=False))
-    f = run(rep, file, tmp_path, names=None)
-    hints = [x for x in f.items if x.severity == "warning"]
-    assert errors(f) == {} and [(x.code, x.where) for x in hints] == [
-        ("text_withheld_unverified", AI_WHERE)
-    ]
-    assert hints[0].actual == ["summary"] and "Muster" not in str(f.items)
+    f = run(rep, file, tmp_path)
+    assert errors(f) == {"text_withheld": [AI_WHERE]}
+    assert [x.code for x in f.items if x.severity == "warning"] == []
+    assert "Muster" not in str(f.items) and "V(K)" not in f.errors()[0].message
     file["review"]["kinds"] = {"summary": REJECTED}
-    f = run(rep, file, tmp_path / "abgelehnt", names=None)
-    assert f.items == []
-    # Export ohne fileHash (vor 0.17.0, ohne V(K)): weiter ein Fehler
-    found = errors(run(rep, chat_file(), tmp_path / "alt", file_hash=None, names=None))
+    assert run(rep, file, tmp_path / "abgelehnt").items == []
+    # Export ohne fileHash (vor 0.17.0): weiter ein Fehler
+    found = errors(run(rep, chat_file(), tmp_path / "alt", file_hash=None))
     assert found == {"text_withheld": [AI_WHERE]}
 
 
 @pytest.mark.parametrize("where", ["satz", "andere_sprache", "zitat", "aussage"])
-@pytest.mark.parametrize("kind", ["summary", "summaryEasy"])
-def test_shown_kind_with_full_name_is_error(tmp_path, kind, where):
-    """Umgekehrt: Eine erschienene Textart aus V(K) ist nach der Freigaberegel gesperrt, rot;
-    die Meldung nennt die Sprache, nie den Namen. Ohne Rohdaten nicht nachrechenbar."""
+@pytest.mark.parametrize("kind", ["teaser", "summary", "summaryEasy"])
+def test_shown_kind_with_full_name_is_fine(tmp_path, kind, where):
+    """Seit 0.22.0 darf eine erschienene Textart einen vollen Namen nennen, in Satz oder Beleg,
+    auch der Teaser: kein Befund. Mutationsprobe: Dieselbe Datei mit einem harten Befund an K
+    bleibt rot (die Freigaberegel prüft weiter)."""
     file = chat_file()
     put_name(file, kind, where)
-    rep = report(export_texts(file, ai=False))
-    f = run(rep, file, tmp_path)
-    assert errors(f) == {"text_withheld": [f"nr-5216: businesses[26.001].texts.{kind}"]}
-    lang = {"satz": "de", "andere_sprache": "it"}.get(where, "fr")
-    msg = f.errors()[0].message
-    assert f"voller Name eines Ratsmitglieds ({lang}, V(K)" in msg
-    assert "Muster" not in msg and "Anna" not in msg
-    assert errors(run(rep, file, tmp_path / "ohne", names=None)) == {}
+    assert errors(run(report(export_texts(file, ai=False)), file, tmp_path)) == {}
+    file["checks"] = {"status": "fail", "rules": [rule("unknown_fact", kind, "de")]}
+    f = run(report(export_texts(file, ai=False)), file, tmp_path / "hart")
+    assert f"nr-5216: businesses[26.001].texts.{kind}" in errors(f)["text_withheld"]
 
 
-def test_full_name_not_lifted_by_override(tmp_path):
-    """Freigabe von Hand mit übersteuertem person_name in jeder Sprache: Ein Nachname wäre frei
-    (Gegenprobe mit Rohdaten ohne dieses Ratsmitglied), ein voller Name nie."""
+def test_person_name_override_with_full_name_is_harmless(tmp_path):
+    """Ein früheres Übersteuern person_name (bis 0.21.0) mit vollem Namen im Satz: Die
+    Zusammenfassung darf erscheinen; ohne release.per_kind ebenso, solange kein Befund fail."""
     every = {lang: ["person_name"] for lang in LANGS}
     file = stored("fail", [rule("person_name", "summary", "de")])
     file["texts"]["de"]["summary"][0]["text"] = FULL_NAME
     file["review"]["kinds"] = {"summary": approved("summary", file=file, overrides=every)}
     kinds = {"summary": {"date": "2026-12-16", "languages": list(LANGS)}}
     rep = report(export_texts(file, review_kinds=kinds))
-    found = errors(run(rep, file, tmp_path))
-    assert found == {"text_withheld": ["nr-5216: businesses[26.001].texts.summary"]}
-    other = frozenset(full_names(MEMBERS[1]))
-    assert errors(run(rep, file, tmp_path / "nachname", names=other)) == {}
-
-
-def test_teaser_with_full_name_shows_nothing(tmp_path):
-    file = chat_file()
-    put_name(file, "teaser", "andere_sprache")
-    f = run(report(export_texts(file, ai=False)), file, tmp_path)
-    assert errors(f) == {"text_withheld": ["nr-5216: businesses[26.001].texts.teaser"]}
-    assert f.errors()[0].expected == "kein Text zum Geschäft"
-
-
-def test_full_name_without_per_kind_shows_nothing(tmp_path):
-    """Ohne release.per_kind erscheint mit einem vollen Namen nichts vom Geschäft."""
+    assert errors(run(rep, file, tmp_path)) == {}
     cfg = copy.deepcopy(CFG)
     cfg["release"]["per_kind"] = False
     file = chat_file()
     put_name(file, "summaryEasy", "zitat")
-    found = errors(run(report(export_texts(file, ai=False)), file, tmp_path, cfg=cfg))
-    where = "nr-5216: businesses[26.001].texts."
-    assert found == {"text_withheld": [where + kind for kind in KINDS]}
-    assert errors(run(report(export_texts(chat_file(), ai=False)), chat_file(), tmp_path / "b",
-                      cfg=cfg)) == {}  # fmt: skip
+    assert errors(run(report(export_texts(file, ai=False)), file, tmp_path / "b", cfg=cfg)) == {}
 
 
-def test_full_name_in_export_is_error_in_invariants():
-    """Umgekehrt im ganzen Export (invariants.py, dieselben Namen): Ein erschienener Satz mit
-    vollem Namen ist ein Fehler person_name; gesperrt steht der Name nicht im Export."""
+def _invariants(rep: dict, names=NAMES) -> Findings:
     from checks.config import load_rules, load_tolerances
     from checks.invariants import check_report
 
     rules = load_rules()
+    rep.update(
+        council="NR", groups=[], votes=[], totals={"votes": 0, "counted": 0, "filtered": 0},
+        minVotes=rules.min_counted_votes,
+        source={"name": "Parlamentsdienste", "downloadedAt": "2026-12-14T19:00:00+00:00",
+                "snapshot": "x", "rulesVersion": rules.version},
+    )  # fmt: skip
+    f = Findings()
+    check_report(rep, rules, load_tolerances(), 200, f, member_names=set(names))
+    return f
+
+
+def test_full_name_in_ai_text_or_official_text_is_no_finding_in_invariants():
+    """Im ganzen Export (invariants.py, dieselben Namen): Ein voller Name in einem KI-Text (Satz
+    oder Beleg) oder in einem amtlichen Text (Gegenstand, Ratsbeschluss, officialSummaryHtml)
+    ist seit dem Entscheid vom 19.12.2026 kein Befund, weder Fehler noch Warnung."""
     file = chat_file()
     put_name(file, "summary", "satz")
+    rep = report(export_texts(file, ai=False))
+    business = rep["businesses"][str(BID)]
+    business["texts"]["teaser"]["fr"][0]["facts"][0]["quote"] = FULL_NAME
+    business["officialSummaryHtml"] = {"de": f"<p>{FULL_NAME}</p>", "fr": "", "it": ""}
+    business["drafts"] = [{"decisions": [{"name": {"de": FULL_NAME, "fr": None, "it": None}}]}]
+    rep["votes_extra"] = [{"subject": {"de": "Ordnungsantrag Muster Anna", "fr": "", "it": ""}}]
+    f = _invariants(rep)
+    assert [x for x in f.items if x.code.startswith("person_name")] == []
 
-    def hits(withheld: tuple) -> list[str]:
-        rep = report(export_texts(file, withheld=withheld, ai=False))
-        rep.update(
-            council="NR", groups=[], votes=[], totals={"votes": 0, "counted": 0, "filtered": 0},
-            minVotes=rules.min_counted_votes,
-            source={"name": "Parlamentsdienste", "downloadedAt": "2026-12-14T19:00:00+00:00",
-                    "snapshot": "x", "rulesVersion": rules.version},
-        )  # fmt: skip
-        f = Findings()
-        check_report(rep, rules, load_tolerances(), 200, f, member_names=set(NAMES))
-        return [x.where for x in f.errors() if x.code == "person_name"]
 
-    assert hits(()) == [f"nr-5216: businesses.{BID}.texts.summary.de[0].text"]
-    assert hits(("summary",)) == []
+def test_full_name_elsewhere_is_an_error_in_invariants():
+    """Ausserhalb amtlicher Texte und KI-Texte bleibt ein voller Name ein Fehler person_name
+    (die Website zeigt keine Namen aus den Stimmlisten), ohne Ziel und ohne den Namen.
+    Mutationsprobe: ein Name in einem Feld ohne amtlichen Text."""
+    rep = report(export_texts(chat_file(), ai=False))
+    rep["businesses"][str(BID)]["label"] = {"de": FULL_NAME, "fr": "x", "it": "y"}
+    f = _invariants(rep)
+    hits = [x for x in f.items if x.code == "person_name"]
+    assert [(x.severity, x.where) for x in hits] == [("error", f"nr-5216: businesses.{BID}.label")]
+    assert hits[0].target is None and "Muster" not in str(hits[0])
+    assert "erwartet" not in hits[0].message  # Soll und Ist stehen in expected und actual
+    assert hits[0].expected and hits[0].actual == "voller Name (nicht im Log)"
+    # Gegenprobe: ohne Namen aus den Rohdaten kein Befund
+    assert not [x for x in _invariants(rep, names=()).items if x.code == "person_name"]
 
 
 # Bestehende Prüfungen bleiben --------------------------------------------------------------

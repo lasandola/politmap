@@ -63,8 +63,8 @@ name: KI-Texte
 #   Einstellung (11.12.2026 zweimal gescheitert); jede andere Antwort gilt als bestanden, und
 #   der Job «pull-request» erkennt denselben Fehler beim Anlegen noch einmal.
 # - checks texts (M1, 17.12.2026): Vor Übernahme und Push prüft der Schritt «KI-Texte mit checks
-#   prüfen» die geänderten Dateien mit checks/ gegen die Rohdaten (Zitat im amtlichen Text, keine
-#   Namen von Ratsmitgliedern), als letzte Prüfung vor dem Patch: Er sieht die endgültigen
+#   prüfen» die geänderten Dateien mit checks/ gegen die Rohdaten (Zitat im amtlichen Text und die
+#   übrigen Regeln aus docs/texte.md), als letzte Prüfung vor dem Patch: Er sieht die endgültigen
 #   Dateien, auch nach dem Nachrechnen (unten). Ein Befund, den die Datei auf main noch nicht
 #   hatte, hält das Geschäft zurück (Datei wie auf main, neue Datei gelöscht), auch bei publish
 #   pr: der Branch ist öffentlich. Zusammenfassung und Commit nennen nur Nummer, Textart,

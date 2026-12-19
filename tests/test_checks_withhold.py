@@ -37,7 +37,6 @@ from checks.texts import (
     business_id,
     check_quotes,
     check_texts,
-    target_for_path,
     withheld_by_checks_form,
 )
 from checks.withhold import (
@@ -68,9 +67,10 @@ def by_checks(texts: dict, value: object) -> dict:
 
 
 def test_text_finding_codes_from_config():
-    """Die Liste steht in config/checks.yaml (ab 1.1.0), nie im Code; Zahlen und Schema nie."""
+    """Die Liste steht in config/checks.yaml (ab 1.1.0), nie im Code; Zahlen und Schema nie.
+    person_name seit 1.2.0 nicht mehr (kein Fehler, config/texts.yaml 0.22.0)."""
     assert {"text_quote_not_found", "text_quote_field", "text_quote_no_source"} <= CODES
-    assert {"person_name", "text_withheld"} <= CODES
+    assert "text_withheld" in CODES and "person_name" not in CODES
     assert not CODES & {"mismatch", "totals_sum", "schema_type", "check_aborted",
                         "text_file_mismatch", "text_withheld_by_checks",
                         "text_withheld_listed", "text_withheld_unlisted"}  # fmt: skip
@@ -218,7 +218,7 @@ def texts_withheld_report(value: object, texts: dict | None = None) -> dict:
 
 def _check(rep: dict, folder: Path) -> Findings:
     f = Findings()
-    check_texts(rep, f, content=folder, cfg=CFG, member_names=NAMES)
+    check_texts(rep, f, content=folder, cfg=CFG)
     return f
 
 
@@ -294,25 +294,6 @@ def test_quote_findings_carry_target(tmp_path):
     assert all(x.target is not None for x in f.errors())
 
 
-def test_person_name_target_only_in_sentences():
-    """person_name im Satz oder Beleg einer Textart hat ein Ziel, an anderer Stelle nicht."""
-    rep = report(export_texts(stored()))
-    assert target_for_path(rep, f"businesses.{BID}.texts.summary.de[0].text") == TextTarget(
-        BID, "summary", "de"
-    )
-    assert target_for_path(rep, f"businesses.{BID}.texts.teaser.it[1].facts[0].quote") == (
-        TextTarget(BID, "teaser", "it")
-    )
-    for path in (
-        f"businesses.{BID}.texts.checks.warnings[0]",
-        f"businesses.{BID}.officialSummaryHtml",
-        "businesses.26.001.texts.summary.de[0].text",
-        f"businesses.{BID + 1}.texts.summary.de[0].text",
-        "votes[0].subject",
-    ):
-        assert target_for_path(rep, path) is None, path
-
-
 def _name_findings(rep: dict) -> list:
     rules = load_rules()
     rep.update(
@@ -323,25 +304,33 @@ def _name_findings(rep: dict) -> list:
     )  # fmt: skip
     f = Findings()
     check_report(rep, rules, load_tolerances(), 200, f, member_names=set(NAMES))
-    return [x for x in f.errors() if x.code == "person_name"]
+    return [x for x in f.items if x.code.startswith("person_name")]
 
 
-def test_person_name_in_export_carries_target():
+def test_person_name_is_never_a_text_finding():
+    """Seit config/checks.yaml 1.2.0 (config/texts.yaml 0.22.0): Ein voller Name in Satz oder
+    Beleg einer Textart ist kein Befund und hält nichts zurück; ausserhalb amtlicher Texte und
+    KI-Texte ein Fehler ohne Ziel, der nie in die Liste der Textbefunde kommt."""
     name = sorted(NAMES)[0]
     texts = export_texts(stored())
     texts["summary"]["de"][0]["text"] = f"Laut {name} gilt das."
-    texts["checks"]["warnings"] = [name]
-    found = {x.where: x.target for x in _name_findings(report(texts))}
-    assert found == {
-        f"nr-5216: businesses.{BID}.texts.summary.de[0].text": TextTarget(BID, "summary", "de"),
-        f"nr-5216: businesses.{BID}.texts.checks.warnings[0]": None,
-    }
+    texts["teaser"]["it"][1]["facts"][0]["quote"] = f"Secondo {name}."
+    rep = report(texts)
+    rep["businesses"][str(BID)]["label"] = {"de": name, "fr": "", "it": ""}
+    found = _name_findings(rep)
+    assert [(x.severity, x.where, x.target) for x in found] == [
+        ("error", f"nr-5216: businesses.{BID}.label", None)
+    ]
+    f = Findings()
+    f.items.extend(found)
+    result = collect_text_findings(f, CODES)
+    assert result.items == []
 
 
 def test_shown_kind_against_rule_carries_target(tmp_path):
     """text_withheld an einer erschienenen Textart (Freigaberegel der Datei) hat ein Ziel, die
     unerklärte Sperre ohne KI-Prüfung (checks.aiCheck) nicht."""
-    file = stored("fail", [rule("person_name", "summary", "de")])
+    file = stored("fail", [rule("unknown_fact", "summary", "de")])
     f = run(report(export_texts(file)), file, tmp_path / "a")
     assert [(x.code, x.target) for x in f.errors()] == [
         ("text_withheld", TextTarget(BID, "summary", None))
@@ -362,14 +351,14 @@ def test_collect_only_texts():
     f = Findings()
     _error(f, "text_quote_not_found", TextTarget(BID, "summary", "de"))
     _error(f, "text_quote_not_found", TextTarget(BID, "summary", "de"), "nr-leg52: x")
-    _error(f, "person_name", TextTarget(BID, "teaser", "fr"))
+    _error(f, "text_quote_field", TextTarget(BID, "teaser", "fr"))
     _error(f, "text_withheld", TextTarget(BID - 1, "summaryEasy", None))
     f.warning("P4", "mismatch", "nr-5216: totals", "nur Warnung")
     result = collect_text_findings(f, CODES)
     assert result.only_texts and result.hard == 0 and result.businesses == 2
     assert result.items == [
         {"business": BID - 1, "kind": "summaryEasy", "lang": None, "code": "text_withheld"},
-        {"business": BID, "kind": "teaser", "lang": "fr", "code": "person_name"},
+        {"business": BID, "kind": "teaser", "lang": "fr", "code": "text_quote_field"},
         {"business": BID, "kind": "summary", "lang": "de", "code": "text_quote_not_found"},
     ]
 
@@ -378,7 +367,8 @@ def test_collect_only_texts():
     ("code", "target"),
     [
         ("mismatch", None),  # Zahl falsch: nie ein Textbefund
-        ("person_name", None),  # ohne Geschäft und Textart: hart
+        ("text_quote_field", None),  # ohne Geschäft und Textart: hart
+        ("person_name", TextTarget(BID, "teaser", "fr")),  # seit checks.yaml 1.2.0 nicht dabei
         ("text_file_mismatch", TextTarget(BID, "summary", "de")),  # Code nicht in der Liste
         ("text_quote_not_found", TextTarget(0, "summary", "de")),  # keine ID
         ("text_quote_not_found", TextTarget(BID, "title", "de")),  # keine Textart
@@ -398,7 +388,7 @@ def test_collect_hard_error_blocks(code, target):
 
 def test_collect_green_run():
     f = Findings()
-    f.warning("P4", "person_name_official", "nr-5216: x", "amtlicher Text")
+    f.warning("P4", "person_name", "nr-5216: x", "Name ausserhalb amtlicher Texte")
     result = collect_text_findings(f, CODES)
     assert result.items == [] and not result.only_texts
 
@@ -408,12 +398,12 @@ def test_written_list_is_input_of_pipeline(tmp_path):
     business als ganze Zahl, kind, lang (oder null), code."""
     f = Findings()
     _error(f, "text_quote_not_found", TextTarget(BID, "summary", "de"))
-    _error(f, "person_name", TextTarget(BID, "teaser", None))
+    _error(f, "text_withheld", TextTarget(BID, "teaser", None))
     path = tmp_path / "befunde" / "texte.json"
     write_text_findings(collect_text_findings(f, CODES), path)
     data = json.loads(path.read_text("utf-8"))
     assert data == [
-        {"business": BID, "kind": "teaser", "lang": None, "code": "person_name"},
+        {"business": BID, "kind": "teaser", "lang": None, "code": "text_withheld"},
         {"business": BID, "kind": "summary", "lang": "de", "code": "text_quote_not_found"},
     ]
     assert read_withhold_list(path) == (data, [])

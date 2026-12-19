@@ -131,7 +131,8 @@ def main() -> int:
 
 
 def texts_main(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
-    """checks texts: Exit 0 ohne Befund, 1 mit Befunden, 2 ohne brauchbare Rohdaten."""
+    """checks texts: Exit 0 ohne Fehler, 1 mit Fehlern, 2 ohne Snapshot. Warnungen (Namen von
+    Ratsmitgliedern, seit config/texts.yaml 0.22.0) ändern den Exit-Code nicht."""
     from .text_files import run_texts, write_json
 
     for root in args.raw:
@@ -143,10 +144,13 @@ def texts_main(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int
     result, raw = run_texts(args.files, args.raw)
     if not raw.folders:
         parser.error("--raw: kein Snapshot (session.json) gefunden, nichts prüfbar")
-    if not raw.has_names:
-        parser.error("--raw: keine Einzelstimmen (votings/*.json), Namensprüfung nicht möglich")
     for f in result.findings:
         print(f.line())
+    if not raw.has_names:
+        print(
+            "info    P4 text_names_unchecked: keine Einzelstimmen (votings/*.json) unter --raw, "
+            "Namen nicht gesucht und Zitate nicht ausgegeben"
+        )
     if result.unchecked:
         print(
             f"info    P1 text_business_not_in_raw: {len(result.unchecked)} Geschäfte in keinem "
@@ -156,11 +160,11 @@ def texts_main(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int
         )
     if args.json:
         write_json(result, args.json)
-    businesses = len({f.business for f in result.findings})
+    businesses = len({f.business for f in result.errors})
     print(
         f"Ergebnis: {'bestanden' if result.ok else 'NICHT bestanden'} "
-        f"({len(result.findings)} Befunde in {businesses} Geschäften, {result.files} Dateien, "
-        f"{len(raw.folders)} Snapshots)"
+        f"({len(result.errors)} Befunde in {businesses} Geschäften, "
+        f"{len(result.warnings)} Warnungen, {result.files} Dateien, {len(raw.folders)} Snapshots)"
     )
     return 0 if result.ok else 1
 

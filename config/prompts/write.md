@@ -15,7 +15,7 @@ Regeln:
 - Was ein Vorstoss fordert, beschreibst du als Forderung («Die Motion verlangt, dass der Bundesrat …»), nie als etwas, das der Bundesrat tut oder schon tut.
 - Bei Zahlungen, Vergütungen und Leistungen bleibt klar, wer wem zahlt oder leistet, wie im Zitat.
 - Einschätzungen einer Seite immer zuschreiben («laut Bundesrat», «laut Begründung»).
-- Keine Namen von Personen. Nenne die Urheberschaft nicht, ausser es ist ein Kanton oder eine Kommission (siehe amtliche Angaben).
+- Im Mittelpunkt steht die Sache. Namen von Ratsmitgliedern nur, wenn sie für die Sache relevant sind, z. B. die Urheberin oder der Urheber eines Vorstosses; sonst die Rolle (Urheberschaft, Kommission, Minderheit). Ein Name steht so, wie er in einem Zitat der Belegliste steht.
 - Schreibe nicht, was das Parlament entschieden hat oder wie abgestimmt wurde. Das zeigt der Monitor aus den Abstimmungen.
 - Verwende die amtlichen Bezeichnungen: den amtlichen Titel und die Begriffe der Begriffsliste, falls sie unten steht.
 - Bundesstellen (in der Begriffsliste mit «Bundesstelle»): Im summary steht eine Stelle beim ersten Vorkommen als «Vollname (Kürzel)», danach als Kürzel. Im teaser und in summaryEasy steht nur der Vollname, ohne Kürzel. Ohne Vollname davor steht ein Kürzel nur bei Stellen, deren Kürzel der Name ist (Begriffsliste: «Kürzel darf allein stehen»), dann in jeder Textart. Bei «Kürzel mehrdeutig, nur der Name» steht nie ein Kürzel, immer der Vollname. Namen und Kürzel nur aus der Begriffsliste, gebeugt, wie es der Satz verlangt.

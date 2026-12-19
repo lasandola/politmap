@@ -7,13 +7,10 @@ review.kinds, review.history, die Sätze, checks.ai.kindHashes (Nachtrag vor der
 und die Befunde der Regeln (danach neu, mit Rohdaten). Kein Sprachmodell.
 
 Die Zusammenfassung ist öffentlich (Log, Commit): Nummer, Textart, Aktion, Sprachen, Nummern
-der Sätze, übersteuerte harte Regeln und neue harte Befunde, nie Satztext und nie Namen. Eine
-Bearbeitung, die einen Befund person_name hinzufügt, macht den ganzen Entwurf ungültig: Namen
-von Ratsmitgliedern dürfen nie ins öffentliche Repo. Ausnahme (seit 0.19.0): Derselbe Entwurf
-gibt diese Textart in dieser Sprache frei und übersteuert person_name ausdrücklich (override),
-die Redaktion bestätigt also, dass kein Ratsmitglied genannt ist. Das hilft nur bei Fehlalarmen
-der Nachnamen: Steht in einem Satz dieser Textart und Sprache oder in einem Beleg, den diese
-Sätze nennen, ein voller Name (Vor- und Nachname), ist der ganze Entwurf ungültig. Regeln unter
+der Sätze, übersteuerte harte Regeln und neue harte Befunde, nie Satztext. Namen von
+Ratsmitgliedern sperren seit 0.22.0 nichts mehr (Entscheid vom 19.12.2026): Eine Bearbeitung
+oder ein neuer Beleg mit Namen wird übernommen, person_name ist danach ein Hinweis (warn), und
+person_name lässt sich nicht mehr übersteuern (keine harte Regel). Regeln unter
 review.not_overridable (missing_text, quote_not_found) machen ein override ungültig. Übernommen
 wird nur Übersteuern mit einem Befund nach den Bearbeitungen; der Rest fällt weg und steht in
 der Zusammenfassung («Übersteuern ohne Befund, nicht übernommen»).
@@ -32,8 +29,8 @@ apply_business jeden gegen die Rohdaten (source.fields["de"][field], normalize w
 quote_not_found, Länge wie facts.quote_min_chars und quote_max_chars); gleicht er einem Beleg
 der Datei (gleiches Feld, gleiche Vergleichsform), nimmt er dessen ID, sonst f<höchste Nummer
 über facts und rejectedFacts + 1> mit {id, field, lang: de, quote}, ohne statement. Ohne
-Rohdaten oder mit Namen eines Ratsmitglieds im Zitat ist der ganze Entwurf ungültig, auch mit
-override. Neue Sätze hängen hinten an (Satznummer bis Anzahl + neue, lückenlos, nie delete).
+Rohdaten ist der ganze Entwurf ungültig. Neue Sätze hängen hinten an (Satznummer bis Anzahl +
+neue, lückenlos, nie delete).
 Hat die Datei error und danach eine Textart mit Satz in der Ausgangssprache und gültiger
 Freigabe von Hand, fällt error weg (Verlauf hand_text). Die Zusammenfassung nennt nur die
 Anzahl neuer Belege und «Text von Hand statt Fehler», nie Zitat oder Satztext.
@@ -56,16 +53,13 @@ from pathlib import Path
 from . import store
 from .checks import (
     HAND_KEY,
-    PERSON_NAME,
     apply_rule_checks,
     fail_findings,
     finding_overridden,
-    full_name_kinds,
     hand_languages,
     hand_overrides,
     kind_hashes,
     lang_hash,
-    rule_findings,
     texts_hash,
 )
 from .settings import TEXT_KINDS, TextSettings
@@ -424,22 +418,11 @@ def _present_checks(
     return out
 
 
-def _name_keys(record: dict, settings: TextSettings, source: BusinessSource, names) -> Counter:
-    """Befunde person_name pro (Textart, Sprache), mit den heutigen Namen gerechnet. Vorher und
-    nachher mit denselben Rohdaten, damit ein veralteter gespeicherter Befund nichts verdeckt."""
-    return Counter(
-        (x.get("text"), x.get("lang"))
-        for x in rule_findings(record, settings, source, names)
-        if x.get("check") == "person_name"
-    )
-
-
 def _add_facts(
     record: dict,
     new: list[dict],
     settings: TextSettings,
     source: BusinessSource | None,
-    names,
     number: str,
 ) -> tuple[dict[str, str], list[str]]:
     """Neue Belege des Entwurfs in die Belegliste (seit 0.20.1, vor den Bearbeitungen).
@@ -452,18 +435,13 @@ def _add_facts(
     Beleg der Belegliste (gleiches Feld, lang de, gleiche Vergleichsform; auch einem eben
     angelegten), gilt dessen ID. Sonst neu: f<höchste Nummer der IDs f<Zahl> über facts und
     rejectedFacts + 1>, Form {id, field, lang: de, quote} ohne statement, hinten angehängt.
-    Nennt das Zitat eines neuen Belegs ein Ratsmitglied (names.search, wie person_name an einem
-    Fakt), ist der Entwurf ungültig. Die Meldungen nennen nur Verweis und Feldbezeichnung."""
+    Ein Name eines Ratsmitglieds im Zitat hindert nichts (seit 0.22.0, danach Hinweis
+    person_name). Die Meldungen nennen nur Verweis und Feldbezeichnung."""
     if not new:
         return {}, []
     if source is None:
         raise DraftError(
             f"Geschäft {number}: neue Belege ohne Rohdaten nicht prüfbar (--raw), nicht übernommen"
-        )
-    if names is None:
-        raise DraftError(
-            f"Geschäft {number}: neue Belege ohne Namen der Ratsmitglieder aus den Rohdaten "
-            "nicht prüfbar (person_name), nicht übernommen"
         )
     cfg = settings.raw["facts"]
     shortest, longest = int(cfg["quote_min_chars"]), int(cfg["quote_max_chars"])
@@ -513,13 +491,6 @@ def _add_facts(
         if same is not None:
             mapping[ref] = str(same["id"])
             continue
-        # Namen von Ratsmitgliedern dürfen nie ins öffentliche Repo (Zitat in der Datei und auf
-        # der Website): auch mit override nicht, Belege lassen sich nicht übersteuern
-        if names.search(quote):
-            raise DraftError(
-                f"Geschäft {number}: markierte Stelle {ref} nennt vermutlich ein Ratsmitglied, "
-                "nicht übernommen"
-            )
         top += 1
         fid = f"f{top}"
         facts.append({"id": fid, "field": name, "lang": "de", "quote": quote})
@@ -565,7 +536,7 @@ def apply_business(
     <Sprache>: <Regeln>»). Ohne Änderung bleibt der Stand gleich.
 
     Reihenfolge: neue Belege (_add_facts), Bearbeitungen (ersetzen, löschen, dann anhängen),
-    Namen, Aktionen, error (hand_text), Regeln neu."""
+    Aktionen, error (hand_text), Regeln neu."""
     record = copy.deepcopy(record)
     number = str(record.get("number") or record["id"])
     langs = settings.languages
@@ -573,9 +544,8 @@ def apply_business(
     review = record.setdefault("review", store.new_review())
     texts = record.setdefault("texts", {})
     before_hard = _hard_keys(record, settings)
-    before_names = _name_keys(record, settings, source, names) if names is not None else None
     # Neue Belege vor den Bearbeitungen; die Bearbeitungen nennen danach die echten IDs
-    mapping, created = _add_facts(record, draft.get("facts") or [], settings, source, names, number)
+    mapping, created = _add_facts(record, draft.get("facts") or [], settings, source, number)
     fact_ids = {x["id"] for x in record.get("facts") or []}
     first_named: set[str] = set()
     # Nachtrag: Passt die KI-Prüfung noch zu den Texten vor der Bearbeitung, gilt sie danach
@@ -662,63 +632,6 @@ def apply_business(
             if mine:
                 entry["facts"] = mine
             review.setdefault("history", []).append(entry)
-
-    # Namen von Ratsmitgliedern dürfen nie ins öffentliche Repo: Hat eine Textart in einer
-    # Sprache nach der Bearbeitung mehr Befunde person_name als vorher, ist der ganze Entwurf
-    # ungültig (keine Datei geändert), ausser derselbe Entwurf gibt sie in dieser Sprache frei
-    # und übersteuert person_name (die Redaktion bestätigt: kein Ratsmitglied genannt). Befunde
-    # ohne Textart (an einem Fakt) zählen mit und lassen sich nie so erlauben; einen neuen Beleg
-    # mit Namen weist schon _add_facts ab. Andere neue harte Befunde stehen nur in der
-    # Zusammenfassung. Die Meldung nennt weder Satz noch Zitat noch Namen.
-    if edited:
-        if before_names is None:
-            raise DraftError(
-                f"Geschäft {number}: Bearbeitung ohne Namen der Ratsmitglieder aus den "
-                "Rohdaten nicht prüfbar (person_name), nicht übernommen"
-            )
-        after_names = _name_keys(record, settings, source, names)
-        order = [(kind, lang) for kind in TEXT_KINDS for lang in langs]
-        order += sorted(set(after_names) - set(order), key=str)
-        named = [
-            f"{number} {kind}{f' {lang}' if lang else ''}: Bearbeitung nennt vermutlich ein "
-            "Ratsmitglied"
-            if kind in TEXT_KINDS
-            else f"{number} Beleg{f' {lang}' if lang else ''}: Beleg nennt vermutlich ein "
-            "Ratsmitglied"
-            for kind, lang in order
-            if after_names.get((kind, lang), 0) > before_names.get((kind, lang), 0)
-            and not (kind in TEXT_KINDS and "person_name" in override(kind).get(lang or "", []))
-        ]
-        if named:
-            raise DraftError("; ".join(f"{where}, nicht übernommen" for where in named))
-
-    # Ein voller Name lässt sich nie übersteuern: Die unabhängige Nachrechnung sucht «Vorname
-    # Nachname» und «Nachname Vorname» im ganzen Export, auch im Zitat eines Belegs, und ein
-    # Treffer macht den Prüfbericht rot (keine Veröffentlichung). override person_name hilft nur
-    # bei Fehlalarmen der Nachnamen. Geprüft wird jede Textart und Sprache, für die der Entwurf
-    # person_name übersteuert, nach den Bearbeitungen: Sätze und die Belege, die sie nennen. Die
-    # Meldung nennt weder Satz noch Namen.
-    asked = [
-        (kind, lang)
-        for kind in TEXT_KINDS
-        for lang in langs
-        if PERSON_NAME in override(kind).get(lang, [])
-    ]
-    if asked:
-        if names is None:
-            raise DraftError(
-                f"Geschäft {number}: override person_name ohne Namen der Ratsmitglieder aus den "
-                "Rohdaten nicht prüfbar, nicht übernommen"
-            )
-        full = full_name_kinds(record, settings, names, {k for k, _ in asked})
-        if hits := [f"{kind} {lang}" for kind, lang in asked if (kind, lang) in full]:
-            raise DraftError(
-                "; ".join(
-                    f"{number} {where}: Satz oder Beleg nennt ein Ratsmitglied mit Vor- und "
-                    "Nachnamen, person_name lässt sich nicht übersteuern, nicht übernommen"
-                    for where in hits
-                )
-            )
 
     # Übersteuern nur mit Befund (seit 0.19.0): Schreibt der Entwurf den Eintrag einer
     # Textart, bleiben in overrides[L] nur Regeln mit einem Befund fail für (K, L) nach den
@@ -846,7 +759,7 @@ def apply_business(
     lifted = {
         (x.get("check"), x.get("lang"), x.get("text"))
         for x in fail_findings(record, settings)
-        if finding_overridden(record, x, settings, names)
+        if finding_overridden(record, x, settings)
     }
     word = settings.review_text("labels", "overridden")
     new_hard = []

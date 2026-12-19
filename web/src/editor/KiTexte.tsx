@@ -21,14 +21,12 @@ import {
   type UndoStep,
   ACTION_LABEL,
   ADD_SENTENCE,
-  FULL_NAME,
   GROUPS,
   KINDS,
   KIND_LABEL,
   LANGS,
   MAX_NEW_FACTS,
   MAX_TRANSLATE,
-  NAME_CHECK,
   NO_OVERRIDE,
   RUN_COST,
   STATE_LABEL,
@@ -68,8 +66,6 @@ import {
   filterList,
   findQuote,
   findingLabel,
-  fullNameHint,
-  fullNameIn,
   handLangs,
   handValid,
   inSession,
@@ -799,8 +795,8 @@ export function KiTexte(props: KiTexteProps) {
       change(`${KIND_LABEL[k]} aus dem Entwurf genommen`, (d) => clearKind(d, b, k))
       focusLater(`ki-aa-${k}`, `ki-rj-${k}`, `ki-card-h-${k}`)
     },
-    editOverride: (b, k, l, checks, on, name) =>
-      change(`${KIND_LABEL[k]} · ${l}: ${name ? 'Namensregel' : 'harte Regel'} ${on ? 'übersteuert' : 'nicht mehr übersteuert'} (im Entwurf)`, (d) => setEditOverride(d, b, k, l, checks, on, hard)),
+    editOverride: (b, k, l, checks, on) =>
+      change(`${KIND_LABEL[k]} · ${l}: harte Regel ${on ? 'übersteuert' : 'nicht mehr übersteuert'} (im Entwurf)`, (d) => setEditOverride(d, b, k, l, checks, on, hard)),
     setTranslate: (b, k, on) => change(`${KIND_LABEL[k]}: ${on ? TRANSLATE_SHORT : 'fr und it werden nicht neu übersetzt'} (im Entwurf)`, (d) => setTranslate(d, b, k, on)),
     startEdit: (b, k, l, s) => {
       const e: OpenEdit = { id: b.id, kind: k, lang: l, n: s.n, text: s.text, facts: [...s.facts] }
@@ -1203,7 +1199,7 @@ interface Ctl {
   reject: (b: Business, k: Kind) => void
   reset: (b: Business, k: Kind) => void
   clearKind: (b: Business, k: Kind) => void
-  editOverride: (b: Business, k: Kind, l: Lang, checks: string[], on: boolean, name: boolean) => void
+  editOverride: (b: Business, k: Kind, l: Lang, checks: string[], on: boolean) => void
   setTranslate: (b: Business, k: Kind, on: boolean) => void
   startEdit: (b: Business, k: Kind, l: Lang, s: ShownSentence) => void
   addSentence: (b: Business, k: Kind) => void
@@ -1855,7 +1851,7 @@ function KindCard({ b, kind, ctl, acting, writing, collapsed, frozen }: { b: Bus
   if (rk?.status === 'rejected') notes.push(`von Hand abgelehnt${on}`)
   else if (rk?.status === 'approved') {
     notes.push(hand.length ? `von Hand freigegeben${on} (${langList(hand)})` : `Freigabe von Hand${on}`)
-    if (stale.length) notes.push(`ohne Wirkung in ${langList(stale)} (${stale.every((l) => fullNameIn(b, kind, l)) ? 'voller Name' : 'Text seither geändert oder harte Regel'})`)
+    if (stale.length) notes.push(`ohne Wirkung in ${langList(stale)} (Text seither geändert oder harte Regel)`)
   }
   const kept = overrideText(k.overridden, labels)
   if (kept) notes.push(`harte Regel übersteuert: ${kept}`)
@@ -1880,7 +1876,6 @@ function KindCard({ b, kind, ctl, acting, writing, collapsed, frozen }: { b: Bus
   const inDraft = String(b.id) in draft
   const prev = b.previous?.[kind]
   const laterRuns = [rw?.allowed ? '«Neu schreiben lassen»' : '', due.length ? `«${retranslateLabel(due)}»` : ''].filter(Boolean)
-  const named = fullNameHint(opts)
   const blocked = blockedHint(opts, labels)
   const kindBlocked = blocked && LANGS.some((l) => opts[l].hard.some((f) => f.check === 'quote_not_found' && f.kind != null)) ? blocked : null
   // Sperrt nur der Kurztext: Grund durch «Zum Kurztext» ersetzt, weitere Gründe bleiben
@@ -1912,7 +1907,6 @@ function KindCard({ b, kind, ctl, acting, writing, collapsed, frozen }: { b: Bus
           {(notes.length > 0 || why.length > 0 || toTeaser) && (
             <p className="ki-st-note">
               {[why.length && !collapsed ? why.join(' · ') : '', ...notes].filter(Boolean).join(' · ')}
-              {fullNameIn(b, kind, 'de') || fullNameIn(b, kind, 'fr') || fullNameIn(b, kind, 'it') ? ` · ${FULL_NAME} (${langList(k.fullName)})` : ''}
               {toTeaser && (
                 <>
                   {why.length || notes.length ? ' · ' : ''}
@@ -1972,7 +1966,6 @@ function KindCard({ b, kind, ctl, acting, writing, collapsed, frozen }: { b: Bus
             <p className="ki-small">Abgelehnt: Zum Bearbeiten zuerst «Eingriff aufheben» speichern. Neu schreiben lässt sich eine abgelehnte Textart nur mit dem ganzen Geschäft (unten).</p>
           )}
           {acting && mode !== 'reject' && mode !== 'reset' && kindBlocked && <p className="ki-small ki-warn">{kindBlocked}</p>}
-          {acting && mode !== 'reject' && mode !== 'reset' && named && <p className="ki-small ki-warn">{named}</p>}
           {waiting && mode !== 'reject' && mode !== 'reset' && (
             <p className="ki-small">
               Alle Sprachen sind freigegeben. Die Textart erscheint aber frühestens, wenn der Kurztext freigegeben ist.{acting ? ' Freigeben oder Ablehnen hier hebt die Sperre nicht auf.' : ''}
@@ -2027,8 +2020,6 @@ function KindCard({ b, kind, ctl, acting, writing, collapsed, frozen }: { b: Bus
                           added
                           last={false}
                           draft={draft}
-                          nameRule={!data.hard.length || data.hard.includes(NAME_CHECK)}
-                          fullName={fullNameIn(b, kind, 'de')}
                           onChange={ctl.changeEdit}
                           onCancel={() => ctl.cancelEdit(adding)}
                           onCommit={() => ctl.commitEdit(b, adding)}
@@ -2189,23 +2180,14 @@ function LangHead({
         )}
         {canOverride(o) && (
           <label className="ki-check">
-            <input type="checkbox" checked={o.checks.some((c) => rules.includes(c))} onChange={(e) => ctl.editOverride(b, kind, lang, o.checks, e.target.checked, false)} />
+            <input type="checkbox" checked={o.checks.some((c) => rules.includes(c))} onChange={(e) => ctl.editOverride(b, kind, lang, o.checks, e.target.checked)} />
             <span>
               harte Regel übersteuern<span className="ki-sr"> ({lang})</span>
               <small>gilt für: {ruleNames(o.checks)}; steht sofort im Entwurf</small>
             </span>
           </label>
         )}
-        {o.nameOverride && (
-          <label className="ki-check">
-            <input type="checkbox" checked={rules.includes(NAME_CHECK)} onChange={(e) => ctl.editOverride(b, kind, lang, [NAME_CHECK], e.target.checked, true)} />
-            <span>
-              Namensregel übersteuern<span className="ki-sr"> ({lang})</span>
-              <small>Nur bei Fehlalarm, etwa wenn ein Nachname auch ein gewöhnliches Wort ist. Ein voller Name lässt sich nie übersteuern. Steht sofort im Entwurf.</small>
-            </span>
-          </label>
-        )}
-        {note && <p className={`ki-hint${o.fullName ? ' is-hard' : ''}`}>{note}</p>}
+        {note && <p className="ki-hint">{note}</p>}
       </>
     )
   } else if (o.approved) {
@@ -2230,7 +2212,6 @@ function LangHead({
             <p id={`ki-oq-${key}`}>
               <b>Regel irrt hier?</b> «{o.checks.map((c) => labels[c] || c).join('», «')}» in {lang} übersteuern und {lang} freigeben. Sonst den Satz bearbeiten
               {rewriteOption(b, kind, labels)?.allowed ? ' oder neu schreiben lassen' : ''}.
-              {o.checks.includes(NAME_CHECK) ? ' Die Namensregel kennt Nachnamen und trifft auch gleichlautende Wörter; ein voller Name lässt sich nie übersteuern.' : ''}
               {looseHard ? ' Ein harter Befund ohne Textart (etwa in einem Beleg) gilt erst als übersteuert, wenn die Textart in allen Sprachen von Hand freigegeben ist und ihn in jeder übersteuert.' : ''}
             </p>
             <div className="ki-row">
@@ -2330,7 +2311,7 @@ function SentCell({
   factsOpen: boolean
   fromDe?: string | null
 }) {
-  const { data, labels, draft } = ctl
+  const { labels, draft } = ctl
   if (!s)
     return (
       <div className="ki-cell is-empty">
@@ -2351,8 +2332,6 @@ function SentCell({
           added={s.added}
           draft={draft}
           last={!s.added && shownSentences(draft, b, kind, lang).every((x) => x.deleted || x.n === s.n)}
-          nameRule={!data.hard.length || data.hard.includes(NAME_CHECK)}
-          fullName={fullNameIn(b, kind, lang)}
           onChange={ctl.changeEdit}
           onCancel={() => ctl.cancelEdit(open)}
           onCommit={() => ctl.commitEdit(b, open)}
@@ -2460,8 +2439,6 @@ function EditForm({
   added,
   draft,
   last,
-  nameRule,
-  fullName,
   onChange,
   onCancel,
   onCommit,
@@ -2473,8 +2450,6 @@ function EditForm({
   added: boolean // neuer Satz (hinten angehängt), nicht aus der Datei
   draft: Draft
   last: boolean // einziger Satz, der in dieser Sprache bleibt
-  nameRule: boolean
-  fullName: boolean
   onChange: (e: OpenEdit) => void
   onCancel: () => void
   onCommit: () => void
@@ -2599,16 +2574,8 @@ function EditForm({
       <p className="ki-hint">
         Zählt als Prüfung: {e.lang} gilt danach als von Hand freigegeben, ein bisheriges Übersteuern fällt weg. Die Regeln laufen nach dem Speichern neu.
         {added && e.lang === 'de' ? ` fr und it entstehen per Übersetzung («${TRANSLATE_LABEL}», vorgewählt).` : ''}
-        {nameRule && !fullName
-          ? ` Nennt der Satz neu ein Ratsmitglied, übernimmt der Workflow den ganzen Entwurf nicht; irrt die Namensregel, oben bei ${e.lang} «Namensregel übersteuern» setzen.`
-          : ''}
-        {srcOpen || marks.length ? ' Eine markierte Stelle, die ein Ratsmitglied nennt, übernimmt der Workflow nie; wähle eine Stelle ohne Namen.' : ''}
+        {' Im Mittelpunkt steht die Sache: Namen von Ratsmitgliedern nur, wenn sie dazugehören (etwa die Urheberin oder der Urheber); ein Name erscheint danach als Hinweis.'}
       </p>
-      {fullName && (
-        <p className="ki-hint is-hard">
-          Hier nennt ein Satz oder Beleg ein Ratsmitglied mit vollem Namen; das lässt sich nie übersteuern. Jeden Satz ohne den Namen schreiben und nur Belege ohne Namen wählen.
-        </p>
-      )}
       <div className="ki-row">
         <button type="button" className="ki-btn ki-primary ki-small" disabled={!clean} onClick={onCommit}>
           Übernehmen

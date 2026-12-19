@@ -2,9 +2,9 @@
 
 Die Workflows «KI-Texte» und «Inhalte» schreiben content/businesses/<id>.yaml nach main. Bisher
 sah checks/ eine Datei erst im nächsten Datenlauf, im Export: Ein Zitat, das nicht im amtlichen
-Text steht, oder ein voller Name eines Ratsmitglieds machte dann den Prüfbericht des ganzen Rats
-rot. Dieser Befehl wendet vorher dieselben Prüfungen auf die Dateien an, ohne Export und ohne
-zweite Fassung der Regeln (Funktionen aus texts.py und raw.py):
+Text steht, machte dann den Prüfbericht des ganzen Rats rot. Dieser Befehl wendet vorher
+dieselben Prüfungen auf die Dateien an, ohne Export und ohne zweite Fassung der Regeln
+(Funktionen aus texts.py und raw.py):
 
 - Zitate (P1, check_fact wie check_quotes): Jeder Fakt, den ein Satz einer Textart nennt, ist
   ein Beleg im Export (docs/texte.md, Für den Export). Der Datenlauf prüft ihn in jedem
@@ -12,17 +12,19 @@ zweite Fassung der Regeln (Funktionen aus texts.py und raw.py):
   führt seinen Text (auch ältere Sessionen im Legislatur-Release). Darum hier gegen jeden
   Snapshot unter --raw, der das Geschäft führt (businesses/<id>_<lang>.json). Führt keiner das
   Geschäft, erscheint der Text mit diesen Rohdaten in keinem Bericht: nur ein Hinweis.
-- Voller Name (P4, full_name_places wie V(K) und wie person_name im ganzen Export): in Satz,
-  Zitat oder Aussage eines genannten Fakts, mit den Namen aller Einzelstimmen unter --raw.
-- Name in einem Fakt, den kein Satz nennt, oder in rejectedFacts (person_name_fact, ohne
-  Textart): Der Export führt sie nicht, die Datei auf main ist aber öffentlich (docs/texte.md,
-  Regelbasierte Prüfungen, person_name auch für verworfene Fakten).
+- Voller Name (P4, nur Warnung seit config/texts.yaml 0.22.0, Entscheid vom 19.12.2026): in
+  Satz, Zitat oder Aussage eines genannten Fakts (person_name, full_name_places) oder in einem
+  Fakt, den kein Satz nennt, und in rejectedFacts (person_name_fact, ohne Textart), mit den
+  Namen aller Einzelstimmen unter --raw. Ein Name darf stehen, wo er zur Sache gehört
+  (docs/texte.md, Namen von Ratsmitgliedern); die Warnung ist ein Hinweis für die Redaktion,
+  nie ein Fehler, ändert den Exit-Code nicht und steht nicht in --json (das hielte in den
+  Workflows das Geschäft zurück). Ohne Einzelstimmen entfällt sie.
 - Form (P4, wie check_texts): Textart ohne Sätze in einer Sprache (text_language_missing) oder
   leerer Satz (text_empty), nur für Textarten, die nach der Freigaberegel der Datei erscheinen
   (release_blocks); eine gesperrte Textart steht leer im Export.
 
 Ausgegeben werden Code, Stelle und Meldung, nie ein Satz und nie ein Name; ein nicht gefundenes
-Zitat nur, wenn es keinen vollen Namen enthält.
+Zitat nur, wenn es keinen vollen Namen enthält (ohne Einzelstimmen unter --raw nie).
 """
 
 from __future__ import annotations
@@ -63,6 +65,9 @@ RULES = {
     "check_aborted": "file",
 }
 NAME_HIDDEN = "(nennt einen vollen Namen, nicht ausgegeben)"
+QUOTE_HIDDEN = "(ohne Einzelstimmen unter --raw nicht ausgegeben)"
+# Nur Hinweise (seit config/texts.yaml 0.22.0): Name eines Ratsmitglieds
+WARNINGS = {"person_name", "person_name_fact"}
 
 
 @dataclass
@@ -80,6 +85,11 @@ class TextFinding:
     expected: object = None
     actual: object = None
     snapshots: list[str] = field(default_factory=list)
+
+    @property
+    def severity(self) -> str:
+        """error oder warning (nur die Codes unter WARNINGS)."""
+        return "warning" if self.code in WARNINGS else "error"
 
     @property
     def rule(self) -> str:
@@ -107,7 +117,9 @@ class TextFinding:
         message = self.message
         if self.snapshots:
             message += f" (Snapshot {', '.join(self.snapshots)})"
-        f = Finding(self.check, "error", self.code, place, message, self.expected, self.actual)
+        f = Finding(
+            self.check, self.severity, self.code, place, message, self.expected, self.actual
+        )
         return console_line(f, "in der Datei")
 
 
@@ -118,8 +130,17 @@ class Result:
     unchecked: list[str] = field(default_factory=list)  # Geschäfte ohne Snapshot (Zitate)
 
     @property
+    def errors(self) -> list[TextFinding]:
+        return [f for f in self.findings if f.severity == "error"]
+
+    @property
+    def warnings(self) -> list[TextFinding]:
+        return [f for f in self.findings if f.severity == "warning"]
+
+    @property
     def ok(self) -> bool:
-        return not self.findings
+        """Ohne Fehler; Warnungen (Namen) zählen nicht."""
+        return not self.errors
 
 
 def text_files(paths: list[Path] | None) -> list[Path]:
@@ -164,7 +185,7 @@ def _sentences(stored: dict, lang: str, kind: str) -> list:
 
 
 def _visible(stored: dict, cfg: dict) -> list[str]:
-    """Textarten, die nach der Freigaberegel der Datei erscheinen (release_blocks ohne V(K)).
+    """Textarten, die nach der Freigaberegel der Datei erscheinen (release_blocks).
     Ist der Teaser gesperrt, erscheint nichts vom Geschäft."""
     langs = _languages(cfg)
     released = hand_released(stored, langs)
@@ -206,7 +227,9 @@ def check_file(stored: dict, raw: RawIndex, cfg: dict, fields: dict[str, str]) -
                             check_fact(fact, bid, payloads, fields, got, where)
                             for f in got.items:
                                 actual = f.actual
-                                if raw.names.found(actual):
+                                if not raw.has_names:
+                                    actual = QUOTE_HIDDEN
+                                elif raw.names.found(actual):
                                     actual = NAME_HIDDEN
                                 add(
                                     kind,
@@ -220,7 +243,7 @@ def check_file(stored: dict, raw: RawIndex, cfg: dict, fields: dict[str, str]) -
                                     snapshots=[raw.label(folder)],
                                 )
 
-    # Volle Namen in Satz oder genanntem Fakt (V(K), person_name im Export)
+    # Volle Namen in Satz oder genanntem Fakt: nur Warnung (seit config/texts.yaml 0.22.0)
     cited: set[str] = set()
     for lang in text_langs:
         for kind in KINDS:
@@ -234,12 +257,13 @@ def check_file(stored: dict, raw: RawIndex, cfg: dict, fields: dict[str, str]) -
                     "P4",
                     "person_name",
                     f"texts.{lang}.{kind}{place}",
-                    "Voller Name eines Ratsmitglieds in Satz oder Beleg (nicht übersteuerbar)",
-                    expected="kein voller Name",
+                    "Voller Name eines Ratsmitglieds in Satz oder Beleg (Hinweis: gehört er "
+                    "zur Sache?)",
+                    expected="Name nur, wo er zur Sache gehört",
                     actual=NAME_HIDDEN,
                 )
 
-    # Fakten ohne Satz und verworfene Fakten: nicht im Export, aber öffentlich auf main
+    # Fakten ohne Satz und verworfene Fakten: nicht im Export, aber öffentlich auf main (Warnung)
     for key in ("facts", "rejectedFacts"):
         for f in stored.get(key) or []:
             if not isinstance(f, dict) or (key == "facts" and str(f.get("id")) in cited):
@@ -252,8 +276,9 @@ def check_file(stored: dict, raw: RawIndex, cfg: dict, fields: dict[str, str]) -
                     "P4",
                     "person_name_fact",
                     f"{key}[{f.get('id')}]",
-                    "Voller Name eines Ratsmitglieds in Zitat oder Aussage eines Fakts ohne Satz",
-                    expected="kein voller Name",
+                    "Voller Name eines Ratsmitglieds in Zitat oder Aussage eines Fakts ohne Satz "
+                    "(Hinweis: gehört er zur Sache?)",
+                    expected="Name nur, wo er zur Sache gehört",
                     actual=NAME_HIDDEN,
                 )
 
@@ -365,6 +390,8 @@ def run_texts(
 
 
 def write_json(result: Result, out: Path) -> None:
+    """Nur Fehler: Jeder Eintrag hält in den Workflows das Geschäft zurück (deploy textbefunde),
+    eine Warnung (Name eines Ratsmitglieds) darf das nie (seit config/texts.yaml 0.22.0)."""
     out.parent.mkdir(parents=True, exist_ok=True)
-    data = [f.record() for f in result.findings]
+    data = [f.record() for f in result.errors]
     out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

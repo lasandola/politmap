@@ -68,7 +68,7 @@ class Snapshot:
     business_topics: dict[int, list[str]]
     # Geschäft -> Kommissionen aus allen Sprachen (für die Prüfung der Kommission)
     business_organs: dict[int, list[Organ]]
-    # Vor- und Nachnamen nur im Speicher, für die Prüfung «keine Namen im Export»
+    # Vor- und Nachnamen nur im Speicher, für die Warnung «Name ausserhalb amtlicher Texte»
     member_names: set[str]
     files: dict[str, str]  # relativer Pfad -> SHA-256
     # Letzter Abruf von Abstimmungen und Einzelstimmen (status final, wenn nach Sessionsende)
@@ -237,7 +237,8 @@ def full_names(member: dict) -> tuple[str, ...]:
     """Volle Namen eines Ratsmitglieds aus assemblyMember einer Einzelstimme: «Vorname Nachname»
     und «Nachname Vorname» aus firstName und lastName, beide nicht leer, unverändert, mit einem
     Leerzeichen dazwischen (docs/texte.md, Namen von Ratsmitgliedern, Form (b)). Dieselbe Form
-    prüft invariants.py im ganzen Export und texts.py für V(K). Nur im Speicher."""
+    sucht invariants.py ausserhalb amtlicher Texte und KI-Texte und `checks texts` für seine
+    Hinweise (seit config/texts.yaml 0.22.0 keine Sperre mehr). Nur im Speicher."""
     first, last = member.get("firstName"), member.get("lastName")
     if first and last:
         return (f"{first} {last}", f"{last} {first}")

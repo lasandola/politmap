@@ -87,7 +87,7 @@ const pages: PageMessages = {
         independents:
           'Les parlementaires sans groupe comptent dans le résultat d’un vote, mais jamais dans une analyse par groupe. Les graphiques ne les montrent que comme nombre de sièges.',
         names:
-          'L’analyse ne porte pas sur les parlementaires individuellement et ne montre aucun nom tiré des listes de vote. Les textes officiels, comme l’objet d’un vote ou le titre d’une proposition, sont repris tels quels\u202f; ils peuvent contenir des noms.',
+          'L’analyse ne porte pas sur les parlementaires individuellement et ne montre aucun nom tiré des listes de vote. Les textes officiels, comme l’objet d’un vote, y compris d’une motion d’ordre, ou le titre d’une proposition, sont repris tels quels\u202f; ils peuvent contenir des noms.',
         absent:
           '«\u202fSans voix\u202f» signifie\u202f: n’a pas participé, excusé ou présent sans voter. La présidente ou le président du conseil ne vote en règle générale pas.',
       },
@@ -389,12 +389,12 @@ const pages: PageMessages = {
           `Actuellement, ${label} rédige les textes (identifiant \`${model}\`), via l’interface du prestataire suisse Infomaniak et toujours avec les mêmes consignes fixes.`,
         writerUnknown: 'Chaque texte indique quel modèle l’a rédigé.',
         sources:
-          'Les sources sont le titre officiel, la situation initiale et, pour les interventions, le texte déposé, le développement et l’avis du Conseil fédéral. Seuls ces champs sont transmis au modèle. Les comptes rendus de débats de l’ATS n’en font pas partie, car ils nomment des parlementaires et décrivent des décisions.',
+          'Les sources sont le titre officiel, la situation initiale et, pour les interventions, le texte déposé, le développement et l’avis du Conseil fédéral. Seuls ces champs sont transmis au modèle. Les comptes rendus de débats de l’ATS n’en font pas partie, car ils décrivent comment le Parlement a débattu et décidé. Politmap le montre à partir des votes.',
         quotes: (button) =>
           `Chaque affirmation s’appuie sur une citation littérale de la source. Le code vérifie que chaque citation s’y trouve et que chaque nombre figure dans une citation ou dans le titre. «\u202f${button}\u202f» montre les citations.`,
         review: (chip) =>
           `Un deuxième modèle d’un autre fabricant vérifie chaque phrase allemande au regard de ses citations. S’il trouve une contradiction ou un fait sans source, le modèle rédacteur corrige la phrase une fois. Si le constat subsiste, le modèle rédacteur réécrit une fois cette partie du texte, et le deuxième modèle vérifie à nouveau. S’il reste encore un constat, cette partie n’est pas publiée, par exemple la version en langage simple\u202f; s’il concerne la courte phrase d’introduction, aucun texte n’est publié. Le français et l’italien sont contrôlés par des règles, par exemple pour qu’ils indiquent les mêmes nombres que l’allemand. Aucune personne ne vérifie les textes avant publication, c’est pourquoi ils portent la mention «\u202f${chip}\u202f». Si une personne a vérifié une langue, cela figure avec la date à côté du texte.`,
-        style: 'Pas de noms, pas de jugements, rien sur la façon dont le vote s’est déroulé. Des désignations officielles plutôt que des termes militants.',
+        style: 'L’objet avant tout\u202f: des noms seulement s’ils sont pertinents pour l’objet. Pas de jugements, rien sur la façon dont le vote s’est déroulé. Des désignations officielles plutôt que des termes militants.',
         languages:
           'Les textes existent en allemand, en français et en italien. Ils sont rédigés en allemand, puis traduits en français et en italien avec les désignations officielles des Services du Parlement. Chaque texte IA indique le modèle, l’état de vérification, la source et la date de téléchargement.',
         hand: (written, unreviewed, reviewed) =>

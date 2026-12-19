@@ -520,7 +520,7 @@ def test_ai_check_de_reason_first_stores_findings_unchanged(record):
             "detail": f"«{word}»: Die Zitate sagen etwas anderes.",
         }
     ]
-    assert rec["checks"]["ai"]["promptVersion"] == "14"
+    assert rec["checks"]["ai"]["promptVersion"] == SETTINGS.prompt_version
 
 
 def test_new_prompt_version_keeps_texts_and_ai_checks(record):
@@ -531,7 +531,7 @@ def test_new_prompt_version_keeps_texts_and_ai_checks(record):
     from pipeline.texts.settings import TEXT_KINDS
 
     src, rec = record
-    assert not SETTINGS.regenerate_on_prompt_change and SETTINGS.prompt_version == "14"
+    assert not SETTINGS.regenerate_on_prompt_change and SETTINGS.prompt_version == "15"
     old = json.loads(json.dumps(rec))
     old["generated"]["promptVersion"] = "11"
     ai = {"promptVersion": "11", "kindHashes": kind_hashes(old, SETTINGS)}

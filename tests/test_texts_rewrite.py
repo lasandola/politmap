@@ -13,7 +13,6 @@ from pipeline.texts.generate import (
     generate_record,
     rewrite_hint,
     rewrite_kinds,
-    rewrite_record,
 )
 from pipeline.texts.llm import ChatClient
 from pipeline.texts.settings import TextSettings, load_text_settings
@@ -383,8 +382,9 @@ def test_budget_before_rewrite_is_reported(api, raw, tmp_path, capsys):  # noqa:
     assert "offen (Kostendeckel) 2" in md
 
 
-def test_previous_leaves_out_sentences_with_a_name(source, monkeypatch):  # noqa: F811
-    """Die Datei ist öffentlich: Ein Satz mit Befund person_name kommt nicht ins Protokoll."""
+def test_name_alone_causes_no_rewrite(source, monkeypatch):  # noqa: F811
+    """Seit 0.22.0 ist person_name ein Hinweis: Ein Satz mit Namen sperrt nichts und löst kein
+    Neuschreiben aus (bis 0.21.0 liess das Protokoll solche Sätze leer)."""
     monkeypatch.setenv("INFOMANIAK_PRODUCT_ID", "4711")
     monkeypatch.setenv("INFOMANIAK_API_KEY", "attrappe")
     folder, src = source
@@ -398,11 +398,10 @@ def test_previous_leaves_out_sentences_with_a_name(source, monkeypatch):  # noqa
     record = generate_record(src, SETTINGS, WRITER, writer, names)
     record = ai_check(src, record, SETTINGS, CHECKER, checker)
     apply_rule_checks(record, SETTINGS, src, names)
-    assert rewrite_kinds(record, SETTINGS) == ("summary",)
-    out = rewrite_record(src, record, SETTINGS, WRITER, writer, CHECKER, checker, None, names)
-    rewrite = out["generated"]["rewrite"]
-    assert rewrite["previous"]["summary"][0] == ""
-    assert named not in json.dumps(rewrite, ensure_ascii=False)
+    hint = [x for x in record["checks"]["rules"] if x["check"] == "person_name"]
+    assert [(x["text"], x["lang"], x["level"]) for x in hint] == [("summary", "fr", "warn")]
+    assert rewrite_kinds(record, SETTINGS) == ()
+    assert record["texts"]["fr"]["summary"][0]["text"].startswith(f"Selon {named}")
 
 
 # Nicht übersetzt (untranslated_reason): Regelbefund in de, den die Korrektur nicht behebt

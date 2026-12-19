@@ -25,7 +25,6 @@
     "overridden": "übersteuert"
   },
   "hard": [
-    "person_name",
     "sentence_without_fact",
     "unknown_fact",
     "fact_marker",
@@ -105,8 +104,7 @@
             "fr": "freigegeben",
             "it": "freigegeben"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summary": {
           "state": "gesperrt",
@@ -119,8 +117,7 @@
             "fr": "gesperrt",
             "it": "gesperrt"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "gesperrt",
@@ -133,8 +130,7 @@
             "fr": "gesperrt",
             "it": "freigegeben"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         }
       },
       "texts": {
@@ -428,8 +424,7 @@
             "fr": "freigegeben",
             "it": "freigegeben"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summary": {
           "state": "hand",
@@ -442,10 +437,9 @@
           },
           "overridden": {
             "de": [
-              "person_name"
+              "fact_marker"
             ]
           },
-          "fullName": [],
           "translateDue": [
             "fr",
             "it"
@@ -465,8 +459,7 @@
             "fr": "freigegeben",
             "it": "freigegeben"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         }
       },
       "texts": {
@@ -599,8 +592,8 @@
       },
       "findings": [
         {
-          "check": "person_name",
-          "label": "Name eines Ratsmitglieds",
+          "check": "fact_marker",
+          "label": "Belegmarke im Text",
           "level": "fail",
           "hard": true,
           "overridden": true,
@@ -644,7 +637,7 @@
             },
             "overrides": {
               "de": [
-                "person_name"
+                "fact_marker"
               ]
             },
             "edited": []
@@ -662,7 +655,7 @@
             ],
             "overridden": {
               "de": [
-                "person_name"
+                "fact_marker"
               ]
             }
           }
@@ -682,7 +675,7 @@
         {
           "what": "freigegeben",
           "date": "2026-12-15",
-          "detail": "Zusammenfassung: de, fr, it · übersteuert: de Name eines Ratsmitglieds"
+          "detail": "Zusammenfassung: de, fr, it · übersteuert: de Belegmarke im Text"
         }
       ],
       "previous": null
@@ -704,15 +697,14 @@
           "state": "gesperrt",
           "online": false,
           "why": [
-            "Name eines Ratsmitglieds"
+            "Beleg unbekannt"
           ],
           "langs": {
             "de": "gesperrt",
             "fr": "freigegeben",
             "it": "freigegeben"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summary": {
           "state": "gesperrt",
@@ -725,8 +717,7 @@
             "fr": "freigegeben",
             "it": "freigegeben"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "gesperrt",
@@ -739,8 +730,7 @@
             "fr": "freigegeben",
             "it": "freigegeben"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         }
       },
       "texts": {
@@ -873,8 +863,8 @@
       },
       "findings": [
         {
-          "check": "person_name",
-          "label": "Name eines Ratsmitglieds",
+          "check": "unknown_fact",
+          "label": "Beleg unbekannt",
           "level": "fail",
           "hard": true,
           "overridden": false,
@@ -882,7 +872,7 @@
           "lang": "de",
           "kind": "teaser",
           "sentence": 1,
-          "detail": ""
+          "detail": "Satz verweist auf f9"
         },
         {
           "check": "ai_contradiction",
@@ -941,8 +931,7 @@
             "fr": "gesperrt",
             "it": "gesperrt"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summary": {
           "state": "gesperrt",
@@ -955,8 +944,7 @@
             "fr": "gesperrt",
             "it": "gesperrt"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "gesperrt",
@@ -969,8 +957,7 @@
             "fr": "gesperrt",
             "it": "gesperrt"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         }
       },
       "texts": {
@@ -1127,7 +1114,7 @@
       "url": "https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264912",
       "file": "content/businesses/20264912.yaml",
       "fileHash": "9f403d2ce286c28ab55daf9b9f2745eb91c74e5e68e0b5550ea2928f5248eb4f",
-      "state": "teil",
+      "state": "ganz",
       "error": null,
       "kinds": {
         "teaser": {
@@ -1139,22 +1126,19 @@
             "fr": "freigegeben",
             "it": "freigegeben"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summary": {
-          "state": "gesperrt",
-          "online": false,
-          "why": [
-            "Name eines Ratsmitglieds"
-          ],
+          "state": "freigegeben",
+          "online": true,
+          "why": [],
           "langs": {
-            "de": "gesperrt",
+            "de": "hand",
             "fr": "freigegeben",
             "it": "freigegeben"
           },
           "overridden": {},
-          "fullName": [
+          "handLanguages": [
             "de"
           ]
         },
@@ -1167,8 +1151,7 @@
             "fr": "freigegeben",
             "it": "freigegeben"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         }
       },
       "texts": {
@@ -1291,14 +1274,14 @@
         {
           "check": "person_name",
           "label": "Name eines Ratsmitglieds",
-          "level": "fail",
-          "hard": true,
+          "level": "warn",
+          "hard": false,
           "overridden": false,
           "source": "regel",
           "lang": "de",
           "kind": "summary",
           "sentence": 3,
-          "detail": "Satz nennt ein Ratsmitglied mit Vor- und Nachnamen (nicht übersteuerbar)"
+          "detail": "Satz nennt ein Ratsmitglied mit Vor- und Nachnamen"
         }
       ],
       "review": {
@@ -1316,11 +1299,6 @@
             "hashes": {
               "de": "5c6d7e"
             },
-            "overrides": {
-              "de": [
-                "person_name"
-              ]
-            },
             "edited": []
           }
         },
@@ -1331,12 +1309,7 @@
             "action": "approved",
             "languages": [
               "de"
-            ],
-            "overridden": {
-              "de": [
-                "person_name"
-              ]
-            }
+            ]
           }
         ]
       },
@@ -1354,7 +1327,7 @@
         {
           "what": "freigegeben",
           "date": "2026-12-15",
-          "detail": "Zusammenfassung: de · übersteuert: de Name eines Ratsmitglieds"
+          "detail": "Zusammenfassung: de"
         }
       ],
       "previous": null
@@ -1381,8 +1354,7 @@
             "fr": "ohne",
             "it": "ohne"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summary": {
           "state": "ohne",
@@ -1393,8 +1365,7 @@
             "fr": "ohne",
             "it": "ohne"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "ohne",
@@ -1405,8 +1376,7 @@
             "fr": "ohne",
             "it": "ohne"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         }
       },
       "texts": {},
@@ -1662,8 +1632,7 @@
             "fr": "gesperrt",
             "it": "gesperrt"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summary": {
           "state": "gesperrt",
@@ -1676,8 +1645,7 @@
             "fr": "gesperrt",
             "it": "gesperrt"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "gesperrt",
@@ -1690,8 +1658,7 @@
             "fr": "gesperrt",
             "it": "gesperrt"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         }
       },
       "texts": {
@@ -1860,8 +1827,7 @@
             "fr": "abgelehnt",
             "it": "abgelehnt"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summary": {
           "state": "abgelehnt",
@@ -1872,8 +1838,7 @@
             "fr": "abgelehnt",
             "it": "abgelehnt"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "abgelehnt",
@@ -1884,8 +1849,7 @@
             "fr": "abgelehnt",
             "it": "abgelehnt"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         }
       },
       "texts": {
@@ -1950,8 +1914,7 @@
             "fr": "abgelehnt",
             "it": "abgelehnt"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summary": {
           "state": "abgelehnt",
@@ -1962,8 +1925,7 @@
             "fr": "abgelehnt",
             "it": "abgelehnt"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "abgelehnt",
@@ -1974,8 +1936,7 @@
             "fr": "abgelehnt",
             "it": "abgelehnt"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         }
       },
       "texts": {
@@ -2181,8 +2142,7 @@
             "fr": "freigegeben",
             "it": "freigegeben"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summary": {
           "state": "abgelehnt",
@@ -2193,8 +2153,7 @@
             "fr": "abgelehnt",
             "it": "abgelehnt"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "fehlt",
@@ -2207,8 +2166,7 @@
             "fr": "fehlt",
             "it": "fehlt"
           },
-          "overridden": {},
-          "fullName": []
+          "overridden": {}
         }
       },
       "texts": {

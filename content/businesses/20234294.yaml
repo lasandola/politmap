@@ -122,7 +122,7 @@ facts:
   statement: Der Bundesrat beantragt die Annahme der Fragen 1 bis 4 und die Ablehnung der Frage 5 des Postulats.
   quote: Der Bundesrat beantragt die Annahme der Fragen 1 bis 4 und die Ablehnung der Frage 5 des Postulats.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -135,25 +135,25 @@ checks:
     text: summary
     detail: 670 Zeichen, Ziel 600
   - check: person_name
-    level: fail
+    level: warn
     lang: it
     text: teaser
     sentence: 1
     detail: Satz nennt ein Ratsmitglied
   - check: person_name
-    level: fail
+    level: warn
     lang: it
     text: summary
     sentence: 1
     detail: Satz nennt ein Ratsmitglied
   - check: person_name
-    level: fail
+    level: warn
     lang: it
     text: summary
     sentence: 3
     detail: Satz nennt ein Ratsmitglied
   - check: person_name
-    level: fail
+    level: warn
     lang: it
     text: summaryEasy
     sentence: 2

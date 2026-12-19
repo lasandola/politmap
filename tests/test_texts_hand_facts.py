@@ -402,21 +402,18 @@ def test_new_fact_length_follows_the_fact_rules():
         review.apply_business(record, parsed, SETTINGS, src, NAMES, TODAY)
 
 
-def test_new_fact_with_a_name_is_invalid_even_with_override():
+def test_new_fact_with_a_name_is_taken_over():
+    """Seit 0.22.0 (Entscheid vom 19.12.2026): Eine markierte Stelle, die ein Ratsmitglied
+    nennt, wird Beleg; person_name steht danach als Hinweis ohne Textart."""
     src = _source()
     record = _without_text(src)
-    approve = {
-        "kind": "teaser",
-        "action": "approve",
-        "languages": ["de"],
-        "override": {"de": ["person_name"]},
-    }
-    item = _item([_edit()], [_fact(field="statementOfReasons", quote=NAMED)], [approve])
-    with pytest.raises(review.DraftError) as e:
-        _apply_one(record, item, src)
-    message = str(e.value)
-    assert "n1 nennt vermutlich ein Ratsmitglied" in message
-    assert "Muster" not in message and "verlangt" not in message
+    item = _item([_edit()], [_fact(field="statementOfReasons", quote=NAMED)])
+    after, _, hard, _ = _apply_one(record, item, src)
+    new = [x for x in after["facts"] if x.get("quote") == NAMED]
+    assert len(new) == 1 and new[0]["field"] == "statementOfReasons"
+    hint = [x for x in after["checks"]["rules"] if x["check"] == "person_name"]
+    assert [(x.get("text"), x["lang"], x["level"]) for x in hint] == [(None, "de", "warn")]
+    assert all("person_name" not in h for h in hard)
 
 
 def test_new_facts_need_raw_data():
@@ -425,21 +422,9 @@ def test_new_facts_need_raw_data():
     item = _item([_edit()], [_fact()])
     with pytest.raises(review.DraftError, match="ohne Rohdaten nicht prüfbar"):
         review.apply_business(record, _parse(item), SETTINGS, None, NAMES, TODAY)
-    with pytest.raises(review.DraftError, match="ohne Namen der Ratsmitglieder"):
-        review.apply_business(record, _parse(item), SETTINGS, src, None, TODAY)
-
-
-def test_name_finding_in_a_fact_counts_in_the_name_check():
-    """Die Zählung person_name vor und nach der Bearbeitung kennt auch Befunde ohne Textart (an
-    einem Fakt); sie lassen sich nie mit override erlauben."""
-    src = _source()
-    record = _without_text(src)
-    keys = review._name_keys(record, SETTINGS, src, NAMES)
-    assert keys == {}
-    record["facts"].append(
-        {"id": "f9", "field": "statementOfReasons", "lang": "de", "quote": NAMED}
-    )
-    assert review._name_keys(record, SETTINGS, src, NAMES) == {(None, "de"): 1}
+    # ohne Namen der Ratsmitglieder (seit 0.22.0): übernommen
+    after, *_ = review.apply_business(record, _parse(item), SETTINGS, src, None, TODAY)
+    assert len(after["facts"]) == len(record["facts"]) + 1
 
 
 # Übernehmen: Sätze anhängen
@@ -713,14 +698,14 @@ def test_hand_text_for_a_business_without_text_end_to_end(hand, api):  # noqa: F
     assert fails == {("missing_text", "fr"), ("missing_text", "it")}
     assert "ai_check_missing" in {x["check"] for x in after["checks"]["rules"]}
     # de in allen drei Textarten von Hand freigegeben, fr und it fällig, ohne KI-Prüfung
-    state = release_state(after, SETTINGS, src.hash(), names)
+    state = release_state(after, SETTINGS, src.hash())
     for kind in KINDS:
         assert state.kinds[kind].langs == {"de": HAND, "fr": MISSING, "it": MISSING}
         assert translate_due(after, SETTINGS, kind, src.hash(), CHECKER.family) == ["fr", "it"]
     assert translate_blocked(after, SETTINGS, src.hash(), CHECKER.family) is None
     # Dashboard: nicht mehr «ohne», Verlauf «von Hand geschrieben», Häkchen wirkt
     entry = dashboard.business_entry(
-        after, store.path_for(BID, content), [5216], SETTINGS, set(), src.hash(), None, names
+        after, store.path_for(BID, content), [5216], SETTINGS, set(), src.hash(), None
     )
     assert entry["state"] != "ohne" and entry["error"] is None
     assert entry["kinds"]["summary"]["translateDue"] == ["fr", "it"]
@@ -741,7 +726,7 @@ def test_hand_text_for_a_business_without_text_end_to_end(hand, api):  # noqa: F
     assert done["texts"]["de"] == after["texts"]["de"]
     assert done["checks"]["ai"] is None
     assert not [x for x in done["checks"]["rules"] if x["level"] == "fail"]
-    state = release_state(done, SETTINGS, src.hash(), names)
+    state = release_state(done, SETTINGS, src.hash())
     assert state.released == tuple(KINDS)
     for kind in KINDS:
         assert state.kinds[kind].langs == {"de": HAND, "fr": RELEASED, "it": RELEASED}
@@ -749,7 +734,7 @@ def test_hand_text_for_a_business_without_text_end_to_end(hand, api):  # noqa: F
     # K18 nennt nur die fehlende KI-Prüfung; force translate übernimmt die Datei ohne die Liste
     assert runner.publish_reasons(done, src, SETTINGS) == ["ai_check_missing"]
     # Export: Sätze mit den markierten Stellen als Beleg, wie jeder Beleg
-    out, reason = export_record(done, src, settings=SETTINGS, names=names)
+    out, reason = export_record(done, src, settings=SETTINGS)
     assert reason == ""
     assert out["teaser"]["de"][0]["facts"] == [
         {"id": "f3", "field": "submittedText", "lang": "de", "quote": Q1}
@@ -780,7 +765,7 @@ def test_file_without_writer_and_ai_check_translates_too(hand):
     assert translate_blocked(after, SETTINGS, src.hash(), CHECKER.family) is None
     for kind in KINDS:
         assert translate_due(after, SETTINGS, kind, src.hash(), CHECKER.family) == ["fr", "it"]
-        assert release_state(after, SETTINGS, src.hash(), names).kinds[kind].langs["de"] == HAND
+        assert release_state(after, SETTINGS, src.hash()).kinds[kind].langs["de"] == HAND
 
 
 def test_normal_run_after_hand_text_keeps_it(hand, api):  # noqa: F811

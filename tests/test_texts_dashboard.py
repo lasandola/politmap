@@ -127,7 +127,6 @@ def test_dashboard_entry_with_file(stored, export):  # noqa: F811
         "why": [],
         "langs": dict.fromkeys(("de", "fr", "it"), "freigegeben"),
         "overridden": {},
-        "fullName": [],
         "handLanguages": [],
         "translateDue": [],
     }
@@ -214,7 +213,6 @@ def test_dashboard_states_for_error_source_and_rejection(stored, export):  # noq
         "why": [],
         "langs": {},
         "overridden": {},
-        "fullName": [],
         "handLanguages": [],
         "translateDue": [],
     }

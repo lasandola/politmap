@@ -184,7 +184,18 @@
 #        (Amtliches Bulletin), nur zum Lesen, nie nach content/businesses/. Eigene Prompts
 #        (vorlage, artikel, check_vorlage) mit eigener prompt_version; prompt_version und
 #        Prompt-Hash der KI-Texte bleiben. Ändert keinen Text, keine Prüfung, keine Kennzahl.
-version: "0.21.0"
+# 0.22.0 Namen von Ratsmitgliedern (Entscheid vom 19.12.2026: «regel aufheben, dass keine namen
+#        genannt werden dürfen», präzisiert: bei Zusammenfassungen von Geschäften steht die Sache
+#        im Mittelpunkt, relevante Namen dürfen genannt werden). person_name ist ein Hinweis
+#        (warn) statt einer Sperre und keine harte Regel mehr (review.hard_checks); auch ein
+#        voller Name sperrt nicht mehr, weder in Lauf, Export und Dashboard noch in apply-draft
+#        (die Sonderregel «voller Name nie übersteuerbar» seit 0.19.0 entfällt, Übersteuern
+#        braucht es nur für sperrende Regeln). Beim Schreiben verwirft ein Name keinen Fakt mehr,
+#        verworfene Fakten behalten Zitat und Aussage. Eine Bearbeitung oder ein markierter
+#        Beleg mit Namen wird übernommen. Ohne Rohdaten bekommen alte Befunde der Regeln mit
+#        Rohdaten die heutige Stufe. Prompts 15 (write, correct, translate, facts). Bestand bleibt
+#        (regenerate.on_prompt_change false), keine Kosten; Befunde mit monitor texts check neu.
+version: "0.22.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -209,7 +220,9 @@ version: "0.21.0"
 # 14: reason der KI-Prüfung höchstens zwei kurze Sätze, nur das Ergebnis, ohne Überlegungen und
 #     Selbstkorrekturen, das Urteil nur in verdict; Schreibweise einer Zahl nie ein Befund
 #     (check, check_translation).
-prompt_version: "14"
+# 15: Namen von Ratsmitgliedern nur, wenn sie für die Sache relevant sind, sonst die Rolle
+#     (write, correct, facts); Namen wie im deutschen Satz, keine neuen (translate).
+prompt_version: "15"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]
@@ -376,7 +389,9 @@ checks:
                                   # in fr und it nur mit Befund im deutschen Satz derselben
                                   # Nummer, sonst caution_term
     loaded_term: fail             # Kampfbegriff
-    person_name: fail             # Nachname oder voller Name eines Ratsmitglieds (Rohdaten)
+    # Nachname oder voller Name eines Ratsmitglieds (Rohdaten). Seit 0.22.0 nur Hinweis
+    # (Entscheid vom 19.12.2026): Die Redaktion prüft, ob der Name zur Sache gehört.
+    person_name: warn
     ai_finding: fail              # Befund der KI-Prüfung
     ai_note: warn                 # Hinweis der KI-Prüfung (fr, it: seit 0.14.0 jeder Befund)
     german_word: fail             # fr, it: unübersetztes deutsches Wort (0.13.0)
@@ -485,7 +500,7 @@ correction:
 # allen Sprachen. Gilt nur mit aktueller KI-Prüfung aus einer anderen Modellfamilie (wie K18),
 # ausser die Textart braucht keine (0.19.5: jede Sprache aus ai_check.blocking_languages gültig
 # von Hand freigegeben; dann sperrt stattdessen eine fällige Übersetzung ohne Freigabe von Hand).
-# Ein Befund ohne Textart (z. B. quote_not_found, person_name in den Fakten) oder im Teaser
+# Ein Befund ohne Textart (z. B. quote_not_found in den Fakten) oder im Teaser
 # sperrt weiter das ganze Geschäft. Wintersession 2026, Stand 15.12.: 28 von 60 Geschäften
 # gesperrt, bei allen 28 nur Zusammenfassung oder einfache Sprache.
 release:
@@ -504,11 +519,10 @@ release:
 # nichts freizugeben. quote_not_found: Die Website zeigt das Zitat des Belegs als amtlichen
 # Wortlaut, und die unabhängige Nachrechnung sperrt jedes Zitat, das nicht im amtlichen Text
 # steht; hier hilft nur Bearbeiten (anderer Beleg) oder ein neuer Lauf.
-# person_name lässt sich nur bei Fehlalarmen der Nachnamen übersteuern: Einen vollen Namen in
-# Satz oder Beleg hebt nichts auf, denn die Nachrechnung sucht volle Namen im ganzen Export.
+# person_name ist seit 0.22.0 ein Hinweis (warn) und darum keine harte Regel mehr: Er sperrt
+# nie, Übersteuern braucht es nicht (bis 0.21.0 hart, ein voller Name nie übersteuerbar).
 review:
   hard_checks:
-    - person_name
     - sentence_without_fact
     - unknown_fact
     - fact_marker
