@@ -402,3 +402,122 @@ def test_patterns_match_paket_and_upload():
     assert private == paket.PRIVATE.pattern
     upload = (ROOT / "deploy" / "upload.sh").read_text(encoding="utf-8")
     assert "--exclude ^abholung\\.json" in upload
+
+
+def _live_setup(h: Hosting) -> None:
+    _live(h, SITE)
+    (h.site / "pruefung.json").write_text('{"runAt": 1}')
+    (h.site / "assets" / "alt-1.js").write_text("alt")  # offener Tab, älterer Stand
+    (h.tmp / "redaktion-daten").mkdir()
+
+
+def test_live_switches_in_one_step_and_keeps_hosting_files(tmp_path):
+    h = Hosting(tmp_path)
+    _live_setup(h)
+    tag = "website-20261219T080000Z"
+    h.publish(h.dist("d1", SITE), tag, run=1)
+    code, state, out = h.run("--live")
+    assert code == 0, out
+    link = tmp_path / "politmap-live"
+    assert state["mode"] == "live" and state["result"] == "umgeschaltet" and state["live"] == tag
+    assert link.is_symlink() and link.resolve() == (h.zeitplan / "versionen" / tag).resolve()
+    assert (link / "index.html").read_text() == SITE["index.html"]
+    # Was dem Hosting gehört, bleibt im bisherigen Web-Ordner und wird nur verknüpft.
+    assert (link / "pruefung.json").is_symlink() and (
+        link / "pruefung.json"
+    ).read_text() == '{"runAt": 1}'
+    assert (link / ".well-known").is_symlink() and (h.site / ".well-known").is_dir()
+    data = h.zeitplan / "versionen" / "redaktion-daten"
+    assert data.is_symlink() and data.resolve() == (tmp_path / "redaktion-daten").resolve()
+    assert (link / "assets" / "alt-1.js").read_text() == "alt"
+    assert (link / "redaktion" / "ki-texte.json").is_file()
+    assert json.loads((link / "abholung.json").read_text())["live"] == tag
+    # Nächster Durchgang ohne neues Paket: nichts ändert sich.
+    code, state, _ = h.run("--live")
+    assert code == 0 and state["result"] == "unverändert" and state["live"] == tag
+
+
+def test_live_takes_private_files_from_active_version_without_artifact(tmp_path):
+    h = Hosting(tmp_path)
+    _live_setup(h)
+    h.publish(h.dist("d1", SITE), "website-20261219T080000Z", run=1)
+    h.run("--live")
+    new = {**SITE, "data/status.json": '{"commit": "neu"}'}
+    h.publish(h.dist("d2", new), "website-20261219T090000Z", run=2, artifact=False)
+    code, state, _ = h.run("--live")
+    link = tmp_path / "politmap-live"
+    assert code == 0 and state["live"] == "website-20261219T090000Z"
+    assert state["redaktion"] == "übernommen"
+    assert (link / "redaktion" / "ki-texte.json").read_text() == SITE["redaktion/ki-texte.json"]
+    assert (link / "data" / "status.json").read_text() == '{"commit": "neu"}'
+    assert "vorher website-20261219T080000Z" in state["message"]
+
+
+def test_probe_then_live_switches_without_download(tmp_path):
+    h = Hosting(tmp_path)
+    _live_setup(h)
+    tag = "website-20261219T080000Z"
+    h.publish(h.dist("d1", SITE), tag, run=1)
+    assert h.run()[1]["result"] == "neu"
+    assert not (tmp_path / "politmap-live").exists()  # Probemodus schaltet nie um
+    code, state, _ = h.run("--live")
+    assert code == 0 and state["result"] == "umgeschaltet" and state["live"] == tag
+    assert not [c for c in h.calls if "/releases/assets/" in c]
+
+
+def test_live_refuses_when_link_is_a_folder(tmp_path):
+    h = Hosting(tmp_path)
+    _live_setup(h)
+    (tmp_path / "politmap-live").mkdir()
+    h.publish(h.dist("d1", SITE), "website-20261219T080000Z", run=1)
+    code, state, _ = h.run("--live")
+    assert state["result"] == "fehler" and "keine Verknüpfung" in state["message"]
+    assert (tmp_path / "politmap-live").is_dir() and not (tmp_path / "politmap-live").is_symlink()
+
+
+def test_active_version_is_never_pruned(tmp_path):
+    h = Hosting(tmp_path)
+    _live_setup(h)
+    first = "website-20261219T080000Z"
+    h.publish(h.dist("d0", SITE), first, run=1)
+    h.run("--live")
+    for hour in range(9, 14):
+        h.publish(h.dist(f"d{hour}", SITE), f"website-20261219T{hour:02d}0000Z", run=hour)
+        h.run()  # Probemodus: aktiver Stand bleibt
+    assert (h.zeitplan / "versionen" / first).is_dir()
+    assert (tmp_path / "politmap-live" / "index.html").is_file()
+
+
+def test_live_keeps_assets_of_the_previous_stand_by_last_seen(tmp_path):
+    import os
+    import time
+
+    h = Hosting(tmp_path)
+    _live_setup(h)
+    old = time.time() - 30 * 86400
+    # Im Web-Ordner: laut .politmap-assets vor 30 Tagen zuletzt in einem Stand -> fällt weg.
+    (h.site / "assets" / "uralt-1.js").write_text("uralt")
+    (h.site / ".politmap-assets").write_text(f"{int(old)} uralt-1.js\n")
+    h.publish(h.dist("d1", {**SITE, "assets/app-2.js": "zwei"}), "website-20261219T080000Z", run=1)
+    h.run("--live")
+    link = tmp_path / "politmap-live"
+    assert not (link / "assets" / "uralt-1.js").exists()
+    assert (link / "assets" / "alt-1.js").is_file()  # ohne Eintrag: zählt ab jetzt
+    # app-2.js gehört zum aktiven Stand, ist aber auf der Platte alt: bleibt nach dem Wegfall.
+    os.utime(link / "assets" / "app-2.js", (old, old))
+    h.publish(h.dist("d2", SITE), "website-20261219T090000Z", run=2)
+    h.run("--live")
+    assert (link / "assets" / "app-2.js").read_text() == "zwei"
+
+
+def test_live_version_survives_missing_status_file(tmp_path):
+    h = Hosting(tmp_path)
+    _live_setup(h)
+    tag = "website-20261219T080000Z"
+    h.publish(h.dist("d1", SITE), tag, run=1)
+    h.run("--live")
+    (h.zeitplan / "abholung.json").unlink()
+    code, state, _ = h.run("--live")
+    assert code == 0 and state["result"] == "unverändert" and state["live"] == tag
+    assert not [c for c in h.calls if "/releases/assets/" in c]
+    assert (tmp_path / "politmap-live" / "index.html").is_file()

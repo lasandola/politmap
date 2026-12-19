@@ -218,7 +218,7 @@ def test_workflow_job_paket_is_isolated():
     job = jobs["paket"]
     assert job["environment"] == "paket"
     assert job["continue-on-error"] is True
-    assert job["permissions"] == {"contents": "write"}
+    assert job["permissions"] == {"contents": "write", "actions": "read"}
     assert job["needs"] == ["decide", "build"]
     assert "refs/heads/main" in job["if"] and "needs.build.result == 'success'" in job["if"]
     assert "vars.SITE_URL != ''" in job["if"]
@@ -228,9 +228,53 @@ def test_workflow_job_paket_is_isolated():
     steps = [s for s in job["steps"] if "WEBSITE_SIGN_KEY" in json.dumps(s)]
     assert [s["name"] for s in steps] == ["Signieren"]
     assert "secrets.WEBSITE_SIGN_KEY" not in steps[0]["run"]
+    # Etappe 3: auch Läufe nur mit status.json und Rollbacks ergeben ein Paket.
+    assert (
+        "needs.decide.outputs.mode == 'status'" in job["if"] and "inputs.rollback_run" in job["if"]
+    )
+    unpack = next(s for s in job["steps"] if s.get("name", "").startswith("Neustes Paket"))["run"]
+    assert "deploy paket auspacken" in unpack and "status/data/status.json" in unpack
+    # Der Rauchtest wartet mit UPLOAD_WEG=paket auf die Abholung, FTP-Schritte nur ohne.
+    upload = jobs["upload"]
+    assert "paket" in upload["needs"]
+    for step in upload["steps"]:
+        if step.get("name") in ("lftp installieren", "Zugang einrichten", "Hochladen"):
+            assert "env.UPLOAD_WEG == 'ftp'" in step["if"], step["name"]
     for name, other in jobs.items():
         if name != "paket":
             assert "WEBSITE_SIGN_KEY" not in json.dumps(other), name
             assert (other.get("permissions") or {}).get("contents") != "write", name
     # «Störungen» und ihre Regeln kennen den Job nicht: Etappe 1 färbt nichts rot.
     assert "paket" not in jobs["stoerung"]["needs"]
+
+
+def test_unpack_and_repack_with_base_keeps_private_files(tmp_path):
+    dist = _site(tmp_path)
+    (dist / "redaktion").mkdir()
+    (dist / "redaktion" / "ki-texte.json").write_text("{}", "utf-8")
+    out, base = _build(tmp_path, dist)
+    assert base["privateRun"] == 123 and base["omitted"] == ["redaktion/ki-texte.json"]
+    dest = tmp_path / "entpackt"
+    assert paket.unpack(out, dest)["tag"] == TAG
+    assert not (dest / "redaktion").exists()  # nicht im öffentlichen Paket
+    (dest / "index.html").write_text("neu", "utf-8")
+    again = paket.build(
+        dest,
+        tmp_path / "paket2",
+        tag="website-20261219T080000Z",
+        commit=COMMIT,
+        run="999",
+        fingerprint="fp1",
+        created=CREATED,
+        base=base,
+    )
+    assert again["omitted"] == ["redaktion/ki-texte.json"] and again["privateRun"] == 123
+    assert again["run"] == 999
+
+
+def test_unpack_refuses_tampered_package(tmp_path):
+    out, _ = _build(tmp_path)
+    archive = out / paket.ARCHIVE
+    archive.write_bytes(archive.read_bytes() + b"x")
+    with pytest.raises(ValueError):
+        paket.unpack(out, tmp_path / "x")

@@ -17,6 +17,7 @@
 //   5. Dateien der Redaktion, die nicht im öffentlichen Paket stehen (manifest omitted), aus dem
 //      Artefakt «website» desselben Laufs holen (Entscheid 17.12.2026).
 //   6. Probemodus: mit der Website vergleichen (gleich, anders, fehlt), nichts umschalten.
+//      Mit --live: umschalten (go_live).
 //      Die letzten drei Versionsordner bleiben liegen.
 //   7. Ergebnis in abholung.json neben dem Skript und im Web-Ordner (öffentlich lesbar: nur Tag,
 //      Zeiten, Zahlen, kurze Meldung, nie Pfade des Hostings oder Zugänge).
@@ -26,7 +27,11 @@
 // ab dann auch nur so oft neu geladen. Ein Paket, das die Prüfung nicht besteht, wird verworfen
 // und nicht noch einmal versucht (Exit 1).
 //
+// Mit --live (Etappe 3) stellt jeder neue Stand danach die Verknüpfung politmap-live neben dem
+// bisherigen Web-Ordner auf den neuen Versionsordner um; auf sie zeigt der Dokumentstamm (go_live).
+//
 // Aufruf: php website-abholen.php            Probemodus (Etappe 2)
+//         php website-abholen.php --live     Abholen und umschalten (Etappe 3)
 //         php website-abholen.php --status   nur den gespeicherten Stand zeigen
 
 declare(strict_types=1);
@@ -41,6 +46,10 @@ const KEEP_VERSIONS = 3;
 const MAX_MANIFEST = 5 * 1048576;
 const MAX_ARCHIVE = 600 * 1048576;
 const STATUS_FILE = 'abholung.json';
+// Etappe 3: Verknüpfung neben dem bisherigen Web-Ordner, auf die der Dokumentstamm zeigt.
+const LIVE_LINK = 'politmap-live';
+// Alte Dateien in assets/ bleiben so lange erreichbar (offene Tabs), wie deploy/site.py.
+const ASSET_KEEP_DAYS = 7;
 const NEEDED_EXTENSIONS = ['curl', 'sodium', 'zlib'];
 const CHUNK = 1048576;
 
@@ -470,7 +479,7 @@ function rm_tree(string $path): void
 
 // Ordner website-<UTC> mit Verzeichnis <Tag>.manifest.json daneben; die neusten KEEP_VERSIONS
 // bleiben. Unfertige .neu-… und .arbeit-… (abgebrochener Durchgang) kommen immer weg.
-function prune_versions(string $versions, ?string $keepAlso = null): void
+function prune_versions(string $versions, array $keep = []): void
 {
     $names = [];
     foreach (scandir($versions) ?: [] as $entry) {
@@ -484,7 +493,7 @@ function prune_versions(string $versions, ?string $keepAlso = null): void
     }
     rsort($names);
     foreach (array_slice($names, KEEP_VERSIONS) as $old) {
-        if ($old !== $keepAlso) {
+        if (!in_array($old, $keep, true)) {
             rm_tree($versions . '/' . $old);
             @unlink($versions . '/' . $old . '.manifest.json');
         }
@@ -511,6 +520,145 @@ function previous_version(string $versions, string $tag): array
     return [null, []];
 }
 
+// ---------------------------------------------------------------------------------------------
+// Etappe 3: Umschalten
+
+function live_link(?string $site): string
+{
+    return dirname((string) $site) . '/' . LIVE_LINK;
+}
+
+// Tag des Versionsordners, auf den die Verknüpfung zeigt, sonst null.
+function live_tag(string $link): ?string
+{
+    $target = is_link($link) ? @readlink($link) : false;
+    $name = is_string($target) ? basename($target) : '';
+    return preg_match(TAG_PATTERN, $name) ? $name : null;
+}
+
+// Zeilen «<Unix-Zeit> <Name>»; unlesbare Zeilen werden übergangen.
+function read_seen(string $file): array
+{
+    $seen = [];
+    foreach (is_file($file) ? (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: []) : [] as $line) {
+        if (preg_match('/^(\d+) ([A-Za-z0-9._-]+)$/', trim($line), $mm)) {
+            $seen[$mm[2]] = max((int) $mm[1], $seen[$mm[2]] ?? 0);
+        }
+    }
+    return $seen;
+}
+
+// Hart verknüpfen, sonst kopieren.
+function link_or_copy(string $src, string $dst): bool
+{
+    ensure_dir(dirname($dst));
+    return @link($src, $dst) || @copy($src, $dst);
+}
+
+// Macht den Versionsordner fertig und stellt die Verknüpfung des Dokumentstamms in einem Schritt
+// um (neue Verknüpfung anlegen, dann über die alte umbenennen):
+// - Dateien der Redaktion, die das Artefakt nicht (mehr) hatte, vom bisherigen Stand,
+// - Dateien in assets/ des bisherigen Stands der letzten ASSET_KEEP_DAYS (offene Tabs),
+// - pruefung.json und .well-known/ als Verknüpfung in den bisherigen Web-Ordner (dort schreiben
+//   der Auslöser und Plesk weiter),
+// - redaktion-daten neben dem Versionsordner (die Redaktion sucht es mit dirname(__DIR__, 2)).
+// Bisheriger Stand: der aktive Versionsordner, beim ersten Umschalten der bisherige Web-Ordner.
+function go_live(string $versions, string $tag, array $m, array $cfg, array &$status): void
+{
+    $site = (string) $cfg['site'];
+    $final = $versions . '/' . $tag;
+    $link = live_link($site);
+    $old = live_tag($link);
+    $from = $old !== null && is_dir($versions . '/' . $old) ? $versions . '/' . $old : $site;
+    $kept = 0;
+    foreach ($m['omitted'] ?? [] as $rel) {
+        $src = $from . '/' . $rel;
+        if (!is_file($final . '/' . $rel) && is_file($src) && !is_link($src)) {
+            ensure_dir(dirname($final . '/' . $rel));
+            $ok = $from === $site ? @copy($src, $final . '/' . $rel) : link_or_copy($src, $final . '/' . $rel);
+            if (!$ok) {
+                throw new Meldung('Datei der Redaktion nicht übernehmbar');
+            }
+            $kept++;
+        }
+    }
+    // Alte Dateien in assets/: wann eine Datei zuletzt zu einem aktiven Stand gehörte, steht wie
+    // in .politmap-assets (deploy/site.py, prune_assets) in versionen/assets-gesehen, Zeilen
+    // «<Unix-Zeit> <Name>»; beim ersten Umschalten gilt .politmap-assets des Web-Ordners.
+    $now = $cfg['now']->getTimestamp();
+    $index = $versions . '/assets-gesehen';
+    $seen = read_seen(is_file($index) ? $index : $site . '/.politmap-assets');
+    $oldFiles = [];
+    if ($old !== null) {
+        $om = json_decode((string) @file_get_contents($versions . '/' . $old . '.manifest.json'), true);
+        $oldFiles = is_array($om['files'] ?? null) ? $om['files'] : [];
+    }
+    foreach (is_dir($from . '/assets') ? (scandir($from . '/assets') ?: []) : [] as $name) {
+        if ($name[0] === '.' || !is_file($from . '/assets/' . $name)) {
+            continue;
+        }
+        // Zum bisherigen Stand gehörte sie bis jetzt; ohne Eintrag zählt sie ab jetzt.
+        if (isset($oldFiles['assets/' . $name]) || !isset($seen[$name])) {
+            $seen[$name] = $now;
+        }
+    }
+    foreach ($m['files'] as $rel => $e) {
+        if (str_starts_with($rel, 'assets/') && substr_count($rel, '/') === 1) {
+            $seen[substr($rel, 7)] = $now;
+        }
+    }
+    $limit = $now - ASSET_KEEP_DAYS * 86400;
+    $lines = '';
+    foreach ($seen as $name => $at) {
+        if ($at < $limit) {
+            continue;
+        }
+        $lines .= $at . ' ' . $name . "\n";
+        $src = $from . '/assets/' . $name;
+        $dst = $final . '/assets/' . $name;
+        if (is_file($src) && !is_link($src) && !file_exists($dst)) {
+            // Aus dem Web-Ordner kopieren: FTP überschreibt dort Dateien an Ort und Stelle.
+            if ($from === $site) {
+                ensure_dir(dirname($dst));
+                @copy($src, $dst);
+            } else {
+                link_or_copy($src, $dst);
+            }
+        }
+    }
+    if (@file_put_contents($index . '.tmp', $lines) === strlen($lines)) {
+        @rename($index . '.tmp', $index);
+    }
+    ensure_dir($site . '/.well-known');
+    foreach (['pruefung.json', '.well-known'] as $name) {
+        $dst = $final . '/' . $name;
+        if (!is_link($dst) && !file_exists($dst) && !@symlink($site . '/' . $name, $dst)) {
+            throw new Meldung('Verknüpfung ' . $name . ' nicht anlegbar');
+        }
+    }
+    $data = dirname($site) . '/redaktion-daten';
+    $dataLink = $versions . '/redaktion-daten';
+    if (is_dir($data) && !is_link($dataLink) && !file_exists($dataLink) && !@symlink($data, $dataLink)) {
+        throw new Meldung('Verknüpfung redaktion-daten nicht anlegbar');
+    }
+    if (file_exists($link) && !is_link($link)) {
+        throw new Meldung(LIVE_LINK . ' ist ein Ordner, keine Verknüpfung');
+    }
+    $tmp = $link . '.neu';
+    @unlink($tmp);
+    if (!@symlink($final, $tmp) || !@rename($tmp, $link)) {
+        @unlink($tmp);
+        throw new Meldung('Umschalten nicht möglich');
+    }
+    $status['live'] = $tag;
+    $status['result'] = 'umgeschaltet';
+    $status['message'] = 'Live: ' . $tag . ' aktiv' . ($old !== null ? ' (vorher ' . $old . ')' : ' (vorher Web-Ordner)')
+        . ($kept > 0 ? ', ' . $kept . ' Dateien der Redaktion übernommen' : '');
+    if ($kept > 0 && $status['redaktion'] !== 'geholt') {
+        $status['redaktion'] = 'übernommen';
+    }
+}
+
 function write_json(string $file, array $data): void
 {
     $text = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n";
@@ -532,7 +680,8 @@ function run(array $cfg, callable $http): array
     $prev = is_file($stateFile) ? (json_decode((string) file_get_contents($stateFile), true) ?: []) : [];
     $status = [
         'format' => 1,
-        'mode' => 'probe',
+        'mode' => $cfg['live'] ? 'live' : 'probe',
+        'live' => $cfg['site'] !== null ? live_tag(live_link($cfg['site'])) : null,
         'checkedAt' => $cfg['now']->format(DATE_ATOM),
         'tag' => $prev['tag'] ?? null,
         'ok' => true,
@@ -565,7 +714,9 @@ function run(array $cfg, callable $http): array
         }
         $versions = $dir . '/versionen';
         ensure_dir($versions);
-        prune_versions($versions, $prev['tag'] ?? null);
+        $link = live_link($cfg['site']);
+        $keep = array_values(array_filter([$prev['tag'] ?? null, live_tag($link)]));
+        prune_versions($versions, $keep);
         $release = newest_release($http, $token);
         if ($release === null) {
             $status['message'] = 'Noch kein Paket';
@@ -573,8 +724,18 @@ function run(array $cfg, callable $http): array
         }
         $tag = $release['tag_name'];
         $GLOBALS['abholung_tag'] = $tag;
-        if ($tag === ($prev['tag'] ?? null) && is_dir($versions . '/' . $tag)) {
+        // Aktiver Stand (auch wenn abholung.json fehlte): nie neu laden, nie löschen.
+        if (($tag === ($prev['tag'] ?? null) || $tag === live_tag($link)) && is_dir($versions . '/' . $tag)) {
+            $status['tag'] = $tag;
             $status['lastOkAt'] = $cfg['now']->format(DATE_ATOM);
+            if ($cfg['live'] && live_tag($link) !== $tag) {
+                // Erster Durchgang mit --live oder Umschalten scheiterte: jetzt nachholen.
+                $m = json_decode((string) @file_get_contents($versions . '/' . $tag . '.manifest.json'), true);
+                if (!is_array($m)) {
+                    throw new Meldung('Verzeichnis des Versionsordners fehlt');
+                }
+                go_live($versions, $tag, $m, $cfg, $status);
+            }
             return [0, $status];
         }
         if ($tag === ($prev['refusedTag'] ?? null)) {
@@ -631,14 +792,14 @@ function run(array $cfg, callable $http): array
         ensure_dir($target);
         [$count, $linked] = unpack_files($archive, $m['files'], $target, $unchanged);
         @unlink($archive);
-        $private = fetch_private($http, $token, $m['run'], $m['omitted'] ?? [], $target, $work);
+        $private = fetch_private($http, $token, (int) ($m['privateRun'] ?? $m['run']), $m['omitted'] ?? [], $target, $work);
         $final = $versions . '/' . $tag;
         rm_tree($final);
         if (@file_put_contents($versions . '/' . $tag . '.manifest.json', $manifestBytes) !== strlen($manifestBytes)
             || !@rename($target, $final)) {
             throw new Meldung('Versionsordner nicht ablegbar');
         }
-        $cmp = compare_live($cfg['site'], $m['files']);
+        $cmp = $cfg['live'] ? null : compare_live($cfg['site'], $m['files']);
         $status['tag'] = $tag;
         $status['result'] = 'neu';
         $status['compare'] = $cmp;
@@ -647,7 +808,10 @@ function run(array $cfg, callable $http): array
         $status['message'] = 'Probe: ' . $count . ' Dateien geprüft und abgelegt (' . $linked
             . ' unverändert verknüpft), nichts umgeschaltet';
         $status['lastOkAt'] = $cfg['now']->format(DATE_ATOM);
-        prune_versions($versions, $tag);
+        if ($cfg['live']) {
+            go_live($versions, $tag, $m, $cfg, $status);
+        }
+        prune_versions($versions, array_values(array_filter([$tag, live_tag($link)])));
         return [0, $status];
     } catch (Refused $e) {
         // Paket besteht die Prüfung nicht: verwerfen, nie wieder versuchen, sofort melden.
@@ -695,6 +859,9 @@ function save_status(string $dir, ?string $site, array $status): void
     if ($site !== null && is_dir($site)) {
         unset($status['failures'], $status['failedTag'], $status['refusedTag']);
         write_json($site . '/' . STATUS_FILE, $status);
+        if (live_tag(live_link($site)) !== null) {
+            write_json(live_link($site) . '/' . STATUS_FILE, $status);
+        }
     }
 }
 
@@ -734,7 +901,8 @@ function main(array $argv, string $dir, callable $http): int
         ]));
         exit(mail_due($n) ? 1 : 0);
     });
-    [$code, $status] = run(['dir' => $dir, 'site' => $site, 'now' => $now], $http);
+    $live = in_array('--live', $argv, true);
+    [$code, $status] = run(['dir' => $dir, 'site' => $site, 'now' => $now, 'live' => $live], $http);
     $done = true;
     save_status($dir, $site, $status);
     echo $status['result'] . ': ' . ($status['message'] !== '' ? $status['message'] : ($status['tag'] ?? '-')) . "\n";
@@ -744,8 +912,10 @@ function main(array $argv, string $dir, callable $http): int
         foreach ($c['examples'] as $line) {
             echo '  ' . $line . "\n";
         }
+    }
+    if (in_array($status['result'], ['neu', 'umgeschaltet'], true)) {
         echo 'Redaktion: ' . $status['redaktion'] . "\n";
-        echo 'Unverändert verknüpft: ' . $status['linked'] . "\n";
+        echo 'Unverändert verknüpft: ' . ($status['linked'] ?? 0) . "\n";
     }
     flock($lock, LOCK_UN);
     return $code;

@@ -168,8 +168,14 @@ def main() -> int:
     pb.add_argument("--commit", required=True)
     pb.add_argument("--run", required=True)
     pb.add_argument("--fingerprint", required=True)
+    pb.add_argument(
+        "--base", type=Path, default=None, help="manifest.json des entpackten Pakets (nur status)"
+    )
     ps = pksub.add_parser("signieren", help="manifest.sig schreiben (Secret in WEBSITE_SIGN_KEY)")
     ps.add_argument("folder", type=Path)
+    pu = pksub.add_parser("auspacken", help="Paket prüfen und entpacken (Lauf nur mit status)")
+    pu.add_argument("folder", type=Path, help="Ordner mit website.tar.gz und manifest.json")
+    pu.add_argument("--dest", type=Path, required=True)
     pa = pksub.add_parser("aufraeumen", help="Releases website-… zum Löschen («ID Tag»)")
     pa.add_argument("--releases", type=Path, required=True, help="Zeilen «<ID> <Tag>»")
     t = sub.add_parser("textbefunde", help="Textbefunde von checks (M1, M2)")
@@ -697,6 +703,7 @@ def _paket(args: argparse.Namespace) -> int:
                 run=args.run,
                 fingerprint=args.fingerprint,
                 created=created,
+                base=json.loads(args.base.read_bytes()) if args.base else None,
             )
         except ValueError as err:
             print(f"::error::Paket nicht gebaut: {err}")
@@ -705,6 +712,14 @@ def _paket(args: argparse.Namespace) -> int:
         print(f"Paket {args.tag}: {manifest['count']} Dateien, {mb:.1f} MB gepackt")
         if manifest["omitted"]:
             print(f"Nicht im Paket (nur angemeldet): {len(manifest['omitted'])} Datei(en)")
+        return 0
+    if args.paket_command == "auspacken":
+        try:
+            manifest = paket.unpack(args.folder, args.dest)
+        except (ValueError, KeyError, OSError) as err:
+            print(f"::error::Paket nicht entpackt: {err}")
+            return 1
+        print(f"Paket {manifest['tag']} entpackt: {manifest['count']} Dateien")
         return 0
     if args.paket_command == "signieren":
         try:
