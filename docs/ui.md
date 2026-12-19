@@ -104,6 +104,11 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Vorstoss-Abstimmung, die allein in ihrer Gruppe steht, ohne Rahmen. Die wichtigen Entscheide der Session (KeyVotes,
   Markierung im Teppich, `isKeyVote`) bleiben bei Schluss- und Gesamtabstimmungen, sonst gingen die
   Gesetze unter den vielen Vorstössen unter.
+- Reise der Geschäftsseite ohne Musterfarben (19.12.2026, Tafel ReiseEinfach): Kästchen einfarbig, die
+  entscheidende Abstimmung hohl mit Rand; Legende nur Beschlüsse und «umrandet». Das Muster steht in der
+  Vorschau: mit Maus beim Darüberfahren über ein Kästchen (bleibt beim Überfahren offen, Esc schliesst), auf
+  Touch (`hover: none` oder grober Zeiger) ist ein Tag die Tippfläche und öffnet direkt unter der Vorlage
+  eine Tageskarte mit ‹ › und Schliessen. «Alle Abstimmungen» nennt «Mehrheit: ‹Fraktionen›» statt «Muster 1».
 - Unter 30 gezählten Abstimmungen nur Anzahlen, auch in Teilen-Bildern und kopierten Sätzen (M5).
 - Graue Sitze: «ohne ausgewertete Fraktion».
 - Datenstand im Kopf jeder Seite als Kapsel (`layout/StandCapsule.tsx`, 16.12.2026): ein Wert für alle
