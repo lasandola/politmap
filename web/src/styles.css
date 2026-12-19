@@ -4194,8 +4194,8 @@ main.page.st-page { padding-top: 0; }
 .sx-council-h { font: 700 14px/1.2 var(--font); }
 .tag-topic .topic-icon { color: var(--on-topic); }
 /* Seiten Geschäft, Geschäfte der Session, Abstimmung und Abstimmungen. Klassen mit Präfix rd-. */
-:root { --rd-pat-1: #003046; --rd-pat-2: #3d6f87; --rd-pat-3: #8fb0c2; --rd-pat-4: #c9dae3; --rd-pat-rest: var(--grey-30); --rd-key-ring: var(--grey-100); }
-:root[data-theme='dark'] { --rd-pat-1: #c9dce8; --rd-pat-2: #8fb0c2; --rd-pat-3: #557689; --rd-pat-4: #34505f; --rd-pat-rest: #4a4a4a; --rd-key-ring: #ededed; }
+:root { --rd-pat-1: #003046; --rd-pat-rest: var(--grey-30); --rd-key-ring: var(--grey-100); }
+:root[data-theme='dark'] { --rd-pat-1: #c9dce8; --rd-pat-rest: #4a4a4a; --rd-key-ring: #ededed; }
 main.page.rd-page { gap: 0; padding-block: 0; }
 .rd-page > section, .rd-page > div { width: 100%; min-width: 0; }
 

@@ -9,6 +9,7 @@ import { type CouncilSlug, votePath } from '../lib/route'
 import { markParts, markRanges } from '../lib/search'
 import { businessRuns, patternOfVote } from '../lib/votes'
 import { MajorityPattern } from '../viz/MajorityPattern'
+import { usePatternText } from '../lib/usePatternText'
 import { localSubject } from '../i18n/subjects'
 import { shownSubject } from '../lib/voteText'
 import { useKept } from '../lib/keep'
@@ -131,6 +132,7 @@ function VoteRow({ v, report, council, scope, alone }: { v: VoteSummary; report:
     .join(' · ')
   // Mehrheitsmuster der Abstimmung (Fraktionen oben in der Mehrheit, unten in der Minderheit, auf der
   // Linie gespalten oder enthalten) und als Notiz die Fraktionen der Mehrheit; ersetzt Musterkästchen und Legende
+  const patternText = usePatternText()
   const entries = patternOfVote(report.groups, v)
   const inMajority = entries.filter((e) => e.side === 'in').map((e) => e.code)
   const note = v.filtered ? m.rd.biz.tipFiltered : inMajority.length ? m.rd.biz.rowMajority(listJoin(abbrs(report.groups, inMajority, lang), m)) : ''
@@ -145,7 +147,9 @@ function VoteRow({ v, report, council, scope, alone }: { v: VoteSummary; report:
         <span className="rd-row-what">
           <strong>{subject || m.voteType[v.voteType]}</strong>
           {subject && <span className="rd-row-type">{m.voteType[v.voteType]}</span>}
-          {note && <span className="rd-row-maj">{note}</span>}
+          {/* Sichtbar nur die Mehrheit; vorgelesen das ganze Muster samt Minderheit und gespaltenen Fraktionen */}
+          {note && <span className="rd-row-maj" aria-hidden={!v.filtered && entries.length > 0 ? true : undefined}>{note}</span>}
+          {!v.filtered && entries.length > 0 && <span className="visually-hidden">{patternText(entries, report.groups)}</span>}
         </span>
         <span className="rd-row-res">
           <span aria-hidden="true">{m.sessionPage.result(v.result.yes, v.result.no)}</span>
