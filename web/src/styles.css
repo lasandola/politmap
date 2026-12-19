@@ -84,15 +84,10 @@
   --on-topic: var(--grey-100);
 
   /* Status: gefüllt heisst entschieden, gestrichelt heisst unterwegs; Hinweis Cardinal 10 mit Sienna.
-     Kein Grün, kein Orange (liegen bei Fraktionen), ausser --ok* unten. Jeder Status trägt Wort und Zeichen. */
+     Kein Grün, kein Orange (liegen bei Fraktionen). Jeder Status trägt Wort und Zeichen. */
   --done-bg: var(--cornflower-10);
   --done: var(--cornflower);
   --done-line: rgb(0 48 70 / 45%);
-  /* Abgeschlossen (Datenstand) und Erledigt (Geschäft): Grün, damit der Zustand auf einen Blick lesbar
-     ist (Entscheid 19.12.2026, Ausnahme zu «kein Grün»); immer mit Haken und Wort. Text 4.5:1 auf --ok-bg. */
-  --ok-bg: #e3f4ec;
-  --ok: #0b6b45;
-  --ok-line: rgb(11 107 69 / 65%);
   --open-bg: #ffffff;
   --open: var(--cornflower);
   --open-line: #5c7f92;
@@ -179,9 +174,6 @@
   --done-bg: #16242c;
   --done: #c9dce8;
   --done-line: rgb(201 220 232 / 40%);
-  --ok-bg: #12352d;
-  --ok: #6fdca3;
-  --ok-line: rgb(111 220 163 / 40%);
   --open-bg: transparent;
   --open: #c9dce8;
   --open-line: #7f9dae;
@@ -478,7 +470,7 @@ main.page.report { gap: 72px; padding-block: 64px 96px; }
 .badge.one { color: var(--ink); background: var(--one); font-weight: 500; }
 .badge.undetermined { color: var(--ink); border: 1px dashed var(--sec); padding: 3px 10px; font-weight: 500; }
 /* Datenstand-Kapsel: entschieden (abgeschlossen) gefüllt, unterwegs (vorläufig) weiss gestrichelt */
-.badge.status { color: var(--ok); background: var(--ok-bg); box-shadow: inset 0 0 0 1px var(--ok-line); padding: 4px 10px; font-weight: 700; }
+.badge.status { color: var(--done); background: var(--done-bg); box-shadow: inset 0 0 0 1px var(--done-line); padding: 4px 10px; font-weight: 700; }
 .badge.status.is-open { color: var(--open); background: var(--open-bg); box-shadow: none; border: 1.5px dashed var(--open-line); padding: 2.5px 8.5px; }
 .data-status { margin: 0; font: 400 14px/1.6 var(--sans); color: var(--sec); }
 .data-status .badge { display: inline-flex; align-items: center; gap: 5px; margin-right: 8px; vertical-align: 1px; }
@@ -4996,7 +4988,8 @@ main.page.home { background: var(--surface); }
 .rd-biz-status-ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); border: 1.5px dashed var(--open-line); color: var(--done); }
 /* Im Kreis mittig: ohne den Ausgleich -3px der Kapseln */
 .rd-biz-status-ico .status-icon { width: 20px; height: 20px; margin-left: 0; }
-.rd-biz-status.is-done .rd-biz-status-ico { border: 0; color: var(--ok); background: var(--ok-bg); box-shadow: inset 0 0 0 1px var(--ok-line); }
+/* Erledigt deutlich (19.12.2026): Kreis gefüllt in --primary, Haken in --on-primary; kein Grün (Fraktionen) */
+.rd-biz-status.is-done .rd-biz-status-ico { border: 0; background: var(--primary); color: var(--on-primary); }
 .rd-biz-status-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .business-page .rd-biz-status strong { font: 700 19px/1.3 var(--font); color: var(--ink); }
 @media (max-width: 640px) {
