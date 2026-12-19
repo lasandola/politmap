@@ -1,0 +1,1157 @@
+{
+ "probe": "vorlagen-probe",
+ "rule": "docs/texte.md, Probelauf Kurzbeschrieb Vorlagen",
+ "configVersion": "0.21.0",
+ "promptVersion": "1",
+ "promptHash": "b0dd545c5a65",
+ "models": {
+  "writer": {
+   "key": "gemma-4-31b",
+   "model": "google/gemma-4-31B-it",
+   "family": "gemma",
+   "endpoint": "infomaniak"
+  },
+  "checker": {
+   "key": "kimi-k2.6",
+   "model": "moonshotai/Kimi-K2.6",
+   "family": "kimi",
+   "endpoint": "infomaniak"
+  }
+ },
+ "session": 5216,
+ "business": {
+  "id": 20260051,
+  "number": "26.051",
+  "title": "Finanzierung der Rüstungsausgaben der Armee durch Erhöhung des MWST-Satzes"
+ },
+ "sources": {
+  "business": {
+   "url": "https://ws.parl.ch/api/v1/businesses/20260051?lang=de",
+   "downloaded_at": "2026-12-19T06:03:50+00:00"
+  },
+  "votes": [
+   {
+    "council": "nr",
+    "url": "https://ws.parl.ch/api/v1/sessions/5216/votes-nc?page=0&size=1000&sort=id&lang=de&withCounts=true",
+    "downloaded_at": "2026-12-19T06:01:43+00:00"
+   },
+   {
+    "council": "sr",
+    "url": "https://ws.parl.ch/api/v1/votes-cs?q=and%28ge%28id%2C12246%29%2Cle%28id%2C12603%29%29&page=0&size=1000&sort=id&lang=de&withCounts=true",
+    "downloaded_at": "2026-12-19T06:01:06+00:00"
+   }
+  ],
+  "bulletinPages": [
+   {
+    "url": "https://ws.parlament.ch/odata.svc/SubjectBusiness?%24filter=BusinessShortNumber+eq+%2726.051%27+and+Language+eq+%27DE%27&%24orderby=IdSubject&%24skip=0&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:27+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/SubjectBusiness?%24filter=BusinessShortNumber+eq+%2726.051%27+and+Language+eq+%27DE%27&%24orderby=IdSubject&%24skip=1000&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:27+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+82618+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=0&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:28+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+82618+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=1000&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:28+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83287+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=0&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:28+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83287+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=1000&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:29+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83290+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=0&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:29+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83290+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=1000&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:29+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83315+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=0&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:29+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83315+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=1000&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:30+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83520+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=0&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:30+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83520+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=1000&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:30+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83528+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=0&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:30+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83528+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=1000&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:30+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83667+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=0&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:31+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83667+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=1000&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:31+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83755+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=0&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:31+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83755+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=1000&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:31+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83756+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=0&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:31+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83756+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=1000&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:32+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83800+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=0&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:32+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83800+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=1000&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:32+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83819+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=0&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:32+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83819+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=1000&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:33+00:00"
+   }
+  ]
+ },
+ "drafts": [
+  {
+   "number": 1,
+   "title": "Bundesbeschluss über die Finanzierung von Rüstungsausgaben der Armee durch eine Erhöhung der Mehrwertsteuer",
+   "pdf": {
+    "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2026/2355/de/pdf-a/fedlex-data-admin-ch-eli-fga-2026-2355-de-pdf-a.pdf",
+    "bbl": "BBl 2026 2355",
+    "downloaded_at": "2026-12-19T11:39:33+00:00",
+    "status": 200,
+    "sha256": "e84c08372fc054912407af4dd80578038d8b4dc8afff1a91ad3c3207aa899a2a",
+    "found": true
+   },
+   "articles": [
+    {
+     "key": "Abstimmung über die Konzepte (gilt auch für die Entwürfe 2 bis 4)",
+     "label": "Abstimmung über die Konzepte (gilt auch für die Entwürfe 2 bis 4)",
+     "articleHeading": null,
+     "votes": [
+      {
+       "council": "nr",
+       "number": 33282,
+       "date": "2026-12-01",
+       "subject": "Abstimmung über die Konzepte (gilt auch für die Entwürfe 2 bis 4)",
+       "meaningYes": "Antrag des Bundesrates",
+       "meaningNo": "Antrag der Minderheit II [Name]",
+       "result": {
+        "+": 59,
+        "-": 130,
+        "0": 3
+       }
+      },
+      {
+       "council": "nr",
+       "number": 33283,
+       "date": "2026-12-01",
+       "subject": "Abstimmung über die Konzepte (gilt auch für die Entwürfe 2 bis 4)",
+       "meaningYes": "Antrag der Minderheit II [Name]",
+       "meaningNo": "Antrag der Minderheit III [Name]",
+       "result": {
+        "+": 43,
+        "-": 21,
+        "0": 3
+       }
+      },
+      {
+       "council": "nr",
+       "number": 33284,
+       "date": "2026-12-01",
+       "subject": "Abstimmung über die Konzepte (gilt auch für die Entwürfe 2 bis 4)",
+       "meaningYes": "Antrag der Mehrheit",
+       "meaningNo": "Antrag der Minderheit II [Name]",
+       "result": {
+        "+": 92,
+        "-": 100,
+        "0": 3
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83290"
+     ],
+     "segment": {
+      "speeches": 1,
+      "speechesSent": 1,
+      "chars": 4522,
+      "charsSent": 2498
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 1642,
+       "outputTokens": 87,
+       "seconds": 1.3,
+       "calls": 1,
+       "chf": 0.000363,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000363,
+      "text": "Es wurde über die Konzepte zur Finanzierung von Rüstungsausgaben abgestimmt, wobei eine Minderheit die «Zustimmung zum Beschluss des Ständerates» oder eine «befristete Bundesvermögenssteuer» beantragte.",
+      "quotes": [
+       {
+        "text": "Zustimmung zum Beschluss des Ständerates",
+        "source": "beratung"
+       },
+       {
+        "text": "Bundesbeschluss ... durch eine befristete Bundesvermögenssteuer",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "ai_new_fact",
+        "level": "warn",
+        "detail": "eine Minderheit die «Zustimmung zum Beschluss des Ständerates» oder eine «befristete Bundesvermögenssteuer» beantragte"
+       }
+      ],
+      "status": "warn",
+      "ai": {
+       "verdict": "new_fact",
+       "reason": "Die Abstimmungsangaben zeigen Ja/Nein-Optionen mit Anträgen der Mehrheit und Minderheiten, aber keine Option 'Zustimmung zum Beschluss des Ständerates' oder 'befristete Bundesvermögenssteuer' als Minderheitsanträge. Die genannten Zitate erscheinen nicht in den Abstimmungsoptionen.",
+       "words": "eine Minderheit die «Zustimmung zum Beschluss des Ständerates» oder eine «befristete Bundesvermögenssteuer» beantragte"
+      }
+     }
+    }
+   ],
+   "headings": 0,
+   "sentence": {
+    "usage": {
+     "inputTokens": 1760,
+     "outputTokens": 82,
+     "seconds": 1.7,
+     "calls": 1,
+     "chf": 0.000385,
+     "structuredOutput": "json_schema"
+    },
+    "chf": 0.000385,
+    "text": "Der Bundesbeschluss über die Finanzierung von Rüstungsausgaben der Armee durch eine Erhöhung der Mehrwertsteuer regelt die Finanzierung von Rüstungsausgaben der Armee durch eine Erhöhung der Mehrwertsteuer.",
+    "quotes": [
+     {
+      "text": "Bundesbeschluss über die Finanzierung von Rüstungsausgaben der Armee durch eine Erhöhung der Mehrwertsteuer",
+      "source": "beratung"
+     }
+    ],
+    "findings": [],
+    "status": "ok",
+    "ai": {
+     "verdict": "ok",
+     "reason": "Der Satz wiederholt den Titel des Bundesbeschlusses fast wörtlich, wie er im Zitat steht.",
+     "words": ""
+    }
+   }
+  },
+  {
+   "number": 2,
+   "title": "Bundesgesetz über die Mehrwertsteuer (Mehrwertsteuergesetz, MWSTG)",
+   "pdf": {
+    "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2026/2356/de/pdf-a/fedlex-data-admin-ch-eli-fga-2026-2356-de-pdf-a.pdf",
+    "bbl": "BBl 2026 2356",
+    "downloaded_at": "2026-12-19T11:39:33+00:00",
+    "status": 200,
+    "sha256": "c879bb85eeddba1e8022abd94ea62f996334134143dca801b2dd0aee1e10f9f0",
+    "found": true
+   },
+   "articles": [],
+   "headings": 0,
+   "sentence": {
+    "usage": {
+     "inputTokens": 919,
+     "outputTokens": 89,
+     "seconds": 1.1,
+     "calls": 1,
+     "chf": 0.000219,
+     "structuredOutput": "json_schema"
+    },
+    "chf": 0.000219,
+    "text": "Die Vorlage betrifft das Bundesgesetz über die Mehrwertsteuer (Mehrwertsteuergesetz, MWSTG) im Rahmen der Finanzierung der Rüstungsausgaben der Armee durch Erhöhung des MWST-Satzes.",
+    "quotes": [
+     {
+      "text": "Bundesgesetz über die Mehrwertsteuer",
+      "source": "beratung"
+     },
+     {
+      "text": "Finanzierung der Rüstungsausgaben der Armee durch Erhöhung des MWST-Satzes",
+      "source": null
+     }
+    ],
+    "findings": [
+     {
+      "check": "quote_not_found",
+      "level": "fail",
+      "detail": "Zitat 2"
+     }
+    ],
+    "status": "fail",
+    "ai": {
+     "verdict": "ok",
+     "reason": "Der Satz fasst die beiden Zitate korrekt zusammen und behauptet nichts, was nicht dort steht.",
+     "words": ""
+    }
+   }
+  },
+  {
+   "number": 3,
+   "title": "Bundesgesetz über den Rüstungsfonds (Rüstungsfondsgesetz, RüFG)",
+   "pdf": {
+    "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2026/2357/de/pdf-a/fedlex-data-admin-ch-eli-fga-2026-2357-de-pdf-a.pdf",
+    "bbl": "BBl 2026 2357",
+    "downloaded_at": "2026-12-19T11:39:34+00:00",
+    "status": 200,
+    "sha256": "4715a809d858aea4655b0adf94707caae618e33bc1c3f08aa735486eae177c39",
+    "found": true
+   },
+   "articles": [
+    {
+     "key": "Finanzhaushaltgesetz Art. 17e",
+     "label": "Finanzhaushaltgesetz Art. 17e",
+     "articleHeading": null,
+     "votes": [
+      {
+       "council": "nr",
+       "number": 33279,
+       "date": "2026-12-01",
+       "subject": "Finanzhaushaltgesetz, Art. 17e Abs. 1bis",
+       "meaningYes": "Antrag der Mehrheit",
+       "meaningNo": "Antrag der Minderheit XVII [Name]",
+       "result": {
+        "+": 120,
+        "-": 73,
+        "0": 3
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83290"
+     ],
+     "segment": {
+      "speeches": 41,
+      "speechesSent": 4,
+      "chars": 110264,
+      "charsSent": 9986
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 3231,
+       "outputTokens": 93,
+       "seconds": 2.2,
+       "calls": 1,
+       "chf": 0.000683,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000683,
+      "text": "Es ging um die Anpassung des Finanzhaushaltgesetzes, wobei eine Minderheit die Rückweisung der Vorlage an den Bundesrat beantragte, um eine \"ehrliche Gesamtkostenrechnung\" für Rüstungsprojekte wie F-35A und Patriot zu erhalten.",
+      "quotes": [
+       {
+        "text": "die Vorlage an den Bundesrat zurückzuweisen",
+        "source": "beratung"
+       },
+       {
+        "text": "eine ehrliche Gesamtkostenrechnung vorlegen",
+        "source": "beratung"
+       }
+      ],
+      "findings": [],
+      "status": "ok",
+      "ai": {
+       "verdict": "ok",
+       "reason": "Der Satz behauptet, es ging um die Anpassung des Finanzhaushaltgesetzes, aber die Abstimmung betrifft 'Finanzhaushaltgesetz, Art. 17e Abs. 1bis'. Die Zitate und Abstimmung belegen den Antrag auf Rückweisung und die 'ehrliche Gesamtkostenrechnung'. Kein Widerspruch.",
+       "words": ""
+      }
+     }
+    },
+    {
+     "key": "Ersatz von Ausdrücken",
+     "label": "Ersatz von Ausdrücken",
+     "articleHeading": null,
+     "votes": [
+      {
+       "council": "nr",
+       "number": 33285,
+       "date": "2026-12-01",
+       "subject": "Ersatz von Ausdrücken",
+       "meaningYes": "Zustimmung zum Antrag der Minderheit IX [Name]",
+       "meaningNo": "Ablehnung des Antrages der Minderheit IX [Name]",
+       "result": {
+        "+": 63,
+        "-": 130,
+        "0": 3
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83290"
+     ],
+     "segment": {
+      "speeches": 1,
+      "speechesSent": 1,
+      "chars": 843,
+      "charsSent": 843
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 933,
+       "outputTokens": 77,
+       "seconds": 1.3,
+       "calls": 1,
+       "chf": 0.000217,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000217,
+      "text": "Es wurde darüber abgestimmt, ob der Begriff \"Fonds für Sicherheit und Verteidigung\" in allen Erlassen in \"Rüstungsfonds\" geändert werden soll.",
+      "quotes": [
+       {
+        "text": "Der Begriff \"Fonds für Sicherheit und Verteidigung\" wird in allen Erlassen, in denen er vorkommt, in \"Rüstungsfonds\" geändert",
+        "source": "beratung"
+       }
+      ],
+      "findings": [],
+      "status": "ok",
+      "ai": {
+       "verdict": "ok",
+       "reason": "Der Satz behauptet, es wurde abgestimmt, ob der Begriff geändert werden soll. Die Abstimmung zeigt jedoch nur Ja/Nein zu einem bereits formulierten Antrag der Minderheit, nicht ob 'abgestimmt werden soll'. Der Ausgang der Abstimmung (Annahme oder Ablehnung) wird nicht genannt, aber der Satz impliziert keine Entscheidung. Die Formulierung ist verkürzt aber nicht falsch.",
+       "words": ""
+      }
+     }
+    },
+    {
+     "key": "Art. 2a",
+     "label": "Art. 2a",
+     "articleHeading": null,
+     "votes": [
+      {
+       "council": "nr",
+       "number": 33286,
+       "date": "2026-12-01",
+       "subject": "Art. 2a",
+       "meaningYes": "Zustimmung zum Antrag der Minderheit X [Name]",
+       "meaningNo": "Ablehnung des Antrages der Minderheit X [Name]",
+       "result": {
+        "+": 72,
+        "-": 122,
+        "0": 3
+       }
+      },
+      {
+       "council": "nr",
+       "number": 33287,
+       "date": "2026-12-01",
+       "subject": "Art. 2a",
+       "meaningYes": "Zustimmung zum Antrag der Minderheit XI [Name]",
+       "meaningNo": "Ablehnung des Antrages der Minderheit XI [Name]",
+       "result": {
+        "+": 62,
+        "-": 131,
+        "0": 4
+       }
+      },
+      {
+       "council": "nr",
+       "number": 33288,
+       "date": "2026-12-01",
+       "subject": "Art. 2a",
+       "meaningYes": "Zustimmung zum Antrag [Name]",
+       "meaningNo": "Ablehnung des Antrages [Name]",
+       "result": {
+        "+": 63,
+        "-": 131,
+        "0": 3
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83290"
+     ],
+     "segment": {
+      "speeches": 1,
+      "speechesSent": 1,
+      "chars": 7290,
+      "charsSent": 2493
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 1408,
+       "outputTokens": 111,
+       "seconds": 1.6,
+       "calls": 1,
+       "chf": 0.000326,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000326,
+      "text": "Es wurde über die Einführung eines Art. 2a gestritten, wobei Anträge ein Konzept für eine \"zukunftsgerichtete Armee\", das Beenden der \"Beschaffung der F-35A\" oder jährliche Mittel von mindestens 500 Millionen Franken für den Gewaltschutz forderten.",
+      "quotes": [
+       {
+        "text": "Konzept für eine zukunftsgerichtete Armee",
+        "source": "beratung"
+       },
+       {
+        "text": "Beschaffung der F-35A",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "over_target",
+        "level": "warn",
+        "detail": "248 Zeichen"
+       },
+       {
+        "check": "ai_new_fact",
+        "level": "warn",
+        "detail": "jährliche Mittel von mindestens 500 Millionen Franken für den Gewaltschutz"
+       }
+      ],
+      "status": "warn",
+      "ai": {
+       "verdict": "new_fact",
+       "reason": "Der Satz behauptet, Anträge forderten 'jährliche Mittel von mindestens 500 Millionen Franken für den Gewaltschutz'. Diese Forderung findet sich weder in den Zitaten noch in den Abstimmungsangaben. Es handelt sich um eine neue Tatsache.",
+       "words": "jährliche Mittel von mindestens 500 Millionen Franken für den Gewaltschutz"
+      }
+     }
+    },
+    {
+     "key": "Art. 3a",
+     "label": "Art. 3a",
+     "articleHeading": null,
+     "votes": [
+      {
+       "council": "nr",
+       "number": 33289,
+       "date": "2026-12-01",
+       "subject": "Art. 3a",
+       "meaningYes": "Zustimmung zum Antrag der Minderheit XII [Name]",
+       "meaningNo": "Ablehnung des Antrages der Minderheit XII [Name]",
+       "result": {
+        "+": 73,
+        "-": 121,
+        "0": 2
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83290"
+     ],
+     "segment": {
+      "speeches": 1,
+      "speechesSent": 1,
+      "chars": 1951,
+      "charsSent": 1951
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 1176,
+       "outputTokens": 93,
+       "seconds": 2.3,
+       "calls": 1,
+       "chf": 0.000272,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000272,
+      "text": "Es wurde darüber abgestimmt, ob zur Sicherstellung einer unabhängigen Aufsicht eine \"von der Bundesverwaltung unabhängige Prüfstelle für Rüstungsgeschäfte errichtet\" werden soll, welche die Wirtschaftlichkeit und Mittelverwendung kontrolliert.",
+      "quotes": [
+       {
+        "text": "Zur Sicherstellung einer unabhängigen Aufsicht wird während der Laufzeit des Fonds eine von der Bundesverwaltung unabhängige Prüfstelle für Rüstungsgeschäfte errichtet.",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "over_target",
+        "level": "warn",
+        "detail": "243 Zeichen"
+       }
+      ],
+      "status": "warn",
+      "ai": {
+       "verdict": "ok",
+       "reason": "Der Satz spiegelt das Zitat und die Abstimmung korrekt wider. Die Prüfstelle soll 'Wirtschaftlichkeit und Mittelverwendung kontrollieren' – dies steht implizit im Zitat ('unabhängige Aufsicht', 'Prüfstelle für Rüstungsgeschäfte') und ist keine neue Behauptung.",
+       "words": ""
+      }
+     }
+    },
+    {
+     "key": "Art. 4",
+     "label": "Art. 4",
+     "articleHeading": "Art. 4 Einlagen",
+     "votes": [
+      {
+       "council": "nr",
+       "number": 33290,
+       "date": "2026-12-01",
+       "subject": "Art. 4 Abs. 3",
+       "meaningYes": "Zustimmung zum Antrag der Minderheit XIII [Name]",
+       "meaningNo": "Ablehnung des Antrages der Minderheit XIII [Name]",
+       "result": {
+        "+": 65,
+        "-": 130,
+        "0": 2
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83290"
+     ],
+     "segment": {
+      "speeches": 1,
+      "speechesSent": 1,
+      "chars": 120,
+      "charsSent": 120
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 840,
+       "outputTokens": 51,
+       "seconds": 0.9,
+       "calls": 1,
+       "chf": 0.000188,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000188,
+      "text": "Es wurde über die Einführung eines Artikels 4 Absatz 3 im Rüstungsfondsgesetz abgestimmt, wobei ein Antrag einer Minderheit zur Diskussion stand.",
+      "quotes": [
+       {
+        "text": "Art. 4 Abs. 3",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "quote_length",
+        "level": "warn",
+        "detail": "Zitat 1: 13 Zeichen"
+       }
+      ],
+      "status": "warn",
+      "ai": {
+       "verdict": "ok",
+       "reason": "Der Satz behauptet, es wurde über die Einführung eines 'Artikels 4 Absatz 3' abgestimmt. Der Entwurf zeigt jedoch nur Art. 4 Abs. 1 und 2, keinen Abs. 3. Die Abstimmung bestätigt, dass ein Antrag auf Abs. 3 vorlag, aber der Satz formuliert dies als Tatsache der Beratung, nicht als Antrag. Die Formulierung 'wobei ein Antrag einer Minderheit zur Diskussion stand' ist jedoch korrekt. Kein Widerspruch zum Entwurf, da der Entwurf den fehlenden Absatz nicht ausschließt.",
+       "words": ""
+      }
+     }
+    },
+    {
+     "key": "Art. 6",
+     "label": "Art. 6",
+     "articleHeading": "Art. 6 Tresoreriedarlehen",
+     "votes": [
+      {
+       "council": "nr",
+       "number": 33291,
+       "date": "2026-12-01",
+       "subject": "Art. 6 Abs. 2",
+       "meaningYes": "Antrag der Minderheit XIV [Name]",
+       "meaningNo": "Antrag der Minderheit XV [Name]",
+       "result": {
+        "+": 105,
+        "-": 61,
+        "0": 2
+       }
+      },
+      {
+       "council": "nr",
+       "number": 33292,
+       "date": "2026-12-01",
+       "subject": "Art. 6 Abs. 2",
+       "meaningYes": "Zustimmung zum Antrag der Minderheit XIV [Name]",
+       "meaningNo": "Ablehnung des Antrages der Minderheit XIV [Name]",
+       "result": {
+        "+": 51,
+        "-": 122,
+        "0": 2
+       }
+      },
+      {
+       "council": "nr",
+       "number": 33293,
+       "date": "2026-12-01",
+       "subject": "Art. 6 Abs. 3",
+       "meaningYes": "Zustimmung zum Antrag der Minderheit XVI [Name]",
+       "meaningNo": "Ablehnung des Antrages der Minderheit XVI [Name]",
+       "result": {
+        "+": 44,
+        "-": 129,
+        "0": 2
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83290"
+     ],
+     "segment": {
+      "speeches": 1,
+      "speechesSent": 1,
+      "chars": 120,
+      "charsSent": 120
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 1074,
+       "outputTokens": 103,
+       "seconds": 1.8,
+       "calls": 1,
+       "chf": 0.000256,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000256,
+      "text": "Es ging um die Regelung von Tresoreriedarlehen für den Rüstungsfonds, wobei Anträge zur Anpassung des Höchstbetrags von 6 Milliarden Franken sowie zur Rückzahlungsfrist gestellt wurden.",
+      "quotes": [
+       {
+        "text": "Die Darlehen können insgesamt höchstens 6 Milliarden Franken betragen.",
+        "source": "entwurf"
+       },
+       {
+        "text": "Die einzelnen Darlehen sind jeweils innerhalb von sieben Jahren, aber spätestens bis zum Ende der Mehrwertsteuererhöhung vollständig zurückzuzahlen.",
+        "source": "entwurf"
+       }
+      ],
+      "findings": [],
+      "status": "ok",
+      "ai": {
+       "verdict": "ok",
+       "reason": "Der Satz behauptet, es wurden Anträge zur 'Rückzahlungsfrist' gestellt. Die Abstimmung zeigt jedoch nur Anträge zu Art. 6 Abs. 2 (Höchstbetrag) und Art. 6 Abs. 3, wobei Abs. 3 die Rückzahlungsfrist regelt. Die Abstimmung zu Abs. 3 bezieht sich auf einen Antrag der Minderheit XVI, also wurde tatsächlich über die Rückzahlungsfrist abgestimmt. Kein Widerspruch.",
+       "words": ""
+      }
+     }
+    },
+    {
+     "key": "Art. 10",
+     "label": "Art. 10",
+     "articleHeading": "Art. 10 Referendum und Inkrafttreten",
+     "votes": [
+      {
+       "council": "sr",
+       "number": 8656,
+       "date": "2026-12-02",
+       "subject": "Art. 10",
+       "meaningYes": "Antrag der Minderheit I [Name]",
+       "meaningNo": "Minderheit II [Name]",
+       "result": {
+        "+": 15,
+        "-": 29,
+        "0": 0
+       }
+      },
+      {
+       "council": "sr",
+       "number": 8657,
+       "date": "2026-12-02",
+       "subject": "Art. 10",
+       "meaningYes": "Antrag der Mehrheit (festhalten)",
+       "meaningNo": "Minderheit II [Name]",
+       "result": {
+        "+": 15,
+        "-": 28,
+        "0": 0
+       }
+      },
+      {
+       "council": "nr",
+       "number": 33514,
+       "date": "2026-12-08",
+       "subject": "Art. 10",
+       "meaningYes": "Antrag der Mehrheit (festhalten)",
+       "meaningNo": "Antrag der Minderheit [Name]",
+       "result": {
+        "+": 125,
+        "-": 65,
+        "0": 5
+       }
+      },
+      {
+       "council": "nr",
+       "number": 33660,
+       "date": "2026-12-15",
+       "subject": "Art. 10",
+       "meaningYes": "Antrag der Mehrheit",
+       "meaningNo": "Antrag der Minderheit [Name]",
+       "result": {
+        "+": 126,
+        "-": 62,
+        "0": 4
+       }
+      },
+      {
+       "council": "nr",
+       "number": 33758,
+       "date": "2026-12-17",
+       "subject": "Art. 10 Abs. 1, 2, 3 und 4",
+       "meaningYes": "Annahme des Antrages der Einigungskonferenz",
+       "meaningNo": "Ablehnung des Antrages der Einigungskonferenz",
+       "result": {
+        "+": 121,
+        "-": 57,
+        "0": 15
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83315",
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83520",
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83667",
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83755"
+     ],
+     "segment": {
+      "speeches": 72,
+      "speechesSent": 8,
+      "chars": 130370,
+      "charsSent": 9994
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 3537,
+       "outputTokens": 124,
+       "seconds": 1.8,
+       "calls": 1,
+       "chf": 0.000757,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000757,
+      "text": "Es ging um die Koppelung des Inkrafttretens an die Annahme des Bundesbeschlusses zur MWST-Erhöhung, wobei eine Minderheit eine Entkoppelung sowie eine Reduktion des Höchstbetrags bei einer Ablehnung beantragte.",
+      "quotes": [
+       {
+        "text": "Es geht um die Frage der Koppelung der Abstimmung über den Bundesbeschluss über die Finanzierung von Rüstungsausgaben der Armee durch eine Erhöhung der Mehrwertsteuer an eine allfällige Referendumsabstimmung über das Sicherheitsfondsgesetz.",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "ai_new_fact",
+        "level": "warn",
+        "detail": "Reduktion des Höchstbetrags bei einer Ablehnung"
+       }
+      ],
+      "status": "warn",
+      "ai": {
+       "verdict": "new_fact",
+       "reason": "Der Satz behauptet, eine Minderheit beantragte eine 'Reduktion des Höchstbetrags bei einer Ablehnung'. Weder im Zitat noch im Entwurf noch in den Abstimmungen wird eine Reduktion des Höchstbetrags erwähnt. Die Abstimmungen betreffen die Koppelung/Entkoppelung, nicht eine Höchstbetragsreduktion. Dies ist eine neue Tatsache.",
+       "words": "Reduktion des Höchstbetrags bei einer Ablehnung"
+      }
+     }
+    },
+    {
+     "key": "Abstimmung über den Antrag der Einigungskonferenz",
+     "label": "Abstimmung über den Antrag der Einigungskonferenz",
+     "articleHeading": null,
+     "votes": [
+      {
+       "council": "sr",
+       "number": 8840,
+       "date": "2026-12-17",
+       "subject": "Abstimmung über den Antrag der Einigungskonferenz",
+       "meaningYes": "Annahme des Antrags der EK",
+       "meaningNo": "Ablehnung",
+       "result": {
+        "+": 38,
+        "-": 6,
+        "0": 0
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83756"
+     ],
+     "segment": {
+      "speeches": 3,
+      "speechesSent": 3,
+      "chars": 7728,
+      "charsSent": 6217
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 2190,
+       "outputTokens": 96,
+       "seconds": 1.5,
+       "calls": 1,
+       "chf": 0.000476,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000476,
+      "text": "Es wurde über den Antrag der Einigungskonferenz abgestimmt, wonach der Fonds auch ohne Mehrwertsteuererhöhung in Kraft tritt, wobei die Obergrenze der Tresoreriedarlehen auf \"9 Milliarden Franken\" reduziert wird.",
+      "quotes": [
+       {
+        "text": "Ohne Erhöhung der Mehrwertsteuer beträgt die Obergrenze der Tresoreriedarlehen gemäss Artikel 6 Absatz 1 insgesamt 9 Milliarden Franken.",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "ai_new_fact",
+        "level": "warn",
+        "detail": "der Fonds auch ohne Mehrwertsteuererhöhung in Kraft tritt"
+       }
+      ],
+      "status": "warn",
+      "ai": {
+       "verdict": "new_fact",
+       "reason": "Der Satz behauptet, der Antrag der Einigungskonferenz sah vor, dass 'der Fonds auch ohne Mehrwertsteuererhöhung in Kraft tritt'. Das Zitat sagt jedoch nur, dass 'ohne Erhöhung der Mehrwertsteuer' die Obergrenze der Darlehen 9 Milliarden beträgt. Es wird nicht behauptet, dass der Fonds in Kraft tritt – vielmehr könnte dies eine Bedingung für den Fall der Ablehnung der MWST-Erhöhung sein. Der Satz behauptet eine Kausalität/Inkrafttreten, die so im Zitat nicht steht. Zudem steht im Entwurf Art. 10 Abs. 2, dass das Gesetz nur in Kraft tritt, wenn der Bundesbeschluss angenommen wurde. Der Antrag der EK änderte dies offenbar, aber der Satz formuliert dies ungenau als 'auch ohne Mehrwertsteuererhöhung in Kraft tritt', was eine neue Interpretation ist.",
+       "words": "der Fonds auch ohne Mehrwertsteuererhöhung in Kraft tritt"
+      }
+     }
+    }
+   ],
+   "headings": 10,
+   "sentence": {
+    "usage": {
+     "inputTokens": 1054,
+     "outputTokens": 67,
+     "seconds": 1.1,
+     "calls": 1,
+     "chf": 0.000238,
+     "structuredOutput": "json_schema"
+    },
+    "chf": 0.000238,
+    "text": "Das Bundesgesetz über den Rüstungsfonds (Rüstungsfondsgesetz, RüFG) regelt den \"Zweck des Rüstungsfonds\" sowie dessen Einlagen, Entnahmen und die Berichterstattung.",
+    "quotes": [
+     {
+      "text": "Zweck des Rüstungsfonds",
+      "source": "entwurf"
+     }
+    ],
+    "findings": [],
+    "status": "ok",
+    "ai": {
+     "verdict": "ok",
+     "reason": "Der Satz nennt nur Art. 1-7, aber der Entwurf enthält auch Art. 8-10. Die Aussage 'regelt' ist jedoch nicht falsch, da die genannten Artikel tatsächlich geregelt werden. Kein Widerspruch, keine neue Tatsache.",
+     "words": ""
+    }
+   }
+  },
+  {
+   "number": 4,
+   "title": "Bundesbeschluss über die Finanzierung der Armee in den Jahren 2028-2045 (Entwurf der SiK-N vom 03.11.2026)",
+   "pdf": {},
+   "articles": [
+    {
+     "key": "Art. 1",
+     "label": "Art. 1",
+     "articleHeading": null,
+     "votes": [
+      {
+       "council": "nr",
+       "number": 33280,
+       "date": "2026-12-01",
+       "subject": "Art. 1 Abs. 1",
+       "meaningYes": "Antrag der Mehrheit",
+       "meaningNo": "Antrag der Minderheit XVIII [Name]",
+       "result": {
+        "+": 122,
+        "-": 71,
+        "0": 3
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83290"
+     ],
+     "segment": {
+      "speeches": 1,
+      "speechesSent": 1,
+      "chars": 4844,
+      "charsSent": 2479
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 1388,
+       "outputTokens": 101,
+       "seconds": 1.5,
+       "calls": 1,
+       "chf": 0.000318,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000318,
+      "text": "Es wurde darüber entschieden, ob die kumulierten Armeeausgaben von 2028 bis 2045 insgesamt \"223 bis 233 Milliarden Franken\" betragen sollen oder ob die aus dem Fonds für Sicherheit und Verteidigung finanzierten Mehrmittel \"höchstens 19 Milliarden Franken\" betragen dürfen.",
+      "quotes": [
+       {
+        "text": "223 bis 233 Milliarden Franken",
+        "source": "beratung"
+       },
+       {
+        "text": "höchstens 19 Milliarden Franken",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "over_target",
+        "level": "warn",
+        "detail": "272 Zeichen"
+       },
+       {
+        "check": "ai_contradiction",
+        "level": "warn",
+        "detail": "höchstens 19 Milliarden Franken"
+       }
+      ],
+      "status": "warn",
+      "ai": {
+       "verdict": "contradiction",
+       "reason": "Der Satz behauptet, es wurde entschieden, ob die Mehrmittel 'höchstens 19 Milliarden Franken' betragen dürfen, aber die Abstimmung betraf nur Art. 1 Abs. 1 mit der Formulierung '223 bis 233 Milliarden Franken'; die 19 Milliarden gehören zu einem anderen Antrag (Minderheit XVIII), über den nicht abgestimmt wurde.",
+       "words": "höchstens 19 Milliarden Franken"
+      }
+     }
+    },
+    {
+     "key": "Art. 2",
+     "label": "Art. 2",
+     "articleHeading": null,
+     "votes": [
+      {
+       "council": "nr",
+       "number": 33281,
+       "date": "2026-12-01",
+       "subject": "Art. 2",
+       "meaningYes": "Antrag der Mehrheit",
+       "meaningNo": "Antrag der Minderheit XIX [Name]",
+       "result": {
+        "+": 131,
+        "-": 63,
+        "0": 3
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83290"
+     ],
+     "segment": {
+      "speeches": 1,
+      "speechesSent": 1,
+      "chars": 4844,
+      "charsSent": 2479
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 1384,
+       "outputTokens": 80,
+       "seconds": 1.5,
+       "calls": 1,
+       "chf": 0.000309,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000309,
+      "text": "Es wurde darüber abgestimmt, ob der Beschluss erst nach Inkrafttreten des Bundesgesetzes über den Fonds für Sicherheit und Verteidigung im Bundesblatt veröffentlicht wird oder ob er einem anderen Verfahren untersteht.",
+      "quotes": [
+       {
+        "text": "Dieser Beschluss wird erst nach Inkrafttreten des Bundesgesetzes über den Fonds für Sicherheit und Verteidigung im Bundesblatt veröffentlicht.",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "ai_new_fact",
+        "level": "warn",
+        "detail": "oder ob er einem anderen Verfahren untersteht"
+       }
+      ],
+      "status": "warn",
+      "ai": {
+       "verdict": "new_fact",
+       "reason": "Der Satz behauptet, es wurde über 'ob er einem anderen Verfahren untersteht' abgestimmt, was im Zitat nicht steht; das Zitat nennt nur die Veröffentlichung nach Inkrafttreten, kein alternatives Verfahren.",
+       "words": "oder ob er einem anderen Verfahren untersteht"
+      }
+     }
+    }
+   ],
+   "headings": 0,
+   "sentence": {
+    "usage": {
+     "inputTokens": 879,
+     "outputTokens": 66,
+     "seconds": 1.0,
+     "calls": 1,
+     "chf": 0.000202,
+     "structuredOutput": "json_schema"
+    },
+    "chf": 0.000202,
+    "text": "Der Bundesbeschluss über die Finanzierung der Armee in den Jahren 2028-2045 regelt die Finanzierung der Armee für diesen Zeitraum.",
+    "quotes": [
+     {
+      "text": "Bundesbeschluss über die Finanzierung der Armee in den Jahren 2028-2045",
+      "source": "beratung"
+     }
+    ],
+    "findings": [
+     {
+      "check": "ai_new_fact",
+      "level": "warn",
+      "detail": "regelt die Finanzierung der Armee für diesen Zeitraum"
+     }
+    ],
+    "status": "warn",
+    "ai": {
+     "verdict": "new_fact",
+     "reason": "Der Satz behauptet, der Bundesbeschluss 'regelt die Finanzierung der Armee für diesen Zeitraum', was eine inhaltliche Aussage über den Regelungsgehalt ist, die im Zitat nicht steht.",
+     "words": "regelt die Finanzierung der Armee für diesen Zeitraum"
+    }
+   }
+  }
+ ],
+ "unmatched": 0,
+ "cost": {
+  "chf": 0.014675
+ },
+ "stopped": null,
+ "checkUsage": [
+  {
+   "inputTokens": 1012,
+   "outputTokens": 210,
+   "seconds": 3.7,
+   "calls": 1,
+   "chf": 0.001237,
+   "structuredOutput": "json_schema"
+  },
+  {
+   "inputTokens": 677,
+   "outputTokens": 57,
+   "seconds": 1.4,
+   "calls": 1,
+   "chf": 0.000577,
+   "structuredOutput": "json_schema"
+  },
+  {
+   "inputTokens": 3346,
+   "outputTokens": 1346,
+   "seconds": 9.0,
+   "calls": 1,
+   "chf": 0.006046,
+   "structuredOutput": "json_schema"
+  },
+  {
+   "inputTokens": 993,
+   "outputTokens": 336,
+   "seconds": 2.9,
+   "calls": 1,
+   "chf": 0.001604,
+   "structuredOutput": "json_schema"
+  }
+ ]
+}

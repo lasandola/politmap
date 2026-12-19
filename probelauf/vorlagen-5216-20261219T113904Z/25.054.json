@@ -1,0 +1,952 @@
+{
+ "probe": "vorlagen-probe",
+ "rule": "docs/texte.md, Probelauf Kurzbeschrieb Vorlagen",
+ "configVersion": "0.21.0",
+ "promptVersion": "1",
+ "promptHash": "b0dd545c5a65",
+ "models": {
+  "writer": {
+   "key": "gemma-4-31b",
+   "model": "google/gemma-4-31B-it",
+   "family": "gemma",
+   "endpoint": "infomaniak"
+  },
+  "checker": {
+   "key": "kimi-k2.6",
+   "model": "moonshotai/Kimi-K2.6",
+   "family": "kimi",
+   "endpoint": "infomaniak"
+  }
+ },
+ "session": 5216,
+ "business": {
+  "id": 20250054,
+  "number": "25.054",
+  "title": "Bundesgesetz über die Arbeitsbedingungen in der Pflege sowie Änderung des Gesundheitsberufegesetzes"
+ },
+ "sources": {
+  "business": {
+   "url": "https://ws.parl.ch/api/v1/businesses/20250054?lang=de",
+   "downloaded_at": "2026-12-19T06:01:53+00:00"
+  },
+  "votes": [
+   {
+    "council": "nr",
+    "url": "https://ws.parl.ch/api/v1/sessions/5216/votes-nc?page=0&size=1000&sort=id&lang=de&withCounts=true",
+    "downloaded_at": "2026-12-19T06:01:43+00:00"
+   },
+   {
+    "council": "sr",
+    "url": "https://ws.parl.ch/api/v1/votes-cs?q=and%28ge%28id%2C12246%29%2Cle%28id%2C12603%29%29&page=0&size=1000&sort=id&lang=de&withCounts=true",
+    "downloaded_at": "2026-12-19T06:01:06+00:00"
+   }
+  ],
+  "bulletinPages": [
+   {
+    "url": "https://ws.parlament.ch/odata.svc/SubjectBusiness?%24filter=BusinessShortNumber+eq+%2725.054%27+and+Language+eq+%27DE%27&%24orderby=IdSubject&%24skip=0&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:35+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/SubjectBusiness?%24filter=BusinessShortNumber+eq+%2725.054%27+and+Language+eq+%27DE%27&%24orderby=IdSubject&%24skip=1000&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:35+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+71310+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=0&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:36+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+71310+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=1000&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:36+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+71311+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=0&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:36+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+71311+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=1000&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:36+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83556+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=0&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:37+00:00"
+   },
+   {
+    "url": "https://ws.parlament.ch/odata.svc/Transcript?%24filter=IdSubject+eq+83556+and+Language+eq+%27DE%27&%24orderby=ID&%24skip=1000&%24top=1000&%24format=json",
+    "downloaded_at": "2026-12-19T11:39:37+00:00"
+   }
+  ]
+ },
+ "drafts": [
+  {
+   "number": 1,
+   "title": "Bundesgesetz über die Arbeitsbedingungen in der Pflege (BGAP)",
+   "pdf": {
+    "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2025/2003/de/pdf-a/fedlex-data-admin-ch-eli-fga-2025-2003-de-pdf-a.pdf",
+    "bbl": "BBl 2025 2003",
+    "downloaded_at": "2026-12-19T11:39:37+00:00",
+    "status": 200,
+    "sha256": "c1fcabee0e891c511e5be8ca1c579e23c6e69e6862928f3b5d5d18450d426f0f",
+    "found": true
+   },
+   "articles": [
+    {
+     "key": "Art. 5",
+     "label": "Art. 5",
+     "articleHeading": "Art. 5 Wöchentliche Höchstarbeitszeit und Ausgleich von Überzeit",
+     "votes": [
+      {
+       "council": "sr",
+       "number": 8770,
+       "date": "2026-12-14",
+       "subject": "Art. 5",
+       "meaningYes": "Antrag der Mehrheit (gem. BR)",
+       "meaningNo": "Antrag der Minderheit [Name] (gem. NR)",
+       "result": {
+        "+": 35,
+        "-": 9,
+        "0": 0
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83556"
+     ],
+     "segment": {
+      "speeches": 12,
+      "speechesSent": 6,
+      "chars": 26362,
+      "charsSent": 9981
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 3147,
+       "outputTokens": 104,
+       "seconds": 3.4,
+       "calls": 1,
+       "chf": 0.000671,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000671,
+      "text": "Es ging um die wöchentliche Höchstarbeitszeit und den Ausgleich von Überzeit, wobei eine Mehrheit die «Reduktion der wöchentlichen Höchstarbeitszeit von 50 Stunden auf 45 Stunden» wollte, während eine Minderheit den Beschluss des Nationalrates befürwortete.",
+      "quotes": [
+       {
+        "text": "Reduktion der wöchentlichen Höchstarbeitszeit von 50 Stunden auf 45 Stunden",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "over_target",
+        "level": "warn",
+        "detail": "257 Zeichen"
+       },
+       {
+        "check": "ai_contradiction",
+        "level": "warn",
+        "detail": "den Beschluss des Nationalrates befürwortete"
+       }
+      ],
+      "status": "warn",
+      "ai": {
+       "verdict": "contradiction",
+       "reason": "Der Satz behauptet, die Minderheit wolle 'den Beschluss des Nationalrates befürworten', aber die Abstimmung zeigt: Ja = Antrag der Mehrheit (gem. BR), Nein = Antrag der Minderheit (gem. NR). Die Minderheit stammt aus dem NR, nicht der BR, und 'Beschluss des Nationalrates' ist nicht erwähnt.",
+       "words": "den Beschluss des Nationalrates befürwortete"
+      }
+     }
+    },
+    {
+     "key": "Art. 6",
+     "label": "Art. 6",
+     "articleHeading": "Art. 6 Wöchentliche Normalarbeitszeit",
+     "votes": [
+      {
+       "council": "sr",
+       "number": 8771,
+       "date": "2026-12-14",
+       "subject": "Art. 6 Abs. 2",
+       "meaningYes": "Antrag der Mehrheit",
+       "meaningNo": "Antrag der Minderheit [Name] (gem. BR)",
+       "result": {
+        "+": 31,
+        "-": 13,
+        "0": 0
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83556"
+     ],
+     "segment": {
+      "speeches": 4,
+      "speechesSent": 4,
+      "chars": 4812,
+      "charsSent": 4812
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 1878,
+       "outputTokens": 110,
+       "seconds": 1.7,
+       "calls": 1,
+       "chf": 0.00042,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.00042,
+      "text": "In Artikel 6 ging es um die wöchentliche Normalarbeitszeit, wobei eine Mehrheit die Streichung einer Delegationsnorm wollte, während eine Minderheit beantragte, beim Entwurf des Bundesrates zu bleiben.",
+      "quotes": [
+       {
+        "text": "Der Nationalrat wie auch die Mehrheit Ihrer Kommission, diese mit 9 zu 4 Stimmen, haben entschieden, keine solche Delegationsnorm vorzusehen",
+        "source": "beratung"
+       },
+       {
+        "text": "Ich möchte Ihnen beantragen, in Absatz 2 beim Entwurf des Bundesrates zu bleiben.",
+        "source": "beratung"
+       }
+      ],
+      "findings": [],
+      "status": "ok",
+      "ai": {
+       "verdict": "ok",
+       "reason": "Der Satz behauptet, die Minderheit beantragte 'beim Entwurf des Bundesrates zu bleiben', aber die Abstimmung zeigt: Nein = Antrag der Minderheit [Name] (gem. BR). Die Minderheit stützt sich auf den BR-Entwurf, was mit 'beim Entwurf des Bundesrates zu bleiben' übereinstimmt. Die Mehrheit wollte die Delegationsnorm streichen.",
+       "words": ""
+      }
+     }
+    },
+    {
+     "key": "Art. 7",
+     "label": "Art. 7",
+     "articleHeading": "Art. 7 Ausgleich von Überstunden",
+     "votes": [
+      {
+       "council": "sr",
+       "number": 8772,
+       "date": "2026-12-14",
+       "subject": "Art. 7 Abs. 2bis",
+       "meaningYes": "Antrag der Mehrheit",
+       "meaningNo": "Antrag der Minderheit [Name] (streichen)",
+       "result": {
+        "+": 26,
+        "-": 17,
+        "0": 0
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83556"
+     ],
+     "segment": {
+      "speeches": 6,
+      "speechesSent": 6,
+      "chars": 6898,
+      "charsSent": 6898
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 2467,
+       "outputTokens": 88,
+       "seconds": 1.4,
+       "calls": 1,
+       "chf": 0.000529,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000529,
+      "text": "Es ging um den Ausgleich von Überstunden, wobei eine Mehrheit wollte, dass für Personal über Verleiher der \"Ausgleich ohne Zuschlag\" erfolgt, während eine Minderheit die Streichung dieser Regelung beantragte.",
+      "quotes": [
+       {
+        "text": "Für Arbeitnehmende, die über Verleiher nach Artikel 12 Absatz 1 AVG beschäftigt werden, erfolgt der Ausgleich ohne Zuschlag.",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "ai_contradiction",
+        "level": "warn",
+        "detail": "eine Mehrheit wollte, dass [...] der 'Ausgleich ohne Zuschlag' erfolgt, während eine Minderheit die Streichung dieser Regelung beantragte"
+       }
+      ],
+      "status": "warn",
+      "ai": {
+       "verdict": "contradiction",
+       "reason": "Der Satz behauptet, die Mehrheit wolle 'Ausgleich ohne Zuschlag' für Personal über Verleiher, aber das Zitat sagt 'Für Arbeitnehmende, die über Verleiher [...] beschäftigt werden, erfolgt der Ausgleich ohne Zuschlag'. Die Abstimmung zeigt: Ja = Antrag der Mehrheit. Der Satz vertauscht aber Mehrheit und Minderheit: Die Minderheit beantragte 'streichen', was die Streichung dieser Regelung bedeutet, also wollte die Minderheit keinen 'Ausgleich ohne Zuschlag'. Die Mehrheit wollte die Regelung einführen, nicht streichen.",
+       "words": "eine Mehrheit wollte, dass [...] der 'Ausgleich ohne Zuschlag' erfolgt, während eine Minderheit die Streichung dieser Regelung beantragte"
+      }
+     }
+    },
+    {
+     "key": "Art. 8",
+     "label": "Art. 8",
+     "articleHeading": "Art. 8 Ausgleich von Nachtarbeit",
+     "votes": [
+      {
+       "council": "sr",
+       "number": 8773,
+       "date": "2026-12-14",
+       "subject": "Art. 8 Abs. 1bis",
+       "meaningYes": "Antrag der Mehrheit",
+       "meaningNo": "Antrag der Minderheit [Name]",
+       "result": {
+        "+": 32,
+        "-": 11,
+        "0": 0
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83556"
+     ],
+     "segment": {
+      "speeches": 4,
+      "speechesSent": 4,
+      "chars": 4042,
+      "charsSent": 4042
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 1711,
+       "outputTokens": 99,
+       "seconds": 1.5,
+       "calls": 1,
+       "chf": 0.000382,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000382,
+      "text": "Es ging um den Ausgleich von Nachtarbeit, wobei eine Minderheit beantragte, dass den Arbeitnehmenden \"Zusätzlich zur Ersatzruhe ist den Arbeitnehmenden für Nachtarbeit ein Lohnzuschlag von mindestens 25 Prozent zu gewähren\".",
+      "quotes": [
+       {
+        "text": "Zusätzlich zur Ersatzruhe ist den Arbeitnehmenden für Nachtarbeit ein Lohnzuschlag von mindestens 25 Prozent zu gewähren.",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "ai_contradiction",
+        "level": "warn",
+        "detail": "eine Minderheit beantragte"
+       }
+      ],
+      "status": "warn",
+      "ai": {
+       "verdict": "contradiction",
+       "reason": "Der Satz behauptet, die Minderheit beantragte den Lohnzuschlag, aber die Abstimmung zeigt: Ja = Antrag der Mehrheit, Nein = Antrag der Minderheit. Die Minderheit war also gegen den Antrag, nicht dafür.",
+       "words": "eine Minderheit beantragte"
+      }
+     }
+    },
+    {
+     "key": "Art. 17",
+     "label": "Art. 17",
+     "articleHeading": null,
+     "votes": [
+      {
+       "council": "sr",
+       "number": 8774,
+       "date": "2026-12-14",
+       "subject": "Art. 17",
+       "meaningYes": "Antrag der Mehrheit",
+       "meaningNo": "Antrag der Minderheit [Name] (streichen)",
+       "result": {
+        "+": 25,
+        "-": 19,
+        "0": 0
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83556"
+     ],
+     "segment": {
+      "speeches": 14,
+      "speechesSent": 6,
+      "chars": 18147,
+      "charsSent": 9660
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 2985,
+       "outputTokens": 88,
+       "seconds": 1.7,
+       "calls": 1,
+       "chf": 0.000632,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000632,
+      "text": "Es ging um eine «Pflicht zur Verhandlung von Gesamtarbeitsverträgen», wobei die Mehrheit eine periodische Information der Öffentlichkeit über den Stand der Verhandlungen wollte, während eine Minderheit die Streichung des Artikels beantragte.",
+      "quotes": [
+       {
+        "text": "Pflicht zur Verhandlung von Gesamtarbeitsverträgen",
+        "source": "beratung"
+       },
+       {
+        "text": "die Öffentlichkeit periodisch gemeinsam über den Stand der Vehandlungen informieren",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "over_target",
+        "level": "warn",
+        "detail": "241 Zeichen"
+       }
+      ],
+      "status": "warn",
+      "ai": {
+       "verdict": "ok",
+       "reason": "Der Satz behauptet, die Mehrheit wolle 'periodische Information der Öffentlichkeit', aber das Zitat sagt 'die Öffentlichkeit periodisch gemeinsam über den Stand der Vehandlungen informieren'. Die Abstimmung zeigt: Ja = Antrag der Mehrheit. 'Vehandlungen' ist offensichtlich 'Verhandlungen', das ist kein relevanter Unterschied. Der Satz ist korrekt.",
+       "words": ""
+      }
+     }
+    },
+    {
+     "key": "Art. 17a",
+     "label": "Art. 17a",
+     "articleHeading": null,
+     "votes": [
+      {
+       "council": "sr",
+       "number": 8775,
+       "date": "2026-12-14",
+       "subject": "Art. 17a Titel des 8. Abschnitts und Art. 27a und 27b",
+       "meaningYes": "Antrag der Mehrheit",
+       "meaningNo": "Antrag der Minderheit [Name] (streichen)",
+       "result": {
+        "+": 33,
+        "-": 11,
+        "0": 0
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83556"
+     ],
+     "segment": {
+      "speeches": 5,
+      "speechesSent": 4,
+      "chars": 17603,
+      "charsSent": 9842
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 2989,
+       "outputTokens": 84,
+       "seconds": 1.3,
+       "calls": 1,
+       "chf": 0.000631,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000631,
+      "text": "Es ging um die Einführung von Übergangsbestimmungen zur Finanzierung der Mehrkosten gemäss Artikel 17a, wobei die Mehrheit eine explizite Regelung im Gesetz wollte, während eine Minderheit das Streichen dieser Bestimmungen beantragte.",
+      "quotes": [
+       {
+        "text": "die Finanzierung explizit im Gesetz zu regeln",
+        "source": "beratung"
+       },
+       {
+        "text": "Antrag der Minderheit (streichen)",
+        "source": null
+       }
+      ],
+      "findings": [
+       {
+        "check": "quote_not_found",
+        "level": "fail",
+        "detail": "Zitat 2"
+       },
+       {
+        "check": "ai_new_fact",
+        "level": "warn",
+        "detail": "gemäss Artikel 17a"
+       }
+      ],
+      "status": "fail",
+      "ai": {
+       "verdict": "new_fact",
+       "reason": "Der Satz behauptet, es gehe um 'Übergangsbestimmungen zur Finanzierung der Mehrkosten gemäss Artikel 17a', aber die Abstimmung nennt 'Art. 17a Titel des 8. Abschnitts und Art. 27a und 27b'. Artikel 17a selbst ist nicht erwähnt als Gegenstand, sondern der Titel des 8. Abschnitts und die Artikel 27a und 27b. Der Satz behauptet auch, die Mehrheit wolle 'eine explizite Regelung im Gesetz', was zum Zitat 'die Finanzierung explizit im Gesetz zu regeln' passt. Jedoch ist die Angabe 'gemäss Artikel 17a' problematisch, da 17a nicht explizit als Finanzierungsartikel genannt wird.",
+       "words": "gemäss Artikel 17a"
+      }
+     }
+    },
+    {
+     "key": "Abstimmung nach der Regel über die Ausgabenbremse",
+     "label": "Abstimmung nach der Regel über die Ausgabenbremse",
+     "articleHeading": null,
+     "votes": [
+      {
+       "council": "sr",
+       "number": 8776,
+       "date": "2026-12-14",
+       "subject": "Abstimmung nach der Regel über die Ausgabenbremse",
+       "meaningYes": "Annahme (lösen der Ausgabenbremse)",
+       "meaningNo": "Ablehnung",
+       "result": {
+        "+": 38,
+        "-": 6,
+        "0": 0
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83556"
+     ],
+     "segment": {
+      "speeches": 5,
+      "speechesSent": 4,
+      "chars": 17603,
+      "charsSent": 9854
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 2853,
+       "outputTokens": 102,
+       "seconds": 1.6,
+       "calls": 1,
+       "chf": 0.000611,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000611,
+      "text": "Es wurde über die Lösung der Ausgabenbremse entschieden, wobei eine Mehrheit die Finanzierung der geschätzten Mehrkosten von «750 bis 900 Millionen Franken» explizit im Gesetz regeln wollte, während eine Minderheit dies ablehnte.",
+      "quotes": [
+       {
+        "text": "Annahme (lösen der Ausgabenbremse)",
+        "source": null
+       },
+       {
+        "text": "bei einer groben Schätzung von Mehrkosten im Umfang von 750 bis 900 Millionen Franken liegen",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "quote_not_found",
+        "level": "fail",
+        "detail": "Zitat 1"
+       },
+       {
+        "check": "ai_new_fact",
+        "level": "warn",
+        "detail": "explizit im Gesetz regeln"
+       }
+      ],
+      "status": "fail",
+      "ai": {
+       "verdict": "new_fact",
+       "reason": "Der Satz behauptet, eine Mehrheit wolle die Finanzierung 'explizit im Gesetz regeln', aber das Zitat und die Abstimmung zeigen nur 'Annahme (lösen der Ausgabenbremse)' vs. 'Ablehnung'. Die Abstimmung war über die Ausgabenbremse, nicht über eine explizite Gesetzesregelung. Das Zitat 'bei einer groben Schätzung von Mehrkosten im Umfang von 750 bis 900 Millionen Franken liegen' stammt aus der Beratung, aber die Behauptung, die Mehrheit wolle dies 'explizit im Gesetz regeln', ist nicht belegt.",
+       "words": "explizit im Gesetz regeln"
+      }
+     }
+    },
+    {
+     "key": "Art. 20",
+     "label": "Art. 20",
+     "articleHeading": "Art. 20 Klagerecht der Arbeitnehmerverbände",
+     "votes": [
+      {
+       "council": "sr",
+       "number": 8777,
+       "date": "2026-12-14",
+       "subject": "Art. 20",
+       "meaningYes": "Antrag der Mehrheit",
+       "meaningNo": "Antrag der Minderheit [Name] (gem. BR)",
+       "result": {
+        "+": 32,
+        "-": 11,
+        "0": 0
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83556"
+     ],
+     "segment": {
+      "speeches": 5,
+      "speechesSent": 5,
+      "chars": 5816,
+      "charsSent": 5816
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 2062,
+       "outputTokens": 105,
+       "seconds": 1.7,
+       "calls": 1,
+       "chf": 0.000454,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000454,
+      "text": "Es ging um das Klagerecht der Arbeitnehmerverbände, wobei eine Mehrheit dieses streichen wollte, während eine Minderheit am Entwurf des Bundesrates festhalten wollte, damit die Betroffenen nicht \"persönlich zu exponieren\" seien.",
+      "quotes": [
+       {
+        "text": "die Mehrheit [...] will das Klagerecht der Arbeitnehmerverbände streichen",
+        "source": null
+       },
+       {
+        "text": "Les personnes concernées sont ainsi protégées, parce qu'elles n'ont pas à s'exposer personnellement.",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "quote_not_found",
+        "level": "fail",
+        "detail": "Zitat 1"
+       }
+      ],
+      "status": "fail",
+      "ai": {
+       "verdict": "ok",
+       "reason": "Der Satz behauptet, die Mehrheit wolle 'dieses streichen', aber die Abstimmung zeigt: Ja = Antrag der Mehrheit, Nein = Antrag der Minderheit (gem. BR). Der Entwurf des Bundesrates enthält Art. 20. Wenn die Minderheit 'gem. BR' ist, dann will die Minderheit den BR-Entwurf behalten. Die Mehrheit wollte also streichen. Das Zitat 'die Mehrheit [...] will das Klagerecht der Arbeitnehmerverbände streichen' bestätigt dies. Das Zitat 'Les personnes concernées sont ainsi protégées, parce qu'elles n'ont pas à s'exposer personnellement' ist auf Französisch, der Satz gibt 'persönlich zu exponieren' als wörtliche Übersetzung wieder. Der Satz ist korrekt.",
+       "words": ""
+      }
+     }
+    },
+    {
+     "key": "Art. 23",
+     "label": "Art. 23",
+     "articleHeading": "Art. 23 Konstituierung",
+     "votes": [
+      {
+       "council": "sr",
+       "number": 8778,
+       "date": "2026-12-14",
+       "subject": "Art. 23",
+       "meaningYes": "Antrag der Mehrheit",
+       "meaningNo": "Antrag der Minderheit [Name] (gem. BR)",
+       "result": {
+        "+": 28,
+        "-": 15,
+        "0": 1
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83556"
+     ],
+     "segment": {
+      "speeches": 5,
+      "speechesSent": 5,
+      "chars": 5153,
+      "charsSent": 5153
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 1931,
+       "outputTokens": 91,
+       "seconds": 1.3,
+       "calls": 1,
+       "chf": 0.000423,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000423,
+      "text": "Es ging um die Konstituierung kantonaler Kommissionen im Bereich der Pflege, wobei eine Mehrheit die ersatzlose Streichung des Artikels wollte, während eine Minderheit die Schaffung dieser Kommissionen beantragte.",
+      "quotes": [
+       {
+        "text": "Der Nationalrat hat beide Artikel ersatzlos gestrichen.",
+        "source": "beratung"
+       },
+       {
+        "text": "beantragen, dass wir in diesem Gesetz im Bereich der Pflege kantonale Kommissionen schaffen.",
+        "source": "beratung"
+       }
+      ],
+      "findings": [],
+      "status": "ok",
+      "ai": {
+       "verdict": "ok",
+       "reason": "Der Satz behauptet, eine Mehrheit wolle die 'ersatzlose Streichung', was zum Zitat 'Der Nationalrat hat beide Artikel ersatzlos gestrichen' passt. Die Abstimmung zeigt: Ja = Antrag der Mehrheit, Nein = Antrag der Minderheit (gem. BR). Die Minderheit wollte 'kantonale Kommissionen schaffen', was zum BR-Entwurf passt. Der Satz ist korrekt.",
+       "words": ""
+      }
+     }
+    },
+    {
+     "key": "Art. 25",
+     "label": "Art. 25",
+     "articleHeading": null,
+     "votes": [
+      {
+       "council": "sr",
+       "number": 8779,
+       "date": "2026-12-14",
+       "subject": "Art. 25 Abs. 1 Einleitungssatz und Bst. a",
+       "meaningYes": "Antrag der Mehrheit",
+       "meaningNo": "Antrag der Minderheit [Name]",
+       "result": {
+        "+": 25,
+        "-": 17,
+        "0": 1
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83556"
+     ],
+     "segment": {
+      "speeches": 4,
+      "speechesSent": 4,
+      "chars": 3416,
+      "charsSent": 3416
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 1567,
+       "outputTokens": 69,
+       "seconds": 1.4,
+       "calls": 1,
+       "chf": 0.000341,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000341,
+      "text": "Es ging um die regelmässige Evaluation des Gesetzes, wobei eine Minderheit beantragte, die Überprüfung auf die \"Entwicklung der Arbeitsbedingungen in der Pflege\" sowie die \"Lohnentwicklung\" auszuweiten.",
+      "quotes": [
+       {
+        "text": "Entwicklung der Arbeitsbedingungen in der Pflege",
+        "source": "beratung"
+       },
+       {
+        "text": "Lohnentwicklung",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "ai_contradiction",
+        "level": "warn",
+        "detail": "eine Minderheit beantragte"
+       }
+      ],
+      "status": "warn",
+      "ai": {
+       "verdict": "contradiction",
+       "reason": "Der Satz behauptet, eine Minderheit beantragte die Ausweitung auf 'Entwicklung der Arbeitsbedingungen in der Pflege' sowie 'Lohnentwicklung'. Die Abstimmung zeigt: Ja = Antrag der Mehrheit, Nein = Antrag der Minderheit. Die Minderheit war also gegen den Antrag, nicht dafür. Der Satz vertauscht Mehrheit und Minderheit.",
+       "words": "eine Minderheit beantragte"
+      }
+     }
+    },
+    {
+     "key": "Art. 39",
+     "label": "Art. 39",
+     "articleHeading": null,
+     "votes": [
+      {
+       "council": "sr",
+       "number": 8780,
+       "date": "2026-12-14",
+       "subject": "Art. 39 Abs. 1ter",
+       "meaningYes": "Antrag der Mehrheit (streichen)",
+       "meaningNo": "Antrag der Minderheit [Name] (gem. NR)",
+       "result": {
+        "+": 28,
+        "-": 14,
+        "0": 1
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83556"
+     ],
+     "segment": {
+      "speeches": 5,
+      "speechesSent": 5,
+      "chars": 8363,
+      "charsSent": 7591
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 2551,
+       "outputTokens": 70,
+       "seconds": 1.1,
+       "calls": 1,
+       "chf": 0.000538,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000538,
+      "text": "Es ging um die bedarfsgerechte Personalausstattung in der Pflege, wobei eine Mehrheit beantragte, die Bestimmung zu \"streichen\", während eine Minderheit die Zustimmung zum Beschluss des Nationalrates wollte.",
+      "quotes": [
+       {
+        "text": "streichen",
+        "source": "beratung"
+       },
+       {
+        "text": "Zustimmung zum Beschluss des Nationalrates",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "quote_length",
+        "level": "warn",
+        "detail": "Zitat 1: 9 Zeichen"
+       }
+      ],
+      "status": "warn",
+      "ai": {
+       "verdict": "ok",
+       "reason": "Der Satz behauptet, eine Mehrheit beantragte 'streichen', was zum Zitat 'streichen' und zur Abstimmung 'Ja: Antrag der Mehrheit (streichen)' passt. Die Minderheit wollte 'Zustimmung zum Beschluss des Nationalrates', was ebenfalls passt. Der Satz ist korrekt.",
+       "words": ""
+      }
+     }
+    }
+   ],
+   "headings": 25,
+   "sentence": {
+    "usage": {
+     "inputTokens": 942,
+     "outputTokens": 89,
+     "seconds": 1.2,
+     "calls": 1,
+     "chf": 0.000224,
+     "structuredOutput": "json_schema"
+    },
+    "chf": 0.000224,
+    "text": "Das Bundesgesetz über die Arbeitsbedingungen in der Pflege regelt unter anderem die \"Wöchentliche Höchstarbeitszeit und Ausgleich von Überzeit\" sowie die \"Ankündigung von Dienstplänen und Bereitschafts-\"",
+    "quotes": [
+     {
+      "text": "Wöchentliche Höchstarbeitszeit und Ausgleich von Überzeit",
+      "source": "entwurf"
+     },
+     {
+      "text": "Ankündigung von Dienstplänen und Bereitschafts-",
+      "source": "entwurf"
+     }
+    ],
+    "findings": [],
+    "status": "ok",
+    "ai": {
+     "verdict": "ok",
+     "reason": "Der Satz zitiert die Artikelbezeichnungen wörtlich aus dem Entwurf, lediglich die Aufzählung 'unter anderem' und die Verbindung 'sowie' sind sinngemäße Zusammenfassungen.",
+     "words": ""
+    }
+   }
+  },
+  {
+   "number": 2,
+   "title": "Bundesgesetz über die Gesundheitsberufe (Gesundheitsberufegesetz, GesBG)",
+   "pdf": {
+    "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2025/2004/de/pdf-a/fedlex-data-admin-ch-eli-fga-2025-2004-de-pdf-a.pdf",
+    "bbl": "BBl 2025 2004",
+    "downloaded_at": "2026-12-19T11:39:37+00:00",
+    "status": 200,
+    "sha256": "5bbda122327489c0fd54a1f54f7a498a12ea156d070ba44fdd588637b131f485",
+    "found": true
+   },
+   "articles": [
+    {
+     "key": "Art. 25a",
+     "label": "Art. 25a",
+     "articleHeading": null,
+     "votes": [
+      {
+       "council": "sr",
+       "number": 8782,
+       "date": "2026-12-14",
+       "subject": "Art. 25a",
+       "meaningYes": "Antrag der Kommission (streichen)",
+       "meaningNo": "Einzelantrag [Name] (gem. NR)",
+       "result": {
+        "+": 18,
+        "-": 26,
+        "0": 0
+       }
+      }
+     ],
+     "bulletin": [
+      "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83556"
+     ],
+     "segment": {
+      "speeches": 6,
+      "speechesSent": 6,
+      "chars": 11924,
+      "charsSent": 8862
+     },
+     "sentence": {
+      "usage": {
+       "inputTokens": 2840,
+       "outputTokens": 143,
+       "seconds": 1.9,
+       "calls": 1,
+       "chf": 0.000625,
+       "structuredOutput": "json_schema"
+      },
+      "chf": 0.000625,
+      "text": "Es ging um die Frage, ob eine Bestimmung zur Verkürzung des Bachelorstudiengangs in Pflege für Personen mit Diplom höherer Fachschule gesetzlich verankert werden soll, wobei die Kommission das Streichen des Artikels und ein Einzelantrag die Zustimmung zum Beschluss des Nationalrates beantragten.",
+      "quotes": [
+       {
+        "text": "Die Bestimmung des Nationalrates will klar festhalten, dass für Leute mit Pflegefachdiplom höherer Fachschulen (HF) der Bachelorstudiengang in Pflege an der Fachhochschule (FH) verkürzt wird.",
+        "source": "beratung"
+       },
+       {
+        "text": "Wir haben nach eingehender Diskussion dann doch aus zwei Gründen entschieden, diesen neuen Artikel nicht aufzunehmen.",
+        "source": "beratung"
+       }
+      ],
+      "findings": [
+       {
+        "check": "over_target",
+        "level": "warn",
+        "detail": "296 Zeichen"
+       },
+       {
+        "check": "ai_contradiction",
+        "level": "warn",
+        "detail": "die Zustimmung zum Beschluss des Nationalrates beantragten"
+       }
+      ],
+      "status": "warn",
+      "ai": {
+       "verdict": "contradiction",
+       "reason": "Der Satz behauptet, der Einzelantrag habe «die Zustimmung zum Beschluss des Nationalrates beantragt», aber die Abstimmungsangaben zeigen nur «gem. NR» (gemäss Nationalrat), nicht einen Antrag auf Zustimmung zum NR-Beschluss. Der Einzelantrag war die Nein-Option gegen den Kommissionsantrag zum Streichen.",
+       "words": "die Zustimmung zum Beschluss des Nationalrates beantragten"
+      }
+     }
+    }
+   ],
+   "headings": 1,
+   "sentence": {
+    "usage": {
+     "inputTokens": 634,
+     "outputTokens": 53,
+     "seconds": 0.9,
+     "calls": 1,
+     "chf": 0.000148,
+     "structuredOutput": "json_schema"
+    },
+    "chf": 0.000148,
+    "text": "Die Vorlage sieht im Bundesgesetz über die Gesundheitsberufe (Gesundheitsberufegesetz, GesBG) «Übergangsbestimmungen zur Änderung» vor.",
+    "quotes": [
+     {
+      "text": "Übergangsbestimmungen zur Änderung",
+      "source": "entwurf"
+     }
+    ],
+    "findings": [],
+    "status": "ok",
+    "ai": {
+     "verdict": "ok",
+     "reason": "Der Satz gibt korrekt wieder, dass die Vorlage «Übergangsbestimmungen zur Änderung» im GesBG vorsieht, wie im Zitat und Entwurf angegeben.",
+     "words": ""
+    }
+   }
+  }
+ ],
+ "unmatched": 0,
+ "cost": {
+  "chf": 0.015694
+ },
+ "stopped": null,
+ "checkUsage": [
+  {
+   "inputTokens": 3926,
+   "outputTokens": 1845,
+   "seconds": 14.0,
+   "calls": 1,
+   "chf": 0.007891,
+   "structuredOutput": "json_schema"
+  },
+  {
+   "inputTokens": 926,
+   "outputTokens": 206,
+   "seconds": 1.5,
+   "calls": 1,
+   "chf": 0.001174,
+   "structuredOutput": "json_schema"
+  }
+ ]
+}
