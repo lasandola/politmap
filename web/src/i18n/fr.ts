@@ -787,6 +787,13 @@ const fr: Messages = {
     cohesionTitle: 'Les groupes ont-ils voté de manière unie ?',
     calculatorNav: 'Calculateur de majorité',
     calculatorTitle: 'Combien de fois les groupes choisis étaient-ils ensemble dans la majorité ?',
+    scaleTitle: 'Par rapport aux sessions précédentes',
+    scaleTitleLeg: 'Par session de cette législature',
+    scaleSession: (range, median) => `Fourchette ${range}, médiane ${median}.`,
+    scalePosition: (position, provisional) =>
+      `${provisional ? 'Jusqu’ici, ce chiffre est' : 'Ce chiffre est'} ${{ within: 'dans la fourchette', above: 'plus élevé que dans chacune de ces sessions', below: 'plus bas que dans chacune de ces sessions' }[position]}.`,
+    scaleLeg: (n, range, median) => `${n === 1 ? 'La session terminée' : `Les ${n} sessions terminées`} de cette législature : ${range}, médiane ${median}.`,
+    certainty: 'Un nouveau calcul sur des échantillons de votes montre à quel point l’axe et le centre sont sûrs.',
     dataNav: 'Données et règles',
     dataKicker: 'Données et règles',
     dataTitle: 'Recalculer soi-même',

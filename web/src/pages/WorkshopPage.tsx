@@ -19,6 +19,7 @@ import { AgreementLadder } from '../viz/AgreementLadder'
 import { AgreementMatrix, AgreementScale, AxisChart } from '../viz/AxisChart'
 import { MajorityCalculator } from '../viz/MajorityCalculator'
 import { UnityBars } from '../viz/UnityBars'
+import { ScaleBand } from '../viz/ScaleBand'
 import { VoteTypeBars } from '../viz/VoteTypeBars'
 import { GuidedIntro } from '../viz/GuidedIntro'
 import { SessionFlow } from '../viz/SessionFlow'
@@ -136,6 +137,33 @@ export function WorkshopPage({ report, title }: { report: SessionReport | Aggreg
   ].filter((g) => g.rows.length > 0)
 
   const pb = report.perBusinessEqual
+
+  // Vergleich mit früheren Sessionen (crossCampScale): Band und Einordnung wie auf der Methodenseite
+  const scale = below ? null : (report.crossCampScale ?? null)
+  const scaleText = scale
+    ? session
+      ? `${t.scale.basis(scale.sessions.length, scale.basis === 'previous_legislature')} ${m.workshop.scaleSession(t.scale.range(pct(scale.min), pct(scale.max)), pct(scale.median))}${
+          scale.position ? ` ${m.workshop.scalePosition(scale.position, report.status === 'provisional')}` : ''
+        }`
+      : m.workshop.scaleLeg(scale.sessions.length, t.scale.range(pct(scale.min), pct(scale.max)), pct(scale.median))
+    : null
+
+  // Wie sicher Achse und Zentrum sind (Bootstrap im Export), Sätze der Methodenseite
+  const cName = m.council[report.council]
+  const centerShare = report.axis.centerBootstrap?.[report.axis.centerGroup]
+  const swaps = Object.entries(report.orderStability ?? {})
+    .filter(([, x]) => x < 1)
+    .map(([pair, x]) => {
+      const [a, b] = pair.split('<') as GroupCode[]
+      return t.axis.more.swap(abbrOf(report.groups, a, lang), abbrOf(report.groups, b, lang), pct(1 - x))
+    })
+  const certainty = [
+    report.axis.explainedVariance != null ? t.axis.more.explained(cName, pct(report.axis.explainedVariance)) : null,
+    centerShare != null ? `${m.workshop.certainty} ${t.axis.more.centerShare(cName, centerName, pct(centerShare))}` : null,
+    ...swaps,
+  ]
+    .filter(Boolean)
+    .join(' ')
   const pairNs = report.agreementMatrix.map((p) => p.n)
   const file = `${report.id}.json`
   const exportHref = `${import.meta.env.BASE_URL}data/sessions/${file}`
@@ -208,6 +236,13 @@ export function WorkshopPage({ report, title }: { report: SessionReport | Aggreg
           <Question id="robust" n={n('robust')} title={m.workshop.robustTitle(mainText)} intro={m.workshop.robustIntro(centerName, counted)} wide>
             <SpanChart groups={spanGroups} main={main.share} />
             <p className="note">{t.crossCamp.more.broad.replace(/`[^`]*`/g, '').replace(/\s+\)/g, ')').replace(/\(\)/g, '').trim()}</p>
+            {scale && scaleText && (
+              <div className="ws-scale">
+                <h3>{session ? m.workshop.scaleTitle : m.workshop.scaleTitleLeg}</h3>
+                <ScaleBand value={scale.value} scale={scale} />
+                <p>{scaleText}</p>
+              </div>
+            )}
           </Question>
 
           <Question id="by-type" n={n('by-type')} title={m.workshop.byTypeTitle} intro={m.workshop.byTypeIntro(report.minVotes)} wide>
@@ -249,6 +284,7 @@ export function WorkshopPage({ report, title }: { report: SessionReport | Aggreg
           <Question id="axis-experts" n={n('axis-experts')} title={m.workshop.axisTitle} intro={m.axis.intro(counted)} wide>
             <AxisChart report={report} />
             <p className="note">{m.axis.note}</p>
+            {certainty && <p className="note">{certainty}</p>}
           </Question>
 
           {has.unity && (

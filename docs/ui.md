@@ -245,6 +245,11 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   Kopf, das Thema als Auswahlfeld im Abschnitt «Entscheide nach Geschäft» (hebt nur hervor, `?thema=`), das
   Muster gehört nicht in die Auswahl (die Liste zeigt den Rat weiter im Band). Ablauf und «Wie eine Mehrheit
   entsteht» stehen in der Werkstatt, nicht auf der Ratsseite (DSRat, 16.12.2026).
+- Werkstatt: Jede Frage hat unter dem Titel drei kurze Erklärungen nebeneinander (am Handy untereinander):
+  worum es geht, was es zeigt, wozu (`.ws-explain`, Texte in `content/seiten/workshop.json`). Ohne Zahlen,
+  gültig für Session und Legislatur; die Rechnung erklärt die Einleitung darunter. Dazu aus dem Export: der
+  Vergleich mit früheren Sessionen bei Frage 1 (`crossCampScale`) und wie sicher Achse und Zentrum sind
+  (`explainedVariance`, Bootstrap). `majorityShare` je Fraktion bleibt weg: Erfolgsquote (A37).
 - Seiten beider Räte: Zeitraum-Pillen ohne Thema (A63): Session öffnet die Zeitleiste zu den
   Session-Seiten, Legislatur führt direkt auf die Legislatur beider Räte `/{lang}/leg{n}/` (dort gewählt;
   ohne ausgewertete Legislatur gesperrt). Die Legislatur je Rat erreicht man über «Zu den Räten»

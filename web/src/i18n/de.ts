@@ -847,6 +847,13 @@ const de = {
     cohesionTitle: 'Wie geschlossen stimmten die Fraktionen?',
     calculatorNav: 'Mehrheitsrechner',
     calculatorTitle: 'Wie oft standen ausgewählte Fraktionen gemeinsam bei der Mehrheit?',
+    scaleTitle: 'Im Vergleich mit früheren Sessionen',
+    scaleTitleLeg: 'Je Session dieser Legislatur',
+    scaleSession: (range: string, median: string) => `Spannweite ${range}, Median ${median}.`,
+    scalePosition: (position: 'within' | 'above' | 'below', provisional: boolean) =>
+      `${provisional ? 'Bisher liegt' : 'Diese Zahl liegt'} ${{ within: 'im Rahmen', above: 'höher als in jeder dieser Sessionen', below: 'tiefer als in jeder dieser Sessionen' }[position]}.`,
+    scaleLeg: (n: number, range: string, median: string) => `${n === 1 ? 'Die abgeschlossene Session' : `Die ${n} abgeschlossenen Sessionen`} dieser Legislatur: ${range}, Median ${median}.`,
+    certainty: 'Wie sicher Achse und Zentrum sind, zeigt eine Nachrechnung mit Stichproben aus den Abstimmungen.',
     dataNav: 'Daten und Regeln',
     dataKicker: 'Daten und Regeln',
     dataTitle: 'Selbst nachrechnen',

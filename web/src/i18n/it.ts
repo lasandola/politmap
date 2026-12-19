@@ -789,6 +789,13 @@ const it: Messages = {
     cohesionTitle: 'Quanto sono stati compatti i gruppi?',
     calculatorNav: 'Calcolatore di maggioranza',
     calculatorTitle: 'Quante volte i gruppi scelti erano insieme nella maggioranza?',
+    scaleTitle: 'Rispetto alle sessioni precedenti',
+    scaleTitleLeg: 'Per sessione di questa legislatura',
+    scaleSession: (range, median) => `Valori ${range}, mediana ${median}.`,
+    scalePosition: (position, provisional) =>
+      `${provisional ? 'Finora questo dato è' : 'Questo dato è'} ${{ within: 'nella fascia', above: 'più alto che in ognuna di queste sessioni', below: 'più basso che in ognuna di queste sessioni' }[position]}.`,
+    scaleLeg: (n, range, median) => `${n === 1 ? 'La sessione conclusa' : `Le ${n} sessioni concluse`} di questa legislatura: ${range}, mediana ${median}.`,
+    certainty: 'Un nuovo calcolo su campioni di votazioni mostra quanto sono sicuri l’asse e il centro.',
     dataNav: 'Dati e regole',
     dataKicker: 'Dati e regole',
     dataTitle: 'Ricalcolare da sé',
