@@ -20,6 +20,7 @@ import { businessPositions, chronological } from '../lib/votes'
 import type { IndexedSession } from '../viz/Timeline'
 import { VoteDays } from './VoteDays'
 import { ErrorState } from '../layout/States'
+import { useKept, useKeptFilter } from '../lib/keep'
 
 // Alle Abstimmungen einer Legislatur in einem Rat (12.12.2026, Tafeln ListeLegislatur,
 // ListeLegislaturMobil): nach Session gegliedert, neuste zuerst. Ohne Filter sind alle Sessionen
@@ -89,8 +90,6 @@ export function VotesLegPage({ council, scope, sessions, title }: { council: Cou
     }
   }, [own])
 
-  const [openSec, setOpenSec] = useState<Record<string, boolean>>({})
-  const [limits, setLimits] = useState<Record<string, number>>({})
   // Filter immer aus der Adresse (?q=): teilbar, beim Sprachwechsel und Zurück dieselbe Ansicht
   const [query, setQueryParam] = useSearchParam('q')
   const [touched, setTouched] = useState(false)
@@ -104,13 +103,12 @@ export function VotesLegPage({ council, scope, sessions, title }: { council: Cou
   const headCodes = heads.state === 'ready' ? [...new Set([...heads.data.values()].flatMap((h) => h.groups.map((g) => g.code)))].join(',') : null
   const vf = useMemo(() => (headCodes == null ? rawVf : knownGroups(rawVf, headCodes ? headCodes.split(',') : [])), [rawVf, headCodes])
   const structural = hasVoteFilter(vf)
-  // Neuer Filter (Eingabe oder Adresse): Abschnitte wieder nach Standard offen, Portionen von vorn
-  const [prevQ, setPrevQ] = useState(q)
-  if (prevQ !== q) {
-    setPrevQ(q)
-    setOpenSec({})
-    setLimits({})
-  }
+  // Offene Abschnitte und Portionen pro Filter und Verlaufseintrag gemerkt (lib/keep.ts): ein neuer
+  // Filter (Eingabe oder Adresse) beginnt nach Standard offen und mit der ersten Portion, die Werte
+  // anderer Filter verfallen; Zurück zeigt den Stand beim Absprung
+  const kf = useKeptFilter('votesleg', q)
+  const [openSec, setOpenSec] = useKept<Record<string, boolean>>(`${kf}open`, {})
+  const [limits, setLimits] = useKept<Record<string, number>>(`${kf}limits`, {})
 
   // Suchindex erst mit Filter
   const [index, setIndex] = useState<{ lang: string; res: Res<SearchIndex | null> } | null>(null)

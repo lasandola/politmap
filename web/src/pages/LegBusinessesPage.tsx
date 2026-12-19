@@ -18,6 +18,7 @@ import { sessionTitle } from '../lib/sessions'
 import { useStandHeads } from '../lib/standHeads'
 import { BusinessCard } from './BusinessesPage'
 import { EmptyState, ErrorState } from '../layout/States'
+import { useKept, useKeptFilter } from '../lib/keep'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 const PAGE = 20 // Karten pro Schritt, nur Anzeige
@@ -61,14 +62,11 @@ export function LegBusinessesPage({ data }: { data: LegislatureBoth }) {
   // Ein Schlüssel für alle Filter: Wechsel öffnet die Abschnitte wieder nach Standard
   const filterKey = [q, topic ?? '', councilSel ?? ''].join('|')
   const anyFilter = filterKey !== '||'
-  const [openSec, setOpenSec] = useState<Record<number, boolean>>({})
-  const [limits, setLimits] = useState<Record<number, number>>({})
-  const [prevQ, setPrevQ] = useState(filterKey)
-  if (prevQ !== filterKey) {
-    setPrevQ(filterKey)
-    setOpenSec({})
-    setLimits({})
-  }
+  // Pro Filter und Verlaufseintrag gemerkt (lib/keep.ts): die Werte anderer Filter verfallen, Zurück
+  // zeigt den Stand beim Absprung
+  const kf = useKeptFilter('legbiz', filterKey)
+  const [openSec, setOpenSec] = useKept<Record<number, boolean>>(`${kf}open`, {})
+  const [limits, setLimits] = useKept<Record<number, number>>(`${kf}limits`, {})
 
   // Suchindex erst mit Filter
   const [index, setIndex] = useState<{ lang: string; res: Res<SearchIndex | null> } | null>(null)

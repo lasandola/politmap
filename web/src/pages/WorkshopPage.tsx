@@ -10,6 +10,7 @@ import { available } from '../lib/compat'
 import { councilCrumbs } from '../lib/crumbs'
 import { withStand } from '../lib/dataStatus'
 import { abbrOf, abbrs } from '../lib/groups'
+import { keptScroll } from '../lib/keep'
 import { usePageHead } from '../lib/pageHead'
 import { sectionPath, splitSessionId } from '../lib/route'
 import { ruleValues, shareKey } from '../lib/rulesView'
@@ -139,7 +140,8 @@ export function WorkshopPage({ report, title }: { report: SessionReport | Aggreg
   const ids = questions.map((q) => q.id).join(' ')
   useEffect(() => {
     const id = decodeURIComponent(location.hash.slice(1))
-    if (!id || !ids.split(' ').includes(id)) return
+    // Zurück oder Neuladen: die gemerkte Stelle gewinnt über den Anker (lib/keep.ts)
+    if (!id || !ids.split(' ').includes(id) || keptScroll()) return
     let done = false
     let y: number | null = null
     const go = () => {

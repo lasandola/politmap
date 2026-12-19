@@ -1,6 +1,7 @@
 import { type MouseEvent, useState } from 'react'
 import { useI18n } from '../i18n'
 import { INTRO_HASH, introWanted, markIntroSeen } from '../lib/introSeen'
+import { pushEntry } from '../lib/keep'
 import { NAV_EVENT } from '../lib/route'
 
 // Hinweis «Neu hier? Einführung ansehen» auf den Unterseiten (nicht auf der Startseite), ohne Lila
@@ -17,7 +18,7 @@ export function NewHere({ inline = false, inHero = false }: { inline?: boolean; 
   const open = (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     e.preventDefault()
-    history.pushState({ introFrom: location.pathname + location.search }, '', href)
+    pushEntry({ introFrom: location.pathname + location.search }, href)
     window.dispatchEvent(new Event(NAV_EVENT))
     window.scrollTo(0, 0)
   }

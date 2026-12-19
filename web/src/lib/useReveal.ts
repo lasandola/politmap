@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
+import { keptScroll, useKept } from './keep.ts'
 import { prefersReducedMotion } from './motion.ts'
 
 function hashId(ids: readonly string[]): string | null {
@@ -14,38 +15,38 @@ function scrollToId(id: string) {
 
 // Details auf Abruf: welche Abschnitte offen sind. Ein Anker in der Adresse (#axis) öffnet den
 // passenden Abschnitt, damit geteilte Links direkt zur Grafik führen. reveal() öffnet und scrollt hin.
+// Offene Abschnitte pro Verlaufseintrag gemerkt (lib/keep.ts): Zurück zeigt sie wieder, an der alten Stelle.
 export function useReveal(ids: readonly string[]) {
-  const [open, setOpen] = useState<ReadonlySet<string>>(() => {
+  const [list, setList] = useKept<readonly string[]>('reveal', () => {
     const h = hashId(ids)
-    return new Set(h ? [h] : [])
+    return h ? [h] : []
   })
+  const open = useMemo<ReadonlySet<string>>(() => new Set(list), [list])
+  const add = useCallback((id: string) => setList((prev) => (prev.includes(id) ? prev : [...prev, id])), [setList])
 
   useEffect(() => {
     const initial = hashId(ids)
-    if (initial) scrollToId(initial)
+    if (initial && !keptScroll()) scrollToId(initial)
     const onHash = () => {
       const h = hashId(ids)
       if (!h) return
-      setOpen((prev) => new Set(prev).add(h))
+      add(h)
       scrollToId(h)
     }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
-  }, [ids])
+  }, [ids, add])
 
-  const toggle = useCallback((id: string) => {
-    setOpen((prev) => {
-      const next = new Set(prev)
-      if (!next.delete(id)) next.add(id)
-      return next
-    })
-  }, [])
+  const toggle = useCallback((id: string) => setList((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id])), [setList])
 
-  const reveal = useCallback((id: string) => {
-    setOpen((prev) => new Set(prev).add(id))
-    history.replaceState(history.state, '', `#${id}`)
-    scrollToId(id)
-  }, [])
+  const reveal = useCallback(
+    (id: string) => {
+      add(id)
+      history.replaceState(history.state, '', `#${id}`)
+      scrollToId(id)
+    },
+    [add],
+  )
 
   return { open, toggle, reveal }
 }

@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import type { SessionReport } from '../data/types'
 import { formatDayShort, pick, useI18n, voteSubline } from '../i18n'
 import { Link } from '../layout/Link'
@@ -9,12 +8,13 @@ import { businessPositions, businessRef, businessRuns, isKeyVote, patternOfVote,
 import { localSubject } from '../i18n/subjects'
 import { AiTeaser } from './AiText'
 import { MajorityPattern } from './MajorityPattern'
+import { useKept } from '../lib/keep'
 
 // Wichtige Entscheide: Gesamt- und Schlussabstimmungen chronologisch, mit Geschäft und Gegenstand.
 // Zuerst die gezählten (dieselben wie im Titel), die fast einstimmigen auf Abruf darunter.
 export function KeyVotes({ report }: { report: SessionReport }) {
   const { lang, m } = useI18n()
-  const [all, setAll] = useState(false)
+  const [all, setAll] = useKept(`more:keyvotes:${report.id}`, false)
   const groups = orderedGroups(report)
   const positions = businessPositions(report.votes)
   const votes = report.votes.filter(isKeyVote).sort((a, b) => a.start.localeCompare(b.start))

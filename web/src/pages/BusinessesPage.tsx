@@ -1,6 +1,6 @@
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import type { CouncilKey, GroupCode, SessionBoth, SessionReport } from '../data/types'
 import { formatDay, formatDayRange, formatDayShort, listJoin, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
@@ -18,6 +18,7 @@ import { finalSide } from '../lib/sessionView'
 import { useTopicParam } from '../lib/topics'
 import { type Load, useReport } from '../lib/useReport'
 import { ErrorState, EmptyState } from '../layout/States'
+import { useKept } from '../lib/keep'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 const PAGE = 8 // Karten zu Beginn (Tafel DSGeschaefte), «Weitere n zeigen» zeigt alle übrigen; nur Anzeige
@@ -50,7 +51,7 @@ function BusinessesBody({ session, reports }: { session: SessionBoth; reports: S
   const [orderParam, setOrder] = useSearchParam('order')
   const [councilParam, setCouncil] = useSearchParam('rat')
   const [topicParam, setTopic] = useTopicParam()
-  const [shownCount, setShownCount] = useState(PAGE)
+  const [shownCount, setShownCount] = useKept('bizlist:shown', PAGE)
   const order = orderParam === 'new' ? 'new' : 'most'
   const councilSel: CouncilKey | null = councilParam === 'nr' || councilParam === 'sr' ? councilParam : null
   const topic = session.topicFields.find((t) => t.id === topicParam) ?? null
