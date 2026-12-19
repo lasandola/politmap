@@ -1289,6 +1289,8 @@ const fr: Messages = {
       reiseSub:
         'Chaque projet fait la navette entre les conseils jusqu’à ce qu’ils s’accordent. Chaque carré est un vote.',
       reiseSubNoDrafts: 'Où et quand cet objet a été voté. Chaque carré est un vote.',
+      rowMajority: (names: string) => `Majorité\u202f: ${names}`,
+      rowRest: 'autre majorité',
       pickHint: 'Touchez un jour pour voir ses votes et leur modèle.',
       tipOpen: 'Cliquer ouvre le vote',
       tipFiltered: 'Non compté\u202f: presque unanime ou égalité',
@@ -1312,10 +1314,8 @@ const fr: Messages = {
       },
       open: 'encore ouvert',
       squares: 'Carrés\u202f: un vote, couleur selon le modèle',
-      squareRest: 'non compté ou autre majorité',
       squareKey: (bill, proposal) =>
         `cerclé\u202f: ${bill && proposal ? 'vote sur l’ensemble, vote final ou vote sur une intervention parlementaire' : proposal ? 'vote sur une intervention parlementaire' : 'vote sur l’ensemble ou vote final'}`,
-      patternsOf: (council) => `Modèles au ${council}\u202f:`,
       tailAgreed: 'Conseils d’accord, vote final encore ouvert.',
       tailAgreedOnly: 'Conseils d’accord.',
       tailDifference: (n, to) => `${n === 1 ? 'Un tour' : `${n} tours`} avec divergences. ${to}`,

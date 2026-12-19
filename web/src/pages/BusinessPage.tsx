@@ -7,7 +7,7 @@ import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { StatusIcon } from '../layout/StatusIcon'
 import { Link } from '../layout/Link'
 import { type StandHead, StandCapsule } from '../layout/StandCapsule'
-import { Arrow, Chevron, PatternSwatch, RdAccordion, TopicChips } from '../layout/RdParts'
+import { Arrow, Chevron, RdAccordion, TopicChips } from '../layout/RdParts'
 import { aiTeaserText } from '../lib/aiTexts'
 import { type StationVote, journeyOf } from '../lib/businessView'
 import { COUNCILS } from '../lib/combined'
@@ -24,7 +24,7 @@ import { stationVoteText } from '../lib/stationVote'
 import { committeeNames, localizedUrl } from '../lib/votes'
 import { AiSummary } from '../viz/AiText'
 import { Nugget, ReiseFigure } from '../viz/Nugget'
-import { Reise, ReiseLegend } from '../viz/Reise'
+import { Reise, ReiseLegend, type ReisePatterns } from '../viz/Reise'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 const formatDateNumeric = (iso: string, m: { locale: string }) =>
@@ -186,7 +186,7 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
             <ReiseLegend item={item} classes={classes} />
           </div>
           <Nugget id="differenzen" figure={() => <ReiseFigure />} />
-          <StationList item={item} />
+          <StationList item={item} patterns={patterns} />
         </PageSection>
       )}
 
@@ -215,7 +215,7 @@ export function BusinessMissing({ businessId }: { businessId: string }) {
 
 // «Alle Abstimmungen» pro Station (Rat, Session), zugeklappt; die jüngste offen. Ersetzt für
 // Tastatur und Screenreader die Kästchen der Grafik.
-function StationList({ item }: { item: BusinessAcross }) {
+function StationList({ item, patterns }: { item: BusinessAcross; patterns: ReisePatterns[] }) {
   const { lang, m } = useI18n()
   const stations = journeyOf(item)
   const [open, setOpen] = useState<Record<string, boolean>>({})
@@ -240,7 +240,7 @@ function StationList({ item }: { item: BusinessAcross }) {
           >
             <ul className="rd-rows">
               {s.votes.map((v) => (
-                <StationRow key={v.id} v={v} lane={s.lane} scope={String(st.sessionId)} groups={groups} />
+                <StationRow key={v.id} v={v} lane={s.lane} scope={String(st.sessionId)} groups={groups} names={patterns.find((p) => p.council === s.lane)?.names ?? []} />
               ))}
             </ul>
           </RdAccordion>
@@ -250,14 +250,15 @@ function StationList({ item }: { item: BusinessAcross }) {
   )
 }
 
-function StationRow({ v, lane, scope, groups }: { v: StationVote; lane: CouncilKey; scope: string; groups: { code: GroupCode; abbr: LocalizedText }[] }) {
+function StationRow({ v, lane, scope, groups, names }: { v: StationVote; lane: CouncilKey; scope: string; groups: { code: GroupCode; abbr: LocalizedText }[]; names: string[] }) {
   const { lang, m } = useI18n()
   const { subject, what } = stationVoteText(v, lang, m)
+  const pi = patternOfVoteIndex(v)
   const key = isBusinessKey(v)
   return (
     <li>
       {/* Das Kästchen des Musters wächst beim Wechsel zum Musterzeichen der Abstimmung */}
-      <Link className={`rd-row${key ? ' is-key' : ''}`} href={votePath(lang, lane, scope, v.id)} share={(a) => a.querySelector('.rd-swatch')}>
+      <Link className={`rd-row${key ? ' is-key' : ''}`} href={votePath(lang, lane, scope, v.id)}>
         <span className="rd-row-when">{`${formatDayShort(v.start.slice(0, 10), m).weekday} ${formatDateNumeric(v.start.slice(0, 10), m)}`}</span>
         <span className="rd-row-what">
           <strong>{what}</strong>
@@ -268,9 +269,9 @@ function StationRow({ v, lane, scope, groups }: { v: StationVote; lane: CouncilK
           <span aria-hidden="true">{m.sessionPage.result(v.result.yes, v.result.no)}</span>
           <span className="visually-hidden">{`${m.sessionPage.resultSpoken(v.result.yes, v.result.no)}, ${m.vote[v.result.outcome]}`}</span>
         </span>
+        {/* Mehrheit nach Namen statt «Muster 1» (Sar, 19.12.2026): die Reise zeigt keine Musterfarben mehr */}
         <span className="rd-row-pat">
-          <PatternSwatch index={patternOfVoteIndex(v)} />
-          <span className="rd-row-pat-t">{v.filtered ? m.votes.notCounted : v.pattern != null ? m.rd.votes.pattern(v.pattern + 1) : m.rd.votes.rest}</span>
+          <span className="rd-row-pat-t">{v.filtered ? m.votes.notCounted : pi != null && names[pi] ? m.rd.biz.rowMajority(names[pi]) : m.rd.biz.rowRest}</span>
         </span>
         <Chevron />
       </Link>

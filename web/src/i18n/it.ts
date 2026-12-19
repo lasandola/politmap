@@ -1295,6 +1295,8 @@ const it: Messages = {
       reiseSub:
         'Ogni progetto passa da un Consiglio all’altro finché sono d’accordo. Ogni quadratino è una votazione.',
       reiseSubNoDrafts: 'Dove e quando si è votato su questo oggetto. Ogni quadratino è una votazione.',
+      rowMajority: (names: string) => `Maggioranza: ${names}`,
+      rowRest: 'altra maggioranza',
       pickHint: 'Tocca un giorno per vedere le sue votazioni e il loro modello.',
       tipOpen: 'Cliccare apre la votazione',
       tipFiltered: 'Non conteggiata: quasi unanime o parità',
@@ -1318,10 +1320,8 @@ const it: Messages = {
       },
       open: 'ancora aperto',
       squares: 'Quadratini: una votazione, colore secondo il modello',
-      squareRest: 'non conteggiata o altra maggioranza',
       squareKey: (bill, proposal) =>
         `bordato: ${bill && proposal ? 'votazione sul complesso, finale o su un intervento parlamentare' : proposal ? 'votazione su un intervento parlamentare' : 'votazione sul complesso o finale'}`,
-      patternsOf: (council) => `Modelli nel ${council}:`,
       tailAgreed: 'Consigli d’accordo, votazione finale ancora aperta.',
       tailAgreedOnly: 'Consigli d’accordo.',
       tailDifference: (n, to) => `${n === 1 ? 'Un giro' : `${n} giri`} con divergenze. ${to}`,

@@ -1392,6 +1392,8 @@ const de = {
       reiseSub:
         'Jede Vorlage pendelt zwischen den Räten, bis sie sich einig sind. Jedes Kästchen ist eine Abstimmung.',
       reiseSubNoDrafts: 'Wo und wann über dieses Geschäft abgestimmt wurde. Jedes Kästchen ist eine Abstimmung.',
+      rowMajority: (names: string) => `Mehrheit: ${names}`,
+      rowRest: 'übrige Mehrheit',
       pickHint: 'Tippe auf einen Tag, um seine Abstimmungen und ihr Muster zu sehen.',
       tipOpen: 'Klicken öffnet die Abstimmung',
       tipFiltered: 'Nicht gezählt: fast einstimmig oder Gleichstand',
@@ -1415,11 +1417,9 @@ const de = {
       },
       open: 'noch offen',
       squares: 'Kästchen: Abstimmung, Farbe nach Muster',
-      squareRest: 'nicht gezählt oder übrige Mehrheit',
       // bill: Gesamt- oder Schlussabstimmung kommt vor, proposal: Abstimmung über einen Vorstoss
       squareKey: (bill: boolean, proposal: boolean) =>
         `umrandet: ${bill && proposal ? 'Gesamt-, Schlussabstimmung oder Abstimmung über einen Vorstoss' : proposal ? 'Abstimmung über einen Vorstoss' : 'Gesamt- oder Schlussabstimmung'}`,
-      patternsOf: (council: string) => `Muster im ${council}:`,
       tailAgreed: 'Räte einig, Schlussabstimmung noch offen.',
       tailAgreedOnly: 'Räte einig.',
       tailDifference: (n: number, to: string) => `${n === 1 ? 'Eine Runde' : `${n} Runden`} mit Differenzen. ${to}`,
