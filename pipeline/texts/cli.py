@@ -665,7 +665,8 @@ def _vorlagen_probe(args, settings) -> None:
     for number, e in result.estimate.items():
         print(
             f"{number}: {e['drafts']} Vorlagen, {e['articles']} Artikel, Schätzung CHF "
-            f"{e['expectedChf']:.4f} (Schreiben höchstens {e['worstCaseWriteChf']:.4f})"
+            f"{e['expectedChf']:.4f} (Schreiben höchstens {e['worstCaseWriteChf']:.4f}, "
+            f"mit Prüfung höchstens {e['worstCaseChf']:.4f}), ohne Quelle {e['noSource']}"
         )
     if not (args.fetch_only or args.dry_run):
         print(f"Kosten (geschätzt): CHF {result.spent:.4f}, Dateien: {len(result.files)}")

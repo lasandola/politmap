@@ -195,7 +195,15 @@
 #        Beleg mit Namen wird übernommen. Ohne Rohdaten bekommen alte Befunde der Regeln mit
 #        Rohdaten die heutige Stufe. Prompts 15 (write, correct, translate, facts). Bestand bleibt
 #        (regenerate.on_prompt_change false), keine Kosten; Befunde mit monitor texts check neu.
-version: "0.22.0"
+# 0.22.1 Probelauf Kurzbeschrieb Vorlagen nach dem ersten Lauf vom 19.12.2026 (Freigabe der
+#        Redaktion): Antragswortlaut aus dem Amtlichen Bulletin als erste Quelle pro Artikel
+#        (vorlagen_probe.motions, ohne KI herausgeschnitten, Mitgliederlisten entfernt, eigener
+#        Deckel, Voten werden zuerst gekürzt), Übersicht der Botschaft als Quelle pro Vorlage
+#        (vorlagen_probe.botschaft, ohne Botschaft und Sachüberschriften kein Auftrag), die
+#        KI-Prüfung sieht dieselbe Quelle wie der Schreiber, Regel stance_without_motion
+#        (Mehrheit/Minderheit ohne Antrag dieser Art). Prompts des Probelaufs 2. Ändert keinen
+#        Text, keine Prüfung der KI-Texte und keine Kennzahl.
+version: "0.22.1"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -1145,18 +1153,23 @@ evaluation_sets:
 # Lesen: schreibt nie nach content/businesses/, nichts davon kommt auf die Website.
 vorlagen_probe:
   # Eigene Version der Prompts config/prompts/vorlage.md, artikel.md, check_vorlage.md.
-  prompt_version: "1"
+  # 2: Antragswortlaut als erste Quelle, Haltung von Mehrheit/Minderheit nur mit Antrag dieser
+  #    Art, sonst «ein Antrag» (artikel); Übersicht der Botschaft, Titel aller Vorlagen (vorlage);
+  #    Prüfung gegen die ganze Quelle des Schreibers, nicht nur gegen die Zitate (check_vorlage).
+  prompt_version: "2"
   writer: gemma-4-31b
   checker: kimi-k2.6       # Prüfung nur als Hinweis, andere Familie als der Schreiber
   # Kostendeckel für den ganzen Lauf in CHF (höchstens budget.max_chf_per_run). Vor jedem
   # Aufruf: Kosten bisher + Reserve (Mittel der bisherigen Aufrufe, mindestens
   # min_reserve_share × max_chf) und Kosten bisher + Höchstkosten des Aufrufs (2 Versuche, je
   # ein Token pro Zeichen der Anfrage und max_tokens Ausgabe) liegen unter dem Deckel, sonst
-  # kein weiterer Aufruf.
+  # kein weiterer Aufruf. Gilt für Schreiben und Prüfen.
   max_chf: 0.50
   min_reserve_share: 0.02
   max_tokens: {write: 1000, check: 3000}
-  check_batch: 15          # Sätze pro Auftrag der KI-Prüfung
+  # Sätze pro Auftrag der KI-Prüfung. Seit 0.22.1 mit der ganzen Quelle jedes Satzes (gleiche
+  # Quellen im selben Auftrag nur einmal), darum kleiner als bis 0.22.0 (15).
+  check_batch: 5
   bulletin:
     # OData-Webservice der Parlamentsdienste, ohne Schlüssel. __next funktioniert nicht:
     # explizit mit $skip und $top paginiert.
@@ -1171,10 +1184,64 @@ vorlagen_probe:
     councils: {N: nr, S: sr}  # MeetingCouncilAbbreviation
     markup_pattern: "\\[[A-Z]{2,4}\\]"   # Steuerzeichen wie [NB], [GZ] im Text
     public_url: "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId={id}"
+  # Antragswortlaut (Fahne) im Text des Bulletins (seit 0.22.1, docs/texte.md «Probelauf
+  # Kurzbeschrieb Vorlagen», Anträge). Absätze <p>; ein Absatz ist fett oder kursiv, wenn sein
+  # ganzer Text (ohne Steuerzeichen) in <b> bzw. <i> steht. Muster ohne Steuerzeichen, auf den
+  # Text des Absatzes ohne Leerraum am Rand.
+  motions:
+    separator: "[VS]"                     # Absatz nur aus Steuerzeichen mit [VS]: Blockende
+    start_pattern: "^Antrag\\b"           # kursiv: Beginn eines Antrags (Bezeichnung)
+    foreign_pattern: "^(?:Proposition|Proposta)\\b"   # kursiv: Antrag fr/it, übersprungen
+    # kursiv: Ende des Antrags (danach wieder Beratung)
+    end_pattern: "^(?:Schriftliche Begründung|Begründung|Abstimmung|Erste Abstimmung|Zweite Abstimmung|Dritte Abstimmung|Vierte Abstimmung|Angenommen|Abgelehnt|Detailberatung|Eventualberatung|Gesamtabstimmung|Schlussabstimmung)\\b"
+    # Mitgliederliste: erster Absatz nach der Bezeichnung, ganz in Klammern
+    members_pattern: "^\\([^()]*\\)$"
+    # fett ohne Rolle der Sitzungsleitung, oder kursiv ausserhalb eines Antrags: Artikel-Kopf
+    head_pattern: "^(?:Art\\.|Ziff\\.|Ch\\.|Anhang|Titel|Ingress|Ersatz|Block|Rückweisung|Eintreten|Änderung|Einleitung)"
+    speaker_pattern: "^(?:Präsident|Präsidentin|Vizepräsident|Vizepräsidentin|Le président|La présidente|Il presidente|La presidente)\\b"
+    # Ergebniszeilen der Abstimmung (Type 2): nie im Auftrag
+    result_pattern: "\\.\\.\\.\\s*\\d+\\s+Stimmen|^\\(\\d+\\s+Enthaltung"
+    # Art des Antrags nach der Bezeichnung, erster Treffer gilt. label ersetzt die Bezeichnung
+    # (Einzelantrag: Bezeichnung nennt eine Person), sonst bleibt sie.
+    kinds:
+      - {kind: majority, pattern: "^Antrag (?:der )?Mehrheit\\b"}
+      - {kind: minority, pattern: "^Antrag (?:der )?Minderheit\\b"}
+      - {kind: federal_council, pattern: "^Antrag des Bundesrate?s\\b"}
+      - {kind: conference, pattern: "^Antrag der Einigungskonferenz\\b"}
+      - {kind: commission, pattern: "^Antrag (?:der )?(?:Kommission\\b|[A-Z]{2,4}-[NS]\\b)"}
+      - {kind: individual, pattern: "^Antrag\\b", label: "Einzelantrag"}
+    # Arten, die Gegenstand und Bedeutung Ja/Nein der Abstimmungen nennen (Auswahl der Anträge)
+    option_kinds:
+      majority: "\\bMehrheit\\b"
+      minority: "\\bMinderheit"
+      federal_council: "\\bBundesrate?s?\\b"
+      conference: "\\bEinigungskonferenz\\b"
+      commission: "\\bKommission\\b|\\b[A-Z]{2,4}-[NS]\\b"
+      individual: "\\bAntrag(?:es)?\\s+(?!der\\b|des\\b)[A-ZÄÖÜ\\[]"
+    max_block_chars: 2500    # pro Antrag (an einem Leerzeichen gekürzt)
+    max_chars: 6000          # Anträge pro Artikel, immer vor den Voten im Auftrag
+    # Haltung im Satz, die einen Antrag dieser Art im Auftrag braucht (stance_without_motion)
+    stance_terms:
+      majority: "\\bMehrheit"
+      minority: "\\bMinderheit"
   fedlex:
     timeout_seconds: 120       # pdftotext pro PDF
     reference_type: "1331001"  # business.drafts[].texts.references «Beratungsgegenstand / Entwurf»
     pdf_url: "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/{year}/{number}/de/pdf-a/fedlex-data-admin-ch-eli-fga-{year}-{number}-de-pdf-a.pdf"
+  # Übersicht der Botschaft als Quelle des Satzes pro Vorlage (seit 0.22.1). Botschaft: erster
+  # Verweis (Vorlagen nach Nummer, Verweise in der Folge der Rohdaten) mit Typ
+  # fedlex.reference_type, dessen Titel title_pattern trifft; PDF nach fedlex.pdf_url.
+  botschaft:
+    title_pattern: "^Botschaft\\b"
+    max_pages: 12            # pdftotext nur bis zu dieser Seite
+    drop_line_pattern: "^\\s*(?:\\d+\\s*/\\s*\\d+|(?:\\d{4}-\\d+\\s+)?BBl\\s+\\d{4}\\s+\\d+)\\s*$"
+    start_heading: "Übersicht"         # erste Zeile mit genau diesem Text
+    end_pattern: "^\\s*Inhaltsverzeichnis\\s*$"
+    section_headings: ["Ausgangslage", "Inhalt der Vorlage"]
+    prefer_sections: ["Inhalt der Vorlage"]   # nach dem Vorspann zuerst, wenn gekürzt wird
+    # Trennstrich am Zeilenende vor kleinem Buchstaben fällt weg, ausser vor diesen Wörtern
+    keep_hyphen_before: [und, oder, bzw, sowie, bis]
+    max_chars: 8000
   draft:
     # Artikel mit Sachüberschrift in pdftotext -layout: «Art. 2a      Zweck»
     heading_pattern: "^\\s*Art\\.\\s*(?P<number>\\d+[a-z]*)\\s{2,}(?P<heading>\\S.*?)\\s*$"
@@ -1186,11 +1253,10 @@ vorlagen_probe:
     article_pattern: "Art\\.\\s*(?P<number>\\d+[a-z]*)"
   segment:
     max_speech_chars: 2500   # pro Votum
-    max_segment_chars: 10000 # Beratung pro Artikel
-    max_debate_chars: 10000  # Beratung pro Vorlage
+    max_segment_chars: 10000 # Anträge und Beratung pro Artikel zusammen (Voten zuerst gekürzt)
+    max_debate_chars: 4000   # Beratung pro Vorlage, ergänzend zur Übersicht der Botschaft
     max_article_chars: 3000  # Text des Artikels im Entwurf
     max_headings: 80
-    max_check_chars: 800     # Entwurf und Abstimmung in der KI-Prüfung
     minority_pattern: "Minderheit(?:en)?\\s+([IVXLC]+)\\b"
   names:
     mask: "[Name]"
@@ -1202,7 +1268,8 @@ vorlagen_probe:
     max_per_sentence: 2
     min_chars: 15
     max_chars: 300
-    sources: [beratung, entwurf]   # wo ein Belegzitat wörtlich stehen muss
+    # wo ein Belegzitat wörtlich stehen muss, in dieser Folge (Fundstelle = erster Treffer)
+    sources: [antrag, beratung, entwurf, botschaft]
   # Aussagen über Ergebnisse (die zeigt der Monitor aus den Abstimmungen)
   result_pattern: "\\b(?:angenommen|abgelehnt|setzte sich durch|folgte(?:n)? (?:der|dem)|stimmte|Stimmen\\b|gutgeheissen)"
   levels:
@@ -1218,10 +1285,12 @@ vorlagen_probe:
     over_target: warn
     several_sentences: warn
     quote_length: warn
+    stance_without_motion: warn
     ai_contradiction: warn   # KI-Prüfung nur als Hinweis
     ai_new_fact: warn
   result_labels: {"+": "Ja", "-": "Nein", "0": "Enthaltung"}
-  # Nur für die Schätzung ohne Modell (--dry-run, Zusammenfassung)
+  # Nur für die Schätzung ohne Modell (--dry-run, Zusammenfassung). Ausgabe der Prüfung nach
+  # dem ersten Lauf vom 19.12.2026 (rund 110 Tokens pro Satz).
   estimate:
     chars_per_token: 3.5
-    output_tokens: {write: 150, check_per_sentence: 90}
+    output_tokens: {write: 150, check_per_sentence: 120}

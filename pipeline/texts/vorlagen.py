@@ -10,8 +10,13 @@ Quellen:
   (ohne Schlüssel): SubjectBusiness -> IdSubject, Transcript pro IdSubject, explizit
   paginiert. Eine Abstimmungszeile (Type 2) nennt in VoteId die Nummer der Abstimmung
   (vote.number in ws.parl.ch, pro Rat), nicht vote.id.
+- Anträge (seit config/texts.yaml 0.22.1): der Antragswortlaut (Fahne) im Text der Zeilen des
+  Bulletins, regelbasiert herausgeschnitten (vorlagen_probe.motions), mit Bezeichnung
+  («Antrag der Minderheit X», «Einzelantrag»), ohne Mitgliederliste. Erste Quelle pro Artikel.
 - Entwurf als PDF aus Fedlex (Bundesblatt), Text mit `pdftotext -layout`, daraus die
   Sachüberschriften der Artikel. Fehlt das PDF, geht es ohne weiter.
+- Botschaft (seit 0.22.1) als PDF aus Fedlex, daraus der Abschnitt «Übersicht»
+  (vorlagen_probe.botschaft): Quelle des Satzes pro Vorlage.
 
 Nie ans Modell: SDA-Meldungen (businessSummary.proceedings), Sprecherfelder der Voten und
 Namen im Text (ersetzt durch die Marke aus vorlagen_probe.names.mask). Zahlen schreibt das
@@ -48,6 +53,7 @@ from .source import (
 
 PROMPT_NAMES = ("vorlage", "artikel", "check_vorlage")
 SECTION = "vorlagen_probe"
+NO_SOURCE = "keine Quelle"  # Vorlage ohne Übersicht der Botschaft und ohne Sachüberschriften
 
 
 class ProbeError(RuntimeError):
@@ -226,13 +232,121 @@ def fedlex_reference(draft: dict, cfg: dict) -> tuple[str, str] | None:
     return None
 
 
-def pdf_text(path: Path, timeout: float) -> str | None:
-    """Text eines PDF mit pdftotext -layout, None ohne pdftotext oder bei einem Fehler."""
+def botschaft_reference(drafts: Iterable[dict], cfg: dict) -> tuple[str, str] | None:
+    """(Jahr, Nummer) der Botschaft im Bundesblatt: erster Verweis (Vorlagen nach Nummer,
+    Verweise in der Folge der Rohdaten) mit Typ fedlex.reference_type und einem Titel nach
+    botschaft.title_pattern."""
+    wanted = str(cfg["fedlex"]["reference_type"])
+    rx = re.compile(cfg["botschaft"]["title_pattern"])
+
+    def order(d: dict) -> int:
+        n = d.get("number")
+        return n if isinstance(n, int) else 10**6
+
+    for draft in sorted((d for d in drafts if isinstance(d, dict)), key=order):
+        for ref in ((draft.get("texts") or {}).get("references")) or []:
+            if not isinstance(ref, dict) or str((ref.get("type") or {}).get("key")) != wanted:
+                continue
+            if not rx.search(" ".join(str(ref.get("title") or "").split())):
+                continue
+            year, number = str(ref.get("year") or ""), str(ref.get("number") or "")
+            if year.isdigit() and number.isdigit():
+                return year, number
+    return None
+
+
+def overview_text(text: str, cfg: dict) -> str:
+    """Abschnitt «Übersicht» der Botschaft (docs/texte.md, Probelauf, Botschaft).
+
+    Ohne Seitenzeilen (botschaft.drop_line_pattern); von der ersten Zeile mit genau
+    start_heading bis vor die erste Zeile nach end_pattern. Zeilen eines Absatzes verbunden,
+    Trennstrich am Zeilenende vor kleinem Buchstaben entfernt (ausser vor keep_hyphen_before),
+    Zwischentitel (section_headings) als eigene Zeile. Über max_chars: Vorspann, dann die
+    Abschnitte unter prefer_sections, dann die übrigen in ihrer Folge, der letzte gekürzt."""
+    b = cfg["botschaft"]
+    drop = re.compile(b["drop_line_pattern"])
+    end = re.compile(b["end_pattern"])
+    start = str(b["start_heading"])
+    heads = [str(x) for x in b["section_headings"]]
+    keep = {str(x).casefold() for x in b["keep_hyphen_before"]}
+    lines = [x.rstrip() for x in text.splitlines() if not drop.match(x)]
+    first = next((i for i, x in enumerate(lines) if x.strip() == start), None)
+    if first is None:
+        return ""
+    body: list[str] = []
+    for x in lines[first + 1 :]:
+        if end.match(x):
+            break
+        body.append(x.strip())
+    # Abschnitte: (Titel, Absätze); Vorspann ohne Titel
+    sections: list[tuple[str, list[str]]] = [("", [])]
+    para: list[str] = []
+
+    def flush() -> None:
+        if para:
+            sections[-1][1].append(_join_lines(para, keep))
+            para.clear()
+
+    for x in body:
+        if not x:
+            flush()
+        elif x in heads:
+            flush()
+            sections.append((x, []))
+        else:
+            para.append(x)
+    flush()
+    blocks = [(h, "\n".join(([h] if h else []) + ps)) for h, ps in sections if ps or h]
+    full = "\n".join(t for _, t in blocks)
+    limit = int(b["max_chars"])
+    if len(full) <= limit:
+        return full
+    prefer = [str(x) for x in b["prefer_sections"]]
+    lead = [t for h, t in blocks if not h]
+    ordered = lead + [t for p in prefer for h, t in blocks if h == p]
+    ordered += [t for h, t in blocks if h and h not in prefer]
+    out: list[str] = []
+    used = 0
+    for t in ordered:
+        add = len(t) + (1 if out else 0)
+        if used + add > limit:
+            rest = limit - used - (1 if out else 0)
+            if rest > 0:
+                out.append(cut(t, rest))
+            break
+        out.append(t)
+        used += add
+    return "\n".join(x for x in out if x)
+
+
+def _join_lines(lines: list[str], keep: set[str]) -> str:
+    text = ""
+    for x in lines:
+        if not text:
+            text = x
+            continue
+        word = re.match(r"[^\W\d_]+", x)
+        if (
+            re.search(r"[^\W\d_]-$", text)
+            and word
+            and x[0].islower()
+            and word.group(0).casefold() not in keep
+        ):
+            text = text[:-1] + x
+        else:
+            text = f"{text} {x}"
+    return text
+
+
+def pdf_text(path: Path, timeout: float, last_page: int | None = None) -> str | None:
+    """Text eines PDF mit pdftotext -layout (mit last_page nur bis zu dieser Seite), None ohne
+    pdftotext oder bei einem Fehler."""
     if shutil.which("pdftotext") is None:
         return None
+    pages = ["-l", str(last_page)] if last_page else []
     try:
         out = subprocess.run(
-            ["pdftotext", "-layout", str(path), "-"],
+            ["pdftotext", "-layout", *pages, str(path), "-"],
             capture_output=True,
             check=True,
             timeout=timeout,
@@ -431,6 +545,7 @@ class Segment:
     subject: int
     speeches: list[str] = field(default_factory=list)
     votes: list[tuple[str, int]] = field(default_factory=list)
+    motions: list["Motion"] = field(default_factory=list)
 
 
 def clean_speech(text: str, cfg: dict, mask: Callable[[str], str]) -> str:
@@ -438,6 +553,147 @@ def clean_speech(text: str, cfg: dict, mask: Callable[[str], str]) -> str:
     plain = re.sub(cfg["bulletin"]["markup_pattern"], " ", plain)
     plain = "\n".join(" ".join(line.split()) for line in plain.split("\n"))
     return mask(plain.strip())
+
+
+# --- Anträge (Fahne im Bulletin) ---------------------------------------------------------------
+
+
+@dataclass
+class Motion:
+    """Ein Antrag mit Wortlaut aus dem Bulletin, ohne Mitgliederliste, Namen ersetzt."""
+
+    kind: str  # majority | minority | federal_council | conference | commission | individual
+    label: str  # Bezeichnung im Auftrag («Antrag der Minderheit X», «Einzelantrag»)
+    roman: str | None  # Nummer der Minderheit, z. B. X
+    head: str  # Artikel-Kopf davor, z. B. «Art. 2a»
+    text: str
+    vote: tuple[str, int] | None = None  # Abstimmung, in deren Zeile (Type 2) der Antrag steht
+
+
+_PARA = re.compile(r"<p\b[^>]*>(.*?)</p>", re.DOTALL | re.IGNORECASE)
+
+
+def _paragraphs(html: str, cfg: dict) -> list[tuple[str, str, bool]]:
+    """(Stil b|i|p, Text ohne Steuerzeichen, Trenner [VS]) pro Absatz <p>."""
+    markup = cfg["bulletin"]["markup_pattern"]
+    sep = str(cfg["motions"]["separator"])
+    out = []
+    for m in _PARA.finditer(html or ""):
+        inner = m.group(1)
+        bare = re.sub(markup, "", inner).strip()
+        text = " ".join(re.sub(markup, " ", html_to_text(inner)).split())
+        if not text:
+            out.append(("p", "", sep in inner))
+            continue
+        style = "p"
+        for tag in ("b", "i"):
+            whole = rf"<{tag}\b[^>]*>(?:(?!</{tag}>).)*</{tag}>"
+            if re.fullmatch(whole, bare, flags=re.DOTALL | re.IGNORECASE):
+                style = tag
+                break
+        out.append((style, text, False))
+    return out
+
+
+def motion_kind(heading: str, cfg: dict) -> tuple[str, str]:
+    """(Art, Bezeichnung) eines Antrags nach motions.kinds, erster Treffer gilt."""
+    for k in cfg["motions"]["kinds"]:
+        if re.search(k["pattern"], heading):
+            return str(k["kind"]), str(k.get("label") or heading)
+    return "individual", "Einzelantrag"
+
+
+def parse_motions(
+    html: str, cfg: dict, mask: Callable[[str], str]
+) -> tuple[list[Motion], str] | None:
+    """Anträge einer Zeile des Bulletins und der übrige Text (Beratung). None ohne Antrag
+    (dann gilt der Text wie bisher als Votum, clean_speech).
+
+    Regel (docs/texte.md, Probelauf, Anträge): Ein kursiver Absatz nach motions.start_pattern
+    beginnt einen Antrag, seine Bezeichnung ist dieser Absatz. Ist der erste Absatz danach ganz in
+    Klammern (members_pattern), fällt er weg. Der Antrag endet vor einem Trenner [VS], einem
+    fetten Absatz, dem nächsten Antrag, einem kursiven Absatz nach end_pattern oder
+    foreign_pattern und einer Ergebniszeile (result_pattern). Ein kursiver Absatz nach
+    foreign_pattern beginnt einen Antrag in fr oder it: übersprungen bis zum nächsten Ende.
+    Artikel-Kopf: der letzte fette Absatz ohne speaker_pattern oder kursive Absatz ausserhalb
+    eines Antrags nach head_pattern. Ergebniszeilen gehören nie zum übrigen Text."""
+    mc = cfg["motions"]
+    start, foreign = re.compile(mc["start_pattern"]), re.compile(mc["foreign_pattern"])
+    end, members = re.compile(mc["end_pattern"]), re.compile(mc["members_pattern"])
+    head_rx, speaker = re.compile(mc["head_pattern"]), re.compile(mc["speaker_pattern"])
+    result = re.compile(mc["result_pattern"])
+    minority = re.compile(cfg["segment"]["minority_pattern"])
+    paras = _paragraphs(html, cfg)
+    if not any(st == "i" and start.search(t) for st, t, _ in paras):
+        return None
+    motions: list[Motion] = []
+    rest: list[str] = []
+    head = ""
+    state = "none"  # none | motion | foreign
+    current: dict | None = None
+
+    def close() -> None:
+        nonlocal current
+        if current is not None and current["lines"]:
+            kind, label = motion_kind(current["heading"], cfg)
+            m = minority.search(current["heading"])
+            motions.append(
+                Motion(
+                    kind,
+                    " ".join(mask(label).split()),
+                    m.group(1) if m else None,
+                    " ".join(mask(current["head"]).split()),
+                    mask("\n".join(current["lines"])),
+                )
+            )
+        current = None
+
+    for style, text, is_sep in paras:
+        if is_sep:
+            close()
+            state = "none"
+            continue
+        if not text:
+            continue
+        if result.search(text):
+            close()
+            state = "none"
+            continue
+        if style == "b":
+            close()
+            state = "none"
+            if not speaker.search(text):
+                head = text
+            rest.append(text)
+            continue
+        if style == "i" and start.search(text):
+            close()
+            state = "motion"
+            current = {"heading": text, "head": head, "lines": [], "first": True}
+            continue
+        if style == "i" and foreign.search(text):
+            close()
+            state = "foreign"
+            continue
+        if style == "i" and end.search(text):
+            close()
+            state = "none"
+            rest.append(text)
+            continue
+        if state == "motion" and current is not None:
+            if current["first"] and members.match(text):
+                current["first"] = False
+                continue
+            current["first"] = False
+            current["lines"].append(text)
+            continue
+        if state == "foreign":
+            continue
+        if style == "i" and head_rx.search(text):
+            head = text
+        rest.append(text)
+    close()
+    return motions, mask("\n".join(rest).strip())
 
 
 def _sort_key(r: dict) -> tuple:
@@ -482,7 +738,13 @@ def build_segments(
                 if current is None or current.votes:
                     current = Segment(len(segments), sid)
                     segments.append(current)
-                text = clean_speech(str(r.get("Text") or ""), cfg, mask)
+                raw_text = str(r.get("Text") or "")
+                parsed = parse_motions(raw_text, cfg, mask)
+                if parsed is None:
+                    text = clean_speech(raw_text, cfg, mask)
+                else:
+                    current.motions += parsed[0]
+                    text = parsed[1]
                 if text:
                     current.speeches.append(text)
             elif kind == vote_type and str(r.get("VoteId") or "").isdigit():
@@ -502,6 +764,10 @@ def build_segments(
                     segments.append(current)
                 current.votes.append(key)
                 assigned.setdefault(key, current.index)
+                # Anträge in der Abstimmungszeile (vor «Abstimmung»), nie das Ergebnis
+                parsed = parse_motions(str(r.get("Text") or ""), cfg, mask)
+                if parsed is not None:
+                    current.motions += [dataclasses.replace(m, vote=key) for m in parsed[0]]
     return segments, assigned, unmatched
 
 
@@ -601,6 +867,98 @@ def pack(speeches: list[str], cfg: dict, total: int, prefer: str, mentions: list
     return Packed(text, len(speeches), len(chosen), len(sep.join(speeches)), len(text))
 
 
+def option_kinds(votes: Iterable[dict], cfg: dict) -> tuple[set[str], set[str]]:
+    """Arten der Anträge (motions.option_kinds) und Nummern der Minderheiten, die Gegenstand und
+    Bedeutung Ja/Nein der Abstimmungen nennen."""
+    text = " ".join(
+        " ".join(str(v.get(k) or "").split())
+        for v in votes
+        for k in ("meaningYes", "meaningNo", "subject")
+    )
+    kinds = {str(k) for k, rx in cfg["motions"]["option_kinds"].items() if re.search(rx, text)}
+    romans = set(re.findall(cfg["segment"]["minority_pattern"], text))
+    return kinds, romans
+
+
+def select_motions(pos: Position, segments: list[Segment], cfg: dict) -> list[Motion]:
+    """Anträge eines Artikels (docs/texte.md, Probelauf, Anträge): alle Anträge der Segmente
+    seiner Abstimmungen; mit Artikelnummer nur die, deren Kopf oder Wortlaut den Artikel nennt
+    oder die in der Abstimmungszeile einer seiner Abstimmungen stehen (wenn es solche gibt);
+    davon nur die Arten und Minderheiten, die die Abstimmungen nennen (wenn es solche gibt).
+    Ohne Antrag in diesen Segmenten: die Anträge aller Segmente desselben IdSubject, die die
+    Minderheit einer Abstimmung mit ihrer Nummer tragen und (mit Artikelnummer) den Artikel
+    nennen (Fahne vorab gelesen, z. B. in der Eventualberatung).
+    Gleiche Bezeichnung und gleicher Wortlaut nur einmal, in der Folge der Beratung."""
+    rx = re.compile(rf"\bArt(?:ikel|\.)\s*{re.escape(pos.article)}\b") if pos.article else None
+    own = {(v["_council"], v["number"]) for v in pos.votes}
+
+    def names_article(m: Motion) -> bool:
+        if rx is None or m.vote in own:  # Antrag in der Zeile einer eigenen Abstimmung
+            return True
+        return bool(rx.search(m.head) or rx.search(m.text))
+
+    kinds, romans = option_kinds(pos.votes, cfg)
+
+    def wanted(m: Motion) -> bool:
+        if m.kind not in kinds:
+            return False
+        return not (m.kind == "minority" and romans and m.roman and m.roman not in romans)
+
+    found = [m for i in sorted(pos.segments) for m in segments[i].motions]
+    if found:
+        found = [m for m in found if names_article(m)] or found
+        found = [m for m in found if wanted(m)] or found
+    elif romans:
+        subjects = {segments[i].subject for i in pos.segments}
+        found = [
+            m
+            for seg in segments
+            if seg.subject in subjects
+            for m in seg.motions
+            if m.kind == "minority" and m.roman in romans and names_article(m)
+        ]
+    out: list[Motion] = []
+    seen: set[tuple[str, str]] = set()
+    for m in found:
+        if (m.label, m.text) not in seen:
+            seen.add((m.label, m.text))
+            out.append(m)
+    return out
+
+
+@dataclass
+class PackedMotions:
+    text: str
+    labels: list[str]
+    kinds: set[str]
+    found: int
+    chars: int
+
+
+def pack_motions(motions: list[Motion], cfg: dict) -> PackedMotions:
+    """Anträge für den Auftrag: je höchstens motions.max_block_chars, zusammen höchstens
+    motions.max_chars, in ihrer Folge; ein Antrag, der nicht mehr passt, fällt weg."""
+    mc = cfg["motions"]
+    each, total = int(mc["max_block_chars"]), int(mc["max_chars"])
+    sep = "\n\n"
+    parts: list[str] = []
+    labels: list[str] = []
+    kinds: set[str] = set()
+    used = 0
+    for m in motions:
+        where = f" (zu {m.head})" if m.head else ""
+        block = f"[{m.label}]{where}\n{cut(m.text, each)}"
+        add = len(block) + (len(sep) if parts else 0)
+        if used + add > total:
+            continue
+        parts.append(block)
+        labels.append(m.label)
+        kinds.add(m.kind)
+        used += add
+    text = sep.join(parts)
+    return PackedMotions(text, labels, kinds, len(motions), len(text))
+
+
 def mention_patterns(pos: Position, cfg: dict) -> list[re.Pattern]:
     out = []
     if pos.article:
@@ -628,9 +986,11 @@ def rule_findings(
     settings: TextSettings,
     cfg: dict,
     names: NameMask,
+    motion_kinds: Iterable[str] = (),
 ) -> tuple[list[dict], list[dict]]:
     """Regelprüfung eines Satzes (docs/texte.md, «Probelauf Kurzbeschrieb Vorlagen»).
-    Ergebnis: Befunde und Zitate mit Fundstelle (Quelle oder None)."""
+    motion_kinds: Arten der Anträge im Auftrag. Ergebnis: Befunde und Zitate mit Fundstelle
+    (Quelle oder None)."""
     out: list[dict] = []
     limits = cfg["limits"][kind]
     text = sentence.strip()
@@ -658,6 +1018,13 @@ def rule_findings(
         m = re.search(term["term"], text, flags=re.IGNORECASE)
         if m:
             out.append(_finding(cfg, "banned_term", f"«{m.group(0)}»"))
+    have = set(motion_kinds)
+    for kind, rx in cfg["motions"]["stance_terms"].items():
+        m = re.search(rx, text)
+        if m and kind not in have:
+            out.append(
+                _finding(cfg, "stance_without_motion", f"«{m.group(0)}» ohne Antrag dieser Art")
+            )
     placed = []
     q = cfg["quotes"]
     allowed = list(q["sources"])
@@ -877,6 +1244,20 @@ def _result_text(result: dict, cfg: dict) -> str:
     return ", ".join(f"{labels[k]} {result[k]}" for k in labels if k in result) or "–"
 
 
+def sentence_counts(record: dict) -> dict[str, int]:
+    """Sätze nach Status (ok, warn, fail) und ohne Satz (open; davon noSource ohne Quelle)."""
+    out = {"ok": 0, "warn": 0, "fail": 0, "open": 0, "noSource": 0}
+    for d in record.get("drafts") or []:
+        for s in [d.get("sentence") or {}] + [a.get("sentence") or {} for a in d["articles"]]:
+            if s.get("text") or s.get("error"):
+                status = s.get("status")
+                out[status if status in ("ok", "warn", "fail") else "fail"] += 1
+            else:
+                out["open"] += 1
+                out["noSource"] += s.get("open") == NO_SOURCE
+    return out
+
+
 def markdown(record: dict, cfg: dict) -> str:
     b = record["business"]
     lines = [
@@ -909,6 +1290,8 @@ def markdown(record: dict, cfg: dict) -> str:
         out = [""]
         if s.get("text"):
             out += [f"> {s['text']}", ""]
+        elif s.get("open") == NO_SOURCE:
+            out.append(f"_Kein Satz: {NO_SOURCE}._")
         else:
             out.append(f"_Kein Satz ({s.get('error') or s.get('open') or 'offen'})._")
         for q in s.get("quotes") or []:
@@ -925,6 +1308,20 @@ def markdown(record: dict, cfg: dict) -> str:
             out.append(f"- Kosten Schreiben: CHF {s['chf']:.4f}")
         return out
 
+    bot = record.get("botschaft") or {}
+    if bot.get("url"):
+        state = "vorhanden" if bot.get("found") else f"fehlt ({bot.get('status')})"
+        lines.append(
+            f"- Botschaft: {bot['url']} ({state}, Abruf {bot.get('downloaded_at')}), "
+            f"Übersicht {bot.get('overviewChars', 0)} Zeichen"
+        )
+    elif record.get("drafts"):
+        lines.append(f"- Botschaft: {bot.get('note') or 'nicht gefunden'}")
+    counts = sentence_counts(record)
+    lines.append(
+        f"- Sätze: {counts['ok']} ok, {counts['warn']} warn, {counts['fail']} fail, "
+        f"{counts['open']} ohne Satz (davon {counts['noSource']} ohne Quelle)"
+    )
     for d in record["drafts"]:
         lines += ["", f"## Vorlage {d['number']}: {d['title'] or '–'}", ""]
         pdf = d.get("pdf") or {}
@@ -934,10 +1331,23 @@ def markdown(record: dict, cfg: dict) -> str:
         else:
             lines.append("- Entwurf: kein Bundesblatt in den Rohdaten")
         lines.append(f"- Sachüberschriften: {d['headings']}")
+        lines.append(
+            f"- Zeichen im Auftrag: Übersicht {d.get('overviewChars', 0)}, "
+            f"Beratung {d.get('debateChars', 0)}"
+        )
         lines += sentence_block(d.get("sentence"))
         for a in d["articles"]:
             lines += ["", f"### {a['label']}", ""]
             seg = a["segment"]
+            mot = a.get("motions") or {}
+            labels = ", ".join(mot.get("labels") or []) or "keine"
+            lines.append(
+                f"- Anträge im Auftrag: {labels} ({len(mot.get('labels') or [])} von "
+                f"{mot.get('found', 0)} gefundenen)"
+            )
+            lines.append(
+                f"- Zeichen im Auftrag: Antrag {mot.get('chars', 0)}, Beratung {seg['charsSent']}"
+            )
             lines.append(
                 f"- Beratung: {seg['speechesSent']} von {seg['speeches']} Voten, "
                 f"{seg['charsSent']} von {seg['chars']} Zeichen"
@@ -1033,15 +1443,22 @@ def prepare_business(
     drafts_raw = {d.get("number"): d for d in payload.get("drafts") or [] if isinstance(d, dict)}
     public = cfg["bulletin"]["public_url"]
     seg_cfg = cfg["segment"]
+    overview = fetch_overview(store, cfg, list(drafts_raw.values()), record, mask)
+    draft_numbers = sorted(set(positions) | set(others))
+    titles: dict[int, str] = {}
+    for n in sorted({n for n in drafts_raw if isinstance(n, int) and n >= 1} | set(draft_numbers)):
+        t = " ".join(str((drafts_raw.get(n) or {}).get("title") or "").split())
+        if not t and positions.get(n):
+            t = " ".join(
+                str((positions[n][0].votes[0].get("draft") or {}).get("title") or "").split()
+            )
+        titles[n] = mask(t)
+    title_list = "\n".join(f"- Vorlage {n}: {t or 'ohne Titel'}" for n, t in titles.items())
     tasks: list[dict] = []
-    for draft_no in sorted(set(positions) | set(others)):
+    for draft_no in draft_numbers:
         draft = drafts_raw.get(draft_no) or {}
         first_vote = (positions.get(draft_no) or [None])[0]
-        title = " ".join(str(draft.get("title") or "").split())
-        if not title and first_vote is not None:
-            title = " ".join(
-                str((first_vote.votes[0].get("draft") or {}).get("title") or "").split()
-            )
+        title = titles.get(draft_no, "")
         entry: dict[str, Any] = {"number": draft_no, "title": title, "pdf": {}, "articles": []}
         articles: list[DraftArticle] = []
         lines: list[str] = []
@@ -1082,39 +1499,55 @@ def prepare_business(
             seg_ids = first_vote.segments[:1]
         speeches = [s for i in seg_ids for s in segments[i].speeches]
         debate = pack(speeches, cfg, int(seg_cfg["max_debate_chars"]), "start", [])
-        user = "\n\n".join(
-            [
-                f"Geschäft: {number} {record['business']['title']}",
-                f"Vorlage {draft_no}: {title or 'ohne Titel'}",
-                _block(
-                    f"Sachüberschriften im Entwurf ({entry['pdf'].get('bbl', 'Bundesblatt')})",
-                    heading_list,
-                ),
-                _block("Beratung im Rat (Auszug aus dem Amtlichen Bulletin)", debate.text),
-            ]
-        )
+        entry["overviewChars"] = len(overview)
+        entry["debateChars"] = debate.chars_sent
         entry["sentence"] = {}
-        tasks.append(
-            {
-                "target": entry["sentence"],
-                "kind": "vorlage",
-                "label": f"Vorlage {draft_no}",
-                "call": Call("write", system_prompt("vorlage", prompts, settings, cfg), user),
-                "sources": {
-                    "beratung": debate.text,
-                    "entwurf": "\n".join([title, heading_list]),
-                    "titel": f"{number} {record['business']['title']} {title}",
-                },
-                "check": {"Entwurf": heading_list[: int(seg_cfg["max_check_chars"])]},
-            }
-        )
+        if not overview and not heading_list:
+            # Ohne Übersicht der Botschaft und ohne Sachüberschriften: kein Auftrag
+            entry["sentence"]["open"] = NO_SOURCE
+        else:
+            bbl_label = entry["pdf"].get("bbl", "Bundesblatt")
+            bot_label = record["botschaft"].get("bbl", "Bundesblatt")
+            user = "\n\n".join(
+                [
+                    f"Geschäft: {number} {record['business']['title']}",
+                    "Vorlagen des Geschäfts:\n" + title_list,
+                    f"Diese Vorlage: Vorlage {draft_no}: {title or 'ohne Titel'}",
+                    _block(f"Übersicht der Botschaft ({bot_label})", overview),
+                    _block(f"Sachüberschriften im Entwurf ({bbl_label})", heading_list),
+                    _block("Beratung im Rat (Auszug aus dem Amtlichen Bulletin)", debate.text),
+                ]
+            )
+            tasks.append(
+                {
+                    "target": entry["sentence"],
+                    "kind": "vorlage",
+                    "label": f"Vorlage {draft_no}",
+                    "call": Call("write", system_prompt("vorlage", prompts, settings, cfg), user),
+                    "sources": {
+                        "beratung": debate.text,
+                        "entwurf": "\n".join([title, heading_list]),
+                        "botschaft": overview,
+                        "titel": f"{number} {record['business']['title']} {title_list}",
+                    },
+                    "check": {
+                        "Übersicht der Botschaft": overview,
+                        "Sachüberschriften im Entwurf": heading_list,
+                        "Vorlagen des Geschäfts": title_list,
+                        "Beratung": debate.text,
+                    },
+                    "motionKinds": set(),
+                    "draft": draft_no,
+                }
+            )
         for pos in positions.get(draft_no, []):
             art = find_article(articles, lines, pos.law, pos.article, cfg)
             art_text = cut(art.text, int(seg_cfg["max_article_chars"])) if art else ""
+            motions = pack_motions(select_motions(pos, segments, cfg), cfg)
             speeches = [s for i in sorted(pos.segments) for s in segments[i].speeches]
-            packed = pack(
-                speeches, cfg, int(seg_cfg["max_segment_chars"]), "end", mention_patterns(pos, cfg)
-            )
+            # Anträge stehen immer; die Voten bekommen den Rest von max_segment_chars
+            room = max(0, int(seg_cfg["max_segment_chars"]) - motions.chars)
+            packed = pack(speeches, cfg, room, "end", mention_patterns(pos, cfg))
             label = " ".join(mask(pos.key, fuzzy=True).split())
             options = [
                 f"- {v['_council'].upper()} {str(v.get('start') or '')[:10]}: "
@@ -1129,6 +1562,11 @@ def prepare_business(
                 "articleHeading": f"Art. {art.number} {art.heading}" if art else None,
                 "votes": [vote_entry(v, mask, cfg) for v in pos.votes],
                 "bulletin": [public.format(id=s) for s in subjects],
+                "motions": {
+                    "labels": motions.labels,
+                    "found": motions.found,
+                    "chars": motions.chars,
+                },
                 "segment": {
                     "speeches": packed.speeches,
                     "speechesSent": packed.speeches_sent,
@@ -1138,18 +1576,24 @@ def prepare_business(
                 "sentence": {},
             }
             entry["articles"].append(a_entry)
-            if not packed.text and not art_text:
-                # Ohne Beratung und ohne Entwurf gäbe es nur Vermutungen: kein Auftrag
-                a_entry["sentence"]["open"] = "ohne Beratung und ohne Text im Entwurf"
+            if not motions.text and not packed.text and not art_text:
+                # Ohne Antrag, Beratung und Entwurf gäbe es nur Vermutungen: kein Auftrag
+                a_entry["sentence"]["open"] = "ohne Antrag, Beratung und Text im Entwurf"
                 continue
+            bbl_label = entry["pdf"].get("bbl", "Bundesblatt")
+            options_text = "\n".join(options)
             user = "\n\n".join(
                 [
                     f"Geschäft: {number} {record['business']['title']}",
                     f"Vorlage {draft_no}: {title or 'ohne Titel'}",
                     f"Artikel: {label}",
-                    _block(f"Text im Entwurf ({entry['pdf'].get('bbl', 'Bundesblatt')})", art_text),
+                    _block(
+                        "Anträge (Wortlaut aus dem Amtlichen Bulletin, ohne Mitgliederlisten)",
+                        motions.text,
+                    ),
+                    _block(f"Text im Entwurf ({bbl_label})", art_text),
                     "Abstimmungen dazu (Gegenstand und Bedeutung von Ja und Nein, ohne Ergebnis):\n"
-                    + "\n".join(options),
+                    + options_text,
                     _block("Beratung im Rat (Auszug aus dem Amtlichen Bulletin)", packed.text),
                 ]
             )
@@ -1160,30 +1604,86 @@ def prepare_business(
                     "label": label,
                     "call": Call("write", system_prompt("artikel", prompts, settings, cfg), user),
                     "sources": {
+                        "antrag": motions.text,
                         "beratung": packed.text,
                         "entwurf": art_text,
                         "titel": f"{number} {record['business']['title']} {title} {label}",
-                        "abstimmung": "\n".join(options),
+                        "abstimmung": options_text,
                     },
                     "check": {
-                        "Entwurf": art_text[: int(seg_cfg["max_check_chars"])],
-                        "Abstimmung": "\n".join(options),
+                        "Anträge": motions.text,
+                        "Text im Entwurf": art_text,
+                        "Abstimmungen": options_text,
+                        "Beratung": packed.text,
                     },
+                    "motionKinds": motions.kinds,
+                    "draft": draft_no,
                 }
             )
     return Prepared(number, record, tasks, mask)
 
 
+def fetch_overview(
+    store: RawStore, cfg: dict, drafts: list[dict], record: dict, mask: Callable[[str], str]
+) -> str:
+    """Übersicht der Botschaft (botschaft_reference, overview_text), Namen ersetzt. Angaben
+    zur Quelle unter record["botschaft"]."""
+    ref = botschaft_reference(drafts, cfg)
+    if ref is None:
+        record["botschaft"] = {"found": False, "note": "keine Botschaft in den Rohdaten"}
+        return ""
+    year, bbl = ref
+    url = cfg["fedlex"]["pdf_url"].format(year=year, number=bbl)
+    path, meta = store.get_file(f"fedlex/bbl-{year}-{bbl}.pdf", url)
+    text = None
+    if path is not None:
+        text = pdf_text(
+            path, float(cfg["fedlex"]["timeout_seconds"]), int(cfg["botschaft"]["max_pages"])
+        )
+    overview = mask(overview_text(text, cfg)) if text else ""
+    record["botschaft"] = {
+        "url": url,
+        "bbl": f"BBl {year} {bbl}",
+        "downloaded_at": meta.get("downloaded_at"),
+        "status": meta.get("status"),
+        "sha256": meta.get("sha256"),
+        "found": text is not None,
+        "overviewChars": len(overview),
+    }
+    return overview
+
+
+def check_sources(batch: list[tuple[str, dict]]) -> list[tuple[str, str, str]]:
+    """Quellen eines Auftrags der KI-Prüfung: (ID, Bezeichnung, Text) in der Folge der Sätze,
+    gleiche Bezeichnung mit gleichem Text nur einmal (q1, q2, …)."""
+    out: list[tuple[str, str, str]] = []
+    seen: dict[tuple[str, str], str] = {}
+    for _, task in batch:
+        for name, text in task["check"].items():
+            if text and (name, text) not in seen:
+                seen[(name, text)] = f"q{len(out) + 1}"
+                out.append((seen[(name, text)], name, text))
+    return out
+
+
 def check_call(batch: list[tuple[str, dict]], prompts: dict, record: dict) -> Call:
+    """Auftrag der KI-Prüfung (seit 0.22.1): zuerst die Quellen, die die Schreiber dieser
+    Sätze erhielten (check_sources), dann jeder Satz mit seinen Zitaten und den IDs seiner
+    Quellen."""
+    sources = check_sources(batch)
+    ids = {(name, text): sid for sid, name, text in sources}
     parts = [f"Geschäft: {record['business']['number']} {record['business']['title']}"]
+    for sid, name, text in sources:
+        parts.append(f"Quelle {sid} ({name}):\n<<<\n{text}\n>>>")
     for sid, task in batch:
         s = task["target"]
-        lines = [f"Satz {sid} ({task['label']}): {s['text']}"]
+        own = [ids[(n, t)] for n, t in task["check"].items() if t]
+        lines = [
+            f"Satz {sid} ({task['label']}): {s['text']}",
+            f"  Quellen: {', '.join(own) or 'keine'}",
+        ]
         for q in s.get("quotes") or []:
             lines.append(f"  Zitat ({q.get('source') or 'ohne Fundstelle'}): «{q['text']}»")
-        for name, text in task["check"].items():
-            if text:
-                lines.append(f"  {name}:\n  <<<\n{text}\n  >>>")
         parts.append("\n".join(lines))
     return Call("check", prompts["check_vorlage"], "\n\n".join(parts))
 
@@ -1195,6 +1695,7 @@ class ProbeResult:
     stopped: bool = False
     error: str | None = None
     estimate: dict[str, dict] = field(default_factory=dict)
+    counts: dict[str, dict] = field(default_factory=dict)
 
 
 def _write(out: Path, prepared: Prepared, cfg: dict, mask: NameMask) -> list[Path]:
@@ -1206,36 +1707,56 @@ def _write(out: Path, prepared: Prepared, cfg: dict, mask: NameMask) -> list[Pat
     return [jpath, mpath]
 
 
+def task_groups(tasks: list[dict]) -> list[list[dict]]:
+    """Aufträge pro Vorlage, in ihrer Folge (Schreiben, danach Prüfen dieser Sätze)."""
+    groups: dict[int, list[dict]] = {}
+    for t in tasks:
+        groups.setdefault(int(t["draft"]), []).append(t)
+    return list(groups.values())
+
+
 def estimate(
     prepared: Prepared, writer: Model, checker: Model, cfg: dict, check_prompt: str = ""
 ) -> dict:
     """Kostenschätzung eines Geschäfts ohne Modell: erwartet (estimate) und höchstens
-    (worst_case_chf). Prüfung mit gleich vielen Zeichen wie die Belege (Schätzung)."""
+    (worst_case_chf). Prüfung (seit 0.22.1) wie im Lauf in Gruppen von check_batch pro
+    Vorlage, jede Quelle einmal pro Auftrag (check_sources); pro Satz dazu Satz und Zitate in
+    voller Länge (limits.<Art>.max_chars × (1 + quotes.max_per_sentence))."""
     out_cfg = cfg["estimate"]["output_tokens"]
-    exp = worst = 0.0
-    check_chars = 0
+    exp = worst = worst_check = 0.0
     for t in prepared.tasks:
         c = t["call"]
         exp += expected_chf(writer, len(c.system) + len(c.user), int(out_cfg["write"]), cfg)
         worst += worst_case_chf(writer, c.system, c.user)
-        check_chars += int(cfg["limits"][t["kind"]]["max_chars"]) * (
-            1 + int(cfg["quotes"]["max_per_sentence"])
-        ) + sum(len(x) for x in t["check"].values())
-    n = len(prepared.tasks)
-    batches = -(-n // int(cfg["check_batch"])) if n else 0
-    exp += expected_chf(
-        checker,
-        check_chars + batches * len(check_prompt),
-        int(out_cfg["check_per_sentence"]) * n,
-        cfg,
-    )
+    size = int(cfg["check_batch"])
+    per_quote = 1 + int(cfg["quotes"]["max_per_sentence"])
+    for group in task_groups(prepared.tasks):
+        for k in range(0, len(group), size):
+            batch = [(f"s{i + 1}", t) for i, t in enumerate(group[k : k + size])]
+            chars = sum(len(text) + len(name) + 20 for _, name, text in check_sources(batch))
+            chars += sum(
+                int(cfg["limits"][t["kind"]]["max_chars"]) * per_quote + 80 for _, t in batch
+            )
+            exp += expected_chf(
+                checker,
+                chars + len(check_prompt),
+                int(out_cfg["check_per_sentence"]) * len(batch),
+                cfg,
+            )
+            worst_check += 2 * checker.cost_chf(chars + len(check_prompt), checker.max_tokens)
     return {
-        "sentences": n,
+        "sentences": len(prepared.tasks),
         "articles": sum(len(d["articles"]) for d in prepared.record["drafts"]),
         "drafts": len(prepared.record["drafts"]),
+        "noSource": sum(
+            1
+            for d in prepared.record["drafts"]
+            if (d.get("sentence") or {}).get("open") == NO_SOURCE
+        ),
         "inputChars": sum(len(t["call"].system) + len(t["call"].user) for t in prepared.tasks),
         "expectedChf": round(exp, 4),
         "worstCaseWriteChf": round(worst, 4),
+        "worstCaseChf": round(worst + worst_check, 4),
     }
 
 
@@ -1254,13 +1775,8 @@ def _run_tasks(
     record = prepared.record
     mask = prepared.mask or mask
     before = runner.budget.spent
-    groups: list[list[dict]] = []
-    for t in prepared.tasks:
-        if t["kind"] == "vorlage" or not groups:
-            groups.append([])
-        groups[-1].append(t)
     try:
-        for group in groups:
+        for group in task_groups(prepared.tasks):
             written = []
             for t in group:
                 s = t["target"]
@@ -1279,7 +1795,7 @@ def _run_tasks(
                 text = " ".join(data["sentence"].split())
                 quotes = [" ".join(q.split()) for q in data["quotes"]]
                 findings, placed = rule_findings(
-                    t["kind"], text, quotes, t["sources"], settings, cfg, mask
+                    t["kind"], text, quotes, t["sources"], settings, cfg, mask, t["motionKinds"]
                 )
                 s.update(
                     {
@@ -1414,6 +1930,7 @@ def run_probe(
                 p.record["stopped"] = "Kostendeckel erreicht"
                 for t in p.tasks:
                     t["target"]["open"] = "offen (Kostendeckel)"
+            result.counts[p.number] = sentence_counts(p.record)
             result.files += _write(out, p, cfg, final_mask)
     finally:
         for c in runner.clients.values():
@@ -1431,15 +1948,28 @@ def summary_markdown(result: ProbeResult, cfg: dict, session: int) -> str:
         "",
         "Nur zum Lesen, nicht veröffentlicht (docs/texte.md, «Probelauf Kurzbeschrieb Vorlagen»).",
         "",
-        "| Geschäft | Vorlagen | Artikel | Schätzung CHF | höchstens Schreiben CHF |",
-        "| --- | --- | --- | --- | --- |",
+        "| Geschäft | Vorlagen | Artikel | Aufträge | ok | warn | fail | ohne Satz | "
+        "ohne Quelle | Schätzung CHF | höchstens CHF |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
+    total = {"ok": 0, "warn": 0, "fail": 0, "open": 0}
     for number, e in result.estimate.items():
+        c = result.counts.get(number)
+        cells = [str(c[k]) for k in ("ok", "warn", "fail", "open")] if c else ["–", "–", "–", "–"]
+        for k in total:
+            total[k] += c[k] if c else 0
         lines.append(
-            f"| {number} | {e['drafts']} | {e['articles']} | {e['expectedChf']:.4f} | "
-            f"{e['worstCaseWriteChf']:.4f} |"
+            f"| {number} | {e['drafts']} | {e['articles']} | {e['sentences']} | "
+            f"{' | '.join(cells)} | {e['noSource']} | {e['expectedChf']:.4f} | "
+            f"{e['worstCaseChf']:.4f} |"
         )
-    lines += ["", f"Kosten (geschätzt): CHF {result.spent:.4f}, Deckel CHF {cfg['max_chf']}"]
+    lines += [""]
+    if result.counts:
+        lines.append(
+            f"Sätze: {total['ok']} ok, {total['warn']} warn, {total['fail']} fail, "
+            f"{total['open']} ohne Satz"
+        )
+    lines.append(f"Kosten (geschätzt): CHF {result.spent:.4f}, Deckel CHF {cfg['max_chf']}")
     if result.stopped:
         lines.append("Kostendeckel erreicht: offene Sätze ohne Text.")
     if result.error:

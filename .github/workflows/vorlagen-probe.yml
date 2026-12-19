@@ -6,7 +6,7 @@ name: Probelauf Vorlagen
 #
 # - Nur von Hand (workflow_dispatch) und nur auf main.
 # - Job «erzeugen» (nur Leserecht): Rohdaten von ws.parl.ch wie texte.yml aus den Releases der
-#   Legislatur, dann Bulletin (OData, ohne Schlüssel) und Entwürfe (Fedlex) ohne Secrets
+#   Legislatur, dann Bulletin (OData, ohne Schlüssel), Entwürfe und Botschaft (Fedlex) ohne Secrets
 #   (`--fetch-only`), danach der Modellschritt ohne Netz ausser zum Modell (`--offline`). Nur
 #   dieser Schritt sieht INFOMANIAK_API_KEY und INFOMANIAK_PRODUCT_ID. Kostendeckel
 #   vorlagen_probe.max_chf in config/texts.yaml.
@@ -80,7 +80,7 @@ jobs:
           MONITOR_REPO: ${{ github.repository }}
           LEGISLATURE: ${{ steps.inputs.outputs.legislature }}
         run: uv run python -m pipeline.texts download --legislature "$LEGISLATURE"
-      - name: Bulletin und Entwürfe laden (ohne Secrets)
+      - name: Bulletin, Entwürfe und Botschaft laden (ohne Secrets)
         env:
           SESSION: ${{ steps.inputs.outputs.session }}
           BUSINESSES: ${{ steps.inputs.outputs.businesses }}

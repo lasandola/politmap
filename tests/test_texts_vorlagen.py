@@ -1,6 +1,7 @@
 """Probelauf Kurzbeschrieb Vorlagen (`python -m pipeline.texts vorlagen-probe`, config/texts.yaml
-0.21.0, docs/texte.md «Probelauf Kurzbeschrieb Vorlagen»). Ohne Netz: Bulletin und Fedlex über
-httpx.MockTransport, Modelle gemockt. Erfundene Namen und Geschäfte."""
+0.21.0, Anträge, Botschaft und Prüfung mit Quelle seit 0.22.1, docs/texte.md «Probelauf
+Kurzbeschrieb Vorlagen»). Ohne Netz: Bulletin und Fedlex über httpx.MockTransport, Modelle
+gemockt. Erfundene Namen und Geschäfte."""
 
 import json
 import re
@@ -76,6 +77,20 @@ BUSINESS = {
     "businessSummary": {"proceedings": "<p>SDA: Nationalrätin Muster sagte etwas.</p>"},
     "drafts": [
         {
+            "number": 0,
+            "title": "Testgesetz. Änderung",
+            "texts": {
+                "references": [
+                    {
+                        "type": {"key": "1331001"},
+                        "year": "2026",
+                        "number": "1233",
+                        "title": "Botschaft vom 1. Mai 2026 zur Änderung des Testgesetzes",
+                    },
+                ]
+            },
+        },
+        {
             "number": 1,
             "title": "Bundesgesetz über Prüfungen (Prüfgesetz, PRÜFG)",
             "texts": {
@@ -83,7 +98,7 @@ BUSINESS = {
                     {"type": {"key": "1331001"}, "year": "2026", "number": "1234"},
                 ]
             },
-        }
+        },
     ],
 }
 
@@ -137,13 +152,51 @@ def row(
     }
 
 
+# Fahne wie im Bulletin: Artikel-Kopf fett, Bezeichnung kursiv, Mitgliederliste in Klammern,
+# Wortlaut, Trenner [VS], dann dasselbe auf Französisch (wird übersprungen)
+FAHNE = (
+    "<pd_text><p><b>Präsidentin</b>[GZ]</p>"
+    "<p><b>Art. 2a </b>[GZ]</p>"
+    "<p><i>Antrag der Mehrheit </i>[GZ]</p>"
+    "<p>Die Prüfung dauert höchstens 12 Monate.</p>"
+    "<p>[VS]</p>"
+    "<p><i>Antrag der Minderheit I </i>[GZ]</p>"
+    "<p>(Musterli, Muster Erika, Beispiel)[GZ]</p>"
+    "<p><i>Abs. 1 </i>[GZ]</p>"
+    "<p>Die Prüfung ist unbefristet.</p>"
+    "<p>a.[NB]Sie endet mit dem Bericht.</p>"
+    "<p>[VS]</p>"
+    "<p><b>Art. 2a </b>[GZ]</p>"
+    "<p><i>Proposition de la minorité I </i>[GZ]</p>"
+    "<p>(Musterli, Muster Erika, Beispiel)[GZ]</p>"
+    "<p>L'examen n'est pas limité.</p>"
+    "<p>[VS]</p></pd_text>"
+)
+# Abstimmungszeile mit Einzelantrag: Wortlaut ja, Begründung als Beratung, Ergebnis nie
+EINZEL = (
+    "<pd_text><p><i>Antrag Muster</i>[GZ]</p>"
+    "<p>Die Prüfung kann einmal um 6 Monate verlängert werden.</p>"
+    "<p><i>Schriftliche Begründung </i>[GZ]</p>"
+    "<p>Eine Verlängerung hilft kleinen Betrieben.</p>"
+    "<p>[VS]</p>"
+    "<p><i>Proposition Muster</i>[GZ]</p>"
+    "<p>L'examen peut être prolongé.</p>"
+    "<p>[VS]</p>"
+    "<p><i>Abstimmung - Vote </i>[GZ]</p>"
+    "<p>[NAM][GZ]</p>"
+    "<p>Für den Antrag der Mehrheit ... 117 Stimmen[GZ]</p>"
+    "<p>Für den Antrag Muster ... 64 Stimmen[GZ]</p>"
+    "<p>(3 Enthaltungen)</p></pd_text>"
+)
+
 ROWS = [
     row(1, 1, "<pd_text><p>Frau Kollegin Muster will nicht eintreten.[NB]</p></pd_text>"),
     row(2, 2, "<p>Abstimmung 101 Stimmen</p>", 5001),
     row(3, 1, "<p>Zu Art. 2a: Die Mehrheit will die Prüfung auf 12 Monate befristen.</p>"),
     row(4, 1, "<p>Die Minderheit I will keine Befristung der Prüfung vorsehen.</p>"),
+    row(12, 1, FAHNE, sort=4),  # nach Zeile 4 (gleiche SortOrder, höhere ID)
     row(5, 2, "", 5002),
-    row(6, 2, "", 5003),  # direkt danach: dasselbe Segment
+    row(6, 2, EINZEL, 5003),  # direkt danach: dasselbe Segment
     row(7, 1, "<p>Zu Anhang 1: Die Minderheit II will die Gebühr streichen.</p>"),
     row(8, 2, "", 5004),
     row(11, 2, "", 5004, council=""),  # ohne Rat: keine Zuordnung (Nummern pro Rat)
@@ -173,6 +226,8 @@ def transport(log: list[str]) -> httpx.MockTransport:
             return httpx.Response(200, json={"d": {"results": subjects}})
         if "Transcript" in url:
             return httpx.Response(200, json={"d": {"results": ROWS if skip == 0 else []}})
+        if "fedlex" in url and "1233" in url:
+            return httpx.Response(200, content=b"%PDF-1.7 Botschaft")  # Text: pdf_text gemockt
         if "fedlex" in url:
             return httpx.Response(404, text="nicht gefunden")
         return httpx.Response(500)
@@ -225,8 +280,33 @@ class FakeClient:
         pass
 
 
+BOTSCHAFT_TEXT = """2026-0001                                              BBl 2026 1233
+                                                       BBl 2026 1233
+Übersicht
+
+Mit dieser Vorlage sollen Prüfungen befristet wer-
+den und eine Gebühr erhalten. Arbeits-
+und Ruhezeiten bleiben.
+
+Ausgangslage
+Heute gibt es keine Frist.
+
+2 / 40
+                                                       BBl 2026 1233
+Inhalt der Vorlage
+Der Bundesrat schlägt eine Frist von 12 Monaten vor.
+
+Inhaltsverzeichnis
+
+Übersicht                                                       2
+1 Ausgangslage                                                  4
+"""
+
+
 @pytest.fixture
-def raw(tmp_path):
+def raw(tmp_path, monkeypatch):
+    # pdftotext gemockt: Botschaft mit Übersicht, Entwürfe kommen nicht an (404)
+    monkeypatch.setattr(V, "pdf_text", lambda path, timeout, last_page=None: BOTSCHAFT_TEXT)
     return snapshot(tmp_path)
 
 
@@ -245,7 +325,14 @@ def test_segments_vote_number_and_shared_segment(raw):
     assert assigned[("nr", 5001)] != assigned[("nr", 5002)] != assigned[("nr", 5004)]
     assert unmatched == 2  # VoteId 7777 und Zeile ohne Rat
     seg = segments[assigned[("nr", 5002)]]
-    assert len(seg.speeches) == 2 and "12 Monate" in seg.speeches[0]
+    assert len(seg.speeches) == 3 and "12 Monate" in seg.speeches[0]
+    # Anträge aus der Fahne (Type 1) und aus der Abstimmungszeile (Type 2)
+    assert [(m.kind, m.label, m.roman) for m in seg.motions] == [
+        ("majority", "Antrag der Mehrheit", None),
+        ("minority", "Antrag der Minderheit I", "I"),
+        ("individual", "Einzelantrag", None),
+    ]
+    assert not any("Stimmen" in m.text or "Proposition" in m.text for m in seg.motions)
     first = segments[assigned[("nr", 5001)]].speeches[0]
     assert "Muster" not in first and "[Name]" in first and "[NB]" not in first
     assert not any("Andere Session" in s for x in segments for s in x.speeches)
@@ -289,7 +376,7 @@ def test_pack_caps_and_prefers_mentions():
 
 
 def test_rule_findings_numbers_quotes_results():
-    sources = {"beratung": "Die Mehrheit will 12 Monate.", "entwurf": ""}
+    sources = {"antrag": "", "beratung": "Die Mehrheit will 12 Monate.", "entwurf": ""}
     f, placed = V.rule_findings(
         "artikel",
         "Die Mehrheit wollte 12 Monate.",
@@ -298,8 +385,22 @@ def test_rule_findings_numbers_quotes_results():
         SETTINGS,
         CFG,
         masker(),
+        {"majority"},
     )
     assert f == [] and placed[0]["source"] == "beratung"
+    # Haltung ohne Antrag dieser Art im Auftrag: Hinweis
+    f, _ = V.rule_findings(
+        "artikel",
+        "Die Mehrheit wollte 12 Monate, eine Minderheit nicht.",
+        ["Die Mehrheit will 12 Monate."],
+        sources,
+        SETTINGS,
+        CFG,
+        masker(),
+        {"majority"},
+    )
+    stance = [x for x in f if x["check"] == "stance_without_motion"]
+    assert len(stance) == 1 and stance[0]["level"] == "warn" and "Minderheit" in stance[0]["detail"]
     f, _ = V.rule_findings(
         "artikel",
         "Muster wollte 30 Monate, der Antrag wurde angenommen.",
@@ -362,13 +463,44 @@ def test_run_offline_mocked_writes_only_out(raw, tmp_path):
     # Nie an das Modell: Sprecherfelder, SDA-Meldungen, Ergebnis der Abstimmung
     prompts = " ".join(u for _, _, u in client.calls)
     assert "Beispielsprecherin" not in prompts and "SDA" not in prompts and "101" not in prompts
+    assert "Muster" not in prompts and "Stimmen" not in prompts and "Proposition" not in prompts
     (draft,) = data["drafts"]
     assert draft["pdf"]["found"] is False and draft["pdf"]["status"] == 404
     assert draft["sentence"]["status"] == "ok"
+    assert data["botschaft"]["bbl"] == "BBl 2026 1233" and data["botschaft"]["found"] is True
+    # Auftrag pro Vorlage: Übersicht der Botschaft und Titel aller Vorlagen
+    vorlage_call = next(u for _, name, u in client.calls if name == "probe_vorlage")
+    assert "Übersicht der Botschaft (BBl 2026 1233)" in vorlage_call
+    assert "befristet werden und eine Gebühr" in vorlage_call
+    assert "- Vorlage 1: Bundesgesetz über Prüfungen" in vorlage_call
     art = {a["label"]: a for a in draft["articles"]}
     s = art["Art. 2a"]["sentence"]
     assert s["quotes"][0]["source"] == "beratung"
     assert s["ai"]["verdict"] in ("ok", "new_fact")
+    # Anträge zuerst im Auftrag, mit Bezeichnung, ohne Mitgliederliste und Namen
+    assert art["Art. 2a"]["motions"]["labels"] == [
+        "Antrag der Mehrheit",
+        "Antrag der Minderheit I",
+        "Einzelantrag",
+    ]
+    art_call = next(u for _, name, u in client.calls if "Artikel: Art. 2a" in u)
+    assert art_call.index("[Antrag der Minderheit I] (zu Art. 2a)") < art_call.index(
+        "Beratung im Rat"
+    )
+    assert "Die Prüfung ist unbefristet." in art_call and "(Musterli" not in art_call
+    # Einzelantrag aus der Abstimmungszeile: Wortlaut ja; Begründung und Ergebnis nicht
+    assert "einmal um 6 Monate verlängert" in art_call
+    assert "Eine Verlängerung hilft" not in art_call
+    assert not any(f["check"] == "stance_without_motion" for f in s["findings"])
+    # Die KI-Prüfung sieht dieselbe Quelle wie der Schreiber, nicht nur die Zitate
+    check_user = next(u for _, name, u in client.calls if name == "probe_check")
+    assert "(Anträge):" in check_user and "Die Prüfung ist unbefristet." in check_user
+    assert "Frau Kollegin [Name] will nicht eintreten." in check_user  # Beratung der Vorlage
+    assert "befristet werden und eine Gebühr" in check_user  # Übersicht der Botschaft
+    assert re.search(r"^  Quellen: q\d", check_user, flags=re.M)
+    assert "Antrag im Auftrag: Antrag der Mehrheit" not in md
+    assert "- Anträge im Auftrag: Antrag der Mehrheit, Antrag der Minderheit I, Einzelantrag" in md
+    assert re.search(r"- Zeichen im Auftrag: Antrag \d+, Beratung \d+", md)
     assert art["Art. 2a"]["votes"][0]["result"] == {"+": 101, "-": 80, "0": 5}
     bad = art["Anhang 1 - PRÜFG Art. 3"]["sentence"]
     assert bad["status"] == "fail"
@@ -376,10 +508,13 @@ def test_run_offline_mocked_writes_only_out(raw, tmp_path):
         f["check"] for f in bad["findings"]
     }
     # Ohne Beratung und ohne Entwurfstext kein Auftrag (keine Kosten)
-    assert art["Art. 9"]["sentence"] == {"open": "ohne Beratung und ohne Text im Entwurf"}
+    assert art["Art. 9"]["sentence"] == {"open": "ohne Antrag, Beratung und Text im Entwurf"}
     assert sum(1 for _, name, _ in client.calls if name == "probe_artikel") == 2
     assert "Ergebnis Ja 101, Nein 80, Enthaltung 5" in md
     assert data["cost"]["chf"] > 0 and data["configVersion"] == SETTINGS.version
+    summary = (out / "zusammenfassung.md").read_text(encoding="utf-8")
+    assert re.search(r"\| 26\.999 \| 1 \| 3 \| 3 \| \d \| \d \| \d \| 1 \| 0 \|", summary)
+    assert "Sätze: " in summary
     assert sorted(p.name for p in out.iterdir()) == [
         f"{NUMBER}.json",
         f"{NUMBER}.md",
@@ -406,7 +541,8 @@ def test_offline_without_raw_fails(raw, tmp_path):
 
 
 def test_config_and_prompts():
-    assert SETTINGS.version == "0.22.0" and SETTINGS.prompt_version == "15"
+    assert SETTINGS.version == "0.22.1" and SETTINGS.prompt_version == "15"
+    assert CFG["prompt_version"] == "2"
     writer, checker = V.probe_models(SETTINGS, CFG)
     assert writer.key == "gemma-4-31b" and checker.key == "kimi-k2.6"
     assert float(CFG["max_chf"]) == 0.5
@@ -435,3 +571,165 @@ def test_workflow_dispatch_only_secrets_in_model_step():
     assert "content/businesses" not in json.dumps(wf["jobs"]["branch"])
     assert "texte/vorlagen-probe-$STAMP" in text and "gh pr" not in text
     assert "${{ inputs." not in json.dumps([s.get("run", "") for s in steps])
+
+
+def test_parse_motions_heads_members_and_rest():
+    motions, rest = V.parse_motions(FAHNE, CFG, masker())
+    assert [(m.label, m.head) for m in motions] == [
+        ("Antrag der Mehrheit", "Art. 2a"),
+        ("Antrag der Minderheit I", "Art. 2a"),
+    ]
+    # Mitgliederliste weg, Unterüberschriften und Buchstaben bleiben, Steuerzeichen weg
+    assert motions[1].text == "Abs. 1\nDie Prüfung ist unbefristet.\na. Sie endet mit dem Bericht."
+    assert "Musterli" not in rest and "minorité" not in rest and "Präsidentin" in rest
+    motions, rest = V.parse_motions(EINZEL, CFG, masker())
+    assert [(m.kind, m.label) for m in motions] == [("individual", "Einzelantrag")]
+    assert "Stimmen" not in rest and "Eine Verlängerung hilft" in rest
+    # Ohne Antrag: kein Ergebnis, der Text gilt wie bisher als Votum
+    assert V.parse_motions("<p>Ich bitte Sie, einzutreten.</p>", CFG, masker()) is None
+    kinds = [
+        V.motion_kind(h, CFG)[0]
+        for h in (
+            "Antrag des Bundesrates",
+            "Antrag der Kommission",
+            "Antrag WAK-S/APK-S",
+            "Antrag Mehrheit APK-N/WBK-N",
+            "Antrag der Minderheit APK-N",
+            "Antrag der Einigungskonferenz",
+        )
+    ]
+    assert kinds == [
+        "federal_council",
+        "commission",
+        "commission",
+        "majority",
+        "minority",
+        "conference",
+    ]
+
+
+def _motion(label: str, kind: str, roman: str | None, head: str, text: str) -> "V.Motion":
+    return V.Motion(kind, label, roman, head, text)
+
+
+def test_select_motions_article_options_and_fallback():
+    seg0 = V.Segment(0, 900)
+    seg0.motions = [
+        _motion("Antrag der Minderheit III", "minority", "III", "Art. 9", "Art. 4 Abs. 3 neu"),
+        _motion("Antrag der Minderheit IV", "minority", "IV", "Art. 9", "Art. 4 Abs. 3 anders"),
+    ]
+    seg1 = V.Segment(1, 900)
+    seg1.motions = [
+        _motion("Antrag der Mehrheit", "majority", None, "Art. 2", "Wortlaut zu Art. 2"),
+        _motion("Antrag der Minderheit I", "minority", "I", "Art. 2", "Minderheit zu Art. 2"),
+        _motion("Antrag der Minderheit II", "minority", "II", "Art. 2", "nicht abgestimmt"),
+        _motion("Antrag der Mehrheit", "majority", None, "Art. 2b", "zu Art. 2b"),
+        _motion("Antrag der Mehrheit", "majority", None, "Art. 2", "Wortlaut zu Art. 2"),
+    ]
+    seg2 = V.Segment(2, 900)
+    v = {"_council": "nr", "number": 1, "meaningYes": "Antrag der Mehrheit"}
+    pos = V.Position(1, "Art. 2", "", "2", [{**v, "meaningNo": "Antrag der Minderheit I"}], [1])
+    got = V.select_motions(pos, [seg0, seg1, seg2], CFG)
+    # Artikel 2 (nicht 2b), nur Mehrheit und Minderheit I, Doppeltes einmal
+    assert [(m.label, m.text) for m in got] == [
+        ("Antrag der Mehrheit", "Wortlaut zu Art. 2"),
+        ("Antrag der Minderheit I", "Minderheit zu Art. 2"),
+    ]
+    # Kein Antrag im eigenen Segment: Minderheit mit Nummer und Artikel aus demselben IdSubject
+    pos4 = V.Position(1, "Art. 4", "", "4", [{**v, "meaningNo": "Antrag der Minderheit III"}], [2])
+    assert [m.label for m in V.select_motions(pos4, [seg0, seg1, seg2], CFG)] == [
+        "Antrag der Minderheit III"
+    ]
+    pos5 = V.Position(1, "Art. 5", "", "5", [{**v, "meaningNo": "Antrag der Minderheit III"}], [2])
+    assert V.select_motions(pos5, [seg0, seg1, seg2], CFG) == []
+
+
+def test_cut_keeps_motions_and_shortens_speeches_first(raw, tmp_path):
+    cfg = {
+        **CFG,
+        "segment": {**CFG["segment"], "max_segment_chars": 300},
+        "motions": {**CFG["motions"], "max_chars": 220},
+    }
+    motions = [
+        _motion("Antrag der Mehrheit", "majority", None, "Art. 2a", "A" * 60),
+        _motion("Antrag der Minderheit I", "minority", "I", "Art. 2a", "B " * 30),
+        _motion("Antrag der Minderheit II", "minority", "II", "Art. 2a", "C" * 60),
+    ]
+    packed = V.pack_motions(motions, cfg)
+    # passt der dritte nicht mehr, fällt er weg; die übrigen bleiben ganz
+    assert packed.labels == ["Antrag der Mehrheit", "Antrag der Minderheit I"]
+    assert "A" * 60 in packed.text and packed.chars <= 220
+    votes, sources = V.load_votes([raw], SESSION)
+    store = V.RawStore(tmp_path / "raw-cut", httpx.Client(transport=transport([])))
+    prepared = V.prepare_business(
+        NUMBER,
+        SESSION,
+        [raw],
+        votes,
+        sources,
+        store,
+        SETTINGS,
+        cfg,
+        V.load_prompts(),
+        (set(), set()),
+        {},
+    )
+    art = next(a for a in prepared.record["drafts"][0]["articles"] if a["label"] == "Art. 2a")
+    # Anträge stehen, die Voten bekommen nur den Rest
+    assert art["motions"]["chars"] > 0
+    assert art["motions"]["chars"] + art["segment"]["charsSent"] <= 300
+    assert art["segment"]["charsSent"] < art["segment"]["chars"]
+
+
+def test_overview_cut_from_botschaft():
+    text = V.overview_text(BOTSCHAFT_TEXT, CFG)
+    assert text.startswith("Mit dieser Vorlage sollen Prüfungen befristet werden und")
+    assert "Arbeits- und Ruhezeiten" in text  # Trennstrich vor «und» bleibt
+    assert "BBl" not in text and "2 / 40" not in text and "Inhaltsverzeichnis" not in text
+    assert "Ausgangslage\nHeute gibt es keine Frist." in text
+    # gekürzt: Vorspann, dann «Inhalt der Vorlage» vor «Ausgangslage»
+    cfg = {**CFG, "botschaft": {**CFG["botschaft"], "max_chars": 170}}
+    short = V.overview_text(BOTSCHAFT_TEXT, cfg)
+    assert len(short) <= 170 and "Inhalt der Vorlage" in short and "Heute gibt" not in short
+    assert V.overview_text("Kein solcher Abschnitt", CFG) == ""
+
+
+def test_botschaft_reference_and_no_source(raw, tmp_path):
+    assert V.botschaft_reference(BUSINESS["drafts"], CFG) == ("2026", "1233")
+    assert V.botschaft_reference(BUSINESS["drafts"][1:], CFG) is None  # Entwurf ist keine
+    # Ohne Botschaft und ohne Sachüberschriften: kein Auftrag für die Vorlage
+    business = {**BUSINESS, "drafts": BUSINESS["drafts"][1:]}
+    path = raw / "businesses" / "20269999_de.json"
+    env = json.loads(path.read_text(encoding="utf-8"))
+    path.write_text(json.dumps({**env, "payload": business}), encoding="utf-8")
+    votes, sources = V.load_votes([raw], SESSION)
+    store = V.RawStore(tmp_path / "raw-ohne", httpx.Client(transport=transport([])))
+    prepared = V.prepare_business(
+        NUMBER,
+        SESSION,
+        [raw],
+        votes,
+        sources,
+        store,
+        SETTINGS,
+        CFG,
+        V.load_prompts(),
+        (set(), set()),
+        {},
+    )
+    (draft,) = prepared.record["drafts"]
+    assert draft["sentence"] == {"open": V.NO_SOURCE}
+    assert prepared.record["botschaft"]["found"] is False
+    assert not any(t["kind"] == "vorlage" for t in prepared.tasks)
+    assert V.sentence_counts(prepared.record)["noSource"] == 1
+    md = V.markdown(
+        prepared.record
+        | {
+            "configVersion": "x",
+            "promptVersion": "2",
+            "promptHash": "h",
+            "models": {"writer": {"key": "w"}, "checker": {"key": "c"}},
+        },
+        CFG,
+    )
+    assert "_Kein Satz: keine Quelle._" in md
