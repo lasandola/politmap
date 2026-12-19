@@ -217,7 +217,7 @@ def test_split_detail():
 
 
 def test_prompts_ask_for_short_reasons_and_ignore_number_formats():
-    assert SETTINGS.version == "0.22.0" and SETTINGS.prompt_version == "15"
+    assert SETTINGS.version == "0.22.1" and SETTINGS.prompt_version == "15"
     for key in ("check", "check_translation"):
         prompt = SETTINGS.prompts[key]
         assert "höchstens zwei kurzen Sätzen" in prompt or "höchstens zwei kurze Sätze" in prompt
