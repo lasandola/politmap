@@ -172,7 +172,8 @@ def _odata_pages(
     store: RawStore, cfg: dict, entity: str, filter_: str, tag: str
 ) -> tuple[list[dict], list[dict]]:
     """Alle Seiten einer OData-Abfrage. Der Link __next funktioniert beim Webservice nicht,
-    darum $skip und $top explizit, bis eine Seite weniger als page_size Einträge hat."""
+    darum $skip und $top explizit, bis eine Seite leer ist (kappt der Server $top, geht
+    so nichts verloren)."""
     b = cfg["bulletin"]
     size, max_pages = int(b["page_size"]), int(b["max_pages"])
     rows: list[dict] = []
@@ -191,7 +192,7 @@ def _odata_pages(
         got = odata_results(env)
         rows += got
         sources.append({"url": env.get("url"), "downloaded_at": env.get("downloaded_at")})
-        if len(got) < size:
+        if not got:
             return rows, sources
     raise ProbeError(f"{entity} {tag}: mehr als {max_pages} Seiten")
 
@@ -461,11 +462,10 @@ def build_segments(
     Anzahl Abstimmungszeilen des Geschäfts ohne Abstimmung in den Rohdaten.
 
     Rat der Abstimmung aus MeetingCouncilAbbreviation (bulletin.councils); fehlt die Angabe
-    oder die Abstimmung dort, der andere Rat."""
+    oder die Abstimmung dort, bleibt die Zeile ohne Zuordnung."""
     b = cfg["bulletin"]
     speech, vote_type = int(b["speech_type"]), int(b["vote_type"])
     councils = {str(k): str(v) for k, v in b["councils"].items()}
-    all_councils = sorted(set(councils.values()))
     by_subject: dict[int, list[dict]] = {}
     for r in rows:
         if str(r.get("IdSession")) != str(session):
@@ -486,12 +486,11 @@ def build_segments(
                 if text:
                     current.speeches.append(text)
             elif kind == vote_type and str(r.get("VoteId") or "").isdigit():
-                first = councils.get(str(r.get("MeetingCouncilAbbreviation") or ""))
-                order = [first] if first else []
-                order += [c for c in all_councils if c != first]
-                key = next(
-                    ((c, int(r["VoteId"])) for c in order if (c, int(r["VoteId"])) in votes), None
-                )
+                # Nummern sind nur pro Rat eindeutig: ohne Rat keine Zuordnung (kein Ausweichen).
+                council = councils.get(str(r.get("MeetingCouncilAbbreviation") or ""))
+                key = (council, int(r["VoteId"])) if council else None
+                if key is not None and key not in votes:
+                    key = None
                 if key is None:
                     if str(r.get("VoteBusinessShortNumber") or "") == number:
                         unmatched += 1

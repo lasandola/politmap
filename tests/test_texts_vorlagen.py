@@ -145,7 +145,8 @@ ROWS = [
     row(5, 2, "", 5002),
     row(6, 2, "", 5003),  # direkt danach: dasselbe Segment
     row(7, 1, "<p>Zu Anhang 1: Die Minderheit II will die Gebühr streichen.</p>"),
-    row(8, 2, "", 5004, council=""),  # ohne Rat: der andere Rat wird auch versucht
+    row(8, 2, "", 5004),
+    row(11, 2, "", 5004, council=""),  # ohne Rat: keine Zuordnung (Nummern pro Rat)
     row(9, 1, "<p>Andere Session.</p>", session="5215"),
     row(10, 2, "", 7777),  # keine Abstimmung in den Rohdaten
 ]
@@ -166,10 +167,11 @@ def transport(log: list[str]) -> httpx.MockTransport:
     def handler(request: httpx.Request) -> httpx.Response:
         log.append(str(request.url))
         url = str(request.url)
+        skip = int(request.url.params.get("$skip", "0"))
         if "SubjectBusiness" in url:
-            return httpx.Response(200, json={"d": {"results": [{"IdSubject": "900"}]}})
+            subjects = [{"IdSubject": "900"}] if skip == 0 else []
+            return httpx.Response(200, json={"d": {"results": subjects}})
         if "Transcript" in url:
-            skip = int(request.url.params.get("$skip", "0"))
             return httpx.Response(200, json={"d": {"results": ROWS if skip == 0 else []}})
         if "fedlex" in url:
             return httpx.Response(404, text="nicht gefunden")
@@ -241,7 +243,7 @@ def test_segments_vote_number_and_shared_segment(raw):
     assert assigned[("nr", 5002)] == assigned[("nr", 5003)]  # direkt nacheinander
     assert ("nr", 9999) not in assigned
     assert assigned[("nr", 5001)] != assigned[("nr", 5002)] != assigned[("nr", 5004)]
-    assert unmatched == 1  # VoteId 7777
+    assert unmatched == 2  # VoteId 7777 und Zeile ohne Rat
     seg = segments[assigned[("nr", 5002)]]
     assert len(seg.speeches) == 2 and "12 Monate" in seg.speeches[0]
     first = segments[assigned[("nr", 5001)]].speeches[0]
