@@ -1,6 +1,9 @@
 import { type MouseEvent, type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { BusinessAcross, CouncilKey, DraftText, Lang } from '../data/types'
-import { formatDay, pick, useI18n } from '../i18n'
+import type { BusinessAcross, CouncilKey, DraftText, Group, GroupCode, Lang } from '../data/types'
+import { formatDay, formatDayShort, pick, useI18n } from '../i18n'
+import { stationVoteText } from '../lib/stationVote'
+import type { PatternEntry } from '../lib/votes'
+import { MajorityPattern } from './MajorityPattern'
 import { isBusinessKey } from '../lib/keyVote'
 import { patternOfVoteIndex } from '../lib/patterns'
 import {
@@ -10,7 +13,6 @@ import {
   SQ,
   SQ_GAP,
   type StationVote,
-  patternClass,
   reiseGeometry,
   reiseOf,
   routePath,
@@ -23,7 +25,9 @@ import { navigate, votePath } from '../lib/route'
 // «Reise durch beide Räte»: pro Vorlage
 // zwei Bahnen, Ständerat oben, Nationalrat unten; die Linie pendelt pro Runde (Rat, Tag) zwischen
 // ihnen. Knoten: amtliche Beschlüsse nach Klasse aus den Regeln; Kästchen: die Abstimmungen dazu,
-// nach Muster gefärbt, Gesamt- und Schlussabstimmungen umrandet; offenes Ende gestrichelt. Die
+// einfarbig, Gesamt- und Schlussabstimmungen umrandet; offenes Ende gestrichelt. Das Muster einer
+// Abstimmung zeigt die Vorschau: mit Maus beim Darüberfahren (Kästchen führt zur Abstimmung), auf
+// Touch nach Antippen eines Tages in einer Karte unter der Grafik (Tafel ReiseEinfach, 19.12.2026). Die
 // Grafik ist Schmuck für Sehende (aria-hidden): Beschlüsse stehen als Liste daneben, jede Abstimmung
 // in «Alle Abstimmungen» darunter. D3 braucht es nicht, React zeichnet.
 
@@ -102,8 +106,51 @@ function lanesOf(row: StationVote[][], rounds: { council: CouncilKey }[], per: n
   return { sr, nr, height: nr + 16 + (bottom ? 8 + bottom * (SQ + SQ_GAP) : 0) }
 }
 
-export function Reise({ item, classes, laneLabel }: { item: BusinessAcross; classes: Map<string, DecisionClass> | null; laneLabel: 'long' | 'short' | 'auto' }) {
+// Muster je Rat aus dem Kopf der jüngsten Station: Namen und Mehrheit (Fraktionen) in der Folge von patterns.items
+export interface ReisePatterns {
+  council: CouncilKey
+  names: string[]
+  majority: GroupCode[][]
+}
+
+interface Hover {
+  v: StationVote
+  c: CouncilKey
+  rect: DOMRect
+}
+
+interface Picked {
+  key: string
+  round: number
+}
+
+// Maus oder Touch: Vorschau beim Darüberfahren nur mit feinem Zeiger, sonst Antippen eines Tages.
+// Vorgerendert gilt die Maus (Kästchen sind Links wie bisher).
+function useFinePointer() {
+  const [fine, setFine] = useState(true)
+  useEffect(() => {
+    if (typeof matchMedia !== 'function') return
+    const q = matchMedia('(hover: hover) and (pointer: fine)')
+    const update = () => setFine(q.matches)
+    update()
+    q.addEventListener('change', update)
+    return () => q.removeEventListener('change', update)
+  }, [])
+  return fine
+}
+
+export function Reise({ item, classes, laneLabel, patterns = [] }: { item: BusinessAcross; classes: Map<string, DecisionClass> | null; laneLabel: 'long' | 'short' | 'auto'; patterns?: ReisePatterns[] }) {
   const { lang, m } = useI18n()
+  const fine = useFinePointer()
+  const [hover, setHover] = useState<Hover | null>(null)
+  const [picked, setPicked] = useState<Picked | null>(null)
+  // Vorschau schliesst beim Scrollen (sie steht fest im Fenster)
+  useEffect(() => {
+    if (!hover) return
+    const close = () => setHover(null)
+    addEventListener('scroll', close, { passive: true, capture: true })
+    return () => removeEventListener('scroll', close, { capture: true })
+  }, [hover])
   const reise = useMemo(() => reiseOf(item, classes), [item, classes])
   const [ref, width] = useBoxWidth<HTMLDivElement>()
   const wide = width >= WIDE
@@ -139,7 +186,32 @@ export function Reise({ item, classes, laneLabel }: { item: BusinessAcross; clas
       {rows.map(({ key, row, votes }) => (
         <div key={key} className="rd-reise-row">
           <RowLabel row={row} hasDrafts={reise.hasDrafts} title={pick(item.business.title, lang).trim()} />
-          <RowGraphic g={g} rounds={reise.rounds} row={row} votes={votes} long={long} item={item} lastU={lastU} />
+          <RowGraphic
+            g={g}
+            rounds={reise.rounds}
+            row={row}
+            votes={votes}
+            long={long}
+            item={item}
+            lastU={lastU}
+            fine={fine}
+            onHover={(v, c, el) => setHover({ v, c, rect: el.getBoundingClientRect() })}
+            onLeave={() => setHover(null)}
+            picked={picked?.key === key ? picked.round : null}
+            onPick={(round) => setPicked((p) => (p?.key === key && p.round === round ? null : { key, round }))}
+          />
+          {!fine && picked?.key === key && (
+            <DayCard
+              item={item}
+              rounds={reise.rounds}
+              label={row?.number ? m.rd.biz.draft(String(row.number)) : ''}
+              votes={votes}
+              round={picked.round}
+              patterns={patterns}
+              onPick={(round) => setPicked({ key, round })}
+              onClose={() => setPicked(null)}
+            />
+          )}
         </div>
       ))}
     </div>
@@ -154,7 +226,121 @@ export function Reise({ item, classes, laneLabel }: { item: BusinessAcross; clas
         ) : (
           inner
         ))}
+      {fine && hover && <ReiseTip hover={hover} item={item} patterns={patterns} />}
+      {!fine && width > 0 && !picked && <p className="rd-pick-hint">{m.rd.biz.pickHint}</p>}
     </div>
+  )
+}
+
+// Muster einer Abstimmung für die Vorschau: Spalten der Fraktionen (oben in der Mehrheit) und Name
+function patternView(v: StationVote, c: CouncilKey, item: BusinessAcross, patterns: ReisePatterns[], m: ReturnType<typeof useI18n>['m']): { entries: PatternEntry[] | null; text: string } {
+  if (v.filtered) return { entries: null, text: m.rd.biz.tipFiltered }
+  const i = patternOfVoteIndex(v)
+  const p = patterns.find((x) => x.council === c)
+  if (i == null || !p || !p.majority[i]) return { entries: null, text: m.rd.biz.tipRest }
+  const maj = new Set(p.majority[i])
+  const entries = (item.groups[c] ?? []).map((g) => ({ code: g.code, side: maj.has(g.code) ? ('in' as const) : ('out' as const) }))
+  return { entries, text: m.rd.votes.patternOption(i + 1, p.names[i]) }
+}
+
+const dayLabel = (iso: string, m: ReturnType<typeof useI18n>['m']) => {
+  const d = formatDayShort(iso, m)
+  return `${d.weekday} ${new Intl.DateTimeFormat(m.locale, { day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date(`${iso}T12:00:00`))}`
+}
+
+function PatternLine({ v, c, item, patterns, size }: { v: StationVote; c: CouncilKey; item: BusinessAcross; patterns: ReisePatterns[]; size: 'word' | 'tip' }) {
+  const { m } = useI18n()
+  const p = patternView(v, c, item, patterns, m)
+  return (
+    <span className="rd-pat-line">
+      {p.entries && <MajorityPattern entries={p.entries} groups={(item.groups[c] ?? []) as unknown as Group[]} size={size} decorative />}
+      <span>{p.text}</span>
+    </span>
+  )
+}
+
+// Vorschau mit Maus: Tag, Abstimmung, Ergebnis, Muster; steht fest im Fenster unter (oder über) dem Kästchen
+function ReiseTip({ hover, item, patterns }: { hover: Hover; item: BusinessAcross; patterns: ReisePatterns[] }) {
+  const { lang, m } = useI18n()
+  const { v, c, rect } = hover
+  const w = 340
+  const below = innerHeight - rect.bottom > 230
+  const left = Math.max(12, Math.min(rect.left + rect.width / 2 - w / 2, innerWidth - w - 12))
+  const style = below ? { position: 'fixed' as const, left, top: rect.bottom + 10, width: w } : { position: 'fixed' as const, left, bottom: innerHeight - rect.top + 10, width: w }
+  return (
+    <div className="tip rd-tip" role="tooltip" style={style}>
+      <p className="tip-meta">{`${m.council[COUNCIL[c]]} · ${dayLabel(v.start.slice(0, 10), m)}`}</p>
+      <p className="tip-title">{stationVoteText(v, lang, m).what}</p>
+      <p className="rd-tip-res">
+        <strong>{m.sessionPage.result(v.result.yes, v.result.no)}</strong> {m.vote[v.result.outcome]}
+      </p>
+      <PatternLine v={v} c={c} item={item} patterns={patterns} size="tip" />
+      <p className="rd-tip-hint">{m.rd.biz.tipOpen}</p>
+    </div>
+  )
+}
+
+// Touch: Karte zum angetippten Tag direkt unter der Grafik der Vorlage (bleibt beim Verschieben stehen), mit allen Abstimmungen des Tages zur Vorlage.
+// Pfeile wechseln zum vorherigen und nächsten Tag mit Abstimmungen; jede Zeile führt zur Abstimmung.
+function DayCard({ item, rounds, label, votes, round, patterns, onPick, onClose }: { item: BusinessAcross; rounds: { date: string; council: CouncilKey }[]; label: string; votes: StationVote[][]; round: number; patterns: ReisePatterns[]; onPick: (round: number) => void; onClose: () => void }) {
+  const { lang, m } = useI18n()
+  const r = rounds[round]
+  const list = votes[round] ?? []
+  const withVotes = votes.map((l, i) => (l.length ? i : -1)).filter((i) => i >= 0)
+  const at = withVotes.indexOf(round)
+  const prev = at > 0 ? withVotes[at - 1] : null
+  const next = at >= 0 && at < withVotes.length - 1 ? withVotes[at + 1] : null
+  const st = item.stations.find((s) => s.council === r.council && s.start <= r.date && r.date <= s.end)
+  return (
+    <section className="rd-day" aria-live="polite" aria-label={m.rd.biz.dayCard}>
+      <div className="rd-day-head">
+        <button type="button" className="rd-day-nav" aria-label={m.rd.biz.dayPrev} disabled={prev == null} onClick={() => prev != null && onPick(prev)}>
+          ‹
+        </button>
+        <div className="rd-day-t">
+          <strong>{dayLabel(r.date, m)}</strong>
+          <span className="rd-day-meta">{[m.council[COUNCIL[r.council]], label, m.businessPage.votes(list.length)].filter(Boolean).join(' · ')}</span>
+        </div>
+        <button type="button" className="rd-day-nav" aria-label={m.rd.biz.dayNext} disabled={next == null} onClick={() => next != null && onPick(next)}>
+          ›
+        </button>
+        <button type="button" className="rd-day-x" aria-label={m.vote.close} onClick={onClose}>
+          ×
+        </button>
+      </div>
+      {list.length === 0 ? (
+        <p className="rd-day-empty">{m.rd.biz.dayNone}</p>
+      ) : (
+        <ul className="rd-day-list">
+          {list.map((v) => {
+            const { what } = stationVoteText(v, lang, m)
+            const body = (
+              <>
+                <span className="rd-day-what">
+                  <strong>{what}</strong>
+                  <PatternLine v={v} c={r.council} item={item} patterns={patterns} size="word" />
+                </span>
+                <span className="rd-day-res">{m.sessionPage.result(v.result.yes, v.result.no)}</span>
+                <span className="rd-day-go" aria-hidden="true">
+                  ›
+                </span>
+              </>
+            )
+            return (
+              <li key={v.id}>
+                {st ? (
+                  <a className={`rd-day-row${isBusinessKey(v) ? ' is-key' : ''}`} href={votePath(lang, r.council, String(st.sessionId), v.id)}>
+                    {body}
+                  </a>
+                ) : (
+                  <span className={`rd-day-row${isBusinessKey(v) ? ' is-key' : ''}`}>{body}</span>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </section>
   )
 }
 
@@ -332,7 +518,7 @@ function RowLabel({ row, hasDrafts, title }: { row: ReiseRow | null; hasDrafts: 
   )
 }
 
-function RowGraphic({ g, rounds, row, votes, long, item, lastU }: { g: ReiseGeometry; rounds: { date: string; council: CouncilKey }[]; row: ReiseRow | null; votes: StationVote[][]; long: boolean; item: BusinessAcross; lastU: number }) {
+function RowGraphic({ g, rounds, row, votes, long, item, lastU, fine, onHover, onLeave, picked, onPick }: { g: ReiseGeometry; rounds: { date: string; council: CouncilKey }[]; row: ReiseRow | null; votes: StationVote[][]; long: boolean; item: BusinessAcross; lastU: number; fine: boolean; onHover: (v: StationVote, c: CouncilKey, el: Element) => void; onLeave: () => void; picked: number | null; onPick: (round: number) => void }) {
   const { lang, m } = useI18n()
   const lanes = lanesOf(votes, rounds, g.per)
   const y = (c: CouncilKey) => lanes[c]
@@ -356,6 +542,7 @@ function RowGraphic({ g, rounds, row, votes, long, item, lastU }: { g: ReiseGeom
   }
   return (
     <svg className="rd-reise-svg" width={g.width} height={lanes.height} aria-hidden="true">
+      {picked != null && <rect className="rd-col-sel" x={g.xs[picked] - g.step / 2 + 3} y={2} width={g.step - 6} height={lanes.height - 4} rx={10} />}
       {(['sr', 'nr'] as const).map((c) => (
         <g key={c}>
           <line className="rd-lane" x1={g.x0 - 18} x2={g.width - 6} y1={y(c)} y2={y(c)} />
@@ -388,13 +575,12 @@ function RowGraphic({ g, rounds, row, votes, long, item, lastU }: { g: ReiseGeom
           const sx = g.xs[i] - (inRow * (SQ + SQ_GAP) - SQ_GAP) / 2 + col * (SQ + SQ_GAP)
           const sy = c === 'sr' ? lanes.sr - 16 - (r + 1) * (SQ + SQ_GAP) + SQ_GAP : lanes.nr + 16 + r * (SQ + SQ_GAP)
           const key = isBusinessKey(v)
-          const what = [m.voteType[v.voteType], m.vote.result(v.result.yes, v.result.no)].join(', ')
-          const rect = <rect className={`rd-sq ${patternClass(patternOfVoteIndex(v))}${key ? ' is-key' : ''}`} data-bt={f(i)} x={sx} y={sy} width={SQ} height={SQ} rx={1.5} />
+          const rect = <rect className={`rd-sq${key ? ' is-key' : ''}`} data-bt={f(i)} x={sx} y={sy} width={SQ} height={SQ} rx={1.5} />
           if (!st) return <g key={v.id}>{rect}</g>
+          if (!fine) return <g key={v.id}>{rect}</g>
           const href = votePath(lang, c, String(st.sessionId), v.id)
           return (
-            <a key={v.id} href={href} tabIndex={-1} onClick={go(href)}>
-              <title>{what}</title>
+            <a key={v.id} href={href} tabIndex={-1} onClick={go(href)} onPointerEnter={(e) => onHover(v, c, e.currentTarget)} onPointerLeave={onLeave}>
               {rect}
             </a>
           )
@@ -405,12 +591,17 @@ function RowGraphic({ g, rounds, row, votes, long, item, lastU }: { g: ReiseGeom
           <Node x={g.xs[n.round]} y={y(n.council)} cls={n.cls} title={draftText(n.name, lang)} />
         </g>
       ))}
+      {/* Touch: ein Tag (Runde) ist eine Fläche, so breit wie sein Schritt, mindestens 44 px hoch */}
+      {!fine &&
+        votes.map((list, i) =>
+          list.length ? <rect key={`hit${i}`} className="rd-col-hit" x={g.xs[i] - g.step / 2} y={0} width={g.step} height={lanes.height} onClick={() => onPick(i)} /> : null,
+        )}
     </svg>
   )
 }
 
-// Legende: Knoten der vorkommenden Klassen, offen, Kästchen und Muster je Rat
-export function ReiseLegend({ item, classes, patterns }: { item: BusinessAcross; classes: Map<string, DecisionClass> | null; patterns: { council: CouncilKey; names: string[] }[] }) {
+// Legende: Knoten der vorkommenden Klassen, offen und umrandete Kästchen; Muster nur in der Vorschau
+export function ReiseLegend({ item, classes }: { item: BusinessAcross; classes: Map<string, DecisionClass> | null }) {
   const { m } = useI18n()
   const reise = useMemo(() => reiseOf(item, classes), [item, classes])
   const present = new Set(reise.rows.flatMap((r) => r.nodes.map((n) => n.cls)))
@@ -421,7 +612,7 @@ export function ReiseLegend({ item, classes, patterns }: { item: BusinessAcross;
   const keyText = keyTypes.size ? m.rd.biz.squareKey(keyTypes.has('final') || keyTypes.has('overall'), keyTypes.has('proposal')) : null
   const keyItem = keyText && (
     <li>
-      <span className="rd-swatch rd-pat-1 is-key" aria-hidden="true" />
+      <span className="rd-swatch rd-sq-swatch is-key" aria-hidden="true" />
       {keyText}
     </li>
   )
@@ -455,23 +646,6 @@ export function ReiseLegend({ item, classes, patterns }: { item: BusinessAcross;
           {keyItem}
         </ul>
       )}
-      {patterns.map((p) => (
-        <ul key={p.council} className="rd-legend-row" aria-label={m.rd.biz.patternsOf(m.council[COUNCIL[p.council]])}>
-          <li className="rd-legend-k" aria-hidden="true">
-            {m.rd.biz.patternsOf(m.council[COUNCIL[p.council]])}
-          </li>
-          {p.names.map((n, i) => (
-            <li key={i}>
-              <span className={`rd-swatch ${patternClass(i)}`} aria-hidden="true" />
-              {n}
-            </li>
-          ))}
-          <li>
-            <span className="rd-swatch rd-pat-rest" aria-hidden="true" />
-            {m.rd.biz.squareRest}
-          </li>
-        </ul>
-      ))}
     </div>
   )
 }

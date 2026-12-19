@@ -2,7 +2,7 @@ import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { useMemo, useState } from 'react'
 import type { Business, BusinessAcross, CouncilKey, GroupCode, LocalizedText } from '../data/types'
-import { LANGS, catalogs, formatDayShort, listJoin, pick, useI18n } from '../i18n'
+import { formatDayShort, listJoin, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { StatusIcon } from '../layout/StatusIcon'
 import { Link } from '../layout/Link'
@@ -20,8 +20,7 @@ import { sessionBusinessesPath, sessionPagePath, storiesPath, useSearchParam, vo
 import { finalSide } from '../lib/sessionView'
 import { sessionTitle } from '../lib/sessions'
 import { useReportHead } from '../lib/useReport'
-import { localSubject } from '../i18n/subjects'
-import { shownSubject } from '../lib/voteText'
+import { stationVoteText } from '../lib/stationVote'
 import { committeeNames, localizedUrl } from '../lib/votes'
 import { AiSummary } from '../viz/AiText'
 import { Nugget, ReiseFigure } from '../viz/Nugget'
@@ -74,7 +73,7 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
   const patterns = heads.flatMap(({ council, head }) => {
     const items = patternsOf(head)?.items ?? []
     const groups = item.groups[council] ?? []
-    return items.length ? [{ council, names: items.map((p) => listJoin(abbrs(groups, p.majority, lang), m)) }] : []
+    return items.length ? [{ council, names: items.map((p) => listJoin(abbrs(groups, p.majority, lang), m)), majority: items.map((p) => p.majority) }] : []
   })
   const totalVotes = item.stations.reduce((n, s) => n + s.votes.length, 0)
   // Datenstand im Kopf wie auf allen Seiten: je Rat die jüngste Station, Sitzungstage aus ihrem Kopf
@@ -182,9 +181,9 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
           </p>
           <div id="reise-detail" className={`rd-reise-detail${detailOpen ? ' is-open' : ''}`}>
             <div className="card rd-reise-card">
-              <Reise item={item} classes={classes} laneLabel="auto" />
+              <Reise item={item} classes={classes} laneLabel="auto" patterns={patterns} />
             </div>
-            <ReiseLegend item={item} classes={classes} patterns={patterns} />
+            <ReiseLegend item={item} classes={classes} />
           </div>
           <Nugget id="differenzen" figure={() => <ReiseFigure />} />
           <StationList item={item} />
@@ -253,12 +252,7 @@ function StationList({ item }: { item: BusinessAcross }) {
 
 function StationRow({ v, lane, scope, groups }: { v: StationVote; lane: CouncilKey; scope: string; groups: { code: GroupCode; abbr: LocalizedText }[] }) {
   const { lang, m } = useI18n()
-  // Ohne Regeln im Export der Schale: Gegenstand weglassen, wenn er nur den Typ nennt (in einer der Sprachen);
-  // Ordnungsanträge nur mit dem Typ (ihr Wortlaut nennt Ratsmitglieder)
-  const raw = pick(v.subject, lang)
-  const subject = LANGS.some((l) => !shownSubject(raw, v.voteType, undefined, catalogs[l].voteType[v.voteType])) ? '' : localSubject(raw.trim(), lang)
-  const draft = v.draft?.number ? m.rd.biz.draft(v.draft.number) : ''
-  const what = [subject || m.voteType[v.voteType], draft].filter(Boolean).join(' · ')
+  const { subject, what } = stationVoteText(v, lang, m)
   const key = isBusinessKey(v)
   return (
     <li>
