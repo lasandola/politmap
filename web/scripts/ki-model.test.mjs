@@ -96,6 +96,8 @@ import {
   translateOn,
   undoResetWhole,
   undoWhole,
+  waitsForTeaser,
+  whyBesidesTeaser,
   wholeInDraft,
 } from '../src/editor/kiModel.ts'
 
@@ -1164,4 +1166,32 @@ test('Satz hinzufügen offen: Speichern warnt, sobald Text oder Beleg da ist', (
   assert.equal(looseEdits(data, {}, [{ ...open, text: 'Ein Satz.' }]).length, 1)
   assert.equal(looseEdits(data, {}, [{ ...open, facts: ['f1'] }]).length, 1)
   assert.equal(openKey(open), `${b.id}:teaser:de:0`)
+})
+
+test('Wartet auf den Kurztext: nur Zustände, Kurztext-Grund fällt aus den Gründen', () => {
+  const b = biz('26.4903')
+  // Zusammenfassung: gesperrt, jede Sprache freigegeben, Kurztext gesperrt
+  assert.equal(waitsForTeaser(b, 'summary'), true)
+  assert.deepEqual(whyBesidesTeaser(b, 'summary'), [])
+  // Eine Sprache gesperrt: eigener Grund, wartet nicht; Gründe unverändert
+  assert.equal(waitsForTeaser(b, 'summaryEasy'), false)
+  assert.deepEqual(whyBesidesTeaser(b, 'summaryEasy'), b.kinds.summaryEasy.why)
+  // Der Kurztext selbst wartet nie
+  assert.equal(waitsForTeaser(b, 'teaser'), false)
+  const kind = (k, state, langs, why = b.kinds[k].why) => ({ ...b.kinds[k], state, langs, why })
+  const all = (s) => ({ de: s, fr: s, it: s })
+  // Kurztext freigegeben (auch von Hand): wartet nicht
+  for (const t of ['freigegeben', 'hand']) {
+    const x = { ...b, kinds: { ...b.kinds, teaser: kind('teaser', t, all(t)) } }
+    assert.equal(waitsForTeaser(x, 'summary'), false)
+  }
+  // Kurztext abgelehnt: wartet; von Hand freigegebene Sprachen zählen als freigegeben
+  const hand = { ...b, kinds: { ...b.kinds, teaser: kind('teaser', 'abgelehnt', all('abgelehnt')), summary: kind('summary', 'gesperrt', { de: 'hand', fr: 'freigegeben', it: 'hand' }) } }
+  assert.equal(waitsForTeaser(hand, 'summary'), true)
+  // Sprache ohne Text: sperrt die fehlende Übersetzung, wartet nicht
+  const gap = { ...b, kinds: { ...b.kinds, summary: kind('summary', 'gesperrt', { de: 'freigegeben', fr: 'fehlt', it: 'fehlt' }, ['Übersetzung fehlt']) } }
+  assert.equal(waitsForTeaser(gap, 'summary'), false)
+  assert.deepEqual(whyBesidesTeaser(gap, 'summary'), ['Übersetzung fehlt'])
+  // Freigegebene Textart wartet nicht
+  assert.equal(waitsForTeaser(biz('25.4902'), 'summary'), false)
 })
