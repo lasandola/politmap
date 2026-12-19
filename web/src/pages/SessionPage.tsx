@@ -557,8 +557,11 @@ function FinalCard({ f, session, councils, extra, fresh }: Part & { f: SessionBo
   const hId = `sx-final-${f.businessId}-${f.draft?.number ?? '0'}`
   return (
     <article className={`tg-final${extra ? ' tg-extra' : ''}`} aria-labelledby={hId}>
+      {/* Ergebnis und Themen je auf einer eigenen Zeile, auf allen Breiten gleich: Themen behalten die volle
+          Kartenbreite und werden nicht neben einem langen Ergebnis gestaucht. */}
       <div className="tg-final-top">
-        {fields.length > 0 ? (
+        <OutcomeChip f={f} />
+        {fields.length > 0 && (
           <ul className="tg-topics" aria-label={m.topics.fieldsLabel}>
             {fields.map((x) => (
               <li key={x.id} className="tag tag-topic">
@@ -567,10 +570,7 @@ function FinalCard({ f, session, councils, extra, fresh }: Part & { f: SessionBo
               </li>
             ))}
           </ul>
-        ) : (
-          <span />
         )}
-        <OutcomeChip f={f} />
       </div>
       <div className="tg-final-titles">
         <p className="tg-meta">
