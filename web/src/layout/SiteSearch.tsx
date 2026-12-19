@@ -13,8 +13,8 @@ import type { IndexedSession } from '../viz/Timeline'
 // geladen, danach bleibt er im Speicher. Treffer gruppiert: Geschäfte, Abstimmungen (Summe der
 // Abstimmungen der gefundenen Geschäfte in der laufenden Legislatur, je Rat zur gefilterten Liste),
 // Seiten (Sessionen, Legislaturen, Fraktionen, Themenfelder, Begleitseiten). WAI-ARIA Combobox mit
-// Listbox; am Handy ein Lupen-Knopf, der die Suche als Vollbild-Dialog öffnet. Nie Namen von
-// Ratsmitgliedern: Der Index enthält keine.
+// Listbox; am Handy ein Lupen-Knopf, der die Suche als Vollbild-Dialog öffnet. Keine Treffer für
+// Ratsmitglieder: Der Index enthält Geschäfte, Abstimmungen und Seiten.
 
 const COUNCILS: CouncilSlug[] = ['nr', 'sr']
 const FIRST = 4 // Geschäfte, bevor «Alle n zeigen»

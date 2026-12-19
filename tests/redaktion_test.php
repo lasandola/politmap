@@ -102,29 +102,30 @@ check($ok[1] === null && $ok[0]['files'] === [] && count($ok[0]['businesses']['2
 // Harte Regeln übersteuern (override, seit config/texts.yaml 0.19.0): nur beim Freigeben, pro
 // freigegebener Sprache eine Liste harter Regeln; bereinigt in der Folge von LANGS und HARD_CHECKS
 $approve = fn (array $extra, array $langs = ['de', 'fr']) => $biz(['actions' => [['kind' => 'summary', 'action' => 'approve', 'languages' => $langs] + $extra]]);
-$over = $approve(['override' => ['fr' => ['sentence_without_fact', 'person_name'], 'de' => ['person_name']]]);
+$over = $approve(['override' => ['fr' => ['fact_marker', 'sentence_without_fact'], 'de' => ['fact_marker']]]);
 check($over[1] === null && $over[0]['businesses']['20254111']['actions'][0] === ['kind' => 'summary', 'action' => 'approve',
-    'languages' => ['de', 'fr'], 'override' => ['de' => ['person_name'], 'fr' => ['person_name', 'sentence_without_fact']]], 'Übersteuern gültig, bereinigt');
-check(json_encode($over[0]['businesses']['20254111']['actions'][0]['override']) === '{"de":["person_name"],"fr":["person_name","sentence_without_fact"]}',
+    'languages' => ['de', 'fr'], 'override' => ['de' => ['fact_marker'], 'fr' => ['sentence_without_fact', 'fact_marker']]], 'Übersteuern gültig, bereinigt');
+check(json_encode($over[0]['businesses']['20254111']['actions'][0]['override']) === '{"de":["fact_marker"],"fr":["sentence_without_fact","fact_marker"]}',
     'Übersteuern bleibt ein Objekt');
 check($approve([])[0]['businesses']['20254111']['actions'][0] === ['kind' => 'summary', 'action' => 'approve', 'languages' => ['de', 'fr']],
     'Freigabe ohne Übersteuern ohne Feld override');
 check($approve(['override' => ['it' => HARD_CHECKS]], ['it'])[1] === null, 'jede harte Regel lässt sich nennen');
 $badOverride = [
     'leer' => ['override' => []],
-    'Liste statt Objekt' => ['override' => [['person_name']]],
-    'Text statt Objekt' => ['override' => 'person_name'],
-    'unbekannte Sprache' => ['override' => ['en' => ['person_name']]],
-    'Sprache ohne Freigabe' => ['override' => ['it' => ['person_name']]],
+    'Liste statt Objekt' => ['override' => [['fact_marker']]],
+    'Text statt Objekt' => ['override' => 'fact_marker'],
+    'unbekannte Sprache' => ['override' => ['en' => ['fact_marker']]],
+    'Sprache ohne Freigabe' => ['override' => ['it' => ['fact_marker']]],
     'Regeln leer' => ['override' => ['de' => []]],
-    'Regeln als Text' => ['override' => ['de' => 'person_name']],
-    'Regeln als Objekt' => ['override' => ['de' => ['a' => 'person_name']]],
+    'Regeln als Text' => ['override' => ['de' => 'fact_marker']],
+    'Regeln als Objekt' => ['override' => ['de' => ['a' => 'fact_marker']]],
     'weiche Regel' => ['override' => ['de' => ['number_not_in_quotes']]],
+    'Hinweis seit 0.22.0' => ['override' => ['de' => ['person_name']]],
     'Regel kein Text' => ['override' => ['de' => [1]]],
-    'Regel doppelt' => ['override' => ['de' => ['person_name', 'person_name']]],
+    'Regel doppelt' => ['override' => ['de' => ['fact_marker', 'fact_marker']]],
     'Zitat nicht im amtlichen Text' => ['override' => ['de' => ['quote_not_found']]],
     'Text fehlt' => ['override' => ['de' => ['missing_text']]],
-    'nie übersteuerbar neben übersteuerbarer' => ['override' => ['de' => ['person_name', 'quote_not_found']]],
+    'nie übersteuerbar neben übersteuerbarer' => ['override' => ['de' => ['fact_marker', 'quote_not_found']]],
 ];
 foreach ($badOverride as $name => $extra) {
     check(str_contains((string) $approve($extra)[1], 'Übersteuern'), "Übersteuern abgelehnt: $name");
@@ -135,9 +136,9 @@ foreach (NOT_OVERRIDABLE as $never) {
         && str_contains((string) $approve(['override' => ['fr' => [$never]]])[1], 'nie übersteuern'), "nie übersteuerbar: $never");
 }
 check(!str_contains((string) $approve(['override' => ['de' => ['<script>']]])[1], '<script>')
-    && !str_contains((string) $approve(['override' => ['xx' => ['person_name']]])[1], 'xx'), 'Meldung ohne unbekannten Wert');
+    && !str_contains((string) $approve(['override' => ['xx' => ['fact_marker']]])[1], 'xx'), 'Meldung ohne unbekannten Wert');
 foreach (['reject', 'reset'] as $action) {
-    check($biz(['actions' => [['kind' => 'teaser', 'action' => $action, 'override' => ['de' => ['person_name']]]]])[1] !== null,
+    check($biz(['actions' => [['kind' => 'teaser', 'action' => $action, 'override' => ['de' => ['fact_marker']]]]])[1] !== null,
         "Übersteuern abgelehnt bei $action");
 }
 check(validate_draft(['files' => ['about' => ['t' => 'x']], 'base' => ['about' => $h],

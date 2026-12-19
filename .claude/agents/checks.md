@@ -17,7 +17,7 @@ Zuständig: `checks/`, `config/checks.yaml`, Tests `tests/test_checks_*.py` (ohn
 Regeln:
 - Nur stdlib, `yaml`, `numpy`.
 - Neue Prüfung erst gültig nach Mutationsprobe (absichtlich falsche Zahl muss rot werden).
-- Meldungen mit «(erwartet X, im Export Y)». Keine Personennamen.
+- Meldungen mit «(erwartet X, im Export Y)».
 - Vor der Rückgabe: `uv run ruff check checks tests && uv run pytest -q tests/test_checks_*.py`.
 
 Rückgabe: höchstens 10 Zeilen Zusammenfassung (neue oder geänderte Kennungen, Ergebnis der

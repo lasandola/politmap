@@ -554,7 +554,7 @@ def test_check_prompts_treat_forms_as_equal():
     assert "derselben Bundesstelle gelten als gleich" in SETTINGS.prompts["check_translation"]
     for key in ("write", "correct", "translate"):
         assert "Bundesstelle" in SETTINGS.prompts[key], key
-    assert SETTINGS.prompt_version == "14" and not SETTINGS.regenerate_on_prompt_change
+    assert SETTINGS.prompt_version == "15" and not SETTINGS.regenerate_on_prompt_change
 
 
 def test_jobs_carry_the_office_traits():

@@ -83,12 +83,13 @@ uv run python -m checks verify --export web/public/data/sessions --raw data/raw/
 
 Textbefund ist ein Fehler, dessen Code unter `text_findings` steht und den die Prüfung einem
 Geschäft (ID) und einer Textart zuordnet (`Finding.target`, im Prüfbericht `target`). Zurzeit:
-`text_quote_not_found`, `text_quote_field`, `text_quote_no_source` (Beleg eines Satzes),
-`person_name` (nur in Satz oder Beleg einer Textart, Pfad `businesses.<id>.texts.<Textart>.<L>[i]`)
-und `text_withheld` (nur an einer erschienenen Textart, die nach Datei und Freigaberegel gesperrt
-sein müsste, etwa mit vollem Namen; nicht die Sperre ohne KI-Prüfung an `checks.aiCheck`).
-Jeder andere Fehler ist hart, auch einer dieser Codes ohne Ziel (z. B. `person_name` an
-`texts.checks`): Zahlen, Schema, Form der Texte (`text_empty`, `text_language_missing`),
+`text_quote_not_found`, `text_quote_field`, `text_quote_no_source` (Beleg eines Satzes) und
+`text_withheld` (nur an einer erschienenen Textart, die nach Datei und Freigaberegel gesperrt
+sein müsste; nicht die Sperre ohne KI-Prüfung an `checks.aiCheck`). `person_name` stand bis
+`config/checks.yaml` 1.1.0 in der Liste; seit 1.2.0 (`config/texts.yaml` 0.22.0, Entscheid vom
+19.12.2026) ist ein Name eines Ratsmitglieds kein Fehler mehr und hält nichts zurück (unten,
+Namen von Ratsmitgliedern). Jeder andere Fehler ist hart, auch einer dieser Codes ohne Ziel:
+Zahlen, Schema, Form der Texte (`text_empty`, `text_language_missing`),
 Wiedergabe der Datei (`text_file_mismatch`), Status und Vermerke. Die ID ist der Schlüssel
 unter `businesses` als ganze Zahl > 0; trägt der Eintrag eine andere `id`, gibt es kein Ziel.
 
@@ -143,9 +144,9 @@ uv run python -m checks texts --raw data/raw [--files content/businesses/2025441
 ```
 
 Prüft `content/businesses/<id>.yaml` ohne Export mit denselben Funktionen wie `verify`
-(`texts.check_fact`, `texts.full_name_places`, `texts.release_blocks`, `raw.full_names`), damit
-ein Text, der den Datenlauf rot machen würde, gar nicht erst nach `main` kommt
-(`text_files.py`):
+(`texts.check_fact`, `texts.release_blocks`, für die Hinweise zu Namen `texts.full_name_places`
+und `raw.full_names`), damit ein Text, der den Datenlauf rot machen würde, gar nicht erst nach
+`main` kommt (`text_files.py`):
 
 - Zitate (P1): Jeder Fakt, den ein Satz nennt, ist im Export ein Beleg. Der Datenlauf prüft ihn
   in jedem Sessionsbericht gegen dessen Snapshot, und jeder Sessionsbericht mit dem Geschäft führt
@@ -154,28 +155,33 @@ ein Text, der den Datenlauf rot machen würde, gar nicht erst nach `main` kommt
   `text_quote_no_source`). Führt keiner das Geschäft, nur ein Hinweis
   (`text_business_not_in_raw`, Zitate nicht geprüft): Mit diesen Rohdaten erscheint der Text in
   keinem Bericht.
-- Voller Name (P4, `person_name`): wie V(K) und `person_name` im Export, in Satz, Zitat oder
-  Aussage eines genannten Fakts, mit den Namen aller Einzelstimmen unter `--raw` (beide Räte,
-  alle Sessionen; `raw.member_names`, nur im Speicher). `person_name_fact`: voller Name in einem
-  Fakt ohne Satz oder in `rejectedFacts`. Der Export führt sie nicht, die Datei auf `main` ist
-  aber öffentlich (ohne Textart: ganzes Geschäft).
+- Voller Name (P4, nur **Warnung** seit `config/texts.yaml` 0.22.0, Entscheid vom 19.12.2026):
+  `person_name` in Satz, Zitat oder Aussage eines genannten Fakts, `person_name_fact` in einem
+  Fakt ohne Satz oder in `rejectedFacts` (ohne Textart: ganzes Geschäft), mit den Namen aller
+  Einzelstimmen unter `--raw` (beide Räte, alle Sessionen; `raw.member_names`, nur im
+  Speicher). Ein Name darf stehen, wo er zur Sache gehört (docs/texte.md, «Namen von
+  Ratsmitgliedern»); die Warnung ist ein Hinweis für die Redaktion, ändert den Exit-Code nicht
+  und steht nicht in `--json` (dort hielte `deploy textbefunde neu` das Geschäft zurück). Ohne
+  Einzelstimmen unter `--raw` entfällt sie, mit dem Hinweis `text_names_unchecked` im Log.
 - Form (P4, wie `check_texts`): `text_language_missing`, `text_empty`, nur für Textarten, die nach
   der Freigaberegel der Datei erscheinen (gesperrte stehen leer im Export).
 - `text_file_unreadable`, `check_aborted`: Datei nicht lesbar oder unerwartete Struktur.
 
 Gemeldet werden Code und Stelle, nie Satztext oder Name; ein nicht gefundenes Zitat nur, wenn es
-keinen vollen Namen enthält. Meldungen enden auf «(erwartet X, in der Datei Y)». Befunde zu
-Zitaten und Namen gelten auch für heute gesperrte Textarten (nie übersteuerbar). Exit 0 ohne
-Befund, 1 mit Befunden, 2 ohne Snapshot oder ohne Einzelstimmen unter `--raw`. `--raw` nimmt
+keinen vollen Namen enthält (ohne Einzelstimmen unter `--raw` nie). Meldungen enden auf
+«(erwartet X, in der Datei Y)». Befunde zu Zitaten gelten auch für heute gesperrte Textarten
+(nie übersteuerbar), die Warnungen zu Namen ebenso. Exit 0 ohne Fehler (Warnungen zählen nicht),
+1 mit Fehlern, 2 ohne Snapshot unter `--raw` (bis `config/checks.yaml` 1.1.0 auch ohne
+Einzelstimmen). `--raw` nimmt
 mehrere Ordner (Pipeline-Ablage `data/raw` nach `pipeline.texts download --legislature <n>` oder
 entpackte `rohdaten.tar.gz` der Releases `daten-<rat>-leg<n>-…` beider Räte). Laufzeit über die
 ganze Legislatur 52 beider Räte rund 55 s für alle Dateien, davon rund 20 s für die Namen.
 
-`--json`: Liste mit einem Eintrag pro Befund, `{business, id, kind, lang, code, rule, check,
-where, message, snapshots?}`. `business` ist die Geschäftsnummer, `kind` `teaser`, `summary`,
-`summaryEasy` oder `null` (ganzes Geschäft), `lang` `de`, `fr`, `it` oder `null`, `rule` die
-Regel aus `docs/texte.md` (`quote_not_found`, `person_name`, `missing_text`, `file`). Ohne Soll
-und Ist (Zitate nur im Log).
+`--json`: Liste mit einem Eintrag pro Fehler (ohne Warnungen), `{business, id, kind, lang, code,
+rule, check, where, message, snapshots?}`. `business` ist die Geschäftsnummer, `kind` `teaser`,
+`summary`, `summaryEasy` oder `null` (ganzes Geschäft), `lang` `de`, `fr`, `it` oder `null`,
+`rule` die Regel aus `docs/texte.md` (`quote_not_found`, `missing_text`, `file`). Ohne Soll und
+Ist (Zitate nur im Log).
 
 ## Prüfungen
 
@@ -249,11 +255,11 @@ Bytes der Datei):
   H(K) der Datei (Datum aus der Datei), `checks.status` ist `warn` mit gesperrter Textart oder
   Datei `fail`, sonst der Status der Datei (fehlt er in der Datei, folgt aus ihm nichts). Eine
   gesperrte Textart ohne KI-Prüfung ist nur erlaubt, wenn jede gesperrte abgelehnt ist, die
-  einfache Sprache ist, die Regel 8 sperrt, oder (mit Rohdaten) einen vollen Namen nennt (V(K),
-  unten), oder unter `checks.withheldByChecks` steht (seit 0.20.0, oben), oder jede erschienene
-  voll von Hand freigegeben ist oder A(K) mit leerem S(K) erfüllt. Ohne Rohdaten ist V(K) nicht
-  nachrechenbar: Eine solche Sperre ohne andere Ausnahme ist dann nur der Hinweis
-  `text_withheld_unverified` (warning), mit Rohdaten ein Fehler.
+  einfache Sprache ist, die Regel 8 sperrt, oder unter `checks.withheldByChecks` steht (seit
+  0.20.0, oben), oder jede erschienene voll von Hand freigegeben ist oder A(K) mit leerem S(K)
+  erfüllt; sonst ein Fehler, mit und ohne Rohdaten gleich. Ein voller Name (V(K), 0.19.0 bis
+  0.20.4) erklärt seit 0.22.0 keine Sperre mehr, und den Hinweis `text_withheld_unverified` gibt
+  es nicht mehr (unten, Namen von Ratsmitgliedern).
 - **fehlt** (Export vor 0.17.0, eingeschränkt): Nur wenn die Sätze der erschienenen Textarten
   die der Datei sind (Text ohne Leerraum am Rand), die Befunde fail samt KI-Prüfung bei Datei
   `fail` wie oben; `review.kinds`, Ablehnung, Regel 8 und Status nicht. Eine gesperrte Textart
@@ -307,15 +313,26 @@ die Sprachen aus H(K). Ohne `kindHashes` gilt die Prüfung als veraltet, wenn di
 `ai_check_outdated` ohne Textart hat (wie oben). Ein Verlauf, der keine Liste ist, gilt wie
 ohne Verlauf (`tests/test_checks_texts_ai_needed.py`).
 
-Voller Name (seit 0.19.0, nur mit `--raw`, `texts.full_name_languages`): V(K) sind die
-Sprachen L, in denen ein Satz von K in L der Datei oder Zitat oder Aussage (`quote`,
-`statement`) eines Fakts aus `facts`, den ein Satz von K in L nennt, einen vollen Namen enthält.
-Die Namen sind dieselben wie für `person_name` im ganzen Export (`raw.full_names`: «Vorname
-Nachname» und «Nachname Vorname» aus den Einzelstimmen, nur im Speicher), gesucht als Teilstring
-(Gross/klein zählt) oder in der Vergleichsform der Zitate. Mit vollem Vergleich ist eine
-erschienene Textart aus V(K) ein Fehler `text_withheld`, auch übersteuert und ohne
-gespeicherten Befund (ohne `release.per_kind` jede erschienene), und eine gesperrte Textart aus
-V(K) braucht keine KI-Prüfung. Meldungen nennen nur die Sprachen, nie den Namen.
+Namen von Ratsmitgliedern (seit `config/texts.yaml` 0.22.0 und `config/checks.yaml` 1.2.0,
+Entscheid vom 19.12.2026; Grundlage docs/texte.md, «Namen von Ratsmitgliedern», «Freigabe pro
+Textart» mit «Nachrechnung», «`person_name` übersteuern», und docs/methode.md): Die Freigabe
+hängt nur von Datei und Konfiguration ab, nicht von den Rohdaten. V(K), die Sperre einer
+Textart mit vollem Namen in Satz oder Beleg (0.19.0 bis 0.21.0), entfällt: Eine erschienene
+Textart mit vollem Namen ist kein Fehler, und ein Name erklärt keine Sperre. `person_name` ist
+warn und nicht unter `review.hard_checks`; ein Befund `person_name` mit `level` `fail` aus einer
+älteren Datei zählt wie jeder weiche Befund fail (eine Freigabe von Hand hebt ihn auf), und
+`person_name` unter `overrides` steht zwar in O(K, L), hebt aber nichts auf, weil es keinen
+harten Befund dazu gibt (kein Fehler der Nachrechnung). Ob ein Entwurf `person_name` übersteuern
+will, prüft `apply-draft`, nicht die Nachrechnung (gespeicherte Dateien, oben). Im ganzen Export
+(`invariants.py`, mit `--raw`) bleibt `person_key` ein Fehler (Feld mit Personenbezug, ebenso
+`schema_person_key`); ein voller Name in einem amtlichen Text (Schlüssel mit
+`officialSummaryHtml`, `meaningYes`, `meaningNo`, `subject`, `title` oder `draft` im Pfad, also
+auch Ordnungsanträge und Ratsbeschlüsse) oder in einem KI-Text (`businesses.<id>.texts…`) ist
+kein Befund (bis 1.1.0 Warnung `person_name_official` bzw. Fehler `person_name`). An anderer
+Stelle ist er der Fehler `person_name`, ohne Ziel und nie ein Textbefund: Die Website zeigt
+keine Namen aus den Stimmlisten (docs/methode.md), und ein Name in einem anderen Feld wäre ein
+Weg zur Auswertung einzelner Ratsmitglieder. Die Namen (`raw.full_names`: «Vorname Nachname» und «Nachname
+Vorname» aus den Einzelstimmen) stehen nur im Speicher, keine Meldung nennt sie.
 
 Der Hash der Sätze (Freigabe je Sprache, `kindHashes` je Textart) wird nach der Doku selbst
 gerechnet. Ohne `kindHashes` gilt der Befund `ai_check_outdated` der Datei, weil die Doku die
@@ -324,8 +341,9 @@ Bildung von `textsHash` nicht beschreibt (`tests/test_checks_texts.py`, mit der 
 
 | Kennung | Befund |
 |---|---|
-| `text_withheld` | Gesperrte Textart falsch (Teaser, mit Sätzen, ohne `warn`, ohne KI-Prüfung ohne Ausnahme) oder erschienene Textart nach Datei und Regel gesperrt, mit den Gründen (Regel, Sprache, weich ohne gültige Freigabe oder hart und nicht übersteuert, abgelehnt, KI-Prüfung fehlt oder veraltet, `translation_stale` mit den Sprachen aus S(K), Regel 8, voller Name mit Sprachen), nie mit Satztext oder Namen |
-| `text_withheld_unverified` | Hinweis (warning), nur ohne Rohdaten: gesperrte Textart ohne KI-Prüfung, weder abgelehnt noch nach Regel 8 gesperrt, erschienene nicht voll freigegeben und nicht A(K) mit leerem S(K); ob ein voller Name (V(K)) sie sperrt, entscheidet erst die Prüfung mit `--raw` (erwartet Nachrechnung mit Rohdaten, im Export die offenen Textarten) |
+| `text_withheld` | Gesperrte Textart falsch (Teaser, mit Sätzen, ohne `warn`, ohne KI-Prüfung ohne Ausnahme) oder erschienene Textart nach Datei und Regel gesperrt, mit den Gründen (Regel, Sprache, weich ohne gültige Freigabe oder hart und nicht übersteuert, abgelehnt, KI-Prüfung fehlt oder veraltet, `translation_stale` mit den Sprachen aus S(K), Regel 8), nie mit Satztext oder Namen |
+| `person_name` | Fehler (P4, nur mit `--raw`): voller Name eines Ratsmitglieds im Export ausserhalb amtlicher Texte und KI-Texte (erwartet amtlicher Text, KI-Text oder kein voller Name, im Export «voller Name (nicht im Log)»), ohne Ziel, nie Textbefund; in `checks texts` Warnung für Satz oder Beleg |
+| `person_name_fact` | Warnung (`checks texts`): voller Name in einem Fakt ohne Satz oder in `rejectedFacts` |
 | `text_review_kinds` | `review.kinds` im Export weicht von H(K) der Datei ab (seit 0.20.2 mit `written` und `translator`), oder ohne Datei: Textart nicht erschienen, Sprachen leer, unbekannt, doppelt oder in anderer Reihenfolge, Datum fehlt, Feld leer statt weggelassen, `written` leer, doppelt oder keine Teilfolge von `languages`, `translator` ohne de in `written`, ohne übersetzte Sprache, ohne genau `model`, `label`, `date` als nicht leere Texte oder mit `date` nicht JJJJ-MM-TT; Schlüssel eines Eintrags nicht in der Folge `date`, `languages`, `written`, `translator` |
 | `text_status` | `checks.status` im Export passt nicht zur Datei |
 | `text_file_mismatch` | Voller Vergleich: Sätze einer erschienenen Textart in einer Sprache geben die Datei nicht wieder (Text, Anzahl oder Folge), mit erstem abweichendem Satz (erwartet Anzahl der Datei, im Export Anzahl), nie mit Satztext |

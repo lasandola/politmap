@@ -72,10 +72,10 @@ export function VotesPage({ report, council, scope, sessions, title }: { report:
       if (patternSel === 'rest' ? p != null : patternSel === 'alle' ? p == null : p !== patternSel) return false
     }
     if (!q) return true
-    // Auch im KI-Teaser suchen, angezeigt wird er in der Liste nicht. Gegenstand der Ordnungsanträge nicht
+    // Auch im KI-Teaser suchen, angezeigt wird er in der Liste nicht
     const teaser = aiTeaserText(v.businessId != null ? report.businesses?.[String(v.businessId)] : undefined, lang)
     // Gegenstand im Wortlaut der Quelle und, bei einer festen Formel, in der Sprache der Seite
-    const raw = v.voteType === 'procedural' ? '' : pick(v.subject, lang)
+    const raw = pick(v.subject, lang)
     const subject = raw && `${raw} ${localSubject(raw, lang)}`
     return textMatches([v.business.number, pick(v.business.title, lang), subject, teaser].join(' '), q)
   })

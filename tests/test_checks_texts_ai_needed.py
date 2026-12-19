@@ -284,7 +284,7 @@ def test_hard_outdated_is_lifted_too(tmp_path):
     [
         (rule("number_not_in_quotes", "summary", "fr"), ["summary"]),
         (rule("number_not_in_quotes", "summary"), ["summary"]),
-        (rule("person_name", "summary", "de"), ["summary"]),
+        (rule("unknown_fact", "summary", "de"), ["summary"]),
         (rule("missing_attribution", None), list(KINDS)),
         (rule("quote_not_found", None, "de"), list(KINDS)),
     ],
@@ -365,9 +365,7 @@ def test_withheld_without_ai_check_excused_by_hand_de(tmp_path):
     erfüllt (oder voll von Hand freigegeben ist)."""
     file = no_ai_file([EDITED, TRANSLATED])
     rep = export(file, withheld=("summaryEasy",), kinds=OLD_KINDS, ai=False)
-    assert errors(run(rep, file, tmp_path)) == {}
-    f = run(rep, file, tmp_path / "ohne_rohdaten", names=None)
-    assert f.items == []
+    assert run(rep, file, tmp_path).items == []
 
 
 @pytest.mark.parametrize(
@@ -389,10 +387,10 @@ def test_withheld_without_ai_check_needs_empty_stale(tmp_path, history, teaser_h
     rep = export(file, withheld=("summaryEasy",), kinds=kinds, ai=False)
     found = errors(run(rep, file, tmp_path))
     assert found == {"text_withheld": expected}
-    # Ohne Rohdaten nur ein Hinweis für die Ausnahme, die Sperre der Textart bleibt ein Fehler
-    f = run(rep, file, tmp_path / "ohne_rohdaten", names=None)
-    assert errors(f) == {"text_withheld": expected[1:]}
-    assert f.codes("warning") == {"text_withheld_unverified"}
+    # Seit config/texts.yaml 0.22.0 (ohne V(K)) hängt das nicht mehr von den Rohdaten ab: kein
+    # Hinweis text_withheld_unverified, beide Befunde sind Fehler
+    f = run(rep, file, tmp_path / "noch_einmal")
+    assert f.codes("warning") == set()
 
 
 # Export ohne fileHash (eingeschränkter Vergleich) ------------------------------------------

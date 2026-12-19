@@ -300,9 +300,6 @@ def facts_messages(src: BusinessSource, settings: TextSettings) -> tuple[str, st
     return system, user
 
 
-NAME_IN_FACT = "Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen"
-
-
 def too_few_facts(record: dict | None, settings: TextSettings) -> int | None:
     """Anzahl geprüfter Fakten, wenn record["error"] genau FACTS_ERROR (checks.py) ist und die
     Zahl unter facts.min liegt, sonst None (seit texts.yaml 0.20.3, K44)."""
@@ -313,11 +310,12 @@ def too_few_facts(record: dict | None, settings: TextSettings) -> int | None:
 
 
 def verify_facts(
-    facts: list[dict], src: BusinessSource, settings: TextSettings, names=None
+    facts: list[dict], src: BusinessSource, settings: TextSettings
 ) -> tuple[list[dict], list[dict]]:
-    """Teilt die Fakten in geprüfte und verworfene. Geprüft = Zitat steht wörtlich im Feld
-    und nennt (mit names) kein Ratsmitglied: Die Website zeigt das Zitat beim Satz, und Namen
-    einzelner Ratsmitglieder erscheinen nicht im Export (12.12.2026, 25.3246)."""
+    """Teilt die Fakten in geprüfte und verworfene. Geprüft = Zitat steht wörtlich im Feld,
+    mit passender Länge und eindeutiger ID. Seit texts.yaml 0.22.0 (Entscheid vom 19.12.2026)
+    verwirft ein Name eines Ratsmitglieds keinen Fakt mehr, und verworfene Fakten behalten
+    Zitat und Aussage; Namen meldet nur der Hinweis person_name (checks.rule_findings)."""
     cfg = settings.raw["facts"]
     ok, rejected = [], []
     seen: set[str] = set()
@@ -337,9 +335,6 @@ def verify_facts(
             reason = f"Zitat hat {len(quote)} Zeichen"
         elif x["id"] in seen:
             reason = "ID doppelt"
-        named = names is not None and bool(names.search(quote) or names.search(x["statement"]))
-        if named and not reason:
-            reason = NAME_IN_FACT
         item = {
             "id": x["id"],
             "field": x["field"],
@@ -347,11 +342,7 @@ def verify_facts(
             "statement": x["statement"].strip(),
             "quote": quote,
         }
-        if named:
-            # Ohne Zitat und Aussage gespeichert, was auch immer der Grund ist: Die Datei ist
-            # öffentlich
-            rejected.append({**item, "statement": "", "quote": "", "reason": reason})
-        elif reason:
+        if reason:
             rejected.append({**item, "reason": reason})
         else:
             seen.add(x["id"])
@@ -381,7 +372,7 @@ def _facts_problems(
         lines.append("Diese Zitate wurden verworfen:")
         lines += [
             f"- {x['id']} (Feld {x['field']}): {x['reason']}"
-            if x["reason"] == NAME_IN_FACT or not x["quote"]
+            if not x["quote"]
             else f"- {x['id']}: {x['reason']}: «{x['quote']}»"
             for x in rejected
         ]
@@ -488,7 +479,7 @@ def generate_record(
         system, user = facts_messages(src, settings)
         data, u = client.complete_json(writer, system, user, FACTS_SCHEMA, "facts", _validate_facts)
         usage.add(u)
-        facts, rejected = verify_facts(data["facts"], src, settings, names)
+        facts, rejected = verify_facts(data["facts"], src, settings)
         problems = _facts_problems(facts, rejected, src, settings)
         if problems:
             data, u = client.complete_json(
@@ -500,7 +491,7 @@ def generate_record(
                 _validate_facts,
             )
             usage.add(u)
-            facts, rejected = verify_facts(data["facts"], src, settings, names)
+            facts, rejected = verify_facts(data["facts"], src, settings)
         record["facts"] = facts
         if rejected:
             record["rejectedFacts"] = rejected
@@ -2157,8 +2148,6 @@ def rewrite_record(
         for x in fail_findings(record, settings)
         if x.get("text") in kinds and (not untranslated or x.get("lang") == base)
     ]
-    # Sätze mit einem Namen (person_name) nicht ins Protokoll übernehmen: Die Datei ist öffentlich
-    named = {(x["text"], x.get("sentence")) for x in findings if x["check"] == "person_name"}
     log: dict = {
         "date": date.today().isoformat(),
         **({"forced": True} if forced is not None else {}),
@@ -2166,13 +2155,7 @@ def rewrite_record(
         "before": [
             {k: x[k] for k in ("check", "lang", "text", "sentence") if k in x} for x in findings
         ],
-        "previous": {
-            k: [
-                "" if (k, n) in named or (k, None) in named else s["text"]
-                for n, s in enumerate(record["texts"][base].get(k) or [], start=1)
-            ]
-            for k in kinds
-        },
+        "previous": {k: [s["text"] for s in record["texts"][base].get(k) or []] for k in kinds},
     }
     written, checked = Usage(), Usage()
     stage = "write"

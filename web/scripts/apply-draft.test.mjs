@@ -65,7 +65,7 @@ test('KI-Texte: Aktionen ohne Satztext in der Liste, Dateien unverändert (die �
     20264901: {
       base: yamlHash,
       actions: [
-        { kind: 'summary', action: 'approve', languages: ['de', 'fr'], override: { fr: ['sentence_without_fact', 'person_name'] } },
+        { kind: 'summary', action: 'approve', languages: ['de', 'fr'], override: { fr: ['sentence_without_fact', 'fact_marker'] } },
         { kind: 'teaser', action: 'approve', languages: ['de'] },
       ],
       edits: [
@@ -79,7 +79,7 @@ test('KI-Texte: Aktionen ohne Satztext in der Liste, Dateien unverändert (die �
   assert.equal(r.code, 0, r.err)
   assert.equal(r.yaml, YAML)
   // Übersteuerte harte Regeln mit Sprache und Code, wie commit_lines in pipeline/texts/review.py
-  assert.match(r.report, /26\.4901: Zusammenfassung freigegeben \(de, fr\), übersteuert fr: sentence_without_fact, person_name\n/)
+  assert.match(r.report, /26\.4901: Zusammenfassung freigegeben \(de, fr\), übersteuert fr: sentence_without_fact, fact_marker\n/)
   assert.match(r.report, /26\.4901: Kurztext freigegeben \(de\)\n/)
   assert.match(r.report, /26\.4901: Zusammenfassung de, Satz 1 bearbeitet/)
   assert.match(r.report, /26\.4901: Kurztext it, Satz 1 gelöscht/)
@@ -104,19 +104,19 @@ test('KI-Texte: alter Stand, fremde Ids und ungültige Aktionen brechen ab, bevo
   assert.notEqual(run({ businesses: { 20264901: { base: yamlHash, actions: [], edits: [] } } }).code, 0)
   // Übersteuern: nur beim Freigeben, nur für freigegebene Sprachen, Listen mit Regel-Codes
   const approve = (override, action = 'approve') => run({ businesses: { 20264901: { base: yamlHash, actions: [{ kind: 'summary', action, ...(action === 'approve' ? { languages: ['de'] } : {}), override }] } } })
-  for (const bad of [{}, [], { fr: ['person_name'] }, { de: [] }, { de: 'person_name' }, { de: ['<b>x</b>'] }, { en: ['person_name'] }]) {
+  for (const bad of [{}, [], { fr: ['fact_marker'] }, { de: [] }, { de: 'fact_marker' }, { de: ['<b>x</b>'] }, { en: ['fact_marker'] }]) {
     const r = approve(bad)
     assert.notEqual(r.code, 0, JSON.stringify(bad))
     assert.match(r.err, /Übersteuern ungültig/)
   }
   // Nie übersteuerbar (review.not_overridable), auch neben einer übersteuerbaren Regel
   for (const never of NO_OVERRIDE) {
-    const r = approve({ de: ['person_name', never] })
+    const r = approve({ de: ['fact_marker', never] })
     assert.notEqual(r.code, 0, never)
     assert.match(r.err, new RegExp(`Übersteuern ungültig, ${never} lässt sich nie übersteuern`))
   }
-  assert.notEqual(approve({ de: ['person_name'] }, 'reject').code, 0)
-  assert.equal(approve({ de: ['person_name'] }).code, 0)
+  assert.notEqual(approve({ de: ['fact_marker'] }, 'reject').code, 0)
+  assert.equal(approve({ de: ['fact_marker'] }).code, 0)
   assert.notEqual(run({ files: {}, businesses: {} }).code, 0)
 })
 

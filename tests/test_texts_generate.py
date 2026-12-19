@@ -361,37 +361,34 @@ def test_ai_check_needs_other_family_and_records_findings(source):
     assert record["checks"]["status"] == "ok", record["checks"]["rules"]
 
 
-def test_fact_naming_a_council_member_is_rejected_and_blocks(source):
+def test_fact_naming_a_council_member_is_kept_with_a_hint(source):
+    """Seit 0.22.0 (Entscheid vom 19.12.2026): Ein Name verwirft keinen Fakt mehr, verworfene
+    Fakten behalten Zitat und Aussage; die Regel person_name meldet den Namen als Hinweis."""
     _, src = source
     names = re.compile(r"\bGemeinden\b")  # steht im Zitat von f2, hier als Name
-    facts, rejected = verify_facts(FACTS, src, SETTINGS, names)
-    assert [x["id"] for x in facts] == ["f1", "f3"]
-    named = next(x for x in rejected if x["id"] == "f2")
-    assert named["quote"] == "" and named["statement"] == ""  # öffentlich: ohne Namen
-    assert "Ratsmitglied" in named["reason"]
-    # Name mit anderem Grund (nicht wörtlich) und Name nur in der Aussage: ohne Text gespeichert
-    other = [
-        {**FACTS[3], "quote": FACTS[3]["quote"] + " Gemeinden"},
-        {**FACTS[0], "statement": "Die Gemeinden sagen es."},
-    ]
-    facts, rejected = verify_facts(other, src, SETTINGS, names)
-    assert facts == []
-    assert [(x["quote"], x["statement"]) for x in rejected] == [("", ""), ("", "")]
+    facts, rejected = verify_facts(FACTS, src, SETTINGS)
+    assert [x["id"] for x in facts] == ["f1", "f2", "f3"]
+    # Verworfen aus anderem Grund (nicht wörtlich): Zitat und Aussage bleiben
+    other = [{**FACTS[3], "quote": FACTS[3]["quote"] + " Gemeinden"}]
+    facts, rejected = verify_facts(other, src, SETTINGS)
+    assert facts == [] and rejected[0]["quote"] == other[0]["quote"]
+    assert rejected[0]["statement"] == other[0]["statement"].strip()
     assert rejected[0]["reason"] == "Zitat steht nicht wörtlich im Feld"
     # Genitiv-s zählt mit; person_name_ignore gibt den Namen frei
     assert name_pattern({"Gemeinde"}).search("des Gemeindes")
     assert name_pattern({"Gemeinde"}, ignore=["Gemeinde"]) is None
-    # Steht ein solcher Fakt in einer Datei (älterer Lauf), sperrt die Regel person_name
+    # Ein Fakt mit Namen ergibt einen Hinweis ohne Textart, keine Sperre
     writer = SETTINGS.model("apertus-8b")
     record = generate_record(
-        src, SETTINGS, writer, ChatClient(writer.endpoint, transport=fake_server([]))
+        src, SETTINGS, writer, ChatClient(writer.endpoint, transport=fake_server([])), names
     )
     found = [
         (x["level"], x["detail"])
         for x in rule_findings(record, SETTINGS, src, names)
-        if x["check"] == "person_name" and x["detail"].startswith("Fakt")
+        if x["check"] == "person_name" and x["detail"].startswith("Fakt f2")
     ]
-    assert found == [("fail", "Fakt f2 nennt ein Ratsmitglied")]
+    assert found == [("warn", "Fakt f2 nennt ein Ratsmitglied")]
+    assert "f2" in {x["id"] for x in record["facts"]}
 
 
 def test_translation_findings_block_only_factual_kinds(source):

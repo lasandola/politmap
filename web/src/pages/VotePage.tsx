@@ -138,7 +138,7 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
   const topicNames = (business?.officialTopics ?? []).map((k) => pick(report.topics?.[k], lang)).filter(Boolean)
   const responsible = pick(business?.authority, lang)
   const committees = committeeNames(business, lang)
-  // Bedeutung von Ja und Nein nur als feste Formel aus den Regeln (der Wortlaut nennt sonst oft Ratsmitglieder)
+  // Bedeutung von Ja und Nein nur als feste Formel aus den Regeln
   const meaning = yesMeaning(vote.meaningYes, report.source.rules)
   const leg = index?.legislatures.find((l) => l.sessions.some((x) => x.id === report.id))
   const hasTopics = businessTopics(report, vote.businessId).length > 0

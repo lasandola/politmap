@@ -642,31 +642,26 @@ def hand_overrides(
     kind: str,
     settings: TextSettings,
     hand: list[str] | None = None,
-    names=None,
 ) -> dict[str, list[str]]:
     """Gültig übersteuerte harte Regeln O(K, L) (seit 0.19.0): review.kinds[kind].overrides[L]
     für jede Sprache L, in der die Textart gültig von Hand freigegeben ist (hand_languages).
     Verfällt die Freigabe einer Sprache (Text geändert), verfällt auch ihr Übersteuern. Nur
     Sprachen mit mindestens einer Regel, Regeln wie gespeichert (Texte, keine anderen Werte),
     ohne die Regeln unter review.not_overridable: Die hebt keine Datei auf, auch eine alte oder
-    von Hand geänderte nicht. Mit names (Namen aus den Rohdaten) ohne person_name in jeder
-    Sprache, in der ein Satz der Textart oder ein Beleg dieser Sätze einen vollen Namen enthält
-    (full_name_kinds): Ein voller Name lässt sich nie übersteuern."""
+    von Hand geänderte nicht. Seit 0.22.0 ohne Sonderregel für volle Namen (person_name ist ein
+    Hinweis, Entscheid vom 19.12.2026)."""
     entry = ((record.get("review") or {}).get("kinds") or {}).get(kind) or {}
     stored = entry.get("overrides") if entry.get("status") == "approved" else None
     if not isinstance(stored, dict) or not stored:
         return {}
     hand = hand_languages(record, kind, settings) if hand is None else hand
     fixed = settings.not_overridable
-    named = {lang for _, lang in full_name_kinds(record, settings, names, (kind,))}
     out = {}
     for lang in hand:
         checks = stored.get(lang)
         if not isinstance(checks, list):
             continue
         rules = [x for x in checks if isinstance(x, str) and x not in fixed]
-        if lang in named:
-            rules = [x for x in rules if x != PERSON_NAME]
         if rules:
             out[lang] = rules
     return out
@@ -678,14 +673,13 @@ def _lifted(finding: dict, langs: list[str], over: dict[str, list[str]]) -> bool
     return bool(langs) and all(check in over.get(lang, ()) for lang in langs)
 
 
-def finding_overridden(record: dict, finding: dict, settings: TextSettings, names=None) -> bool:
+def finding_overridden(record: dict, finding: dict, settings: TextSettings) -> bool:
     """Ist ein harter Befund fail überall, wo er gilt, von Hand übersteuert (Dashboard)? An einer
     Textart K: in jeder Sprache, für die er gilt (seine oder ohne lang alle), steht sein check
     in O(K, L). Ohne Textart: Jede nicht abgelehnte Textart ist voll von Hand freigegeben und
     hat den check in O(K, L) jeder Sprache, und es gibt mindestens eine solche Textart. Weiche
     Befunde, Hinweise und Regeln unter review.not_overridable: nie (eine Freigabe hebt weiche
-    ohne Übersteuern auf, die nie übersteuerbaren stehen nicht in O(K, L)). names wie bei
-    hand_overrides (ohne person_name, wo ein voller Name steht)."""
+    ohne Übersteuern auf, die nie übersteuerbaren stehen nicht in O(K, L))."""
     if finding.get("level") != "fail" or not settings.can_override(finding.get("check", "")):
         return False
     if not settings.release_per_kind:
@@ -694,12 +688,11 @@ def finding_overridden(record: dict, finding: dict, settings: TextSettings, name
     kind = finding.get("text")
     if kind in TEXT_KINDS:
         applies = [finding["lang"]] if finding.get("lang") else list(langs)
-        return _lifted(finding, applies, hand_overrides(record, kind, settings, names=names))
+        return _lifted(finding, applies, hand_overrides(record, kind, settings))
     entries = (record.get("review") or {}).get("kinds") or {}
     open_kinds = [k for k in TEXT_KINDS if (entries.get(k) or {}).get("status") != "rejected"]
     return bool(open_kinds) and all(
-        _lifted(finding, langs, hand_overrides(record, k, settings, names=names))
-        for k in open_kinds
+        _lifted(finding, langs, hand_overrides(record, k, settings)) for k in open_kinds
     )
 
 
@@ -827,15 +820,16 @@ def _literals(texts: Iterable[str]) -> re.Pattern | None:
 
 
 class MemberNames:
-    """Namen der Ratsmitglieder für die Regel person_name, nur im Speicher (nie gespeichert).
+    """Namen der Ratsmitglieder für die Regel person_name (seit 0.22.0 ein Hinweis, warn), nur
+    im Speicher (nie gespeichert).
 
     search: Nachname (name_pattern: als Wort, auch mit Genitiv-s, ohne person_name_ignore) oder
     voller Name. full_name: nur voller Name, «Vorname Nachname» oder «Nachname Vorname»
     (source.member_name_sets) als Teilstring, Gross/klein zählt, so wie die unabhängige
     Nachrechnung sie im ganzen Export sucht; zusätzlich die Vergleichsform des Namens in der
     Vergleichsform des Texts (normalize, wie bei Zitaten), damit auch ein festes Leerzeichen im
-    Namen auffällt. person_name_ignore gilt für volle Namen nicht: Ein Nachname, der auch ein
-    gewöhnliches Wort ist, macht den vollen Namen nicht harmlos (docs/texte.md).
+    Namen auffällt. person_name_ignore gilt für volle Namen nicht (docs/texte.md); das Detail
+    des Hinweises sagt, ob ein voller Name steht.
     """
 
     def __init__(self, last: re.Pattern | None, full: Iterable[str]):
@@ -857,19 +851,18 @@ class MemberNames:
         return bool(self.last is not None and self.last.search(text)) or self.full_name(text)
 
 
-# Zusatz zum Detail eines Befunds person_name bei vollem Namen (ohne den Namen). In einem Fakt
-# ist er nur dort nicht übersteuerbar, wo ein Satz den Fakt nennt (full_name_kinds).
 # Zusatz eines Treffers banned_term in fr oder it, dessen deutscher Satz keinen hat: dann nur
 # Hinweis unter caution_term (seit 0.20.3, K42, Fehleranalyse M3)
 BANNED_SOFTENED = "Wertungswort, deutscher Satz ohne Treffer"
-FULL_NAME_DETAIL = " mit Vor- und Nachnamen (nicht übersteuerbar)"
-FULL_NAME_FACT_DETAIL = " mit Vor- und Nachnamen (nicht übersteuerbar, wo ein Satz ihn nennt)"
+# Zusatz zum Detail eines Hinweises person_name bei vollem Namen (ohne den Namen, seit 0.22.0
+# ohne «nicht übersteuerbar»: der Hinweis sperrt nie)
+FULL_NAME_DETAIL = " mit Vor- und Nachnamen"
 
 
-def _full_detail(names, text: str | None, suffix: str = FULL_NAME_DETAIL) -> str:
-    """suffix bei vollem Namen im Text, sonst leer."""
+def _full_detail(names, *texts: str | None) -> str:
+    """FULL_NAME_DETAIL, wenn einer der Texte einen vollen Namen enthält, sonst leer."""
     check = getattr(names, "full_name", None)
-    return suffix if check is not None and check(text) else ""
+    return FULL_NAME_DETAIL if check is not None and any(check(t) for t in texts) else ""
 
 
 def member_matcher(
@@ -886,37 +879,6 @@ def names_for(snapshots: Iterable, settings: TextSettings) -> MemberNames | None
     """Namensprüfung aus den Einzelstimmen der Snapshots, mit person_name_ignore."""
     last, full = member_name_sets(snapshots)
     return member_matcher(last, full, settings.raw.get("person_name_ignore") or [])
-
-
-def full_name_kinds(
-    record: dict, settings: TextSettings, names, kinds: Iterable[str] = TEXT_KINDS
-) -> set[tuple[str, str]]:
-    """(Textart, Sprache), in denen ein voller Name eines Ratsmitglieds steht: in einem Satz der
-    Textart in dieser Sprache oder in Zitat oder Aussage eines Fakts der Belegliste (facts), den
-    einer dieser Sätze nennt. So zeigt ihn der Export (Satz und Zitat des Belegs). Leer ohne
-    names oder mit einem Muster, das nur Nachnamen kennt."""
-    if getattr(names, "full_name", None) is None:
-        return set()
-    facts = {x["id"]: x for x in record.get("facts") or [] if isinstance(x, dict) and "id" in x}
-    seen: dict[str, bool] = {}  # Belege kommen in vielen Sätzen vor
-
-    def named(text: str) -> bool:
-        if text not in seen:
-            seen[text] = names.full_name(text)
-        return seen[text]
-
-    out: set[tuple[str, str]] = set()
-    for kind in kinds:
-        for lang in settings.languages:
-            for s in _sentences(record, lang, kind):
-                ids = [i for i in s.get("facts") or [] if isinstance(i, str)]
-                cited = [facts[i] for i in ids if i in facts]
-                texts = [str(s.get("text") or "")]
-                texts += [str(x.get(k) or "") for x in cited for k in ("quote", "statement")]
-                if any(named(t) for t in texts):
-                    out.add((kind, lang))
-                    break
-    return out
 
 
 def rule_findings(
@@ -1124,8 +1086,8 @@ def rule_findings(
                 if hits:
                     f.append(_finding(settings, "caution_term", ", ".join(hits), **where))
                 if names is not None and names.search(text):
-                    # Ohne den Namen im Detail: Die Datei ist öffentlich. Ein voller Name lässt
-                    # sich nie übersteuern (full_name_kinds), das Detail sagt es.
+                    # Hinweis (seit 0.22.0, Entscheid vom 19.12.2026): Die Redaktion prüft, ob
+                    # der Name zur Sache gehört. Das Detail nennt den Namen nicht.
                     detail = "Satz nennt ein Ratsmitglied" + _full_detail(names, text)
                     f.append(_finding(settings, "person_name", detail, **where))
             if kind == "summary" and needs_position:
@@ -1189,13 +1151,11 @@ def rule_findings(
 
     if names is not None:
         # Auch in Zitat und Aussage eines Fakts (die Website zeigt das Zitat beim Satz) und
-        # eines verworfenen Fakts (rejectedFacts, in der öffentlichen Datei)
+        # eines verworfenen Fakts (rejectedFacts), als Hinweis ohne Textart
         for x in [*facts.values(), *(record.get("rejectedFacts") or [])]:
             quote, statement = x.get("quote", ""), x.get("statement", "")
             if names.search(quote) or names.search(statement):
-                full = _full_detail(names, quote, FULL_NAME_FACT_DETAIL) or _full_detail(
-                    names, statement, FULL_NAME_FACT_DETAIL
-                )
+                full = _full_detail(names, quote, statement)
                 f.append(
                     _finding(
                         settings,
@@ -1702,24 +1662,10 @@ def _nothing(
     return Release(kinds, (), reason)
 
 
-def _full_name_finding(kind: str, lang: str) -> dict:
-    """Sperre wegen eines vollen Namens (release_state mit names): wie ein harter Befund
-    person_name an der Textart in dieser Sprache, den nichts aufhebt. Nicht gespeichert."""
-    return {
-        "check": PERSON_NAME,
-        "level": "fail",
-        "text": kind,
-        "lang": lang,
-        "detail": "Satz oder Beleg nennt ein Ratsmitglied" + FULL_NAME_DETAIL,
-        "hard": True,
-    }
-
-
 def release_state(
     record: dict,
     settings: TextSettings,
     source_hash: str | None = None,
-    names=None,
     held: Iterable[str] = (),
 ) -> Release:
     """Was von einem Text erscheinen darf, pro Textart und Sprache, mit den Gründen. Grundlage
@@ -1750,13 +1696,8 @@ def release_state(
     erscheint die einfache Sprache nur, wenn sie den Antrag des Bundesrats in jeder Sprache
     nennt.
 
-    names (Namen der Ratsmitglieder aus den Rohdaten, MemberNames; Export und Dashboard mit
-    Rohdaten): Steht in einem Satz von K in L oder in einem Beleg dieser Sätze ein voller Name
-    (full_name_kinds), ist K in L gesperrt wie mit einem harten Befund person_name, den weder
-    Freigabe noch Übersteuern aufheben, auch wenn die gespeicherten Befunde ihn nicht kennen
-    (ältere Rohdaten). Ohne release.per_kind erscheint dann nichts. So trägt der Export nie
-    einen vollen Namen, den die Nachrechnung als Fehler meldet. Ohne names wie bisher nur
-    nach den gespeicherten Befunden.
+    Namen von Ratsmitgliedern sperren seit 0.22.0 nicht mehr (person_name ist ein Hinweis,
+    Entscheid vom 19.12.2026); bis 0.21.0 sperrte ein voller Name in Satz oder Beleg K in L.
 
     held (nur Export, --withhold-texts): Textarten, die die unabhängige Prüfung (checks/)
     beanstandet hat. Eine sonst freie Textart daraus ist in jeder Sprache gesperrt (Grund
@@ -1780,11 +1721,6 @@ def release_state(
     ]
     if state == "fail" and not failing:
         return _nothing(settings, record, "Prüfung fail", "status_fail")
-    named = full_name_kinds(record, settings, names)
-    if named and not per_kind:
-        # Ohne Freigabe pro Textart ganz oder gar nicht, wie bei einem Befund fail
-        found = [_full_name_finding(k, lang) for k, lang in sorted(named)]
-        return _nothing(settings, record, "Prüfung fail", None, found)
     kinds: dict[str, KindRelease] = {}
     for kind in TEXT_KINDS:
         if (entries.get(kind) or {}).get("status") == "rejected":
@@ -1793,7 +1729,7 @@ def release_state(
             )
             continue
         hand = hand_languages(record, kind, settings) if per_kind else []
-        over = hand_overrides(record, kind, settings, hand, names) if per_kind else {}
+        over = hand_overrides(record, kind, settings, hand) if per_kind else {}
         full = set(hand) >= set(langs)
         # Seit 0.19.5 (K37): Braucht K keine KI-Prüfung (jede Sprache aus
         # ai_check.blocking_languages von Hand freigegeben), sperrt ai_check_outdated K nicht
@@ -1835,9 +1771,6 @@ def release_state(
                     or (not x["hard"] and lang not in hand)
                 )
             ]
-            # Voller Name: sperrt immer, auch ohne gespeicherten Befund und mit Freigabe
-            if (kind, lang) in named and not any(x.get("check") == PERSON_NAME for x in mine):
-                mine.append(_full_name_finding(kind, lang))
             blocking += [x for x in mine if x not in blocking]
             if not _sentences(record, lang, kind):
                 lang_state[lang] = MISSING
@@ -1936,7 +1869,8 @@ def apply_rule_checks(
     names: re.Pattern | None = None,
 ) -> dict:
     """Schreibt die Befunde in record["checks"]. Ohne Rohdaten bleiben die Befunde der
-    SOURCE_CHECKS aus dem letzten Lauf stehen."""
+    SOURCE_CHECKS aus dem letzten Lauf stehen, mit der Stufe aus der heutigen Konfiguration
+    (seit 0.22.0: so wird ein alter Befund person_name auch ohne Rohdaten zum Hinweis)."""
     checks = record.setdefault("checks", {})
     previous = checks.get("rules") or []
     found = rule_findings(record, settings, source, names)
@@ -1945,6 +1879,7 @@ def apply_rule_checks(
         kept += [x for x in previous if x["check"] in SOURCE_CHECKS - {"person_name"}]
     if names is None:
         kept += [x for x in previous if x["check"] == "person_name"]
+    kept = [{**x, "level": settings.level(x["check"])} for x in kept]
     checks["rules"] = kept + found
     checks.setdefault("ai", None)
     # Befunde früherer Läufe in Sprachen ohne Sperre (ai_check.blocking_languages, seit 0.14.0

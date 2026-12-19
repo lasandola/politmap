@@ -9,7 +9,6 @@ import { test } from 'node:test'
 import {
   ADD_SENTENCE,
   FIELD_LABELS,
-  FULL_NAME_HINT,
   MAX_NEW_FACTS,
   QUOTE_MAX,
   QUOTE_MIN,
@@ -28,7 +27,6 @@ import {
   sourceFields,
   LANGS,
   MAX_TRANSLATE,
-  NAME_CHECK,
   NO_OVERRIDE,
   RUN_COST,
   TRANSLATE_HINT,
@@ -50,8 +48,6 @@ import {
   draftSize,
   dropFromUndo,
   filterList,
-  fullNameHint,
-  fullNameIn,
   hardFindings,
   inSession,
   kindDraftText,
@@ -116,8 +112,8 @@ test('Testdaten im Format der Spec, ohne Namen', () => {
   assert.equal(open.kinds.summary.state, 'offen')
   assert.equal(open.kinds.summary.langs.it, 'offen')
   assert.deepEqual(open.findings, [])
-  // Der Befund «Name eines Ratsmitglieds» nennt nie einen Namen (Detail wie pipeline/texts/checks.py)
-  const nameDetail = /^((Satz|Fakt \w+) nennt ein Ratsmitglied( mit Vor- und Nachnamen \(nicht übersteuerbar(, wo ein Satz ihn nennt)?\))?)?$/
+  // Der Hinweis «Name eines Ratsmitglieds» nennt nie einen Namen (Detail wie pipeline/texts/checks.py)
+  const nameDetail = /^((Satz|Fakt \w+) nennt ein Ratsmitglied( mit Vor- und Nachnamen)?)?$/
   for (const b of data.businesses) for (const f of b.findings) if (f.check === 'person_name') assert.match(f.detail, nameDetail)
 })
 
@@ -126,7 +122,8 @@ test('Zählen, Filtern, Gründe', () => {
   assert.deepEqual(c, { ganz: 1, teil: 1, nichts: 1, quelle: 0, abgelehnt: 0, ohne: 1, offen: 2 })
   assert.equal(filterList(data.businesses, all).length, data.businesses.length)
   assert.equal(filterList(data.businesses, { ...all, sub: '5214' }).length, 1)
-  assert.equal(filterList(data.businesses, { ...all, group: 'teil' }).length, 3)
+  // 26.4912 ist seit config/texts.yaml 0.22.0 ganz frei (ein Name ist nur ein Hinweis)
+  assert.equal(filterList(data.businesses, { ...all, group: 'teil' }).length, 2)
   assert.deepEqual(filterList(data.businesses, { ...all, q: 'velo' }).map((b) => b.number), ['26.4901'])
   assert.deepEqual(filterList(data.businesses, { ...all, q: '25.490' }).length, 4)
   const why = reasonOptions(data.businesses)
@@ -173,7 +170,7 @@ test('Harte Befunde: Freigeben in dieser Sprache nur mit «harte Regel übersteu
   assert.equal(hardFindings(b, 'summaryEasy', 'de').length, 0)
   // Weicher Befund (Zahl ohne Beleg): Freigeben geht in allen Sprachen, ohne Übersteuern
   const soft = approveOptions({}, b, 'summary', data.labels, data.hard)
-  assert.ok(LANGS.every((l) => soft[l].allowed && !soft[l].needsOverride && !canOverride(soft[l]) && !soft[l].nameOverride))
+  assert.ok(LANGS.every((l) => soft[l].allowed && !soft[l].needsOverride && !canOverride(soft[l])))
   const hard = approveOptions({}, b, 'summaryEasy', data.labels, data.hard)
   assert.equal(hard.fr.allowed, true)
   assert.equal(hard.fr.reason, null)
@@ -181,7 +178,7 @@ test('Harte Befunde: Freigeben in dieser Sprache nur mit «harte Regel übersteu
   assert.equal(hard.fr.note, 'harte Regel: Satz ohne Beleg · lässt sich erst mit «Übersteuern» freigeben')
   assert.deepEqual(hard.fr.checks, ['sentence_without_fact'])
   assert.deepEqual(hard.fr.blocked, [])
-  assert.ok(hard.fr.needsOverride && canOverride(hard.fr) && !hard.fr.nameOverride)
+  assert.ok(hard.fr.needsOverride && canOverride(hard.fr))
   // Ohne Übersteuern nicht wählbar, mit Übersteuern schon
   assert.equal(selectable(hard.fr, false), false)
   assert.equal(selectable(hard.fr, true), true)
@@ -195,11 +192,11 @@ test('Harte Befunde: Freigeben in dieser Sprache nur mit «harte Regel übersteu
   assert.deepEqual(actionsOf(setLang({}, b, 'summaryEasy', 'de', true, true, data.hard), b), [{ kind: 'summaryEasy', action: 'approve', languages: ['de'] }])
   // «Alle freigeben»: de und it gelten schon (automatisch), fr braucht die Rückfrage
   assert.deepEqual(approveAllLangs({}, b, 'summaryEasy', data.hard), [])
-  // Name eines Ratsmitglieds im deutschen Kurztext: erst mit Übersteuern
-  const name = approveOptions({}, biz('26.4903'), 'teaser', data.labels, data.hard)
-  assert.ok(name.de.allowed && name.de.needsOverride)
-  assert.deepEqual(name.de.checks, ['person_name'])
-  assert.ok(selectable(name.fr, false) && selectable(name.it, false))
+  // Harter Befund im deutschen Kurztext: erst mit Übersteuern
+  const unknown = approveOptions({}, biz('26.4903'), 'teaser', data.labels, data.hard)
+  assert.ok(unknown.de.allowed && unknown.de.needsOverride)
+  assert.deepEqual(unknown.de.checks, ['unknown_fact'])
+  assert.ok(selectable(unknown.fr, false) && selectable(unknown.it, false))
   // Ohne Text in einer Sprache kein Freigeben und kein Übersteuern (missing_text)
   const missing = approveOptions({}, biz('25.4908'), 'summaryEasy', data.labels, data.hard)
   assert.equal(missing.de.reason, 'kein Text in dieser Sprache')
@@ -264,15 +261,15 @@ test('Alle freigeben: nur Sprachen, die noch nicht freigegeben sind, ohne Übers
   assert.deepEqual(approveAllLangs(setAction({}, b, { kind: 'summary', action: 'reject' }), b, 'summary', data.hard), [])
 })
 
-test('Bearbeitung: gibt die Sprache frei; die Namensregel hat ein eigenes Häkchen', () => {
+test('Bearbeitung: gibt die Sprache frei; harte Regel übersteuern direkt im Entwurf', () => {
   const b = biz('26.4901')
   const edited = setEdit({}, b, { kind: 'summaryEasy', lang: 'fr', sentence: 2, text: 'La Confédération devrait payer pour cela.', facts: ['f2'] })
   const after = approveOptions(edited, b, 'summaryEasy', data.labels, data.hard)
   assert.ok(after.fr.allowed && after.fr.viaEdit && !after.fr.needsOverride)
   assert.equal(selectable(after.fr, true), false) // Häkchen gesetzt durch die Bearbeitung
-  // «harte Regel übersteuern» nur mit Regeln, die hier einen harten Befund haben, ohne Namensregel
+  // «harte Regel übersteuern» nur mit Regeln, die hier einen harten Befund haben
   assert.deepEqual(after.fr.checks, ['sentence_without_fact'])
-  assert.ok(canOverride(after.fr) && after.fr.nameOverride)
+  assert.ok(canOverride(after.fr))
   // Ohne Übersteuern bleibt die Bearbeitung allein (keine Freigabe nötig)
   assert.deepEqual(actionsOf(edited, b), [])
   assert.equal(kindDraftText(edited, b, 'summaryEasy', data.labels), 'freigegeben fr · 1 Satz bearbeitet')
@@ -280,26 +277,22 @@ test('Bearbeitung: gibt die Sprache frei; die Namensregel hat ein eigenes Häkch
   // Der Schalter lässt eine bearbeitete Sprache in Ruhe
   assert.equal(setLang(edited, b, 'summaryEasy', 'fr', true, true, data.hard), edited)
   assert.equal(setLang(edited, b, 'summaryEasy', 'fr', false, false, data.hard), edited)
-  // Beide Häkchen der bearbeiteten Sprache schreiben direkt in den Entwurf; override gilt nur für
+  // Das Häkchen der bearbeiteten Sprache schreibt direkt in den Entwurf; override gilt nur für
   // Sprachen der Freigabe, darum kommt fr hinein
-  let d = setEditOverride(edited, b, 'summaryEasy', 'fr', after.fr.checks, true, data.hard)
+  const d = setEditOverride(edited, b, 'summaryEasy', 'fr', after.fr.checks, true, data.hard)
   assert.deepEqual(actionsOf(d, b), [{ kind: 'summaryEasy', action: 'approve', languages: ['fr'], override: { fr: ['sentence_without_fact'] } }])
-  d = setEditOverride(d, b, 'summaryEasy', 'fr', [NAME_CHECK], true, data.hard)
-  assert.deepEqual(actionsOf(d, b), [{ kind: 'summaryEasy', action: 'approve', languages: ['fr'], override: { fr: ['person_name', 'sentence_without_fact'] } }])
   assert.equal('held' in payload(d)[20264901], false) // nur im Editor
   assert.equal(draftSize(d).changes, 2)
   // Schalter der übrigen Sprachen behalten das Übersteuern der bearbeiteten Sprache
   const opts = approveOptions(d, b, 'summaryEasy', data.labels, data.hard)
   const pend = actionsOf(d, b)[0]
   const both = setLang(setLang(d, b, 'summaryEasy', 'de', true, false, data.hard), b, 'summaryEasy', 'it', true, false, data.hard)
-  assert.deepEqual(actionsOf(both, b), [{ kind: 'summaryEasy', action: 'approve', languages: ['de', 'fr', 'it'], override: { fr: ['person_name', 'sentence_without_fact'] } }])
-  assert.equal(kindDraftText(both, b, 'summaryEasy', data.labels), 'freigegeben de, fr, it · übersteuert fr Name eines Ratsmitglieds, Satz ohne Beleg · 1 Satz bearbeitet')
+  assert.deepEqual(actionsOf(both, b), [{ kind: 'summaryEasy', action: 'approve', languages: ['de', 'fr', 'it'], override: { fr: ['sentence_without_fact'] } }])
+  assert.equal(kindDraftText(both, b, 'summaryEasy', data.labels), 'freigegeben de, fr, it · übersteuert fr Satz ohne Beleg · 1 Satz bearbeitet')
   // Hinweis der bearbeiteten Sprache: was im Entwurf übersteuert ist
   assert.equal(langNote(opts.fr, pend.override.fr, data.labels), 'übersteuert: Satz ohne Beleg')
   // Übersteuern aus: mit der letzten Regel geht die Sprache wieder aus der Freigabe
-  const less = setEditOverride(d, b, 'summaryEasy', 'fr', after.fr.checks, false, data.hard)
-  assert.deepEqual(actionsOf(less, b), [{ kind: 'summaryEasy', action: 'approve', languages: ['fr'], override: { fr: ['person_name'] } }])
-  assert.deepEqual(actionsOf(setEditOverride(less, b, 'summaryEasy', 'fr', [NAME_CHECK], false, data.hard), b), [])
+  assert.deepEqual(actionsOf(setEditOverride(d, b, 'summaryEasy', 'fr', after.fr.checks, false, data.hard), b), [])
   // Bearbeitung verwerfen: Übersteuern und Sprache fallen weg, nichts wird still freigegeben
   assert.deepEqual(clearEdit(d, b, { kind: 'summaryEasy', lang: 'fr', sentence: 2 }), {})
   assert.deepEqual(actionsOf(clearEdit(both, b, { kind: 'summaryEasy', lang: 'fr', sentence: 2 }), b), [{ kind: 'summaryEasy', action: 'approve', languages: ['de', 'it'] }])
@@ -307,42 +300,61 @@ test('Bearbeitung: gibt die Sprache frei; die Namensregel hat ein eigenes Häkch
   const orig = b.texts.fr.summaryEasy[1]
   assert.deepEqual(setEdit(d, b, { kind: 'summaryEasy', lang: 'fr', sentence: 2, text: orig.text, facts: orig.facts ?? [] }), {})
   // Ohne Bearbeitung kein direktes Übersteuern
-  assert.deepEqual(setEditOverride({}, b, 'summaryEasy', 'fr', [NAME_CHECK], true, data.hard), {})
-  // Bearbeitung in einer Sprache ohne harten Befund: nur das Häkchen der Namensregel
+  assert.deepEqual(setEditOverride({}, b, 'summaryEasy', 'fr', ['sentence_without_fact'], true, data.hard), {})
+  // Bearbeitung in einer Sprache ohne harten Befund: kein Häkchen
   const de = approveOptions(setEdit({}, b, { kind: 'summaryEasy', lang: 'de', sentence: 1, text: 'Neuer Satz.', facts: ['f1'] }), b, 'summaryEasy', data.labels, data.hard)
   assert.deepEqual(de.de.checks, [])
-  assert.ok(!canOverride(de.de) && de.de.nameOverride)
+  assert.ok(!canOverride(de.de))
   assert.equal(de.de.note, null)
-  // Harter Namensbefund in der bearbeiteten Sprache: auch er nur über das eigene Häkchen
-  const named = approveOptions(setEdit({}, biz('26.4903'), { kind: 'teaser', lang: 'de', sentence: 1, text: 'Ein Postulat verlangt einen Bericht.', facts: ['f1'] }), biz('26.4903'), 'teaser', data.labels, data.hard)
-  assert.deepEqual(named.de.checks, [])
-  assert.ok(named.de.nameOverride && named.de.note === 'harte Regel: Name eines Ratsmitglieds')
-  // Ohne Liste der harten Regeln in den Daten gilt jede Regel als hart, auch die Namensregel;
-  // gilt die Namensregel nicht als hart, gibt es ihr Häkchen nicht
-  assert.ok(approveOptions(edited, b, 'summaryEasy', data.labels).fr.nameOverride)
-  assert.equal(approveOptions(edited, b, 'summaryEasy', data.labels, ['sentence_without_fact']).fr.nameOverride, false)
+  // Harter Befund in der bearbeiteten Sprache: das Häkchen «harte Regel übersteuern»
+  const other = approveOptions(setEdit({}, biz('26.4903'), { kind: 'teaser', lang: 'de', sentence: 1, text: 'Ein Postulat verlangt einen Bericht.', facts: ['f1'] }), biz('26.4903'), 'teaser', data.labels, data.hard)
+  assert.deepEqual(other.de.checks, ['unknown_fact'])
+  assert.ok(canOverride(other.de) && other.de.note === 'harte Regel: Beleg unbekannt')
+})
+
+test('Name eines Ratsmitglieds: Hinweis, sperrt nicht und braucht kein Übersteuern (seit config/texts.yaml 0.22.0)', () => {
+  // 26.4912: Satz 3 der deutschen Zusammenfassung nennt einen erfundenen vollen Namen (wie in
+  // tests/test_texts_override.py); der Befund ist ein Hinweis (warn), keine harte Regel
+  const b = biz('26.4912')
+  assert.ok(!data.hard.includes('person_name'))
+  const name = b.findings.find((f) => f.check === 'person_name')
+  assert.ok(name.level === 'warn' && !name.hard)
+  assert.equal(overriddenIn(b, name, 'summary', 'de'), false)
+  assert.deepEqual(hardFindings(b, 'summary', 'de'), [])
+  assert.equal('fullName' in b.kinds.summary, false)
+  // Ältere Daten mit fullName: ohne Wirkung
+  const odd = normalize({ businesses: [{ id: 1, state: 'teil', kinds: { summary: { state: 'gesperrt', fullName: ['de'] } } }] })
+  assert.equal('fullName' in odd.businesses[0].kinds.summary, false)
+  // Freigeben ohne Übersteuern, auch in der bearbeiteten Sprache kein Häkchen
+  const opts = approveOptions({}, b, 'summary', data.labels, data.hard)
+  for (const l of LANGS) assert.ok(opts[l].allowed && !opts[l].needsOverride && !canOverride(opts[l]) && opts[l].reason === null, l)
+  assert.deepEqual(actionsOf(setLang({}, b, 'summary', 'fr', true, false, data.hard), b), [{ kind: 'summary', action: 'approve', languages: ['fr'] }])
+  const d = setEdit({}, b, { kind: 'summary', lang: 'de', sentence: 3, text: 'Laut Anna Muster gilt das Gesetz neu.', facts: ['f1'] })
+  const e = approveOptions(d, b, 'summary', data.labels, data.hard)
+  assert.ok(e.de.allowed && e.de.viaEdit && !canOverride(e.de) && e.de.note === null)
+  assert.deepEqual(payload(d)[b.id].edits, [{ kind: 'summary', lang: 'de', sentence: 3, text: 'Laut Anna Muster gilt das Gesetz neu.', facts: ['f1'] }])
 })
 
 test('Übersteuert pro Textart und Sprache, aus kinds[K].overridden', () => {
   const b = biz('25.4902')
-  const name = b.findings.find((f) => f.check === 'person_name')
-  assert.equal(overriddenIn(b, name, 'summary', 'de'), true)
-  assert.equal(name.hard, true) // hard bleibt
-  assert.equal(overriddenIn(biz('26.4903'), biz('26.4903').findings.find((f) => f.check === 'person_name'), 'teaser', 'de'), false)
+  const marker = b.findings.find((f) => f.check === 'fact_marker')
+  assert.equal(overriddenIn(b, marker, 'summary', 'de'), true)
+  assert.equal(marker.hard, true) // hard bleibt
+  assert.equal(overriddenIn(biz('26.4903'), biz('26.4903').findings.find((f) => f.check === 'unknown_fact'), 'teaser', 'de'), false)
   assert.equal(overriddenIn(b, { check: 'ai_contradiction', level: 'fail', hard: false, overridden: true, kind: 'summary', lang: 'de' }, 'summary', 'de'), false) // nur harte
-  assert.deepEqual(b.kinds.summary.overridden, { de: ['person_name'] })
+  assert.deepEqual(b.kinds.summary.overridden, { de: ['fact_marker'] })
   assert.deepEqual(biz('26.4901').kinds.summary.overridden, {})
   assert.deepEqual(biz('26.4905').kinds.summary.overridden, {}) // ohne Datei ergänzt
   assert.equal(b.kinds.summary.state, 'hand')
   // Befund ohne Textart: übersteuert in der Textart, die ihn in jeder Sprache übersteuert, nicht
   // aus findings[].overridden (das gilt nur überall)
   const loose = structuredClone(b)
-  const fact = { check: 'person_name', label: 'Name eines Ratsmitglieds', level: 'fail', hard: true, overridden: false, source: 'regel', lang: 'de', kind: null, sentence: null, detail: '' }
-  loose.kinds.summary.overridden = { de: ['person_name'], fr: ['person_name'], it: ['person_name'] }
+  const fact = { check: 'unknown_fact', label: 'Beleg unbekannt', level: 'fail', hard: true, overridden: false, source: 'regel', lang: 'de', kind: null, sentence: null, detail: '' }
+  loose.kinds.summary.overridden = { de: ['unknown_fact'], fr: ['unknown_fact'], it: ['unknown_fact'] }
   assert.equal(overriddenIn(loose, fact, 'summary', 'fr'), true)
   assert.equal(overriddenIn(loose, fact, 'teaser', 'fr'), false)
   assert.equal(overriddenIn(loose, { ...fact, overridden: true }, 'teaser', 'de'), false)
-  loose.kinds.summary.overridden = { de: ['person_name'], fr: ['person_name'] }
+  loose.kinds.summary.overridden = { de: ['unknown_fact'], fr: ['unknown_fact'] }
   assert.equal(overriddenIn(loose, fact, 'summary', 'de'), false) // it fehlt
   // An der Textart ohne Sprache: in der gewählten Sprache
   const kindOnly = { ...fact, kind: 'summary', lang: null }
@@ -360,8 +372,8 @@ test('Übersteuert pro Textart und Sprache, aus kinds[K].overridden', () => {
   gone.kinds.summary.langs.de = 'gesperrt'
   const again = approveOptions({}, gone, 'summary', data.labels, data.hard)
   assert.ok(again.de.needsOverride && !again.de.approved)
-  assert.deepEqual(actionsOf(setLang({}, gone, 'summary', 'de', true, true, data.hard), gone), [{ kind: 'summary', action: 'approve', languages: ['de'], override: { de: ['person_name'] } }])
-  assert.equal(overrideText({ fr: ['sentence_without_fact', 'person_name'], de: ['unknown_fact'] }, data.labels), 'de Beleg unbekannt; fr Satz ohne Beleg, Name eines Ratsmitglieds')
+  assert.deepEqual(actionsOf(setLang({}, gone, 'summary', 'de', true, true, data.hard), gone), [{ kind: 'summary', action: 'approve', languages: ['de'], override: { de: ['fact_marker'] } }])
+  assert.equal(overrideText({ fr: ['sentence_without_fact', 'fact_marker'], de: ['unknown_fact'] }, data.labels), 'de Beleg unbekannt; fr Satz ohne Beleg, Belegmarke im Text')
 })
 
 test('Nie übersteuerbar: missing_text und quote_not_found wie review.not_overridable', () => {
@@ -396,14 +408,11 @@ test('Nie übersteuerbar: missing_text und quote_not_found wie review.not_overri
   assert.deepEqual(m.fr.checks, [])
   assert.equal(m.fr.reason, 'nicht freizugeben, nie übersteuerbar: Zitat steht nicht im amtlichen Text')
   assert.equal(m.fr.note, 'harte Regel: Satz ohne Beleg')
-  // Bearbeitet: die Sprache bleibt in der Freigabe der Bearbeitung, die Namensregel bleibt wählbar
+  // Bearbeitet: die Sprache bleibt in der Freigabe der Bearbeitung, ohne Übersteuern
   const ed = setEdit({}, mixed, { kind: 'summaryEasy', lang: 'fr', sentence: 2, text: 'Texte nouveau.', facts: ['f2'] })
   const e = approveOptions(ed, mixed, 'summaryEasy', data.labels, data.hard)
-  assert.ok(e.fr.allowed && e.fr.viaEdit && e.fr.nameOverride && !canOverride(e.fr))
+  assert.ok(e.fr.allowed && e.fr.viaEdit && !canOverride(e.fr))
   assert.equal(e.fr.note, 'harte Regel: Satz ohne Beleg · harte Regel, nie übersteuerbar: Zitat steht nicht im amtlichen Text')
-  assert.deepEqual(actionsOf(setEditOverride(ed, mixed, 'summaryEasy', 'fr', [NAME_CHECK], true, data.hard), mixed), [
-    { kind: 'summaryEasy', action: 'approve', languages: ['fr'], override: { fr: ['person_name'] } },
-  ])
   // An einem Satz (falls die Regel einmal so meldet): bearbeiten oder neu schreiben lassen
   const atSentence = structuredClone(biz('26.4901'))
   atSentence.findings.push({ ...b.findings[0], kind: 'summaryEasy', lang: 'fr', sentence: 1 })
@@ -412,106 +421,25 @@ test('Nie übersteuerbar: missing_text und quote_not_found wie review.not_overri
   assert.equal(approveOptions({}, biz('25.4908'), 'summaryEasy', data.labels, data.hard).de.reason, 'kein Text in dieser Sprache')
 })
 
-test('Voller Name: nie übersteuerbar, auch nicht mit «Namensregel übersteuern»; nur Bearbeiten hilft', () => {
-  // 26.4912: Satz 3 der deutschen Zusammenfassung nennt einen erfundenen vollen Namen (wie in
-  // tests/test_texts_override.py), dazu ein Übersteuern von person_name aus der Zeit davor
-  const b = biz('26.4912')
-  assert.deepEqual(b.kinds.summary.fullName, ['de'])
-  assert.deepEqual(b.kinds.teaser.fullName, [])
-  assert.ok(fullNameIn(b, 'summary', 'de') && !fullNameIn(b, 'summary', 'fr') && !fullNameIn(b, 'teaser', 'de'))
-  // Fehlt in älteren Daten oder ohne Rohdaten: leer; nur bekannte Sprachen
-  assert.deepEqual(biz('26.4901').kinds.summary.fullName, [])
-  assert.deepEqual(biz('26.4905').kinds.summary.fullName, [])
-  const odd = normalize({ businesses: [{ id: 1, state: 'teil', kinds: { summary: { state: 'gesperrt', fullName: ['it', 'xx', 3, 'de'] } } }] })
-  assert.deepEqual(odd.businesses[0].kinds.summary.fullName, ['de', 'it'])
-  // Ohne Bearbeitung: nicht freizugeben, kein Übersteuern, auch nicht anderer Regeln
-  const opts = approveOptions({}, b, 'summary', data.labels, data.hard)
-  assert.equal(FULL_NAME_HINT, 'Satz oder Beleg nennt ein Ratsmitglied mit vollem Namen: nur Bearbeiten ohne Namen hilft')
-  assert.equal(opts.de.reason, FULL_NAME_HINT)
-  assert.ok(opts.de.fullName && !opts.de.allowed && !canOverride(opts.de) && !selectable(opts.de, true) && !opts.de.nameOverride)
-  assert.deepEqual(opts.de.checks, [])
-  assert.equal(opts.de.note, null)
-  assert.ok(!opts.fr.fullName && opts.fr.allowed)
-  assert.deepEqual(setLang({}, b, 'summary', 'de', true, true, data.hard), {})
-  assert.deepEqual(setLang({}, b, 'summary', 'de', true, false, data.hard), {})
-  assert.deepEqual(actionsOf(setLang({}, b, 'summary', 'fr', true, false, data.hard), b), [{ kind: 'summary', action: 'approve', languages: ['fr'] }])
-  const hint = fullNameHint(opts)
-  assert.match(hint, /lässt sich nie übersteuern, auch nicht mit «Namensregel übersteuern» \(de\)/)
-  assert.match(hint, /einen Beleg ohne Namen wählen/)
-  assert.equal(fullNameHint(approveOptions({}, biz('26.4903'), 'teaser', data.labels, data.hard)), null)
-  // Das gespeicherte Übersteuern hebt nichts auf (die Daten nennen es nicht unter overridden):
-  // keine gültige Freigabe, der Befund ist hart, auch wenn overridden person_name nennt
-  assert.deepEqual(b.review.kinds.summary.overrides, { de: ['person_name'] })
-  assert.deepEqual(b.kinds.summary.overridden, {})
-  assert.equal(opts.de.approved, false)
-  const name = b.findings.find((f) => f.check === NAME_CHECK)
-  const listed = structuredClone(b)
-  listed.kinds.summary.overridden = { de: [NAME_CHECK] }
-  assert.equal(overriddenIn(listed, name, 'summary', 'de'), false)
-  const loose = { ...name, kind: null, sentence: null }
-  listed.kinds.summary.overridden = { de: [NAME_CHECK], fr: [NAME_CHECK], it: [NAME_CHECK] }
-  assert.equal(overriddenIn(listed, loose, 'summary', 'fr'), false)
-  listed.kinds.summary.fullName = []
-  assert.equal(overriddenIn(listed, loose, 'summary', 'fr'), true)
-  // Nur der volle Name sperrt so: ohne fullName (Nachname) wie bisher mit Übersteuern
-  const lastName = structuredClone(b)
-  lastName.kinds.summary.fullName = []
-  const ln = approveOptions({}, lastName, 'summary', data.labels, data.hard)
-  assert.ok(ln.de.allowed && ln.de.needsOverride)
-  assert.deepEqual(ln.de.checks, [NAME_CHECK])
-  // Ohne gespeicherten Befund (Befunde aus älteren Rohdaten): fullName allein sperrt
-  const old = structuredClone(b)
-  old.findings = []
-  assert.equal(approveOptions({}, old, 'summary', data.labels, data.hard).de.reason, FULL_NAME_HINT)
-  // Zusammen mit einer nie übersteuerbaren Regel: beide Gründe
-  const both = structuredClone(b)
-  both.findings.push({ ...biz('26.4911').findings[0] })
-  assert.equal(approveOptions({}, both, 'summary', data.labels, data.hard).de.reason, `nicht freizugeben, nie übersteuerbar: Zitat steht nicht im amtlichen Text · ${FULL_NAME_HINT}`)
-  // Bearbeitet: gibt die Sprache frei, aber ohne «Namensregel übersteuern»; der Hinweis bleibt
-  const slot = { kind: 'summary', lang: 'de', sentence: 3 }
-  const d = setEdit({}, b, { ...slot, text: 'Eingereicht hat es ein Ratsmitglied.', facts: ['f1'] })
-  const e = approveOptions(d, b, 'summary', data.labels, data.hard)
-  assert.ok(e.de.allowed && e.de.viaEdit && !e.de.nameOverride && !canOverride(e.de))
-  assert.equal(e.de.note, FULL_NAME_HINT)
-  assert.equal(setEditOverride(d, b, 'summary', 'de', [NAME_CHECK], true, data.hard), d)
-  // Steht person_name trotzdem in der Freigabe (von Hand), fällt es mit dem nächsten Schalter weg
-  const forced = setAction(d, b, { kind: 'summary', action: 'approve', languages: ['de'], override: { de: [NAME_CHECK] } })
-  assert.deepEqual(actionsOf(setLang(forced, b, 'summary', 'fr', true, false, data.hard), b), [{ kind: 'summary', action: 'approve', languages: ['de', 'fr'] }])
-  // Andere harte Regeln der bearbeiteten Sprache lassen sich weiter übersteuern, ohne Namensregel
-  const other = structuredClone(b)
-  other.findings.push({ check: 'sentence_without_fact', label: 'Satz ohne Beleg', level: 'fail', hard: true, overridden: false, source: 'regel', lang: 'de', kind: 'summary', sentence: 2, detail: '' })
-  const od = setEdit({}, other, { ...slot, text: 'Eingereicht hat es ein Ratsmitglied.', facts: ['f1'] })
-  const oo = approveOptions(od, other, 'summary', data.labels, data.hard)
-  assert.deepEqual(oo.de.checks, ['sentence_without_fact'])
-  assert.equal(oo.de.note, `harte Regel: Satz ohne Beleg · ${FULL_NAME_HINT}`)
-  const both2 = setEditOverride(od, other, 'summary', 'de', [NAME_CHECK, 'sentence_without_fact'], true, data.hard)
-  assert.deepEqual(actionsOf(both2, other), [{ kind: 'summary', action: 'approve', languages: ['de'], override: { de: ['sentence_without_fact'] } }])
-  // Ohne Bearbeitung nicht übersteuerbar: die Sprache wäre trotz anderer Regel gesperrt
-  assert.deepEqual(approveOptions({}, other, 'summary', data.labels, data.hard).de.checks, [])
-  // Bearbeitung einer anderen Sprache: dort wie bisher mit «Namensregel übersteuern»
-  const fr = approveOptions(setEdit({}, b, { kind: 'summary', lang: 'fr', sentence: 1, text: 'Texte nouveau.', facts: ['f1'] }), b, 'summary', data.labels, data.hard)
-  assert.ok(fr.fr.nameOverride && !fr.fr.fullName)
-})
-
 test('Bearbeitete Sprache, schon vorher freigegeben: Verwerfen stellt die Freigabe wieder her', () => {
   const b = biz('26.4901')
   const slot = { kind: 'summaryEasy', lang: 'fr', sentence: 2 }
   let d = setAction({}, b, { kind: 'summaryEasy', action: 'approve', languages: ['de', 'fr'], override: { fr: ['sentence_without_fact'] } })
   d = setEdit(d, b, { ...slot, text: 'Texte nouveau.', facts: ['f2'] })
-  d = setEditOverride(d, b, 'summaryEasy', 'fr', [NAME_CHECK], true, data.hard)
-  assert.deepEqual(actionsOf(d, b), [{ kind: 'summaryEasy', action: 'approve', languages: ['de', 'fr'], override: { fr: ['person_name', 'sentence_without_fact'] } }])
-  // Beide Häkchen aus: fr bleibt in der Freigabe, denn sie stand schon vorher darin
+  d = setEditOverride(d, b, 'summaryEasy', 'fr', ['fact_marker'], true, data.hard)
+  assert.deepEqual(actionsOf(d, b), [{ kind: 'summaryEasy', action: 'approve', languages: ['de', 'fr'], override: { fr: ['sentence_without_fact', 'fact_marker'] } }])
+  // Beide Regeln aus: fr bleibt in der Freigabe, denn sie stand schon vorher darin
   d = setEditOverride(d, b, 'summaryEasy', 'fr', ['sentence_without_fact'], false, data.hard)
-  d = setEditOverride(d, b, 'summaryEasy', 'fr', [NAME_CHECK], false, data.hard)
+  d = setEditOverride(d, b, 'summaryEasy', 'fr', ['fact_marker'], false, data.hard)
   assert.deepEqual(actionsOf(d, b), [{ kind: 'summaryEasy', action: 'approve', languages: ['de', 'fr'] }])
   // Bearbeitung verworfen: die Freigabe wie vor dem ersten Häkchen
   assert.deepEqual(actionsOf(clearEdit(d, b, slot), b), [{ kind: 'summaryEasy', action: 'approve', languages: ['de', 'fr'], override: { fr: ['sentence_without_fact'] } }])
   // «Rückgängig» nimmt auch das direkte Übersteuern weg; Verwerfen stellt danach nichts her
-  const undone = clearAction(setEditOverride(d, b, 'summaryEasy', 'fr', [NAME_CHECK], true, data.hard), b, 'summaryEasy')
+  const undone = clearAction(setEditOverride(d, b, 'summaryEasy', 'fr', ['fact_marker'], true, data.hard), b, 'summaryEasy')
   assert.deepEqual(actionsOf(undone, b), [])
   assert.deepEqual(clearEdit(undone, b, slot), {})
   // Ablehnen nimmt Bearbeitungen und ihr Übersteuern weg
-  const rejected = setAction(setEditOverride(d, b, 'summaryEasy', 'fr', [NAME_CHECK], true, data.hard), b, { kind: 'summaryEasy', action: 'reject' })
+  const rejected = setAction(setEditOverride(d, b, 'summaryEasy', 'fr', ['fact_marker'], true, data.hard), b, { kind: 'summaryEasy', action: 'reject' })
   assert.deepEqual(payload(rejected)[20264901], { base: b.fileHash, actions: [{ kind: 'summaryEasy', action: 'reject' }], edits: [] })
   assert.equal('held' in rejected[20264901], false)
 })
@@ -588,7 +516,7 @@ test('Entwurf: eine Aktion pro Textart, Bearbeitungen pro Satz, Form wie Spec 6'
   assert.deepEqual(clearAction(setAction({}, b, { kind: 'teaser', action: 'reject' }), b, 'teaser'), {})
   assert.deepEqual(setAction({}, b, { kind: 'teaser', action: 'approve', languages: [] }), {})
   // Übersteuern nur für Sprachen der Freigabe, ohne leere Listen und Doppel; ohne Übersteuern kein Feld
-  const over = setAction({}, b, { kind: 'summaryEasy', action: 'approve', languages: ['fr'], override: { fr: ['sentence_without_fact', 'sentence_without_fact'], de: ['person_name'], it: [] } })
+  const over = setAction({}, b, { kind: 'summaryEasy', action: 'approve', languages: ['fr'], override: { fr: ['sentence_without_fact', 'sentence_without_fact'], de: ['fact_marker'], it: [] } })
   assert.deepEqual(payload(over)[20264901].actions, [{ kind: 'summaryEasy', action: 'approve', languages: ['fr'], override: { fr: ['sentence_without_fact'] } }])
   const plain = setAction({}, b, { kind: 'summaryEasy', action: 'approve', languages: ['de'], override: { fr: ['sentence_without_fact'] } })
   assert.deepEqual(payload(plain)[20264901].actions, [{ kind: 'summaryEasy', action: 'approve', languages: ['de'] }])
@@ -779,8 +707,8 @@ test('Alle Sätze einer Sprache gelöscht: Sprache fällt aus der Freigabe, sons
   assert.equal(kindDraftText(d, b, 'summary', data.labels), 'freigegeben fr, it · 3 Sätze gelöscht')
   // Die Spalte bietet nichts mehr an, und kein Weg legt de wieder in die Freigabe
   const o = approveOptions(d, b, 'summary', data.labels, data.hard).de
-  assert.ok(o.emptied && o.viaEdit && !canOverride(o) && !o.nameOverride && !o.checks.length)
-  assert.deepEqual(setEditOverride(d, b, 'summary', 'de', [NAME_CHECK], true, data.hard), d)
+  assert.ok(o.emptied && o.viaEdit && !canOverride(o) && !o.checks.length)
+  assert.deepEqual(setEditOverride(d, b, 'summary', 'de', ['fact_marker'], true, data.hard), d)
   assert.deepEqual(setLang(d, b, 'summary', 'de', true, false, data.hard), d)
   assert.deepEqual(approveAll(d, b, 'summary', data.hard), d)
   assert.deepEqual(actionsOf(setAction(d, b, { kind: 'summary', action: 'approve', languages: ['de', 'fr'] }), b), [{ kind: 'summary', action: 'approve', languages: ['fr'] }])
@@ -1084,7 +1012,7 @@ test('Satz hinzufügen: hinten anhängen, lückenlos, nie löschen; gibt de frei
   assert.equal(kindMode(gone, b, 'summary'), 'approve')
   // «Text fehlt» gilt mit einem neuen Satz in de nicht mehr; fr und it bleiben ohne Text
   const opts = approveOptions(gone, b, 'summary', data.labels, data.hard)
-  assert.ok(opts.de.viaEdit && opts.de.allowed && !opts.de.blocked.length && opts.de.nameOverride)
+  assert.ok(opts.de.viaEdit && opts.de.allowed && !opts.de.blocked.length)
   assert.deepEqual(opts.fr.blocked, ['missing_text'])
   assert.equal(opts.fr.reason, 'kein Text in dieser Sprache')
   // Alle neuen Sätze weg: kein Entwurf

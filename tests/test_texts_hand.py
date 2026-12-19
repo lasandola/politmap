@@ -113,8 +113,8 @@ def test_hashes_follow_the_documented_formula():
 
 
 def test_hard_checks_come_from_config():
+    # person_name seit 0.22.0 ein Hinweis (warn), keine harte Regel mehr
     assert SETTINGS.hard_checks == {
-        "person_name",
         "sentence_without_fact",
         "unknown_fact",
         "fact_marker",
@@ -122,7 +122,8 @@ def test_hard_checks_come_from_config():
         "missing_text",
         "wrong_language",
     }
-    assert not SETTINGS.is_hard("ai_new_fact") and SETTINGS.is_hard("person_name")
+    assert not SETTINGS.is_hard("ai_new_fact") and SETTINGS.is_hard("fact_marker")
+    assert not SETTINGS.is_hard("person_name") and SETTINGS.level("person_name") == "warn"
     # Ohne Eintrag ist jede Regel hart (keine Freigabe von Hand hebt etwas auf)
     legacy = _settings(lambda r: r.pop("review"))
     assert legacy.is_hard("ai_new_fact")

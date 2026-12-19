@@ -28,8 +28,9 @@ und werden nach Zeitplan neu gerechnet und nur mit grünem Prüfbericht veröffe
 
 ## Unverhandelbar
 
-- Kein Sprachmodell für Zahlen. Keine Auswertungen, Prognosen oder Namen einzelner Ratsmitglieder,
-  auch nicht in Code, Kommentaren oder Doku.
+- Kein Sprachmodell für Zahlen. Keine Auswertungen oder Prognosen einzelner Ratsmitglieder.
+  Namen von Ratsmitgliedern dürfen stehen, wo sie zur Sache gehören (amtliche Texte unverändert,
+  KI-Texte mit Fokus auf der Sache); Testdaten mit erfundenen Namen.
 - Schwellen und Gewichte nur in `config/rules.yaml`, nie im Code; bei Änderung die Version erhöhen.
   Eigene Versionen, nicht nach `rules.yaml` verschieben: `topics.yaml` (Version gehört in den Export),
   `texts.yaml` mit `prompts/` und `glossary.yaml`, `checks.yaml`, `schedule.yaml` (ändern keine Kennzahl).

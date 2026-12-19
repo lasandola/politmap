@@ -91,7 +91,7 @@ const pages = {
         independents:
           'Fraktionslose zählen im Resultat einer Abstimmung, aber nie in einer Auswertung nach Fraktion. Grafiken zeigen sie nur als Anzahl Sitze.',
         names:
-          'Die Auswertung betrachtet keine einzelnen Ratsmitglieder und zeigt keine Namen aus den Stimmlisten. Amtliche Texte, etwa der Gegenstand einer Abstimmung oder der Titel eines Antrags, übernehmen wir unverändert; sie können Namen enthalten.',
+          'Die Auswertung betrachtet keine einzelnen Ratsmitglieder und zeigt keine Namen aus den Stimmlisten. Amtliche Texte, etwa der Gegenstand einer Abstimmung, auch eines Ordnungsantrags, oder der Titel eines Antrags, übernehmen wir unverändert; sie können Namen enthalten.',
         absent:
           '«Ohne Stimme» heisst: nicht teilgenommen, entschuldigt oder anwesend, ohne zu stimmen. Die Ratspräsidentin oder der Ratspräsident stimmt in der Regel nicht.',
       },
@@ -397,12 +397,12 @@ const pages = {
           `Zurzeit schreibt ${label} die Texte (Kennung \`${model}\`), über die Schnittstelle des Schweizer Anbieters Infomaniak und immer mit denselben festen Aufträgen.`,
         writerUnknown: 'Welches Modell einen Text geschrieben hat, steht bei jedem Text.',
         sources:
-          'Quellen sind der amtliche Titel, die Ausgangslage und bei Vorstössen der eingereichte Text, die Begründung und die Stellungnahme des Bundesrats. Nur diese Felder gehen an das Modell. Die Debattenberichte der SDA gehören nicht dazu, weil sie Ratsmitglieder nennen und Entscheide beschreiben.',
+          'Quellen sind der amtliche Titel, die Ausgangslage und bei Vorstössen der eingereichte Text, die Begründung und die Stellungnahme des Bundesrats. Nur diese Felder gehen an das Modell. Die Debattenberichte der SDA gehören nicht dazu, weil sie beschreiben, wie beraten und entschieden wurde. Das zeigt Politmap aus den Abstimmungen.',
         quotes: (button: string) =>
           `Jede Aussage stützt sich auf ein wörtliches Zitat aus der Quelle. Der Code prüft, dass jedes Zitat dort steht und jede Zahl in einem Zitat oder im Titel vorkommt. «${button}» blendet die Zitate ein.`,
         review: (chip: string) =>
           `Ein zweites Modell eines anderen Herstellers prüft jeden deutschen Satz gegen seine Zitate. Findet es einen Widerspruch oder eine Tatsache ohne Beleg, korrigiert das schreibende Modell den Satz einmal. Bleibt der Befund, schreibt es diesen Teil des Textes einmal neu, und das zweite Modell prüft noch einmal. Bleibt auch dann ein Befund, erscheint dieser Teil nicht, zum Beispiel die einfache Sprache; betrifft er den kurzen Einleitungssatz, erscheint gar kein Text. Französisch und Italienisch prüfen Regeln, etwa ob sie dieselben Zahlen nennen wie das Deutsche. Kein Mensch prüft die Texte vor der Veröffentlichung, darum tragen sie den Hinweis «${chip}». Hat ein Mensch eine Sprache geprüft, steht das mit Datum beim Text.`,
-        style: 'Keine Namen, keine Wertungen, nichts darüber, wie abgestimmt wurde. Amtliche Bezeichnungen statt Kampfbegriffe.',
+        style: 'Im Mittelpunkt steht die Sache: Namen nur, wo sie dafür wichtig sind. Keine Wertungen, nichts darüber, wie abgestimmt wurde. Amtliche Bezeichnungen statt Kampfbegriffe.',
         languages:
           'Die Texte gibt es auf Deutsch, Französisch und Italienisch. Geschrieben wird auf Deutsch, Französisch und Italienisch sind Übersetzungen davon, mit den amtlichen Bezeichnungen der Parlamentsdienste. Jeder KI-Text nennt Modell, Prüfstatus, Quelle und Downloaddatum.',
         // Texte von Menschen (config/texts.yaml 0.20.2): Kennzeichnung wie am Text, aus src/i18n (m.ai, m.rd)

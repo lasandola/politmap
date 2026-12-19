@@ -208,7 +208,7 @@ def test_translate_with_failed_check_appears_and_dashboard_says_why(api, stored,
     assert "summary" in state.released
     assert state.kinds["summary"].langs == {"de": "hand", "fr": "released", "it": "released"}
     src = stored["sources"][BID]
-    out, reason = export_record(copy.deepcopy(after), src, names=stored["names"])
+    out, reason = export_record(copy.deepcopy(after), src)
     assert reason == "" and all(out["summary"][lang] for lang in LANGS)
     summary = _dashboard_kind(stored)
     assert summary["state"] == "freigegeben" and summary["why"] == []

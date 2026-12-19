@@ -24,8 +24,8 @@ Zuständig: Agent `pipeline`. Regeln der Rechnung: `docs/methode.md`. Aufbau: `d
   auch pro Abstimmungstyp, Sachbereich und in Spannweiten. Darunter nur Anzahlen, keine Anteile.
 - «Übrige» (Fraktionslose, Fraktionen unter der Mindestgrösse) nie nach Stimme aufteilen, nur Anzahl Sitze.
 - Ständerats-Abstimmungen tragen keine Session; Zuordnung über das Datum.
-- Keine Personennamen in Code, Kommentaren, Tests oder Logs, auch nicht bei Mutationen («Nachfolge
-  in der FDP-Fraktion»).
+- Keine Auswertung einzelner Ratsmitglieder. Tests mit erfundenen Namen; Mutationen und Logs
+  beschreiben Fraktionen («Nachfolge in der FDP-Fraktion»), nicht Personen.
 - KI-Texte (`pipeline/texts/`): SDA-Meldungen gehen nie ans Modell, Zahlen nur aus Zitat oder Titel,
   Schreiben und Prüfen aus verschiedenen Modellfamilien. Claude schreibt keine Texte.
 

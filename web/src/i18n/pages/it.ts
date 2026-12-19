@@ -87,7 +87,7 @@ const pages: PageMessages = {
         independents:
           'I parlamentari senza gruppo contano nel risultato di una votazione, ma mai in un’analisi per gruppo. I grafici li mostrano solo come numero di seggi.',
         names:
-          'L’analisi non considera i singoli parlamentari e non mostra nomi tratti dagli elenchi di voto. I testi ufficiali, come l’oggetto di una votazione o il titolo di una proposta, sono ripresi senza modifiche; possono contenere nomi.',
+          'L’analisi non considera i singoli parlamentari e non mostra nomi tratti dagli elenchi di voto. I testi ufficiali, come l’oggetto di una votazione, anche di una mozione d’ordine, o il titolo di una proposta, sono ripresi senza modifiche; possono contenere nomi.',
         absent:
           '«Senza voto» significa: non ha partecipato, scusato oppure presente senza votare. Di regola la presidente o il presidente della Camera non vota.',
       },
@@ -388,12 +388,12 @@ const pages: PageMessages = {
           `Attualmente ${label} scrive i testi (identificativo \`${model}\`), tramite l’interfaccia del fornitore svizzero Infomaniak e sempre con le stesse istruzioni fisse.`,
         writerUnknown: 'Ogni testo indica quale modello l’ha scritto.',
         sources:
-          'Le fonti sono il titolo ufficiale, la situazione iniziale e, per gli interventi, il testo depositato, la motivazione e il parere del Consiglio federale. Solo questi campi vengono trasmessi al modello. I resoconti dei dibattiti dell’ATS non ne fanno parte, perché nominano parlamentari e descrivono decisioni.',
+          'Le fonti sono il titolo ufficiale, la situazione iniziale e, per gli interventi, il testo depositato, la motivazione e il parere del Consiglio federale. Solo questi campi vengono trasmessi al modello. I resoconti dei dibattiti dell’ATS non ne fanno parte, perché descrivono come il Parlamento ha discusso e deciso. Politmap lo mostra a partire dalle votazioni.',
         quotes: (button) =>
           `Ogni affermazione si basa su una citazione letterale della fonte. Il codice verifica che ogni citazione vi si trovi e che ogni numero figuri in una citazione o nel titolo. «${button}» visualizza le citazioni.`,
         review: (chip) =>
           `Un secondo modello di un altro produttore verifica ogni frase tedesca rispetto alle sue citazioni. Se trova una contraddizione o un fatto senza fonte, il modello che scrive corregge la frase una volta. Se il rilievo rimane, il modello che scrive riscrive una volta questa parte del testo e il secondo modello verifica di nuovo. Se rimane ancora un rilievo, questa parte non viene pubblicata, per esempio la versione in lingua semplice; se riguarda la breve frase introduttiva, non viene pubblicato alcun testo. Il francese e l’italiano sono controllati da regole, per esempio perché indichino gli stessi numeri del tedesco. Nessuna persona verifica i testi prima della pubblicazione, per questo portano la dicitura «${chip}». Se una persona ha verificato una lingua, ciò figura con la data accanto al testo.`,
-        style: 'Nessun nome, nessun giudizio, nulla su come si è votato. Designazioni ufficiali invece di termini militanti.',
+        style: 'Al centro c’è l’oggetto: nomi solo se pertinenti per l’oggetto. Nessun giudizio, nulla su come si è votato. Designazioni ufficiali invece di termini militanti.',
         languages:
           'I testi esistono in tedesco, francese e italiano. Sono scritti in tedesco e poi tradotti in francese e italiano con le designazioni ufficiali dei Servizi del Parlamento. Ogni testo IA indica modello, stato della verifica, fonte e data del download.',
         hand: (written, unreviewed, reviewed) =>

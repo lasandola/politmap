@@ -46,7 +46,7 @@ Monitors, Lizenz und Quellenangabe.
    Seiten mit `noindex`.
 6. **Betrieb:** `.kpis` mit Ziffer, `a.home-cta` vorhanden, keine externen Quellen (CSP), Dateizahl im Build.
 7. **Inhalt:** Wortlaut nach `docs/ui.md`, Zahlen der richtigen Zeit zugeordnet, Rechtsregeln korrekt,
-   unter 30 nur Anzahlen, keine Personennamen.
+   unter 30 nur Anzahlen, Namen von Ratsmitgliedern nur, wo sie zur Sache gehören.
 
 Bericht: Checkliste mit Befunden (Kennung, Ort, Schwere: Fehler, Hinweis), ohne Änderungen am Code.
 
@@ -66,8 +66,8 @@ Exporte nur die Schema-Tests). Den Hook richtet `.claude/settings.json` beim Sta
 
 KI-Texte ohne Export: `uv run python -m checks texts --raw data/raw [--files …] [--json …]` prüft
 Dateien unter `content/businesses/` mit den Regeln von `checks/` gegen die Rohdaten (Zitat im
-amtlichen Text jedes Snapshots mit dem Geschäft, kein voller Name eines Ratsmitglieds, Form der
-Textarten, die erscheinen). Rohdaten lokal mit `uv run monitor texts download --legislature 52`.
+amtlichen Text jedes Snapshots mit dem Geschäft, Form der Textarten, die erscheinen; Namen von
+Ratsmitgliedern nur als Hinweis). Rohdaten lokal mit `uv run monitor texts download --legislature 52`.
 Aufruf, Kennungen und Ausgabe: `checks/README.md`, Abschnitt «KI-Texte ohne Export».
 
 Textbefund sperrt nur den Text (Entscheid E1): `checks verify … --text-findings <liste.json>`

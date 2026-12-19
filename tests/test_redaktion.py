@@ -465,7 +465,7 @@ def test_ki_dashboard(site):
                         "kind": "summary",
                         "action": "approve",
                         "languages": ["de", "fr"],
-                        "override": {"de": ["person_name", "sentence_without_fact"]},
+                        "override": {"de": ["sentence_without_fact", "fact_marker"]},
                     }
                 ],
                 "edits": [
@@ -498,8 +498,9 @@ def test_ki_dashboard(site):
     assert FakeGitHub.dispatches == []
     # Übersteuern nur mit harter Regel und für eine freigegebene Sprache
     for override in (
-        {"it": ["person_name"]},
+        {"it": ["fact_marker"]},
         {"de": ["number_not_in_quotes"]},
+        {"de": ["person_name"]},  # seit config/texts.yaml 0.22.0 ein Hinweis
         {"de": []},
         {"de": ["quote_not_found"]},
         {"de": ["missing_text"]},

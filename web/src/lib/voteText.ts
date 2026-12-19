@@ -1,13 +1,13 @@
 import type { LocalizedText, VoteType } from '../data/types'
 import { subjectText } from './votes'
 
-// Wortlaut einer Abstimmung, der auf den Seiten erscheinen darf. Der Gegenstand
-// von Ordnungsanträgen und die Bedeutung von Ja und Nein nennen oft Ratsmitglieder: Ordnungsanträge
-// darum nur mit ihrem Typ, Ja und Nein nur, wenn der Wortlaut einer festen Formel aus den Regeln
-// entspricht (rules.yaml stories.yes_means_*, im Export unter source.rules). Ändert keine Zahl.
+// Wortlaut einer Abstimmung, der auf den Seiten erscheint. Der Gegenstand steht im Wortlaut der Quelle,
+// auch bei Ordnungsanträgen und mit Namen von Ratsmitgliedern (Entscheid 19.12.2026: Namen dürfen
+// genannt werden); leer nur, wenn er bloss den Typ nennt. Ja und Nein nur, wenn der Wortlaut einer
+// festen Formel aus den Regeln entspricht (rules.yaml stories.yes_means_*, im Export unter
+// source.rules): Die Website zeigt die Bedeutung als kurze Formel. Ändert keine Zahl.
 
 export function shownSubject(subject: string, voteType: VoteType, rules: Record<string, unknown> | undefined, label: string): string {
-  if (voteType === 'procedural') return ''
   return subjectText(subject, voteType, rules, label)
 }
 

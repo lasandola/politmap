@@ -23,4 +23,4 @@ Methode unklar, wird sie zuerst in `docs/methode.md` präzisiert (Hauptthread en
   diagnostizierbar ist (Artefakte sind aus der Cloud nicht ladbar).
 - Laufzeit mit Rohdaten: ganze Legislatur Nationalrat rund 85 s und 450 MB. Ohne Rohdaten beide Räte
   rund 8 s (nutzt der Hook), `--latest-session` unter 1 s.
-- Keine Personennamen in Code, Kommentaren, Tests oder Logs.
+- Keine Auswertung einzelner Ratsmitglieder. Tests mit erfundenen Namen.

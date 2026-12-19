@@ -28,8 +28,8 @@ const LANGS = ['de', 'fr', 'it'];
 // (override, seit 0.19.0); NOT_OVERRIDABLE nie (ohne Satz gibt es nichts freizugeben, und die
 // Website zeigt das Zitat eines Belegs als amtlichen Wortlaut). Fest hier statt aus ki-texte.json,
 // damit die Prüfung nicht von einer fehlenden oder veralteten Dashboard-Datei abhängt.
-const HARD_CHECKS = ['person_name', 'sentence_without_fact', 'unknown_fact', 'fact_marker',
-    'wrong_language'];
+// person_name ist seit config/texts.yaml 0.22.0 ein Hinweis (warn) und keine harte Regel mehr.
+const HARD_CHECKS = ['sentence_without_fact', 'unknown_fact', 'fact_marker', 'wrong_language'];
 const NOT_OVERRIDABLE = ['missing_text', 'quote_not_found'];
 const MAX_BUSINESSES = 50;          // Geschäfte pro Entwurf
 const MAX_EDITS = 60;               // bearbeitete Sätze pro Geschäft

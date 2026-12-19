@@ -268,45 +268,44 @@ def test_new_hard_findings_are_reported_without_text(stored):
 NAMED = "Laut Muster soll das Gesetz gelten."  # erfundener Name aus den Testdaten
 
 
-def test_edit_naming_a_member_invalidates_the_whole_draft(stored):
-    """Bearbeitung mit neuem Befund person_name: ganzer Entwurf ungültig, keine Datei geändert,
-    Meldung ohne Satztext und ohne Namen (docs/texte.md, Entwurf übernehmen)."""
+def test_edit_naming_a_member_is_taken_over(stored):
+    """Seit 0.22.0 (Entscheid vom 19.12.2026): Eine Bearbeitung mit Namen eines Ratsmitglieds
+    wird übernommen, person_name steht als Hinweis (warn) an Textart, Sprache und Satz;
+    Zusammenfassung und Commit nennen weder Satz noch Namen."""
     content = stored["content"]
-    paths = [store.path_for(b, content) for b in (BID, 20260002)]
-    digests = [store.file_hash(p) for p in paths]
     named = {"kind": "summary", "lang": "fr", "sentence": 1, "text": NAMED, "facts": ["f1"]}
     fine = {"kind": "summary", "lang": "de", "sentence": 1, "text": NEW, "facts": ["f1"]}
     approve = {"kind": "teaser", "action": "approve", "languages": ["de"]}
-    with pytest.raises(review.DraftError) as e:
-        _apply(
-            stored,
-            {
-                BID: _draft(content, actions=[approve], edits=[fine]),
-                20260002: _draft(content, 20260002, edits=[named]),
-            },
-        )
-    message = str(e.value)
-    expected = "26.999 summary fr: Bearbeitung nennt vermutlich ein Ratsmitglied, nicht übernommen"
-    assert message == expected
-    assert [store.file_hash(p) for p in paths] == digests
-    md = review.summary_markdown(review.Result(), message)
-    assert "Muster" not in md and "Laut" not in md
-    # Mehrere Stellen: jede genannt, in der Folge Textart, Sprache
     edits = [
         {"kind": "summaryEasy", "lang": "it", "sentence": 1, "text": NAMED, "facts": ["f1"]},
         {"kind": "teaser", "lang": "de", "sentence": 1, "text": NAMED, "facts": ["f1"]},
     ]
-    with pytest.raises(review.DraftError) as e:
-        _apply(stored, {BID: _draft(content, edits=edits)})
-    assert str(e.value).startswith("26.999 teaser de: Bearbeitung nennt")
-    assert "; 26.999 summaryEasy it: Bearbeitung nennt" in str(e.value)
-    assert store.file_hash(paths[0]) == digests[0]
+    result = _apply(
+        stored,
+        {
+            BID: _draft(content, actions=[approve], edits=[fine, *edits]),
+            20260002: _draft(content, 20260002, edits=[named]),
+        },
+    )
+    hints = {
+        bid: [
+            (x["text"], x["lang"], x["sentence"], x["level"])
+            for x in store.load(bid, content)["checks"]["rules"]
+            if x["check"] == "person_name"
+        ]
+        for bid in (BID, 20260002)
+    }
+    assert hints == {
+        BID: [("teaser", "de", 1, "warn"), ("summaryEasy", "it", 1, "warn")],
+        20260002: [("summary", "fr", 1, "warn")],
+    }
+    md = review.summary_markdown(result) + " ".join(review.commit_lines(result))
+    assert "Muster" not in md and "Laut" not in md and "person_name" not in md
 
 
 def test_name_already_in_the_text_does_not_block(stored):
-    """Nur mehr Befunde person_name als vorher sperren: Eine Bearbeitung, die einen schon
-    gespeicherten Namen in einem anderen Satz stehen lässt, geht durch und entfernt ihn nicht
-    still; ein Satz, der den Namen entfernt, ebenso."""
+    """Der Hinweis person_name folgt dem Text: Eine Bearbeitung, die einen Namen entfernt, lässt
+    ihn wegfallen; eine Bearbeitung eines anderen Satzes lässt ihn stehen."""
     content = stored["content"]
     record = store.load(BID, content)
     record["texts"]["de"]["summary"][0]["text"] = NAMED
@@ -326,19 +325,22 @@ def test_name_already_in_the_text_does_not_block(stored):
     assert [x["check"] for x in after["checks"]["rules"]].count("person_name") == 1
 
 
-def test_edit_without_member_names_is_refused(stored):
-    """Ohne Namen aus den Rohdaten lässt sich person_name nicht prüfen: keine Bearbeitung."""
+def test_edit_without_member_names_is_taken_over(stored):
+    """Ohne Namen aus den Rohdaten (seit 0.22.0): Bearbeitungen werden übernommen, ein
+    gespeicherter Hinweis person_name bleibt wie zuletzt gerechnet (mit der heutigen Stufe)."""
     content = stored["content"]
-    digest = store.file_hash(store.path_for(BID, content))
+    record = store.load(BID, content)
+    old = {"check": "person_name", "level": "fail", "lang": "de", "text": "teaser",
+           "sentence": 1, "detail": "Satz nennt ein Ratsmitglied"}  # fmt: skip
+    record["checks"]["rules"].append(old)
+    store.write(record, content)
     edit = {"kind": "summary", "lang": "de", "sentence": 1, "text": NEW, "facts": ["f1"]}
     parsed = review.parse({"businesses": {str(BID): _draft(content, edits=[edit])}}, SETTINGS)
-    with pytest.raises(review.DraftError, match="nicht prüfbar"):
-        review.apply_draft(parsed, SETTINGS, stored["sources"], None, content)
-    assert store.file_hash(store.path_for(BID, content)) == digest
-    # Freigabe ohne Bearbeitung braucht die Namen nicht
-    approve = {"kind": "teaser", "action": "approve", "languages": ["de"]}
-    parsed = review.parse({"businesses": {str(BID): _draft(content, actions=[approve])}}, SETTINGS)
     assert review.apply_draft(parsed, SETTINGS, stored["sources"], None, content).changes
+    after = store.load(BID, content)
+    assert after["texts"]["de"]["summary"][0]["text"] == NEW
+    kept = [x for x in after["checks"]["rules"] if x["check"] == "person_name"]
+    assert kept == [{**old, "level": "warn"}]
 
 
 def test_reject_reset_and_no_op(stored):
@@ -412,16 +414,14 @@ def test_cli_apply_draft(stored, tmp_path, capsys):
     draft.write_text(json.dumps({"businesses": {str(BID): _draft(content, edits=[edit])}}))
     with pytest.raises(SystemExit, match="keine Rohdaten"):
         main([*args[:4], "--raw", str(tmp_path / "leer"), "--content", str(content)])
-    # Bearbeitung nennt ein Ratsmitglied: Exit ungleich 0, Datei gleich, nichts vom Satz im Log
-    digest = store.file_hash(store.path_for(BID, content))
+    # Bearbeitung nennt ein Ratsmitglied (seit 0.22.0): übernommen, nichts vom Satz im Log
     named = {"kind": "teaser", "lang": "it", "sentence": 1, "text": NAMED, "facts": ["f1"]}
     draft.write_text(json.dumps({"businesses": {str(BID): _draft(content, edits=[named])}}))
-    with pytest.raises(SystemExit) as e:
-        main([*args, "--content", str(content)])
-    assert "26.999 teaser it: Bearbeitung nennt vermutlich ein Ratsmitglied" in str(e.value.code)
-    assert store.file_hash(store.path_for(BID, content)) == digest
-    text = summary.read_text(encoding="utf-8")
-    assert "nicht übernommen" in text and "Muster" not in text and "Muster" not in str(e.value)
+    main([*args, "--content", str(content)])
+    out = capsys.readouterr().out
+    assert "26.999 teaser: bearbeitet (it)" in out and "Muster" not in out
+    assert store.load(BID, content)["texts"]["it"]["teaser"][0]["text"] == NAMED
+    assert "Muster" not in summary.read_text(encoding="utf-8")
 
 
 def test_draft_record_is_not_mutated(stored):

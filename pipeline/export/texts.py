@@ -6,9 +6,8 @@ Abbildung nach docs/texte.md, «Für den Export». Übernommen wird ein Text nur
   0.15.0) oder eine gültige Freigabe von Hand ihn aufhebt (weiche Befunde seit 0.17.0, harte,
   deren Regel sie ausdrücklich übersteuert, seit 0.19.0): Dann erscheinen die freien
   Textarten, die gesperrte bleibt in allen Sprachen leer (release_state in
-  pipeline/texts/checks.py). Mit den Namen der Ratsmitglieder aus den Rohdaten dieses Exports:
-  Eine Textart mit vollem Namen (Vor- und Nachname) in einem Satz oder einem Beleg einer
-  Sprache erscheint nie, auch nicht übersteuert,
+  pipeline/texts/checks.py). Namen von Ratsmitgliedern sperren seit config/texts.yaml 0.22.0
+  nicht mehr (Hinweis person_name, Entscheid vom 19.12.2026),
 - er nicht verworfen oder wegen geänderter Quelle markiert ist (review.status),
 - seine Quelle noch dieselbe ist wie in den Rohdaten dieses Exports (source.hash) und
 - er jede erscheinende Textart in allen Sprachen des Exports hat.
@@ -39,7 +38,7 @@ from datetime import date
 from pathlib import Path
 
 from ..texts import store
-from ..texts.checks import last_translation, names_for, release_state, written_languages
+from ..texts.checks import last_translation, release_state, written_languages
 from ..texts.settings import TextSettings, load_text_settings
 from ..texts.source import BusinessSource, load_sources
 
@@ -153,7 +152,6 @@ def export_record(
     labels: dict[str, str] | None = None,
     settings: TextSettings | None = None,
     file_hash: str | None = None,
-    names=None,
     held: dict[str, list[str]] | None = None,
 ) -> tuple[dict | None, str]:
     """Exportform eines Texts, oder None mit dem Grund, warum er draussen bleibt.
@@ -161,8 +159,6 @@ def export_record(
     labels: lesbarer Name pro Modellschlüssel (config/texts.yaml models.<key>.label).
     file_hash: SHA-256 (Hex) der Datei content/businesses/<id>.yaml, aus der record gelesen
     wurde; der Export nennt die ersten FILE_HASH_CHARS Zeichen (fileHash).
-    names: Namen der Ratsmitglieder aus den Rohdaten (pipeline.texts.checks.names_for); eine
-    Textart mit vollem Namen in Satz oder Beleg bleibt gesperrt (release_state).
     held: Textarten, die checks beanstandet hat, mit den Codes (held_by_checks); sie sind
     gesperrt und stehen mit den Codes unter checks.withheldByChecks. Ist der Teaser darunter,
     erscheint nichts (Grund «von checks zurückgehalten»).
@@ -171,7 +167,7 @@ def export_record(
     review = record.get("review") or {}
     held = held or {}
     settings = settings or load_text_settings()
-    state = release_state(record, settings, names=names, held=held)
+    state = release_state(record, settings, held=held)
     released, reason = state.released, state.reason
     if not released:
         return None, reason
@@ -221,8 +217,7 @@ def export_record(
         "checks": {
             # Mit gesperrter Textart oder Freigabe von Hand trotz fail warn: Die erschienenen
             # Textarten haben nur Befunde fail, die eine gültige Freigabe von Hand aufhebt:
-            # weiche, und seit 0.19.0 harte, deren Regel sie ausdrücklich übersteuert (nie einen
-            # vollen Namen, release_state mit names).
+            # weiche, und seit 0.19.0 harte, deren Regel sie ausdrücklich übersteuert.
             "status": "warn" if withheld or checks["status"] == "fail" else checks["status"],
             # Lief eine KI-Prüfung durch eine zweite Modellfamilie? Im MVP nein.
             "aiCheck": bool(checks.get("ai")),
@@ -278,16 +273,13 @@ class BusinessTexts:
         withhold = withhold or {}
         settings = load_text_settings()
         sources = load_sources(snapshots, LANGS, settings.source_fields)
-        # Dieselben Einzelstimmen wie die Nachrechnung der Berichte (Snapshots der Sessionen):
-        # Ein voller Name in Satz oder Beleg sperrt die Textart, auch übersteuert
-        names = names_for(snapshots, settings)
         labels = {k: m["label"] for k, m in settings.raw["models"].items() if m.get("label")}
         out = cls()
         loaded: set[int] = set()
         for record, digest in store.all_records_hashed(content):
             bid = int(record["id"])
             loaded.add(bid)
-            args = (record, sources.get(bid), labels, settings, digest, names)
+            args = (record, sources.get(bid), labels, settings, digest)
             exported, reason = export_record(*args)
             if exported is not None and bid in withhold:
                 if held := held_by_checks(exported, withhold[bid]):

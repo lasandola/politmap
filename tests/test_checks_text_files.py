@@ -5,6 +5,10 @@ Ratsmitgliedern», «Freigabe pro Textart») und config/texts.yaml (source.field
 sind von Hand gebaut, in der Form von ws.parl.ch ({url, downloaded_at, payload}); die
 Ratsmitglieder sind erfunden. Jeder Fall mit Befund ist eine Mutationsprobe: eine absichtlich
 falsche Datei, die rot werden muss, neben derselben Datei ohne Fehler, die grün bleibt.
+
+Namen von Ratsmitgliedern (config/texts.yaml 0.22.0, Entscheid vom 19.12.2026): person_name und
+person_name_fact sind nur Warnungen, nie Fehler, nicht in --json und ohne Einfluss auf den
+Exit-Code.
 """
 
 from __future__ import annotations
@@ -94,12 +98,23 @@ def save(folder: Path, doc: dict) -> Path:
     return path
 
 
-def check(tmp_path: Path, doc: dict, raws=None) -> list[tuple]:
+def check(tmp_path: Path, doc: dict, raws=None, warnings: bool = True) -> list[tuple]:
+    """Befunde (Code, Textart, Sprache, Stelle); warnings False: nur die Fehler."""
     if raws is None:
         snapshot(tmp_path / "raw")
         raws = [tmp_path / "raw"]
     result, _ = run_texts([save(tmp_path / "content", doc)], raws)
-    return [(f.code, f.kind, f.lang, f.where) for f in result.findings]
+    items = result.findings if warnings else result.errors
+    return [(f.code, f.kind, f.lang, f.where) for f in items]
+
+
+def names_are_warnings(tmp_path: Path, doc: dict, raws=None) -> None:
+    """Jeder Namensbefund ist eine Warnung: kein Fehler, die Datei besteht."""
+    if raws is None:
+        raws = [tmp_path / "raw"]
+    result, _ = run_texts([save(tmp_path / "content", doc)], raws)
+    assert result.ok and result.errors == []
+    assert {f.severity for f in result.findings} == {"warning"}
 
 
 def test_clean_file_passes(tmp_path):
@@ -166,15 +181,16 @@ def test_business_not_in_raw_is_only_a_note(tmp_path):
 
 
 @pytest.mark.parametrize("form", [FULL, "Muster Anna", "Anna\u00a0Muster"])
-def test_full_name_in_sentence_is_error(tmp_path, form):
+def test_full_name_in_sentence_is_a_warning(tmp_path, form):
     doc = stored()
     doc["texts"]["it"]["summaryEasy"][1]["text"] = f"Laut {form} gilt das."
     got = check(tmp_path, doc)
     assert got == [("person_name", "summaryEasy", "it", "texts.it.summaryEasy[1]")]
+    names_are_warnings(tmp_path, doc)
 
 
 def test_last_name_alone_is_not_a_full_name(tmp_path):
-    """Nur die volle Form (b) macht den Datenlauf rot; Nachnamen prüft die Pipeline."""
+    """Nur die volle Form (b) meldet checks texts; Nachnamen meldet die Pipeline (Hinweis)."""
     doc = stored()
     doc["texts"]["de"]["summary"][0]["text"] = "Muster sagt etwas."
     assert check(tmp_path, doc) == []
@@ -191,6 +207,7 @@ def test_full_name_in_cited_quote_hits_every_citing_sentence(tmp_path):
     assert {c for c, *_ in got} == {"person_name"}
     assert {(k, lang) for _, k, lang, _ in got} == {(k, lang) for k in KINDS for lang in LANGS}
     assert ("person_name", "teaser", "de", "texts.de.teaser[1].facts[f2]") in got
+    names_are_warnings(tmp_path, doc, [raw])
 
 
 @pytest.mark.parametrize("key", ["facts", "rejectedFacts"])
@@ -200,6 +217,7 @@ def test_full_name_in_fact_without_sentence(tmp_path, key):
             "quote": "Der Bundesrat wird beauftragt"}  # fmt: skip
     doc.setdefault(key, []).append(fact)
     assert check(tmp_path, doc) == [("person_name_fact", None, "de", f"{key}[f9]")]
+    names_are_warnings(tmp_path, doc)
 
 
 def test_empty_sentence_in_visible_kind_is_error(tmp_path):
@@ -274,14 +292,47 @@ def test_cli_exit_codes_json_and_no_names(tmp_path):
     r = _cli("--raw", str(raw), "--files", str(bad), "--json", str(out))
     assert r.returncode == 1
     data = json.loads(out.read_text(encoding="utf-8"))
-    assert {(x["kind"], x["lang"], x["code"], x["rule"]) for x in data} >= {
-        ("teaser", "de", "person_name", "person_name"),
-        ("summary", "it", "text_quote_not_found", "quote_not_found"),
+    assert ("summary", "it", "text_quote_not_found", "quote_not_found") in {
+        (x["kind"], x["lang"], x["code"], x["rule"]) for x in data
     }
+    # Namen nur als Warnung im Log, nie in --json (das hielte das Geschäft zurück)
+    assert {x["code"] for x in data} == {"text_quote_not_found"}
+    assert "warning P4 person_name" in r.stdout
     assert all(x["business"] == "26.4001" and x["id"] == BID for x in data)
     for text in (r.stdout, r.stderr, out.read_text(encoding="utf-8")):
         assert "Muster" not in text and "Anna" not in text
     assert "in der Datei" in r.stdout
+
+
+def test_cli_name_alone_passes(tmp_path):
+    """Seit config/texts.yaml 0.22.0: Eine Datei, die nur einen vollen Namen nennt, besteht
+    (Exit 0, --json leer), mit einer Warnung im Log, ohne den Namen."""
+    raw = tmp_path / "raw"
+    snapshot(raw)
+    doc = stored()
+    doc["texts"]["de"]["teaser"][0]["text"] = f"{FULL} verlangt eine Abgabe."
+    out = tmp_path / "befunde.json"
+    r = _cli("--raw", str(raw), "--files", str(save(tmp_path / "c", doc)), "--json", str(out))
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert json.loads(out.read_text(encoding="utf-8")) == []
+    assert "warning P4 person_name" in r.stdout and "1 Warnungen" in r.stdout
+    assert "Muster" not in r.stdout and "Anna" not in r.stdout
+
+
+def test_cli_without_ballots_checks_quotes_and_hides_them(tmp_path):
+    """Ohne Einzelstimmen unter --raw kein Abbruch mehr (die Namen sperren nichts): Zitate
+    werden geprüft, aber nie ausgegeben, und ein Hinweis sagt, dass keine Namen gesucht wurden.
+    Mutationsprobe: ein Zitat, das nicht im amtlichen Text steht, bleibt rot."""
+    raw = tmp_path / "raw"
+    (snapshot(raw) / "votings" / "7_p000.json").unlink()
+    good = save(tmp_path / "ok", stored())
+    r = _cli("--raw", str(raw), "--files", str(good))
+    assert r.returncode == 0 and "text_names_unchecked" in r.stdout
+    doc = stored()
+    doc["facts"][0]["quote"] = "Anna Muster und eine Steuer"
+    r = _cli("--raw", str(raw), "--files", str(save(tmp_path / "bad", doc)))
+    assert r.returncode == 1 and "text_quote_not_found" in r.stdout
+    assert "Muster" not in r.stdout and "Steuer" not in r.stdout
 
 
 def test_cli_without_snapshots_is_usage_error(tmp_path):

@@ -112,7 +112,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -174,7 +174,7 @@ checks:
     sentence: 1
     detail: miglior
   - check: person_name
-    level: fail
+    level: warn
     lang: it
     text: summary
     sentence: 2
@@ -186,7 +186,7 @@ checks:
     sentence: 4
     detail: 16 Wörter, Ziel 15
   - check: person_name
-    level: fail
+    level: warn
     lang: it
     text: summaryEasy
     sentence: 4

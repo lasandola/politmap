@@ -258,7 +258,7 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   erst beim ersten Fokus. Treffer gruppiert: Geschäfte (bis 4, «Alle n zeigen»), Abstimmungen (Knöpfe je Rat zur
   gefilterten Liste der laufenden Legislatur), Seiten. Ohne Akzente und Gross/klein, alle Wörter, Nummer genau,
   ein Tippfehler nur ohne andere Treffer. Markierung mit `.hit`, nie `<mark>`. Combobox mit Listboxen,
-  Esc schliesst und leert nicht. Nie Namen von Ratsmitgliedern.
+  Esc schliesst und leert nicht. Kein Treffer für Ratsmitglieder: Der Index enthält Geschäfte und Seiten.
 - Abstimmungsliste der Legislatur `/{lang}/{rat}/leg52/votes/`: nach Session gegliedert, neuste zuerst und offen,
   Abschnitte laden beim Aufklappen, je 50 Abstimmungen. Filter `?q=` aus dem Suchindex, Sessionen ohne Treffer
   ausgeblendet, die zwei neusten mit Treffern offen; gefilterte Ansichten `noindex`.
@@ -438,7 +438,7 @@ Tokens:
   Geschäftsnummer im Linknamen (klein in der zweiten Zeile), damit gleiche Titel unterscheidbar bleiben
   (WCAG 2.4.4). Passt das Zeichen ohne bekannte Ja-Bedeutung nicht zum Resultat, statt «20:13» nur
   «20 Ja / 13 Nein». «Der ganze Tag: ‹Kurzname›» mit Anzahl Abstimmungen als Kästchen,
-  Beratungstag und der knappsten Abstimmung klein, ohne Gegenstand (er nennt teils Ratsmitglieder).
+  Beratungstag und der knappsten Abstimmung klein, ohne Gegenstand.
 - «Wer mit wem – Geschäft für Geschäft» (Tafel IG6Sache): Zeilen wie in den Listen (Stern nach Abstimmung,
   «Ja = Ablehnung» oder nur Stimmen mit Wort wie in «Ausserdem entschieden»). Der Kasten darunter nennt
   die häufigste Mehrheit des ersten Rats mit Muster (Nationalrat vor Ständerat), bei Gleichstand auf

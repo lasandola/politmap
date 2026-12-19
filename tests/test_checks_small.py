@@ -30,7 +30,7 @@ RULES = load_rules()
 EXPORTS = Path("web/public/data/sessions")
 RAW = Path("data/raw/parl_ws")
 # Hinweise und Warnungen echter Daten, die mit wenigen Abstimmungen nichts zu tun haben
-NOISE = {"case_unchecked", "person_name_official", "vacancy", "not_recomputed", "rules_version_old"}
+NOISE = {"case_unchecked", "vacancy", "not_recomputed", "rules_version_old"}
 
 
 def _shares(obj: object, path: str = ""):
