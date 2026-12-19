@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { useI18n } from '../i18n'
 import { AiIcon, PenIcon } from '../icons/ui'
 import type { AiMark } from '../lib/aiTexts'
-import { patternClass } from '../lib/reise'
 import { TopicIcon } from '../viz/Topics'
 
 // Kleine Bausteine der Seiten Geschäft, Geschäfte, Abstimmung und Abstimmungen: KI-Hinweis kurz,
@@ -45,10 +44,6 @@ export function AiNote({ mark }: { mark: AiMark }) {
       </span>
     </p>
   )
-}
-
-export function PatternSwatch({ index }: { index: number | null | undefined }) {
-  return <span className={`rd-swatch ${patternClass(index)}`} aria-hidden="true" />
 }
 
 // Aufklapper wie auf den Tafeln (weisse Karte, Haarlinie): Überschrift mit Knopf, Anzahl klein darüber

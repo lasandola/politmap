@@ -1,13 +1,15 @@
 import { type Dispatch, type SetStateAction } from 'react'
 import type { Group, SessionReport, VoteSummary } from '../data/types'
-import { formatDayShort, pick, useI18n } from '../i18n'
+import { formatDayShort, listJoin, pick, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
-import { Chevron, PatternSwatch, RdAccordion } from '../layout/RdParts'
+import { Chevron, RdAccordion } from '../layout/RdParts'
+import { abbrs } from '../lib/groups'
 import { isBusinessKey } from '../lib/keyVote'
-import { patternOfVoteIndex } from '../lib/patterns'
 import { type CouncilSlug, votePath } from '../lib/route'
 import { markParts, markRanges } from '../lib/search'
-import { businessRuns } from '../lib/votes'
+import { businessRuns, patternOfVote } from '../lib/votes'
+import { MajorityPattern } from '../viz/MajorityPattern'
+import { usePatternText } from '../lib/usePatternText'
 import { localSubject } from '../i18n/subjects'
 import { shownSubject } from '../lib/voteText'
 import { useKept } from '../lib/keep'
@@ -128,27 +130,32 @@ function VoteRow({ v, report, council, scope, alone }: { v: VoteSummary; report:
   const subject = [localSubject(shownSubject(pick(v.subject, lang), v.voteType, report.source.rules, m.voteType[v.voteType]), lang), v.draft?.number ? m.rd.biz.draft(v.draft.number) : '']
     .filter(Boolean)
     .join(' · ')
-  const pat = patternOfVoteIndex(v)
+  // Mehrheitsmuster der Abstimmung (Fraktionen oben in der Mehrheit, unten in der Minderheit, auf der
+  // Linie gespalten oder enthalten) und als Notiz die Fraktionen der Mehrheit; ersetzt Musterkästchen und Legende
+  const patternText = usePatternText()
+  const entries = patternOfVote(report.groups, v)
+  const inMajority = entries.filter((e) => e.side === 'in').map((e) => e.code)
+  const note = v.filtered ? m.rd.biz.tipFiltered : inMajority.length ? m.rd.biz.rowMajority(listJoin(abbrs(report.groups, inMajority, lang), m)) : ''
   // Umrandet nur, wo es etwas hervorhebt: Steht die Abstimmung über einen Vorstoss allein in ihrer
   // Gruppe, bleibt sie ohne Rahmen (sonst wären in Sessionen mit vielen Vorstössen fast alle umrandet)
   const key = isBusinessKey(v) && !(alone && v.voteType === 'proposal')
   return (
     <li>
-      {/* Das Kästchen des Musters wächst beim Wechsel zum Musterzeichen der Abstimmung */}
-      <Link className={`rd-row${key ? ' is-key' : ''}`} href={votePath(lang, council, scope, v.id)} share={(a) => a.querySelector('.rd-swatch')}>
+      {/* Das Muster wächst beim Wechsel zur Karte im Kopf der Abstimmung */}
+      <Link className={`rd-row${key ? ' is-key' : ''}`} href={votePath(lang, council, scope, v.id)} share={(a) => a.querySelector('.pattern')}>
         <span className="rd-row-when">{v.start.slice(11, 16)}</span>
         <span className="rd-row-what">
           <strong>{subject || m.voteType[v.voteType]}</strong>
           {subject && <span className="rd-row-type">{m.voteType[v.voteType]}</span>}
+          {/* Sichtbar nur die Mehrheit; vorgelesen das ganze Muster samt Minderheit und gespaltenen Fraktionen */}
+          {note && <span className="rd-row-maj" aria-hidden={!v.filtered && entries.length > 0 ? true : undefined}>{note}</span>}
+          {!v.filtered && entries.length > 0 && <span className="visually-hidden">{patternText(entries, report.groups)}</span>}
         </span>
         <span className="rd-row-res">
           <span aria-hidden="true">{m.sessionPage.result(v.result.yes, v.result.no)}</span>
           <span className="visually-hidden">{`${m.sessionPage.resultSpoken(v.result.yes, v.result.no)}, ${m.vote[v.result.outcome]}`}</span>
         </span>
-        <span className="rd-row-pat">
-          <PatternSwatch index={pat} />
-          <span className="rd-row-pat-t">{v.filtered ? m.votes.notCounted : pat != null ? m.rd.votes.pattern(pat + 1) : m.rd.votes.rest}</span>
-        </span>
+        <span className="rd-row-pat">{entries.length > 0 && <MajorityPattern entries={entries} groups={report.groups} size="row" decorative />}</span>
         <Chevron />
       </Link>
     </li>

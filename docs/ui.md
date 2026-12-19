@@ -121,6 +121,10 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Vorschau: mit Maus beim Darüberfahren über ein Kästchen (bleibt beim Überfahren offen, Esc schliesst), auf
   Touch (`hover: none` oder grober Zeiger) ist ein Tag die Tippfläche und öffnet direkt unter der Vorlage
   eine Tageskarte mit ‹ › und Schliessen. «Alle Abstimmungen» nennt «Mehrheit: ‹Fraktionen›» statt «Muster 1».
+- Liste der Abstimmungen ohne Musterlegende (19.12.2026): Jede Zeile zeigt das Mehrheitsmuster der
+  Abstimmung (Kacheln in Fraktionsfarben, oben Mehrheit, unten Minderheit, auf der Linie gespalten) und
+  darunter die Notiz «Mehrheit: ‹Fraktionen›», bei nicht gezählten «Nicht gezählt: …». Vorgelesen wird das
+  ganze Muster. Der Filter «Muster n: ‹Fraktionen›» bleibt.
 - Unter 30 gezählten Abstimmungen nur Anzahlen, auch in Teilen-Bildern und kopierten Sätzen (M5).
 - Graue Sitze: «ohne ausgewertete Fraktion».
 - Datenstand im Kopf jeder Seite als Kapsel (`layout/StandCapsule.tsx`, 16.12.2026): ein Wert für alle
