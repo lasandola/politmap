@@ -84,12 +84,24 @@ def _sha256(data: bytes) -> str:
 
 
 def build(
-    dist: Path, out: Path, *, tag: str, commit: str, run: str, fingerprint: str, created: datetime
+    dist: Path,
+    out: Path,
+    *,
+    tag: str,
+    commit: str,
+    run: str,
+    fingerprint: str,
+    created: datetime,
+    base: dict | None = None,
 ) -> dict:
     """Schreibt website.tar.gz und manifest.json nach out und gibt das Verzeichnis zurück.
 
     Das Archiv ist reproduzierbar: sortiert, ohne Besitzer, alle Dateien mit Zeit `created`
     (so erkennt der Webserver nach jedem Stand neue Dateien, wie nach einem FTP-Upload).
+
+    `base`: Verzeichnis des Pakets, aus dem dist entpackt wurde (Lauf nur mit status.json). Dann
+    fehlen die Dateien der Redaktion in dist; `omitted` und `privateRun` kommen aus `base`, damit
+    das Hosting sie weiter aus dem Artefakt jenes Laufs holt oder vom aktiven Stand übernimmt.
     """
     if not WEBSITE_TAG.match(tag):
         raise ValueError(f"Tag ungültig: {tag!r}")
@@ -114,6 +126,10 @@ def build(
             entries[rel] = {"size": len(data), "sha256": _sha256(data)}
     gz.close()
     archive = raw.getvalue()
+    private_run = int(run)
+    if base is not None:
+        omitted = sorted(set(omitted) | set(base.get("omitted", [])))
+        private_run = int(base.get("privateRun", base["run"]))
     out.mkdir(parents=True, exist_ok=True)
     (out / ARCHIVE).write_bytes(archive)
     manifest = {
@@ -131,8 +147,36 @@ def build(
         "files": entries,
         # Nicht im Paket (PRIVATE): Das Hosting darf sie beim Umschalten nicht verlieren.
         "omitted": omitted,
+        # Lauf, dessen Artefakt «website» die Dateien unter `omitted` enthält.
+        "privateRun": private_run,
     }
     (out / MANIFEST).write_bytes(manifest_bytes(manifest))
+    return manifest
+
+
+def unpack(folder: Path, dest: Path) -> dict:
+    """Entpackt ein Paket (website.tar.gz und manifest.json in folder) nach dest, nur die im
+    Verzeichnis genannten Dateien, jede gegen ihre Prüfsumme. Gibt das Verzeichnis zurück."""
+    manifest = json.loads((folder / MANIFEST).read_bytes())
+    archive = (folder / ARCHIVE).read_bytes()
+    if _sha256(archive) != manifest["archive"]["sha256"]:
+        raise ValueError("Prüfsumme des Pakets falsch")
+    files = manifest["files"]
+    seen = set()
+    with tarfile.open(fileobj=io.BytesIO(archive), mode="r:gz") as tar:
+        for member in tar:
+            if not member.isfile() or member.name not in files or member.name in seen:
+                continue
+            check_path(member.name)
+            data = tar.extractfile(member).read()
+            if _sha256(data) != files[member.name]["sha256"]:
+                raise ValueError(f"Prüfsumme falsch: {member.name!r}")
+            target = dest / member.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            seen.add(member.name)
+    if seen != set(files):
+        raise ValueError("Datei fehlt im Paket")
     return manifest
 
 

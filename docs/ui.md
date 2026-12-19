@@ -104,6 +104,11 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Vorstoss-Abstimmung, die allein in ihrer Gruppe steht, ohne Rahmen. Die wichtigen Entscheide der Session (KeyVotes,
   Markierung im Teppich, `isKeyVote`) bleiben bei Schluss- und Gesamtabstimmungen, sonst gingen die
   Gesetze unter den vielen Vorstössen unter.
+- Reise der Geschäftsseite ohne Musterfarben (19.12.2026, Tafel ReiseEinfach): Kästchen einfarbig, die
+  entscheidende Abstimmung hohl mit Rand; Legende nur Beschlüsse und «umrandet». Das Muster steht in der
+  Vorschau: mit Maus beim Darüberfahren über ein Kästchen (bleibt beim Überfahren offen, Esc schliesst), auf
+  Touch (`hover: none` oder grober Zeiger) ist ein Tag die Tippfläche und öffnet direkt unter der Vorlage
+  eine Tageskarte mit ‹ › und Schliessen. «Alle Abstimmungen» nennt «Mehrheit: ‹Fraktionen›» statt «Muster 1».
 - Unter 30 gezählten Abstimmungen nur Anzahlen, auch in Teilen-Bildern und kopierten Sätzen (M5).
 - Graue Sitze: «ohne ausgewertete Fraktion».
 - Datenstand im Kopf jeder Seite als Kapsel (`layout/StandCapsule.tsx`, 16.12.2026): ein Wert für alle
@@ -115,8 +120,10 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   der Seite Daten (Kachel «Abgerufen»); die Abrufzeit sonst nur in der Quellenzeile im Fuss und auf
   der Seite Daten. Beschreibungen vorläufiger Seiten: «Satz. (Vorläufig, Stand …)». Verhalten der Kapsel
   (Entscheid 17.12.2026): ein Knopf mit `aria-expanded`. Nach dem Laden offen, nach 7 s weich zugeklappt auf Symbol
-  und Zustandswort («Vorläufig», «Abgeschlossen»); Maus darüber (nur Geräte mit Überfahren) klappt auf und sie
-  bleibt offen, Tippen, Klicken oder Enter schaltet um. Die Wahl gilt für den ganzen Besuch. Zugeklappt wird nur
+  und Zustandswort («Vorläufig», «Abgeschlossen»); Maus darüber (nur Geräte mit Überfahren) klappt auf, Tippen,
+  Klicken oder Enter schaltet um. Jedes Aufklappen klappt nach 7 s wieder zu, auch von Hand
+  geöffnet (Entscheid 19.12.2026); liegt die Maus dann noch darauf, erst beim Verlassen.
+  Zustand und Frist gelten über Seitenwechsel. Zugeklappt wird nur
   abgeschnitten (Spalte 0fr), der ganze Satz bleibt für Leseprogramme im Baum; Bewegung in `--motion-switch`,
   bei reduzierter Bewegung sofort (Ausnahme zu «Bedienelemente bewegen sich nie»). Vorrendern und Einbettungen:
   immer offen, kein Zeitgeber. Neue Daten (`lib/standUpdate.ts`, `lib/useStandUpdate.ts`): Solange die Seite
