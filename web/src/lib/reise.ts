@@ -188,9 +188,3 @@ export function routePath(points: { x: number; y: number }[]): string {
   })
   return d
 }
-
-// CSS-Klasse der Farbe eines Musters (Cornflower-Abstufung 1 bis 4, styles.css), grau für nicht gezählt
-// oder übrige Mehrheit
-export function patternClass(i: number | null | undefined): string {
-  return i != null && i >= 0 && i < 4 ? `rd-pat-${i + 1}` : 'rd-pat-rest'
-}

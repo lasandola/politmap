@@ -18,7 +18,6 @@ import { activeTopic, topicFieldsOf, topicLabel, topicStat, useTopicParam, voteI
 import { chronological } from '../lib/votes'
 import { localSubject } from '../i18n/subjects'
 import { Link } from '../layout/Link'
-import { GroupNames } from '../layout/NameList'
 import { FilterNote, useFilterParts } from '../layout/FilterNote'
 import { hasVoteFilter, knownGroups, matchesVoteFilter } from '../lib/voteFilter'
 import { useVoteFilter } from '../lib/useVoteFilter'
@@ -28,10 +27,10 @@ import { EmptyState } from '../layout/States'
 
 const COUNCIL = { nr: 'NR', sr: 'SR' } as const
 
-// Liste aller Abstimmungen einer Session: roter Kopf mit
-// Rat zum Umschalten, Filter (Suche, Session, Thema, Mehrheit, Reihenfolge), Legende der Muster und
-// die Tage als Aufklapper. Filter in der Adresse (?q=, ?thema=, ?muster=, ?order=), damit sie beim
-// Sprachwechsel bleiben; gefilterte Ansichten ohne Index. Dazu die Filter, mit denen eine Zahl auf
+// Liste aller Abstimmungen einer Session: roter Kopf mit Rat zum Umschalten, Filter (Suche,
+// Session, Thema, Mehrheit, Reihenfolge) und die Tage als Aufklapper. Jede Zeile trägt ihr
+// Mehrheitsmuster selbst, darum ohne Legende. Filter in der Adresse (?q=, ?thema=, ?muster=,
+// ?order=), damit sie beim Sprachwechsel bleiben; gefilterte Ansichten ohne Index. Dazu die Filter, mit denen eine Zahl auf
 // ihre Abstimmungen führt (?mehrheit=, ?geschaeft=, ?gezaehlt=, ?geschlossen=, lib/voteFilter.ts).
 // title: Titel der Seite aus App.tsx (wie document.title)
 export function VotesPage({ report, council, scope, sessions, title }: { report: SessionReport; council: CouncilSlug; scope: string; sessions: IndexedSession[]; title: string }) {
@@ -118,7 +117,7 @@ export function VotesPage({ report, council, scope, sessions, title }: { report:
         <p className="rd-lead-sub rd-lead-l"><BoldCount text={m.rd.votes.lead(all.length, days, done, newestFirst)} /></p>
       </PageHero>
 
-      {/* Filter und Legende über dem Abschnitt wie auf der Tafel DSAbstimmungen */}
+      {/* Filter über dem Abschnitt wie auf der Tafel DSAbstimmungen */}
       <div className="wrap rd-filters-wrap">
         <div className="rd-filters" role="group" aria-label={m.votes.filters}>
           <label className="rd-field rd-search">
@@ -177,21 +176,6 @@ export function VotesPage({ report, council, scope, sessions, title }: { report:
             </select>
           </label>
         </div>
-        {patterns.length > 0 && (
-          <ul className="rd-legend-row rd-pat-legend" aria-label={m.rd.votes.legend}>
-            {patterns.map((p, i) => (
-              <li key={i}>
-                <span className={`rd-swatch rd-pat-${i + 1}`} aria-hidden="true" />
-                {`${m.rd.votes.pattern(i + 1)}${m.punct.colon}`}
-                <span><GroupNames codes={p.majority} groups={report.groups} council={council} scope={scope} lang={lang} /></span>
-              </li>
-            ))}
-            <li>
-              <span className="rd-swatch rd-pat-rest" aria-hidden="true" />
-              {m.rd.votes.rest}
-            </li>
-          </ul>
-        )}
         <p className="rd-status-line" aria-live="polite">
           {topic && `${topicLabel(report, topic, lang)} · `}
           {m.votes.shown(shown.length, all.length)}

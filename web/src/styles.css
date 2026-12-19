@@ -4315,7 +4315,6 @@ a:hover > .rd-sq { stroke: var(--focus); stroke-width: 2; }
 .rd-legend-row li { display: inline-flex; align-items: center; gap: 8px; }
 .rd-legend-k { font-weight: 600; }
 .rd-swatch { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: var(--rd-pat-rest); }
-.rd-swatch.rd-pat-1 { background: var(--rd-pat-1); } .rd-swatch.rd-pat-2 { background: var(--rd-pat-2); } .rd-swatch.rd-pat-3 { background: var(--rd-pat-3); } .rd-swatch.rd-pat-4 { background: var(--rd-pat-4); }
 .rd-swatch.is-key { box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 3px var(--rd-key-ring); }
 .rd-stations { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
 
@@ -4343,9 +4342,10 @@ a:hover > .rd-sq { stroke: var(--focus); stroke-width: 2; }
 .rd-row-when { font: 400 13px/1.3 var(--font); color: var(--sec); font-variant-numeric: tabular-nums; }
 .rd-row-what { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .rd-row-what strong { font: 500 15px/1.35 var(--font); }
-.rd-row-type, .rd-row-ag { font: 400 13px/1.35 var(--font); color: var(--sec); }
+.rd-row-type, .rd-row-ag, .rd-row-maj { font: 400 13px/1.35 var(--font); color: var(--sec); }
 .rd-row-res { font: 700 15px var(--font); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rd-row-pat { display: inline-flex; align-items: center; gap: 8px; font: 400 14px var(--font); }
+.rd-row-pat .pattern { flex: none; display: block; }
 .rd-chev-r { color: var(--sec); }
 
 /* Filter */
@@ -4370,7 +4370,6 @@ a:hover > .rd-sq { stroke: var(--focus); stroke-width: 2; }
 .on-brand .rd-seg-item:not(.is-on):hover { background: rgb(255 255 255 / 14%); color: var(--on-brand); }
 @media (pointer: coarse) { .rd-seg-item { min-height: 44px; } }
 .rd-status-line { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font: 400 14px/1.4 var(--font); color: var(--sec); }
-.rd-pat-legend { color: var(--ink); }
 
 /* Geschäftsliste: Karten */
 .rd-cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
@@ -4427,7 +4426,7 @@ a:hover > .rd-sq { stroke: var(--focus); stroke-width: 2; }
 .rd-acc-body[hidden] { display: none; }
 .rd-date.is-small { font-size: 11px; }
 .rd-sec .vote-table { width: 100%; }
-.rd-days .rd-row { grid-template-columns: 56px minmax(0, 1fr) auto minmax(0, 120px) 18px; }
+.rd-days .rd-row { grid-template-columns: 56px minmax(0, 1fr) auto auto 18px; }
 .rd-seg { flex-wrap: wrap; max-width: 100%; }
 @media (max-width: 640px) { .rd-seg { border-radius: 22px; } .rd-seg-item { white-space: normal; text-align: center; } }
 @media (max-width: 640px) { .rd-lead-main { flex-wrap: wrap; } }
