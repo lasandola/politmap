@@ -10,6 +10,7 @@ ohne Code anzufassen.
 | --- | --- | --- |
 | `home.json` | Startseite | Titel, Grundsätze (Karten); der Sitzrechner in der Werkstatt hat seine Texte im Code |
 | `nuggets.json` | Startseite, Session-Seite, Ratsseite, Abstimmung, Fraktion und Legislatur (im Editor eigene Seite) | Häppchen: kurze Erklärungen, die neben Grafiken aufklappen (Frage, Kernsatz, Erklärung, Grundlage) |
+| `workshop.json` | Werkstatt (im Editor eigene Seite) | Je Frage drei kurze Erklärungen: worum es geht, was es zeigt, wozu (Felder `what`, `says`, `use`) |
 | `about.json` | Über uns | ganze Seite |
 | `strategy.json` | Angebot | ganze Seite |
 | `method.json` | Methode | Kicker, Titel, Einleitung, Titel und Lead jedes Abschnitts |
@@ -50,6 +51,11 @@ Feld hat, steht im Schema, und jeder muss in jeder Sprache vorkommen.
   z. B. «Art. 148, 149 und 156», auch Bereiche «Art. 89 bis 93», «art. 89 à 93», «art. 84 e da 89 a
   93»): Fundstellen von Gesetzen sind keine Zahlen aus Regeln oder Daten (A45). Die Kataloge geben
   sie als `m.nuggets.<id>` heraus.
+- Werkstatt (`workshop.json`): Die Einträge sind fest (`ids` im Schema, gleich den Ankern der Fragen:
+  `robust`, `by-type`, `per-business`, `axis`, `axis-experts`, `cohesion`, `calculator`, `flow`);
+  Hinzufügen und Löschen nur per PR (dabei `WorkshopExplainId` in `web/src/content/index.ts` nachführen).
+  Die Sätze gelten für Session und Legislatur und nennen keine Zahlen; die Rechnung erklärt die
+  Einleitung darunter im Code.
 - `npm test` probt die Prüfung mit typischen Fehlern.
 - Die Website importiert die Dateien beim Build. Zur Laufzeit wird nichts nachgeladen.
 

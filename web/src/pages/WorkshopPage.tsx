@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import type { WorkshopExplain, WorkshopExplainId } from '../content'
 import type { AggregateHead, GroupCode, SessionReport } from '../data/types'
 import { listJoin, pct, pick, useI18n } from '../i18n'
 import { usePages } from '../i18n/pages'
@@ -26,12 +27,32 @@ import { type SpanGroup, SpanChart } from '../viz/method/SpanChart'
 
 const ALT_KEYS = ['center_counts_right', 'center_counts_left', 'center_both_sides'] as const
 
+// Drei kurze Erklärungen unter dem Titel jeder Frage (content/seiten/workshop.json, Redaktion):
+// worum es geht, was die Zahl zeigt, wozu sie dient. Danach die bisherige Einleitung zur Rechnung.
+// «Wie eine Mehrheit entsteht» erklärt sich selbst und hat keinen Eintrag.
+function Explain({ id }: { id: string }) {
+  const w = usePages().workshop
+  const e: WorkshopExplain | undefined = w.explain[id as WorkshopExplainId]
+  if (!e) return null
+  return (
+    <dl className="ws-explain">
+      {(['what', 'says', 'use'] as const).map((k) => (
+        <div key={k}>
+          <dt>{w.labels[k]}</dt>
+          <dd>{e[k]}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
 function Question({ id, n, title, intro, children, wide = false }: { id: string; n: number; title: string; intro?: string; children: React.ReactNode; wide?: boolean }) {
   const { m } = useI18n()
   return (
     <section id={id} className={`ws-card${wide ? ' wide' : ''}`} aria-labelledby={`${id}-h`}>
       <p className="ws-kicker">{m.workshop.question(n)}</p>
       <h2 id={`${id}-h`}>{title}</h2>
+      <Explain id={id} />
       {intro && <p className="ws-intro">{intro}</p>}
       {children}
     </section>

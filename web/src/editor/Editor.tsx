@@ -9,6 +9,7 @@ import home from '../content/seiten/home.json'
 import method from '../content/seiten/method.json'
 import nuggets from '../content/seiten/nuggets.json'
 import strategy from '../content/seiten/strategy.json'
+import workshop from '../content/seiten/workshop.json'
 import { navigate } from '../lib/route'
 import { type Doc, addItem, fieldOf, fromHtml, getAt, itemOf, moveItem, removeItem, setText, textFields, toHtml } from './model'
 import { type Session, publish } from './api'
@@ -25,7 +26,7 @@ import { PanelNav } from './RedNav'
 
 const schema = schemaJson as unknown as ContentSchema
 // Dieselben Objekte, die die Kataloge lesen: Änderungen hier erscheinen sofort auf der Seite
-const docs: Record<string, Doc> = { home, nuggets, about, strategy, method, data } as unknown as Record<string, Doc>
+const docs: Record<string, Doc> = { home, nuggets, workshop, about, strategy, method, data } as unknown as Record<string, Doc>
 const original = JSON.stringify(docs)
 const originalDocs = JSON.parse(original) as Record<string, Doc>
 

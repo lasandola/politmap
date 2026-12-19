@@ -4,11 +4,12 @@
 // Texte setzen sie nur ein. Inline-Auszeichnung für <Rich>: **fett**, `Regelschlüssel`,
 // [Text](#anker) für einen Abschnitt, [Text](@data) für eine andere Seite, [Text](https://…).
 import type { Vals } from '../../pages/doc/vals'
-import { fill, localize } from '../../content'
+import { explainById, fill, localize } from '../../content'
 import about from '../../content/seiten/about.json'
 import data from '../../content/seiten/data.json'
 import method from '../../content/seiten/method.json'
 import strategy from '../../content/seiten/strategy.json'
+import workshop from '../../content/seiten/workshop.json'
 
 const methodHead = localize(method, 'de', 'method')
 const dataHead = localize(data, 'de', 'data')
@@ -796,6 +797,13 @@ const pages = {
   },
   strategy: localize(strategy, 'de', 'strategy'),
   about: localize(about, 'de', 'about'),
+  // Werkstatt: drei kurze Erklärungen je Frage (content/seiten/workshop.json), nach id der Frage
+  workshop: {
+    labels: { what: 'Worum es geht', says: 'Was es zeigt', use: 'Wozu' },
+    get explain() {
+      return explainById(localize(workshop, 'de', 'workshop').items)
+    },
+  },
 }
 
 export type PageMessages = typeof pages
