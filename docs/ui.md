@@ -27,7 +27,9 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Tacha nur für Themen-Chips und Sitz und i-Punkt des Logos auf Rot. Dunkel eigene Werte (`--primary`
   hell), nie automatisch invertiert.
 - Status mit Wort, nie nur Farbe: entschieden Cornflower 10 mit Haarlinie, unterwegs weiss mit
-  gestrichelter Linie, Hinweis Cardinal 10 mit Sienna. Kein Grün, kein Orange. Einzige Ausnahme: der Zustand
+  gestrichelter Linie, Hinweis Cardinal 10 mit Sienna. Kein Grün, kein Orange. Ausnahmen: «Abgeschlossen»
+  auf der Seite Daten und «Erledigt» auf der Geschäftsseite grün mit Haken (`--ok*`, Entscheid 19.12.2026;
+  nah an der Farbe der Grünen, aber nie in Grafiken und immer mit Wort), nicht die Kapsel im Kopf; und der Zustand
   der Prüfung auf der Seite Daten (aktiv Grün, Nachlauf Orange, pausiert Grau, verzögert Cardinal, `--st-*`,
   immer mit Wort; Tafel DSDaten, 16.12.2026) und dieselben Werte auf der Seite Status der Redaktion
   (Tafel DSStatus, 17.12.2026).
