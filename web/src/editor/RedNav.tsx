@@ -12,10 +12,10 @@ import type { View } from './view'
 // Klebend (17.12.2026): Nur die Pille bleibt beim Scrollen oben stehen (.rs-head, editor.css), der
 // rote Kopf darunter scrollt weg. RedNav misst ihre Höhe als --rn-h am Root (schmal wird sie
 // zweizeilig); daraus rechnen der rote Kopf, die klebenden Köpfe in KI-Texte und scroll-padding.
-// Solange der rote Kopf unter ihr liegt, bleibt sie helles Glas wie in der Tafel; sobald Inhalt
-// unter ihr durchläuft, bekommt sie eine rote Glasfläche (is-over), damit die weisse Schrift
-// lesbar bleibt. Das passt besser als eine immer rote Fläche: oben auf dem Verlauf sieht sie so
-// aus wie bisher und wechselt erst dort, wo sich der Grund ändert.
+// Solange unter ihr nur der rote Grund liegt, bleibt sie klares Glas wie in der Tafel; sobald Inhalt
+// unter ihr durchläuft, schon die Schrift im roten Kopf, wird sie neutrales Milchglas mit dunkler
+// Schrift (is-over, wie die Navigation der Website, Entscheid 19.12.2026). Ohne backdrop-filter und
+// bei reduzierter Transparenz gibt es kein klares Glas über Inhalt: dann gleich beim Scrollen.
 
 export function Account({ session, className }: { session: Session | null; className: string }) {
   // Konto: Stand der Veröffentlichungen, Notfallcodes, Token, Abmelden (deploy/redaktion/index.php)
@@ -37,11 +37,17 @@ export function RedNav({ view, onSwitch, session, children }: { view: View; onSw
     if (!el) return
     const root = document.documentElement
     const band = document.querySelector('.rs-band')
+    // Erster Inhalt im roten Kopf: der Hero unter dem Abstand für die Pille
+    const content = band?.querySelector('.rs-hero-in') ?? band
+    const clearGlass = CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)')
+    const opaque = matchMedia('(prefers-reduced-transparency: reduce)')
     let frame = 0
-    // Inhalt unter der Pille, sobald die Unterkante des roten Kopfs über ihrer Unterkante liegt
+    // Inhalt unter der Pille, sobald die Oberkante des Heros über ihrer Unterkante liegt
     const check = () => {
       frame = 0
-      setOver(band ? band.getBoundingClientRect().bottom < el.getBoundingClientRect().bottom : false)
+      if (!content) return setOver(false)
+      const bottom = el.getBoundingClientRect().bottom
+      setOver(!clearGlass || opaque.matches ? window.scrollY > 0 : content.getBoundingClientRect().top < bottom + 2)
     }
     const later = () => {
       if (!frame) frame = requestAnimationFrame(check)
@@ -57,7 +63,9 @@ export function RedNav({ view, onSwitch, session, children }: { view: View; onSw
     if (band) ro.observe(band)
     addEventListener('scroll', later, { passive: true })
     addEventListener('resize', later)
+    opaque.addEventListener('change', later)
     return () => {
+      opaque.removeEventListener('change', later)
       ro.disconnect()
       removeEventListener('scroll', later)
       removeEventListener('resize', later)

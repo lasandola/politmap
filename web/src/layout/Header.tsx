@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { DocIcon, HemiIcon, ListIcon, OverviewIcon, SearchIcon } from '../icons/nav'
 import { LANGS, catalogs, useI18n } from '../i18n'
 import { sectionPath, withLang } from '../lib/route'
+import { BRAND_AREA_EVENT, brandArea } from '../lib/useBrandBox'
 import { BrandMark, BrandName } from './BrandMark'
 import { Link } from './Link'
 import { SiteSearch } from './SiteSearch'
@@ -37,12 +38,19 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
-  // Kopf klebt auf allen Breiten oben (Entscheid 17.12.2026). Ganz oben steht die Navigation ohne eigene
-  // Fläche auf dem Rot; sobald die Seite gescrollt ist (is-stuck), malt der Kopf kein Rot mehr und nur
-  // die Navigation schwebt als Glas-Pille, darunter die Kapsel Datenstand im selben Glas (styles.css,
-  // «Kopf und Statusleiste»).
-  const [stuck, setStuck] = useState(false)
-  useEffect(() => {
+  // Kopf klebt auf allen Breiten oben (Entscheid 17.12.2026) und liegt durchsichtig über dem roten
+  // Seitenkopf, der Verlauf läuft unter ihm durch (lib/useBrandBox.ts). Glas ohne Farbe (Entscheid
+  // 19.12.2026), drei Zustände (styles.css, «Kopf und Statusleiste»):
+  // ganz oben ohne Fläche auf dem Rot; gescrollt, solange unter der Pille nur Rot liegt, klares Glas
+  // mit weisser Schrift (is-stuck); sobald Inhalt darunter liegt, auch der des roten Kopfs, neutrales
+  // Milchglas mit dunkler Schrift (nav-on-page, cap-on-page). Pille und Kapsel Datenstand wechseln
+  // zusammen, sobald eine der beiden über Inhalt liegt. Ohne backdrop-filter und bei reduzierter
+  // Transparenz gibt es kein klares Glas: gescrollt dann immer die (fast) deckende neutrale Fläche.
+  // Layout-Effekt: Die erste Prüfung läuft vor dem Zeichnen, sonst zeigte eine schon gescrollt geladene
+  // Seite ein Bild lang weisse Schrift ohne Glas über dem Inhalt. Vor dem ersten Messen der roten Fläche
+  // gilt gescrollt das Milchglas; das Messen meldet sich danach (BRAND_AREA_EVENT).
+  const [glass, setGlass] = useState('')
+  useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
     let frame = 0
@@ -50,9 +58,27 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
     let lastY = window.scrollY
     // Bei sehr niedrigem Fenster klebt der Kopf nicht (styles.css, max-height: 500px): dann kein Glas
     const sticky = () => getComputedStyle(el).position === 'sticky'
+    const clearGlass = CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)')
+    const opaque = matchMedia('(prefers-reduced-transparency: reduce)')
+    // Liegt unter dem Rechteck etwas anderes als das Rot? Klares Glas nur, solange die Unterkante über
+    // dem ersten Inhalt im roten Kopf (in derselben Spalte) und über dem Ende des Rots liegt
+    // (lib/useBrandBox.ts); danach bleibt es Milchglas, auch über leerem Rot weiter unten.
+    const onPage = (r: DOMRect | undefined) => {
+      if (!r || !r.height) return false
+      if (!clearGlass || opaque.matches) return true
+      const bottom = r.bottom + window.scrollY + 2
+      if (bottom > brandArea.bottom) return true
+      return brandArea.boxes.some((b) => b.right > r.left && b.left < r.right && b.top < bottom)
+    }
     const check = () => {
       frame = 0
-      setStuck(window.scrollY > 0 && sticky())
+      if (!(window.scrollY > 0 && sticky())) {
+        setGlass('')
+        return
+      }
+      // Pille und Kapsel wechseln zusammen: ein Glas für den ganzen Kopf
+      const page = onPage(el.querySelector('.site-pill')?.getBoundingClientRect()) || onPage(el.querySelector('.stand-bar .stand-cap')?.getBoundingClientRect())
+      setGlass(page ? 'is-stuck nav-on-page cap-on-page' : 'is-stuck')
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(check)
@@ -82,21 +108,25 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
     check()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', schedule, { passive: true })
+    window.addEventListener(BRAND_AREA_EVENT, schedule)
+    opaque.addEventListener('change', schedule)
     el.addEventListener('focusin', onFocusIn)
     return () => {
       if (frame) cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', schedule)
+      window.removeEventListener(BRAND_AREA_EVENT, schedule)
+      opaque.removeEventListener('change', schedule)
       el.removeEventListener('focusin', onFocusIn)
     }
   }, [])
   return (
-    <header className={stuck ? 'site-header is-stuck' : 'site-header'} ref={ref}>
+    <header className={glass ? `site-header ${glass}` : 'site-header'} ref={ref}>
       <a className="skip-link" href="#main">
         {m.skipToContent}
       </a>
-      {/* Kopf ohne eigene Fläche auf dem roten Verlauf, gescrollt als Glas-Pille (Entscheid 17.12.2026):
-          Logo, Menü, Suche, Sprachen, Thema */}
+      {/* Kopf ohne eigene Fläche auf dem roten Verlauf, gescrollt als Glas-Pille (Entscheide 17.12.2026,
+          19.12.2026): Logo, Menü, Suche, Sprachen, Thema */}
       <div className="wrap">
         <div className="site-pill">
         <div className="brand-group">
@@ -137,7 +167,7 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
         </div>
       </div>
       {/* Statusleiste: Datenstand als Glas-Kapsel unter der Navigation, auf jeder Seite am selben Ort,
-          klebt mit dem Kopf (Entscheid 17.12.2026). Ohne Kapsel ohne Höhe. */}
+          klebt mit dem Kopf (Entscheid 17.12.2026), im selben Glas wie die Pille. Ohne Kapsel ohne Höhe. */}
       <div className="stand-bar" role="region" aria-label={m.status.standRegion}>
         <div className="wrap" ref={standSlot} />
       </div>
