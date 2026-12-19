@@ -36,7 +36,7 @@ Zuständig: Agent `betrieb`. Runbook: `docs/betrieb.md`.
   den ersten Versuch, Starts der Website von Hand nie. Artefakt `metanet-status` für das Dashboard. Secrets `METANET_STATUS_URL`, `METANET_SERVER` nur
   als env der Schritte mit `deploy metanet` bzw. `deploy klasse --metanet`; Servername nie in Log,
   Artefakt, Issue (Artefakte des öffentlichen Repos sind öffentlich).
-- Upload ohne FTP (im Aufbau, docs/betrieb.md): Job «paket» legt nach grünem Prüfbericht den
+- Upload ohne FTP (docs/betrieb.md): Job «paket» legt nach grünem Prüfbericht den
   Release `website-<UTC>` an (`deploy/paket.py`, signiert mit `WEBSITE_SIGN_KEY` im Environment
   «paket», ohne die Dateien der Redaktion, die nur angemeldet ausgeliefert werden), FTP läuft
   bis Etappe 3 weiter. Andere Workflows wählen nur Releases `daten-…`, über alle Seiten.
@@ -44,6 +44,8 @@ Zuständig: Agent `betrieb`. Runbook: `docs/betrieb.md`.
   prüft Signatur und jede Prüfsumme, legt Versionsordner an, schaltet nichts um; die Dateien
   unter `omitted` kommen aus dem Artefakt `website` des Laufs. Muster RESERVED und PRIVATE dort
   und in `paket.py` gleich halten; `abholung.json` gehört dem Hosting (upload.sh schliesst aus).
+  Mit `--live` (Etappe 3) stellt es die Verknüpfung `politmap-live` (Dokumentstamm) um. Der Job
+  «paket» packt dafür auch Läufe nur mit status.json und Rollbacks; `UPLOAD_WEG=paket` ersetzt FTP.
 - Die Domain steckt nur in der Variable `SITE_URL`; der Code kennt keine Domain. Ausnahme: der
   Auslöser auf dem Hosting sieht keine Variablen und liest `ABRUF_URL` (öffentliche Adresse).
 

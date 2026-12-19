@@ -244,7 +244,7 @@ Wunsch vom 17.12.2026, Entscheid E6 der Projektleitung vom 17.12.2026: verschieb
 
 **Grenzen:** Die Statusseite kennt nur, was Metanet meldet. Eine Sperre von Verbindungen aus GitHub (17.12.2026) steht nicht dort: Dann bleibt es bei Klasse B «Hosting nicht erreichbar».
 
-## Upload ohne FTP (im Aufbau)
+## Upload ohne FTP
 
 Das Hosting sperrt immer wieder Verbindungen einzelner GitHub-Rechner auf den FTP-Port (17.12.2026, Klasse B «Hosting nicht erreichbar»). Darum holt das Hosting die Website künftig selbst bei GitHub ab, über HTTPS wie der Auslöser. Drei Etappen: 1. Paket als Release, FTP läuft weiter; 2. Abholskript auf dem Hosting im Probemodus; 3. Umschalten auf Versionsordner (der Dokumentstamm ist eine Verknüpfung auf den aktiven Ordner, Umschalten und Zurück in einem Schritt), FTP nach zwei Wochen ohne Störung entfernen.
 
@@ -280,7 +280,28 @@ Das Hosting sperrt immer wieder Verbindungen einzelner GitHub-Rechner auf den FT
 
 **Abholskript einrichten (einmalig, Projektleitung):** `deploy/website-abholen.php` in den Ordner `zeitplan/` kopieren. In Plesk eine geplante Aufgabe «PHP-Skript ausführen» mit diesem Skript anlegen, Cron-Stil `*/5 * * * *`, Benachrichtigung nur bei Fehlern. Einmal «Jetzt ausführen»: die Ausgabe nennt das Paket und den Vergleich mit der Website. Nötig sind die PHP-Erweiterungen curl, sodium und zlib (sonst meldet das Skript, welche fehlt) und der Token des Auslösers mit «Actions: Read» für das Artefakt.
 
-**Für Etappe 3 festgehalten:** Vor dem Umschalten nimmt das Abholskript nicht blind das neuste Paket: nach einem Rollback oder einem Lauf nur mit `status` muss der Stand zu `data/status.json` und `fingerprint` passen. Beim Umschalten auf einen neuen Versionsordner übernimmt es `pruefung.json`, `.well-known/`, die Dateien unter `omitted` und die Dateien in `assets/` der letzten `ASSET_KEEP_DAYS` Tage (offene Tabs).
+**Etappe 3, Umschalten (`--live`):** Mit dem Argument `--live` macht das Abholskript jeden neuen, geprüften Versionsordner fertig und stellt danach die Verknüpfung `politmap-live` neben dem bisherigen Web-Ordner (aus `.politmap-site-dir`) in einem Schritt um: neue Verknüpfung anlegen, dann über die alte umbenennen. Auf `politmap-live` zeigt der Dokumentstamm der Domain. Vor dem Umschalten:
+
+- Dateien unter `omitted`, die das Artefakt nicht (mehr) hatte, übernimmt es vom aktiven Stand (`redaktion: übernommen`), beim ersten Umschalten aus dem bisherigen Web-Ordner.
+- Dateien in `assets/`, die seit höchstens `ASSET_KEEP_DAYS` (7 Tagen) nicht mehr zu einem aktiven Stand gehören, nimmt es mit (offene Tabs). Wann eine Datei zuletzt dazugehörte, steht wie in `.politmap-assets` in `versionen/assets-gesehen`; beim ersten Umschalten gilt `.politmap-assets` des Web-Ordners, und aus dem Web-Ordner wird kopiert statt verknüpft (FTP überschreibt dort Dateien an Ort und Stelle).
+- `pruefung.json` und `.well-known/` sind Verknüpfungen in den bisherigen Web-Ordner: Dort schreiben der Auslöser und Plesk (Zertifikat) weiter, `.politmap-site-dir` bleibt unverändert.
+- `versionen/redaktion-daten` verknüpft auf `redaktion-daten` neben dem bisherigen Web-Ordner, denn PHP löst die Verknüpfung des Dokumentstamms auf und die Redaktion sucht den Ordner mit `dirname(__DIR__, 2)`.
+- Der aktive Versionsordner wird nie aufgeräumt. `abholung.json` steht zusätzlich im aktiven Stand (`mode: live`, `live` = aktiver Tag, `result: umgeschaltet`).
+
+Damit das neuste Paket immer der Stand ist, der online sein soll, legt der Job «paket» auch bei einem Lauf nur mit `status.json` ein Paket an (neustes Paket mit dem Fingerabdruck des Stands online mit `deploy paket auspacken` prüfen und entpacken, `status.json` ersetzen, mit `--base` neu packen; `omitted` und `privateRun` bleiben die des Grundpakets) und bei einem Rollback (Artefakt `website` des Rollback-Laufs, `privateRun` = dieser Lauf). Mit der Variable `UPLOAD_WEG=paket` überspringt der Job «upload» FTP; der Rauchtest wartet bis 20 Minuten, bis `abholung.json` online das Paket dieses Laufs als aktiv nennt (`live`), und prüft dann wie bisher.
+
+**Umschalten (einmalig, Projektleitung):**
+
+1. In der Plesk-Aufgabe des Abholskripts bei Argumente `--live` eintragen und «Jetzt ausführen». Die Ausgabe beginnt mit «umgeschaltet: Live: website-… aktiv (vorher Web-Ordner)». Online ändert sich noch nichts.
+2. Plesk → Domain → Hosting & DNS → Hosting: Dokumentstamm vom bisherigen Web-Ordner auf `politmap-live` ändern (liegt im selben Ordner wie der bisherige Web-Ordner).
+3. Prüfen: Website (de, fr, it), `/pruefung.json`, `/abholung.json` (`mode: live`), Redaktion mit Anmeldung, KI-Texte und Status. Bricht etwas: PHP-Einstellung `open_basedir` der Domain muss `{WEBSPACEROOT}` enthalten (nicht nur `{DOCROOT}`), und der Webserver muss Verknüpfungen folgen (bei «nur gleicher Besitzer» gehören die Verknüpfungen dem Benutzer der Aufgabe, das passt).
+4. Auf GitHub die Variable `UPLOAD_WEG` mit dem Wert `paket` anlegen. Ab dann lädt kein Lauf mehr per FTP hoch.
+
+Schritte 2 bis 4 direkt nacheinander und nicht kurz vor einem festen Termin (07:00, 13:30, 20:30) oder an einem Sessionstag: Dazwischen lädt FTP in den Ordner, der nicht mehr ausgeliefert wird, und der Rauchtest dieses Laufs wird rot.
+
+**Auf einen früheren Stand:** Workflow «Website» mit `rollback_run` starten. Das ergibt ein neues Paket aus jenem Lauf, das Hosting schaltet darauf um (Artefakte bleiben 3 Tage).
+
+**Zurück auf FTP:** Dokumentstamm wieder auf den bisherigen Web-Ordner, Variable `UPLOAD_WEG` löschen, `--live` aus der Aufgabe entfernen, dann einen Lauf «Website» mit «Hochladen» starten (der Web-Ordner ist seit dem Umschalten nicht mehr nachgeführt). FTP und dieser Weg bleiben zwei Wochen ohne Störung bestehen, dann entfällt FTP (Entscheid D40).
 
 ## Auslöser des Datenabrufs auf dem Hosting
 
