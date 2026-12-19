@@ -450,8 +450,7 @@ function DecidedCard({ d, topics, names }: { d: DecidedItem; topics: SessionBoth
   const { lang, m } = useI18n()
   const draft = d.draft?.[lang]?.trim()
   const title = draft || pick(d.title, lang).trim()
-  const one = d.rows.length === 1 ? d.rows[0] : null
-  const meta = [d.number, one ? m.council[one.council === 'nr' ? 'NR' : 'SR'] : null, [d.voteType ? m.voteType[d.voteType] : null, d.date ? dayShort(d.date, m) : null].filter(Boolean).join(' ')]
+  const meta = [d.number, [d.voteType ? m.voteType[d.voteType] : null, d.date ? dayShort(d.date, m) : null].filter(Boolean).join(' ')]
     .filter(Boolean)
     .join(' · ')
   return (
@@ -472,27 +471,30 @@ function DecidedCard({ d, topics, names }: { d: DecidedItem; topics: SessionBoth
           {title}
         </Link>
       </h3>
-      {d.rows.map((r) => {
-        const word = m.homeRd.outcome[r.outcome]
-        const side = r.outcome === 'undetermined' ? m.sessionPage.tie : r.against.length ? (r.outcome === 'accepted' ? m.homeRd.against : m.homeRd.for)(names(r.council, r.against)) : r.outcome === 'accepted' ? m.sessionPage.noneAgainst : m.sessionPage.noneFor
-        const total = r.yes + r.no
-        return (
-          <div key={r.council} className="home-dcard-row">
-            {!one && <span className="tag tag-outline home-dcard-council">{m.council[r.council === 'nr' ? 'NR' : 'SR']}</span>}
-            <span className="home-dcard-score num">
-              <span aria-hidden="true">{`${r.yes} : ${r.no}`}</span>
-              <span className="visually-hidden">{m.sessionPage.resultSpoken(r.yes, r.no)}</span>
-            </span>
-            <span className="home-dcard-res">
+      {/* Je Rat ein gleich gebauter Block: Rat und Ergebnis in einer Zeile, darunter der Balken über die
+          ganze Kartenbreite, darunter Ausgang und Seite. Der Block sitzt am Kartenfuss, damit Balken über alle
+          Karten an derselben Stelle beginnen. Rat immer genannt, auch wenn nur einer entschied. */}
+      <div className="home-dcard-results">
+        {d.rows.map((r) => {
+          const word = m.homeRd.outcome[r.outcome]
+          const side = r.outcome === 'undetermined' ? m.sessionPage.tie : r.against.length ? (r.outcome === 'accepted' ? m.homeRd.against : m.homeRd.for)(names(r.council, r.against)) : r.outcome === 'accepted' ? m.sessionPage.noneAgainst : m.sessionPage.noneFor
+          const total = r.yes + r.no
+          return (
+            <div key={r.council} className="home-dcard-row">
+              <span className="tag tag-outline home-dcard-council">{m.council[r.council === 'nr' ? 'NR' : 'SR']}</span>
+              <span className="home-dcard-score num">
+                <span aria-hidden="true">{`${r.yes} : ${r.no}`}</span>
+                <span className="visually-hidden">{`${m.sessionPage.resultSpoken(r.yes, r.no)}.`}</span>
+              </span>
               {/* Balken: Ja-Anteil an Ja und Nein, nur Darstellung */}
               <span className="home-track" aria-hidden="true">
                 <i style={{ width: `${total ? (100 * r.yes) / total : 0}%` }} />
               </span>
               <span className="home-dcard-side">{`${word} · ${side}`}</span>
-            </span>
-          </div>
-        )
-      })}
+            </div>
+          )
+        })}
+      </div>
       <span className="home-dcard-cta" aria-hidden="true">
         {m.sessionPage.toBusiness}
         <ArrowIcon />
