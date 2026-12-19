@@ -1291,7 +1291,7 @@ const fr: Messages = {
       reiseSubNoDrafts: 'Où et quand cet objet a été voté. Chaque carré est un vote.',
       rowMajority: (names: string) => `Majorité\u202f: ${names}`,
       rowRest: 'autre majorité',
-      pickHint: 'Touchez un jour pour voir ses votes et leur modèle.',
+      pickHint: 'Toucher un jour pour voir ses votes et leur majorité.',
       tipOpen: 'Cliquer ouvre le vote',
       tipFiltered: 'Non compté\u202f: presque unanime ou égalité',
       tipRest: 'Autre majorité, aucun des modèles les plus fréquents',
@@ -1313,7 +1313,7 @@ const fr: Messages = {
         other: 'autre décision officielle',
       },
       open: 'encore ouvert',
-      squares: 'Carrés\u202f: un vote, couleur selon le modèle',
+      squares: 'Carrés\u202f: un vote chacun',
       squareKey: (bill, proposal) =>
         `cerclé\u202f: ${bill && proposal ? 'vote sur l’ensemble, vote final ou vote sur une intervention parlementaire' : proposal ? 'vote sur une intervention parlementaire' : 'vote sur l’ensemble ou vote final'}`,
       tailAgreed: 'Conseils d’accord, vote final encore ouvert.',

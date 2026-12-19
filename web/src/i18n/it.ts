@@ -1297,7 +1297,7 @@ const it: Messages = {
       reiseSubNoDrafts: 'Dove e quando si è votato su questo oggetto. Ogni quadratino è una votazione.',
       rowMajority: (names: string) => `Maggioranza: ${names}`,
       rowRest: 'altra maggioranza',
-      pickHint: 'Tocca un giorno per vedere le sue votazioni e il loro modello.',
+      pickHint: 'Toccare un giorno per vedere le sue votazioni e la loro maggioranza.',
       tipOpen: 'Cliccare apre la votazione',
       tipFiltered: 'Non conteggiata: quasi unanime o parità',
       tipRest: 'Altra maggioranza, nessuno dei modelli più frequenti',
@@ -1319,7 +1319,7 @@ const it: Messages = {
         other: 'altra decisione ufficiale',
       },
       open: 'ancora aperto',
-      squares: 'Quadratini: una votazione, colore secondo il modello',
+      squares: 'Quadratini: una votazione ciascuno',
       squareKey: (bill, proposal) =>
         `bordato: ${bill && proposal ? 'votazione sul complesso, finale o su un intervento parlamentare' : proposal ? 'votazione su un intervento parlamentare' : 'votazione sul complesso o finale'}`,
       tailAgreed: 'Consigli d’accordo, votazione finale ancora aperta.',

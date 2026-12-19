@@ -144,13 +144,26 @@ export function Reise({ item, classes, laneLabel, patterns = [] }: { item: Busin
   const fine = useFinePointer()
   const [hover, setHover] = useState<Hover | null>(null)
   const [picked, setPicked] = useState<Picked | null>(null)
-  // Vorschau schliesst beim Scrollen (sie steht fest im Fenster)
+  // Vorschau schliesst beim Scrollen (sie steht fest im Fenster) und mit Esc (WCAG 1.4.13). Beim Verlassen
+  // des Kästchens bleibt sie kurz offen, damit der Zeiger auf sie wechseln kann.
+  const leave = useRef<number | undefined>(undefined)
+  const keep = () => clearTimeout(leave.current)
+  const drop = () => {
+    clearTimeout(leave.current)
+    leave.current = window.setTimeout(() => setHover(null), 150)
+  }
   useEffect(() => {
     if (!hover) return
     const close = () => setHover(null)
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && close()
     addEventListener('scroll', close, { passive: true, capture: true })
-    return () => removeEventListener('scroll', close, { capture: true })
+    addEventListener('keydown', key)
+    return () => {
+      removeEventListener('scroll', close, { capture: true })
+      removeEventListener('keydown', key)
+    }
   }, [hover])
+  useEffect(() => () => clearTimeout(leave.current), [])
   const reise = useMemo(() => reiseOf(item, classes), [item, classes])
   const [ref, width] = useBoxWidth<HTMLDivElement>()
   const wide = width >= WIDE
@@ -195,8 +208,11 @@ export function Reise({ item, classes, laneLabel, patterns = [] }: { item: Busin
             item={item}
             lastU={lastU}
             fine={fine}
-            onHover={(v, c, el) => setHover({ v, c, rect: el.getBoundingClientRect() })}
-            onLeave={() => setHover(null)}
+            onHover={(v, c, el) => {
+              keep()
+              setHover({ v, c, rect: el.getBoundingClientRect() })
+            }}
+            onLeave={drop}
             picked={picked?.key === key ? picked.round : null}
             onPick={(round) => setPicked((p) => (p?.key === key && p.round === round ? null : { key, round }))}
           />
@@ -209,7 +225,10 @@ export function Reise({ item, classes, laneLabel, patterns = [] }: { item: Busin
               round={picked.round}
               patterns={patterns}
               onPick={(round) => setPicked({ key, round })}
-              onClose={() => setPicked(null)}
+              onClose={() => {
+                setPicked(null)
+                ref.current?.focus({ preventScroll: true })
+              }}
             />
           )}
         </div>
@@ -217,7 +236,7 @@ export function Reise({ item, classes, laneLabel, patterns = [] }: { item: Busin
     </div>
   )
   return (
-    <div ref={ref} className={`rd-reise${phase === 'pre' ? ' is-pre is-build' : phase === 'run' ? ' is-build' : ''}`}>
+    <div ref={ref} tabIndex={-1} className={`rd-reise${phase === 'pre' ? ' is-pre is-build' : phase === 'run' ? ' is-build' : ''}`}>
       {width > 0 &&
         (scroll ? (
           <div className="rd-reise-scroll" role="region" aria-label={m.rd.biz.scroll} tabIndex={0}>
@@ -226,7 +245,7 @@ export function Reise({ item, classes, laneLabel, patterns = [] }: { item: Busin
         ) : (
           inner
         ))}
-      {fine && hover && <ReiseTip hover={hover} item={item} patterns={patterns} />}
+      {fine && hover && <ReiseTip hover={hover} item={item} patterns={patterns} onEnter={keep} onLeave={drop} />}
       {!fine && width > 0 && !picked && <p className="rd-pick-hint">{m.rd.biz.pickHint}</p>}
     </div>
   )
@@ -240,7 +259,7 @@ function patternView(v: StationVote, c: CouncilKey, item: BusinessAcross, patter
   if (i == null || !p || !p.majority[i]) return { entries: null, text: m.rd.biz.tipRest }
   const maj = new Set(p.majority[i])
   const entries = (item.groups[c] ?? []).map((g) => ({ code: g.code, side: maj.has(g.code) ? ('in' as const) : ('out' as const) }))
-  return { entries, text: m.rd.votes.patternOption(i + 1, p.names[i]) }
+  return { entries, text: m.rd.biz.rowMajority(p.names[i]) }
 }
 
 const dayLabel = (iso: string, m: ReturnType<typeof useI18n>['m']) => {
@@ -260,15 +279,19 @@ function PatternLine({ v, c, item, patterns, size }: { v: StationVote; c: Counci
 }
 
 // Vorschau mit Maus: Tag, Abstimmung, Ergebnis, Muster; steht fest im Fenster unter (oder über) dem Kästchen
-function ReiseTip({ hover, item, patterns }: { hover: Hover; item: BusinessAcross; patterns: ReisePatterns[] }) {
+function ReiseTip({ hover, item, patterns, onEnter, onLeave }: { hover: Hover; item: BusinessAcross; patterns: ReisePatterns[]; onEnter: () => void; onLeave: () => void }) {
   const { lang, m } = useI18n()
   const { v, c, rect } = hover
   const w = 340
-  const below = innerHeight - rect.bottom > 230
+  // Kästchen des Ständerats liegen über der Bahn, die des Nationalrats darunter: die Vorschau geht von der
+  // Bahn weg, damit sie die Linie nicht verdeckt; reicht der Platz nicht, auf die andere Seite
+  const roomBelow = innerHeight - rect.bottom > 230
+  const roomAbove = rect.top > 230
+  const below = c === 'sr' ? !roomAbove && roomBelow : roomBelow || !roomAbove
   const left = Math.max(12, Math.min(rect.left + rect.width / 2 - w / 2, innerWidth - w - 12))
   const style = below ? { position: 'fixed' as const, left, top: rect.bottom + 10, width: w } : { position: 'fixed' as const, left, bottom: innerHeight - rect.top + 10, width: w }
   return (
-    <div className="tip rd-tip" role="tooltip" style={style}>
+    <div className="tip rd-tip" role="tooltip" style={style} onPointerEnter={onEnter} onPointerLeave={onLeave}>
       <p className="tip-meta">{`${m.council[COUNCIL[c]]} · ${dayLabel(v.start.slice(0, 10), m)}`}</p>
       <p className="tip-title">{stationVoteText(v, lang, m).what}</p>
       <p className="rd-tip-res">
@@ -291,13 +314,18 @@ function DayCard({ item, rounds, label, votes, round, patterns, onPick, onClose 
   const prev = at > 0 ? withVotes[at - 1] : null
   const next = at >= 0 && at < withVotes.length - 1 ? withVotes[at + 1] : null
   const st = item.stations.find((s) => s.council === r.council && s.start <= r.date && r.date <= s.end)
+  // Karte ins Bild holen (unten liegt auf dem Handy die Tableiste, siehe scroll-margin im CSS)
+  const box = useRef<HTMLElement>(null)
+  useEffect(() => {
+    box.current?.scrollIntoView?.({ block: 'nearest', behavior: motionAllowed() ? 'smooth' : 'auto' })
+  }, [round])
   return (
-    <section className="rd-day" aria-live="polite" aria-label={m.rd.biz.dayCard}>
+    <section ref={box} className="rd-day" aria-label={m.rd.biz.dayCard}>
       <div className="rd-day-head">
         <button type="button" className="rd-day-nav" aria-label={m.rd.biz.dayPrev} disabled={prev == null} onClick={() => prev != null && onPick(prev)}>
           ‹
         </button>
-        <div className="rd-day-t">
+        <div className="rd-day-t" aria-live="polite">
           <strong>{dayLabel(r.date, m)}</strong>
           <span className="rd-day-meta">{[m.council[COUNCIL[r.council]], label, m.businessPage.votes(list.length)].filter(Boolean).join(' · ')}</span>
         </div>
@@ -313,7 +341,8 @@ function DayCard({ item, rounds, label, votes, round, patterns, onPick, onClose 
       ) : (
         <ul className="rd-day-list">
           {list.map((v) => {
-            const { what } = stationVoteText(v, lang, m)
+            // Die Vorlage steht schon im Kopf der Karte
+            const what = stationVoteText(v, lang, m).subject || m.voteType[v.voteType]
             const body = (
               <>
                 <span className="rd-day-what">
@@ -520,6 +549,11 @@ function RowLabel({ row, hasDrafts, title }: { row: ReiseRow | null; hasDrafts: 
 
 function RowGraphic({ g, rounds, row, votes, long, item, lastU, fine, onHover, onLeave, picked, onPick }: { g: ReiseGeometry; rounds: { date: string; council: CouncilKey }[]; row: ReiseRow | null; votes: StationVote[][]; long: boolean; item: BusinessAcross; lastU: number; fine: boolean; onHover: (v: StationVote, c: CouncilKey, el: Element) => void; onLeave: () => void; picked: number | null; onPick: (round: number) => void }) {
   const { lang, m } = useI18n()
+  // Gewählter Tag bleibt in der waagrecht verschiebbaren Grafik sichtbar (Pfeile der Tageskarte)
+  const selRef = useRef<SVGRectElement>(null)
+  useEffect(() => {
+    if (picked != null) selRef.current?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' })
+  }, [picked])
   const lanes = lanesOf(votes, rounds, g.per)
   const y = (c: CouncilKey) => lanes[c]
   const nodes = row?.nodes ?? []
@@ -542,7 +576,7 @@ function RowGraphic({ g, rounds, row, votes, long, item, lastU, fine, onHover, o
   }
   return (
     <svg className="rd-reise-svg" width={g.width} height={lanes.height} aria-hidden="true">
-      {picked != null && <rect className="rd-col-sel" x={g.xs[picked] - g.step / 2 + 3} y={2} width={g.step - 6} height={lanes.height - 4} rx={10} />}
+      {picked != null && <rect ref={selRef} className="rd-col-sel" x={g.xs[picked] - g.step / 2 + 3} y={2} width={g.step - 6} height={lanes.height - 4} rx={10} />}
       {(['sr', 'nr'] as const).map((c) => (
         <g key={c}>
           <line className="rd-lane" x1={g.x0 - 18} x2={g.width - 6} y1={y(c)} y2={y(c)} />
@@ -575,7 +609,8 @@ function RowGraphic({ g, rounds, row, votes, long, item, lastU, fine, onHover, o
           const sx = g.xs[i] - (inRow * (SQ + SQ_GAP) - SQ_GAP) / 2 + col * (SQ + SQ_GAP)
           const sy = c === 'sr' ? lanes.sr - 16 - (r + 1) * (SQ + SQ_GAP) + SQ_GAP : lanes.nr + 16 + r * (SQ + SQ_GAP)
           const key = isBusinessKey(v)
-          const rect = <rect className={`rd-sq${key ? ' is-key' : ''}`} data-bt={f(i)} x={sx} y={sy} width={SQ} height={SQ} rx={1.5} />
+          // Entscheidende Abstimmung hohl mit Rand (Rand innen, gleiche Grösse wie die übrigen)
+          const rect = key ? <rect className="rd-sq is-key" data-bt={f(i)} x={sx + 1} y={sy + 1} width={SQ - 2} height={SQ - 2} rx={1} /> : <rect className="rd-sq" data-bt={f(i)} x={sx} y={sy} width={SQ} height={SQ} rx={1.5} />
           if (!st) return <g key={v.id}>{rect}</g>
           if (!fine) return <g key={v.id}>{rect}</g>
           const href = votePath(lang, c, String(st.sessionId), v.id)

@@ -1394,7 +1394,7 @@ const de = {
       reiseSubNoDrafts: 'Wo und wann über dieses Geschäft abgestimmt wurde. Jedes Kästchen ist eine Abstimmung.',
       rowMajority: (names: string) => `Mehrheit: ${names}`,
       rowRest: 'übrige Mehrheit',
-      pickHint: 'Tippe auf einen Tag, um seine Abstimmungen und ihr Muster zu sehen.',
+      pickHint: 'Einen Tag antippen, um seine Abstimmungen und ihre Mehrheit zu sehen.',
       tipOpen: 'Klicken öffnet die Abstimmung',
       tipFiltered: 'Nicht gezählt: fast einstimmig oder Gleichstand',
       tipRest: 'Übrige Mehrheit, keines der häufigsten Muster',
@@ -1416,7 +1416,7 @@ const de = {
         other: 'anderer amtlicher Beschluss',
       },
       open: 'noch offen',
-      squares: 'Kästchen: Abstimmung, Farbe nach Muster',
+      squares: 'Kästchen: eine Abstimmung',
       // bill: Gesamt- oder Schlussabstimmung kommt vor, proposal: Abstimmung über einen Vorstoss
       squareKey: (bill: boolean, proposal: boolean) =>
         `umrandet: ${bill && proposal ? 'Gesamt-, Schlussabstimmung oder Abstimmung über einen Vorstoss' : proposal ? 'Abstimmung über einen Vorstoss' : 'Gesamt- oder Schlussabstimmung'}`,
