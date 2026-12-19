@@ -4988,8 +4988,10 @@ main.page.home { background: var(--surface); }
 @media (max-width: 640px) { .business-page .rd-hero-title h1 { font-size: 26px; line-height: 1.18; font-weight: 700; letter-spacing: 0; } }
 .business-page .rd-biz-status { flex-direction: row; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 12px; }
 .rd-biz-status-ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); border: 1.5px dashed var(--open-line); color: var(--done); }
-.rd-biz-status-ico .status-icon { width: 20px; height: 20px; }
-.rd-biz-status.is-done .rd-biz-status-ico { border: 0; background: var(--done-bg); box-shadow: inset 0 0 0 1px var(--done-line); }
+/* Im Kreis mittig: ohne den Ausgleich -3px der Kapseln */
+.rd-biz-status-ico .status-icon { width: 20px; height: 20px; margin-left: 0; }
+/* Erledigt deutlich (19.12.2026): Kreis gefüllt in --primary, Haken in --on-primary; kein Grün (Fraktionen) */
+.rd-biz-status.is-done .rd-biz-status-ico { border: 0; background: var(--primary); color: var(--on-primary); }
 .rd-biz-status-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .business-page .rd-biz-status strong { font: 700 19px/1.3 var(--font); color: var(--ink); }
 @media (max-width: 640px) {
@@ -5078,7 +5080,7 @@ main.page.home { background: var(--surface); }
 .businesses-page #in-beratung { padding-top: 24px; }
 .rd-empty-ico { display: flex; align-items: center; gap: 14px; padding: 22px 24px; background: var(--surface); }
 .rd-empty-i { flex: none; display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; color: var(--done); }
-.rd-empty-i .status-icon { width: 22px; height: 22px; }
+.rd-empty-i .status-icon { width: 22px; height: 22px; margin-left: 0; }
 .rd-more .btn svg { width: 20px; height: 20px; }
 @media (max-width: 640px) { .businesses-page .rd-filters-wrap { padding-top: 32px; } .businesses-page #abgeschlossen { padding-block: 32px 16px; } .businesses-page #in-beratung { padding-top: 16px; } }
 .rd-lead-l strong { font-weight: 700; color: var(--on-brand); }
