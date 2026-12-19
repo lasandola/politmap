@@ -35,6 +35,7 @@ politmap/
                        amtliche Text pro Session zum Markieren von Belegen) und Entwürfe daraus
                        übernehmen (apply-draft), ohne Sprachmodell; danach auf Wunsch fr und
                        it neu übersetzen (run --translate, texte.yml force translate)
+                       Probelauf Kurzbeschrieb Vorlagen (vorlagen-probe, nur zum Lesen)
   config/
     rules.yaml         Schwellen und Gewichte des Monitors (vom Beirat änderbar)
     topics.yaml        Themenfelder aus den amtlichen Sachbereichen

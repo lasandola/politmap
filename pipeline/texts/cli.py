@@ -222,6 +222,29 @@ def register(sub: argparse._SubParsersAction) -> None:
     mess.add_argument("--summary", type=Path, help="Bericht zusätzlich in diese Datei")
     mess.add_argument("--dry-run", action="store_true", help="nur die eingebauten Fehler zeigen")
 
+    probe = actions.add_parser(
+        "vorlagen-probe",
+        help="Probelauf: Kurzbeschrieb pro Vorlage und Artikel, nur zum Lesen (docs/texte.md)",
+    )
+    probe.add_argument("--session", type=int, required=True, help="Session-ID, z. B. 5216")
+    probe.add_argument(
+        "--business", action="append", required=True, help="Geschäftsnummer, z. B. 26.051"
+    )
+    probe.add_argument("--out", type=Path, required=True, help="Ordner für Ergebnis und Rohdaten")
+    probe.add_argument("--snapshot", type=Path, action="append", help="Snapshot-Ordner")
+    mode = probe.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--fetch-only", action="store_true", help="nur Bulletin und Entwürfe laden, kein Modell"
+    )
+    mode.add_argument(
+        "--dry-run", action="store_true", help="laden und Kosten schätzen, kein Modell"
+    )
+    probe.add_argument(
+        "--offline",
+        action="store_true",
+        help="kein Abruf: Rohdaten aus <out>/raw (nach --fetch-only)",
+    )
+
     res = actions.add_parser("compare-result", help="Schlüssel auflösen und Bewertungen auswerten")
     res.add_argument("--run", type=Path, required=True, help="Ordner unter data/texts/compare/")
     res.add_argument("--ratings", type=Path, required=True, help="heruntergeladene Bewertungen")
@@ -619,6 +642,39 @@ def _compare_result(args) -> None:
     print(report)
 
 
+def _vorlagen_probe(args, settings) -> None:
+    from . import vorlagen
+
+    numbers = list(dict.fromkeys(x.strip() for x in args.business if x.strip()))
+    bad = [n for n in numbers if not re.fullmatch(r"\d{2}\.\d{3,4}", n)]
+    if bad or not numbers:
+        raise SystemExit("--business: Geschäftsnummern wie 26.051")
+    try:
+        result = vorlagen.run_probe(
+            settings,
+            args.session,
+            numbers,
+            args.out,
+            snapshots=args.snapshot,
+            offline=args.offline,
+            fetch_only=args.fetch_only,
+            dry_run=args.dry_run,
+        )
+    except vorlagen.ProbeError as e:
+        raise SystemExit(f"Probelauf: {e}") from e
+    for number, e in result.estimate.items():
+        print(
+            f"{number}: {e['drafts']} Vorlagen, {e['articles']} Artikel, Schätzung CHF "
+            f"{e['expectedChf']:.4f} (Schreiben höchstens {e['worstCaseWriteChf']:.4f})"
+        )
+    if not (args.fetch_only or args.dry_run):
+        print(f"Kosten (geschätzt): CHF {result.spent:.4f}, Dateien: {len(result.files)}")
+    if result.stopped:
+        print("Kostendeckel erreicht (vorlagen_probe.max_chf): offene Sätze ohne Text.")
+    if result.error:
+        raise SystemExit(f"Abbruch: {result.error}")
+
+
 def run(args: argparse.Namespace) -> None:
     command = args.texts_command
     if command == "download":
@@ -661,3 +717,5 @@ def run(args: argparse.Namespace) -> None:
         _compare(args, settings)
     elif command == "messung":
         _messung(args, settings)
+    elif command == "vorlagen-probe":
+        _vorlagen_probe(args, settings)
