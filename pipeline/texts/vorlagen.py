@@ -1,0 +1,1448 @@
+"""Probelauf «Kurzbeschrieb Vorlagen»: ein Satz pro Vorlage und pro Artikel mit Abstimmung.
+
+Nur zum Lesen (docs/texte.md, «Probelauf Kurzbeschrieb Vorlagen»): schreibt nie nach
+content/businesses/ und erscheint nicht auf der Website. Ergebnis pro Geschäft eine JSON- und
+eine Markdown-Datei im Ordner --out, die Rohantworten unverändert unter <out>/raw/.
+
+Quellen:
+- Abstimmungen und Geschäft aus den Rohdaten von ws.parl.ch (data/raw/parl_ws, wie `run`).
+- Beratung aus dem Amtlichen Bulletin über den OData-Webservice der Parlamentsdienste
+  (ohne Schlüssel): SubjectBusiness -> IdSubject, Transcript pro IdSubject, explizit
+  paginiert. Eine Abstimmungszeile (Type 2) nennt in VoteId die Nummer der Abstimmung
+  (vote.number in ws.parl.ch, pro Rat), nicht vote.id.
+- Entwurf als PDF aus Fedlex (Bundesblatt), Text mit `pdftotext -layout`, daraus die
+  Sachüberschriften der Artikel. Fehlt das PDF, geht es ohne weiter.
+
+Nie ans Modell: SDA-Meldungen (businessSummary.proceedings), Sprecherfelder der Voten und
+Namen im Text (ersetzt durch die Marke aus vorlagen_probe.names.mask). Zahlen schreibt das
+Modell nur ab, Ergebnisse der Abstimmungen kommen nur aus den Rohdaten.
+Alle Grenzen und Muster stehen in config/texts.yaml unter vorlagen_probe.
+"""
+
+import dataclasses
+import difflib
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+from .budget import Budget
+from .checks import name_pattern, number_set, number_text, sentence_numbers, several_sentences
+from .llm import EndpointError, LlmClient, ModelError, make_client
+from .settings import PROMPTS, Model, SetupError, TextSettings, render
+from .source import (
+    find_snapshots,
+    html_to_text,
+    member_name_sets,
+    normalize,
+    snapshot_session,
+)
+
+PROMPT_NAMES = ("vorlage", "artikel", "check_vorlage")
+SECTION = "vorlagen_probe"
+
+
+class ProbeError(RuntimeError):
+    """Eigene Meldung ohne Werte aus der Umgebung (Rohdaten fehlen, Abruf scheitert)."""
+
+
+# --- Einstellungen ---------------------------------------------------------------------------
+
+
+def probe_config(settings: TextSettings) -> dict:
+    cfg = settings.raw.get(SECTION)
+    if not isinstance(cfg, dict):
+        raise SystemExit(f"{SECTION} fehlt in config/texts.yaml")
+    cap = float(cfg["max_chf"])
+    if settings.max_chf_per_run is not None and cap > settings.max_chf_per_run:
+        raise SystemExit(f"{SECTION}.max_chf über budget.max_chf_per_run")
+    return cfg
+
+
+def load_prompts(prompts_dir: Path = PROMPTS) -> dict[str, str]:
+    return {n: (prompts_dir / f"{n}.md").read_text(encoding="utf-8") for n in PROMPT_NAMES}
+
+
+def prompt_hash(prompts: dict[str, str]) -> str:
+    h = hashlib.sha256()
+    for name in PROMPT_NAMES:
+        h.update(name.encode())
+        h.update(prompts[name].encode())
+    return h.hexdigest()[:12]
+
+
+def probe_models(settings: TextSettings, cfg: dict) -> tuple[Model, Model]:
+    """Schreiber und Prüfer mit den max_tokens des Probelaufs, aus verschiedenen Familien."""
+    writer = settings.model(cfg["writer"])
+    checker = settings.model(cfg["checker"])
+    if writer.family == checker.family:
+        raise SystemExit(f"{SECTION}: Schreiber und Prüfer aus derselben Familie")
+    tokens = cfg["max_tokens"]
+    writer = dataclasses.replace(writer, max_tokens=int(tokens["write"]))
+    checker = dataclasses.replace(checker, max_tokens=int(tokens["check"]))
+    return writer, checker
+
+
+# --- Rohdaten ----------------------------------------------------------------------------------
+
+
+def _now() -> str:
+    return datetime.now(UTC).replace(microsecond=0).isoformat()
+
+
+@dataclass
+class RawStore:
+    """Rohantworten unverändert unter root, je mit URL und Downloaddatum.
+
+    JSON als {"url", "downloaded_at", "payload"} (wie data/raw/parl_ws), Dateien (PDF) als
+    Bytes mit <Name>.meta.json daneben. Ohne http (offline) nur Lesen; fehlt eine Datei, ist
+    das ein Fehler. Eine vorhandene Datei wird nie überschrieben."""
+
+    root: Path
+    http: httpx.Client | None = None
+    clock: Callable[[], str] = _now
+
+    def _path(self, name: str) -> Path:
+        return self.root / name
+
+    def get_json(self, name: str, url: str, params: dict[str, Any]) -> dict:
+        path = self._path(name)
+        if path.exists():
+            return json.loads(path.read_text(encoding="utf-8"))
+        if self.http is None:
+            raise ProbeError(f"Rohdaten fehlen (offline): {name}")
+        try:
+            res = self.http.get(url, params=params)
+        except httpx.HTTPError as e:
+            raise ProbeError(f"Abruf gescheitert ({type(e).__name__}): {url}") from e
+        if res.status_code != 200:
+            raise ProbeError(f"Abruf gescheitert (HTTP {res.status_code}): {url}")
+        try:
+            payload = res.json()
+        except ValueError as e:
+            raise ProbeError(f"Antwort ist kein JSON: {url}") from e
+        envelope = {"url": str(res.request.url), "downloaded_at": self.clock(), "payload": payload}
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(envelope, ensure_ascii=False, indent=1), encoding="utf-8")
+        return envelope
+
+    def get_file(self, name: str, url: str) -> tuple[Path | None, dict]:
+        """Datei und Angaben (url, downloaded_at, status, sha256). Ohne Datei (z. B. 404):
+        None, die Angaben bleiben gespeichert."""
+        path, meta_path = self._path(name), self._path(name + ".meta.json")
+        if meta_path.exists():
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            return (path if path.exists() else None), meta
+        if self.http is None:
+            # Offline ohne Abruf: wie ein fehlendes PDF, der Lauf geht ohne Entwurf weiter
+            return None, {"url": url, "downloaded_at": None, "status": "offline"}
+        meta: dict[str, Any] = {"url": url, "downloaded_at": self.clock()}
+        try:
+            res = self.http.get(url)
+            meta["status"] = res.status_code
+        except httpx.HTTPError as e:
+            meta["status"] = type(e).__name__
+            res = None
+        found = res is not None and res.status_code == 200 and res.content[:5] == b"%PDF-"
+        if found:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(res.content)
+            meta["sha256"] = hashlib.sha256(res.content).hexdigest()
+        meta_path.parent.mkdir(parents=True, exist_ok=True)
+        meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+        return (path if found else None), meta
+
+
+def odata_results(envelope: dict) -> list[dict]:
+    d = (envelope.get("payload") or {}).get("d")
+    if isinstance(d, dict):
+        d = d.get("results")
+    return [x for x in d or [] if isinstance(x, dict)]
+
+
+def _odata_pages(
+    store: RawStore, cfg: dict, entity: str, filter_: str, tag: str
+) -> tuple[list[dict], list[dict]]:
+    """Alle Seiten einer OData-Abfrage. Der Link __next funktioniert beim Webservice nicht,
+    darum $skip und $top explizit, bis eine Seite weniger als page_size Einträge hat."""
+    b = cfg["bulletin"]
+    size, max_pages = int(b["page_size"]), int(b["max_pages"])
+    rows: list[dict] = []
+    sources: list[dict] = []
+    for page in range(max_pages):
+        params = {
+            "$filter": filter_,
+            "$orderby": "ID" if entity == "Transcript" else "IdSubject",
+            "$skip": page * size,
+            "$top": size,
+            "$format": "json",
+        }
+        env = store.get_json(
+            f"bulletin/{entity}_{tag}_p{page:03d}.json", f"{b['base_url']}/{entity}", params
+        )
+        got = odata_results(env)
+        rows += got
+        sources.append({"url": env.get("url"), "downloaded_at": env.get("downloaded_at")})
+        if len(got) < size:
+            return rows, sources
+    raise ProbeError(f"{entity} {tag}: mehr als {max_pages} Seiten")
+
+
+def fetch_bulletin(store: RawStore, cfg: dict, number: str) -> tuple[list[int], list[dict], list]:
+    """IdSubjects des Geschäfts und alle Zeilen des Bulletins dazu (alle Sessionen)."""
+    b = cfg["bulletin"]
+    subjects, sources = _odata_pages(
+        store, cfg, "SubjectBusiness", b["subject_filter"].format(number=number), number
+    )
+    ids = sorted({int(x["IdSubject"]) for x in subjects if str(x.get("IdSubject", "")).isdigit()})
+    rows: list[dict] = []
+    for sid in ids:
+        got, src = _odata_pages(
+            store, cfg, "Transcript", b["transcript_filter"].format(id=sid), str(sid)
+        )
+        rows += got
+        sources += src
+    return ids, rows, sources
+
+
+def fedlex_reference(draft: dict, cfg: dict) -> tuple[str, str] | None:
+    """(Jahr, Nummer) im Bundesblatt aus business.drafts[].texts.references."""
+    wanted = str(cfg["fedlex"]["reference_type"])
+    for ref in ((draft.get("texts") or {}).get("references")) or []:
+        if not isinstance(ref, dict) or str((ref.get("type") or {}).get("key")) != wanted:
+            continue
+        year, number = str(ref.get("year") or ""), str(ref.get("number") or "")
+        if year.isdigit() and number.isdigit():
+            return year, number
+    return None
+
+
+def pdf_text(path: Path, timeout: float) -> str | None:
+    """Text eines PDF mit pdftotext -layout, None ohne pdftotext oder bei einem Fehler."""
+    if shutil.which("pdftotext") is None:
+        return None
+    try:
+        out = subprocess.run(
+            ["pdftotext", "-layout", str(path), "-"],
+            capture_output=True,
+            check=True,
+            timeout=timeout,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return out.stdout.decode("utf-8", errors="replace")
+
+
+# --- Entwurf -----------------------------------------------------------------------------------
+
+
+@dataclass
+class DraftArticle:
+    number: str  # z. B. 2a
+    heading: str
+    line: int
+    text: str
+
+
+def parse_articles(text: str, cfg: dict) -> tuple[list[DraftArticle], list[str]]:
+    """Artikel mit Sachüberschrift: Zeile nach segment.heading_pattern, Text bis zur nächsten."""
+    rx = re.compile(cfg["draft"]["heading_pattern"])
+    lines = text.splitlines()
+    starts = []
+    for i, line in enumerate(lines):
+        m = rx.match(line)
+        if m:
+            starts.append((i, m.group("number"), " ".join(m.group("heading").split())))
+    out = []
+    for k, (i, number, heading) in enumerate(starts):
+        end = starts[k + 1][0] if k + 1 < len(starts) else len(lines)
+        body = "\n".join(x.strip() for x in lines[i:end] if x.strip())
+        out.append(DraftArticle(number, heading, i, body))
+    return out, lines
+
+
+def _law_token(law: str, stopwords: Iterable[str]) -> str | None:
+    stop = {s.casefold() for s in stopwords}
+    words = [w for w in re.findall(r"[^\W\d_]{3,}", law) if w.casefold() not in stop]
+    return max(words, key=len) if words else None
+
+
+def find_article(
+    articles: list[DraftArticle], lines: list[str], law: str, number: str | None, cfg: dict
+) -> DraftArticle | None:
+    """Artikel im Entwurf. Mit Erlass davor («Anhang 1 - BHÜG Art. 2») der erste Artikel
+    dieser Nummer nach der ersten Zeile, die das längste Wort des Erlasses nennt (ohne
+    draft.law_stopwords); ohne solche Zeile keiner."""
+    if number is None:
+        return None
+    candidates = [a for a in articles if a.number == number]
+    if not law:
+        return candidates[0] if candidates else None
+    token = _law_token(law, cfg["draft"]["law_stopwords"])
+    if token is None:
+        return None
+    first = next((i for i, x in enumerate(lines) if token in x), None)
+    if first is None:
+        return None
+    return next((a for a in candidates if a.line > first), None)
+
+
+# --- Namen -------------------------------------------------------------------------------------
+
+
+@dataclass
+class NameMask:
+    """Ersetzt Namen von Personen durch die Marke (vorlagen_probe.names.mask), bevor ein Text
+    ans Modell oder in die Ausgabe geht. Namen nur im Speicher: Ratsmitglieder aus den
+    Einzelstimmen (volle Namen und Nachnamen) und Sprecherfelder aller Zeilen des Bulletins
+    (auch Mitglieder des Bundesrats). In kurzen Texten der Abstimmungen (Gegenstand,
+    Bedeutung Ja/Nein) zusätzlich Wörter, die einem Nachnamen fast gleichen (Tippfehler,
+    difflib-Verhältnis ab names.fuzzy_cutoff)."""
+
+    mask: str
+    full: re.Pattern | None
+    last: re.Pattern | None
+    last_names: tuple[str, ...]
+    fuzzy_cutoff: float
+    _full_names: tuple[str, ...] = ()
+
+    @classmethod
+    def build(
+        cls, last: set[str], full: set[str], cfg: dict, ignore: list[str] | None = None
+    ) -> "NameMask":
+        names = cfg["names"]
+        items = sorted({x for x in full if x}, key=lambda t: (-len(t), t))
+        full_rx = re.compile("|".join(re.escape(x) for x in items)) if items else None
+        return cls(
+            mask=str(names["mask"]),
+            full=full_rx,
+            last=name_pattern(last, ignore),
+            last_names=tuple(sorted(n for n in last if n not in set(ignore or []))),
+            fuzzy_cutoff=float(names["fuzzy_cutoff"]),
+            _full_names=tuple(items),
+        )
+
+    def __call__(self, text: str, fuzzy: bool = False) -> str:
+        if not text:
+            return text
+        if self.full is not None:
+            text = self.full.sub(self.mask, text)
+        if self.last is not None:
+            text = self.last.sub(self.mask, text)
+        if fuzzy and self.last_names:
+            text = re.sub(r"(?<!\w)[A-ZÄÖÜ][^\W\d_]{3,}(?!\w)", self._fuzzy, text)
+        return text
+
+    def _fuzzy(self, m: re.Match) -> str:
+        close = difflib.get_close_matches(m[0], self.last_names, n=1, cutoff=self.fuzzy_cutoff)
+        return self.mask if close else m[0]
+
+    def search(self, text: str) -> bool:
+        """Steht ein Name im Text (nach derselben Regel wie beim Ersetzen, ohne Tippfehler)?"""
+        if not text:
+            return False
+        if self.full is not None and self.full.search(text):
+            return True
+        if self._full_names and any(normalize(n) in normalize(text) for n in self._full_names):
+            return True
+        return bool(self.last is not None and self.last.search(text))
+
+
+def speaker_names(rows: Iterable[dict]) -> tuple[set[str], set[str]]:
+    """Nachnamen und volle Namen aus den Sprecherfeldern des Bulletins (nur im Speicher)."""
+    last: set[str] = set()
+    full: set[str] = set()
+    for r in rows:
+        first = str(r.get("SpeakerFirstName") or "").strip()
+        name = str(r.get("SpeakerLastName") or "").strip()
+        whole = str(r.get("SpeakerFullName") or "").strip()
+        if len(name) >= 3:
+            last.add(name)
+        if first and name:
+            full |= {f"{first} {name}", f"{name} {first}"}
+        if whole:
+            full.add(whole)
+    return last, full
+
+
+# --- Abstimmungen und Segmente -----------------------------------------------------------------
+
+
+def council_of(folder: Path) -> str:
+    """Rat eines Snapshots raw/parl_ws/<rat>/session_<id>/<Abruf>/."""
+    return folder.parent.parent.name
+
+
+def load_votes(snapshots: Iterable[Path], session: int) -> tuple[dict, list[dict]]:
+    """Abstimmungen der Session pro (Rat, vote.number), dazu Quelle und Downloaddatum."""
+    votes: dict[tuple[str, int], dict] = {}
+    sources = []
+    for folder in sorted(snapshots):
+        if snapshot_session(folder) != session:
+            continue
+        council = council_of(folder)
+        for path in sorted(folder.glob("votes_de_p*.json")):
+            env = json.loads(path.read_text(encoding="utf-8"))
+            sources.append(
+                {
+                    "council": council,
+                    "url": env.get("url"),
+                    "downloaded_at": env.get("downloaded_at"),
+                }
+            )
+            for v in (env.get("payload") or {}).get("content") or []:
+                if isinstance(v, dict) and isinstance(v.get("number"), int):
+                    votes[(council, v["number"])] = {**v, "_council": council}
+    return votes, sources
+
+
+def load_business(snapshots: Iterable[Path], business_id: int) -> dict | None:
+    """Neuster Abruf von businesses/<id>_de.json über alle Snapshots (Umschlag unverändert)."""
+    best = None
+    for folder in snapshots:
+        path = folder / "businesses" / f"{business_id}_de.json"
+        if path.exists():
+            env = json.loads(path.read_text(encoding="utf-8"))
+            if best is None or str(env.get("downloaded_at")) > str(best.get("downloaded_at")):
+                best = env
+    return best
+
+
+def _draft_number(v: dict) -> int | None:
+    n = (v.get("draft") or {}).get("number")
+    return n if isinstance(n, int) else None
+
+
+@dataclass
+class Segment:
+    """Voten (Type 1) seit der letzten Abstimmungszeile bis zu einer Folge von Abstimmungen
+    (Type 2). Abstimmungen direkt nacheinander teilen dasselbe Segment."""
+
+    index: int
+    subject: int
+    speeches: list[str] = field(default_factory=list)
+    votes: list[tuple[str, int]] = field(default_factory=list)
+
+
+def clean_speech(text: str, cfg: dict, mask: Callable[[str], str]) -> str:
+    plain = html_to_text(text)
+    plain = re.sub(cfg["bulletin"]["markup_pattern"], " ", plain)
+    plain = "\n".join(" ".join(line.split()) for line in plain.split("\n"))
+    return mask(plain.strip())
+
+
+def _sort_key(r: dict) -> tuple:
+    def num(x: Any) -> int:
+        try:
+            return int(x)
+        except (TypeError, ValueError):
+            return 0
+
+    return (str(r.get("MeetingDate") or ""), num(r.get("SortOrder")), num(r.get("ID")))
+
+
+def build_segments(
+    rows: list[dict],
+    session: int,
+    votes: dict[tuple[str, int], dict],
+    number: str,
+    cfg: dict,
+    mask: Callable[[str], str],
+) -> tuple[list[Segment], dict[tuple[str, int], int], int]:
+    """Segmente pro IdSubject (nur Zeilen der Session), Zuordnung Abstimmung -> Segment und
+    Anzahl Abstimmungszeilen des Geschäfts ohne Abstimmung in den Rohdaten.
+
+    Rat der Abstimmung aus MeetingCouncilAbbreviation (bulletin.councils); fehlt die Angabe
+    oder die Abstimmung dort, der andere Rat."""
+    b = cfg["bulletin"]
+    speech, vote_type = int(b["speech_type"]), int(b["vote_type"])
+    councils = {str(k): str(v) for k, v in b["councils"].items()}
+    all_councils = sorted(set(councils.values()))
+    by_subject: dict[int, list[dict]] = {}
+    for r in rows:
+        if str(r.get("IdSession")) != str(session):
+            continue
+        by_subject.setdefault(int(r["IdSubject"]), []).append(r)
+    segments: list[Segment] = []
+    assigned: dict[tuple[str, int], int] = {}
+    unmatched = 0
+    for sid in sorted(by_subject):
+        current: Segment | None = None
+        for r in sorted(by_subject[sid], key=_sort_key):
+            kind = r.get("Type")
+            if kind == speech:
+                if current is None or current.votes:
+                    current = Segment(len(segments), sid)
+                    segments.append(current)
+                text = clean_speech(str(r.get("Text") or ""), cfg, mask)
+                if text:
+                    current.speeches.append(text)
+            elif kind == vote_type and str(r.get("VoteId") or "").isdigit():
+                first = councils.get(str(r.get("MeetingCouncilAbbreviation") or ""))
+                order = [first] if first else []
+                order += [c for c in all_councils if c != first]
+                key = next(
+                    ((c, int(r["VoteId"])) for c in order if (c, int(r["VoteId"])) in votes), None
+                )
+                if key is None:
+                    if str(r.get("VoteBusinessShortNumber") or "") == number:
+                        unmatched += 1
+                    continue
+                if (votes[key].get("business") or {}).get("number") != number:
+                    continue
+                if current is None:
+                    current = Segment(len(segments), sid)
+                    segments.append(current)
+                current.votes.append(key)
+                assigned.setdefault(key, current.index)
+    return segments, assigned, unmatched
+
+
+@dataclass
+class Position:
+    """Artikel (oder anderer Gegenstand) einer Vorlage mit Detailabstimmungen."""
+
+    draft: int
+    key: str
+    law: str
+    article: str | None  # Nummer, z. B. 2a
+    votes: list[dict] = field(default_factory=list)
+    segments: list[int] = field(default_factory=list)
+
+
+def article_of(subject: str, cfg: dict) -> tuple[str, str, str | None]:
+    """(Schlüssel, Erlass davor, Artikelnummer) aus vote.subject. Ohne Artikel ist der ganze
+    Gegenstand der Schlüssel («Ersatz von Ausdrücken»)."""
+    subject = " ".join(subject.split())
+    m = re.search(cfg["votes"]["article_pattern"], subject)
+    if not m:
+        return subject, "", None
+    law = subject[: m.start()].strip(" ,-–")
+    article = f"Art. {m.group('number')}"
+    return (f"{law} {article}" if law else article), law, m.group("number")
+
+
+def _vote_order(v: dict) -> tuple:
+    return (str(v.get("start") or ""), v["_council"], v["number"])
+
+
+def group_votes(
+    votes: dict[tuple[str, int], dict], number: str, assigned: dict, cfg: dict
+) -> tuple[dict[int, list[Position]], dict[int, list[dict]]]:
+    """Detailabstimmungen pro Vorlage und Artikel (in der Folge der ersten Abstimmung) und die
+    übrigen Abstimmungen pro Vorlage (Eintreten, Gesamtabstimmung usw., votes.skip_subject).
+    Nur Abstimmungen mit Vorlage (draft.number ab 1)."""
+    skip = re.compile(cfg["votes"]["skip_subject"], re.IGNORECASE)
+    detail: dict[int, dict[str, Position]] = {}
+    other: dict[int, list[dict]] = {}
+    mine = [v for v in votes.values() if (v.get("business") or {}).get("number") == number]
+    for v in sorted(mine, key=_vote_order):
+        draft = _draft_number(v)
+        if draft is None or draft < 1:
+            continue
+        subject = str(v.get("subject") or "").strip()
+        if not subject or skip.search(subject):
+            other.setdefault(draft, []).append(v)
+            continue
+        key, law, art = article_of(subject, cfg)
+        pos = detail.setdefault(draft, {}).setdefault(key, Position(draft, key, law, art))
+        pos.votes.append(v)
+        seg = assigned.get((v["_council"], v["number"]))
+        if seg is not None and seg not in pos.segments:
+            pos.segments.append(seg)
+    return {d: list(p.values()) for d, p in sorted(detail.items())}, dict(sorted(other.items()))
+
+
+def cut(text: str, limit: int) -> str:
+    """Text auf höchstens limit Zeichen, an einem Leerzeichen gekürzt, ohne Zusatz."""
+    if len(text) <= limit:
+        return text
+    head = text[:limit]
+    return head.rsplit(" ", 1)[0] if " " in head else head
+
+
+@dataclass
+class Packed:
+    text: str
+    speeches: int
+    speeches_sent: int
+    chars: int
+    chars_sent: int
+
+
+def pack(speeches: list[str], cfg: dict, total: int, prefer: str, mentions: list[re.Pattern]):
+    """Voten für den Auftrag: jedes höchstens segment.max_speech_chars, zusammen höchstens
+    total Zeichen. Zuerst Voten, die den Artikel oder eine Minderheit nennen (mentions), dann
+    die übrigen vom Ende (prefer end, nah an der Abstimmung) oder vom Anfang (start). Im
+    Auftrag in der Folge der Beratung."""
+    each = int(cfg["segment"]["max_speech_chars"])
+    sep = "\n\n"
+    capped = [cut(s, each) for s in speeches]
+    hit = [i for i, s in enumerate(speeches) if any(p.search(s) for p in mentions)]
+    rest = [i for i in range(len(speeches)) if i not in set(hit)]
+    if prefer == "end":
+        rest.reverse()
+    chosen: set[int] = set()
+    used = 0
+    for i in hit + rest:
+        add = len(capped[i]) + (len(sep) if chosen else 0)
+        if used + add > total:
+            continue
+        chosen.add(i)
+        used += add
+    text = sep.join(capped[i] for i in sorted(chosen))
+    return Packed(text, len(speeches), len(chosen), len(sep.join(speeches)), len(text))
+
+
+def mention_patterns(pos: Position, cfg: dict) -> list[re.Pattern]:
+    out = []
+    if pos.article:
+        out.append(re.compile(rf"\bArt(?:ikel|\.)\s*{re.escape(pos.article)}\b"))
+    options = " ".join(
+        str(v.get(k) or "") for v in pos.votes for k in ("meaningYes", "meaningNo", "subject")
+    )
+    for roman in sorted(set(re.findall(cfg["segment"]["minority_pattern"], options))):
+        out.append(re.compile(rf"\bMinderheit\w*\s+{re.escape(roman)}\b"))
+    return out
+
+
+# --- Prüfungen ---------------------------------------------------------------------------------
+
+
+def _finding(cfg: dict, check: str, detail: str = "") -> dict:
+    return {"check": check, "level": cfg["levels"].get(check, "fail"), "detail": detail}
+
+
+def rule_findings(
+    kind: str,
+    sentence: str,
+    quotes: list[str],
+    sources: dict[str, str],
+    settings: TextSettings,
+    cfg: dict,
+    names: NameMask,
+) -> tuple[list[dict], list[dict]]:
+    """Regelprüfung eines Satzes (docs/texte.md, «Probelauf Kurzbeschrieb Vorlagen»).
+    Ergebnis: Befunde und Zitate mit Fundstelle (Quelle oder None)."""
+    out: list[dict] = []
+    limits = cfg["limits"][kind]
+    text = sentence.strip()
+    if not text:
+        return [_finding(cfg, "missing_text")], []
+    if len(text) > int(limits["limit_chars"]):
+        out.append(_finding(cfg, "too_long", f"{len(text)} Zeichen"))
+    elif len(text) > int(limits["max_chars"]):
+        out.append(_finding(cfg, "over_target", f"{len(text)} Zeichen"))
+    if several_sentences(text):
+        out.append(_finding(cfg, "several_sentences"))
+    known: set[str] = set()
+    for value in sources.values():
+        known |= number_set(number_text(value, "de", settings))
+    extra = sorted(sentence_numbers(text, "de", settings) - known)
+    if extra:
+        out.append(_finding(cfg, "number_not_in_source", ", ".join(extra)))
+    if names.search(text):
+        out.append(_finding(cfg, "person_name", "Name einer Person im Satz"))
+    if names.mask in text:
+        out.append(_finding(cfg, "name_mask", "Marke für einen Namen im Satz"))
+    if re.search(cfg["result_pattern"], text, flags=re.IGNORECASE):
+        out.append(_finding(cfg, "result_statement"))
+    for term in settings.banned_terms("de"):
+        m = re.search(term["term"], text, flags=re.IGNORECASE)
+        if m:
+            out.append(_finding(cfg, "banned_term", f"«{m.group(0)}»"))
+    placed = []
+    q = cfg["quotes"]
+    allowed = list(q["sources"])
+    if not quotes:
+        out.append(_finding(cfg, "quote_missing"))
+    for quote in quotes:
+        plain = normalize(quote)
+        where = next((s for s in allowed if plain and plain in normalize(sources.get(s, ""))), None)
+        placed.append({"text": quote, "source": where})
+        if where is None:
+            out.append(_finding(cfg, "quote_not_found", f"Zitat {len(placed)}"))
+        elif not int(q["min_chars"]) <= len(plain) <= int(q["max_chars"]):
+            out.append(_finding(cfg, "quote_length", f"Zitat {len(placed)}: {len(plain)} Zeichen"))
+    return out, placed
+
+
+def status_of(findings: list[dict]) -> str:
+    levels = {f["level"] for f in findings}
+    return "fail" if "fail" in levels else "warn" if "warn" in levels else "ok"
+
+
+# --- Modell ------------------------------------------------------------------------------------
+
+WRITE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "sentence": {"type": "string"},
+        "quotes": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["sentence", "quotes"],
+    "additionalProperties": False,
+}
+CHECK_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "sentences": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "string"},
+                    "reason": {"type": "string"},
+                    "verdict": {"type": "string", "enum": ["ok", "contradiction", "new_fact"]},
+                    "words": {"type": "string"},
+                },
+                "required": ["id", "reason", "verdict", "words"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["sentences"],
+    "additionalProperties": False,
+}
+
+
+def _validate_write(max_quotes: int) -> Callable[[dict], None]:
+    def check(data: dict) -> None:
+        if not isinstance(data.get("sentence"), str) or not data["sentence"].strip():
+            raise ValueError("sentence fehlt")
+        quotes = data.get("quotes")
+        if not isinstance(quotes, list) or not all(isinstance(x, str) for x in quotes):
+            raise ValueError("quotes ist keine Liste von Texten")
+        if not 1 <= len(quotes) <= max_quotes:
+            raise ValueError(f"quotes: 1 bis {max_quotes} Zitate")
+
+    return check
+
+
+def _validate_check(ids: list[str]) -> Callable[[dict], None]:
+    def check(data: dict) -> None:
+        items = data.get("sentences")
+        if not isinstance(items, list):
+            raise ValueError("sentences fehlt")
+        seen = set()
+        for x in items:
+            if not isinstance(x, dict) or x.get("id") not in ids:
+                raise ValueError(f"unbekannte ID {x.get('id') if isinstance(x, dict) else x}")
+            if x.get("verdict") not in ("ok", "contradiction", "new_fact"):
+                raise ValueError(f"{x['id']}: verdict ungültig")
+            seen.add(x["id"])
+        missing = [i for i in ids if i not in seen]
+        if missing:
+            raise ValueError(f"Urteile fehlen: {', '.join(missing)}")
+
+    return check
+
+
+def worst_case_chf(model: Model, system: str, user: str, attempts: int = 2) -> float:
+    """Höchstkosten eines Aufrufs: pro Versuch ein Token pro Zeichen der Anfrage und
+    max_tokens Ausgabe (wie llm.estimate_usage), mal Anzahl Versuche."""
+    return attempts * model.cost_chf(len(system) + len(user), model.max_tokens)
+
+
+def expected_chf(model: Model, chars: int, output_tokens: int, cfg: dict) -> float:
+    """Erwartete Kosten nach vorlagen_probe.estimate (Zeichen pro Token, Ausgabe-Tokens)."""
+    per = float(cfg["estimate"]["chars_per_token"])
+    return model.cost_chf(round(chars / per), output_tokens)
+
+
+@dataclass
+class Call:
+    """Ein Auftrag an ein Modell (Schreiben eines Satzes oder Prüfen mehrerer Sätze)."""
+
+    role: str  # write | check
+    system: str
+    user: str
+
+
+class Stop(Exception):
+    """Kostendeckel erreicht: kein weiterer Auftrag."""
+
+
+@dataclass
+class Runner:
+    budget: Budget
+    clients: dict[str, LlmClient]
+
+    def client(self, model: Model) -> LlmClient:
+        if model.endpoint.name not in self.clients:
+            self.clients[model.endpoint.name] = make_client(model.endpoint)
+        return self.clients[model.endpoint.name]
+
+    def ask(self, model: Model, call: Call, schema: dict, name: str, validate) -> tuple:
+        """Ein Aufruf unter dem Kostendeckel. Vor dem Aufruf: Reicht der Deckel (Budget mit
+        Reserve, docs/texte.md Kostendeckel) und reichen auch die Höchstkosten dieses Aufrufs
+        (worst_case_chf) nicht mehr, folgt Stop. ModelError: Verbrauch zählt, Fehler zurück."""
+        b = self.budget
+        if b.exhausted() or (
+            b.max_chf is not None
+            and b.spent + worst_case_chf(model, call.system, call.user) >= b.max_chf
+        ):
+            b.reached, b.reason = True, "cost"
+            raise Stop
+        start = b.start()
+        try:
+            data, usage = self.client(model).complete_json(
+                model, call.system, call.user, schema, name, validate
+            )
+            b.add(model, usage.as_dict())
+            return data, usage.as_dict(model.price), None
+        except ModelError as e:
+            b.add(model, e.usage.as_dict())
+            return None, e.usage.as_dict(model.price), str(e)
+        finally:
+            b.finish(start)
+
+
+# --- Aufträge ----------------------------------------------------------------------------------
+
+
+def _banned_list(settings: TextSettings) -> str:
+    return ", ".join(f"«{t['term']}»" for t in settings.banned_terms("de")) or "–"
+
+
+def system_prompt(name: str, prompts: dict, settings: TextSettings, cfg: dict) -> str:
+    kind = "vorlage" if name == "vorlage" else "artikel"
+    limits = cfg["limits"][kind]
+    q = cfg["quotes"]
+    values = {
+        "max_chars": limits["max_chars"],
+        "max_quotes": q["max_per_sentence"],
+        "quote_min_chars": q["min_chars"],
+        "quote_max_chars": q["max_chars"],
+        "banned_terms": _banned_list(settings),
+        "mask": cfg["names"]["mask"],
+    }
+    return render(prompts[name], **values)
+
+
+def _block(label: str, text: str | None) -> str:
+    if not text:
+        return f"{label}: nicht verfügbar"
+    return f"{label}:\n<<<\n{text}\n>>>"
+
+
+def _options(v: dict, mask: NameMask) -> str:
+    yes = mask(str(v.get("meaningYes") or "").strip(), fuzzy=True) or "–"
+    no = mask(str(v.get("meaningNo") or "").strip(), fuzzy=True) or "–"
+    return f"Ja: «{' '.join(yes.split())}», Nein: «{' '.join(no.split())}»"
+
+
+# --- Ausgabe -----------------------------------------------------------------------------------
+
+
+def _mask_tree(value: Any, mask: NameMask) -> Any:
+    """Letzte Sicherung vor dem Schreiben: Jeder Text der Ausgabe ohne Namen. URLs und
+    Zeitstempel bleiben (sie enthalten keine Namen)."""
+    if isinstance(value, str):
+        return value if value.startswith("http") else mask(value)
+    if isinstance(value, list):
+        return [_mask_tree(x, mask) for x in value]
+    if isinstance(value, dict):
+        return {k: _mask_tree(x, mask) for k, x in value.items()}
+    return value
+
+
+def _labels(cfg: dict) -> dict[str, str]:
+    return {str(k): str(v) for k, v in cfg["result_labels"].items()}
+
+
+def vote_entry(v: dict, mask: NameMask, cfg: dict) -> dict:
+    result = v.get("result") or {}
+    return {
+        "council": v["_council"],
+        "number": v["number"],
+        "date": str(v.get("start") or "")[:10],
+        "subject": " ".join(mask(str(v.get("subject") or ""), fuzzy=True).split()),
+        "meaningYes": " ".join(mask(str(v.get("meaningYes") or ""), fuzzy=True).split()),
+        "meaningNo": " ".join(mask(str(v.get("meaningNo") or ""), fuzzy=True).split()),
+        # Ergebnis unverändert aus den Rohdaten (nur Anzahlen, keine Einzelstimmen)
+        "result": {k: result[k] for k in _labels(cfg) if k in result},
+    }
+
+
+def _result_text(result: dict, cfg: dict) -> str:
+    labels = _labels(cfg)
+    return ", ".join(f"{labels[k]} {result[k]}" for k in labels if k in result) or "–"
+
+
+def markdown(record: dict, cfg: dict) -> str:
+    b = record["business"]
+    lines = [
+        f"# Probelauf Kurzbeschrieb Vorlagen: {b['number']}",
+        "",
+        "Nur zum Lesen, nicht veröffentlicht. Sätze von einem Sprachmodell, Zahlen und Ergebnisse "
+        "aus den Rohdaten. Massgebend sind das Amtliche Bulletin und der Entwurf im Bundesblatt.",
+        "",
+        f"- Geschäft: {b['number']} {b['title']}",
+        f"- Session: {record['session']}",
+        f"- Modelle: {record['models']['writer']['key']} schreibt, "
+        f"{record['models']['checker']['key']} prüft (Hinweis)",
+        f"- Konfiguration {record['configVersion']}, Prompts {record['promptVersion']} "
+        f"({record['promptHash']})",
+        f"- Kosten (geschätzt): CHF {record['cost']['chf']:.4f}",
+    ]
+    if record.get("note"):
+        lines.append(f"- Hinweis: {record['note']}")
+    if record.get("stopped"):
+        lines.append(f"- {record['stopped']}: offene Sätze ohne Text")
+    lines.append(f"- Abstimmungszeilen ohne Abstimmung in den Rohdaten: {record['unmatched']}")
+    for src in record["sources"]["bulletinPages"][:3]:
+        lines.append(f"- Bulletin (Abruf {src['downloaded_at']}): {src['url']}")
+    if len(record["sources"]["bulletinPages"]) > 3:
+        lines.append(f"- … {len(record['sources']['bulletinPages']) - 3} weitere Seiten im JSON")
+
+    def sentence_block(s: dict | None) -> list[str]:
+        if not s:
+            return ["", "_Kein Satz._"]
+        out = [""]
+        if s.get("text"):
+            out += [f"> {s['text']}", ""]
+        else:
+            out.append(f"_Kein Satz ({s.get('error') or s.get('open') or 'offen'})._")
+        for q in s.get("quotes") or []:
+            out.append(f"- Beleg ({q.get('source') or 'nicht gefunden'}): «{q['text']}»")
+        out.append(f"- Prüfung: {s.get('status', '–')}")
+        for f in s.get("findings") or []:
+            detail = f": {f['detail']}" if f.get("detail") else ""
+            out.append(f"  - {f['level']} {f['check']}{detail}")
+        ai = s.get("ai")
+        if ai:
+            words = f" («{ai['words']}»)" if ai.get("words") else ""
+            out.append(f"- KI-Prüfung (Hinweis): {ai['verdict']}{words}, {ai.get('reason', '')}")
+        if s.get("chf") is not None:
+            out.append(f"- Kosten Schreiben: CHF {s['chf']:.4f}")
+        return out
+
+    for d in record["drafts"]:
+        lines += ["", f"## Vorlage {d['number']}: {d['title'] or '–'}", ""]
+        pdf = d.get("pdf") or {}
+        if pdf.get("url"):
+            state = "vorhanden" if pdf.get("found") else f"fehlt ({pdf.get('status')})"
+            lines.append(f"- Entwurf: {pdf['url']} ({state}, Abruf {pdf.get('downloaded_at')})")
+        else:
+            lines.append("- Entwurf: kein Bundesblatt in den Rohdaten")
+        lines.append(f"- Sachüberschriften: {d['headings']}")
+        lines += sentence_block(d.get("sentence"))
+        for a in d["articles"]:
+            lines += ["", f"### {a['label']}", ""]
+            seg = a["segment"]
+            lines.append(
+                f"- Beratung: {seg['speechesSent']} von {seg['speeches']} Voten, "
+                f"{seg['charsSent']} von {seg['chars']} Zeichen"
+            )
+            if a.get("articleHeading"):
+                lines.append(f"- Sachüberschrift im Entwurf: {a['articleHeading']}")
+            for url in a.get("bulletin") or []:
+                lines.append(f"- Bulletin: {url}")
+            for v in a["votes"]:
+                lines.append(
+                    f"- Abstimmung {v['council'].upper()} {v['number']} ({v['date']}), "
+                    f"{v['subject']}: Ja «{v['meaningYes']}», Nein «{v['meaningNo']}»; "
+                    f"Ergebnis {_result_text(v['result'], cfg)}"
+                )
+            lines += sentence_block(a.get("sentence"))
+    return "\n".join(lines) + "\n"
+
+
+# --- Lauf --------------------------------------------------------------------------------------
+
+
+@dataclass
+class Prepared:
+    """Ein Geschäft mit allen Aufträgen, ohne Modell."""
+
+    number: str
+    record: dict
+    tasks: list[dict]  # {"target": dict, "kind", "call", "sources"}
+    mask: "NameMask | None" = None  # Namen der Rohdaten und des Bulletins dieses Geschäfts
+
+
+def _business_id(votes: dict, number: str) -> int | None:
+    ids = {
+        (v.get("business") or {}).get("id")
+        for v in votes.values()
+        if (v.get("business") or {}).get("number") == number
+    }
+    ids.discard(None)
+    return min(ids) if ids else None
+
+
+def prepare_business(
+    number: str,
+    session: int,
+    snapshots: list[Path],
+    votes: dict,
+    vote_sources: list[dict],
+    store: RawStore,
+    settings: TextSettings,
+    cfg: dict,
+    prompts: dict,
+    member_names: tuple[set[str], set[str]],
+    meta: dict,
+) -> Prepared:
+    """Rohdaten holen (Bulletin, Entwürfe), Segmente und Aufträge bilden. Kein Modell."""
+    b_id = _business_id(votes, number)
+    envelope = load_business(snapshots, b_id) if b_id is not None else None
+    payload = (envelope or {}).get("payload") or {}
+    record: dict[str, Any] = {
+        **meta,
+        "session": session,
+        "business": {
+            "id": b_id,
+            "number": number,
+            "title": " ".join(str(payload.get("title") or "").split()),
+        },
+        "sources": {
+            "business": {
+                "url": (envelope or {}).get("url"),
+                "downloaded_at": (envelope or {}).get("downloaded_at"),
+            },
+            "votes": vote_sources,
+            "bulletinPages": [],
+        },
+        "drafts": [],
+        "unmatched": 0,
+        "cost": {"chf": 0.0},
+        "stopped": None,
+    }
+    if b_id is None:
+        record["note"] = "keine Abstimmung zu diesem Geschäft in der Session"
+        return Prepared(number, record, [])
+    _, rows, pages = fetch_bulletin(store, cfg, number)
+    record["sources"]["bulletinPages"] = pages
+    last, full = member_names
+    s_last, s_full = speaker_names(rows)
+    mask = NameMask.build(
+        last | s_last, full | s_full, cfg, settings.raw.get("person_name_ignore") or []
+    )
+    segments, assigned, unmatched = build_segments(rows, session, votes, number, cfg, mask)
+    record["unmatched"] = unmatched
+    positions, others = group_votes(votes, number, assigned, cfg)
+    drafts_raw = {d.get("number"): d for d in payload.get("drafts") or [] if isinstance(d, dict)}
+    public = cfg["bulletin"]["public_url"]
+    seg_cfg = cfg["segment"]
+    tasks: list[dict] = []
+    for draft_no in sorted(set(positions) | set(others)):
+        draft = drafts_raw.get(draft_no) or {}
+        first_vote = (positions.get(draft_no) or [None])[0]
+        title = " ".join(str(draft.get("title") or "").split())
+        if not title and first_vote is not None:
+            title = " ".join(
+                str((first_vote.votes[0].get("draft") or {}).get("title") or "").split()
+            )
+        entry: dict[str, Any] = {"number": draft_no, "title": title, "pdf": {}, "articles": []}
+        articles: list[DraftArticle] = []
+        lines: list[str] = []
+        ref = fedlex_reference(draft, cfg)
+        if ref is not None:
+            year, bbl = ref
+            url = cfg["fedlex"]["pdf_url"].format(year=year, number=bbl)
+            path, pmeta = store.get_file(f"fedlex/bbl-{year}-{bbl}.pdf", url)
+            text = (
+                pdf_text(path, float(cfg["fedlex"]["timeout_seconds"]))
+                if path is not None
+                else None
+            )
+            entry["pdf"] = {
+                "url": url,
+                "bbl": f"BBl {year} {bbl}",
+                "downloaded_at": pmeta.get("downloaded_at"),
+                "status": pmeta.get("status"),
+                "sha256": pmeta.get("sha256"),
+                "found": text is not None,
+            }
+            if text:
+                articles, lines = parse_articles(text, cfg)
+        entry["headings"] = len(articles)
+        record["drafts"].append(entry)
+        heading_list = "\n".join(
+            f"- Art. {a.number} {a.heading}" for a in articles[: int(seg_cfg["max_headings"])]
+        )
+        # Vorlage: Beratung der übrigen Abstimmungen (Eintreten usw.), sonst des ersten Artikels
+        seg_ids = sorted(
+            {
+                assigned[k]
+                for v in others.get(draft_no, [])
+                if (k := (v["_council"], v["number"])) in assigned
+            }
+        )
+        if not seg_ids and first_vote is not None:
+            seg_ids = first_vote.segments[:1]
+        speeches = [s for i in seg_ids for s in segments[i].speeches]
+        debate = pack(speeches, cfg, int(seg_cfg["max_debate_chars"]), "start", [])
+        user = "\n\n".join(
+            [
+                f"Geschäft: {number} {record['business']['title']}",
+                f"Vorlage {draft_no}: {title or 'ohne Titel'}",
+                _block(
+                    f"Sachüberschriften im Entwurf ({entry['pdf'].get('bbl', 'Bundesblatt')})",
+                    heading_list,
+                ),
+                _block("Beratung im Rat (Auszug aus dem Amtlichen Bulletin)", debate.text),
+            ]
+        )
+        entry["sentence"] = {}
+        tasks.append(
+            {
+                "target": entry["sentence"],
+                "kind": "vorlage",
+                "label": f"Vorlage {draft_no}",
+                "call": Call("write", system_prompt("vorlage", prompts, settings, cfg), user),
+                "sources": {
+                    "beratung": debate.text,
+                    "entwurf": "\n".join([title, heading_list]),
+                    "titel": f"{number} {record['business']['title']} {title}",
+                },
+                "check": {"Entwurf": heading_list[: int(seg_cfg["max_check_chars"])]},
+            }
+        )
+        for pos in positions.get(draft_no, []):
+            art = find_article(articles, lines, pos.law, pos.article, cfg)
+            art_text = cut(art.text, int(seg_cfg["max_article_chars"])) if art else ""
+            speeches = [s for i in sorted(pos.segments) for s in segments[i].speeches]
+            packed = pack(
+                speeches, cfg, int(seg_cfg["max_segment_chars"]), "end", mention_patterns(pos, cfg)
+            )
+            label = " ".join(mask(pos.key, fuzzy=True).split())
+            options = [
+                f"- {v['_council'].upper()} {str(v.get('start') or '')[:10]}: "
+                f"«{' '.join(mask(str(v.get('subject') or ''), fuzzy=True).split())}», "
+                f"{_options(v, mask)}"
+                for v in pos.votes
+            ]
+            subjects = sorted({segments[i].subject for i in pos.segments})
+            a_entry: dict[str, Any] = {
+                "key": label,
+                "label": label,
+                "articleHeading": f"Art. {art.number} {art.heading}" if art else None,
+                "votes": [vote_entry(v, mask, cfg) for v in pos.votes],
+                "bulletin": [public.format(id=s) for s in subjects],
+                "segment": {
+                    "speeches": packed.speeches,
+                    "speechesSent": packed.speeches_sent,
+                    "chars": packed.chars,
+                    "charsSent": packed.chars_sent,
+                },
+                "sentence": {},
+            }
+            entry["articles"].append(a_entry)
+            if not packed.text and not art_text:
+                # Ohne Beratung und ohne Entwurf gäbe es nur Vermutungen: kein Auftrag
+                a_entry["sentence"]["open"] = "ohne Beratung und ohne Text im Entwurf"
+                continue
+            user = "\n\n".join(
+                [
+                    f"Geschäft: {number} {record['business']['title']}",
+                    f"Vorlage {draft_no}: {title or 'ohne Titel'}",
+                    f"Artikel: {label}",
+                    _block(f"Text im Entwurf ({entry['pdf'].get('bbl', 'Bundesblatt')})", art_text),
+                    "Abstimmungen dazu (Gegenstand und Bedeutung von Ja und Nein, ohne Ergebnis):\n"
+                    + "\n".join(options),
+                    _block("Beratung im Rat (Auszug aus dem Amtlichen Bulletin)", packed.text),
+                ]
+            )
+            tasks.append(
+                {
+                    "target": a_entry["sentence"],
+                    "kind": "artikel",
+                    "label": label,
+                    "call": Call("write", system_prompt("artikel", prompts, settings, cfg), user),
+                    "sources": {
+                        "beratung": packed.text,
+                        "entwurf": art_text,
+                        "titel": f"{number} {record['business']['title']} {title} {label}",
+                        "abstimmung": "\n".join(options),
+                    },
+                    "check": {
+                        "Entwurf": art_text[: int(seg_cfg["max_check_chars"])],
+                        "Abstimmung": "\n".join(options),
+                    },
+                }
+            )
+    return Prepared(number, record, tasks, mask)
+
+
+def check_call(batch: list[tuple[str, dict]], prompts: dict, record: dict) -> Call:
+    parts = [f"Geschäft: {record['business']['number']} {record['business']['title']}"]
+    for sid, task in batch:
+        s = task["target"]
+        lines = [f"Satz {sid} ({task['label']}): {s['text']}"]
+        for q in s.get("quotes") or []:
+            lines.append(f"  Zitat ({q.get('source') or 'ohne Fundstelle'}): «{q['text']}»")
+        for name, text in task["check"].items():
+            if text:
+                lines.append(f"  {name}:\n  <<<\n{text}\n  >>>")
+        parts.append("\n".join(lines))
+    return Call("check", prompts["check_vorlage"], "\n\n".join(parts))
+
+
+@dataclass
+class ProbeResult:
+    files: list[Path] = field(default_factory=list)
+    spent: float = 0.0
+    stopped: bool = False
+    error: str | None = None
+    estimate: dict[str, dict] = field(default_factory=dict)
+
+
+def _write(out: Path, prepared: Prepared, cfg: dict, mask: NameMask) -> list[Path]:
+    record = _mask_tree(prepared.record, prepared.mask or mask)
+    safe = re.sub(r"[^0-9A-Za-z.]", "_", prepared.number)
+    jpath, mpath = out / f"{safe}.json", out / f"{safe}.md"
+    jpath.write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    mpath.write_text(markdown(record, cfg), encoding="utf-8")
+    return [jpath, mpath]
+
+
+def estimate(
+    prepared: Prepared, writer: Model, checker: Model, cfg: dict, check_prompt: str = ""
+) -> dict:
+    """Kostenschätzung eines Geschäfts ohne Modell: erwartet (estimate) und höchstens
+    (worst_case_chf). Prüfung mit gleich vielen Zeichen wie die Belege (Schätzung)."""
+    out_cfg = cfg["estimate"]["output_tokens"]
+    exp = worst = 0.0
+    check_chars = 0
+    for t in prepared.tasks:
+        c = t["call"]
+        exp += expected_chf(writer, len(c.system) + len(c.user), int(out_cfg["write"]), cfg)
+        worst += worst_case_chf(writer, c.system, c.user)
+        check_chars += int(cfg["limits"][t["kind"]]["max_chars"]) * (
+            1 + int(cfg["quotes"]["max_per_sentence"])
+        ) + sum(len(x) for x in t["check"].values())
+    n = len(prepared.tasks)
+    batches = -(-n // int(cfg["check_batch"])) if n else 0
+    exp += expected_chf(
+        checker,
+        check_chars + batches * len(check_prompt),
+        int(out_cfg["check_per_sentence"]) * n,
+        cfg,
+    )
+    return {
+        "sentences": n,
+        "articles": sum(len(d["articles"]) for d in prepared.record["drafts"]),
+        "drafts": len(prepared.record["drafts"]),
+        "inputChars": sum(len(t["call"].system) + len(t["call"].user) for t in prepared.tasks),
+        "expectedChf": round(exp, 4),
+        "worstCaseWriteChf": round(worst, 4),
+    }
+
+
+def _run_tasks(
+    prepared: Prepared,
+    runner: Runner,
+    writer: Model,
+    checker: Model,
+    settings: TextSettings,
+    cfg: dict,
+    prompts: dict,
+    mask: NameMask,
+) -> None:
+    """Schreiben und Prüfen eines Geschäfts: pro Vorlage zuerst alle Sätze, dann die
+    KI-Prüfung dieser Sätze in Gruppen von check_batch (Hinweis, sperrt nichts)."""
+    record = prepared.record
+    mask = prepared.mask or mask
+    before = runner.budget.spent
+    groups: list[list[dict]] = []
+    for t in prepared.tasks:
+        if t["kind"] == "vorlage" or not groups:
+            groups.append([])
+        groups[-1].append(t)
+    try:
+        for group in groups:
+            written = []
+            for t in group:
+                s = t["target"]
+                data, usage, error = runner.ask(
+                    writer,
+                    t["call"],
+                    WRITE_SCHEMA,
+                    f"probe_{t['kind']}",
+                    _validate_write(int(cfg["quotes"]["max_per_sentence"])),
+                )
+                s["usage"] = usage
+                s["chf"] = usage.get("chf", 0.0)
+                if data is None:
+                    s.update({"error": error, "status": "fail", "findings": []})
+                    continue
+                text = " ".join(data["sentence"].split())
+                quotes = [" ".join(q.split()) for q in data["quotes"]]
+                findings, placed = rule_findings(
+                    t["kind"], text, quotes, t["sources"], settings, cfg, mask
+                )
+                s.update(
+                    {
+                        "text": text,
+                        "quotes": placed,
+                        "findings": findings,
+                        "status": status_of(findings),
+                    }
+                )
+                written.append(t)
+            size = int(cfg["check_batch"])
+            for k in range(0, len(written), size):
+                batch = [(f"s{k + i + 1}", t) for i, t in enumerate(written[k : k + size])]
+                call = check_call(batch, prompts, record)
+                data, usage, error = runner.ask(
+                    checker,
+                    call,
+                    CHECK_SCHEMA,
+                    "probe_check",
+                    _validate_check([i for i, _ in batch]),
+                )
+                record.setdefault("checkUsage", []).append(usage)
+                for sid, t in batch:
+                    s = t["target"]
+                    if data is None:
+                        s["ai"] = {"verdict": "unchecked", "reason": error or ""}
+                        continue
+                    item = next(x for x in data["sentences"] if x["id"] == sid)
+                    ai = {k2: str(item.get(k2) or "") for k2 in ("verdict", "reason", "words")}
+                    s["ai"] = ai
+                    if ai["verdict"] != "ok":
+                        s["findings"].append(
+                            _finding(cfg, f"ai_{ai['verdict']}", ai["words"] or ai["reason"])
+                        )
+                        s["status"] = status_of(s["findings"])
+    except Stop:
+        record["stopped"] = "Kostendeckel erreicht"
+        for t in prepared.tasks:
+            if not t["target"].get("text") and not t["target"].get("error"):
+                t["target"]["open"] = "offen (Kostendeckel)"
+        raise
+    finally:
+        record["cost"] = {"chf": round(runner.budget.spent - before, 6)}
+
+
+def run_probe(
+    settings: TextSettings,
+    session: int,
+    numbers: list[str],
+    out: Path,
+    *,
+    snapshots: list[Path] | None = None,
+    http: httpx.Client | None = None,
+    offline: bool = False,
+    fetch_only: bool = False,
+    dry_run: bool = False,
+    clients: dict[str, LlmClient] | None = None,
+    prompts_dir: Path = PROMPTS,
+) -> ProbeResult:
+    """Probelauf für die Geschäfte (Nummern wie 26.051) einer Session in den Ordner out."""
+    cfg = probe_config(settings)
+    prompts = load_prompts(prompts_dir)
+    writer, checker = probe_models(settings, cfg)
+    snapshots = snapshots if snapshots is not None else find_snapshots()
+    votes, vote_sources = load_votes(snapshots, session)
+    if not votes:
+        raise ProbeError(f"keine Abstimmungen der Session {session} in den Rohdaten")
+    out.mkdir(parents=True, exist_ok=True)
+    own_http = None
+    if not offline and http is None:
+        own_http = httpx.Client(
+            timeout=float(cfg["bulletin"]["timeout_seconds"]),
+            follow_redirects=True,
+            headers={"User-Agent": "politmap-vorlagen-probe"},
+        )
+    store = RawStore(out / "raw", None if offline else (http or own_http))
+    members = member_name_sets(
+        [f for f in snapshots if snapshot_session(f) == session] or snapshots
+    )
+    meta = {
+        "probe": "vorlagen-probe",
+        "rule": "docs/texte.md, Probelauf Kurzbeschrieb Vorlagen",
+        "configVersion": settings.version,
+        "promptVersion": str(cfg["prompt_version"]),
+        "promptHash": prompt_hash(prompts),
+        "models": {"writer": writer.describe(), "checker": checker.describe()},
+    }
+    result = ProbeResult()
+    budget = Budget(float(cfg["max_chf"]), float(cfg["min_reserve_share"]))
+    runner = Runner(budget, clients if clients is not None else {})
+    try:
+        prepared = [
+            prepare_business(
+                n,
+                session,
+                snapshots,
+                votes,
+                vote_sources,
+                store,
+                settings,
+                cfg,
+                prompts,
+                members,
+                meta,
+            )
+            for n in numbers
+        ]
+    finally:
+        if own_http is not None:
+            own_http.close()
+    last, full = members
+    final_mask = NameMask.build(last, full, cfg, settings.raw.get("person_name_ignore") or [])
+    for p in prepared:
+        result.estimate[p.number] = estimate(p, writer, checker, cfg, prompts["check_vorlage"])
+    if fetch_only or dry_run:
+        (out / "zusammenfassung.md").write_text(
+            summary_markdown(result, cfg, session), encoding="utf-8"
+        )
+        result.files.append(out / "zusammenfassung.md")
+        return result
+    try:
+        for p in prepared:
+            if not result.stopped and result.error is None:
+                try:
+                    _run_tasks(p, runner, writer, checker, settings, cfg, prompts, final_mask)
+                except Stop:
+                    result.stopped = True
+                except (EndpointError, SetupError) as e:
+                    result.error = f"{type(e).__name__}: {e}"
+                    p.record["error"] = result.error
+            elif result.stopped:
+                p.record["stopped"] = "Kostendeckel erreicht"
+                for t in p.tasks:
+                    t["target"]["open"] = "offen (Kostendeckel)"
+            result.files += _write(out, p, cfg, final_mask)
+    finally:
+        for c in runner.clients.values():
+            c.close()
+    result.spent = budget.spent
+    summary = summary_markdown(result, cfg, session)
+    (out / "zusammenfassung.md").write_text(summary, encoding="utf-8")
+    result.files.append(out / "zusammenfassung.md")
+    return result
+
+
+def summary_markdown(result: ProbeResult, cfg: dict, session: int) -> str:
+    lines = [
+        f"# Probelauf Kurzbeschrieb Vorlagen, Session {session}",
+        "",
+        "Nur zum Lesen, nicht veröffentlicht (docs/texte.md, «Probelauf Kurzbeschrieb Vorlagen»).",
+        "",
+        "| Geschäft | Vorlagen | Artikel | Schätzung CHF | höchstens Schreiben CHF |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for number, e in result.estimate.items():
+        lines.append(
+            f"| {number} | {e['drafts']} | {e['articles']} | {e['expectedChf']:.4f} | "
+            f"{e['worstCaseWriteChf']:.4f} |"
+        )
+    lines += ["", f"Kosten (geschätzt): CHF {result.spent:.4f}, Deckel CHF {cfg['max_chf']}"]
+    if result.stopped:
+        lines.append("Kostendeckel erreicht: offene Sätze ohne Text.")
+    if result.error:
+        lines.append(f"Abbruch: {result.error}")
+    return "\n".join(lines) + "\n"

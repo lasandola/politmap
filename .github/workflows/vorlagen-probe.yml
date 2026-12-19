@@ -1,0 +1,172 @@
+name: Probelauf Vorlagen
+
+# Probelauf «Kurzbeschrieb Vorlagen» (docs/texte.md, «Probelauf Kurzbeschrieb Vorlagen»): ein
+# Satz pro Vorlage und pro Artikel mit Abstimmung, nur zum Lesen. Schreibt nie nach
+# content/businesses/, nichts davon kommt auf die Website, kein Pull Request, kein Merge.
+#
+# - Nur von Hand (workflow_dispatch) und nur auf main.
+# - Job «erzeugen» (nur Leserecht): Rohdaten von ws.parl.ch wie texte.yml aus den Releases der
+#   Legislatur, dann Bulletin (OData, ohne Schlüssel) und Entwürfe (Fedlex) ohne Secrets
+#   (`--fetch-only`), danach der Modellschritt ohne Netz ausser zum Modell (`--offline`). Nur
+#   dieser Schritt sieht INFOMANIAK_API_KEY und INFOMANIAK_PRODUCT_ID. Kostendeckel
+#   vorlagen_probe.max_chf in config/texts.yaml.
+# - Ergebnis (pro Geschäft JSON und Markdown, Zusammenfassung) als Artefakt; die Rohantworten
+#   (Bulletin mit Sprecherfeldern, PDF) nur als Artefakt, nie im Repo (öffentlich, Personendaten).
+# - Job «branch»: das Ergebnis als Commit auf einen neuen Branch
+#   texte/vorlagen-probe-<Zeitstempel> (Ordner probelauf/vorlagen-<Session>-<Zeitstempel>/).
+#   Vorher prüft er, dass nur erwartete Dateinamen dabei sind.
+# - Ins Log und in die Zusammenfassung kommen nur eigene Meldungen von pipeline.texts.
+
+on:
+  workflow_dispatch:
+    inputs:
+      session:
+        description: "Session-ID, z. B. 5216"
+        required: true
+        default: "5216"
+      businesses:
+        description: "Geschäftsnummern mit Komma, z. B. 26.051,24.033,26.023 (höchstens 5)"
+        required: true
+        default: "26.051,24.033,26.023"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vorlagen-probe
+  cancel-in-progress: false
+
+jobs:
+  erzeugen:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      stamp: ${{ steps.inputs.outputs.stamp }}
+      session: ${{ steps.inputs.outputs.session }}
+    steps:
+      - name: Eingaben prüfen
+        id: inputs
+        env:
+          SESSION: ${{ inputs.session }}
+          BUSINESSES: ${{ inputs.businesses }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          [[ "$SESSION" =~ ^[0-9]{4}$ ]] || fail "session: vierstellige Session-ID, z. B. 5216"
+          list=${BUSINESSES// /}
+          [[ "$list" =~ ^[0-9]{2}\.[0-9]{3,4}(,[0-9]{2}\.[0-9]{3,4}){0,4}$ ]] || fail "businesses: Geschäftsnummern mit Komma, z. B. 26.051,24.033 (höchstens 5)"
+          {
+            echo "session=$SESSION"
+            echo "legislature=$((10#$SESSION / 100))"
+            echo "businesses=$list"
+            echo "stamp=$(date -u +%Y%m%dT%H%M%SZ)"
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - run: uv sync --locked
+      - name: pdftotext installieren
+        run: |
+          command -v pdftotext >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q poppler-utils; }
+      # Wie texte.yml: die ganze Legislatur aus den Releases (neuster Abruf jedes Geschäfts).
+      - name: Rohdaten aus den Releases laden
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MONITOR_REPO: ${{ github.repository }}
+          LEGISLATURE: ${{ steps.inputs.outputs.legislature }}
+        run: uv run python -m pipeline.texts download --legislature "$LEGISLATURE"
+      - name: Bulletin und Entwürfe laden (ohne Secrets)
+        env:
+          SESSION: ${{ steps.inputs.outputs.session }}
+          BUSINESSES: ${{ steps.inputs.outputs.businesses }}
+        run: |
+          args=()
+          for b in ${BUSINESSES//,/ }; do args+=(--business "$b"); done
+          uv run python -m pipeline.texts vorlagen-probe --session "$SESSION" "${args[@]}" \
+            --out "$RUNNER_TEMP/probe" --fetch-only | tee "$RUNNER_TEMP/schaetzung.txt"
+      - name: Sätze schreiben und prüfen (Infomaniak)
+        env:
+          INFOMANIAK_API_KEY: ${{ secrets.INFOMANIAK_API_KEY }}
+          INFOMANIAK_PRODUCT_ID: ${{ secrets.INFOMANIAK_PRODUCT_ID }}
+          SESSION: ${{ steps.inputs.outputs.session }}
+          BUSINESSES: ${{ steps.inputs.outputs.businesses }}
+        run: |
+          if [ -z "$INFOMANIAK_API_KEY" ] || [ -z "$INFOMANIAK_PRODUCT_ID" ]; then
+            echo "::error::Secrets INFOMANIAK_API_KEY und INFOMANIAK_PRODUCT_ID fehlen (docs/betrieb.md, KI-Texte)"
+            exit 1
+          fi
+          args=()
+          for b in ${BUSINESSES//,/ }; do args+=(--business "$b"); done
+          uv run python -m pipeline.texts vorlagen-probe --session "$SESSION" "${args[@]}" \
+            --out "$RUNNER_TEMP/probe" --offline
+      - name: Zusammenfassung
+        if: ${{ !cancelled() }}
+        run: |
+          [ -f "$RUNNER_TEMP/probe/zusammenfassung.md" ] && cat "$RUNNER_TEMP/probe/zusammenfassung.md" >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Ergebnis ohne Rohdaten bereitstellen
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ergebnis"
+          find "$RUNNER_TEMP/probe" -maxdepth 1 -type f \( -name '*.json' -o -name '*.md' \) \
+            -exec cp {} "$RUNNER_TEMP/ergebnis/" \;
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: vorlagen-probe-ergebnis
+          path: ${{ runner.temp }}/ergebnis
+          retention-days: 14
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: vorlagen-probe-rohdaten
+          path: ${{ runner.temp }}/probe/raw
+          retention-days: 14
+          if-no-files-found: ignore
+
+  branch:
+    needs: erzeugen
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write  # nur den Branch texte/vorlagen-probe-… pushen
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: vorlagen-probe-ergebnis
+          path: ${{ runner.temp }}/ergebnis
+      - name: Ergebnis auf neuen Branch pushen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAMP: ${{ needs.erzeugen.outputs.stamp }}
+          SESSION: ${{ needs.erzeugen.outputs.session }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [[ "$STAMP" =~ ^[0-9]{8}T[0-9]{6}Z$ ]] || { echo "::error::Zeitstempel fehlt"; exit 1; }
+          [[ "$SESSION" =~ ^[0-9]{4}$ ]] || { echo "::error::Session fehlt"; exit 1; }
+          # Nur erwartete Dateien: <Nummer>.json, <Nummer>.md, zusammenfassung.md
+          bad=$(find "$RUNNER_TEMP/ergebnis" -type f | sed "s|^$RUNNER_TEMP/ergebnis/||" \
+            | grep -v -E '^([0-9]{2}\.[0-9]{3,4}\.(json|md)|zusammenfassung\.md)$' || true)
+          [ -z "$bad" ] || { echo "::error::Unerwartete Dateien im Ergebnis"; exit 1; }
+          ls "$RUNNER_TEMP"/ergebnis/*.json >/dev/null 2>&1 || { echo "::error::Kein Ergebnis"; exit 1; }
+          target="probelauf/vorlagen-$SESSION-$STAMP"
+          mkdir -p "$target"
+          cp "$RUNNER_TEMP"/ergebnis/* "$target/"
+          branch="texte/vorlagen-probe-$STAMP"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$target"
+          printf 'KI-Texte: Probelauf Kurzbeschrieb Vorlagen, Session %s\n\nNur zum Lesen, kein Merge. Lauf: %s\n' "$SESSION" "$RUN_URL" > "$RUNNER_TEMP/message.txt"
+          git commit -q -F "$RUNNER_TEMP/message.txt"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push origin "HEAD:refs/heads/$branch"
+          echo "Branch $branch mit $target" >> "$GITHUB_STEP_SUMMARY"
