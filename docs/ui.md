@@ -270,6 +270,16 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   von 7: Titel», `aria-current="step"`) und springen wie Zurück und Weiter; der Balken bleibt schmal, die
   Trefferfläche reicht in den Rand. Leere Segmente in `--intro-seg`, mindestens 3:1 zur Fläche
   (WCAG 1.4.11), nicht `--hero-line` (10.12.2026).
+- Zurück und Vorwärts (19.12.2026, `lib/keep.ts`): Zurück landet an derselben Stelle mit denselben offenen
+  Abschnitten wie beim Absprung, auch nach Neuladen oder von einer fremden Seite; die Höhe wird erst gesetzt,
+  wenn die aktuelle Seite fertig ist (kein Lade-Platzhalter, Höhe ruhig und hoch genug für das Ziel), und
+  die gemerkte Stelle gewinnt über einen Anker, auch bei Seiten, die erst danach erscheinen, bis man selbst
+  scrollt. Danach bekommt der Link des Absprungs den Fokus zurück, wenn er sichtbar ist (Fokusring nur nach
+  Tastatur). Eine neue Seite über einen Link beginnt oben und nach Standard, ebenso ein neuer Filter
+  (`useKeptFilter`). Neue Aufklapp-Zustände («Mehr anzeigen», Aufklapper, Portionen) mit `useKept` statt
+  `useState`; flüchtige Bedienelemente (Menüs, Suche, Popover, angeheftete Tooltips, Betrachter) nicht. Den
+  Verlauf schreiben nur `navigate`, `pushEntry` und `replaceEntry`; wer die Adresse auf demselben Eintrag
+  ändert, gibt `history.state` weiter.
 
 ## Bewegung
 

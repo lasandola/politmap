@@ -1,6 +1,6 @@
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import type { Business, BusinessAcross, CouncilKey, GroupCode, LocalizedText } from '../data/types'
 import { formatDayShort, listJoin, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
@@ -25,6 +25,7 @@ import { committeeNames, localizedUrl } from '../lib/votes'
 import { AiSummary } from '../viz/AiText'
 import { Nugget, ReiseFigure } from '../viz/Nugget'
 import { Reise, ReiseLegend, type ReisePatterns } from '../viz/Reise'
+import { useKept } from '../lib/keep'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 const formatDateNumeric = (iso: string, m: { locale: string }) =>
@@ -45,7 +46,7 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
   const status = pick(b.status, lang)
   // Amtlicher Status «Erledigt» (deutscher Wortlaut der Parlamentsdienste, in allen Sprachen gleich gemeint)
   const done = b.status?.de?.trim() === 'Erledigt'
-  const [detailOpen, setDetailOpen] = useState(false)
+  const [detailOpen, setDetailOpen] = useKept('biz:detail', false)
   // Von einer Story-Karte gekommen (?story=5216.2026-12-10.3): Rückweg zu genau dieser Karte
   const [storyParam] = useSearchParam('story')
   const sm = /^(\d{4})\.(\d{4}-\d{2}-\d{2}|sofar)\.([1-9]\d?)$/.exec(storyParam)
@@ -218,7 +219,7 @@ export function BusinessMissing({ businessId }: { businessId: string }) {
 function StationList({ item, patterns }: { item: BusinessAcross; patterns: ReisePatterns[] }) {
   const { lang, m } = useI18n()
   const stations = journeyOf(item)
-  const [open, setOpen] = useState<Record<string, boolean>>({})
+  const [open, setOpen] = useKept<Record<string, boolean>>('biz:stations', {})
   const lastKey = stations.at(-1)?.station.report
   return (
     <div className="rd-stations" id="all-votes">

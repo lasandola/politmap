@@ -1,4 +1,4 @@
-import { type Dispatch, type SetStateAction, useState } from 'react'
+import { type Dispatch, type SetStateAction } from 'react'
 import type { Group, SessionReport, VoteSummary } from '../data/types'
 import { formatDayShort, pick, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
@@ -10,6 +10,7 @@ import { markParts, markRanges } from '../lib/search'
 import { businessRuns } from '../lib/votes'
 import { localSubject } from '../i18n/subjects'
 import { shownSubject } from '../lib/voteText'
+import { useKept } from '../lib/keep'
 
 const RUNS = 3 // Geschäfte je Tag vor «Alle n Abstimmungen dieses Tages», nur Anzeige
 const ROWS = 4 // Abstimmungen je Geschäft vor «Alle n Abstimmungen zu …», nur Anzeige
@@ -35,9 +36,10 @@ interface Props {
 // Ergebnis und Muster. Gemeinsam für die Liste einer Session und die Abschnitte der Legislaturliste.
 export function VoteDays({ report, council, scope, votes, runsOpen = false, mark, level = 2, newestFirst = false }: Props) {
   const { lang, m } = useI18n()
-  const [open, setOpen] = useState<Record<string, boolean>>({})
-  const [fullDay, setFullDay] = useState<Record<string, boolean>>({})
-  const [fullRun, setFullRun] = useState<Record<string, boolean>>({})
+  // Pro Verlaufseintrag gemerkt (lib/keep.ts), je Bericht (die Legislaturliste zeigt mehrere)
+  const [open, setOpen] = useKept<Record<string, boolean>>(`days:${report.id}:open`, {})
+  const [fullDay, setFullDay] = useKept<Record<string, boolean>>(`days:${report.id}:day`, {})
+  const [fullRun, setFullRun] = useKept<Record<string, boolean>>(`days:${report.id}:run`, {})
   const byDay = report.sittingDays.map((day, i) => ({ day, n: i + 1, votes: votes.filter((v) => v.sittingDay === i + 1) })).filter((d) => d.votes.length > 0)
   const days = newestFirst ? byDay.map((d) => ({ ...d, votes: [...d.votes].reverse() })).reverse() : byDay
   const title = (text: string) =>

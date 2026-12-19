@@ -6,6 +6,7 @@ import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { withStand } from '../lib/dataStatus'
+import { keptScroll } from '../lib/keep'
 import { usePageHead } from '../lib/pageHead'
 import { useStoriesStandHeads } from '../lib/standHeads'
 import { sessionPagePath, storiesPath } from '../lib/route'
@@ -50,7 +51,7 @@ export function StoriesPage({ stories, stackId, noindex = false }: { stories: St
   // Adresse einer Karte (#karte-3, Rückweg vom Geschäft): nach dem Zeichnen zur Karte springen
   const hasStack = !!stack
   useEffect(() => {
-    if (!hasStack || !/^#karte-\d{1,2}$/.test(location.hash)) return
+    if (!hasStack || !/^#karte-\d{1,2}$/.test(location.hash) || keptScroll()) return
     document.getElementById(location.hash.slice(1))?.scrollIntoView()
   }, [hasStack, stackId])
   if (!stack) {

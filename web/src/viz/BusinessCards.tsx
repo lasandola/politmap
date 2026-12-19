@@ -1,4 +1,4 @@
-import { type RefObject, useEffect, useMemo, useRef, useState } from 'react'
+import { type RefObject, useEffect, useMemo, useRef } from 'react'
 import type { Group, Patterns, SessionReport, VoteSummary } from '../data/types'
 import { listJoin, pick, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
@@ -14,6 +14,7 @@ import { filterSearch } from '../lib/voteFilter'
 import { voteInTopic } from '../lib/topics'
 import { businessLine, businessRef, chronological } from '../lib/votes'
 import { TopicPills } from './Topics'
+import { useKept } from '../lib/keep'
 
 interface Props {
   report: SessionReport
@@ -41,7 +42,7 @@ interface Card {
 // den Stufen der Legende darüber; die Anzahlen stehen zusätzlich als Liste für Screenreader.
 export function BusinessCards({ report, patterns, groups, selected, topic }: Props) {
   const { lang, m } = useI18n()
-  const [all, setAll] = useState(false)
+  const [all, setAll] = useKept(`more:cards:${report.id}`, false)
   const { council, scope } = splitSessionId(report.id)
   // Abstimmungen seit dem letzten Besuch dieses Rats und dieser Session
   const fresh = useNewVotes(report.id, report.votes)
