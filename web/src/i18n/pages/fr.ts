@@ -1,11 +1,12 @@
 // Version française des pages Méthode, Données et À propos. Brouillon, à relire par une personne
 // de langue maternelle française (même forme que de.ts).
 import type { PageMessages } from './de'
-import { fill, localize } from '../../content'
+import { explainById, fill, localize } from '../../content'
 import about from '../../content/seiten/about.json'
 import data from '../../content/seiten/data.json'
 import method from '../../content/seiten/method.json'
 import strategy from '../../content/seiten/strategy.json'
+import workshop from '../../content/seiten/workshop.json'
 
 const methodHead = localize(method, 'fr', 'method')
 const dataHead = localize(data, 'fr', 'data')
@@ -775,6 +776,13 @@ const pages: PageMessages = {
   },
   strategy: localize(strategy, 'fr', 'strategy'),
   about: localize(about, 'fr', 'about'),
+  // Werkstatt: drei kurze Erklärungen je Frage (content/seiten/workshop.json), nach id der Frage
+  workshop: {
+    labels: { what: 'De quoi il s’agit', says: 'Ce que cela montre', use: 'À quoi cela sert' },
+    get explain() {
+      return explainById(localize(workshop, 'fr', 'workshop').items)
+    },
+  },
 }
 
 export default pages

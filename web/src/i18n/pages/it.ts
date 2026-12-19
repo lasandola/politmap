@@ -1,11 +1,12 @@
 // Versione italiana delle pagine Metodo, Dati e Chi siamo. Bozza, da rileggere da una persona
 // di madrelingua italiana (stessa forma di de.ts).
 import type { PageMessages } from './de'
-import { fill, localize } from '../../content'
+import { explainById, fill, localize } from '../../content'
 import about from '../../content/seiten/about.json'
 import data from '../../content/seiten/data.json'
 import method from '../../content/seiten/method.json'
 import strategy from '../../content/seiten/strategy.json'
+import workshop from '../../content/seiten/workshop.json'
 
 const methodHead = localize(method, 'it', 'method')
 const dataHead = localize(data, 'it', 'data')
@@ -774,6 +775,13 @@ const pages: PageMessages = {
   },
   strategy: localize(strategy, 'it', 'strategy'),
   about: localize(about, 'it', 'about'),
+  // Werkstatt: drei kurze Erklärungen je Frage (content/seiten/workshop.json), nach id der Frage
+  workshop: {
+    labels: { what: 'Di che cosa si tratta', says: 'Che cosa mostra', use: 'A che cosa serve' },
+    get explain() {
+      return explainById(localize(workshop, 'it', 'workshop').items)
+    },
+  },
 }
 
 export default pages

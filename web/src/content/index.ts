@@ -110,3 +110,17 @@ function live(target: object, lang: Lang, page: string, path: string): unknown {
     },
   })
 }
+
+// Erklärungen der Werkstatt (seiten/workshop.json, Chunk der Begleitseiten): je Frage drei kurze
+// Sätze (worum es geht, was es zeigt, wozu), nach der id der Frage in WorkshopPage. Die ids legt
+// schema.json fest; ändert sich die Liste dort, WorkshopExplainId nachführen.
+export type WorkshopExplainId = 'robust' | 'by-type' | 'per-business' | 'axis' | 'axis-experts' | 'cohesion' | 'calculator' | 'flow'
+export interface WorkshopExplain {
+  id: string
+  what: string
+  says: string
+  use: string
+}
+export function explainById(items: readonly WorkshopExplain[]): Record<WorkshopExplainId, WorkshopExplain> {
+  return Object.fromEntries(items.map((n) => [n.id, n])) as Record<WorkshopExplainId, WorkshopExplain>
+}

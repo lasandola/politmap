@@ -1,0 +1,148 @@
+{
+  "items": [
+    {
+      "id": "robust",
+      "what": {
+        "de": "«Lagerübergreifend» heisst: Auf der Seite der Mehrheit standen Fraktionen links und rechts des Zentrums. Was als Zentrum gilt und welche Abstimmungen zählen, legen Regeln fest.",
+        "fr": "« Au-delà des camps » signifie que du côté de la majorité se trouvaient des groupes à gauche et à droite du centre. Des règles fixent ce qui compte comme centre et quels votes sont comptés.",
+        "it": "«Trasversale» significa che dalla parte della maggioranza c’erano gruppi a sinistra e a destra del centro. Regole stabiliscono che cosa conta come centro e quali votazioni sono contate."
+      },
+      "says": {
+        "de": "Jede Zeile rechnet mit einer anderen Regel für Zentrum, Schwelle oder Filter. Liegen die Werte nah beieinander, hängt die Aussage kaum von der Regel ab.",
+        "fr": "Chaque ligne calcule avec une autre règle pour le centre, le seuil ou le filtre. Si les valeurs sont proches, le constat dépend peu de la règle.",
+        "it": "Ogni riga calcola con un’altra regola per il centro, la soglia o il filtro. Se i valori sono vicini, il risultato dipende poco dalla regola."
+      },
+      "use": {
+        "de": "Wer die Zahl zitiert, sieht hier, wie fest sie steht und unter welcher Annahme sie gilt.",
+        "fr": "Qui cite ce chiffre voit ici à quel point il est solide et sous quelle hypothèse il vaut.",
+        "it": "Chi cita questo dato vede qui quanto è solido e con quale ipotesi vale."
+      }
+    },
+    {
+      "id": "by-type",
+      "what": {
+        "de": "Der Rat stimmt über Verschiedenes ab: ob er auf eine Vorlage eintritt, über einzelne Artikel, über Vorstösse und am Schluss über das ganze Gesetz.",
+        "fr": "Le conseil vote sur des choses différentes : l’entrée en matière, des articles isolés, des interventions et, à la fin, la loi dans son ensemble.",
+        "it": "Il Consiglio vota su cose diverse: l’entrata in materia, singoli articoli, interventi parlamentari e, alla fine, la legge nel suo insieme."
+      },
+      "says": {
+        "de": "Der Anteil lagerübergreifender Mehrheiten je Art. Weichen die Arten stark voneinander ab, prägt eine Art die Gesamtzahl.",
+        "fr": "La part des majorités au-delà des camps par type. Si les types diffèrent fortement, l’un d’eux marque le total.",
+        "it": "La quota di maggioranze trasversali per tipo. Se i tipi differiscono molto, uno di essi determina il totale."
+      },
+      "use": {
+        "de": "Zeigt, ob lagerübergreifende Mehrheiten nur bei Details entstehen oder auch dort, wo über ganze Vorlagen entschieden wird.",
+        "fr": "Montre si les majorités au-delà des camps ne se forment que sur des détails ou aussi là où l’on décide de projets entiers.",
+        "it": "Mostra se le maggioranze trasversali nascono solo sui dettagli o anche dove si decide su progetti interi."
+      }
+    },
+    {
+      "id": "per-business",
+      "what": {
+        "de": "Zu einem grossen Gesetz stimmt der Rat oft dutzende Male ab, zu einer Motion einmal. Zählt jede Abstimmung gleich, wiegen grosse Geschäfte schwerer.",
+        "fr": "Sur une grande loi, le conseil vote souvent des dizaines de fois, sur une motion une seule fois. Si chaque vote compte autant, les grands objets pèsent plus.",
+        "it": "Su una grande legge il Consiglio vota spesso decine di volte, su una mozione una volta sola. Se ogni votazione conta allo stesso modo, i grandi oggetti pesano di più."
+      },
+      "says": {
+        "de": "Derselbe Anteil, wenn jedes Geschäft gleich viel zählt, egal wie oft dazu abgestimmt wurde. Es braucht dafür genug Geschäfte.",
+        "fr": "La même part si chaque objet compte autant, quel que soit le nombre de votes. Il faut pour cela assez d’objets.",
+        "it": "La stessa quota se ogni oggetto conta allo stesso modo, indipendentemente dal numero di votazioni. Servono abbastanza oggetti."
+      },
+      "use": {
+        "de": "Liegt er nah bei der Gesamtzahl, gilt die Aussage über alle Geschäfte. Liegt er weit weg, prägen wenige grosse Geschäfte das Bild.",
+        "fr": "S’il est proche du total, le constat vaut pour tous les objets. S’il s’en écarte, quelques grands objets marquent le tableau.",
+        "it": "Se è vicina al totale, il risultato vale per tutti gli oggetti. Se se ne discosta, pochi grandi oggetti determinano il quadro."
+      }
+    },
+    {
+      "id": "axis",
+      "what": {
+        "de": "Für jedes Paar von Fraktionen: Wie oft hatten beide dieselbe Position?",
+        "fr": "Pour chaque paire de groupes : combien de fois les deux avaient-ils la même position ?",
+        "it": "Per ogni coppia di gruppi: quante volte entrambi avevano la stessa posizione?"
+      },
+      "says": {
+        "de": "Ein hoher Wert heisst, die beiden stimmen meist gleich. Ein tiefer heisst, sie stehen meist auf verschiedenen Seiten.",
+        "fr": "Une valeur élevée signifie que les deux votent le plus souvent pareil. Une valeur basse, qu’ils sont le plus souvent dans des camps opposés.",
+        "it": "Un valore alto significa che i due votano per lo più allo stesso modo. Un valore basso, che stanno per lo più su fronti opposti."
+      },
+      "use": {
+        "de": "Zeigt, wer sich im Abstimmen nahe steht und welche Bündnisse häufig sind. Aus diesen Werten entsteht auch die Achse der nächsten Frage.",
+        "fr": "Montre qui est proche dans les votes et quelles alliances sont fréquentes. C’est aussi de ces valeurs que naît l’axe de la question suivante.",
+        "it": "Mostra chi è vicino nel voto e quali alleanze sono frequenti. Da questi valori nasce anche l’asse della domanda seguente."
+      }
+    },
+    {
+      "id": "axis-experts",
+      "what": {
+        "de": "Aus der Übereinstimmung aller Paare entsteht eine Linie: Fraktionen, die oft gleich stimmen, liegen nah beieinander. Das Zentrum ist die Fraktion, bei der von links gezählt die Hälfte der Sitze erreicht wird.",
+        "fr": "De l’accord entre toutes les paires naît une ligne : les groupes qui votent souvent pareil sont proches. Le centre est le groupe où, en comptant depuis la gauche, on atteint la moitié des sièges.",
+        "it": "Dalla concordanza di tutte le coppie nasce una linea: i gruppi che votano spesso allo stesso modo sono vicini. Il centro è il gruppo in cui, contando da sinistra, si raggiunge la metà dei seggi."
+      },
+      "says": {
+        "de": "Die Lage zeigt nur Nähe im Stimmverhalten, keine Weltanschauung. Grosse Abstände heissen, diese Fraktionen stimmen selten gleich.",
+        "fr": "La position ne montre que la proximité dans les votes, pas une idéologie. Un grand écart signifie que ces groupes votent rarement pareil.",
+        "it": "La posizione mostra solo la vicinanza nel voto, non un’ideologia. Una grande distanza significa che questi gruppi votano raramente allo stesso modo."
+      },
+      "use": {
+        "de": "Das Zentrum entscheidet, was als lagerübergreifend zählt. Verschiebt es sich, ändern sich die Zahlen auf allen Seiten.",
+        "fr": "Le centre décide de ce qui compte comme au-delà des camps. S’il se déplace, les chiffres changent sur toutes les pages.",
+        "it": "Il centro decide che cosa conta come trasversale. Se si sposta, i dati cambiano su tutte le pagine."
+      }
+    },
+    {
+      "id": "cohesion",
+      "what": {
+        "de": "Stimmten alle anwesenden Mitglieder einer Fraktion gleich, oder wichen einzelne ab?",
+        "fr": "Tous les membres présents d’un groupe ont-ils voté pareil, ou certains se sont-ils écartés ?",
+        "it": "Tutti i membri presenti di un gruppo hanno votato allo stesso modo, o alcuni si sono discostati?"
+      },
+      "says": {
+        "de": "Ein langer Balken «ohne abweichende Stimme» heisst, die Fraktion tritt geschlossen auf. «Gespalten» heisst, sie hatte keine gemeinsame Position.",
+        "fr": "Une longue barre « sans voix divergente » signifie que le groupe vote en bloc. « Divisé » signifie qu’il n’avait pas de position commune.",
+        "it": "Una barra lunga «senza voti divergenti» significa che il gruppo vota compatto. «Diviso» significa che non aveva una posizione comune."
+      },
+      "use": {
+        "de": "Nur eine geschlossene Fraktion bringt alle Stimmen ihrer anwesenden Mitglieder in eine Mehrheit. Wo Fraktionen gespalten sind, können wenige Stimmen den Ausgang drehen.",
+        "fr": "Seul un groupe uni apporte toutes les voix de ses membres présents à une majorité. Là où des groupes sont divisés, quelques voix peuvent faire basculer le résultat.",
+        "it": "Solo un gruppo compatto porta tutti i voti dei suoi membri presenti in una maggioranza. Dove i gruppi sono divisi, pochi voti possono ribaltare l’esito."
+      }
+    },
+    {
+      "id": "calculator",
+      "what": {
+        "de": "Reichen die Sitze ausgewählter Fraktionen für eine Mehrheit, und standen sie tatsächlich zusammen auf der Seite der Mehrheit?",
+        "fr": "Les sièges des groupes choisis suffisent-ils pour une majorité, et étaient-ils vraiment ensemble du côté de la majorité ?",
+        "it": "I seggi dei gruppi scelti bastano per una maggioranza, e sono stati davvero insieme dalla parte della maggioranza?"
+      },
+      "says": {
+        "de": "Die Sitze zeigen, was rechnerisch möglich wäre. Die Zählung zeigt, wie oft es tatsächlich so kam. Weitere Fraktionen dürfen dabei mitgestimmt haben.",
+        "fr": "Les sièges montrent ce qui serait possible en théorie. Le décompte montre combien de fois c’est vraiment arrivé. D’autres groupes peuvent avoir voté avec eux.",
+        "it": "I seggi mostrano ciò che sarebbe possibile in teoria. Il conteggio mostra quante volte è successo davvero. Altri gruppi possono aver votato con loro."
+      },
+      "use": {
+        "de": "Prüft Bündnisse, über die gesprochen wird, an den echten Abstimmungen.",
+        "fr": "Vérifie les alliances dont on parle à l’aune des votes réels.",
+        "it": "Verifica le alleanze di cui si parla sulle votazioni reali."
+      }
+    },
+    {
+      "id": "flow",
+      "what": {
+        "de": "Alle Abstimmungen der Session in ihrer Reihenfolge, je ein Kästchen.",
+        "fr": "Tous les votes de la session dans leur ordre, une case par vote.",
+        "it": "Tutte le votazioni della sessione nel loro ordine, una casella per votazione."
+      },
+      "says": {
+        "de": "Die Farbe zeigt, ob die Mehrheit lagerübergreifend war oder aus einem Lager kam. Ein Geschäft erscheint meist als Folge von Kästchen.",
+        "fr": "La couleur indique si la majorité allait au-delà des camps ou venait d’un seul camp. Un objet apparaît le plus souvent comme une suite de cases.",
+        "it": "Il colore indica se la maggioranza era trasversale o veniva da un solo schieramento. Un oggetto appare per lo più come una serie di caselle."
+      },
+      "use": {
+        "de": "Zeigt, bei welchen Geschäften und an welchen Tagen sich die Mehrheiten änderten, und führt zur einzelnen Abstimmung.",
+        "fr": "Montre pour quels objets et quels jours les majorités ont changé, et mène au vote isolé.",
+        "it": "Mostra per quali oggetti e in quali giorni le maggioranze sono cambiate, e porta alla singola votazione."
+      }
+    }
+  ]
+}

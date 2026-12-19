@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-const PAGES = ['home', 'nuggets', 'about', 'strategy', 'method', 'data'];
+const PAGES = ['home', 'nuggets', 'workshop', 'about', 'strategy', 'method', 'data'];
 const TOTP_PERIOD = 30;
 const TOTP_DIGITS = 6;
 const MAX_FAILURES = 5;          // danach Sperre für diese Adresse

@@ -91,6 +91,45 @@
         }
       }
     },
+    "workshop": {
+      "label": "Werkstatt: Erklärungen zu den Fragen",
+      "route": "",
+      "fields": {
+        "items": {
+          "kind": "cards",
+          "label": "Erklärungen (je Frage: worum es geht, was es zeigt, wozu)",
+          "min": 8,
+          "max": 8,
+          "ids": [
+            "robust",
+            "by-type",
+            "per-business",
+            "axis",
+            "axis-experts",
+            "cohesion",
+            "calculator",
+            "flow"
+          ],
+          "item": {
+            "what": {
+              "kind": "plain",
+              "max": 240,
+              "label": "Worum es geht"
+            },
+            "says": {
+              "kind": "plain",
+              "max": 240,
+              "label": "Was es zeigt"
+            },
+            "use": {
+              "kind": "plain",
+              "max": 240,
+              "label": "Wozu"
+            }
+          }
+        }
+      }
+    },
     "about": {
       "label": "Über uns",
       "route": "about/",

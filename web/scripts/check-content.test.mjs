@@ -58,6 +58,8 @@ const cases = [
   ['Häppchen kommission fehlt', 'nuggets', (d) => (d.items = d.items.filter((n) => n.id !== 'kommission'))],
   ['Häppchen doppelt statt kommission', 'nuggets', (d) => (d.items[4] = { ...d.items[3] })],
   ['zu langer Häppchen-Text', 'nuggets', (d) => (d.items[4].text.it = 'x'.repeat(381))],
+  ['Werkstatt-Erklärung fehlt', 'workshop', (d) => (d.items = d.items.filter((n) => n.id !== 'cohesion'))],
+  ['Ziffer in der Werkstatt-Erklärung', 'workshop', (d) => (d.items[0].says.de += ' Etwa 57 Prozent.')],
   ['Häppchen session fehlt', 'nuggets', (d) => (d.items = d.items.filter((n) => n.id !== 'session'))],
   ['Häppchen geschlossen fehlt', 'nuggets', (d) => (d.items = d.items.filter((n) => n.id !== 'geschlossen'))],
   ['Häppchen legislatur fehlt', 'nuggets', (d) => (d.items = d.items.filter((n) => n.id !== 'legislatur'))],
