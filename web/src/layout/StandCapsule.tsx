@@ -1,4 +1,4 @@
-import { type PointerEvent, type ReactNode, useContext, useEffect, useState } from 'react'
+import { type PointerEvent, type ReactNode, useContext, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useI18n } from '../i18n'
 import { type StandHead, standSummary, standText } from '../lib/dataStatus'
@@ -40,13 +40,15 @@ function useBrowserToday(): string | null {
   return today
 }
 
-// Zuklappen (Entscheid 17.12.2026): Nach dem Laden steht der ganze Satz, nach INTRO_MS klappt die Kapsel auf
-// Symbol und Zustandswort zu. Überfahren mit der Maus klappt sie auf, Tippen oder Klicken schaltet um;
-// was jemand gewählt hat, gilt für den ganzen Besuch, auch nach einem Seitenwechsel (darum ausserhalb
-// der Komponente). Vorrendern und Einbettungen (lib/motion.ts, automated): immer offen, kein Zeitgeber.
-const INTRO_MS = 7000
-let fold: 'intro' | 'open' | 'closed' = 'intro'
-let introEnd = 0
+// Zuklappen (Entscheid 17.12.2026, geändert 19.12.2026): Nach dem Laden steht der ganze Satz, nach OPEN_MS
+// klappt die Kapsel auf Symbol und Zustandswort zu. Überfahren mit der Maus klappt sie auf, Tippen oder
+// Klicken schaltet um. Jedes Aufklappen klappt nach OPEN_MS wieder zu, auch von Hand geöffnet; liegt die
+// Maus dann noch darauf, erst beim Verlassen (WCAG 1.4.13). Zustand und Frist gelten über Seitenwechsel
+// hinweg (darum ausserhalb der Komponente). Vorrendern und Einbettungen (lib/motion.ts, automated): immer
+// offen, kein Zeitgeber.
+const OPEN_MS = 7000
+// Ende der laufenden Offen-Frist (performance.now()); 0: noch nicht begonnen (erster Aufruf des Besuchs)
+let openUntil = 0
 // Klick kurz nach dem Aufklappen durch Überfahren: Die Maus kam, um zu klicken, nicht um zuzuklappen.
 // Er lässt die Kapsel offen; erst ein späterer Klick schaltet um.
 const HOVER_GRACE_MS = 600
@@ -54,23 +56,34 @@ let hoverOpenedAt = 0
 // Ansage «Neue Daten» nur einmal pro Besuch, nicht nach jedem Seitenwechsel wieder
 let updateAnnounced = false
 
-function useFold(): [boolean, (open: boolean) => void] {
-  const [open, setOpen] = useState(() => automated() || fold === 'open' || (fold === 'intro' && (!introEnd || performance.now() < introEnd)))
+function useFold(): [boolean, (open: boolean) => void, (over: boolean) => void] {
+  const [open, setOpen] = useState(() => {
+    if (automated()) return true
+    if (!openUntil) openUntil = performance.now() + OPEN_MS
+    return performance.now() < openUntil
+  })
+  const over = useRef(false)
+  const due = useRef(false)
   useEffect(() => {
-    if (automated() || fold !== 'intro') return
-    if (!introEnd) introEnd = performance.now() + INTRO_MS
+    if (automated() || !open) return
+    due.current = false
     const t = window.setTimeout(() => {
-      if (fold !== 'intro') return
-      fold = 'closed'
-      setOpen(false)
-    }, Math.max(0, introEnd - performance.now()))
+      if (over.current) due.current = true
+      else setOpen(false)
+    }, Math.max(0, openUntil - performance.now()))
     return () => clearTimeout(t)
-  }, [])
+  }, [open])
   const set = (v: boolean) => {
-    fold = v ? 'open' : 'closed'
+    openUntil = v ? performance.now() + OPEN_MS : -1
+    due.current = false
     setOpen(v)
   }
-  return [open, set]
+  // Maus auf der Kapsel: abgelaufene Frist wartet, bis sie geht
+  const hover = (v: boolean) => {
+    over.current = v
+    if (!v && due.current) set(false)
+  }
+  return [open, set, hover]
 }
 
 // Datenstand-Kapsel im Kopf jeder Seite (docs/ui.md, Wortlaut, Entscheid 16.12.2026): ein Wert für alle
@@ -87,7 +100,7 @@ export function StandCapsule({ heads, className }: { heads: StandHead[]; classNa
   const { m } = useI18n()
   const today = useBrowserToday()
   const update = useStandUpdate(heads)
-  const [open, setOpen] = useFold()
+  const [open, setOpen, setHover] = useFold()
   useEffect(() => {
     if (!update || updateAnnounced) return
     updateAnnounced = true
@@ -98,12 +111,16 @@ export function StandCapsule({ heads, className }: { heads: StandHead[]; classNa
   const rel = provisional && point && today ? relativeDay(point.day, today) : null
   const text = point && rel ? standText(point, m, rel) : line
   const expanded = open || update
-  // Maus über der Kapsel: aufklappen und offen lassen (nur Geräte mit echtem Überfahren)
+  // Maus über der Kapsel: aufklappen, offen solange sie darauf liegt (nur Geräte mit echtem Überfahren)
   const onPointerEnter = (e: PointerEvent) => {
+    if (e.pointerType === 'mouse') setHover(true)
     if (!open && e.pointerType === 'mouse' && matchMedia('(hover: hover)').matches) {
       hoverOpenedAt = performance.now()
       setOpen(true)
     }
+  }
+  const onPointerLeave = (e: PointerEvent) => {
+    if (e.pointerType === 'mouse') setHover(false)
   }
   const onClick = () => {
     if (update) return location.reload()
@@ -114,7 +131,7 @@ export function StandCapsule({ heads, className }: { heads: StandHead[]; classNa
   const cls = ['stand-cap', expanded && 'is-open', update && 'has-update', className].filter(Boolean).join(' ')
   return (
     <InStandBar>
-      <button type="button" className={cls} aria-expanded={update ? undefined : expanded} onClick={onClick} onPointerEnter={onPointerEnter}>
+      <button type="button" className={cls} aria-expanded={update ? undefined : expanded} onClick={onClick} onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave}>
         <StatusIcon provisional={provisional} />
         {update && <UpdateIcon />}
         <span className="stand-cap-text">
