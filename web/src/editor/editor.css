@@ -91,16 +91,29 @@ button.ed-link { border: 0; background: none; padding: 0; text-decoration: under
 .rn-btn.is-local:hover { background: transparent; }
 .rn-pill .theme-toggle { width: 44px; height: 44px; border-color: rgb(255 255 255 / 45%); }
 .rn-pill :focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
-/* Über Inhalt (is-over, RedNav.tsx): rote Glasfläche wie die Pille der Website. Weisse Schrift und
-   Fokusring über weissem Inhalt (schlechtester Fall) hell 8.0:1, dunkel 9.2:1; über dunklem mehr.
-   Ohne backdrop-filter und ohne color-mix fast deckend, bei reduzierter Transparenz deckend. */
-.rn-pill.is-over { background: var(--brand-from); background: color-mix(in srgb, var(--brand-from) 82%, transparent); }
+/* Über Inhalt (is-over, RedNav.tsx): neutrales Milchglas wie die Pille der Website (styles.css, «Kopf
+   und Statusleiste», Entscheid 19.12.2026), ohne Farbe: Schrift --ink, aktueller Bereich als gefüllte
+   Pille --primary. Über dem roten Kopf bleibt das klare Glas oben. Ohne backdrop-filter fast deckend,
+   bei reduzierter Transparenz deckend (Werte in docs/ui.md, Look, «Kopf auf allen Seiten»). */
+.rn-pill.is-over {
+  --on-brand: var(--ink); color: var(--ink);
+  background: var(--nav-glass); border-color: var(--nav-glass-line); box-shadow: var(--nav-glass-shadow);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+}
+.rn-pill.is-over .rn-nav a:hover, .rn-pill.is-over .rn-btn:hover, .rn-pill.is-over .rn-btn[aria-expanded='true'],
+.rn-pill.is-over .theme-toggle:hover { background: var(--nav-glass-hover); }
+.rn-pill.is-over .rn-nav a[aria-current='page'] { background: var(--primary); color: var(--on-primary); }
+.rn-pill.is-over .rn-btn { box-shadow: inset 0 0 0 1px var(--muted-line); }
+.rn-pill.is-over .rn-btn.is-local { box-shadow: none; }
+.rn-pill.is-over .rn-btn.is-local:hover { background: transparent; }
+.rn-pill.is-over .theme-toggle { border-color: var(--muted-line); }
+.rn-pill.is-over :focus-visible { outline-color: var(--ink); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .rn-pill.is-over { background: color-mix(in srgb, var(--brand-from) 95%, transparent); }
+  .rn-pill.is-over { background: var(--nav-glass-solid); }
 }
 @media (prefers-reduced-transparency: reduce) {
   .rn-pill { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(60 0 8 / 55%); }
-  .rn-pill.is-over { background: var(--brand-from); }
+  .rn-pill.is-over { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 /* Zweizeilig: oben Bereiche und Hell/Dunkel, darunter rechtsbündig die Werkzeuge und das Konto.
    Am Handy immer, in KI-Texte bis 1023 px (dort passen die Werkzeuge nicht neben die Bereiche). */
@@ -128,7 +141,7 @@ button.ed-link { border: 0; background: none; padding: 0; text-decoration: under
   .rn-nav a { padding-inline: 8px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .rn-pill, .rn-nav a, .rn-btn, .rn-pill .theme-toggle { transition: background-color var(--motion-feedback), color var(--motion-feedback); }
+  .rn-pill, .rn-nav a, .rn-btn, .rn-pill .theme-toggle { transition: background-color var(--motion-feedback), color var(--motion-feedback), border-color var(--motion-feedback), box-shadow var(--motion-feedback); }
 }
 
 /* Vorschau der Seitentexte: Die Seitenleiste nimmt 380 px (--ed-w) weg, die Media Queries der Website

@@ -37,19 +37,31 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Karten weiss mit Haarlinie Grau 30 und Hauch Schatten, Ecken 6/12/16 px; auf Rot weisse Linie.
 - Logo «Kippender Sitz»: Wortmarke mit punktlosem ı und farbigem Punkt, auf Weiss Cornflower, auf Rot Tacha.
 - Lila nur für «Kurz erklärt» (Häppchen und ihre Bilder).
-- Kopf auf allen Seiten (Tafeln DS*, DSRat, DSGeschaeftMobil, 16.12.2026; ohne Fläche seit 17.12.2026): Navigation
-  ohne eigene Fläche direkt auf dem roten Verlauf, bündig mit dem Inhalt (60 px hoch, am Handy 56 px). Der Kopf klebt auf
-  allen Breiten oben (17.12.2026): Gescrollt malt er kein Rot mehr, nur die Navigation schwebt als Glas-Pille (Rot
-  `--brand-from` 82 %, Unschärfe, weisse Linie 22 %), die nach aussen wächst, damit ihr Inhalt nicht springt; daneben
-  gehen Klicks auf den Inhalt durch. Die aktuelle Seite trägt im Menü die weisse Pille, am Handy die Farbe in der
-  Tab-Leiste. Unter der Navigation, im Kopf, die Statusleiste mit dem Datenstand als kleine Glas-Kapsel
-  (`.stand-bar` in `layout/Header.tsx`, die Seiten geben `StandCapsule` ab, ein Portal setzt sie dorthin). Sie klebt
-  mit (Entscheid 17.12.2026), damit der Datenstand immer sichtbar ist: ganz oben wie bisher (Weiss 10 % auf Rot),
-  gescrollt im selben roten Glas wie die Pille (Weiss darauf über weissem Inhalt hell 8.0:1, dunkel 9.2:1).
-  Seiten ohne Kapsel: Leiste ohne Höhe. `--header-h` misst Kopf samt Leiste (Sprungziele, Inhaltsverzeichnisse).
-  Sonst klebt nichts oben. Kopf und roter Seitenkopf malen einen gemeinsamen Verlauf (`lib/useBrandBox.ts`, keine Kante). Am Handy die
-  Tab-Leiste als schwebendes Glas (12 px vom Rand, Ecken 26 px, Weiss 72 %). Ohne `backdrop-filter` (Glas-Pille 95 %)
-  und bei `prefers-reduced-transparency` volle Flächen. Pilot-Plakette im Kopf erst ab 1201 px. Daten bleiben auf Weiss.
+- Kopf auf allen Seiten (Tafeln DS*, DSRat, DSGeschaeftMobil, 16.12.2026; ohne Fläche seit 17.12.2026; Glas ohne
+  Farbe seit 19.12.2026, Wunsch der Projektleitung): Navigation ohne eigene Fläche direkt auf dem roten Verlauf, bündig
+  mit dem Inhalt (60 px hoch, am Handy 56 px). Ein Verlauf vom oberen Rand bis unter den roten Seitenkopf: Das Element
+  um den Kopf malt ihn einmal und scrollt mit der Seite, rote Blöcke direkt darunter (Seitenkopf, Auswahlband, auch
+  mehrere) malen ihren Ausschnitt (`lib/useBrandBox.ts`, `data-brand-host`, `data-brand-top`); keine Kante unter Kopf
+  oder Kapsel. Der Kopf klebt auf allen Breiten oben (17.12.2026), bleibt durchsichtig und liegt über dem Seitenkopf:
+  Beim Scrollen läuft erst das Rot, dann der Inhalt unter der Navigation durch, nie ein leerer Streifen. Drei Zustände
+  (`layout/Header.tsx`): ganz oben ohne Fläche, weisse Schrift; gescrollt, solange unter Pille und Kapsel nur Rot liegt,
+  klares Glas (Weiss 10 %, Unschärfe 20 px, Sättigung 160 %, weisse Linie 22 %, weisse Schrift, Sprachen Weiss 92 %,
+  Suchfeld leicht dunkler); sobald Inhalt darunter liegt, auch Schrift oder Karten im roten Kopf, neutrales Milchglas
+  (hell Weiss 72 %, dunkel `rgb(20 20 20 / 72%)`, Unschärfe 20 px) mit Schrift `--ink`, aktuelle Seite als gefüllte
+  Pille `--primary`, Logo in den Farben auf Weiss, Suchfeld auf `--surface`. Pille und Kapsel wechseln zusammen, Farben
+  in `--motion-feedback`. Die Pille wächst nach aussen, damit ihr Inhalt nicht springt; daneben gehen Klicks auf den
+  Inhalt durch. Kontrast im schlechtesten gemessenen Fall (fünf Seiten, 390 und 1280 px, 0 bis 1400 px gescrollt):
+  klares Glas Weiss hell 5.5:1, dunkel 7.2:1 (Sprachen 4.9:1 und 6.3:1); Milchglas `--ink` hell 11.0:1 über Rot, 10.1:1
+  über Schwarz, dunkel 6.3:1 über Weiss; Zweitschrift im Milchglas (`--nav-glass-sec`, Sprachen) hell #474747 4.6:1 über
+  Schwarz, dunkel #d0d0d0 4.7:1 über Weiss (gerechnet, Glas als deckende Mischung, abgerundet); aktive Pille hell 7.0:1,
+  dunkel 4.2:1 zum Glas. Am Handy trägt die aktuelle Seite die Farbe in der Tab-Leiste. Unter der Navigation, im Kopf, die Statusleiste mit dem Datenstand als kleine
+  Glas-Kapsel (`.stand-bar` in `layout/Header.tsx`, die Seiten geben `StandCapsule` ab, ein Portal setzt sie dorthin).
+  Sie klebt mit (Entscheid 17.12.2026), damit der Datenstand immer sichtbar ist: ganz oben Weiss 10 % auf Rot,
+  gescrollt im selben Glas wie die Pille. Seiten ohne Kapsel: Leiste ohne Höhe. `--header-h` misst Kopf samt Leiste
+  (Sprungziele, Inhaltsverzeichnisse). Sonst klebt nichts oben. Am Handy die Tab-Leiste als schwebendes Glas (12 px vom
+  Rand, Ecken 26 px, Weiss 72 %). Ohne `backdrop-filter` gibt es kein klares Glas: gescrollt das Milchglas fast deckend
+  (95 %); bei `prefers-reduced-transparency` deckend (`--surface`). Pilot-Plakette im Kopf erst ab 1201 px. Daten
+  bleiben auf Weiss.
 - Kopf jeder Unterseite gleich (`components/PageHero.tsx`): rot, oben die Brotkrume, darunter Kapseln
   (Zeitraum, Datenstand), Titel, Unterzeile; die Aussage rechts als weisse Karte (ab 1000 px, sonst
   darunter). Abschnitte mit `components/PageSection.tsx` (Titel, Unterzeile, «Teilen» nur als Link).
@@ -489,7 +501,9 @@ Eine Navigation für alle Ansichten des Editors (`web/src/editor/RedNav.tsx`, St
   Bereichs (KI-Texte: «Letzte Läufe», «Jetzt veröffentlichen», «Kürzel»), dann Konto (lokal «lokal»)
   und Hell/Dunkel als Symbol wie auf der Website (`layout/ThemeToggle.tsx`, gleiche gespeicherte
   Wahl).
-- KI-Texte und Status: Glas-Pille im roten Kopf. Seitentexte: dieselbe Folge oben in der
+- KI-Texte und Status: Glas-Pille im roten Kopf, klar, solange darunter nur Rot liegt; sobald der Hero
+  darunter durchläuft, neutrales Milchglas wie die Navigation der Website (19.12.2026, `is-over`: Schrift
+  `--ink`, aktueller Bereich als gefüllte Pille `--primary`). Seitentexte: dieselbe Folge oben in der
   Seitenleiste, weil links die Website selbst zu sehen ist.
 - Unter 720 px (KI-Texte unter 1024 px): oben Bereiche und Hell/Dunkel, darunter rechtsbündig
   Werkzeuge und Konto. Unter 720 px ohne «Jetzt veröffentlichen» (nach dem Speichern in der Leiste)
