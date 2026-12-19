@@ -3,6 +3,7 @@ import { PageSection } from '../../components/PageSection'
 import type { Crumb } from '../../layout/Breadcrumbs'
 import { type ReactNode, useEffect, useState } from 'react'
 import { usePages } from '../../i18n/pages'
+import { keptScroll } from '../../lib/keep'
 import { NAV_EVENT } from '../../lib/route'
 import { Rich } from './Rich'
 import { jumpTo, scrollToId } from './scroll'
@@ -59,8 +60,11 @@ function useActive(ids: string[]): string | null {
 function useHashTarget(ids: string[]) {
   const key = ids.join(' ')
   useEffect(() => {
+    // Zurück oder Neuladen: die gemerkte Stelle gewinnt über den Anker (lib/keep.ts)
+    const kept = keptScroll()
     const go = (smooth: boolean) => {
       const h = decodeURIComponent(location.hash.slice(1))
+      if (kept && !smooth) return
       if (key.split(' ').includes(h)) requestAnimationFrame(() => scrollToId(h, smooth))
     }
     go(false)

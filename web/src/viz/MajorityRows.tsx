@@ -1,10 +1,10 @@
-import { useState } from 'react'
 import type { SessionReport } from '../data/types'
 import { useI18n } from '../i18n'
 import { type Coalition, byFrequency, coalitionKey, firstRows } from '../lib/coalitions'
 import { coalitionSentence } from '../lib/sentences'
 import { patternOfCoalition } from '../lib/votes'
 import { MajorityPattern } from './MajorityPattern'
+import { useKept } from '../lib/keep'
 
 export interface MajoritySelection {
   key: string
@@ -26,7 +26,7 @@ const kindOf = (c: Coalition) => (c.type === 'cross_camp' ? 'cross' : c.type ===
 // Antippen hebt die Abstimmungen dieser Mehrheit im Sessionsteppich hervor.
 export function MajorityRows({ report, selected, onSelect, onShow }: Props) {
   const { lang, m } = useI18n()
-  const [all, setAll] = useState(false)
+  const [all, setAll] = useKept(`more:majorities:${report.id}`, false)
   const sorted = byFrequency(report.coalitions)
   const first = firstRows(sorted)
   const rest = sorted.slice(first)

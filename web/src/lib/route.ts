@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import type { Lang } from '../data/types'
+import { pushEntry, replaceEntry } from './keep.ts'
 import { withViewTransition } from './motion.ts'
 
 // Adressschema (mit dem Bau-Thread vereinbart):
@@ -207,8 +208,9 @@ export function navigate(href: string, opts: boolean | NavigateOptions = false) 
   const url = new URL(href, location.href)
   if (!url.search && location.search) url.search = carriedSearch(location.pathname, location.search, url.pathname)
   const change = () => {
-    if (replace) history.replaceState(null, '', url)
-    else history.pushState(null, '', url)
+    // Mit Schlüssel für «Verlauf merken» (lib/keep.ts): pushEntry sichert vorher die Stelle der alten Seite
+    if (replace) replaceEntry(null, url)
+    else pushEntry(null, url)
     window.dispatchEvent(new Event(NAV_EVENT))
     if (!replace && !url.hash) window.scrollTo(0, 0)
   }

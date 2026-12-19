@@ -1,4 +1,4 @@
-import { type ReactNode, useMemo, useState } from 'react'
+import { type ReactNode, useMemo } from 'react'
 import type { CouncilKey, GroupCode, SessionBoth, SessionBothCouncil, SessionBothFinal } from '../data/types'
 import { formatDay, listJoin, listParts, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
@@ -25,6 +25,7 @@ import { RaeteNugget, SessionNugget } from '../viz/NuggetPlaces'
 import { TopicIcon } from '../viz/Topics'
 import type { IndexedSession } from '../viz/Timeline'
 import { StoriesEntry } from '../viz/stories/StoriesEntry'
+import { useKept } from '../lib/keep'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 
@@ -500,7 +501,7 @@ function MostStat({ session, councils }: Part) {
 // «Was das Parlament beschlossen hat»: eine Karte pro Erlass, knappste zuerst, auf Grau
 function Finals({ session, councils, fresh }: Part & { fresh: Fresh }) {
   const { lang, m } = useI18n()
-  const [all, setAll] = useState(false)
+  const [all, setAll] = useKept('session:finals-all', false)
   const finals = finalsForDisplay(session.finals)
   const shown = all ? finals : finals.slice(0, FIRST)
   return (
@@ -557,8 +558,11 @@ function FinalCard({ f, session, councils, extra, fresh }: Part & { f: SessionBo
   const hId = `sx-final-${f.businessId}-${f.draft?.number ?? '0'}`
   return (
     <article className={`tg-final${extra ? ' tg-extra' : ''}`} aria-labelledby={hId}>
+      {/* Ergebnis und Themen je auf einer eigenen Zeile, auf allen Breiten gleich: Themen behalten die volle
+          Kartenbreite und werden nicht neben einem langen Ergebnis gestaucht. */}
       <div className="tg-final-top">
-        {fields.length > 0 ? (
+        <OutcomeChip f={f} />
+        {fields.length > 0 && (
           <ul className="tg-topics" aria-label={m.topics.fieldsLabel}>
             {fields.map((x) => (
               <li key={x.id} className="tag tag-topic">
@@ -567,10 +571,7 @@ function FinalCard({ f, session, councils, extra, fresh }: Part & { f: SessionBo
               </li>
             ))}
           </ul>
-        ) : (
-          <span />
         )}
-        <OutcomeChip f={f} />
       </div>
       <div className="tg-final-titles">
         <p className="tg-meta">
@@ -655,7 +656,7 @@ function FinalRow({ f, c, council, fresh }: { f: SessionBothFinal; c: CouncilKey
 // Anzahl), darunter der Knopf zu allen Themen.
 function Topics({ session, sub }: { session: SessionBoth; sub: string }) {
   const { lang, m } = useI18n()
-  const [open, setOpen] = useState<Record<string, boolean>>({})
+  const [open, setOpen] = useKept<Record<string, boolean>>('session:topics', {})
   const top = topTopics(session.topicFields, (f) => pick(f.label, lang), m.locale, TOPICS)
   if (!top.length) return null
   const finals = finalsForDisplay(session.finals)

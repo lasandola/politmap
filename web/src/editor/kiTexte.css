@@ -161,6 +161,8 @@ html { --rs-spt: calc(var(--rn-clear) + var(--ki-bh, 64px) + 104px); scroll-padd
 .ki-s-gesperrt { background: var(--note-bg); color: var(--note); }
 .ki-s-abgelehnt { background: transparent; color: var(--note); border-color: var(--note); }
 .ki-s-fehlt, .ki-s-ohne { background: var(--panel); color: var(--sec); }
+/* wartet auf Kurztext: neutral, nicht rot (Text sec auf panel, hell etwa 7.9:1, dunkel etwa 6.6:1) */
+.ki-s-wartet { background: var(--panel); color: var(--sec); border-color: var(--muted-line); }
 .ki-s-offen { background: transparent; color: var(--sec); border: 1px dashed var(--muted-line); }
 .ki-pill.is-draft { background: var(--surface); border: 1.5px dashed var(--open-line); color: var(--open); white-space: normal; }
 .ki-pill.is-draft.ki-s-abgelehnt { background: var(--note-bg); border-color: var(--note); color: var(--note); }
@@ -205,6 +207,7 @@ html { --rs-spt: calc(var(--rn-clear) + var(--ki-bh, 64px) + 104px); scroll-padd
 .ki-mk { display: inline-flex; align-items: center; gap: 3px; padding: 0 7px; border-radius: var(--r-pill); border: 1px solid transparent; font: 700 12px/20px var(--font); }
 .ki-mk .ki-i { width: 12px; height: 12px; vertical-align: 0; }
 .ki-mk.ki-s-hand { border-color: var(--done-line); }
+.ki-mk.ki-s-wartet { border-color: var(--muted-line); }
 .ki-mk.ki-s-abgelehnt { border-color: var(--note); }
 .ki-mk.ki-s-offen { border: 1px dashed var(--muted-line); }
 .ki-mk.ki-s-reset { color: var(--sec); border: 1px dashed var(--muted-line); }

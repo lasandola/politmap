@@ -3,10 +3,14 @@ import { createRoot } from 'react-dom/client'
 import './styles.css'
 import App from './App.tsx'
 import { pendingLoads } from './data/load'
+import { initKeep } from './lib/keep'
 import { watchPreloadErrors } from './lib/reload'
 
 // Fehlende Teile nach einem Upload: einmal neu laden statt leerer Seite (lib/reload.ts)
 watchPreloadErrors()
+// Zurück an dieselbe Stelle (lib/keep.ts): Schlüssel des Eintrags vor dem ersten Zeichnen, Wiederherstellen
+// erst nach dem Tausch des vorgerenderten Inhalts (data-ready)
+initKeep({ busy: () => pendingLoads() > 0 })
 
 // Vorgerenderte Seiten (web/scripts/prerender.mjs) bringen ihren Inhalt schon im HTML mit, für
 // Suchmaschinen, KI-Dienste und Linkvorschauen. Die App startet dann unsichtbar daneben und ersetzt

@@ -1,13 +1,13 @@
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import type { Business, BusinessAcross, CouncilKey, GroupCode, LocalizedText } from '../data/types'
-import { LANGS, catalogs, formatDayShort, listJoin, pick, useI18n } from '../i18n'
+import { formatDayShort, listJoin, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { StatusIcon } from '../layout/StatusIcon'
 import { Link } from '../layout/Link'
 import { type StandHead, StandCapsule } from '../layout/StandCapsule'
-import { Arrow, Chevron, PatternSwatch, RdAccordion, TopicChips } from '../layout/RdParts'
+import { Arrow, Chevron, RdAccordion, TopicChips } from '../layout/RdParts'
 import { aiTeaserText } from '../lib/aiTexts'
 import { type StationVote, journeyOf } from '../lib/businessView'
 import { COUNCILS } from '../lib/combined'
@@ -20,12 +20,12 @@ import { sessionBusinessesPath, sessionPagePath, storiesPath, useSearchParam, vo
 import { finalSide } from '../lib/sessionView'
 import { sessionTitle } from '../lib/sessions'
 import { useReportHead } from '../lib/useReport'
-import { localSubject } from '../i18n/subjects'
-import { shownSubject } from '../lib/voteText'
+import { stationVoteText } from '../lib/stationVote'
 import { committeeNames, localizedUrl } from '../lib/votes'
 import { AiSummary } from '../viz/AiText'
 import { Nugget, ReiseFigure } from '../viz/Nugget'
-import { Reise, ReiseLegend } from '../viz/Reise'
+import { Reise, ReiseLegend, type ReisePatterns } from '../viz/Reise'
+import { useKept } from '../lib/keep'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 const formatDateNumeric = (iso: string, m: { locale: string }) =>
@@ -46,7 +46,7 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
   const status = pick(b.status, lang)
   // Amtlicher Status «Erledigt» (deutscher Wortlaut der Parlamentsdienste, in allen Sprachen gleich gemeint)
   const done = b.status?.de?.trim() === 'Erledigt'
-  const [detailOpen, setDetailOpen] = useState(false)
+  const [detailOpen, setDetailOpen] = useKept('biz:detail', false)
   // Von einer Story-Karte gekommen (?story=5216.2026-12-10.3): Rückweg zu genau dieser Karte
   const [storyParam] = useSearchParam('story')
   const sm = /^(\d{4})\.(\d{4}-\d{2}-\d{2}|sofar)\.([1-9]\d?)$/.exec(storyParam)
@@ -74,7 +74,7 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
   const patterns = heads.flatMap(({ council, head }) => {
     const items = patternsOf(head)?.items ?? []
     const groups = item.groups[council] ?? []
-    return items.length ? [{ council, names: items.map((p) => listJoin(abbrs(groups, p.majority, lang), m)) }] : []
+    return items.length ? [{ council, names: items.map((p) => listJoin(abbrs(groups, p.majority, lang), m)), majority: items.map((p) => p.majority) }] : []
   })
   const totalVotes = item.stations.reduce((n, s) => n + s.votes.length, 0)
   // Datenstand im Kopf wie auf allen Seiten: je Rat die jüngste Station, Sitzungstage aus ihrem Kopf
@@ -182,12 +182,12 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
           </p>
           <div id="reise-detail" className={`rd-reise-detail${detailOpen ? ' is-open' : ''}`}>
             <div className="card rd-reise-card">
-              <Reise item={item} classes={classes} laneLabel="auto" />
+              <Reise item={item} classes={classes} laneLabel="auto" patterns={patterns} />
             </div>
-            <ReiseLegend item={item} classes={classes} patterns={patterns} />
+            <ReiseLegend item={item} classes={classes} />
           </div>
           <Nugget id="differenzen" figure={() => <ReiseFigure />} />
-          <StationList item={item} />
+          <StationList item={item} patterns={patterns} />
         </PageSection>
       )}
 
@@ -216,10 +216,10 @@ export function BusinessMissing({ businessId }: { businessId: string }) {
 
 // «Alle Abstimmungen» pro Station (Rat, Session), zugeklappt; die jüngste offen. Ersetzt für
 // Tastatur und Screenreader die Kästchen der Grafik.
-function StationList({ item }: { item: BusinessAcross }) {
+function StationList({ item, patterns }: { item: BusinessAcross; patterns: ReisePatterns[] }) {
   const { lang, m } = useI18n()
   const stations = journeyOf(item)
-  const [open, setOpen] = useState<Record<string, boolean>>({})
+  const [open, setOpen] = useKept<Record<string, boolean>>('biz:stations', {})
   const lastKey = stations.at(-1)?.station.report
   return (
     <div className="rd-stations" id="all-votes">
@@ -241,7 +241,7 @@ function StationList({ item }: { item: BusinessAcross }) {
           >
             <ul className="rd-rows">
               {s.votes.map((v) => (
-                <StationRow key={v.id} v={v} lane={s.lane} scope={String(st.sessionId)} groups={groups} />
+                <StationRow key={v.id} v={v} lane={s.lane} scope={String(st.sessionId)} groups={groups} names={patterns.find((p) => p.council === s.lane)?.names ?? []} />
               ))}
             </ul>
           </RdAccordion>
@@ -251,19 +251,15 @@ function StationList({ item }: { item: BusinessAcross }) {
   )
 }
 
-function StationRow({ v, lane, scope, groups }: { v: StationVote; lane: CouncilKey; scope: string; groups: { code: GroupCode; abbr: LocalizedText }[] }) {
+function StationRow({ v, lane, scope, groups, names }: { v: StationVote; lane: CouncilKey; scope: string; groups: { code: GroupCode; abbr: LocalizedText }[]; names: string[] }) {
   const { lang, m } = useI18n()
-  // Ohne Regeln im Export der Schale: Gegenstand weglassen, wenn er nur den Typ nennt (in einer der Sprachen);
-  // Ordnungsanträge nur mit dem Typ (ihr Wortlaut nennt Ratsmitglieder)
-  const raw = pick(v.subject, lang)
-  const subject = LANGS.some((l) => !shownSubject(raw, v.voteType, undefined, catalogs[l].voteType[v.voteType])) ? '' : localSubject(raw.trim(), lang)
-  const draft = v.draft?.number ? m.rd.biz.draft(v.draft.number) : ''
-  const what = [subject || m.voteType[v.voteType], draft].filter(Boolean).join(' · ')
+  const { subject, what } = stationVoteText(v, lang, m)
+  const pi = patternOfVoteIndex(v)
   const key = isBusinessKey(v)
   return (
     <li>
       {/* Das Kästchen des Musters wächst beim Wechsel zum Musterzeichen der Abstimmung */}
-      <Link className={`rd-row${key ? ' is-key' : ''}`} href={votePath(lang, lane, scope, v.id)} share={(a) => a.querySelector('.rd-swatch')}>
+      <Link className={`rd-row${key ? ' is-key' : ''}`} href={votePath(lang, lane, scope, v.id)}>
         <span className="rd-row-when">{`${formatDayShort(v.start.slice(0, 10), m).weekday} ${formatDateNumeric(v.start.slice(0, 10), m)}`}</span>
         <span className="rd-row-what">
           <strong>{what}</strong>
@@ -274,9 +270,9 @@ function StationRow({ v, lane, scope, groups }: { v: StationVote; lane: CouncilK
           <span aria-hidden="true">{m.sessionPage.result(v.result.yes, v.result.no)}</span>
           <span className="visually-hidden">{`${m.sessionPage.resultSpoken(v.result.yes, v.result.no)}, ${m.vote[v.result.outcome]}`}</span>
         </span>
+        {/* Mehrheit nach Namen statt «Muster 1» (Sar, 19.12.2026): die Reise zeigt keine Musterfarben mehr */}
         <span className="rd-row-pat">
-          <PatternSwatch index={patternOfVoteIndex(v)} />
-          <span className="rd-row-pat-t">{v.filtered ? m.votes.notCounted : v.pattern != null ? m.rd.votes.pattern(v.pattern + 1) : m.rd.votes.rest}</span>
+          <span className="rd-row-pat-t">{v.filtered ? m.votes.notCounted : pi != null && names[pi] ? m.rd.biz.rowMajority(names[pi]) : m.rd.biz.rowRest}</span>
         </span>
         <Chevron />
       </Link>

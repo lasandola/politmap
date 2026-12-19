@@ -12,6 +12,45 @@ review:
   date: null
   languages: []
   note: null
+  kinds:
+    teaser:
+      status: approved
+      date: '2026-12-19'
+      languages: [de]
+      hashes:
+        de: 32e4620a7ccd
+      edited: []
+    summary:
+      status: approved
+      date: '2026-12-19'
+      languages: [fr]
+      hashes:
+        fr: 733a795c29ba
+      edited: [fr]
+    summaryEasy:
+      status: approved
+      date: '2026-12-19'
+      languages: [de, fr, it]
+      hashes:
+        de: 0fff538cc668
+        fr: 89f27544d60a
+        it: 86f30ac4491a
+      edited: []
+  history:
+  - date: '2026-12-19'
+    kind: summary
+    action: edited
+    languages: [fr]
+    sentences:
+    - 3
+  - date: '2026-12-19'
+    kind: teaser
+    action: approved
+    languages: [de]
+  - date: '2026-12-19'
+    kind: summaryEasy
+    action: approved
+    languages: [de, fr, it]
 texts:
   de:
     teaser:
@@ -52,8 +91,9 @@ texts:
       facts: [f1]
     - text: Il prévoit une contribution fédérale maximale de 200 millions de francs, à condition que les cantons et les communes versent au moins le même montant.
       facts: [f2, f3]
-    - text: La contribution comprend le co-financement des Jeux paralympiques (60 millions), la réduction du prix des transports publics (50 millions), les charges de l’organisation responsable (80 millions) ainsi que les coûts imprévisibles (10 millions).
+    - text: La contribution comprend le co-financement des Jeux paralympiques (60 millions), la réduction du prix des transports publics (50 millions), les charges de l’organisme organisateur (80 millions) ainsi que les coûts imprévisibles (10 millions).
       facts: [f4]
+      hand: true
     - text: La Confédération n’assume aucune responsabilité en cas de déficit.
       facts: [f5]
     summaryEasy:
@@ -142,6 +182,10 @@ checks:
     lang: de
     text: summaryEasy
     detail: Lesbarkeit 49.0, Richtwert 60
+  - check: ai_check_outdated
+    level: fail
+    text: summary
+    detail: Textart nach der KI-Prüfung geändert
   ai:
     model:
       key: kimi-k2.6

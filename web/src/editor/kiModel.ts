@@ -480,6 +480,29 @@ export function handLangs(b: Business, kind: Kind): Lang[] {
   return LANGS.filter((l) => b.kinds[kind].langs[l] === 'hand')
 }
 
+// «Wartet auf den Kurztext»: Zusammenfassung oder Einfache Sprache wäre freigegeben, ist aber
+// gesperrt, weil der Kurztext nicht freigegeben ist (release_state, Grund teaser_blocked in
+// pipeline/texts/checks.py). Erkannt nur aus den Zuständen: Textart gesperrt, Kurztext nicht
+// freigegeben und jede Sprache freigegeben oder von Hand freigegeben. Eine Sprache ohne Text
+// schliesst aus, denn so wäre die Textart auch ohne die Kurztext-Regel nicht freigegeben
+// (dann sperrt die fehlende Übersetzung).
+export const WAITING_LABEL = 'wartet auf Kurztext'
+const released = (s: KindState) => s === 'freigegeben' || s === 'hand'
+export function waitsForTeaser(b: Business, kind: Kind): boolean {
+  if (kind === 'teaser' || b.state === 'ohne') return false
+  const k = b.kinds[kind]
+  if (k.state !== 'gesperrt' || released(b.kinds.teaser.state)) return false
+  return LANGS.every((l) => released(k.langs[l]))
+}
+// Gründe der Sperre ohne den Kurztext-Grund. Das Dashboard liefert in `why` nur Texte, keinen
+// Code. Wartet die Textart, war sie vor der Kurztext-Regel freigegeben: keine Befunde, keine
+// weiteren Gründe, und teaser_blocked steht als letzter Grund (danach käme nur
+// translation_missing, das eine Sprache ohne Text voraussetzt). Darum fällt der letzte Eintrag weg.
+export function whyBesidesTeaser(b: Business, kind: Kind): string[] {
+  const why = b.kinds[kind].why
+  return waitsForTeaser(b, kind) ? why.slice(0, -1) : why
+}
+
 function withBiz(draft: Draft, b: Business, fn: (d: BizDraft) => BizDraft): Draft {
   if (!b.fileHash) return draft
   const key = String(b.id)

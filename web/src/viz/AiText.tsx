@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useId, useState } from 'react'
+import { type KeyboardEvent, useId } from 'react'
 import type { Business, BusinessTexts, TextLang } from '../data/types'
 import { formatDay, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
@@ -6,6 +6,7 @@ import { AiNote, Arrow } from '../layout/RdParts'
 import { type AiField, type AiMark, aiMark, aiOrigin, aiReview, aiSentences, aiTextsOf, isReviewed, isUnreviewedMark, joinSentences } from '../lib/aiTexts'
 import { sectionPath } from '../lib/route'
 import { localizedUrl } from '../lib/votes'
+import { useKept } from '../lib/keep'
 
 // Texte zu einem Geschäft. Immer gekennzeichnet, mit Prüfstatus, Belegen und Link auf den amtlichen
 // Text (docs/texte.md, «Kennzeichnung auf der Website»): als KI-Text, als Text der Redaktion («von
@@ -125,9 +126,11 @@ export function AiSummary({
   noted?: boolean
 }) {
   const { lang, m } = useI18n()
-  const [mode, setMode] = useState<AiField>('summary')
-  const [evidence, setEvidence] = useState(false)
-  const [open, setOpen] = useState(false)
+  // Fassung, Belege und Aufklappen pro Verlaufseintrag gemerkt (lib/keep.ts)
+  const kept = `ai:${business?.id ?? ''}`
+  const [mode, setMode] = useKept<AiField>(`${kept}:mode`, 'summary')
+  const [evidence, setEvidence] = useKept(`${kept}:evidence`, false)
+  const [open, setOpen] = useKept(`${kept}:open`, false)
   const bodyId = useId()
   const headId = useId()
   const missingId = useId()

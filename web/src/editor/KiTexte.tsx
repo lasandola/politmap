@@ -36,8 +36,11 @@ import {
   TRANSLATE_HINT,
   TRANSLATE_LABEL,
   TRANSLATE_SHORT,
+  WAITING_LABEL,
   adoptRun,
   addedEdits,
+  waitsForTeaser,
+  whyBesidesTeaser,
   allDeleted,
   approveAll,
   approveAllLangs,
@@ -282,10 +285,17 @@ function Icon({ name }: { name: IconName }) {
     </svg>
   )
 }
-const GLYPH: Record<string, IconName> = { freigegeben: 'check', hand: 'check', gesperrt: 'bang', fehlt: 'dash', ohne: 'dash', abgelehnt: 'cross', offen: 'ring', reset: 'undo' }
+const GLYPH: Record<string, IconName> = { freigegeben: 'check', hand: 'check', gesperrt: 'bang', wartet: 'ring', fehlt: 'dash', ohne: 'dash', abgelehnt: 'cross', offen: 'ring', reset: 'undo' }
 
 function Pill({ state }: { state: KindState }) {
   return <span className={`ki-pill ki-s-${state}`}>{STATE_LABEL[state] ?? state}</span>
+}
+
+// Zustand einer Textart als Pille: «wartet auf Kurztext» statt «gesperrt», wenn nur der Kurztext
+// sperrt (waitsForTeaser); sonst wie Pill
+function KindPill({ b, kind }: { b: Business; kind: Kind }) {
+  if (waitsForTeaser(b, kind)) return <span className="ki-pill ki-s-wartet">{WAITING_LABEL}</span>
+  return <Pill state={fileState(b, kind)} />
 }
 
 // Zustand im Entwurf: gestrichelt, immer mit Wort (abgelehnt in Sienna)
@@ -1241,8 +1251,9 @@ function Marks({ b, draft }: { b: Business; draft: Draft }) {
     <span className="ki-marks">
       {KINDS.map((k) => {
         const mode = kindMode(draft, b, k)
-        const st = mode === 'approve' ? 'hand' : mode === 'reject' ? 'abgelehnt' : mode === 'reset' ? 'reset' : fileState(b, k)
-        const text = mode ? `im Entwurf ${kindDraftText(draft, b, k, {}) ?? ''}` : STATE_LABEL[fileState(b, k)]
+        const waits = waitsForTeaser(b, k)
+        const st = mode === 'approve' ? 'hand' : mode === 'reject' ? 'abgelehnt' : mode === 'reset' ? 'reset' : waits ? 'wartet' : fileState(b, k)
+        const text = mode ? `im Entwurf ${kindDraftText(draft, b, k, {}) ?? ''}` : waits ? WAITING_LABEL : STATE_LABEL[fileState(b, k)]
         return (
           <span key={k} className={`ki-mk ki-s-${st}${mode ? ' is-draft' : ''}`}>
             <span aria-hidden="true">{KIND_SHORT[k]}</span>
@@ -1734,7 +1745,7 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
                   {mode ? (
                     <DraftPill reject={mode === 'reject'}>Entwurf: {mode === 'approve' ? 'freigegeben' : mode === 'reject' ? 'abgelehnt' : 'aufgehoben'}</DraftPill>
                   ) : (
-                    <Pill state={fileState(b, k)} />
+                    <KindPill b={b} kind={k} />
                   )}
                 </a>
               )
@@ -1872,6 +1883,10 @@ function KindCard({ b, kind, ctl, acting, writing, collapsed, frozen }: { b: Bus
   const named = fullNameHint(opts)
   const blocked = blockedHint(opts, labels)
   const kindBlocked = blocked && LANGS.some((l) => opts[l].hard.some((f) => f.check === 'quote_not_found' && f.kind != null)) ? blocked : null
+  // Sperrt nur der Kurztext: Grund durch «Zum Kurztext» ersetzt, weitere Gründe bleiben
+  const waiting = waitsForTeaser(b, kind)
+  const why = whyBesidesTeaser(b, kind)
+  const toTeaser = waiting && !collapsed
 
   return (
     <section className={`ki-kcard${mode ? ` is-${mode}` : ''}${collapsed ? ' is-collapsed' : ''}`} id={`ki-card-${kind}`} aria-labelledby={`ki-card-h-${kind}`}>
@@ -1881,7 +1896,7 @@ function KindCard({ b, kind, ctl, acting, writing, collapsed, frozen }: { b: Bus
             {label}
           </h3>
           <div className="ki-st">
-            <Pill state={fileState(b, kind)} />
+            <KindPill b={b} kind={kind} />
             {mode && dtext && (
               <>
                 <span className="ki-arrow" aria-hidden="true">
@@ -1894,10 +1909,18 @@ function KindCard({ b, kind, ctl, acting, writing, collapsed, frozen }: { b: Bus
               </>
             )}
           </div>
-          {(notes.length > 0 || k.why.length > 0) && (
+          {(notes.length > 0 || why.length > 0 || toTeaser) && (
             <p className="ki-st-note">
-              {[k.why.length && !collapsed ? k.why.join(' · ') : '', ...notes].filter(Boolean).join(' · ')}
+              {[why.length && !collapsed ? why.join(' · ') : '', ...notes].filter(Boolean).join(' · ')}
               {fullNameIn(b, kind, 'de') || fullNameIn(b, kind, 'fr') || fullNameIn(b, kind, 'it') ? ` · ${FULL_NAME} (${langList(k.fullName)})` : ''}
+              {toTeaser && (
+                <>
+                  {why.length || notes.length ? ' · ' : ''}
+                  <button type="button" className="ki-linkbtn ki-small" onClick={() => ctl.jump('teaser')}>
+                    Zum Kurztext
+                  </button>
+                </>
+              )}
             </p>
           )}
         </div>
@@ -1950,6 +1973,11 @@ function KindCard({ b, kind, ctl, acting, writing, collapsed, frozen }: { b: Bus
           )}
           {acting && mode !== 'reject' && mode !== 'reset' && kindBlocked && <p className="ki-small ki-warn">{kindBlocked}</p>}
           {acting && mode !== 'reject' && mode !== 'reset' && named && <p className="ki-small ki-warn">{named}</p>}
+          {waiting && mode !== 'reject' && mode !== 'reset' && (
+            <p className="ki-small">
+              Alle Sprachen sind freigegeben. Die Textart erscheint aber frühestens, wenn der Kurztext freigegeben ist.{acting ? ' Freigeben oder Ablehnen hier hebt die Sperre nicht auf.' : ''}
+            </p>
+          )}
           {noTeaser && (
             <p className="ki-small ki-warn">
               Ohne Kurztext erscheint vom Geschäft nichts auf der Website, auch nicht Zusammenfassung und Einfache Sprache. Zuerst den Kurztext schreiben.

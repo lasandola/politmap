@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { DocIcon, HemiIcon, ListIcon, OverviewIcon, SearchIcon } from '../icons/nav'
 import { LANGS, catalogs, useI18n } from '../i18n'
+import { keyOf } from '../lib/keepStore'
 import { sectionPath, withLang } from '../lib/route'
 import { BrandMark, BrandName } from './BrandMark'
 import { Link } from './Link'
@@ -70,11 +71,12 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
       const t = e.target
       if (!(t instanceof Element) || t.closest('.s-panel, .tabbar') || !sticky()) return
       const y = lastY
-      const href = location.href
+      const entry = keyOf(history.state)
       if (y <= 0) return
-      // Nur, solange der Fokus im Kopf ist und kein Klick inzwischen die Seite gewechselt hat
+      // Nur, solange der Fokus im Kopf ist und kein Klick inzwischen einen neuen Verlaufseintrag angelegt
+      // hat (Schlüssel aus lib/keep.ts; auch ein Klick auf den aktiven Kopflink, bei gleicher Adresse)
       requestAnimationFrame(() => {
-        if (location.href !== href || !el.contains(document.activeElement)) return
+        if (keyOf(history.state) !== entry || !el.contains(document.activeElement)) return
         if (document.documentElement.style.overflow === 'hidden' || Math.abs(window.scrollY - y) < 1) return
         window.scrollTo({ top: y, behavior: 'instant' })
       })
