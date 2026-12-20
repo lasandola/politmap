@@ -1247,12 +1247,6 @@ const it: Messages = {
     colsAria: (n, opposed, sessions) =>
       `${n} atti in votazione finale, ${sessions} ${sessions === 1 ? 'riga' : 'righe'} per le sessioni; in ${opposed} casi almeno un gruppo ha votato contro`,
     finalsNone: 'Finora nessuna votazione finale in questa legislatura.',
-    finalsSub:
-      'Atti in votazione finale di entrambe le Camere, sessione per sessione. Una casella per atto, piena: almeno un gruppo ha votato contro. Le singole decisioni sono nella pagina della sessione.',
-    finalsEmpty: 'Per questa legislatura non c’è ancora una sessione delle due Camere.',
-    rowFinals: (erlasse, opposed) => (opposed === 0 ? `${erlasse}, nessun gruppo contrario` : `${erlasse}, in ${opposed} casi almeno un gruppo contrario`),
-    rowNone: 'nessuna votazione finale',
-    rowRunning: (day, finals) => `in corso fino al ${day}${finals ? ', votazioni finali l’ultimo giorno' : ''}`,
     toSession: 'Alla sessione',
     topicsSub: (n, both) =>
       `Numero di oggetti con votazione${both ? ', entrambe le Camere insieme' : ''}: ${n} in questa legislatura. Un oggetto può appartenere a più temi, per questo il totale è più alto.`,
@@ -1269,14 +1263,6 @@ const it: Messages = {
     colsPick: (names) => `Evidenziare lo schema ${names} nelle colonne`,
     tipCounted: (n, provisional) => `${provisional ? 'provvisorio · ' : ''}${n} votazioni contate`,
     tipOther: 'altri',
-    fpTitle: 'Votazioni finali',
-    fpSub: 'Ogni casella è una votazione finale, colorata secondo lo schema; vuota: altra maggioranza o quasi unanime.',
-    fpLabel: (council) => `${council}: votazioni finali per schema, sessione per sessione`,
-    fpNone: 'nessuna',
-    fpNoneYet: 'non ancora',
-    fpCount: (n, parts) => `${n} ${n === 1 ? 'votazione finale' : 'votazioni finali'}${parts.length ? `, di cui ${parts.join('; ')}` : ''}`,
-    fpPart: (n, names) => `${n} con ${names}`,
-    fpOther: (n) => `${n} con un’altra maggioranza o quasi all’unanimità`,
     close: 'Chiudi',
   },
   rd: {
