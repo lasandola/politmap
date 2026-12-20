@@ -237,8 +237,8 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
 
 - Seitenstruktur (A52): Startseite `/{lang}/` als Wegweiser (12.12.2026, siehe «Startseite»); Session-Seite
   beider Räte `/{lang}/{session}/`; Legislatur beider Räte `/{lang}/leg{n}/` (12.12.2026, Tafeln
-  StandLegislaturBeide*, aus `legislature-<n>.json`, gleiche Bausteine wie die Session-Seite, Kästchen
-  als Kästchenzeile pro Session in der ersten Aussage und als Zeile pro Session mit Link zur Session-Seite; dazu die vier häufigsten Mehrheiten mit Verlauf je Rat und Ratsschalter (bis 12.12.2026 auf der Startseite); in der Karte je Rat unter «Session für Session» der Block «Schlussabstimmungen» (Tafel DSLegislatur, 16.12.2026): Zeile pro Session, ein Kästchen pro Schlussabstimmung (massgeblich die letzte des Paars im Rat, `sessions[].finalVotes`) in der Farbe ihres Musters, grau für übrige und gefilterte, «keine» ohne Schlussabstimmung, für Screenreader die Anzahl je Muster; ohne `finalVotes` kein Block; «Bilanz» aktiv); darunter die Ratsseite (Bilanz) `/{lang}/{rat}/{zeitraum}/` mit Liste,
+  StandLegislaturBeide*, aus `legislature-<n>.json`, gleiche Bausteine wie die Session-Seite; dazu die vier
+  häufigsten Mehrheiten mit Verlauf je Rat und Ratsschalter (bis 12.12.2026 auf der Startseite); Schlussabstimmungen zeigt die Legislatur-Seite nicht, weder je Rat noch Session für Session (Sar, 20.12.2026); «Bilanz» aktiv); darunter die Ratsseite (Bilanz) `/{lang}/{rat}/{zeitraum}/` mit Liste,
   Abstimmung, Fraktion und Werkstatt; Geschäftsseite `/{lang}/business/{id}/`; Geschäfte der Legislatur
   `/{lang}/leg{n}/businesses/` (16.12.2026). «Bilanz» im Kopf und `a.home-cta` führen zur Session-Seite
   der neusten Session («Los geht’s» im Intro schliesst nur das Intro, die Startseite bleibt); fehlt deren `session-<id>.json`, die Ratsseite der neusten Session (NR vor SR).
