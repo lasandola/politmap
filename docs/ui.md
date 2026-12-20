@@ -59,7 +59,9 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Sie klebt mit (Entscheid 17.12.2026), damit der Datenstand immer sichtbar ist: ganz oben Weiss 10 % auf Rot,
   gescrollt im selben Glas wie die Pille. Seiten ohne Kapsel: Leiste ohne Höhe. `--header-h` misst Kopf samt Leiste
   (Sprungziele, Inhaltsverzeichnisse). Sonst klebt nichts oben. Am Handy die Tab-Leiste als schwebendes Glas (12 px vom
-  Rand, Ecken 26 px, Weiss 72 %). Ohne `backdrop-filter` gibt es kein klares Glas: gescrollt das Milchglas fast deckend
+  Rand, Ecken 26 px, Weiss 72 %). Ihre Zeichen zeigen den Begriff, nicht die Bildmarke: Übersicht vier
+  Kacheln, Bilanz eine Waage, die zur Mehrheit kippt, Geschäfte ein Dossier, Abstimmungen eine Urne mit
+  Stimmzettel, Suche die Lupe (`web/src/icons/nav.tsx`). Ohne `backdrop-filter` gibt es kein klares Glas: gescrollt das Milchglas fast deckend
   (95 %); bei `prefers-reduced-transparency` deckend (`--surface`). Pilot-Plakette im Kopf erst ab 1201 px. Daten
   bleiben auf Weiss.
 - Kopf jeder Unterseite gleich (`components/PageHero.tsx`): rot, oben die Brotkrume, darunter Kapseln
