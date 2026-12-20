@@ -3530,6 +3530,20 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .rd-hero .segmented:not(.card *, .bk-card *) :is([aria-current='page'], [aria-pressed='true']) { background: #ffffff; color: var(--cornflower); }
 .rd-hero .segmented:not(.card *, .bk-card *) button:disabled { color: var(--on-brand-sec); }
 .rd-hero :is(.card, .bk-card) .segmented :is([aria-current='page'], [aria-pressed='true']) { background: var(--primary); color: var(--on-primary); }
+/* Rats-Umschalter (layout/CouncilSwitch.tsx) überall gleich gross, in eigener Zeile unter dem Titel; am Handy volle Breite,
+   Teile gleich verteilt (Sar, 20.12.2026: Rats-Umschalter überall gleich) */
+/* Immer in eigener Zeile direkt unter dem Titel: neben dem Titel stünde er je nach Titellänge, Sprache und
+   Aussage-Karte einmal rechts, einmal darunter */
+.rd-hero-title:has(> .council-switch) { flex-direction: column; align-items: flex-start; gap: 16px; }
+.council-switch { flex: none; }
+.council-switch :is(a, button) { font: 700 14px var(--sans); min-height: 36px; padding: 0 16px; justify-content: center; text-align: center; }
+.rd-hero-title .council-switch a:not([aria-current]):hover,
+.rd-hero-title .council-switch button[aria-pressed='false']:not(:disabled):not(.current):hover { background: transparent; box-shadow: inset 0 0 0 1.5px var(--on-brand); }
+@media (max-width: 640px) {
+  :is(.rd-hero-title, .ia-title) .council-switch { display: flex; flex-wrap: nowrap; width: 100%; border-radius: 22px; }
+  :is(.rd-hero-title, .ia-title) .council-switch :is(a, button) { flex: 1 1 0; min-width: 0; white-space: normal; padding: 4px 8px; border-radius: 18px; }
+}
+@media (pointer: coarse) { .council-switch :is(a, button) { min-height: 44px; } }
 /* Weisse Karten im Kopf: eigene Schrift- und Fokusfarben, nichts vom Rot erben */
 .rd-hero .card, .rd-hero .bk-card { color: var(--ink); }
 .rd-hero .card a, .rd-hero .bk-card a { color: var(--ink); }
@@ -4281,10 +4295,6 @@ a:hover > .rd-sq { stroke: var(--focus); stroke-width: 2; }
 .rd-seg-item { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: none; color: var(--ink); font: 600 15px var(--font); text-decoration: none; cursor: pointer; white-space: nowrap; }
 .rd-seg-item.is-on { background: var(--primary); color: var(--on-primary); }
 .rd-seg-item:not(.is-on):hover { background: var(--panel); color: var(--ink); }
-.on-brand .rd-seg { background: transparent; box-shadow: inset 0 0 0 1.5px var(--on-brand-line); }
-.on-brand .rd-seg-item { color: var(--on-brand); }
-.on-brand .rd-seg-item.is-on { background: #ffffff; color: var(--cornflower); }
-.on-brand .rd-seg-item:not(.is-on):hover { background: rgb(255 255 255 / 14%); color: var(--on-brand); }
 @media (pointer: coarse) { .rd-seg-item { min-height: 44px; } }
 .rd-status-line { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font: 400 14px/1.4 var(--font); color: var(--sec); }
 

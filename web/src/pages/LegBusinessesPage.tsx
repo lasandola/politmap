@@ -6,6 +6,7 @@ import type { CouncilKey, LegislatureBoth, LegislatureBothSession, SearchIndex, 
 import { formatDay, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
+import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { RdAccordion } from '../layout/RdParts'
 import { StandCapsule } from '../layout/StandCapsule'
 import { businessList, sortList } from '../lib/businessList'
@@ -64,7 +65,10 @@ export function LegBusinessesPage({ data, sessions }: { data: LegislatureBoth; s
   const q = query.trim()
   // Ein Schlüssel für alle Filter: Wechsel öffnet die Abschnitte wieder nach Standard
   const filterKey = [q, topic ?? '', councilSel ?? ''].join('|')
+  // Auch der Rat braucht den Suchindex (Abstimmungen je Bericht), ist aber kein Filter: «Filter
+  // zurücksetzen» nur bei Suche oder Thema (Sar, 20.12.2026: Rats-Umschalter überall gleich)
   const anyFilter = filterKey !== '||'
+  const userFilter = q !== '' || topic !== null
   // Pro Filter und Verlaufseintrag gemerkt (lib/keep.ts): die Werte anderer Filter verfallen, Zurück
   // zeigt den Stand beim Absprung
   const kf = useKeptFilter('legbiz', filterKey)
@@ -156,6 +160,7 @@ export function LegBusinessesPage({ data, sessions }: { data: LegislatureBoth; s
           </>
         }
         title={m.rd.legList.title(title)}
+        titleAside={councils.length > 1 ? <CouncilSwitch value={councilSel} councils={councils} onChange={(c) => setCouncil(c ?? '')} /> : undefined}
       >
         <p className="rd-lead-sub rd-lead-l">{lead}</p>
         <PeriodPicker kind="businesses" sessions={sessions} scope={`leg${data.legislature}`} />
@@ -187,27 +192,17 @@ export function LegBusinessesPage({ data, sessions }: { data: LegislatureBoth; s
             ]}
             onChange={(v) => setOrder(v === 'new' ? 'new' : '')}
           />
-          {councils.length > 1 && (
-            <div className="rd-seg" role="radiogroup" aria-label={m.rd.list.councils}>
-              {([null, ...councils] as const).map((c) => (
-                <button key={c ?? 'both'} type="button" role="radio" className={`rd-seg-item${councilSel === c ? ' is-on' : ''}`} aria-checked={councilSel === c} onClick={() => setCouncil(c ?? '')}>
-                  {c ? m.council[COUNCIL[c]] : m.rd.list.both}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
         <p className="rd-status-line" aria-live="polite">
           {status}
           {filtering && visible.length > 0 && m.rd.legList.hitsStatus(new Set(visible.flatMap((s) => [...(found.get(s.sessionId) ?? [])])).size, visible.length, data.sessions.length)}
-          {anyFilter && (
+          {userFilter && (
             <button
               type="button"
               className="link-button"
               onClick={() => {
                 setQuery('')
                 setTopic(null)
-                setCouncil('')
               }}
             >
               {m.votes.reset}

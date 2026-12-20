@@ -1453,7 +1453,6 @@ const de = {
       lead: (n: number, done: boolean) =>
         `${done ? 'In dieser Session' : 'Bisher'} ${n === 1 ? '1 Geschäft' : `${n} Geschäfte`} mit Abstimmung in Nationalrat und Ständerat. Ein Geschäft in beiden Räten zählt einmal.`,
       both: 'Beide Räte',
-      councils: 'Rat',
       search: 'In der Liste suchen',
       searchPlaceholder: 'Nummer, Titel',
       topic: 'Thema',

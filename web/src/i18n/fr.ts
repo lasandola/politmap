@@ -1364,7 +1364,6 @@ const fr: Messages = {
       lead: (n, done) =>
         `${done ? 'Durant cette session' : 'Jusqu’ici'}, ${n === 1 ? '1 objet' : `${n} objets`} avec vote au Conseil national et au Conseil des États. Un objet traité dans les deux conseils compte une fois.`,
       both: 'Les deux conseils',
-      councils: 'Conseil',
       search: 'Chercher dans la liste',
       searchPlaceholder: 'Numéro, titre',
       topic: 'Thème',

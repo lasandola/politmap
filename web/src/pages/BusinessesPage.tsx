@@ -5,6 +5,7 @@ import type { CouncilKey, GroupCode, SessionBoth, SessionReport } from '../data/
 import { formatDay, formatDayRange, formatDayShort, listJoin, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
+import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { StandCapsule } from '../layout/StandCapsule'
 import { StatusIcon } from '../layout/StatusIcon'
 import { BoldCount, TopicChips } from '../layout/RdParts'
@@ -56,9 +57,11 @@ function BusinessesBody({ session, reports, sessions }: { session: SessionBoth; 
   const [topicParam, setTopic] = useTopicParam()
   const [shownCount, setShownCount] = useKept('bizlist:shown', PAGE)
   const order = orderParam === 'new' ? 'new' : 'most'
-  const councilSel: CouncilKey | null = councilParam === 'nr' || councilParam === 'sr' ? councilParam : null
   const topic = session.topicFields.find((t) => t.id === topicParam) ?? null
   const byCouncil = (c: CouncilKey) => reports.find((r) => r.council === COUNCIL[c])
+  const councilKeys = (['nr', 'sr'] as const).filter((c) => byCouncil(c))
+  // Nur Räte mit Bericht in dieser Session, sonst wäre ?rat= eine Sackgasse (Review R1)
+  const councilSel: CouncilKey | null = councilKeys.find((c) => c === councilParam) ?? null
   const list = useMemo(
     () => businessList(reports.map((r) => ({ council: (r.council === 'NR' ? 'nr' : 'sr') as CouncilKey, report: r }))),
     [reports],
@@ -73,14 +76,17 @@ function BusinessesBody({ session, reports, sessions }: { session: SessionBoth; 
   const open = filtered.filter((x) => !x.finalBoth)
   const provisional = session.status === 'provisional'
   const topicNames = new Map(session.topicFields.map((t) => [t.id, pick(t.label, lang)]))
-  const filtering = q !== '' || topic !== null || councilSel !== null
+  // Der Rat ist kein Filter (Schalter am Titel): «Filter zurücksetzen» und der Zähler gelten für die
+  // Geschäfte des gewählten Rats (Sar, 20.12.2026: Rats-Umschalter überall gleich)
+  const filtering = q !== '' || topic !== null
+  const inCouncil = councilSel ? list.filter((x) => x.councils.some((c) => c.council === councilSel)) : list
 
   usePageHead({
     lang,
     path: `${scope}/businesses/`,
     title: [m.rd.list.title(title), m.brand].join(' · '),
     description: m.rd.list.lead(session.businesses.total, !provisional),
-    noindex: filtering || order !== 'most',
+    noindex: filtering || councilSel !== null || order !== 'most',
   })
 
   const card = (x: ListItem) => (
@@ -106,6 +112,7 @@ function BusinessesBody({ session, reports, sessions }: { session: SessionBoth; 
           </>
         }
         title={m.rd.list.title(title)}
+        titleAside={councilKeys.length > 1 ? <CouncilSwitch value={councilSel} councils={councilKeys} onChange={(c) => setCouncil(c ?? '')} /> : undefined}
       >
         <p className="rd-lead-sub rd-lead-l"><BoldCount text={m.rd.list.lead(session.businesses.total, !provisional)} /></p>
         <PeriodPicker kind="businesses" sessions={sessions} scope={scope} name={title} />
@@ -137,16 +144,9 @@ function BusinessesBody({ session, reports, sessions }: { session: SessionBoth; 
             ]}
             onChange={(v) => setOrder(v === 'new' ? 'new' : '')}
           />
-          <div className="rd-seg" role="radiogroup" aria-label={m.rd.list.councils}>
-            {([null, 'nr', 'sr'] as const).map((c) => (
-              <button key={c ?? 'both'} type="button" role="radio" className={`rd-seg-item${councilSel === c ? ' is-on' : ''}`} aria-checked={councilSel === c} onClick={() => setCouncil(c ?? '')}>
-                {c ? m.council[COUNCIL[c]] : m.rd.list.both}
-              </button>
-            ))}
-          </div>
         </div>
         <p className="rd-status-line" aria-live="polite">
-          {m.rd.list.shown(filtered.length, list.length)}
+          {m.rd.list.shown(filtered.length, inCouncil.length)}
           {filtering && (
             <button
               type="button"
@@ -154,7 +154,6 @@ function BusinessesBody({ session, reports, sessions }: { session: SessionBoth; 
               onClick={() => {
                 setQuery('')
                 setTopic(null)
-                setCouncil('')
               }}
             >
               {m.votes.reset}
