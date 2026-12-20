@@ -28,6 +28,12 @@ geschrieben hat (written: jeder Satz mit hand: true, nur Sprachen aus H(K)) und,
 deutsche Fassung von Hand ist, welches Modell wann übersetzt hat (translator, aus dem letzten
 Verlaufseintrag translated der Textart). Die Website sagt damit «von Menschen geschrieben»
 statt «mit KI zusammengefasst».
+
+Kurzbeschriebe zu Vorlagen (seit config/texts.yaml 0.23.0, docs/texte.md «Kurzbeschriebe zu
+Vorlagen», Export): aus content/vorlagen/<id>.yaml als businesses[<id>].vorlagen, nur in den
+Bilanzen der Sessionen (nicht in Legislatur- und Sachbereichsberichten), nur freigegebene Sätze
+(sentence_release in pipeline/texts/vorlagen.py), mit Quelle, Downloaddatum und Kennzeichnung
+als KI-Text. Ändert keine Kennzahl.
 """
 
 import json
@@ -37,7 +43,9 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
+from ..paths import ROOT
 from ..texts import store
+from ..texts import vorlagen as vorl
 from ..texts.checks import last_translation, release_state, written_languages
 from ..texts.settings import TextSettings, load_text_settings
 from ..texts.source import BusinessSource, load_sources
@@ -250,6 +258,155 @@ def export_record(
     return out, ""
 
 
+VORLAGEN = ROOT / "content" / "vorlagen"
+
+
+def export_sentence(sentence: dict | None, cfg: dict) -> dict | None:
+    """Exportform eines Satzes der Kurzbeschriebe: Texte de, fr, it, Belege (Zitat und
+    Fundstelle) und Status ok oder warn; None, wenn er nicht erscheint (sentence_release)."""
+    status = vorl.sentence_release(sentence, cfg, LANGS)
+    if status is None or sentence is None:
+        return None
+    return {lang: sentence["texts"][lang].strip() for lang in LANGS} | {
+        "quotes": [
+            {"text": str(q.get("text") or ""), "source": q.get("source")}
+            for q in sentence.get("quotes") or []
+            if isinstance(q, dict)
+        ],
+        "status": status,
+    }
+
+
+def _source_item(x: dict | None, **extra) -> dict | None:
+    if not isinstance(x, dict) or not x.get("url"):
+        return None
+    return {**extra, "url": x["url"], "downloadedAt": x.get("downloadedAt")}
+
+
+def export_vorlagen(
+    record: dict, cfg: dict, labels: dict[str, str] | None = None, file_hash: str | None = None
+) -> tuple[dict | None, str]:
+    """Exportform von content/vorlagen/<id>.yaml (docs/texte.md «Kurzbeschriebe zu Vorlagen»,
+    Export), oder None mit dem Grund. Erscheint nur mit review.status aus
+    release.review_statuses und mindestens einem freigegebenen Satz. Eine Vorlage erscheint,
+    wenn ihr Satz oder mindestens ein Artikel erscheint (Satz sonst null), ein Artikel nur mit
+    freigegebenem Satz; Folge wie in der Datei."""
+    review = record.get("review") or {}
+    if review.get("status") not in cfg["release"]["review_statuses"]:
+        return None, f"Review {review.get('status')}"
+    drafts = []
+    used: set[tuple[str, int | None]] = set()
+    for d in record.get("drafts") or []:
+        sentence = export_sentence(d.get("sentence"), cfg)
+        articles = []
+        for a in d.get("articles") or []:
+            s = export_sentence(a.get("sentence"), cfg)
+            if s is None:
+                continue
+            articles.append(
+                {
+                    "key": a["key"],
+                    "heading": a.get("heading"),
+                    "votes": [
+                        {
+                            "council": v["council"],
+                            "session": v["session"],
+                            "voteNumber": v["voteNumber"],
+                            "voteId": v.get("voteId"),
+                        }
+                        for v in a.get("votes") or []
+                    ],
+                    "bulletin": list(a.get("bulletin") or []),
+                    "sentence": s,
+                }
+            )
+        if sentence is None and not articles:
+            continue
+        used.add(("entwurf", d.get("number")))
+        title = d.get("title") or {}
+        drafts.append(
+            {
+                "number": d["number"],
+                "title": {lang: title.get(lang) for lang in LANGS},
+                "sentence": sentence,
+                "articles": articles,
+            }
+        )
+    if not drafts:
+        return None, "kein freigegebener Satz"
+    src = record.get("sources") or {}
+    gen = record.get("generated") or {}
+    writer = gen.get("writer") or {}
+    checker = gen.get("checker") or {}
+    fedlex = []
+    if item := _source_item(src.get("botschaft"), kind="botschaft", draft=None):
+        fedlex.append(item | {"bbl": (src.get("botschaft") or {}).get("bbl")})
+    for d in record.get("drafts") or []:
+        if ("entwurf", d.get("number")) not in used:
+            continue
+        if item := _source_item(d.get("fedlex"), kind="entwurf", draft=d.get("number")):
+            fedlex.append(item | {"bbl": (d.get("fedlex") or {}).get("bbl")})
+    bulletin = [
+        {"url": x["url"], "downloadedAt": x.get("downloadedAt")}
+        for x in src.get("bulletin") or []
+        if isinstance(x, dict) and x.get("url")
+    ]
+    dates = [
+        str(x["downloadedAt"])
+        for x in [src.get("business") or {}, *bulletin, *fedlex]
+        if x.get("downloadedAt")
+    ]
+    out = {
+        "ai": True,
+        "drafts": drafts,
+        "review": {
+            "status": review["status"],
+            "date": _date_text(review.get("date")),
+            "languages": list(review.get("languages") or []),
+        },
+        "generated": {
+            "date": _date_text(gen.get("date")),
+            "model": writer.get("model"),
+            "label": (labels or {}).get(writer.get("key")) or writer.get("model"),
+            "family": writer.get("family"),
+            "checker": (labels or {}).get(checker.get("key")) or checker.get("model"),
+            "configVersion": gen.get("configVersion"),
+            "promptVersion": gen.get("promptVersion"),
+        },
+        "source": {
+            "downloadedAt": max(dates) if dates else None,
+            "business": {
+                "url": (src.get("business") or {}).get("url"),
+                "downloadedAt": (src.get("business") or {}).get("downloadedAt"),
+            },
+            "bulletin": bulletin,
+            "fedlex": fedlex,
+        },
+    }
+    if file_hash is not None:
+        out["fileHash"] = file_hash[:FILE_HASH_CHARS].lower()
+    return out, ""
+
+
+def load_vorlagen(
+    folder: Path = VORLAGEN, settings: TextSettings | None = None
+) -> tuple[dict[int, dict], dict[int, str]]:
+    """Alle exportierbaren Kurzbeschriebe: Geschäft -> Export, ausgelassene Geschäft -> Grund."""
+    settings = settings or load_text_settings()
+    cfg = vorl.probe_config(settings)
+    labels = {k: m["label"] for k, m in settings.raw["models"].items() if m.get("label")}
+    out: dict[int, dict] = {}
+    skipped: dict[int, str] = {}
+    for record, digest in store.all_records_hashed(folder):
+        bid = int(record["id"])
+        exported, reason = export_vorlagen(record, cfg, labels, digest)
+        if exported is None:
+            skipped[bid] = reason
+        else:
+            out[bid] = exported
+    return out, skipped
+
+
 @dataclass
 class BusinessTexts:
     """Exportierbare Texte pro Geschäft, einmal pro Lauf aus content/ und Rohdaten geladen."""
@@ -261,6 +418,9 @@ class BusinessTexts:
     held: dict[int, dict[str, list[str]]] = field(default_factory=dict)
     # Einträge von --withhold-texts ohne Wirkung (Geschäft -> Grund), nur fürs Log
     held_ignored: dict[int, str] = field(default_factory=dict)
+    # Kurzbeschriebe zu Vorlagen (content/vorlagen/, seit config/texts.yaml 0.23.0)
+    vorlagen: dict[int, dict] = field(default_factory=dict)
+    vorlagen_skipped: dict[int, str] = field(default_factory=dict)
 
     @classmethod
     def load(
@@ -268,8 +428,10 @@ class BusinessTexts:
         snapshots: list[Path],
         content: Path = store.CONTENT,
         withhold: dict[int, dict[str, list[str]]] | None = None,
+        vorlagen: Path = VORLAGEN,
     ) -> "BusinessTexts":
-        """withhold: Textbefunde von checks (load_withhold); ohne wie bisher."""
+        """withhold: Textbefunde von checks (load_withhold); ohne wie bisher. vorlagen: Ordner
+        der Kurzbeschriebe zu Vorlagen."""
         withhold = withhold or {}
         settings = load_text_settings()
         sources = load_sources(snapshots, LANGS, settings.source_fields)
@@ -295,6 +457,7 @@ class BusinessTexts:
                 out.texts[bid] = exported
         for bid in sorted(set(withhold) - loaded):
             out.held_ignored[bid] = "keine Datei in content/businesses"
+        out.vorlagen, out.vorlagen_skipped = load_vorlagen(vorlagen, settings)
         if withhold:
             print(
                 f"--withhold-texts: {len(withhold)} Geschäfte, {len(out.held)} davon "
@@ -304,8 +467,10 @@ class BusinessTexts:
 
     def attach(self, report: dict, compact: bool = False) -> dict:
         """Setzt businesses[].texts. compact (Legislatur, Sachbereich): Sätze ohne Belege,
-        die stehen in der Bilanz der Session."""
+        die stehen in der Bilanz der Session. Ohne compact auch businesses[].vorlagen."""
         for key, business in report.get("businesses", {}).items():
+            if not compact and (vorlagen := self.vorlagen.get(int(key))) is not None:
+                business["vorlagen"] = vorlagen
             item = self.texts.get(int(key))
             if item is None:
                 # Teaser von checks zurückgehalten: kein Text, nur der Vermerk
@@ -330,6 +495,11 @@ class BusinessTexts:
         print(f"KI-Texte: {n} von {len(ids)} Geschäften", end="")
         print(f", davon {partial} mit gesperrter Textart" if partial else "", end="")
         print(f", ausgelassen {dict(reasons)}" if reasons else "")
+        with_drafts = sorted(ids & set(self.vorlagen))
+        if self.vorlagen or self.vorlagen_skipped:
+            print(f"Kurzbeschriebe zu Vorlagen: {len(with_drafts)} Geschäfte")
+        for b in sorted(ids & set(self.vorlagen_skipped)):
+            print(f"  ohne Kurzbeschriebe {b}: {self.vorlagen_skipped[b]}")
         for b in sorted(ids & set(self.skipped)):
             print(f"  ohne KI-Text {b}: {self.skipped[b]}")
         # Nur Codes und Textarten, nie Satztext (Befunde können Namen betreffen)

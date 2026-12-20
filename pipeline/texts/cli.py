@@ -224,13 +224,25 @@ def register(sub: argparse._SubParsersAction) -> None:
 
     probe = actions.add_parser(
         "vorlagen-probe",
-        help="Probelauf: Kurzbeschrieb pro Vorlage und Artikel, nur zum Lesen (docs/texte.md)",
+        help="Kurzbeschrieb pro Vorlage und Artikel: Probelauf, mit --content Inhalte "
+        "(docs/texte.md)",
     )
-    probe.add_argument("--session", type=int, required=True, help="Session-ID, z. B. 5216")
+    probe.add_argument(
+        "--session",
+        type=int,
+        action="append",
+        help="Session-ID, z. B. 5216 (mehrfach möglich; ohne: alle Sessionen der Rohdaten mit "
+        "Abstimmungen zum Geschäft)",
+    )
     probe.add_argument(
         "--business", action="append", required=True, help="Geschäftsnummer, z. B. 26.051"
     )
     probe.add_argument("--out", type=Path, required=True, help="Ordner für Ergebnis und Rohdaten")
+    probe.add_argument(
+        "--content",
+        type=Path,
+        help="Inhalte schreiben (z. B. content/vorlagen): übersetzt, Deckel content.max_chf",
+    )
     probe.add_argument("--snapshot", type=Path, action="append", help="Snapshot-Ordner")
     mode = probe.add_mutually_exclusive_group()
     mode.add_argument(
@@ -652,9 +664,10 @@ def _vorlagen_probe(args, settings) -> None:
     try:
         result = vorlagen.run_probe(
             settings,
-            args.session,
+            args.session or None,
             numbers,
             args.out,
+            content=args.content,
             snapshots=args.snapshot,
             offline=args.offline,
             fetch_only=args.fetch_only,
@@ -670,8 +683,13 @@ def _vorlagen_probe(args, settings) -> None:
         )
     if not (args.fetch_only or args.dry_run):
         print(f"Kosten (geschätzt): CHF {result.spent:.4f}, Dateien: {len(result.files)}")
+    for path in result.content:
+        print(f"Inhalt: {path}")
+    for path in result.kept:
+        print(f"Mit Freigabe von Hand, nicht überschrieben: {path}")
     if result.stopped:
-        print("Kostendeckel erreicht (vorlagen_probe.max_chf): offene Sätze ohne Text.")
+        cap = "content.max_chf" if args.content else "max_chf"
+        print(f"Kostendeckel erreicht (vorlagen_probe.{cap}): offene Sätze ohne Text.")
     if result.error:
         raise SystemExit(f"Abbruch: {result.error}")
 

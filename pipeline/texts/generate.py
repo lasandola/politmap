@@ -736,17 +736,10 @@ def _attribution_note(sentence: dict, record: dict, settings: TextSettings, lang
     return f", Zuschreibung erhalten{f' («{example}»)' if example else ''}"
 
 
-def translation_messages(
-    src: BusinessSource,
-    record: dict,
-    settings: TextSettings,
-    lang: str,
-    ids: list[str],
-    hints: dict[str, list[str]] | None = None,
-) -> tuple[str, str]:
-    """Auftrag zur Übersetzung der deutschen Sätze ids (IDs der Zielsprache) nach lang: amtliche
-    Angaben und amtlicher Text in der Zielsprache, Begriffsliste, jeder deutsche Satz mit ID.
-    hints: Befunde zu einer früheren Übersetzung eines Satzes (neue Übersetzung)."""
+def translation_system(settings: TextSettings, lang: str) -> str:
+    """System des Übersetzungsauftrags (config/prompts/translate.md) für lang: Sprachregeln,
+    Zielwerte, Zuschreibungen und Begriffe. Auch für die Kurzbeschriebe zu Vorlagen
+    (pipeline/texts/vorlagen.py)."""
     base = settings.base_language
     rules = settings.raw["language_rules"][lang]
     attribution = settings.raw.get("attribution") or {}
@@ -759,7 +752,7 @@ def translation_messages(
         for p in attribution.get("phrases") or []
         if p.get(base) and p.get(lang)
     )
-    system = render(
+    return render(
         settings.prompts["translate"],
         language=rules["name"],
         language_rules=rules["rules"],
@@ -772,6 +765,21 @@ def translation_messages(
         or "keine",
         banned_terms=banned or "keine",
     )
+
+
+def translation_messages(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    lang: str,
+    ids: list[str],
+    hints: dict[str, list[str]] | None = None,
+) -> tuple[str, str]:
+    """Auftrag zur Übersetzung der deutschen Sätze ids (IDs der Zielsprache) nach lang: amtliche
+    Angaben und amtlicher Text in der Zielsprache, Begriffsliste, jeder deutsche Satz mit ID.
+    hints: Befunde zu einer früheren Übersetzung eines Satzes (neue Übersetzung)."""
+    base = settings.base_language
+    system = translation_system(settings, lang)
     where = sentence_ids(record, settings)
     lines = []
     for sid in ids:

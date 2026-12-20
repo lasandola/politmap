@@ -1,7 +1,7 @@
 """Probelauf Kurzbeschrieb Vorlagen (`python -m pipeline.texts vorlagen-probe`, config/texts.yaml
-0.21.0, Anträge, Botschaft und Prüfung mit Quelle seit 0.22.1, docs/texte.md «Probelauf
-Kurzbeschrieb Vorlagen»). Ohne Netz: Bulletin und Fedlex über httpx.MockTransport, Modelle
-gemockt. Erfundene Namen und Geschäfte."""
+0.21.0, Anträge, Botschaft und Prüfung mit Quelle seit 0.22.1, mehrere Sessionen seit 0.23.0,
+docs/texte.md «Probelauf Kurzbeschrieb Vorlagen»). Ohne Netz: Bulletin und Fedlex über
+httpx.MockTransport, Modelle gemockt. Erfundene Namen und Geschäfte."""
 
 import json
 import re
@@ -320,11 +320,15 @@ def test_segments_vote_number_and_shared_segment(raw):
     votes, _ = V.load_votes([raw], SESSION)
     segments, assigned, unmatched = V.build_segments(ROWS, SESSION, votes, NUMBER, CFG, masker())
     # VoteId = vote.number: 5002 trifft die Abstimmung mit number 5002, nicht die mit id 5002
-    assert assigned[("nr", 5002)] == assigned[("nr", 5003)]  # direkt nacheinander
-    assert ("nr", 9999) not in assigned
-    assert assigned[("nr", 5001)] != assigned[("nr", 5002)] != assigned[("nr", 5004)]
+    assert assigned[("nr", SESSION, 5002)] == assigned[("nr", SESSION, 5003)]  # direkt nacheinander
+    assert ("nr", SESSION, 9999) not in assigned
+    assert (
+        assigned[("nr", SESSION, 5001)]
+        != assigned[("nr", SESSION, 5002)]
+        != assigned[("nr", SESSION, 5004)]
+    )
     assert unmatched == 2  # VoteId 7777 und Zeile ohne Rat
-    seg = segments[assigned[("nr", 5002)]]
+    seg = segments[assigned[("nr", SESSION, 5002)]]
     assert len(seg.speeches) == 3 and "12 Monate" in seg.speeches[0]
     # Anträge aus der Fahne (Type 1) und aus der Abstimmungszeile (Type 2)
     assert [(m.kind, m.label, m.roman) for m in seg.motions] == [
@@ -333,7 +337,7 @@ def test_segments_vote_number_and_shared_segment(raw):
         ("individual", "Einzelantrag", None),
     ]
     assert not any("Stimmen" in m.text or "Proposition" in m.text for m in seg.motions)
-    first = segments[assigned[("nr", 5001)]].speeches[0]
+    first = segments[assigned[("nr", SESSION, 5001)]].speeches[0]
     assert "Muster" not in first and "[Name]" in first and "[NB]" not in first
     assert not any("Andere Session" in s for x in segments for s in x.speeches)
 
@@ -484,9 +488,9 @@ def test_run_offline_mocked_writes_only_out(raw, tmp_path):
         "Einzelantrag",
     ]
     art_call = next(u for _, name, u in client.calls if "Artikel: Art. 2a" in u)
-    assert art_call.index("[Antrag der Minderheit I] (zu Art. 2a)") < art_call.index(
-        "Beratung im Rat"
-    )
+    assert art_call.index(
+        "[Antrag der Minderheit I] (Nationalrat, 2026-12-02, zu Art. 2a)"
+    ) < art_call.index("Beratung im Rat")
     assert "Die Prüfung ist unbefristet." in art_call and "(Musterli" not in art_call
     # Einzelantrag aus der Abstimmungszeile: Wortlaut ja; Begründung und Ergebnis nicht
     assert "einmal um 6 Monate verlängert" in art_call
@@ -541,8 +545,8 @@ def test_offline_without_raw_fails(raw, tmp_path):
 
 
 def test_config_and_prompts():
-    assert SETTINGS.version == "0.22.1" and SETTINGS.prompt_version == "15"
-    assert CFG["prompt_version"] == "2"
+    assert SETTINGS.version == "0.23.0" and SETTINGS.prompt_version == "15"
+    assert CFG["prompt_version"] == "3"
     writer, checker = V.probe_models(SETTINGS, CFG)
     assert writer.key == "gemma-4-31b" and checker.key == "kimi-k2.6"
     assert float(CFG["max_chf"]) == 0.5
@@ -559,10 +563,21 @@ def test_workflow_dispatch_only_secrets_in_model_step():
     text = (root / ".github" / "workflows" / "vorlagen-probe.yml").read_text(encoding="utf-8")
     wf = yaml.safe_load(text)
     assert list(wf[True]) == ["workflow_dispatch"]
-    assert set(wf[True]["workflow_dispatch"]["inputs"]) == {"session", "businesses"}
+    assert set(wf[True]["workflow_dispatch"]["inputs"]) == {"session", "businesses", "mode"}
+    assert wf[True]["workflow_dispatch"]["inputs"]["mode"]["options"] == ["probe", "inhalte"]
     assert wf["permissions"] == {"contents": "read"}
     for name, job in wf["jobs"].items():
-        assert job["timeout-minutes"] <= 60 and "refs/heads/main" in job["if"], name
+        assert job["timeout-minutes"] <= 120 and "refs/heads/main" in job["if"], name
+    assert wf["jobs"]["erzeugen"]["permissions"] == {"contents": "read", "pull-requests": "read"}
+    # Inhalte: nur content/vorlagen, Prüfung vor dem Patch, Pull Request auf vorlagen/…
+    pr = wf["jobs"]["pull-request"]
+    assert pr["permissions"] == {"contents": "write", "pull-requests": "write"}
+    assert "inhalte" in pr["if"] and "changed" in pr["if"]
+    pr_run = pr["steps"][-1]["run"]
+    assert "^content/vorlagen/[0-9]+\\.yaml$" in pr_run and 'branch="vorlagen/$STAMP"' in pr_run
+    patch = next(s for s in wf["jobs"]["erzeugen"]["steps"] if s.get("id") == "patch")
+    assert "tests/test_vorlagen_content.py" in patch["run"] and "secrets." not in json.dumps(patch)
+    assert "mode == 'probe'" in wf["jobs"]["branch"]["if"]
     steps = [s for job in wf["jobs"].values() for s in job["steps"]]
     with_secrets = [s["name"] for s in steps if "secrets." in json.dumps(s)]
     assert with_secrets == ["Sätze schreiben und prüfen (Infomaniak)"]
@@ -627,7 +642,7 @@ def test_select_motions_article_options_and_fallback():
         _motion("Antrag der Mehrheit", "majority", None, "Art. 2", "Wortlaut zu Art. 2"),
     ]
     seg2 = V.Segment(2, 900)
-    v = {"_council": "nr", "number": 1, "meaningYes": "Antrag der Mehrheit"}
+    v = {"_council": "nr", "_session": SESSION, "number": 1, "meaningYes": "Antrag der Mehrheit"}
     pos = V.Position(1, "Art. 2", "", "2", [{**v, "meaningNo": "Antrag der Minderheit I"}], [1])
     got = V.select_motions(pos, [seg0, seg1, seg2], CFG)
     # Artikel 2 (nicht 2b), nur Mehrheit und Minderheit I, Doppeltes einmal
