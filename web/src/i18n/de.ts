@@ -1341,12 +1341,6 @@ const de = {
     colsAria: (n: number, opposed: number, sessions: number) =>
       `${n} Erlasse in der Schlussabstimmung, ${sessions} ${sessions === 1 ? 'Zeile' : 'Zeilen'} für die Sessionen; bei ${opposed} stimmte mindestens eine Fraktion dagegen`,
     finalsNone: 'Bisher keine Schlussabstimmung in dieser Legislatur.',
-    finalsSub:
-      'Erlasse in der Schlussabstimmung beider Räte, Session für Session. Ein Kästchen pro Erlass, gefüllt: mindestens eine Fraktion stimmte dagegen. Die einzelnen Beschlüsse stehen auf der Seite der Session.',
-    finalsEmpty: 'Zu dieser Legislatur gibt es noch keine Session beider Räte.',
-    rowFinals: (erlasse: string, opposed: number) => (opposed === 0 ? `${erlasse}, bei keinem eine Fraktion dagegen` : `${erlasse}, bei ${opposed} mindestens eine Fraktion dagegen`),
-    rowNone: 'keine Schlussabstimmung',
-    rowRunning: (day: string, finals: boolean) => `läuft bis ${day}${finals ? ', Schlussabstimmungen am letzten Tag' : ''}`,
     toSession: 'Zur Session',
     topicsSub: (n: number, both: boolean) =>
       `Anzahl Geschäfte mit Abstimmung${both ? ', beide Räte zusammen' : ''}: ${n} in dieser Legislatur. Ein Geschäft kann zu mehreren Themen gehören, die Zahlen ergeben zusammen deshalb mehr.`,
@@ -1363,16 +1357,6 @@ const de = {
     colsPick: (names: string) => `Muster ${names} in den Säulen hervorheben`,
     tipCounted: (n: number, provisional: boolean) => `${provisional ? 'vorläufig · ' : ''}${n} gezählte Abstimmungen`,
     tipOther: 'übrige',
-    // Schlussabstimmungen nach Muster je Rat (Tafel DSLegislatur, 16.12.2026); Farben wie die Muster der Karte
-    fpTitle: 'Schlussabstimmungen',
-    fpSub: 'Jedes Kästchen eine Schlussabstimmung, gefärbt nach Muster; leer: andere Mehrheit oder fast einstimmig.',
-    fpLabel: (council: string) => `${council}: Schlussabstimmungen nach Muster, Session für Session`,
-    fpNone: 'keine',
-    fpNoneYet: 'noch keine',
-    // Für Screenreader je Session: «3 Schlussabstimmungen, davon 2 mit SVP, FDP und Mitte; 1 mit anderer Mehrheit oder fast einstimmig»
-    fpCount: (n: number, parts: string[]) => `${n} ${n === 1 ? 'Schlussabstimmung' : 'Schlussabstimmungen'}${parts.length ? `, davon ${parts.join('; ')}` : ''}`,
-    fpPart: (n: number, names: string) => `${n} mit ${names}`,
-    fpOther: (n: number) => `${n} mit anderer Mehrheit oder fast einstimmig`,
     close: 'Schliessen',
   },
   // Seiten Geschäft, Geschäfte, Abstimmung und Abstimmungen. Zahlen nur als Parameter aus den Daten.

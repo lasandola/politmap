@@ -1241,12 +1241,6 @@ const fr: Messages = {
     colsAria: (n, opposed, sessions) =>
       `${n} actes au vote final, ${sessions} ${sessions === 1 ? 'ligne' : 'lignes'} pour les sessions\u202f; au moins un groupe s’est opposé à ${opposed} d’entre eux`,
     finalsNone: 'Pas encore de vote final durant cette législature.',
-    finalsSub:
-      'Actes soumis au vote final des deux conseils, session par session. Une case par acte, pleine\u202f: au moins un groupe s’y est opposé. Le détail des décisions figure sur la page de la session.',
-    finalsEmpty: 'Il n’y a pas encore de session des deux conseils pour cette législature.',
-    rowFinals: (erlasse, opposed) => (opposed === 0 ? `${erlasse}, aucun groupe contre` : `${erlasse}, au moins un groupe contre dans ${opposed} cas`),
-    rowNone: 'pas de vote final',
-    rowRunning: (day, finals) => `en cours jusqu’au ${day}${finals ? ', votes finaux le dernier jour' : ''}`,
     toSession: 'Vers la session',
     topicsSub: (n, both) =>
       `Nombre d’objets ayant fait l’objet d’un vote${both ? ', deux conseils réunis' : ''}\u202f: ${n} durant cette législature. Un objet peut relever de plusieurs thèmes, c’est pourquoi le total est plus élevé.`,
@@ -1263,14 +1257,6 @@ const fr: Messages = {
     colsPick: (names) => `Mettre en évidence le schéma ${names} dans les colonnes`,
     tipCounted: (n, provisional) => `${provisional ? 'provisoire · ' : ''}${n} votes comptés`,
     tipOther: 'autres',
-    fpTitle: 'Votes finaux',
-    fpSub: 'Chaque case est un vote final, colorée selon le schéma\u202f; vide\u202f: autre majorité ou quasi unanime.',
-    fpLabel: (council) => `${council}\u202f: votes finaux par schéma, session par session`,
-    fpNone: 'aucun',
-    fpNoneYet: 'pas encore',
-    fpCount: (n, parts) => `${n} ${n === 1 ? 'vote final' : 'votes finaux'}${parts.length ? `, dont ${parts.join('\u202f; ')}` : ''}`,
-    fpPart: (n, names) => `${n} avec ${names}`,
-    fpOther: (n) => `${n} avec une autre majorité ou à la quasi-unanimité`,
     close: 'Fermer',
   },
   rd: {

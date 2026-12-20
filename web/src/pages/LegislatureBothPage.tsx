@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
-import type { CouncilKey, LegislatureBoth, LegislatureBothSession, ScopeIndex, SessionHead } from '../data/types'
-import { formatDay, formatMonthYear, listJoin, pct, pick, useI18n } from '../i18n'
+import type { CouncilKey, LegislatureBoth, ScopeIndex, SessionHead } from '../data/types'
+import { formatMonthYear, listJoin, pct, pick, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { StandCapsule } from '../layout/StandCapsule'
@@ -10,14 +10,11 @@ import { ScopePills } from '../layout/ScopePills'
 import { NumLink } from '../layout/NumLink'
 import { councilsOf } from '../lib/combined'
 import { abbrs, orderedGroups } from '../lib/groups'
-import { SESSION_TYPE_SPECIAL } from '../lib/nuggets'
 import { withStand } from '../lib/dataStatus'
 import { usePageHead } from '../lib/pageHead'
 import { useStandHeads } from '../lib/standHeads'
 import { type CouncilSlug, legBusinessesPath, reportPath, sectionPath, sessionPagePath, splitSessionId } from '../lib/route'
 import { filterSearch } from '../lib/voteFilter'
-import { finalsByPattern } from '../lib/legFinals'
-import { legSessionLine } from '../lib/sessionView'
 import { sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { useReportHead } from '../lib/useReport'
@@ -30,8 +27,8 @@ const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 
 // Legislatur beider Räte (/de/leg52/): roter Kopf mit der
 // häufigsten Mehrheit je Rat als weisse Karten, die Muster je Rat mit Säulen Session für Session und
-// Häppchen «Legislatur», die Schlussabstimmungen Session für Session, Weiter. Muster und Mehrheiten
-// bleiben pro Rat (Rats-Index); übrige Zahlen aus legislature-<n>.json.
+// Häppchen «Legislatur», Weiter. Schlussabstimmungen zeigt die Seite nicht (Sar, 20.12.2026). Muster
+// und Mehrheiten bleiben pro Rat (Rats-Index); übrige Zahlen aus legislature-<n>.json.
 export function LegislatureBothPage({ data, sessions }: { data: LegislatureBoth; sessions: IndexedSession[] }) {
   const { lang, m } = useI18n()
   const title = pick(data.title, lang).trim() || m.scope.legislatureN(data.legislature)
@@ -45,16 +42,6 @@ export function LegislatureBothPage({ data, sessions }: { data: LegislatureBoth;
   const hubs = useHubs(data.legislature, data.reports)
   const k = Math.max(0, ...hubs.map((h) => Math.min(4, h.patterns.items.length)))
   const newest = data.sessions.at(-1)
-  // Schlussabstimmungen je Rat nach den gezeigten Mustern seiner Karte (ohne finalVotes kein Block)
-  const finalsOf = (h: Hub) => {
-    const c: CouncilKey = h.council === 'NR' ? 'nr' : 'sr'
-    const rows = finalsByPattern(data.sessions, c, h.patterns.items.slice(0, 4))
-    const byId = new Map(data.sessions.map((s) => [s.sessionId, s]))
-    return rows?.map((r) => {
-      const s = byId.get(r.sessionId)
-      return { key: String(r.sessionId), title: s ? sessionTitle(s, lang, m) : String(r.sessionId), slots: r.slots, provisional: s?.status === 'provisional' }
-    })
-  }
   // Datenstand im Kopf wie auf allen Seiten: je Rat Sitzungstage aus seiner jüngsten Session
   const standHeads = useStandHeads(
     Object.fromEntries(
@@ -128,7 +115,6 @@ export function LegislatureBothPage({ data, sessions }: { data: LegislatureBoth;
                 }}
                 minVotes={h.minVotes}
                 countHref={(majority) => `${sectionPath(lang, 'votes', h.council === 'NR' ? 'nr' : 'sr', `leg${data.legislature}`)}${filterSearch({ majority })}`}
-                finals={finalsOf(h)}
                 sessionCountHref={(id, majority) => {
                   const { council, scope } = splitSessionId(id)
                   return `${sectionPath(lang, 'votes', council, scope)}${filterSearch({ majority })}`
@@ -139,8 +125,6 @@ export function LegislatureBothPage({ data, sessions }: { data: LegislatureBoth;
           {councils.length > 0 && <LegislaturNugget council={COUNCIL[councils[0]]} legislature={data.legislature} />}
         </PageSection>
       )}
-
-      <Sessions data={data} />
 
       <PageSection id="next" title={m.bilanz.nextTitle} share={false} className="rd-next">
         <div className="rd-btns">
@@ -244,57 +228,5 @@ export function LegislatureBothMissing({ legislature, councils }: { legislature:
         </p>
       </section>
     </main>
-  )
-}
-
-// Kästchen einer Session: ein Kästchen pro Erlass in der Folge der Session-Datei, gefüllt mit Gegenstimmen
-function Boxes({ opposed }: { opposed: boolean[] }) {
-  return opposed.map((o, i) => <span key={i} className={`vc vc-small ${o ? 'cross' : 'one'}`} />)
-}
-
-// «Was das Parlament beschlossen hat»: eine Zeile pro Session, jede führt zur Session-Seite
-function Sessions({ data }: { data: LegislatureBoth }) {
-  const { m } = useI18n()
-  return (
-    <PageSection id="finals" title={m.sessionPage.finalsTitle} sub={data.sessions.length > 0 ? m.legBoth.finalsSub : undefined} tone="grey">
-      {data.sessions.length ? (
-        <ol className="lx-rows card card-l rd-finals">
-          {data.sessions.map((s) => (
-            <SessionRow key={s.sessionId} s={s} />
-          ))}
-        </ol>
-      ) : (
-        <p className="sx-empty">{m.legBoth.finalsEmpty}</p>
-      )}
-    </PageSection>
-  )
-}
-
-function SessionRow({ s }: { s: LegislatureBothSession }) {
-  const { lang, m } = useI18n()
-  const line = legSessionLine(s, SESSION_TYPE_SPECIAL)
-  const text =
-    line.kind === 'finals'
-      ? m.legBoth.rowFinals(m.sessionPage.erlasse(line.entries), line.opposed)
-      : line.kind === 'running'
-        ? m.legBoth.rowRunning(formatDay(line.end, m, true), line.finalsAtEnd)
-        : m.legBoth.rowNone
-  // Die Kästchen sagen dasselbe wie der Text daneben: für Screenreader nur der Text
-  return (
-    <li>
-      <Link className="lx-row" href={sessionPagePath(lang, s.sessionId)}>
-        <span className="lx-sn">{sessionTitle(s, lang, m)}</span>
-        <span className="lx-sq" aria-hidden="true">
-          <Boxes opposed={s.opposed} />
-        </span>
-        <span className="lx-st">
-          <span className="visually-hidden">{m.punct.colon}</span>
-          {text}
-        </span>
-        <span className="lx-go" aria-hidden="true">
-          {m.legBoth.toSession} →
-        </span>
-      </Link>
-    </li>
   )
 }
