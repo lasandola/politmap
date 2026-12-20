@@ -40,6 +40,9 @@ class RawVote:
     business_type: str | None = None
     # draft.number der deutschen Antwort, unverändert (None ohne draft oder ohne Nummer)
     draft_number: object = None
+    # vote.number der deutschen Antwort, unverändert (Nummer im Bulletin; docs/texte.md,
+    # Kurzbeschriebe zu Vorlagen: voteNumber)
+    number: object = None
 
     @property
     def day(self) -> str:
@@ -133,6 +136,7 @@ def load_snapshot(folder: Path, council: str, seats: int, findings: Findings) ->
             result={k: int(n) for k, n in (v.get("result") or {}).items()},
             business_type=(business.get("type") or {}).get("abbreviation"),
             draft_number=(v.get("draft") or {}).get("number"),
+            number=v.get("number"),
         )
         day = date.fromisoformat(v["start"][:10])
         if not start <= day <= end:

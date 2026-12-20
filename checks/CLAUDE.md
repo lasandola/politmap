@@ -24,3 +24,6 @@ Methode unklar, wird sie zuerst in `docs/methode.md` präzisiert (Hauptthread en
 - Laufzeit mit Rohdaten: ganze Legislatur Nationalrat rund 85 s und 450 MB. Ohne Rohdaten beide Räte
   rund 8 s (nutzt der Hook), `--latest-session` unter 1 s.
 - Keine Auswertung einzelner Ratsmitglieder. Tests mit erfundenen Namen.
+- Kurzbeschriebe zu Vorlagen (`vorlagen.py`): Zitate gegen Amtliches Bulletin und Fedlex lassen sich
+  ohne Abruf nicht nachprüfen (nicht in den Rohdaten von ws.parl.ch). Geprüft werden Wiedergabe der
+  Datei, Freigabe, Abstimmungen, Zahlen zwischen den Sprachen und Form.

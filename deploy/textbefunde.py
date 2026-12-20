@@ -20,7 +20,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-KINDS = ("teaser", "summary", "summaryEasy")
+KINDS = ("teaser", "summary", "summaryEasy", "vorlagen")
 LANGS = ("de", "fr", "it")
 NUMBER = re.compile(r"^number: *['\"]?([0-9][0-9.]*)['\"]? *$", re.MULTILINE)
 CODE = re.compile(r"^[a-z][a-z0-9_]{0,60}$")

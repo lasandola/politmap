@@ -5802,6 +5802,83 @@ a.zr-chip:hover { border-color: var(--primary); }
   .di.open > .di-body, .tip, .chart-tip, .guide-stage, .live-dot, .stand-cap-update { animation: none; }
 }
 
+/* Abstimmungen nach Vorlage mit KI-Kurzbeschrieben (Tafeln DSVorlagenGeschaeft, DSVorlagenGeschaeftMobil,
+   DSVorlagenAbstimmung, 20.12.2026). Sätze als KI-Text in eigener heller Fläche mit Chip; Daten auf Weiss. */
+.vl { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.vl-note { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.vl-made { margin: 0; }
+.vl-list { display: flex; flex-direction: column; gap: 16px; }
+.vl-draft { display: flex; flex-direction: column; gap: 14px; padding: 20px 24px; min-width: 0; scroll-margin-top: calc(var(--header-h, 60px) + 16px); }
+.vl-draft-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 20px; align-items: start; }
+.vl-draft-t { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.vl-kicker { margin: 0; font: 400 13px/1.3 var(--font); color: var(--sec); }
+.vl-draft h3 { margin: 0 0 2px; font: 700 20px/1.3 var(--font); overflow-wrap: anywhere; hyphens: auto; }
+.vl-meta { margin: 0; font: 400 14px/1.4 var(--font); color: var(--sec); }
+.vl-toggle { display: inline-flex; align-items: center; gap: 8px; }
+.vl-draft.is-open > .vl-draft-head .vl-toggle .rd-chev { transform: rotate(180deg); }
+.vl-sent { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border: var(--hairline); border-radius: var(--r-m); background: var(--surface); min-width: 0; }
+:root[data-theme='dark'] .vl-sent { background: var(--panel); }
+.vl-sent-icon { width: 28px; height: 28px; }
+.vl-sent-main { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.vl-sent-text { margin: 0; font: 400 16px/1.5 var(--font); max-width: 72ch; overflow-wrap: anywhere; }
+.vl-only-de { color: var(--sec); font-size: 14px; }
+.vl-ev-btn { min-height: 24px; }
+.vl-ev { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.vl-ev[hidden] { display: none; }
+.vl-ev-note { margin: 0; font: 400 13px/1.4 var(--font); color: var(--sec); }
+.vl-quotes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.vl-quotes blockquote { margin: 0; padding-left: 12px; border-left: 2px solid var(--muted-line); }
+.vl-quotes blockquote p { margin: 0; font: 400 14px/1.45 var(--font); overflow-wrap: anywhere; }
+.vl-q-src { display: block; padding-left: 14px; font: 400 12px/1.4 var(--font); color: var(--sec); }
+.vl-ev-links { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 400 14px/1.6 var(--font); }
+.vl-body { margin: 4px -24px -20px; border-top: var(--hairline); }
+.vl-body[hidden] { display: none; }
+.vl-group { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px 28px; padding: 18px 24px; }
+.vl-group + .vl-group { border-top: var(--hairline); }
+.vl-group-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; min-width: 0; }
+.vl-group-t { min-width: 0; }
+.vl-group h4 { margin: 0; font: 700 16px/1.3 var(--font); overflow-wrap: anywhere; }
+.vl-heading { margin: 2px 0 0; font: 500 15px/1.35 var(--font); overflow-wrap: anywhere; }
+.vl-group-n { margin: 4px 0 0; font: 400 13px/1.35 var(--font); color: var(--sec); }
+.vl-group-toggle { display: none; }
+.vl-group-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.vl-group-main > .vl-sent { align-self: stretch; }
+.rd-row-c { display: block; }
+.vl-sources { display: flex; flex-direction: column; gap: 6px; }
+.vl-sources-h { margin: 0; font: 700 15px/1.3 var(--font); }
+.vl-sources-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font: 400 14px/1.6 var(--font); }
+.vl-sources-note { margin: 0; font: 400 13px/1.4 var(--font); color: var(--sec); }
+/* Abstimmung: Einordnung unter dem Kopf */
+.vl-place-sec { padding-bottom: 0; }
+.vl-place { display: flex; flex-direction: column; gap: 12px; }
+.vl-place-path { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 12px; }
+.vl-place-part { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.vl-place-k { font: 400 13px/1.3 var(--font); color: var(--sec); }
+.vl-place-v { font: 500 16px/1.35 var(--font); overflow-wrap: anywhere; }
+.vl-place-sep { font: 400 18px/1.35 var(--font); color: var(--sec); }
+.vl-place-go { margin: 0; font: 400 14px/1.45 var(--font); }
+.vl-place-note { color: var(--sec); }
+@media (max-width: 900px) {
+  .vl-group { grid-template-columns: minmax(0, 1fr); }
+}
+/* Handy (Tafel DSVorlagenGeschaeftMobil): Vorlage mit rundem Knopf, Artikel einzeln aufklappbar, der Satz bleibt sichtbar */
+@media (max-width: 640px) {
+  .vl-draft { padding: 16px; gap: 12px; }
+  .vl-draft h3 { font-size: 18px; }
+  .vl-body { margin: 2px -16px -16px; }
+  .vl-group { padding: 16px; gap: 10px; }
+  .vl-toggle { width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; }
+  .vl-toggle-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .vl-group-toggle {
+    display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+    border: var(--hairline); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer;
+  }
+  .vl-group.is-open .vl-group-toggle .rd-chev { transform: rotate(180deg); }
+  .vl-group:not(.is-open) .vl-rows { display: none; }
+  .vl-sent { padding: 10px 12px; gap: 10px; }
+  .vl-sent-text { font-size: 15px; }
+}
+.vl-group-toggle:focus-visible, .vl-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* Abstimmungsliste nach Sitzungstag (Tafel AbstimmungslisteNeu, 20.12.2026): Tageskopf mit Mehrheiten,
    Blöcke nach Geschäft oder Art, Zeilen ohne Karte: Ergebnis als Wort, Titel, Mehrheit kurz, Muster,
    Ja-Nein-Balken. Ergebnis und Balken in Cornflower, nie Rot oder Grün (Verwechslung mit Fraktionen). */

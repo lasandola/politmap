@@ -8,7 +8,8 @@ name: CI
 # .htaccess), das Inhaltsschema der Redaktion und für den Vertragstest «Inhalte»
 # (tests/test_inhalte_vertrag.py, Node 22) Editor, Seitentexte und die Skripte von inhalte.yml:
 # Nur diese Dateien aus web/ starten ci.yml.
-# Pull Requests nur mit KI-Texten (content/businesses/, Branches texte/… aus texte.yml) starten
+# Pull Requests nur mit KI-Texten (content/businesses/, Branches texte/… aus texte.yml; ebenso
+# content/vorlagen/, Branches vorlagen/… aus vorlagen-probe.yml) starten
 # keine CI (M5, 17.12.2026): Mit GITHUB_TOKEN geöffnet, legt GitHub dafür Läufe ohne Jobs an,
 # die beim Schliessen rot werden. texte.yml prüft die Texte vor dem Push wie die CI
 # (tests/test_texts_content.py); nach dem Merge prüft der Push auf main sie noch einmal.
@@ -21,6 +22,7 @@ on:
       - "!**/CLAUDE.md"
       - "!.claude/agents/**"
       - "!content/businesses/**"  # nur hier, nicht beim Push (siehe oben)
+      - "!content/vorlagen/**"    # ebenso: Pull Requests vorlagen/… aus vorlagen-probe.yml
       - "!web/**"
       - "web/src/data/**"
       - "web/index.html"

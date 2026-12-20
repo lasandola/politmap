@@ -35,13 +35,15 @@ politmap/
                        amtliche Text pro Session zum Markieren von Belegen) und Entwürfe daraus
                        übernehmen (apply-draft), ohne Sprachmodell; danach auf Wunsch fr und
                        it neu übersetzen (run --translate, texte.yml force translate)
-                       Probelauf Kurzbeschrieb Vorlagen (vorlagen-probe, nur zum Lesen)
+                       Kurzbeschrieb Vorlagen (vorlagen-probe: Probelauf zum Lesen, mit
+                       --content Inhalte über alle Sessionen, übersetzt, content/vorlagen/)
   config/
     rules.yaml         Schwellen und Gewichte des Monitors (vom Beirat änderbar)
     topics.yaml        Themenfelder aus den amtlichen Sachbereichen
     texts.yaml         Modelle, Grenzen und Prüfungen der KI-Texte, prompts/ dazu
     glossary.yaml      Begriffsliste der KI-Texte (amtliche Übersetzungen, Bundesstellen, eigene Version)
   content/businesses/  KI-Texte pro Geschäft, geprüft im Pull Request oder im Dashboard KI-Texte
+  content/vorlagen/    Kurzbeschriebe pro Vorlage und Artikel (KI), Pull Request aus vorlagen-probe.yml
   data/                nicht im Git: raw/, clean/, metrics/ als Parquet, monitor.duckdb
   web/                 React-App (Vite, TypeScript)
     src/viz/           eigene Visualisierungskomponenten
@@ -61,7 +63,7 @@ politmap/
 
 Abgeschlossene Sessionen werden nicht neu geladen: `monitor build` nimmt einen vorhandenen Snapshot, wenn er nach dem letzten Sessionstag abgerufen wurde. Im Workflow liegen die Rohdaten dafür im Actions-Cache. Ob die Parlamentsdienste eine abgeschlossene Session später korrigiert haben, zeigt die Nachkontrolle `monitor recheck` (unten, «Nachkontrolle abgeschlossener Sessionen»); sie meldet nur, übernommen wird bewusst.
 
-Daneben gibt es eine eigene Schicht für Texte: Ein offenes Sprachmodell schreibt pro Geschäft kurze Zusammenfassungen aus den amtlichen Texten, belegt mit wörtlichen Zitaten und regelbasiert geprüft. Die Texte liegen als Dateien in `content/businesses/` und werden im Pull Request geprüft. Sie bestimmen keine Zahl. Methode: [texte.md](texte.md).
+Daneben gibt es eine eigene Schicht für Texte: Ein offenes Sprachmodell schreibt pro Geschäft kurze Zusammenfassungen aus den amtlichen Texten, belegt mit wörtlichen Zitaten und regelbasiert geprüft. Die Texte liegen als Dateien in `content/businesses/` und werden im Pull Request geprüft. Sie bestimmen keine Zahl. Methode: [texte.md](texte.md). Ebenso die Kurzbeschriebe pro Vorlage und Artikel in `content/vorlagen/` (seit `config/texts.yaml` 0.23.0), im Export als `businesses[<id>].vorlagen` der Sessionsberichte ([texte.md](texte.md), «Kurzbeschriebe zu Vorlagen»).
 
 Die Trennung zwischen Pipeline und Frontend über JSON-Dateien ist die wichtigste Skalierungsentscheidung. Ersetzen wir später die Dateien durch eine API, bleibt das Frontend gleich.
 

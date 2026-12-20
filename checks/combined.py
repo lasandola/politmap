@@ -25,7 +25,7 @@ from pathlib import Path
 
 from .config import council_slugs
 from .export_schema import json_type
-from .findings import Findings
+from .findings import Findings, TextTarget
 
 SESSION_BOTH = re.compile(r"^session-(?P<session>\d+)\.json$")
 LEGISLATURE_BOTH = re.compile(r"^legislature-(?P<leg>\d+)\.json$")
@@ -653,16 +653,19 @@ def diff(exp: object, act: object, path: str, out: list, councils: set[str]) -> 
 class _Out:
     """Befunde einer Datei, höchstens LIMIT, danach eine Zeile mit der Anzahl."""
 
-    def __init__(self, findings: Findings, label: str) -> None:
+    def __init__(self, findings: Findings, label: str, target: TextTarget | None = None) -> None:
         self.f = findings
         self.label = label
         self.count: dict[str, int] = {}
+        # Ziel jedes Befunds (Textbefund nach config/checks.yaml text_findings), sonst None
+        self.target = target
 
     def error(self, code: str, where: str, message: str, expected=None, actual=None) -> None:
         n = self.count[code] = self.count.get(code, 0) + 1
         if n <= LIMIT:
             loc = f"{self.label}: {where}" if where else self.label
-            self.f.error("P4", code, loc, message, expected=expected, actual=actual)
+            self.f.error("P4", code, loc, message, expected=expected, actual=actual,
+                         target=self.target)  # fmt: skip
 
     def diffs(self, code: str, items: list) -> None:
         for path, message, expected, actual in items:
@@ -678,6 +681,7 @@ class _Out:
                     f"{n - LIMIT} weitere Abweichungen",
                     expected=0,
                     actual=n,
+                    target=self.target,
                 )
 
 

@@ -16,9 +16,11 @@
     "Ausnahmen nur mit Pfad unter personKeys.allowed: Sie enthalten reine Anzahlen, keine Personen.",
     "updates.checks (config/schedule.yaml, Block checks): ganze Zahlen > 0 und «HH:MM» prüft checks/invariants.py (updates_checks).",
     "TextsWithheldByChecks (texts.yaml 0.20.0, docs/texte.md «Zurückgehalten von checks»): Form der Codes, Folge, Teaser und Bezug zu checks.withheld prüft checks/texts.py (text_withheld_by_checks).",
+    "BusinessVorlagen (texts.yaml 0.23.0, docs/texte.md «Kurzbeschriebe zu Vorlagen», Export): nur in Bilanzen der Sessionen und in businesses/<k>.json; Freigabe der Sätze gegen content/vorlagen/<id>.yaml prüft checks (eigener Auftrag).",
+    "vorlagenWithheldByChecks (Schema 1.15.0, docs/texte.md «Zurückgehalten von checks»): Codes, sortiert, ohne Doppel, nie zusammen mit vorlagen; Deckung durch die Liste prüft checks.",
     "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
   ],
-  "version": "1.13.0",
+  "version": "1.15.0",
   "files": {
     "session": "SessionReport",
     "legislature": "LegislatureReport",
@@ -407,7 +409,9 @@
         "officialSummaryHtml": "#LocalizedText",
         "texts": "#BusinessTexts",
         "textsWithheldByChecks": "#TextsWithheldByChecks",
-        "drafts": "[]#BusinessDraft"
+        "drafts": "[]#BusinessDraft",
+        "vorlagen": "#BusinessVorlagen",
+        "vorlagenWithheldByChecks": "[]string"
       }
     },
     "BusinessDraft": {
@@ -429,6 +433,46 @@
     "Author": {
       "required": {"kind": "string"},
       "optional": {"label": "#LocalizedText", "council": "string", "group": "string"}
+    },
+    "BusinessVorlagen": {
+      "required": {
+        "ai": "boolean",
+        "drafts": "[]#VorlageDraft",
+        "review": "#VorlagenReview",
+        "generated": "#VorlagenGenerated",
+        "source": "#VorlagenSource"
+      },
+      "optional": {"fileHash": "string"}
+    },
+    "VorlageDraft": {
+      "required": {"number": "number", "title": "#DraftText", "sentence": "#VorlageSentence|null", "articles": "[]#VorlageArticle"}
+    },
+    "VorlageArticle": {
+      "required": {"key": "string", "heading": "string|null", "votes": "[]#VorlageVoteRef", "bulletin": "[]string", "sentence": "#VorlageSentence"}
+    },
+    "VorlageVoteRef": {
+      "required": {"council": "string", "session": "number", "voteNumber": "number", "voteId": "string|null"}
+    },
+    "VorlageSentence": {
+      "required": {"de": "string", "fr": "string", "it": "string", "quotes": "[]#VorlageQuote", "status": "string"}
+    },
+    "VorlageQuote": {
+      "required": {"text": "string", "source": "string|null"}
+    },
+    "VorlagenReview": {
+      "required": {"status": "string", "date": "string|null", "languages": "[]string"}
+    },
+    "VorlagenGenerated": {
+      "required": {"date": "string|null", "model": "string|null", "label": "string|null", "family": "string|null", "checker": "string|null", "configVersion": "string|null", "promptVersion": "string|null"}
+    },
+    "VorlagenSource": {
+      "required": {"downloadedAt": "string|null", "business": "#VorlagenSourceItem", "bulletin": "[]#VorlagenSourceItem", "fedlex": "[]#VorlagenFedlex"}
+    },
+    "VorlagenSourceItem": {
+      "required": {"url": "string|null", "downloadedAt": "string|null"}
+    },
+    "VorlagenFedlex": {
+      "required": {"kind": "string", "draft": "number|null", "bbl": "string|null", "url": "string", "downloadedAt": "string|null"}
     },
     "BusinessTexts": {
       "required": {
@@ -787,7 +831,7 @@
     },
     "ShardBusinessEntry": {
       "required": {"id": "number", "number": "string|null", "title": "#LocalizedText", "type": "object|null", "topicFields": "[]string"},
-      "optional": {"officialTopics": "[]string", "urls": "#BusinessUrls", "authority": "#LocalizedText", "committees": "[]#LocalizedText", "author": "#Author", "status": "#LocalizedText", "officialSummaryHtml": "#LocalizedText", "texts": "#BusinessTexts", "textsWithheldByChecks": "#TextsWithheldByChecks", "drafts": "[]#BusinessDraft"}
+      "optional": {"officialTopics": "[]string", "urls": "#BusinessUrls", "authority": "#LocalizedText", "committees": "[]#LocalizedText", "author": "#Author", "status": "#LocalizedText", "officialSummaryHtml": "#LocalizedText", "texts": "#BusinessTexts", "textsWithheldByChecks": "#TextsWithheldByChecks", "drafts": "[]#BusinessDraft", "vorlagen": "#BusinessVorlagen", "vorlagenWithheldByChecks": "[]string"}
     },
     "ShardGroup": {
       "required": {"code": "string", "abbr": "#LocalizedText"}

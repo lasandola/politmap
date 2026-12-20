@@ -203,7 +203,16 @@
 #        KI-Prüfung sieht dieselbe Quelle wie der Schreiber, Regel stance_without_motion
 #        (Mehrheit/Minderheit ohne Antrag dieser Art). Prompts des Probelaufs 2. Ändert keinen
 #        Text, keine Prüfung der KI-Texte und keine Kennzahl.
-version: "0.22.1"
+# 0.23.0 Kurzbeschriebe zu Vorlagen als Inhalte (Auftrag der Redaktion vom 20.12.2026, Geschäft
+#        26.023 nach dem zweiten Probelauf vom 19.12.2026): Fedlex mit Wiederholung und eigenem
+#        Zeitlimit (vorlagen_probe.fedlex), ein Geschäft über alle Sessionen mit Abstimmungen
+#        (Artikel pro Vorlage über Räte und Sessionen zusammengeführt), Übersetzung nach fr und
+#        it und KI-Prüfung pro Sprache, Ablage content/vorlagen/<id>.yaml mit Freigabe nach
+#        vorlagen_probe.release (Regel-fail und KI-Befund de sperren den Satz, fr und it nur
+#        Hinweis), Export businesses[<id>].vorlagen, Deckel vorlagen_probe.content.max_chf.
+#        person_name im Probelauf Hinweis (wie seit 0.22.0), name_mask sperrt. Prompts des
+#        Probelaufs 3. Ändert keinen KI-Text zu Geschäften, keine Prüfung dort, keine Kennzahl.
+version: "0.23.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -1156,7 +1165,12 @@ vorlagen_probe:
   # 2: Antragswortlaut als erste Quelle, Haltung von Mehrheit/Minderheit nur mit Antrag dieser
   #    Art, sonst «ein Antrag» (artikel); Übersicht der Botschaft, Titel aller Vorlagen (vorlage);
   #    Prüfung gegen die ganze Quelle des Schreibers, nicht nur gegen die Zitate (check_vorlage).
-  prompt_version: "2"
+  # 3: ein klarer, kurzer Satz in einfacher Sprache, aktiv mit dem Akteur vorne, Zielwert
+  #    einhalten, kurze Zitate, Anträge aus beiden Räten (artikel, vorlage); allgemeinere
+  #    Bezeichnung (eine Minderheit, ein Antrag, Artikel statt Absatz) ist kein Widerspruch
+  #    (check_vorlage); neu check_vorlage_translation (KI-Prüfung fr und it gegen de).
+  #    Übersetzung mit config/prompts/translate.md (unverändert, Prompts der KI-Texte).
+  prompt_version: "3"
   writer: gemma-4-31b
   checker: kimi-k2.6       # Prüfung nur als Hinweis, andere Familie als der Schreiber
   # Kostendeckel für den ganzen Lauf in CHF (höchstens budget.max_chf_per_run). Vor jedem
@@ -1166,10 +1180,32 @@ vorlagen_probe:
   # kein weiterer Aufruf. Gilt für Schreiben und Prüfen.
   max_chf: 0.50
   min_reserve_share: 0.02
-  max_tokens: {write: 1000, check: 3000}
+  max_tokens: {write: 1000, check: 3000, translate: 4000}
   # Sätze pro Auftrag der KI-Prüfung. Seit 0.22.1 mit der ganzen Quelle jedes Satzes (gleiche
   # Quellen im selben Auftrag nur einmal), darum kleiner als bis 0.22.0 (15).
   check_batch: 5
+  # Inhalte (seit 0.23.0, --content, Workflow «Probelauf Vorlagen» mit mode inhalte): eine
+  # Datei pro Geschäft in folder, mit Übersetzung und eigenem Deckel (höchstens
+  # budget.max_chf_per_run). 26.023 über drei Sessionen: Schätzung rund 0.30 bis 0.60 CHF.
+  content:
+    folder: content/vorlagen
+    max_chf: 1.00
+  # Übersetzung der deutschen Sätze (nur mit --content): Auftrag config/prompts/translate.md
+  # wie bei den KI-Texten, mit amtlichen Angaben und Begriffsliste der Zielsprache, höchstens
+  # batch Sätze pro Auftrag. Nur Sätze ohne Befund fail in de.
+  translate:
+    languages: [fr, it]
+    batch: 15
+  # KI-Prüfung der Übersetzungen (check_vorlage_translation.md): Sätze pro Auftrag
+  check_translation_batch: 15
+  # Freigabe eines Satzes (docs/texte.md «Kurzbeschriebe zu Vorlagen», Freigabe): Ein Befund der
+  # KI-Prüfung sperrt nur mit einem Urteil aus blocking_kinds in einer Sprache aus
+  # blocking_languages, sonst ist er Hinweis (warn). Umschalten ohne Code: Export und Status
+  # rechnen die Stufe aus diesen Listen.
+  release:
+    blocking_kinds: [contradiction, new_fact]
+    blocking_languages: [de]
+    review_statuses: [unreviewed, reviewed]   # Datei erscheint nur mit diesem review.status
   bulletin:
     # OData-Webservice der Parlamentsdienste, ohne Schlüssel. __next funktioniert nicht:
     # explizit mit $skip und $top paginiert.
@@ -1182,6 +1218,7 @@ vorlagen_probe:
     speech_type: 1         # Votum
     vote_type: 2           # Abstimmung, VoteId = vote.number in ws.parl.ch (pro Rat)
     councils: {N: nr, S: sr}  # MeetingCouncilAbbreviation
+    council_names: {nr: Nationalrat, sr: Ständerat}  # Rat beim Antrag im Auftrag
     markup_pattern: "\\[[A-Z]{2,4}\\]"   # Steuerzeichen wie [NB], [GZ] im Text
     public_url: "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId={id}"
   # Antragswortlaut (Fahne) im Text des Bulletins (seit 0.22.1, docs/texte.md «Probelauf
@@ -1226,6 +1263,13 @@ vorlagen_probe:
       minority: "\\bMinderheit"
   fedlex:
     timeout_seconds: 120       # pdftotext pro PDF
+    # Abruf eines PDF (seit 0.23.0, Lauf 2 vom 19.12.2026: ConnectTimeout vom Runner): Zeitlimit
+    # pro Versuch, höchstens attempts Versuche, vor Versuch n+1 Pause backoff_seconds[n-1]
+    # (der letzte Wert gilt weiter). Wiederholt bei einem Netzfehler und bei retry_status.
+    download_timeout_seconds: 180
+    attempts: 4
+    backoff_seconds: [10, 30, 90]
+    retry_status: [408, 425, 429, 500, 502, 503, 504]
     reference_type: "1331001"  # business.drafts[].texts.references «Beratungsgegenstand / Entwurf»
     pdf_url: "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/{year}/{number}/de/pdf-a/fedlex-data-admin-ch-eli-fga-{year}-{number}-de-pdf-a.pdf"
   # Übersicht der Botschaft als Quelle des Satzes pro Vorlage (seit 0.22.1). Botschaft: erster
@@ -1251,6 +1295,9 @@ vorlagen_probe:
     # Nicht pro Artikel, sondern zur Vorlage (Beratung des Kurzbeschriebs der Vorlage)
     skip_subject: "Schlussabst|Gesamtabst|Eintreten|Rückweis|Ordnungsantrag"
     article_pattern: "Art\\.\\s*(?P<number>\\d+[a-z]*)"
+    # Erlass vor dem Artikel: ein Strich mit Leerraum davor (oder Halbgeviert- und Geviertstrich
+    # mit Leerraum danach) wird « - », sonst Leerraum einfach («WAK-N» bleibt)
+    law_dash_pattern: "\\s+[-\u2013\u2014]\\s*|\\s*[\u2013\u2014]\\s+"
   segment:
     max_speech_chars: 2500   # pro Votum
     max_segment_chars: 10000 # Anträge und Beratung pro Artikel zusammen (Voten zuerst gekürzt)
@@ -1277,20 +1324,26 @@ vorlagen_probe:
     quote_missing: fail
     quote_not_found: fail
     number_not_in_source: fail
-    person_name: fail
+    person_name: warn        # seit 0.23.0 Hinweis (Namen dürfen stehen, 0.22.0)
     result_statement: fail
-    name_mask: warn
+    name_mask: fail          # seit 0.23.0: kein «[Name]» in einem erscheinenden Satz
     banned_term: warn
     too_long: warn
     over_target: warn
     several_sentences: warn
     quote_length: warn
     stance_without_motion: warn
-    ai_contradiction: warn   # KI-Prüfung nur als Hinweis
-    ai_new_fact: warn
+    model_error: fail        # keine gültige Antwort des Schreibers
+    missing_ai_check: fail   # deutscher Satz ohne Urteil der KI-Prüfung (Fehler, Kostendeckel)
+    # Übersetzung (fr, it): fehlt, Marke, Zahlen anders als im deutschen Satz
+    missing_translation: fail
+    numbers_differ_between_languages: fail
+    # ai_contradiction und ai_new_fact: Stufe nach release (oben), nicht hier
   result_labels: {"+": "Ja", "-": "Nein", "0": "Enthaltung"}
   # Nur für die Schätzung ohne Modell (--dry-run, Zusammenfassung). Ausgabe der Prüfung nach
   # dem ersten Lauf vom 19.12.2026 (rund 110 Tokens pro Satz).
   estimate:
     chars_per_token: 3.5
-    output_tokens: {write: 150, check_per_sentence: 120}
+    output_tokens: {write: 150, check_per_sentence: 120, translate_per_sentence: 90,
+                    check_translation_per_sentence: 60}
+    translate_context_chars: 3000   # amtliche Angaben, Begriffsliste und Titel pro Auftrag

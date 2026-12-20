@@ -372,7 +372,8 @@ def main() -> None:
             type=Path,
             help=(
                 "JSON-Liste der Textbefunde von checks ({business, kind, lang, code}): diese "
-                "Textarten weglassen und vermerken (docs/texte.md, «Zurückgehalten von checks»)"
+                "Textarten (kind vorlagen: Kurzbeschriebe zu Vorlagen) weglassen und vermerken "
+                "(docs/texte.md, «Zurückgehalten von checks»)"
             ),
         )
     build.add_argument(

@@ -25,6 +25,9 @@ import { PatternGlyph } from '../viz/PatternGlyph'
 import { SHARED_TARGET } from '../lib/motion'
 import { VoteUsual } from '../viz/VoteUsual'
 import { KommissionFigure, MajorityFigure, Nugget } from '../viz/Nugget'
+import { vorlagenOf } from '../lib/compat'
+import { placeOfVote } from '../lib/vorlagen'
+import { VorlagePlace } from '../viz/Vorlagen'
 
 // Schwelle aus den mitgelieferten Regeln lesen, nie fest im Code
 function ruleNumber(rules: Record<string, unknown>, section: string, key: string): number | null {
@@ -171,6 +174,10 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
   const businessTitle = pick(vote.business.title, lang).trim()
   const topicChips = businessTopics(report, vote.businessId).map((id) => ({ id, label: topicLabel(report, id, lang) }))
   const sessionName = sessionTitle(report, lang, m)
+  // Kurzbeschriebe zu Vorlagen (businesses[<id>].vorlagen): Vorlage und Artikel dieser Abstimmung
+  const vorlagen = vorlagenOf(business?.vorlagen)
+  const hit = vorlagen ? placeOfVote(vorlagen, council, vote.id, vote.draft?.number) : null
+  const place = vorlagen && hit ? { vorlagen, ...hit } : null
 
   return (
     <main className="page rd-page vote-page" id="main">
@@ -212,6 +219,15 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
           {vote.result.qualifiedMajority && vote.result.required != null && <p className="rd-lead-sub">{m.detail.qualified(vote.result.required)}</p>}
         </div>
       </PageHero>
+
+      {place && vote.businessId != null && (
+        // Einordnung in Vorlage und Artikel mit dem KI-Kurzbeschrieb (Tafel DSVorlagenAbstimmung, 20.12.2026)
+        <section className="rd-sec vl-place-sec" aria-label={m.vorlagen.placeLabel}>
+          <div className="wrap rd-sec-in">
+            <VorlagePlace vorlagen={place.vorlagen} draft={place.draft} article={place.article} businessId={vote.businessId} />
+          </div>
+        </section>
+      )}
 
       {/* Wer mit wem: Begründung der Einordnung, Vergleich mit den Mustern, Häppchen «Mehrheit» */}
       <PageSection id="wer-mit-wem" title={m.detail.usualSection} sub={m.rd.vote.usualSub}>
