@@ -9,6 +9,7 @@ import { StandCapsule } from '../layout/StandCapsule'
 import { majoritySideOf } from '../lib/compat'
 import { type DecidedItem, finalsDecided, sessionDecided } from '../lib/decided'
 import { abbrs, displayOrderOf, orderedGroups } from '../lib/groups'
+import { majorityName } from '../lib/majorityName'
 import { heroItems, heroScope } from '../lib/heroScope'
 import { legPatternCount, sameSides, sideBar, sideGroups } from '../lib/hub'
 import { type IntroCouncil, introData, introHall, introPatterns } from '../lib/intro'
@@ -260,7 +261,7 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
                             {typeof it.share === 'number' ? pct(it.share, m) : m.bilanz.of(it.count, hero.counted)}
                           </Link>{' '}
                           <span className="home-slide-text">
-                            <b>{listJoin(abbrs(orderedGroups(hero.head), it.majority, lang), m)}</b>{' '}
+                            <b>{majorityName(orderedGroups(hero.head), it.majority, lang, m)}</b>{' '}
                             <span>{m.homeRd.together}</span>
                           </span>
                         </p>

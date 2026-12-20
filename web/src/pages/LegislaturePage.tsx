@@ -8,7 +8,7 @@ import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { NumLink } from '../layout/NumLink'
-import { ScopePills } from '../layout/ScopePills'
+import { PeriodPicker } from '../layout/PeriodPicker'
 import { withStand } from '../lib/dataStatus'
 import { deckLead } from '../lib/deckText'
 import { useSwitchAnnounce } from '../lib/glide'
@@ -24,7 +24,7 @@ import { CouncilPatternCard } from '../viz/CouncilPatternCard'
 import { CrossTrend } from '../viz/CrossTrend'
 import { LegislaturNugget } from '../viz/NuggetPlaces'
 import { SessionDeck } from '../viz/SessionDeck'
-import type { IndexedSession } from '../viz/Timeline'
+import type { IndexedSession } from '../lib/sessions'
 import { TopicCounts } from '../viz/TopicCounts'
 import { UnityBars } from '../viz/UnityBars'
 
@@ -93,7 +93,7 @@ export function LegislaturePage({ report, council, scope, sessions, title }: Pro
         tags={<StandCapsule heads={standHeads} />}
         title={m.bilanz.kicker(council_, legLabel)}
         titleAside={<CouncilSwitch council={council} scope={scope} />}
-        lead={<ScopePills sessions={sessions} scope={scope} legislature={legNumber} council={council} />}
+        lead={<PeriodPicker kind="report" sessions={sessions} scope={scope} council={council} />}
         aside={
           counted > 0 ? (
             <SessionDeck
@@ -153,6 +153,8 @@ export function LegislaturePage({ report, council, scope, sessions, title }: Pro
                 return reportPath(lang, x.council, x.scope)
               }}
               minVotes={report.minVotes}
+              shares={report.majorityShare}
+              below={report.belowMinimum}
               countHref={(majority) => `${sectionPath(lang, 'votes', council, scope)}${filterSearch({ majority })}`}
               sessionCountHref={(id, majority) => {
                 const x = splitSessionId(id)

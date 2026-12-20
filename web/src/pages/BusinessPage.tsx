@@ -11,7 +11,7 @@ import { Arrow, RdAccordion, TopicChips } from '../layout/RdParts'
 import { aiTeaserText } from '../lib/aiTexts'
 import { journeyOf } from '../lib/businessView'
 import { COUNCILS } from '../lib/combined'
-import { abbrOf, abbrs } from '../lib/groups'
+import { abbrOf } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
 import { patternsOf } from '../lib/patterns'
 import { type DecisionClass, decisionClasses, reiseOf } from '../lib/reise'
@@ -72,8 +72,7 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
   const classes = useMemo(() => rules.map((r) => decisionClasses(r)).find((c) => c) ?? null, [rules[0], rules[1]]) // eslint-disable-line react-hooks/exhaustive-deps
   const patterns = heads.flatMap(({ council, head }) => {
     const items = patternsOf(head)?.items ?? []
-    const groups = item.groups[council] ?? []
-    return items.length ? [{ council, names: items.map((p) => listJoin(abbrs(groups, p.majority, lang), m)), majority: items.map((p) => p.majority) }] : []
+    return items.length ? [{ council, majority: items.map((p) => p.majority) }] : []
   })
   // Kurzbeschriebe zu Vorlagen (businesses[<id>].vorlagen), geprüft in lib/compat.ts
   const vorlagen = useMemo(() => vorlagenOf(b.vorlagen), [b.vorlagen])
@@ -256,7 +255,7 @@ function StationList({ item, patterns }: { item: BusinessAcross; patterns: Reise
           >
             <ul className="rd-rows">
               {s.votes.map((v) => (
-                <StationRow key={v.id} v={v} lane={s.lane} scope={String(st.sessionId)} groups={groups} names={patterns.find((p) => p.council === s.lane)?.names ?? []} />
+                <StationRow key={v.id} v={v} lane={s.lane} scope={String(st.sessionId)} groups={groups} majorities={patterns.find((p) => p.council === s.lane)?.majority ?? []} />
               ))}
             </ul>
           </RdAccordion>

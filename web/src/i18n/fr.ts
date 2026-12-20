@@ -7,6 +7,22 @@ import type { Messages } from './de'
 const homeTexts = localize(home, 'fr', 'home')
 const nuggetTexts = localize(nuggets, 'fr', 'nuggets')
 
+// Artikel vor dem Kürzel in «Tous sauf l’UDC». Unbekanntes Kürzel (ältere Exporte): die ganze Liste ohne
+// Artikel, damit nie beide Formen gemischt stehen.
+const FR_ARTICLE: Record<string, string> = {
+  UDC: 'l’UDC',
+  PS: 'le PS',
+  Verts: 'les Verts',
+  PLR: 'le PLR',
+  PVL: 'le PVL',
+  'Centre-PEV': 'le Centre-PEV',
+  Centre: 'le Centre',
+  PDC: 'le PDC',
+  PBD: 'le PBD',
+}
+const frWithArticles = (names: string[], join: (xs: string[]) => string) =>
+  join(names.every((n) => Object.hasOwn(FR_ARTICLE, n)) ? names.map((n) => FR_ARTICLE[n]) : names)
+
 const fr: Messages = {
   locale: 'fr-CH',
   langName: 'Français',
@@ -16,6 +32,18 @@ const fr: Messages = {
   languages: 'Langue',
   theme: { toDark: 'Passer au mode sombre', toLight: 'Passer au mode clair' },
   punct: { colon: '\u202f: ', semicolon: '\u202f; ', percent: '\u202f%' },
+  // Mit Artikel, wenn jedes Kürzel einen bekannten hat, sonst ohne (lib/majorityName.ts)
+  majorityName: {
+    except: (names, join) => `Tous sauf ${frWithArticles(names, join)}`,
+    exceptInline: (names, join) => `tous sauf ${frWithArticles(names, join)}`,
+  },
+  majorityShare: {
+    title: 'Combien de fois chaque groupe était-il dans la majorité\u202f?',
+    listTitle: 'Les majorités les plus fréquentes',
+    lead: (names, n, of, share) => `Le plus souvent dans la majorité\u202f: ${names}, lors de ${n} votes sur ${of}${share ? ` (${share})` : ''}.`,
+    of: (n, of) => `${n} sur ${of}`,
+    item: (name, n, of, spoken) => `${name}\u202f: dans la majorité lors de ${n} votes sur ${of}${spoken != null ? `, ${spoken} pour cent` : ''}`,
+  },
   nav: {
     label: 'Navigation principale',
     report: 'Bilan',
@@ -50,34 +78,40 @@ const fr: Messages = {
     autumn: (y) => `Session d’automne ${y}`,
   },
   scope: {
+    // Sélecteur de période et filtres (layout/PeriodPicker.tsx, layout/Pop.tsx, Entwurf ZeitraumWahl, 20.12.2026)
+    choose: 'Choisir la période',
+    prevSession: (s) => `Session précédente\u202f: ${s ?? 'aucune pour l’instant'}`,
+    nextSession: (s) => `Session suivante\u202f: ${s ?? 'aucune pour l’instant'}`,
+    prevLeg: (s) => `Législature précédente\u202f: ${s ?? 'aucune pour l’instant'}`,
+    nextLeg: (s) => `Législature suivante\u202f: ${s ?? 'aucune pour l’instant'}`,
+    seasons: { spring: 'Printemps', summer: 'Été', autumn: 'Automne', winter: 'Hiver' },
+    // Mois d’une case de la grille (abrégé)
+    seasonMonth: { spring: 'mars', summer: 'juin', autumn: 'sept.', winter: 'déc.' },
+    range: (from, to) => `de ${from} à ${to}`,
+    wholeLeg: 'Toute la législature',
+    follows: 'à venir',
+    newest: 'dernière',
+    running: 'en cours',
+    selectable: 'sélectionnable',
+    special: 'Sessions spéciales',
+    gridLabel: (leg) => `Sessions de la ${leg}`,
+    topicAll: 'Tous',
+    majorityAll: 'Toutes',
+    clearMajority: 'Retirer la majorité',
+    majorityHint: 'Signe\u202f: groupes dans la majorité en haut, les autres en bas, comme dans la liste.',
+    topicCountHint: 'Nombre\u202f: objets avec vote dans ce thème. Un objet peut figurer dans plusieurs thèmes.',
     clearTopic: 'Retirer le thème',
-    label: 'Sélection\u202f: période et thème',
-    labelWithCouncil: 'Sélection\u202f: conseil, période et thème',
-    labelPeriod: 'Sélection\u202f: période',
     council: 'Conseil',
-    councilHint: 'Les deux conseils ne sont jamais additionnés.',
     period: 'Période',
     session: 'Session',
     legislature: 'Législature',
-    all: 'Tout',
     laterHint: 'Disponible dès que plusieurs sessions sont analysées.',
     chosen: 'sélectionnée',
     timeline: 'Frise\u202f: législatures et sessions',
-    timelineHint: 'Une case choisit une session. En pointillé\u202f: pas encore analysée.',
     legislatureLabel: (n, years) => `${n}e législature · ${years}`,
     notEvaluated: 'pas encore analysée',
-    allTopics: 'tous les thèmes',
-    allTopicsPill: 'Tous les thèmes',
     legislatureN: (n) => `${n}e législature`,
-    filtersPill: 'Filtres',
-    filtersActive: (n) => `Filtres · ${n}`,
-    topicHighlighted: (label) => `mis en évidence\u202f: ${label}`,
     topic: 'Thème',
-    topicsLater: 'Les thèmes suivront dès que les objets seront classés.',
-    collapse: 'Replier la sélection',
-    change: 'Modifier',
-    copyLink: 'Copier le lien',
-    linkCopied: 'Lien copié',
   },
   status: {
     provisional: 'Provisoire',
@@ -707,6 +741,7 @@ const fr: Messages = {
     colShareOnly: 'Part',
     others: (groups) => `pas dans la majorité : ${groups}`,
     othersNone: 'tous les groupes dans la majorité',
+    members: (groups) => `dans la majorité\u202f: ${groups}`,
     of: (counted) => `sur ${counted}`,
     rowAria: (groups, n, counted, kind) => `${groups} ont formé la majorité : ${n} fois sur ${counted}${kind ? `, ${kind}` : ''}.`,
     other: (n, k) => `Autres : ${n === 1 ? '1 vote' : `${n} votes`} dans ${k === 1 ? '1 autre composition' : `${k} autres compositions`}.`,
@@ -1358,10 +1393,8 @@ const fr: Messages = {
       title: (council) => `Votes · ${council}`,
       lead: (n, days, done, newest) =>
         `${done ? 'Durant cette session' : 'Jusqu’ici'}, ${n === 1 ? '1 vote' : `${n} votes`} en ${days === 1 ? 'un jour de séance' : `${days} jours de séance`}, ${newest ? 'les plus récents' : 'les plus anciens'} d’abord.`,
-      session: 'Session',
     anyPattern: (k) => (k === 1 ? 'Le schéma' : `L’un des ${k} schémas`),
     allPatterns: 'Toutes les majorités',
-      patternOption: (i, names) => `Modèle ${i}\u202f: ${names}`,
       rest: 'autres',
       byDay: 'Par jour de séance',
       dayMeta: (n, count, quiet) =>
@@ -1410,6 +1443,7 @@ const fr: Messages = {
     },
     filter: {
       majority: (names) => `uniquement les votes où exactement ${names} étaient dans la majorité`,
+      majorityExcept: (names) => `uniquement les votes où ${names} étaient dans la majorité`,
       counted: 'uniquement les votes comptés',
       business: (number) => `uniquement les votes sur ${number}`,
       businessAny: 'uniquement les votes sur cet objet',

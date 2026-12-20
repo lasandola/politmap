@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { loadSession } from '../../data/load'
 import type { SessionReport } from '../../data/types'
-import type { IndexedSession } from '../../viz/Timeline'
+import type { IndexedSession } from '../../lib/sessions'
 
 export type CouncilKey = 'NR' | 'SR'
 

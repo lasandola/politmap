@@ -8,7 +8,7 @@ import { isBusinessKey } from '../lib/keyVote'
 import { patternOfVoteIndex } from '../lib/patterns'
 import { votePath } from '../lib/route'
 import { finalSide } from '../lib/sessionView'
-import { stationVoteText } from '../lib/stationVote'
+import { stationMajorityName, stationVoteText } from '../lib/stationVote'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 const formatDateNumeric = (iso: string, m: { locale: string }) =>
@@ -21,7 +21,7 @@ export function StationRow({
   lane,
   scope,
   groups,
-  names,
+  majorities,
   withCouncil = false,
   withDraft = true,
 }: {
@@ -29,7 +29,7 @@ export function StationRow({
   lane: CouncilKey
   scope: string
   groups: { code: GroupCode; abbr: LocalizedText }[]
-  names: string[]
+  majorities: GroupCode[][]
   withCouncil?: boolean
   withDraft?: boolean // ohne «Vorlage n», wo die Zeile schon unter ihrer Vorlage steht
 }) {
@@ -58,7 +58,7 @@ export function StationRow({
         </span>
         {/* Mehrheit nach Namen statt «Muster 1» (Sar, 19.12.2026): die Reise zeigt keine Musterfarben mehr */}
         <span className="rd-row-pat">
-          <span className="rd-row-pat-t">{v.filtered ? m.votes.notCounted : pi != null && names[pi] ? m.rd.biz.rowMajority(names[pi]) : m.rd.biz.rowRest}</span>
+          <span className="rd-row-pat-t">{v.filtered ? m.votes.notCounted : pi != null && majorities[pi] ? m.rd.biz.rowMajority(stationMajorityName(v, groups, majorities[pi], lang, m)) : m.rd.biz.rowRest}</span>
         </span>
         <Chevron />
       </Link>

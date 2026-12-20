@@ -12,7 +12,8 @@ export interface ColumnSession {
 }
 
 interface Props {
-  names: string[] // Fraktionen der Muster, in der Folge der Muster (Stufe 1 bis 4)
+  names: string[] // Namen der Muster (lib/majorityName.ts), in der Folge der Muster (Stufe 1 bis 4)
+  spoken?: string[] // ganze Zusammensetzung für Leseprogramme; ohne Angabe names
   points: PatternSessionPoint[] // perSession des Exports, älteste zuerst
   sessionOf: (id: string) => ColumnSession
   label: string // Name der Grafik
@@ -34,7 +35,7 @@ const STACK_GAP = 1 // Lücke zwischen den Teilen einer Säule (styles.css, .pco
 // Jede Säule ist mindestens 20 px breit, ihre Trefferfläche reicht über die halbe Lücke (24 px, WCAG
 // 2.5.8); passen nicht alle, rollt die Grafik waagrecht, zu Beginn bei der neusten Session.
 // D3 nur für die Skala; alle Werte aus dem Export, die Seite rechnet keine Anteile nach.
-export function PatternColumns({ names, points, sessionOf, label, countHref, pick = null }: Props) {
+export function PatternColumns({ names, spoken = names, points, sessionOf, label, countHref, pick = null }: Props) {
   const { m } = useI18n()
   const [active, setActive] = useState<number | null>(null)
   const [pinned, setPinned] = useState(false)
@@ -119,7 +120,7 @@ export function PatternColumns({ names, points, sessionOf, label, countHref, pic
   const rowsOf = (p: PatternSessionPoint) => p.patterns.slice(0, names.length).map((x, j) => ({ j, count: x.count, share: p.belowMinimum ? null : x.share }))
   const aria = (p: PatternSessionPoint) => {
     const s = sessionOf(p.sessionId)
-    const parts = rowsOf(p).map((r) => `${names[r.j]}${m.punct.colon}${r.count}${r.share != null ? ` (${pct(r.share, m)})` : ''}`)
+    const parts = rowsOf(p).map((r) => `${spoken[r.j]}${m.punct.colon}${r.count}${r.share != null ? ` (${pct(r.share, m)})` : ''}`)
     return `${s.title}${m.punct.colon}${m.legBoth.tipCounted(p.counted, p.status === 'provisional')}. ${parts.join('; ')}`
   }
 

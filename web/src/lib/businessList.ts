@@ -67,7 +67,7 @@ export function businessList(reports: readonly Input[]): ListItem[] {
   return [...map.values()]
 }
 
-// «Meiste Abstimmungen» (beide Räte zusammen) oder «Neueste zuerst»; bei Gleichstand die jüngere
+// «Meiste Abstimmungen» (beide Räte zusammen) oder «Neuste zuerst»; bei Gleichstand die jüngere
 // letzte Abstimmung, dann die Nummer
 export function sortList(items: readonly ListItem[], order: ListOrder): ListItem[] {
   const byNumber = (a: ListItem, b: ListItem) => (a.number ?? '').localeCompare(b.number ?? '') || a.businessId - b.businessId

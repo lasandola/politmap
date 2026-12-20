@@ -1,5 +1,5 @@
 import { useId, useMemo } from 'react'
-import type { BusinessAcross, BusinessVorlagen, CouncilKey, Lang, VorlageSentence } from '../data/types'
+import type { BusinessAcross, BusinessVorlagen, CouncilKey, GroupCode, Lang, VorlageSentence } from '../data/types'
 import { formatDay, useI18n } from '../i18n'
 import { AiIcon } from '../icons/ui'
 import { Link } from '../layout/Link'
@@ -159,7 +159,7 @@ function VlSources({ v }: { v: BusinessVorlagen }) {
 
 interface Patterns {
   council: CouncilKey
-  names: string[]
+  majority: GroupCode[][]
 }
 
 // Abschnitt der Geschäftsseite. differences: Nummern der Vorlagen, die gerade Differenzen haben (Reise)
@@ -335,7 +335,7 @@ function VlGroupRow({
                 lane={p.council}
                 scope={String(p.sessionId)}
                 groups={item.groups[p.council] ?? []}
-                names={patterns.find((x) => x.council === p.council)?.names ?? []}
+                majorities={patterns.find((x) => x.council === p.council)?.majority ?? []}
                 withCouncil
                 withDraft={false}
               />

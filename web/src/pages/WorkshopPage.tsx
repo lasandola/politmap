@@ -7,6 +7,7 @@ import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { NewHere } from '../layout/NewHere'
 import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { Link } from '../layout/Link'
+import { PeriodPicker } from '../layout/PeriodPicker'
 import { available } from '../lib/compat'
 import { councilCrumbs } from '../lib/crumbs'
 import { withStand } from '../lib/dataStatus'
@@ -14,6 +15,7 @@ import { abbrOf, abbrs } from '../lib/groups'
 import { keptScroll } from '../lib/keep'
 import { usePageHead } from '../lib/pageHead'
 import { sectionPath, splitSessionId } from '../lib/route'
+import { type IndexedSession, sessionTitle } from '../lib/sessions'
 import { ruleValues, shareKey } from '../lib/rulesView'
 import { AgreementLadder } from '../viz/AgreementLadder'
 import { AgreementMatrix, AgreementScale, AxisChart } from '../viz/AxisChart'
@@ -65,7 +67,7 @@ function Question({ id, n, title, intro, children, wide = false }: { id: string;
 // Auch für eine Legislatur (Teaser der Legislaturseite): gleiche Fragen aus dem Legislaturexport,
 // ohne Mehrheitsrechner (er braucht die Sitze und Abstimmungen einer Session).
 // title: Titel der Seite aus App.tsx (wie document.title)
-export function WorkshopPage({ report, title }: { report: SessionReport | AggregateHead; title: string }) {
+export function WorkshopPage({ report, title, sessions }: { report: SessionReport | AggregateHead; title: string; sessions: IndexedSession[] }) {
   const { lang, m } = useI18n()
   const t = usePages().method
   const rules = ruleValues(report.source)
@@ -217,6 +219,8 @@ export function WorkshopPage({ report, title }: { report: SessionReport | Aggreg
           <h1>{m.workshop.title}</h1>
           <CouncilSwitch council={councilSlug} scope={scope} page="workshop" />
         </div>
+        {/* Zeitraum wie auf den übrigen Seiten (Entwurf ZeitraumWahl, 20.12.2026) */}
+        <PeriodPicker kind="workshop" sessions={sessions} scope={scope} council={councilSlug} name={session ? sessionTitle(session, lang, m) : undefined} />
         <p className="ws-lead">{intro}</p>
       </header>
       <NewHere inline />

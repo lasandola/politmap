@@ -18,6 +18,23 @@ const de = {
   theme: { toDark: 'Zu dunkler Darstellung wechseln', toLight: 'Zu heller Darstellung wechseln' },
   // Satzzeichen, die der Code zwischen Teile setzt (fr: schmales geschütztes Leerzeichen davor)
   punct: { colon: ': ', semicolon: '; ', percent: '\u00a0%' },
+  // Name einer Mehrheit, der mit dem Unterschied beginnt (lib/majorityName.ts): names sind die fehlenden
+  // Fraktionen in der Darstellungsfolge, join die Aufzählung der Sprache
+  majorityName: {
+    except: (names: string[], join: (xs: string[]) => string) => `Alle ausser ${join(names)}`,
+    exceptInline: (names: string[], join: (xs: string[]) => string) => `alle ausser ${join(names)}`,
+  },
+  // Wer war wie oft in der Mehrheit? (viz/MajorityShare.tsx, majorityShare des Berichts). share: Prozent als
+  // Text oder null unter der Mindestzahl; spoken: ganze Prozent für Leseprogramme
+  majorityShare: {
+    title: 'Wer war wie oft in der Mehrheit?',
+    // Zwischentitel über der Musterliste, wenn die Säulen darüber stehen
+    listTitle: 'Die häufigsten Mehrheiten',
+    lead: (names: string, n: number, of: number, share: string | null) => `Am häufigsten in der Mehrheit: ${names}, in ${n} von ${of} Abstimmungen${share ? ` (${share})` : ''}.`,
+    of: (n: number, of: number) => `${n} von ${of}`,
+    item: (name: string, n: number, of: number, spoken: number | null) =>
+      `${name}: in ${n} von ${of} Abstimmungen in der Mehrheit${spoken != null ? `, ${spoken} Prozent` : ''}`,
+  },
   nav: {
     label: 'Hauptnavigation',
     report: 'Bilanz',
@@ -53,37 +70,40 @@ const de = {
     autumn: (y: number) => `Herbstsession ${y}`,
   },
   scope: {
+    // Wähler des Zeitraums und Filterpillen (layout/PeriodPicker.tsx, layout/Pop.tsx, Entwurf ZeitraumWahl, 20.12.2026)
+    choose: 'Zeitraum wählen',
+    prevSession: (s: string | null) => `Vorherige Session: ${s ?? 'noch keine'}`,
+    nextSession: (s: string | null) => `Nächste Session: ${s ?? 'noch keine'}`,
+    prevLeg: (s: string | null) => `Vorherige Legislatur: ${s ?? 'noch keine'}`,
+    nextLeg: (s: string | null) => `Nächste Legislatur: ${s ?? 'noch keine'}`,
+    seasons: { spring: 'Frühling', summer: 'Sommer', autumn: 'Herbst', winter: 'Winter' },
+    seasonMonth: { spring: 'März', summer: 'Juni', autumn: 'Sept.', winter: 'Dez.' },
+    range: (from: string, to: string) => `${from} bis ${to}`,
+    wholeLeg: 'Ganze Legislatur',
+    follows: 'folgt',
+    newest: 'neuste',
+    running: 'läuft',
+    selectable: 'auswählbar',
+    special: 'Sondersessionen',
+    gridLabel: (leg: string) => `Sessionen der ${leg}`,
+    topicAll: 'Alle',
+    majorityAll: 'Alle',
+    clearMajority: 'Mehrheit aufheben',
+    majorityHint: 'Zeichen: Fraktionen bei der Mehrheit oben, übrige unten, wie in der Liste.',
+    topicCountHint: 'Zahl: Geschäfte mit Abstimmung in diesem Thema. Ein Geschäft kann in mehreren Themen stehen.',
     clearTopic: 'Thema aufheben',
-    label: 'Auswahl: Zeitraum und Thema',
-    labelWithCouncil: 'Auswahl: Rat, Zeitraum und Thema',
-    // Session-Seite beider Räte: nur der Zeitraum, ohne Thema (12.12.2026)
-    labelPeriod: 'Auswahl: Zeitraum',
     council: 'Rat',
-    councilHint: 'Die Räte werden nie zusammengezählt.',
     period: 'Zeitraum',
     session: 'Session',
     legislature: 'Legislatur',
-    all: 'Komplett',
     laterHint: 'Folgt, sobald mehrere Sessionen ausgewertet sind.',
-    // Versteckt hinter der gewählten Pille «Session» für Screenreader
+    // Gewähltes Feld im Raster des Zeitraums und Legende
     chosen: 'gewählt',
     timeline: 'Zeitleiste: Legislaturen und Sessionen',
-    timelineHint: 'Ein Feld wählt eine Session. Gestrichelt: noch nicht ausgewertet.',
     legislatureLabel: (n: number, years: string) => `${n}. Legislatur · ${years}`,
     notEvaluated: 'noch nicht ausgewertet',
-    allTopics: 'alle Themen',
-    allTopicsPill: 'Alle Themen',
     legislatureN: (n: number) => `${n}. Legislatur`,
-    filtersPill: 'Filter',
-    filtersActive: (n: number) => `Filter · ${n}`,
-    // Das Thema hebt nur hervor, die Kennzahlen gelten für alle Themen (Konzeptprüfung PR 79, F1).
-    topicHighlighted: (label: string) => `hervorgehoben: ${label}`,
     topic: 'Thema',
-    topicsLater: 'Themen folgen, sobald die Geschäfte eingeordnet sind.',
-    collapse: 'Auswahl einklappen',
-    change: 'Ändern',
-    copyLink: 'Link kopieren',
-    linkCopied: 'Link kopiert',
   },
   status: {
     provisional: 'Vorläufig',
@@ -764,6 +784,8 @@ const de = {
     colShareOnly: 'Anteil',
     others: (groups: string) => `nicht in der Mehrheit: ${groups}`,
     othersNone: 'alle Fraktionen in der Mehrheit',
+    // Unterzeile, wenn der Name die fehlenden Fraktionen nennt («Alle ausser SVP»)
+    members: (groups: string) => `in der Mehrheit: ${groups}`,
     of: (counted: number) => `von ${counted}`,
     rowAria: (groups: string, n: number, counted: number, kind: string) => `${groups} bildeten die Mehrheit: ${n} von ${counted} Mal${kind ? `, ${kind}` : ''}.`,
     other: (n: number, k: number) =>
@@ -1437,7 +1459,7 @@ const de = {
       topic: 'Thema',
       order: 'Reihenfolge',
       orderMost: 'Meiste Abstimmungen',
-      orderNew: 'Neueste zuerst',
+      orderNew: 'Neuste',
       doneTitle: 'In dieser Session abgeschlossen',
       doneSub: 'Geschäfte mit Schlussabstimmung in beiden Räten.',
       doneNone: 'Noch keine Schlussabstimmung in beiden Räten.',
@@ -1445,7 +1467,7 @@ const de = {
       openTitle: 'Weiter in Beratung',
       openSub: (most: boolean): string =>
         most
-          ? 'Geschäfte mit den meisten Abstimmungen zuerst, beide Räte zusammen; umstellbar auf «Neueste zuerst». Jede Karte führt zum Geschäft.'
+          ? 'Geschäfte mit den meisten Abstimmungen zuerst, beide Räte zusammen; umstellbar auf «Neuste». Jede Karte führt zum Geschäft.'
           : 'Geschäfte mit der jüngsten Abstimmung zuerst; umstellbar auf «Meiste Abstimmungen». Jede Karte führt zum Geschäft.',
       lastVoted: (day: string, time: string) => `zuletzt abgestimmt ${day}, ${time} Uhr`,
       noKey: 'noch keine Gesamtabstimmung',
@@ -1460,10 +1482,8 @@ const de = {
       title: (council: string) => `Abstimmungen · ${council}`,
       lead: (n: number, days: number, done: boolean, newest: boolean) =>
         `${done ? 'In dieser Session' : 'Bisher'} ${n === 1 ? '1 Abstimmung' : `${n} Abstimmungen`} an ${days === 1 ? 'einem Sitzungstag' : `${days} Sitzungstagen`}, ${newest ? 'die neusten' : 'die ältesten'} zuerst.`,
-      session: 'Session',
     anyPattern: (k: number) => (k === 1 ? 'Das Muster' : `Eines der ${k} Muster`),
     allPatterns: 'Alle Mehrheiten',
-      patternOption: (i: number, names: string) => `Muster ${i}: ${names}`,
       rest: 'übrige',
       byDay: 'Nach Sitzungstag',
       // Liste nach Sitzungstag (Tafel AbstimmungslisteNeu, 20.12.2026)
@@ -1513,6 +1533,8 @@ const de = {
     },
     filter: {
       majority: (names: string) => `nur Abstimmungen, in denen genau ${names} bei der Mehrheit waren`,
+      // names: «alle ausser SVP» (lib/majorityName.ts), schon genau
+      majorityExcept: (names: string) => `nur Abstimmungen, in denen ${names} bei der Mehrheit waren`,
       counted: 'nur gezählte Abstimmungen',
       business: (number: string) => `nur Abstimmungen zu ${number}`,
       businessAny: 'nur Abstimmungen zu diesem Geschäft',

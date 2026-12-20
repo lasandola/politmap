@@ -1,15 +1,16 @@
 import { useMemo } from 'react'
 import type { CouncilKey, LegislatureBoth, ScopeIndex, SessionHead } from '../data/types'
-import { formatMonthYear, listJoin, pct, pick, useI18n } from '../i18n'
+import { formatMonthYear, pct, pick, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
-import { ScopePills } from '../layout/ScopePills'
+import { PeriodPicker } from '../layout/PeriodPicker'
 import { NumLink } from '../layout/NumLink'
 import { councilsOf } from '../lib/combined'
-import { abbrs, orderedGroups } from '../lib/groups'
+import { orderedGroups } from '../lib/groups'
+import { majorityName } from '../lib/majorityName'
 import { withStand } from '../lib/dataStatus'
 import { usePageHead } from '../lib/pageHead'
 import { useStandHeads } from '../lib/standHeads'
@@ -21,7 +22,7 @@ import { useReportHead } from '../lib/useReport'
 import { CouncilPatternCard } from '../viz/CouncilPatternCard'
 import { LegislaturNugget } from '../viz/NuggetPlaces'
 import { PatternGlyph } from '../viz/PatternGlyph'
-import type { IndexedSession } from '../viz/Timeline'
+import type { IndexedSession } from '../lib/sessions'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 
@@ -93,7 +94,7 @@ export function LegislatureBothPage({ data, sessions }: { data: LegislatureBoth;
         }
         aside={hubs.length > 0 ? <HeroCards hubs={hubs} /> : undefined}
       >
-        <ScopePills sessions={sessions} scope={`leg${data.legislature}`} legislature={data.legislature} />
+        <PeriodPicker kind="session" sessions={sessions} scope={`leg${data.legislature}`} />
       </PageHero>
 
       {hubs.length > 0 && (
@@ -114,6 +115,8 @@ export function LegislatureBothPage({ data, sessions }: { data: LegislatureBoth;
                   return reportPath(lang, council, scope)
                 }}
                 minVotes={h.minVotes}
+                shares={h.report.majorityShare}
+                below={h.report.belowMinimum}
                 countHref={(majority) => `${sectionPath(lang, 'votes', h.council === 'NR' ? 'nr' : 'sr', `leg${data.legislature}`)}${filterSearch({ majority })}`}
                 sessionCountHref={(id, majority) => {
                   const { council, scope } = splitSessionId(id)
@@ -193,7 +196,7 @@ function HeroCards({ hubs }: { hubs: Hub[] }) {
             <span className="tag tag-outline">{m.council[h.council]}</span>
             <PatternGlyph groups={groups} majority={it.majority} />
             {it.share != null && <p className="rd-hero-pct num">{pct(it.share, m)}</p>}
-            <p className="rd-hero-names">{listJoin(abbrs(groups, it.majority, lang), m)}</p>
+            <p className="rd-hero-names">{majorityName(groups, it.majority, lang, m)}</p>
             <p className="rd-small">
               <NumLink text={m.legBoth.heroOf(it.count, h.counted)} n={it.count} href={`${sectionPath(lang, 'votes', h.council === 'NR' ? 'nr' : 'sr', `leg${h.leg.number}`)}${filterSearch({ majority: it.majority })}`} />
             </p>

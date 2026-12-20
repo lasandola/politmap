@@ -1,34 +1,41 @@
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { useMemo } from 'react'
-import type { GroupCode, SessionReport } from '../data/types'
-import { listJoin, pick, useI18n } from '../i18n'
+import type { SessionReport } from '../data/types'
+import { pick, useI18n } from '../i18n'
 import { StandCapsule } from '../layout/StandCapsule'
 import { BoldCount } from '../layout/RdParts'
 import { councilCrumbs } from '../lib/crumbs'
 import { withStand } from '../lib/dataStatus'
-import { abbrs } from '../lib/groups'
+import { orderedGroups } from '../lib/groups'
+import { majorityName } from '../lib/majorityName'
 import { usePageHead } from '../lib/pageHead'
 import { patternOfVoteIndex, patternsOf } from '../lib/patterns'
-import { type CouncilSlug, navigate, sectionPath, splitSessionId, useSearchParam } from '../lib/route'
+import { type CouncilSlug, sectionPath, useSearchParam } from '../lib/route'
 import { textMatches } from '../lib/search'
 import { sessionTitle } from '../lib/sessions'
 import { aiTeaserText } from '../lib/aiTexts'
-import { activeTopic, topicFieldsOf, topicLabel, topicStat, useTopicParam, voteInTopic } from '../lib/topics'
+import { activeTopic, businessCount, topicChoices, topicFieldsOf, topicLabel, useTopicParam, voteInTopic } from '../lib/topics'
 import { chronological } from '../lib/votes'
 import { localSubject } from '../i18n/subjects'
 import { Link } from '../layout/Link'
 import { FilterNote, useFilterParts } from '../layout/FilterNote'
 import { hasVoteFilter, knownGroups, matchesVoteFilter } from '../lib/voteFilter'
 import { useVoteFilter } from '../lib/useVoteFilter'
-import type { IndexedSession } from '../viz/Timeline'
+import type { IndexedSession } from '../lib/sessions'
 import { VoteDays } from './VoteDays'
+import { PeriodPicker } from '../layout/PeriodPicker'
+import { Option, Options, PopCard, PopPill, Segments } from '../layout/Pop'
+import { usePop } from '../lib/usePop'
+import { TopicPick } from '../viz/Topics'
+import { MajorityPattern } from '../viz/MajorityPattern'
+import type { ReactNode } from 'react'
 import { EmptyState } from '../layout/States'
 
 const COUNCIL = { nr: 'NR', sr: 'SR' } as const
 
-// Liste aller Abstimmungen einer Session: roter Kopf mit Rat zum Umschalten, Filter (Suche,
-// Session, Thema, Mehrheit, Reihenfolge) und die Tage als Aufklapper. Jede Zeile trägt ihr
+// Liste aller Abstimmungen einer Session: roter Kopf mit Rat zum Umschalten und Zeitraum, Filter
+// (Suche, Thema, Mehrheit, Reihenfolge; Pillen statt Auswahlfelder, Entwurf ZeitraumWahl, 20.12.2026) und die Tage als Aufklapper. Jede Zeile trägt ihr
 // Mehrheitsmuster selbst, darum ohne Legende. Filter in der Adresse (?q=, ?thema=, ?muster=,
 // ?order=), damit sie beim Sprachwechsel bleiben; gefilterte Ansichten ohne Index. Dazu die Filter, mit denen eine Zahl auf
 // ihre Abstimmungen führt (?mehrheit=, ?geschaeft=, ?gezaehlt=, ?geschlossen=, lib/voteFilter.ts).
@@ -81,10 +88,9 @@ export function VotesPage({ report, council, scope, sessions, title }: { report:
   })
 
   const name = m.council[report.council]
-  const ownSessions = sessions.filter((s) => splitSessionId(s.id).council === council).slice().reverse()
+  const groups = orderedGroups(report)
   const otherCouncil: CouncilSlug = council === 'nr' ? 'sr' : 'nr'
   const otherHas = sessions.some((s) => s.id === `${otherCouncil}-${scope}`)
-  const groupNames = (codes: GroupCode[]) => listJoin(abbrs(report.groups, codes, lang), m)
   const filtering = q !== '' || topic !== null || patternSel != null || hasVoteFilter(vf)
   const filterParts = useFilterParts(vf, report.groups, vf.business != null ? (report.businesses?.[String(vf.business)]?.number ?? null) : null)
   const topics = topicFieldsOf(report)
@@ -115,6 +121,7 @@ export function VotesPage({ report, council, scope, sessions, title }: { report:
         titleAside={councilSwitch}
       >
         <p className="rd-lead-sub rd-lead-l"><BoldCount text={m.rd.votes.lead(all.length, days, done, newestFirst)} /></p>
+        <PeriodPicker kind="votes" sessions={sessions} scope={scope} council={council} name={sessionTitle(report, lang, m)} />
       </PageHero>
 
       {/* Filter über dem Abschnitt wie auf der Tafel DSAbstimmungen */}
@@ -128,53 +135,32 @@ export function VotesPage({ report, council, scope, sessions, title }: { report:
             </svg>
             <input type="search" value={query} placeholder={`${m.rd.list.search}${m.punct.colon}${m.rd.list.searchPlaceholder}`} onChange={(e) => setQuery(e.target.value)} />
           </label>
-          {ownSessions.length > 1 && (
-            <label className="rd-field">
-              <span className="visually-hidden">{m.rd.votes.session}</span>
-              <select value={`${council}-${scope}`} onChange={(e) => navigate(sectionPath(lang, 'votes', council, splitSessionId(e.target.value).scope))}>
-                {ownSessions.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {sessionTitle(s, lang, m)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-          {topics.length > 0 && (
-            <label className="rd-field">
-              <span className="visually-hidden">{m.rd.list.topic}</span>
-              <select value={topic ?? ''} onChange={(e) => setTopic(e.target.value || null)}>
-                <option value="">{m.topics.all}</option>
-                {topics.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {`${pick(t.label, lang)} (${topicStat(report, t.id)?.businesses ?? 0})`}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
+          {topics.length > 0 && <TopicPick fields={topicChoices(report, lang)} total={businessCount(report)} topic={topic} onChange={setTopic} hint={`${m.topics.listTileHint} ${m.scope.topicCountHint}`} />}
           {patterns.length > 0 && (
-            <label className="rd-field">
-              <span className="visually-hidden">{m.votes.kindFilter}</span>
-              <select value={patternSel == null ? '' : typeof patternSel === 'string' ? patternSel : String(patternSel + 1)} onChange={(e) => setPattern(e.target.value)}>
-                <option value="">{m.rd.votes.allPatterns}</option>
-                <option value="alle">{m.rd.votes.anyPattern(patterns.length)}</option>
-                {patterns.map((p, i) => (
-                  <option key={i} value={String(i + 1)}>
-                    {m.rd.votes.patternOption(i + 1, groupNames(p.majority))}
-                  </option>
-                ))}
-                <option value="rest">{`${m.rd.votes.rest}, ${m.votes.notCounted}`}</option>
-              </select>
-            </label>
+            <MajorityPick
+              value={patternSel == null ? '' : typeof patternSel === 'string' ? patternSel : String(patternSel + 1)}
+              onChange={setPattern}
+              options={[
+                { value: '', label: m.rd.votes.allPatterns },
+                { value: 'alle', label: m.rd.votes.anyPattern(patterns.length) },
+                ...patterns.map((p, i) => ({
+                  value: String(i + 1),
+                  label: majorityName(report.groups, p.majority, lang, m),
+                  glyph: <MajorityPattern entries={groups.map((g) => ({ code: g.code, side: p.majority.includes(g.code) ? ('in' as const) : ('out' as const) }))} groups={groups} size="word" decorative />,
+                })),
+                { value: 'rest', label: upperFirst(`${m.rd.votes.rest}, ${m.votes.notCounted}`) },
+              ]}
+            />
           )}
-          <label className="rd-field">
-            <span className="visually-hidden">{m.votes.order}</span>
-            <select value={newestFirst ? '' : 'old'} onChange={(e) => setOrder(e.target.value)}>
-              <option value="">{m.votes.orderNew}</option>
-              <option value="old">{m.votes.orderOld}</option>
-            </select>
-          </label>
+          <Segments
+            label={m.votes.order}
+            value={newestFirst ? 'new' : 'old'}
+            items={[
+              { value: 'new', label: m.votes.orderNew },
+              { value: 'old', label: m.votes.orderOld },
+            ]}
+            onChange={(v) => setOrder(v === 'old' ? 'old' : '')}
+          />
         </div>
         <p className="rd-status-line" aria-live="polite">
           {topic && `${topicLabel(report, topic, lang)} · `}
@@ -202,5 +188,51 @@ export function VotesPage({ report, council, scope, sessions, title }: { report:
         <VoteDays report={report} council={council} scope={scope} votes={shown} runsOpen={q !== '' || vf.business != null} newestFirst={newestFirst} level={3} />
       </PageSection>
     </main>
+  )
+}
+
+const upperFirst = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
+
+interface MajorityOption {
+  value: string // '' alle, 'alle' eines der Muster, '1' bis k, 'rest'
+  label: string
+  glyph?: ReactNode
+}
+
+// Mehrheit als Pille mit Karte (Entwurf ZeitraumWahl, 20.12.2026): jede Zeile mit runder Marke, dem
+// kleinen Mehrheitsmuster und den Namen der Fraktionen bei der Mehrheit statt «Muster n»
+function MajorityPick({ value, onChange, options }: { value: string; onChange: (v: string) => void; options: MajorityOption[] }) {
+  const { m } = useI18n()
+  const pop = usePop()
+  const current = options.find((o) => o.value === value) ?? options[0]
+  const choose = (v: string) => {
+    onChange(v)
+    pop.close(true)
+  }
+  return (
+    <div className="pop" ref={pop.rootRef}>
+      <PopPill
+        pop={pop}
+        label={m.votes.kindFilter}
+        value={current.value ? current.label : m.scope.majorityAll}
+        colon={m.punct.colon}
+        active={!!current.value}
+        icon={current.glyph ? <span className="pop-glyph">{current.glyph}</span> : undefined}
+        onClear={() => onChange('')}
+        clearLabel={m.scope.clearMajority}
+      />
+      <PopCard pop={pop} title={m.votes.kindFilter} float focusSelected className="pop-card-rows">
+        <Options label={m.votes.kindFilter} className="pop-rows">
+          {options.map((o) => (
+            <Option key={o.value || 'all'} selected={o.value === current.value} onSelect={() => choose(o.value)} className={`pop-row${o.value === current.value ? ' is-on' : ''}`}>
+              <span className="pop-radio" aria-hidden="true" />
+              <span className="pop-row-g">{o.glyph}</span>
+              <span className="pop-row-l">{o.label}</span>
+            </Option>
+          ))}
+        </Options>
+        <p className="pop-card-f">{m.scope.majorityHint}</p>
+      </PopCard>
+    </div>
   )
 }

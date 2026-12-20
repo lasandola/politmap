@@ -1,7 +1,7 @@
 import { type MouseEvent, type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { BusinessAcross, CouncilKey, DraftText, Group, GroupCode, Lang } from '../data/types'
 import { formatDay, formatDayShort, pick, useI18n } from '../i18n'
-import { stationVoteText } from '../lib/stationVote'
+import { stationMajorityName, stationVoteText } from '../lib/stationVote'
 import type { PatternEntry } from '../lib/votes'
 import { MajorityPattern } from './MajorityPattern'
 import { isBusinessKey } from '../lib/keyVote'
@@ -109,7 +109,6 @@ function lanesOf(row: StationVote[][], rounds: { council: CouncilKey }[], per: n
 // Muster je Rat aus dem Kopf der jüngsten Station: Namen und Mehrheit (Fraktionen) in der Folge von patterns.items
 export interface ReisePatterns {
   council: CouncilKey
-  names: string[]
   majority: GroupCode[][]
 }
 
@@ -252,14 +251,14 @@ export function Reise({ item, classes, laneLabel, patterns = [] }: { item: Busin
 }
 
 // Muster einer Abstimmung für die Vorschau: Spalten der Fraktionen (oben in der Mehrheit) und Name
-function patternView(v: StationVote, c: CouncilKey, item: BusinessAcross, patterns: ReisePatterns[], m: ReturnType<typeof useI18n>['m']): { entries: PatternEntry[] | null; text: string } {
+function patternView(v: StationVote, c: CouncilKey, item: BusinessAcross, patterns: ReisePatterns[], lang: Lang, m: ReturnType<typeof useI18n>['m']): { entries: PatternEntry[] | null; text: string } {
   if (v.filtered) return { entries: null, text: m.rd.biz.tipFiltered }
   const i = patternOfVoteIndex(v)
   const p = patterns.find((x) => x.council === c)
   if (i == null || !p || !p.majority[i]) return { entries: null, text: m.rd.biz.tipRest }
   const maj = new Set(p.majority[i])
   const entries = (item.groups[c] ?? []).map((g) => ({ code: g.code, side: maj.has(g.code) ? ('in' as const) : ('out' as const) }))
-  return { entries, text: m.rd.biz.rowMajority(p.names[i]) }
+  return { entries, text: m.rd.biz.rowMajority(stationMajorityName(v, item.groups[c] ?? [], p.majority[i], lang, m)) }
 }
 
 const dayLabel = (iso: string, m: ReturnType<typeof useI18n>['m']) => {
@@ -268,8 +267,8 @@ const dayLabel = (iso: string, m: ReturnType<typeof useI18n>['m']) => {
 }
 
 function PatternLine({ v, c, item, patterns, size }: { v: StationVote; c: CouncilKey; item: BusinessAcross; patterns: ReisePatterns[]; size: 'word' | 'tip' }) {
-  const { m } = useI18n()
-  const p = patternView(v, c, item, patterns, m)
+  const { lang, m } = useI18n()
+  const p = patternView(v, c, item, patterns, lang, m)
   return (
     <span className="rd-pat-line">
       {p.entries && <MajorityPattern entries={p.entries} groups={(item.groups[c] ?? []) as unknown as Group[]} size={size} decorative />}

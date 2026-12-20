@@ -13,6 +13,22 @@ const al = (day: string) => (/^(8|11)(?!\d)/.test(day) ? 'all’' : 'al ')
 const homeTexts = localize(home, 'it', 'home')
 const nuggetTexts = localize(nuggets, 'it', 'nuggets')
 
+// Artikel nur bei einer fehlenden Fraktion («Tutti tranne l’UDC»); mehrere oder ein unbekanntes Kürzel
+// ohne Artikel («Tutti tranne Verdi e PS»), wie im freigegebenen Wortlaut
+const IT_ARTICLE: Record<string, string> = {
+  UDC: 'l’UDC',
+  PS: 'il PS',
+  Verdi: 'i Verdi',
+  PLR: 'il PLR',
+  PVL: 'il PVL',
+  'Centro-PEV': 'il Centro-PEV',
+  Centro: 'il Centro',
+  PPD: 'il PPD',
+  PBD: 'il PBD',
+}
+const itNames = (names: string[], join: (xs: string[]) => string) =>
+  names.length === 1 && Object.hasOwn(IT_ARTICLE, names[0]) ? IT_ARTICLE[names[0]] : join(names)
+
 const it: Messages = {
   locale: 'it-CH',
   langName: 'Italiano',
@@ -22,6 +38,18 @@ const it: Messages = {
   languages: 'Lingua',
   theme: { toDark: 'Passa alla modalità scura', toLight: 'Passa alla modalità chiara' },
   punct: { colon: ': ', semicolon: '; ', percent: '\u00a0%' },
+  // Artikel nur bei einer fehlenden Fraktion (siehe IT_ARTICLE)
+  majorityName: {
+    except: (names, join) => `Tutti tranne ${itNames(names, join)}`,
+    exceptInline: (names, join) => `tutti tranne ${itNames(names, join)}`,
+  },
+  majorityShare: {
+    title: 'Quante volte ogni gruppo è stato nella maggioranza?',
+    listTitle: 'Le maggioranze più frequenti',
+    lead: (names, n, of, share) => `Più spesso nella maggioranza: ${names}, in ${n} votazioni su ${of}${share ? ` (${share})` : ''}.`,
+    of: (n, of) => `${n} su ${of}`,
+    item: (name, n, of, spoken) => `${name}: nella maggioranza in ${n} votazioni su ${of}${spoken != null ? `, ${spoken} per cento` : ''}`,
+  },
   nav: {
     label: 'Navigazione principale',
     report: 'Bilancio',
@@ -56,34 +84,39 @@ const it: Messages = {
     autumn: (y) => `Sessione autunnale ${y}`,
   },
   scope: {
+    // Selettore del periodo e filtri (layout/PeriodPicker.tsx, layout/Pop.tsx, Entwurf ZeitraumWahl, 20.12.2026)
+    choose: 'Scegliere il periodo',
+    prevSession: (s) => `Sessione precedente: ${s ?? 'nessuna per ora'}`,
+    nextSession: (s) => `Sessione successiva: ${s ?? 'nessuna per ora'}`,
+    prevLeg: (s) => `Legislatura precedente: ${s ?? 'nessuna per ora'}`,
+    nextLeg: (s) => `Legislatura successiva: ${s ?? 'nessuna per ora'}`,
+    seasons: { spring: 'Primavera', summer: 'Estate', autumn: 'Autunno', winter: 'Inverno' },
+    seasonMonth: { spring: 'mar.', summer: 'giu.', autumn: 'set.', winter: 'dic.' },
+    range: (from, to) => `da ${from} a ${to}`,
+    wholeLeg: 'Tutta la legislatura',
+    follows: 'segue',
+    newest: 'ultima',
+    running: 'in corso',
+    selectable: 'selezionabile',
+    special: 'Sessioni speciali',
+    gridLabel: (leg) => `Sessioni della ${leg}`,
+    topicAll: 'Tutti',
+    majorityAll: 'Tutte',
+    clearMajority: 'Togliere la maggioranza',
+    majorityHint: 'Segno: gruppi nella maggioranza in alto, gli altri in basso, come nella lista.',
+    topicCountHint: 'Numero: oggetti con votazione in questo tema. Un oggetto può figurare in più temi.',
     clearTopic: 'Togliere il tema',
-    label: 'Selezione: periodo e tema',
-    labelWithCouncil: 'Selezione: consiglio, periodo e tema',
-    labelPeriod: 'Selezione: periodo',
     council: 'Consiglio',
-    councilHint: 'Le due Camere non vengono mai sommate.',
     period: 'Periodo',
     session: 'Sessione',
     legislature: 'Legislatura',
-    all: 'Tutto',
     laterHint: 'Disponibile non appena saranno analizzate più sessioni.',
     chosen: 'selezionata',
     timeline: 'Linea del tempo: legislature e sessioni',
-    timelineHint: 'Una casella sceglie una sessione. Tratteggiata: non ancora analizzata.',
     legislatureLabel: (n, years) => `${n}a legislatura · ${years}`,
     notEvaluated: 'non ancora analizzata',
-    allTopics: 'tutti i temi',
-    allTopicsPill: 'Tutti i temi',
     legislatureN: (n) => `${n}a legislatura`,
-    filtersPill: 'Filtri',
-    filtersActive: (n) => `Filtri · ${n}`,
-    topicHighlighted: (label) => `evidenziato: ${label}`,
     topic: 'Tema',
-    topicsLater: 'I temi seguiranno non appena gli oggetti saranno classificati.',
-    collapse: 'Chiudi la selezione',
-    change: 'Modifica',
-    copyLink: 'Copia il link',
-    linkCopied: 'Link copiato',
   },
   status: {
     provisional: 'Provvisorio',
@@ -709,6 +742,7 @@ const it: Messages = {
     colShareOnly: 'Quota',
     others: (groups) => `non nella maggioranza: ${groups}`,
     othersNone: 'tutti i gruppi nella maggioranza',
+    members: (groups) => `nella maggioranza: ${groups}`,
     of: (counted) => `su ${counted}`,
     rowAria: (groups, n, counted, kind) => `${groups} hanno formato la maggioranza: ${n} volte su ${counted}${kind ? `, ${kind}` : ''}.`,
     other: (n, k) => `Altri: ${n === 1 ? '1 votazione' : `${n} votazioni`} in ${k === 1 ? '1 altra composizione' : `${k} altre composizioni`}.`,
@@ -1364,10 +1398,8 @@ const it: Messages = {
       title: (council) => `Votazioni · ${council}`,
       lead: (n, days, done, newest) =>
         `${done ? 'In questa sessione' : 'Finora'} ${n === 1 ? '1 votazione' : `${n} votazioni`} in ${days === 1 ? 'un giorno di seduta' : `${days} giorni di seduta`}, prima ${newest ? 'le più recenti' : 'le meno recenti'}.`,
-      session: 'Sessione',
     anyPattern: (k) => (k === 1 ? 'Lo schema' : `Uno dei ${k} schemi`),
     allPatterns: 'Tutte le maggioranze',
-      patternOption: (i, names) => `Modello ${i}: ${names}`,
       rest: 'altre',
       byDay: 'Per giorno di seduta',
       dayMeta: (n, count, quiet) =>
@@ -1416,6 +1448,7 @@ const it: Messages = {
     },
     filter: {
       majority: (names) => `solo le votazioni in cui esattamente ${names} erano nella maggioranza`,
+      majorityExcept: (names) => `solo le votazioni in cui ${names} erano nella maggioranza`,
       counted: 'solo le votazioni contate',
       business: (number) => `solo le votazioni su ${number}`,
       businessAny: 'solo le votazioni su questo oggetto',

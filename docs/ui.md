@@ -40,7 +40,7 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Kopf auf allen Seiten (Tafeln DS*, DSRat, DSGeschaeftMobil, 16.12.2026; ohne Fläche seit 17.12.2026; Glas ohne
   Farbe seit 19.12.2026, Wunsch der Projektleitung): Navigation ohne eigene Fläche direkt auf dem roten Verlauf, bündig
   mit dem Inhalt (60 px hoch, am Handy 56 px). Ein Verlauf vom oberen Rand bis unter den roten Seitenkopf: Das Element
-  um den Kopf malt ihn einmal und scrollt mit der Seite, rote Blöcke direkt darunter (Seitenkopf, Auswahlband, auch
+  um den Kopf malt ihn einmal und scrollt mit der Seite, rote Blöcke direkt darunter (Seitenkopf, auch
   mehrere) malen ihren Ausschnitt (`lib/useBrandBox.ts`, `data-brand-host`, `data-brand-top`); keine Kante unter Kopf
   oder Kapsel. Der Kopf klebt auf allen Breiten oben (17.12.2026), bleibt durchsichtig und liegt über dem Seitenkopf:
   Beim Scrollen läuft erst das Rot, dann der Inhalt unter der Navigation durch, nie ein leerer Streifen. Drei Zustände
@@ -68,13 +68,35 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   (Zeitraum, Datenstand), Titel, Unterzeile; die Aussage rechts als weisse Karte (ab 1000 px, sonst
   darunter). Abschnitte mit `components/PageSection.tsx` (Titel, Unterzeile, «Teilen» nur als Link).
   Startseite und Stories behalten eigene Inhalte, aber dieselben Abstände und dieselbe Lage der Kapsel.
-  Zeitraum auf Rat, Session und Legislatur als zwei Pillen im roten Kopf («Session ▾», «Legislatur»,
-  `layout/ScopePills.tsx`, Tafeln DSSession, DSRat, 16.12.2026); ein Auswahlband über dem Kopf nur noch
-  in der Werkstatt und der Abstimmungsliste der Legislatur.
+  Zeitraum im roten Kopf als Zeitraum-Wähler (`layout/PeriodPicker.tsx`, Entwurf ZeitraumWahl,
+  20.12.2026) auf Session, Legislatur beider Räte, Rat, Legislatur eines Rats, Geschäfte und
+  Abstimmungen (je Session und Legislatur) sowie in der Werkstatt (auch dort mit Umschalter, weil die
+  Legislatur eines Rats ihre Werkstatt verlinkt). Aufbau: Beschriftung «Zeitraum», Segment «Session | Legislatur» (gewählt weiss mit
+  Cornflower; fehlt die Legislatur, ist die Hälfte gesperrt, mit Schloss und Hinweis «Folgt, sobald …»),
+  daneben der Wähler als weisse Pille mit Kalenderzeichen, Namen und ‹ › zur vorherigen und nächsten
+  ausgewerteten Session (mit Legislatur: Legislatur; am Rand gesperrt). Der Wähler klappt eine weisse
+  Karte im Fluss auf: Kopf mit Legislatur, Jahren und «Ganze Legislatur», darunter ein Raster Jahr ×
+  Jahreszeit (Frühling, Sommer, Herbst, Winter; im Feld der Monat), gewählt `--primary` gefüllt mit
+  Häkchen, künftig «folgt» auf `--bg`, Etikett «neuste» (Plum) oder «läuft» (weiss mit rotem Punkt),
+  eine Zeile Sondersessionen als Chips, ältere Legislatur aufklappbar, Legende «auswählbar, gewählt,
+  noch nicht ausgewertet». Jedes Feld ist ein Link auf dieselbe Art Seite; Thema und Darstellung
+  der Adresse wandern mit, Listenfilter und Mehrheitsmuster nicht (`carriedSearch`, `lib/route.ts`).
+  Pfeiltasten im Raster, Esc schliesst mit Fokus zurück, Klick daneben schliesst. Handy (bis 640 px): Beschriftung,
+  Segment und Wähler untereinander in voller Breite, Segment und Felder 44 bis 46 px, Raster enger;
+  unter 400 px weicht das Kalenderzeichen, damit lange Namen (fr, it) ganz stehen. Tablet und Desktop:
+  eine Zeile, Karte höchstens 620 px. Hell und dunkel nur über Tokens (`--surface`, `--primary`,
+  `--bg`, `--panel`). Kein Auswahlband mehr über dem Kopf.
 - Hell/Dunkel: Schalter im Kopf, sonst gespeicherte Wahl, sonst System. `?theme=` für Einbettungen.
-- Feine Linien (`--rule`), Pillen-Knöpfe und -Segmente, Kopf auf allen Breiten sticky, das Auswahlband (wo es
-  noch steht) scrollt mit der Seite (17.12.2026), eine offene Auswahl klappt beim Scrollen ein (A27, A28). Übergänge und
+- Feine Linien (`--rule`), Pillen-Knöpfe und -Segmente, Kopf auf allen Breiten sticky (A27, A28). Übergänge und
   Bewegung nach dem Abschnitt «Bewegung».
+- Filter der Listen (Geschäfte, Abstimmungen, Thema der Ratsseite) ohne natives `<select>` (20.12.2026):
+  Suche zuerst, dann Pillen «Name · Wert» mit gemeinsamer weisser Karte (`layout/Pop.tsx`; im roten
+  Kopf im Fluss, unter den Filtern schwebend über der Liste). Gesetzt ist die Pille `--primary` gefüllt,
+  daneben × zum Aufheben. Thema: Kacheln mit Themenzeichen, Name und Zahl der Geschäfte (Desktop drei
+  Spalten, Tablet 641–900 px zwei, Handy eine, 48 px). Mehrheit: Zeilen mit runder Marke,
+  `MajorityPattern` und Fraktionsnamen, Hinweis zu den Zeichen darunter. Reihenfolge als
+  Segment-Umschalter (`Segments`), ohne Karte. Optionen als `listbox`, Pfeiltasten, Esc und Klick
+  daneben schliessen. Der Rat-Umschalter bleibt.
 
 ## Fraktionen
 
@@ -87,7 +109,15 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Muster heissen nur nach den Fraktionen, mit Zeichen (Mehrheit oben, übrige unten); keine Etiketten
   wie «bürgerlich» (A34). Lagerübergreifend gefüllt, ein Lager umrandet, gleich stark (A35).
 - Geschlossenheit und Zugehörigkeit zu Mustern nur als Anzahl, nie als Erfolgsquote; keine Ranglisten
-  und keine Sortierung von Fraktionen (A37).
+  und keine Sortierung von Fraktionen (A37). Ausnahme (20.12.2026, Tafel MehrheitLesen): Über der
+  Musterliste zeigen Säulen je Fraktion, wie oft sie in der Mehrheit war (`majorityShare`, Anzahl und
+  Prozent), in fester Folge, unsortiert; der Satz darüber nennt nur die Fraktion mit der höchsten Anzahl,
+  bei Gleichstand alle. Unter der Mindestzahl nur Anzahlen. Am Handy (Behälter unter 360 px) Balken.
+- Musternamen beginnen mit dem Unterschied (20.12.2026): Fehlen weniger Fraktionen, als dabei sind,
+  heisst eine Mehrheit «Alle ausser ‹Fraktionen›» («alle» = Fraktionen des Rats im Ausschnitt), sonst
+  ‹Fraktionen der Mehrheit›; Gleichstand nennt die Mehrheit (`lib/majorityName.ts`). Bei einer einzelnen
+  Abstimmung nur, wenn alle fehlenden Fraktionen dagegen stimmten. Vorgelesen wird immer die ganze
+  Zusammensetzung.
 - Halbrund: Präsidium und Sitze ohne ausgewertete Fraktion vorne in der Mitte, nie am Bogenende; «Übrige»
   nur als Anzahl, nie nach Stimme aufgeteilt.
 - Im Mehrheitsrechner keine Erfolgszahl für eine einzelne Fraktion. Keine Schätzfragen an Besuchende.
@@ -122,11 +152,11 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   entscheidende Abstimmung hohl mit Rand; Legende nur Beschlüsse und «umrandet». Das Muster steht in der
   Vorschau: mit Maus beim Darüberfahren über ein Kästchen (bleibt beim Überfahren offen, Esc schliesst), auf
   Touch (`hover: none` oder grober Zeiger) ist ein Tag die Tippfläche und öffnet direkt unter der Vorlage
-  eine Tageskarte mit ‹ › und Schliessen. «Alle Abstimmungen» nennt «Mehrheit: ‹Fraktionen›» statt «Muster 1».
+  eine Tageskarte mit ‹ › und Schliessen. «Alle Abstimmungen» nennt «Mehrheit: ‹Name›» statt «Muster 1» (Namensregel oben).
 - Liste der Abstimmungen ohne Musterlegende (19.12.2026): Jede Zeile zeigt das Mehrheitsmuster der
   Abstimmung (Kacheln in Fraktionsfarben, oben Mehrheit, unten Minderheit, auf der Linie gespalten) und
-  darunter die Notiz «Mehrheit: ‹Fraktionen›», bei nicht gezählten «Nicht gezählt: …». Vorgelesen wird das
-  ganze Muster. Der Filter «Muster n: ‹Fraktionen›» bleibt.
+  darunter die Notiz «Mehrheit: ‹Name›» (Namensregel oben), bei nicht gezählten «Nicht gezählt: …». Vorgelesen
+  wird das ganze Muster. Auch der Filter nennt «Mehrheit» mit Zeichen und Namen, nie «Muster n».
 - Unter 30 gezählten Abstimmungen nur Anzahlen, auch in Teilen-Bildern und kopierten Sätzen (M5).
 - Graue Sitze: «ohne ausgewertete Fraktion».
 - Datenstand im Kopf jeder Seite als Kapsel (`layout/StandCapsule.tsx`, 16.12.2026): ein Wert für alle
@@ -243,18 +273,18 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   `/{lang}/leg{n}/businesses/` (16.12.2026). «Bilanz» im Kopf und `a.home-cta` führen zur Session-Seite
   der neusten Session («Los geht’s» im Intro schliesst nur das Intro, die Startseite bleibt); fehlt deren `session-<id>.json`, die Ratsseite der neusten Session (NR vor SR).
 - Brotkrumen auf jeder Seite unter dem Kopf: Startseite › Session › Rat › Seite (`layout/Breadcrumbs.tsx`).
-- Rat steht am Seitentitel (Schalter NR/SR, `layout/CouncilSwitch.tsx`); der Zeitraum steht als Pillen im
-  Kopf, das Thema als Auswahlfeld im Abschnitt «Entscheide nach Geschäft» (hebt nur hervor, `?thema=`), das
+- Rat steht am Seitentitel (Schalter NR/SR, `layout/CouncilSwitch.tsx`); der Zeitraum steht als Zeitraum-Wähler im
+  Kopf, das Thema als Filterpille mit Kacheln im Abschnitt «Entscheide nach Geschäft» (hebt nur hervor, `?thema=`), das
   Muster gehört nicht in die Auswahl (die Liste zeigt den Rat weiter im Band). Ablauf und «Wie eine Mehrheit
   entsteht» stehen in der Werkstatt, nicht auf der Ratsseite (DSRat, 16.12.2026).
 - Werkstatt: Jede Frage hat unter dem Titel drei kurze Erklärungen nebeneinander (am Handy untereinander):
   worum es geht, was es zeigt, wozu (`.ws-explain`, Texte in `content/seiten/workshop.json`). Ohne Zahlen,
   gültig für Session und Legislatur; die Rechnung erklärt die Einleitung darunter. Dazu aus dem Export: der
   Vergleich mit früheren Sessionen bei Frage 1 (`crossCampScale`) und wie sicher Achse und Zentrum sind
-  (`explainedVariance`, Bootstrap). `majorityShare` je Fraktion bleibt weg: Erfolgsquote (A37).
-- Seiten beider Räte: Zeitraum-Pillen ohne Thema (A63): Session öffnet die Zeitleiste zu den
-  Session-Seiten, Legislatur führt direkt auf die Legislatur beider Räte `/{lang}/leg{n}/` (dort gewählt;
-  ohne ausgewertete Legislatur gesperrt). Die Legislatur je Rat erreicht man über «Zu den Räten»
+  (`explainedVariance`, Bootstrap). `majorityShare` je Fraktion steht hier nicht; es steht über den Musterlisten (Ausnahme zu A37 oben).
+- Seiten beider Räte: Zeitraum-Wähler ohne Thema (A63): «Session» führt zur neusten Session der
+  Legislatur, das Raster zu den Session-Seiten, «Legislatur» direkt auf die Legislatur beider Räte
+  `/{lang}/leg{n}/` (dort gewählt; ohne ausgewertete Legislatur gesperrt). Die Legislatur je Rat erreicht man über «Zu den Räten»
   (12.12.2026).
 - Oben: Bilanz, Abstimmungen, Angebot. Methode, Daten, Über uns, Datenschutz (`/{lang}/privacy/`, eigene Seite seit
   16.12.2026, `#privacy` auf Über uns leitet dorthin) im Fuss. Fussseiten im Aufbau der Tafeln DSDaten, DSMethode,
@@ -375,7 +405,8 @@ Tokens:
   - Reise durch beide Räte: einmaliger Aufbau Runde für Runde beim ersten Sichtbarwerden, nur wenn die
     Grafik beim Laden ausserhalb des Bildschirms lag; Antippen oder eine Taste springt ans Ende.
   - Herkunft: ein angetipptes Abstimmungskästchen wächst beim Wechsel zur Karte «So stimmte der Rat»
-    (`data-vt-target`). Zeitleiste: der Auswahlrahmen gleitet zur neuen Session.
+    (`data-vt-target`). Der Zeitraum-Wähler wechselt die Seite ohne Gleiten; die Zeitleiste steht nur
+    noch auf der Seite Daten, ohne Bewegung.
   - Marke «neu» (`lib/seenVotes.ts`): Abstimmungen seit dem letzten Besuch je Rat und Session, statisch,
     im Browser gespeichert, nie beim ersten Besuch, in Einbettungen oder automatisiert.
 - Ausnahme Hero: Der Hero der Startseite (`viz/PatternHemicycle.tsx`, `.phemi*`) behält seine eigene
@@ -388,8 +419,8 @@ Tokens:
 - Kinder von `.app-body` haben `width: 100%; min-width: 0`. Neue Grid- und Flex-Kinder mit breitem
   Inhalt brauchen `min-width: 0`.
 - Feste Mindestbreiten (`minmax(380px, …)`, `min-width: 620px`) nur mit Media Query darunter.
-- Bewusst seitwärts scrollbar: Auswahlband der Werkstatt und Liste am Handy, Tabellen in Methode und Daten (`.doc-table-wrap`).
-- Breakpoints im Bestand: 1100, 1000, 960, 900, 759/720, 640, 359 px (Kopf). Touch-Anpassungen mit
+- Bewusst seitwärts scrollbar: Liste am Handy, Tabellen in Methode und Daten (`.doc-table-wrap`).
+- Breakpoints im Bestand: 1100, 1000, 960, 900, 759/720, 640, 400 (Zeitraum-Wähler), 359 px (Kopf). Touch-Anpassungen mit
   `@media (pointer: coarse)`, ohne das Bild zu ändern. Tippflächen mindestens 24 px (WCAG 2.5.8).
 - Tabellen, die am Handy zu Karten werden, bekommen ausdrückliche ARIA-Rollen.
 
