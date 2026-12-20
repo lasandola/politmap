@@ -1369,7 +1369,6 @@ const it: Messages = {
       lead: (n, done) =>
         `${done ? 'In questa sessione' : 'Finora'} ${n === 1 ? '1 oggetto' : `${n} oggetti`} con votazione in Consiglio nazionale e Consiglio degli Stati. Un oggetto trattato in entrambi i Consigli conta una volta.`,
       both: 'Entrambi i Consigli',
-      councils: 'Consiglio',
       search: 'Cerca nella lista',
       searchPlaceholder: 'Numero, titolo',
       topic: 'Tema',

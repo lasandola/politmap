@@ -96,7 +96,14 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Spalten, Tablet 641–900 px zwei, Handy eine, 48 px). Mehrheit: Zeilen mit runder Marke,
   `MajorityPattern` und Fraktionsnamen, Hinweis zu den Zeichen darunter. Reihenfolge als
   Segment-Umschalter (`Segments`), ohne Karte. Optionen als `listbox`, Pfeiltasten, Esc und Klick
-  daneben schliessen. Der Rat-Umschalter bleibt.
+  daneben schliessen. Der Rat gehört nicht in die Filterleiste (Sar, 20.12.2026: Rats-Umschalter überall
+  gleich): ein Bauteil `layout/CouncilSwitch.tsx`, im roten Kopf in eigener Zeile direkt unter dem Titel
+  (Werkstatt: weisser Kopf, neben dem Titel), am Handy volle Breite, 44 px bei `pointer: coarse`. Auf Seiten eines Rats (Bilanz, Werkstatt,
+  Abstimmungen, je Session und Legislatur) Links «Nationalrat | Ständerat» mit `aria-current`, Wechsel zur
+  gleichen Session oder Legislatur, sonst zur neusten des anderen Rats, Adresse nur über `carriedSearch`.
+  Auf den Geschäften beider Räte «Beide Räte | Nationalrat | Ständerat» als Knöpfe mit `aria-pressed`
+  für `?rat=` (bleibt `noindex`); «Auswahl zurücksetzen» lässt den Rat stehen, der Zähler zählt im
+  gewählten Rat.
 
 ## Fraktionen
 

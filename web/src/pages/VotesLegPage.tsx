@@ -5,12 +5,12 @@ import { formatMonthYear, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { FilterNote, useFilterParts } from '../layout/FilterNote'
-import { Link } from '../layout/Link'
+import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { PeriodPicker } from '../layout/PeriodPicker'
 import { InStandBar, type StandHead, StandCapsule } from '../layout/StandCapsule'
 import { orderedGroups } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
-import { type CouncilSlug, legislaturePagePath, reportPath, sectionPath, splitSessionId, useSearchParam } from '../lib/route'
+import { type CouncilSlug, legislaturePagePath, reportPath, splitSessionId, useSearchParam } from '../lib/route'
 import { useVoteFilter } from '../lib/useVoteFilter'
 import { hasVoteFilter, knownGroups, matchesVoteFilter, sessionCount } from '../lib/voteFilter'
 import { searchBusinesses, votesByReport } from '../lib/search'
@@ -245,24 +245,6 @@ export function VotesLegPage({ council, scope, sessions, title }: { council: Cou
   else statusLine = statusText = m.votesLeg.status(hitVotes, total, found.size, visible.length, own.length)
   const liveText = q || touched || structural ? [statusText, ...filterParts].filter(Boolean).join('. ') : ''
 
-  const other: CouncilSlug = council === 'nr' ? 'sr' : 'nr'
-  const otherHas = sessions.some((s) => splitSessionId(s.id).council === other && s.legislature === legNo)
-  const councilSwitch = (
-    <div className="rd-seg on-brand-seg" role="group" aria-label={m.rd.list.councils}>
-      {(['nr', 'sr'] as const).map((c) =>
-        c === council ? (
-          <span key={c} className="rd-seg-item is-on" aria-current="page">
-            {m.council[c === 'nr' ? 'NR' : 'SR']}
-          </span>
-        ) : otherHas ? (
-          <Link key={c} className="rd-seg-item" href={sectionPath(lang, 'votes', c, scope)}>
-            {m.council[c === 'nr' ? 'NR' : 'SR']}
-          </Link>
-        ) : null,
-      )}
-    </div>
-  )
-
   return (
     <>
       <main className="page rd-page ls-page" id="main">
@@ -288,7 +270,7 @@ export function VotesLegPage({ council, scope, sessions, title }: { council: Cou
               titleParts.join('')
             )
           }
-          titleAside={councilSwitch}
+          titleAside={<CouncilSwitch council={council} scope={scope} page="votes" />}
         >
           <PeriodPicker kind="votes" sessions={sessions} scope={scope} council={council} />
         </PageHero>

@@ -11,14 +11,14 @@ import { orderedGroups } from '../lib/groups'
 import { majorityName } from '../lib/majorityName'
 import { usePageHead } from '../lib/pageHead'
 import { patternOfVoteIndex, patternsOf } from '../lib/patterns'
-import { type CouncilSlug, sectionPath, useSearchParam } from '../lib/route'
+import { type CouncilSlug, useSearchParam } from '../lib/route'
 import { textMatches } from '../lib/search'
 import { sessionTitle } from '../lib/sessions'
 import { aiTeaserText } from '../lib/aiTexts'
 import { activeTopic, businessCount, topicChoices, topicFieldsOf, topicLabel, useTopicParam, voteInTopic } from '../lib/topics'
 import { chronological } from '../lib/votes'
 import { localSubject } from '../i18n/subjects'
-import { Link } from '../layout/Link'
+import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { FilterNote, useFilterParts } from '../layout/FilterNote'
 import { hasVoteFilter, knownGroups, matchesVoteFilter } from '../lib/voteFilter'
 import { useVoteFilter } from '../lib/useVoteFilter'
@@ -31,8 +31,6 @@ import { TopicPick } from '../viz/Topics'
 import { MajorityPattern } from '../viz/MajorityPattern'
 import type { ReactNode } from 'react'
 import { EmptyState } from '../layout/States'
-
-const COUNCIL = { nr: 'NR', sr: 'SR' } as const
 
 // Liste aller Abstimmungen einer Session: roter Kopf mit Rat zum Umschalten und Zeitraum, Filter
 // (Suche, Thema, Mehrheit, Reihenfolge; Pillen statt Auswahlfelder, Entwurf ZeitraumWahl, 20.12.2026) und die Tage als Aufklapper. Jede Zeile trägt ihr
@@ -89,27 +87,9 @@ export function VotesPage({ report, council, scope, sessions, title }: { report:
 
   const name = m.council[report.council]
   const groups = orderedGroups(report)
-  const otherCouncil: CouncilSlug = council === 'nr' ? 'sr' : 'nr'
-  const otherHas = sessions.some((s) => s.id === `${otherCouncil}-${scope}`)
   const filtering = q !== '' || topic !== null || patternSel != null || hasVoteFilter(vf)
   const filterParts = useFilterParts(vf, report.groups, vf.business != null ? (report.businesses?.[String(vf.business)]?.number ?? null) : null)
   const topics = topicFieldsOf(report)
-
-  const councilSwitch = (
-    <div className="rd-seg on-brand-seg" role="group" aria-label={m.rd.list.councils}>
-      {(['nr', 'sr'] as const).map((c) =>
-        c === council ? (
-          <span key={c} className="rd-seg-item is-on" aria-current="page">
-            {m.council[COUNCIL[c]]}
-          </span>
-        ) : otherHas ? (
-          <Link key={c} className="rd-seg-item" href={sectionPath(lang, 'votes', c, scope)}>
-            {m.council[COUNCIL[c]]}
-          </Link>
-        ) : null,
-      )}
-    </div>
-  )
 
   return (
     <main className="page rd-page votes-page" id="main">
@@ -118,7 +98,7 @@ export function VotesPage({ report, council, scope, sessions, title }: { report:
         crumbs={[...councilCrumbs(lang, m, report, council, scope), { label: m.nav.votes }]}
         tags={<StandCapsule heads={[report]} />}
         title={m.rd.votes.title(name)}
-        titleAside={councilSwitch}
+        titleAside={<CouncilSwitch council={council} scope={scope} page="votes" />}
       >
         <p className="rd-lead-sub rd-lead-l"><BoldCount text={m.rd.votes.lead(all.length, days, done, newestFirst)} /></p>
         <PeriodPicker kind="votes" sessions={sessions} scope={scope} council={council} name={sessionTitle(report, lang, m)} />
