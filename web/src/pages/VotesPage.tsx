@@ -1,13 +1,14 @@
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { useMemo } from 'react'
-import type { GroupCode, SessionReport } from '../data/types'
-import { listJoin, pick, useI18n } from '../i18n'
+import type { SessionReport } from '../data/types'
+import { pick, useI18n } from '../i18n'
 import { StandCapsule } from '../layout/StandCapsule'
 import { BoldCount } from '../layout/RdParts'
 import { councilCrumbs } from '../lib/crumbs'
 import { withStand } from '../lib/dataStatus'
-import { abbrs, orderedGroups } from '../lib/groups'
+import { orderedGroups } from '../lib/groups'
+import { majorityName } from '../lib/majorityName'
 import { usePageHead } from '../lib/pageHead'
 import { patternOfVoteIndex, patternsOf } from '../lib/patterns'
 import { type CouncilSlug, sectionPath, useSearchParam } from '../lib/route'
@@ -90,7 +91,6 @@ export function VotesPage({ report, council, scope, sessions, title }: { report:
   const groups = orderedGroups(report)
   const otherCouncil: CouncilSlug = council === 'nr' ? 'sr' : 'nr'
   const otherHas = sessions.some((s) => s.id === `${otherCouncil}-${scope}`)
-  const groupNames = (codes: GroupCode[]) => listJoin(abbrs(report.groups, codes, lang), m)
   const filtering = q !== '' || topic !== null || patternSel != null || hasVoteFilter(vf)
   const filterParts = useFilterParts(vf, report.groups, vf.business != null ? (report.businesses?.[String(vf.business)]?.number ?? null) : null)
   const topics = topicFieldsOf(report)
@@ -145,7 +145,7 @@ export function VotesPage({ report, council, scope, sessions, title }: { report:
                 { value: 'alle', label: m.rd.votes.anyPattern(patterns.length) },
                 ...patterns.map((p, i) => ({
                   value: String(i + 1),
-                  label: groupNames(p.majority),
+                  label: majorityName(report.groups, p.majority, lang, m),
                   glyph: <MajorityPattern entries={groups.map((g) => ({ code: g.code, side: p.majority.includes(g.code) ? ('in' as const) : ('out' as const) }))} groups={groups} size="word" decorative />,
                 })),
                 { value: 'rest', label: upperFirst(`${m.rd.votes.rest}, ${m.votes.notCounted}`) },

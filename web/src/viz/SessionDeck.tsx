@@ -4,8 +4,9 @@ import type { Group, GroupCode, Patterns, PatternSessionPoint, Scale, SessionHea
 import { listJoin, listParts, pct, useI18n } from '../i18n'
 import type { Messages } from '../i18n'
 import { type DeckSlide, axisFromLegislature, barValues, boxBlocks, boxColumns, campSides } from '../lib/deck'
-import { deckPlan, patternTemplate, slideText } from '../lib/deckText'
+import { deckPlan, patternTemplate, slideNames, slideText } from '../lib/deckText'
 import { abbrs } from '../lib/groups'
+import { majorityNaming } from '../lib/majorityName'
 import { useSwipe } from '../lib/useSwipe'
 import { CompareBars } from './CompareBars'
 import { SeatHall } from './SeatHall'
@@ -102,6 +103,25 @@ function nameList(names: string[], m: Messages): ReactNode {
   )
 }
 
+// Name mit den Kürzeln ohne Umbruch im Bindestrich («alle ausser Mitte-EVP und FDP»)
+function nowrapIn(text: string, names: string[]): ReactNode {
+  const out: ReactNode[] = []
+  let rest = text
+  names.forEach((n, i) => {
+    const at = rest.indexOf(n)
+    if (at < 0) return
+    out.push(
+      rest.slice(0, at),
+      <span key={i} className="nowrap">
+        {n}
+      </span>,
+    )
+    rest = rest.slice(at + n.length)
+  })
+  out.push(rest)
+  return out
+}
+
 // Satz einer Muster-Folie: Namen an der Stelle des ersten Platzhalters, die erste Anzahl als Link zur
 // Liste dieser Abstimmungen (ohne Ziel bleibt sie Text)
 function linkedSentence(text: string, count: number, names: ReactNode, href: string | null, title: string): ReactNode {
@@ -145,6 +165,11 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
 
   const codesText = (codes: GroupCode[]) => listJoin(abbrs(groups, codes, lang), m)
   const codesNode = (codes: GroupCode[]) => nameList(abbrs(groups, codes, lang), m)
+  // Name des Musters im Satz wie in lib/deckText.ts (slideNames), Kürzel ohne Umbruch
+  const slideNode = (s: Extract<DeckSlide<Patterns['items'][number]>, { kind: 'pattern' }>): ReactNode => {
+    const naming = s.role === 'among' ? null : majorityNaming(groups, s.item.majority)
+    return naming?.kind === 'except' ? nowrapIn(slideNames(s, groups, lang, m), abbrs(groups, naming.missing, lang)) : codesNode(s.item.majority)
+  }
   const sides = campSides(groups)
   const legislature = axisFromLegislature(report.axisBasis)
   // Kurzname in den Schritt-Knöpfen: gleichauf liegende Muster ohne Rangwort
@@ -178,7 +203,7 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
     return {
       key: `p${it.index}`,
       short: role === 'tie' ? m.deck.shortTie : (ord[i] ?? ord[ord.length - 1]),
-      sentence: linkedSentence(tpl(TOKEN[0], it.count, counted), it.count, codesNode(it.majority), countHref?.(it.majority) ?? null, m.rd.filter.toList(it.count)),
+      sentence: linkedSentence(tpl(TOKEN[0], it.count, counted), it.count, slideNode(s), countHref?.(it.majority) ?? null, m.rd.filter.toList(it.count)),
       text: slideText(s, textReport, k, lang, m),
       count: it.count,
       share: below ? null : it.share,

@@ -1,12 +1,13 @@
 import type { AggregateHead, GroupCode, ReportHead, SessionReport } from '../data/types'
-import { listJoin, pct, pick, useI18n } from '../i18n'
+import { pct, pick, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { councilCrumbs } from '../lib/crumbs'
 import { withStand } from '../lib/dataStatus'
-import { abbrs, groupColor, orderedGroups } from '../lib/groups'
+import { groupColor, orderedGroups } from '../lib/groups'
+import { majorityName } from '../lib/majorityName'
 import { usePageHead } from '../lib/pageHead'
 import { patternsOf } from '../lib/patterns'
 import { type CouncilSlug, groupPath, reportPath, sectionPath } from '../lib/route'
@@ -73,7 +74,6 @@ export function GroupPage({ report, session, council, scope, code, sessions, tit
   const total = report.councilSeats.total
   const patterns = patternsOf(report)
   const sessionBelow = !session || session.belowMinimum
-  const names = (codes: GroupCode[]) => listJoin(abbrs(groups, codes, lang), m)
 
   const abbr = pick(g.abbr, lang)
   const hall = introHall({ council: report.council, groups, councilSeats: report.councilSeats }, lang)
@@ -166,7 +166,7 @@ export function GroupPage({ report, session, council, scope, code, sessions, tit
               return (
                 <li key={it.index} className="card">
                   <PatternGlyph groups={groups} majority={it.majority} />
-                  <strong className="rd-gp-names">{names(it.majority)}</strong>
+                  <strong className="rd-gp-names">{majorityName(groups, it.majority, lang, m)}</strong>
                   <span className={`tag ${inMaj ? 'status-done' : 'tag-neutral'}`}>
                     {abbr} {inMaj ? m.group.inMajority : m.group.notInMajority}
                   </span>

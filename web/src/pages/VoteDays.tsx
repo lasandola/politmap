@@ -4,7 +4,7 @@ import { pick, useI18n } from '../i18n'
 import type { Messages } from '../i18n/de'
 import { Link } from '../layout/Link'
 import { Chevron, RdAccordion } from '../layout/RdParts'
-import { majorityName } from '../lib/majorityName'
+import { voteMajorityName } from '../lib/majorityName'
 import { isBusinessKey } from '../lib/keyVote'
 import { type CouncilSlug, votePath } from '../lib/route'
 import { markParts, markRanges } from '../lib/search'
@@ -207,6 +207,19 @@ export function VoteDays({ report, council, scope, votes, runsOpen = false, mark
   )
 }
 
+
+// Mehrheit einer Abstimmung kurz (Tafel MehrheitLesen, 20.12.2026, lib/majorityName.ts): «Alle ausser …»
+// nur, wenn alle übrigen Fraktionen dagegen stimmten; gespaltene, sich enthaltende oder abwesende
+// Fraktionen führen zu den Fraktionen der Mehrheit. Ohne Mehrheit leer, alle dabei «Alle Fraktionen».
+function voteName(groups: Group[], v: VoteSummary, lang: Lang, m: Messages): string {
+  const entries = patternOfVote(groups, v)
+  const inMaj = entries.filter((e) => e.side === 'in').map((e) => e.code)
+  if (!inMaj.length) return ''
+  if (inMaj.length === entries.length) return m.rd.votes.allGroups
+  const against = entries.filter((e) => e.side === 'out').map((e) => e.code)
+  return voteMajorityName(groups, inMaj, against, lang, m)
+}
+
 function DownIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
@@ -233,7 +246,7 @@ function mixParts(report: SessionReport, votes: VoteSummary[], lang: Lang, m: Me
   const counts = new Map<string, number>()
   for (const v of votes) {
     if (v.filtered) continue
-    const name = majorityName(report.groups, v, lang, m)
+    const name = voteName(report.groups, v, lang, m)
     if (name) counts.set(name, (counts.get(name) ?? 0) + 1)
   }
   const total = [...counts.values()].reduce((a, b) => a + b, 0)
@@ -309,7 +322,7 @@ function VoteRow({ v, report, council, scope, head, sub }: { v: VoteSummary; rep
   const patternText = usePatternText()
   const entries = patternOfVote(report.groups, v)
   const out = outcomeOf(v, report, lang, m)
-  const note = v.filtered ? (v.filterReason === 'tie' ? m.rd.votes.noteTie : m.rd.votes.noteNear) : majorityName(report.groups, v, lang, m)
+  const note = v.filtered ? (v.filterReason === 'tie' ? m.rd.votes.noteTie : m.rd.votes.noteNear) : voteName(report.groups, v, lang, m)
   const total = v.result.yes + v.result.no
   const share = total ? (v.result.yes / total) * 100 : 0
   return (

@@ -20,7 +20,7 @@ import { sessionBusinessesPath, sessionPagePath, storiesPath, useSearchParam, vo
 import { finalSide } from '../lib/sessionView'
 import { sessionTitle } from '../lib/sessions'
 import { useReportHead } from '../lib/useReport'
-import { stationVoteText } from '../lib/stationVote'
+import { stationMajorityName, stationVoteText } from '../lib/stationVote'
 import { committeeNames, localizedUrl } from '../lib/votes'
 import { AiSummary } from '../viz/AiText'
 import { Nugget, ReiseFigure } from '../viz/Nugget'
@@ -73,8 +73,7 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
   const classes = useMemo(() => rules.map((r) => decisionClasses(r)).find((c) => c) ?? null, [rules[0], rules[1]]) // eslint-disable-line react-hooks/exhaustive-deps
   const patterns = heads.flatMap(({ council, head }) => {
     const items = patternsOf(head)?.items ?? []
-    const groups = item.groups[council] ?? []
-    return items.length ? [{ council, names: items.map((p) => listJoin(abbrs(groups, p.majority, lang), m)), majority: items.map((p) => p.majority) }] : []
+    return items.length ? [{ council, majority: items.map((p) => p.majority) }] : []
   })
   const totalVotes = item.stations.reduce((n, s) => n + s.votes.length, 0)
   // Datenstand im Kopf wie auf allen Seiten: je Rat die jüngste Station, Sitzungstage aus ihrem Kopf
@@ -241,7 +240,7 @@ function StationList({ item, patterns }: { item: BusinessAcross; patterns: Reise
           >
             <ul className="rd-rows">
               {s.votes.map((v) => (
-                <StationRow key={v.id} v={v} lane={s.lane} scope={String(st.sessionId)} groups={groups} names={patterns.find((p) => p.council === s.lane)?.names ?? []} />
+                <StationRow key={v.id} v={v} lane={s.lane} scope={String(st.sessionId)} groups={groups} majorities={patterns.find((p) => p.council === s.lane)?.majority ?? []} />
               ))}
             </ul>
           </RdAccordion>
@@ -251,7 +250,7 @@ function StationList({ item, patterns }: { item: BusinessAcross; patterns: Reise
   )
 }
 
-function StationRow({ v, lane, scope, groups, names }: { v: StationVote; lane: CouncilKey; scope: string; groups: { code: GroupCode; abbr: LocalizedText }[]; names: string[] }) {
+function StationRow({ v, lane, scope, groups, majorities }: { v: StationVote; lane: CouncilKey; scope: string; groups: { code: GroupCode; abbr: LocalizedText }[]; majorities: GroupCode[][] }) {
   const { lang, m } = useI18n()
   const { subject, what } = stationVoteText(v, lang, m)
   const pi = patternOfVoteIndex(v)
@@ -272,7 +271,7 @@ function StationRow({ v, lane, scope, groups, names }: { v: StationVote; lane: C
         </span>
         {/* Mehrheit nach Namen statt «Muster 1» (Sar, 19.12.2026): die Reise zeigt keine Musterfarben mehr */}
         <span className="rd-row-pat">
-          <span className="rd-row-pat-t">{v.filtered ? m.votes.notCounted : pi != null && names[pi] ? m.rd.biz.rowMajority(names[pi]) : m.rd.biz.rowRest}</span>
+          <span className="rd-row-pat-t">{v.filtered ? m.votes.notCounted : pi != null && majorities[pi] ? m.rd.biz.rowMajority(stationMajorityName(v, groups, majorities[pi], lang, m)) : m.rd.biz.rowRest}</span>
         </span>
         <Chevron />
       </Link>

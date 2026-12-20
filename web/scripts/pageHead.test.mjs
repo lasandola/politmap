@@ -82,12 +82,22 @@ const report = (counted, extra = {}) => ({
   ...extra,
 })
 
-test('Kernsatz: Satz der ersten Folie, Fraktionen in der Folge des Berichts', () => {
+test('Kernsatz: Satz der ersten Folie, Name beginnt mit dem Unterschied (lib/majorityName.ts)', () => {
   for (const l of ['de', 'fr', 'it']) {
     const m = cat[l]
-    // Mehrheit B, A im Export; im Satz A vor B wie in groups
-    const names = listJoin([groups[0].abbr[l], groups[1].abbr[l]], m)
+    // Mehrheit B, A von A, B, C: es fehlt weniger, als dabei ist, also «alle ausser CC»
+    const names = m.majorityName.exceptInline([groups[2].abbr[l]], (xs) => listJoin(xs, m))
     assert.equal(deckLead(report(80), patterns, l, m), m.deck.first(names, 40, 80), l)
+  }
+})
+
+test('Kernsatz: Fraktionen der Mehrheit in der Folge des Berichts, wenn nicht weniger fehlen', () => {
+  const four = [...groups, { code: 'D', abbr: { de: 'DD', fr: 'DF', it: 'DI' } }]
+  for (const l of ['de', 'fr', 'it']) {
+    const m = cat[l]
+    // Mehrheit B, A von vier: Gleichstand, also die Mehrheit, A vor B wie in groups
+    const names = listJoin([groups[0].abbr[l], groups[1].abbr[l]], m)
+    assert.equal(deckLead(report(80, { groups: four }), patterns, l, m), m.deck.first(names, 40, 80), l)
   }
 })
 

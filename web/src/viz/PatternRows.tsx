@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import type { Group, PatternItem, Patterns, SessionReport } from '../data/types'
 import { listJoin, pct, useI18n } from '../i18n'
 import { abbrs } from '../lib/groups'
+import { majorityName, majorityNaming } from '../lib/majorityName'
 import { useSwitchFade } from '../lib/glide'
 import { useScaleText } from '../lib/useScaleText'
 import { PatternGlyph } from './PatternGlyph'
@@ -50,7 +51,10 @@ export function PatternRows({ report, patterns, groups, selected, onSelect, coun
       <div className="pr-list" role="group" aria-label={m.patterns.group}>
         {patterns.items.map((it) => {
           const on = selected === it.index
+          // Vorgelesen die ganze Zusammensetzung, sichtbar der Name, der mit dem Unterschied beginnt
           const label = names(it.majority)
+          const shown = majorityName(groups, it.majority, lang, m)
+          const except = majorityNaming(groups, it.majority).kind === 'except'
           const kind = it.type ? m.coalitionType[it.type] : ''
           const band = it.share != null && it.scale ? scaleText(it.scale) : ''
           return (
@@ -64,9 +68,9 @@ export function PatternRows({ report, patterns, groups, selected, onSelect, coun
               />
               <PatternGlyph groups={groups} majority={it.majority} />
               <span className="pr-label" aria-hidden="true">
-                <span className="pr-groups">{label}</span>
+                <span className="pr-groups">{shown}</span>
                 <span className="pr-sub">
-                  {it.others.length ? m.patterns.others(names(it.others)) : m.patterns.othersNone}
+                  {except ? m.patterns.members(label) : it.others.length ? m.patterns.others(names(it.others)) : m.patterns.othersNone}
                   {kind && ` · ${kind}`}
                 </span>
               </span>

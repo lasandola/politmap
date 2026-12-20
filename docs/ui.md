@@ -109,7 +109,15 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Muster heissen nur nach den Fraktionen, mit Zeichen (Mehrheit oben, übrige unten); keine Etiketten
   wie «bürgerlich» (A34). Lagerübergreifend gefüllt, ein Lager umrandet, gleich stark (A35).
 - Geschlossenheit und Zugehörigkeit zu Mustern nur als Anzahl, nie als Erfolgsquote; keine Ranglisten
-  und keine Sortierung von Fraktionen (A37).
+  und keine Sortierung von Fraktionen (A37). Ausnahme (20.12.2026, Tafel MehrheitLesen): Über der
+  Musterliste zeigen Säulen je Fraktion, wie oft sie in der Mehrheit war (`majorityShare`, Anzahl und
+  Prozent), in fester Folge, unsortiert; der Satz darüber nennt nur die Fraktion mit der höchsten Anzahl,
+  bei Gleichstand alle. Unter der Mindestzahl nur Anzahlen. Am Handy (Behälter unter 360 px) Balken.
+- Musternamen beginnen mit dem Unterschied (20.12.2026): Fehlen weniger Fraktionen, als dabei sind,
+  heisst eine Mehrheit «Alle ausser ‹Fraktionen›» («alle» = Fraktionen des Rats im Ausschnitt), sonst
+  ‹Fraktionen der Mehrheit›; Gleichstand nennt die Mehrheit (`lib/majorityName.ts`). Bei einer einzelnen
+  Abstimmung nur, wenn alle fehlenden Fraktionen dagegen stimmten. Vorgelesen wird immer die ganze
+  Zusammensetzung.
 - Halbrund: Präsidium und Sitze ohne ausgewertete Fraktion vorne in der Mitte, nie am Bogenende; «Übrige»
   nur als Anzahl, nie nach Stimme aufgeteilt.
 - Im Mehrheitsrechner keine Erfolgszahl für eine einzelne Fraktion. Keine Schätzfragen an Besuchende.
@@ -144,11 +152,11 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   entscheidende Abstimmung hohl mit Rand; Legende nur Beschlüsse und «umrandet». Das Muster steht in der
   Vorschau: mit Maus beim Darüberfahren über ein Kästchen (bleibt beim Überfahren offen, Esc schliesst), auf
   Touch (`hover: none` oder grober Zeiger) ist ein Tag die Tippfläche und öffnet direkt unter der Vorlage
-  eine Tageskarte mit ‹ › und Schliessen. «Alle Abstimmungen» nennt «Mehrheit: ‹Fraktionen›» statt «Muster 1».
+  eine Tageskarte mit ‹ › und Schliessen. «Alle Abstimmungen» nennt «Mehrheit: ‹Name›» statt «Muster 1» (Namensregel oben).
 - Liste der Abstimmungen ohne Musterlegende (19.12.2026): Jede Zeile zeigt das Mehrheitsmuster der
   Abstimmung (Kacheln in Fraktionsfarben, oben Mehrheit, unten Minderheit, auf der Linie gespalten) und
-  darunter die Notiz «Mehrheit: ‹Fraktionen›», bei nicht gezählten «Nicht gezählt: …». Vorgelesen wird das
-  ganze Muster. Auch der Filter nennt «Mehrheit» mit Zeichen und Fraktionsnamen, nie «Muster n».
+  darunter die Notiz «Mehrheit: ‹Name›» (Namensregel oben), bei nicht gezählten «Nicht gezählt: …». Vorgelesen
+  wird das ganze Muster. Auch der Filter nennt «Mehrheit» mit Zeichen und Namen, nie «Muster n».
 - Unter 30 gezählten Abstimmungen nur Anzahlen, auch in Teilen-Bildern und kopierten Sätzen (M5).
 - Graue Sitze: «ohne ausgewertete Fraktion».
 - Datenstand im Kopf jeder Seite als Kapsel (`layout/StandCapsule.tsx`, 16.12.2026): ein Wert für alle
@@ -273,7 +281,7 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   worum es geht, was es zeigt, wozu (`.ws-explain`, Texte in `content/seiten/workshop.json`). Ohne Zahlen,
   gültig für Session und Legislatur; die Rechnung erklärt die Einleitung darunter. Dazu aus dem Export: der
   Vergleich mit früheren Sessionen bei Frage 1 (`crossCampScale`) und wie sicher Achse und Zentrum sind
-  (`explainedVariance`, Bootstrap). `majorityShare` je Fraktion bleibt weg: Erfolgsquote (A37).
+  (`explainedVariance`, Bootstrap). `majorityShare` je Fraktion steht hier nicht; es steht über den Musterlisten (Ausnahme zu A37 oben).
 - Seiten beider Räte: Zeitraum-Wähler ohne Thema (A63): «Session» führt zur neusten Session der
   Legislatur, das Raster zu den Session-Seiten, «Legislatur» direkt auf die Legislatur beider Räte
   `/{lang}/leg{n}/` (dort gewählt; ohne ausgewertete Legislatur gesperrt). Die Legislatur je Rat erreicht man über «Zu den Räten»

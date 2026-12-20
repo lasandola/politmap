@@ -2,6 +2,7 @@ import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import type { Group, GroupCode, PatternItem, SessionHead } from '../data/types'
 import { listJoin, pct, pick, useI18n } from '../i18n'
 import { abbrs, groupColor, orderedGroups } from '../lib/groups'
+import { majorityName } from '../lib/majorityName'
 import { Link } from '../layout/Link'
 import { groupPath, splitSessionId } from '../lib/route'
 import { arcPoints } from '../lib/seats'
@@ -249,8 +250,6 @@ export function PatternHemicycle({ slides, onSlide, compact = false }: Props) {
   )
 
   if (!slide || !item) return null
-  const names = (codes: GroupCode[]) => listJoin(abbrs(groups, codes, lang), m)
-  const label = names(item.majority)
   const share = item.share != null ? pct(item.share) : null
   const on = new Set(item.majority)
   const auto = playing && k > 1
@@ -337,7 +336,7 @@ export function PatternHemicycle({ slides, onSlide, compact = false }: Props) {
                 <p className="phemi-kicker">{m.home.hemi.inMajority}</p>
                 <div className="phemi-label">
                   <PatternGlyph groups={groups} majority={item.majority} size="row" />
-                  <span>{label}</span>
+                  <span>{majorityName(groups, item.majority, lang, m)}</span>
                 </div>
               </div>
             ) : (
@@ -345,7 +344,7 @@ export function PatternHemicycle({ slides, onSlide, compact = false }: Props) {
                 <p className="phemi-kicker">{m.home.hemi.inMajority}</p>
                 <div className="phemi-label">
                   <PatternGlyph groups={orderedGroups(x.seatsFrom)} majority={x.item.majority} size="row" />
-                  <span>{nameOf(x)}</span>
+                  <span>{majorityName(orderedGroups(x.seatsFrom), x.item.majority, lang, m)}</span>
                 </div>
               </div>
             ),

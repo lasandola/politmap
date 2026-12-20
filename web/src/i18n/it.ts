@@ -13,6 +13,22 @@ const al = (day: string) => (/^(8|11)(?!\d)/.test(day) ? 'all’' : 'al ')
 const homeTexts = localize(home, 'it', 'home')
 const nuggetTexts = localize(nuggets, 'it', 'nuggets')
 
+// Artikel nur bei einer fehlenden Fraktion («Tutti tranne l’UDC»); mehrere oder ein unbekanntes Kürzel
+// ohne Artikel («Tutti tranne Verdi e PS»), wie im freigegebenen Wortlaut
+const IT_ARTICLE: Record<string, string> = {
+  UDC: 'l’UDC',
+  PS: 'il PS',
+  Verdi: 'i Verdi',
+  PLR: 'il PLR',
+  PVL: 'il PVL',
+  'Centro-PEV': 'il Centro-PEV',
+  Centro: 'il Centro',
+  PPD: 'il PPD',
+  PBD: 'il PBD',
+}
+const itNames = (names: string[], join: (xs: string[]) => string) =>
+  names.length === 1 && Object.hasOwn(IT_ARTICLE, names[0]) ? IT_ARTICLE[names[0]] : join(names)
+
 const it: Messages = {
   locale: 'it-CH',
   langName: 'Italiano',
@@ -22,6 +38,18 @@ const it: Messages = {
   languages: 'Lingua',
   theme: { toDark: 'Passa alla modalità scura', toLight: 'Passa alla modalità chiara' },
   punct: { colon: ': ', semicolon: '; ', percent: '\u00a0%' },
+  // Artikel nur bei einer fehlenden Fraktion (siehe IT_ARTICLE)
+  majorityName: {
+    except: (names, join) => `Tutti tranne ${itNames(names, join)}`,
+    exceptInline: (names, join) => `tutti tranne ${itNames(names, join)}`,
+  },
+  majorityShare: {
+    title: 'Quante volte ogni gruppo è stato nella maggioranza?',
+    listTitle: 'Le maggioranze più frequenti',
+    lead: (names, n, of, share) => `Più spesso nella maggioranza: ${names}, in ${n} votazioni su ${of}${share ? ` (${share})` : ''}.`,
+    of: (n, of) => `${n} su ${of}`,
+    item: (name, n, of, spoken) => `${name}: nella maggioranza in ${n} votazioni su ${of}${spoken != null ? `, ${spoken} per cento` : ''}`,
+  },
   nav: {
     label: 'Navigazione principale',
     report: 'Bilancio',
@@ -714,6 +742,7 @@ const it: Messages = {
     colShareOnly: 'Quota',
     others: (groups) => `non nella maggioranza: ${groups}`,
     othersNone: 'tutti i gruppi nella maggioranza',
+    members: (groups) => `nella maggioranza: ${groups}`,
     of: (counted) => `su ${counted}`,
     rowAria: (groups, n, counted, kind) => `${groups} hanno formato la maggioranza: ${n} volte su ${counted}${kind ? `, ${kind}` : ''}.`,
     other: (n, k) => `Altri: ${n === 1 ? '1 votazione' : `${n} votazioni`} in ${k === 1 ? '1 altra composizione' : `${k} altre composizioni`}.`,
@@ -1419,6 +1448,7 @@ const it: Messages = {
     },
     filter: {
       majority: (names) => `solo le votazioni in cui esattamente ${names} erano nella maggioranza`,
+      majorityExcept: (names) => `solo le votazioni in cui ${names} erano nella maggioranza`,
       counted: 'solo le votazioni contate',
       business: (number) => `solo le votazioni su ${number}`,
       businessAny: 'solo le votazioni su questo oggetto',

@@ -7,6 +7,22 @@ import type { Messages } from './de'
 const homeTexts = localize(home, 'fr', 'home')
 const nuggetTexts = localize(nuggets, 'fr', 'nuggets')
 
+// Artikel vor dem Kürzel in «Tous sauf l’UDC». Unbekanntes Kürzel (ältere Exporte): die ganze Liste ohne
+// Artikel, damit nie beide Formen gemischt stehen.
+const FR_ARTICLE: Record<string, string> = {
+  UDC: 'l’UDC',
+  PS: 'le PS',
+  Verts: 'les Verts',
+  PLR: 'le PLR',
+  PVL: 'le PVL',
+  'Centre-PEV': 'le Centre-PEV',
+  Centre: 'le Centre',
+  PDC: 'le PDC',
+  PBD: 'le PBD',
+}
+const frWithArticles = (names: string[], join: (xs: string[]) => string) =>
+  join(names.every((n) => Object.hasOwn(FR_ARTICLE, n)) ? names.map((n) => FR_ARTICLE[n]) : names)
+
 const fr: Messages = {
   locale: 'fr-CH',
   langName: 'Français',
@@ -16,6 +32,18 @@ const fr: Messages = {
   languages: 'Langue',
   theme: { toDark: 'Passer au mode sombre', toLight: 'Passer au mode clair' },
   punct: { colon: '\u202f: ', semicolon: '\u202f; ', percent: '\u202f%' },
+  // Mit Artikel, wenn jedes Kürzel einen bekannten hat, sonst ohne (lib/majorityName.ts)
+  majorityName: {
+    except: (names, join) => `Tous sauf ${frWithArticles(names, join)}`,
+    exceptInline: (names, join) => `tous sauf ${frWithArticles(names, join)}`,
+  },
+  majorityShare: {
+    title: 'Combien de fois chaque groupe était-il dans la majorité\u202f?',
+    listTitle: 'Les majorités les plus fréquentes',
+    lead: (names, n, of, share) => `Le plus souvent dans la majorité\u202f: ${names}, lors de ${n} votes sur ${of}${share ? ` (${share})` : ''}.`,
+    of: (n, of) => `${n} sur ${of}`,
+    item: (name, n, of, spoken) => `${name}\u202f: dans la majorité lors de ${n} votes sur ${of}${spoken != null ? `, ${spoken} pour cent` : ''}`,
+  },
   nav: {
     label: 'Navigation principale',
     report: 'Bilan',
@@ -713,6 +741,7 @@ const fr: Messages = {
     colShareOnly: 'Part',
     others: (groups) => `pas dans la majorité : ${groups}`,
     othersNone: 'tous les groupes dans la majorité',
+    members: (groups) => `dans la majorité\u202f: ${groups}`,
     of: (counted) => `sur ${counted}`,
     rowAria: (groups, n, counted, kind) => `${groups} ont formé la majorité : ${n} fois sur ${counted}${kind ? `, ${kind}` : ''}.`,
     other: (n, k) => `Autres : ${n === 1 ? '1 vote' : `${n} votes`} dans ${k === 1 ? '1 autre composition' : `${k} autres compositions`}.`,
@@ -1414,6 +1443,7 @@ const fr: Messages = {
     },
     filter: {
       majority: (names) => `uniquement les votes où exactement ${names} étaient dans la majorité`,
+      majorityExcept: (names) => `uniquement les votes où ${names} étaient dans la majorité`,
       counted: 'uniquement les votes comptés',
       business: (number) => `uniquement les votes sur ${number}`,
       businessAny: 'uniquement les votes sur cet objet',

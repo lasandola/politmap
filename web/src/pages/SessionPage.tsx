@@ -12,6 +12,7 @@ import { PeriodPicker } from '../layout/PeriodPicker'
 import { filterSearch } from '../lib/voteFilter'
 import { councilsOf, latestDownload } from '../lib/combined'
 import { abbrs } from '../lib/groups'
+import { majorityName } from '../lib/majorityName'
 import { withStand } from '../lib/dataStatus'
 import { usePageHead } from '../lib/pageHead'
 import { type CouncilSlug, businessPath, reportPath, reportVotesPath, sessionBusinessesPath } from '../lib/route'
@@ -326,7 +327,7 @@ function MajNames({ council }: { council: SessionBothCouncil }) {
   if (!maj) return null
   return (
     <>
-      {listJoin(abbrs(council.groups, maj.majority, lang), m)}
+      {majorityName(council.groups, maj.majority, lang, m)}
       {maj.tied > 0 && `, ${m.sessionPage.majTied(maj.tied)}`}
       {maj.among && <span className="tg-among">{` (${m.sessionPage.majAmong})`}</span>}
     </>

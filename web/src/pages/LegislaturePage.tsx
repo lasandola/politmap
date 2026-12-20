@@ -153,6 +153,8 @@ export function LegislaturePage({ report, council, scope, sessions, title }: Pro
                 return reportPath(lang, x.council, x.scope)
               }}
               minVotes={report.minVotes}
+              shares={report.majorityShare}
+              below={report.belowMinimum}
               countHref={(majority) => `${sectionPath(lang, 'votes', council, scope)}${filterSearch({ majority })}`}
               sessionCountHref={(id, majority) => {
                 const x = splitSessionId(id)
