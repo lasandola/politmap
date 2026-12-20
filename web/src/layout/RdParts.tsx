@@ -53,6 +53,9 @@ export function RdAccordion({
   count,
   title,
   icon,
+  meta,
+  aside,
+  asideLabel,
   open,
   onToggle,
   children,
@@ -62,6 +65,9 @@ export function RdAccordion({
   count?: string
   title: string
   icon?: ReactNode // Zeichen vor dem Titel (Themen)
+  meta?: ReactNode // Zeile unter dem Titel (Abstimmungsliste: Sitzungstag, Anzahl)
+  aside?: ReactNode // rechts vor dem Pfeil, auch zugeklappt sichtbar (Abstimmungsliste: Mehrheiten des Tages); nur Bild
+  asideLabel?: string // dasselbe als Text, als Beschreibung des Knopfs ausserhalb der Überschrift vorgelesen
   open: boolean
   onToggle: () => void
   children: ReactNode
@@ -70,7 +76,14 @@ export function RdAccordion({
   return (
     <div className={`accordion rd-acc${open ? ' is-open' : ''}`}>
       <H className="rd-acc-h">
-        <button type="button" className="accordion-btn rd-acc-btn" aria-expanded={open} aria-controls={`${id}-body`} onClick={onToggle}>
+        <button
+          type="button"
+          className="accordion-btn rd-acc-btn"
+          aria-expanded={open}
+          aria-controls={`${id}-body`}
+          aria-describedby={asideLabel ? `${id}-aside` : undefined}
+          onClick={onToggle}
+        >
           <span className="rd-acc-label">
             {count && <span className="rd-acc-n">{count}</span>}
             {icon ? (
@@ -83,12 +96,23 @@ export function RdAccordion({
             ) : (
               <span className="rd-acc-t">{title}</span>
             )}
+            {meta && <span className="rd-acc-meta">{meta}</span>}
           </span>
+          {aside && (
+            <span className="rd-acc-aside" aria-hidden="true">
+              {aside}
+            </span>
+          )}
           <svg className="rd-chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
       </H>
+      {asideLabel && (
+        <span id={`${id}-aside`} className="visually-hidden">
+          {asideLabel}
+        </span>
+      )}
       <div className="accordion-body rd-acc-body" id={`${id}-body`} hidden={!open}>
         {children}
       </div>

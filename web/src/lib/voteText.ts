@@ -30,3 +30,37 @@ export function yesMeaning(meaningYes: LocalizedText | null | undefined, rules: 
   if (texts.some((t) => reject.has(t))) return 'reject'
   return null
 }
+
+// Ja-Bedeutung einer Abstimmung nach der Regel der Stories (pipeline/export/stories.py, _yes_means): zuerst der Text
+// der letzten Klammer am Ende von meaningYes (de, fr) gegen stories.yes_means_adopt/_reject, bei Gesamt-
+// und Schlussabstimmungen ersatzweise der Text ohne diese Klammer gegen *_text. Widersprechen sich de
+// und fr, oder passt nichts: null (dann kein Urteil zeigen). Bei Vorstössen heisst Ja oft «keine Folge
+// geben»: «angenommen» wäre dort falsch verstanden. Die Liste (VoteDays) nimmt ersatzweise yesMeaning
+// (ganzer Wortlaut gleich einer Formel, wie die Seite der Abstimmung). Ändert keine Zahl.
+const PAREN_END = /\(([^()]*)\)\s*$/
+export function yesMeansOf(
+  v: { meaningYes?: LocalizedText | null; voteType: VoteType },
+  rules: Record<string, unknown> | undefined,
+): { meaning: 'adopt' | 'reject'; word: string } | null {
+  const adopt = new Set(list(rules, 'yes_means_adopt'))
+  const reject = new Set(list(rules, 'yes_means_reject'))
+  const adoptText = new Set(list(rules, 'yes_means_adopt_text'))
+  const rejectText = new Set(list(rules, 'yes_means_reject_text'))
+  const whole = v.voteType === 'overall' || v.voteType === 'final'
+  const found = new Map<'adopt' | 'reject', string>()
+  for (const text of [v.meaningYes?.de, v.meaningYes?.fr]) {
+    if (!text) continue
+    const m = PAREN_END.exec(text)
+    const word = m ? norm(m[1]) : null
+    if (word != null && adopt.has(word)) found.set('adopt', word)
+    else if (word != null && reject.has(word)) found.set('reject', word)
+    else if (whole) {
+      const head = norm(m ? text.slice(0, m.index) : text)
+      if (adoptText.has(head)) found.set('adopt', head)
+      else if (rejectText.has(head)) found.set('reject', head)
+    }
+  }
+  if (found.size !== 1) return null
+  const [[meaning, word]] = [...found.entries()]
+  return { meaning, word }
+}
