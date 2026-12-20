@@ -31,11 +31,12 @@ export function yesMeaning(meaningYes: LocalizedText | null | undefined, rules: 
   return null
 }
 
-// Ja-Bedeutung einer Abstimmung wie die Stories (pipeline/export/stories.py, _yes_means): zuerst der Text
+// Ja-Bedeutung einer Abstimmung nach der Regel der Stories (pipeline/export/stories.py, _yes_means): zuerst der Text
 // der letzten Klammer am Ende von meaningYes (de, fr) gegen stories.yes_means_adopt/_reject, bei Gesamt-
 // und Schlussabstimmungen ersatzweise der Text ohne diese Klammer gegen *_text. Widersprechen sich de
 // und fr, oder passt nichts: null (dann kein Urteil zeigen). Bei Vorstössen heisst Ja oft «keine Folge
-// geben»: «angenommen» wäre dort falsch verstanden. Ändert keine Zahl.
+// geben»: «angenommen» wäre dort falsch verstanden. Die Liste (VoteDays) nimmt ersatzweise yesMeaning
+// (ganzer Wortlaut gleich einer Formel, wie die Seite der Abstimmung). Ändert keine Zahl.
 const PAREN_END = /\(([^()]*)\)\s*$/
 export function yesMeansOf(
   v: { meaningYes?: LocalizedText | null; voteType: VoteType },

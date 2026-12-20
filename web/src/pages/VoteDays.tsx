@@ -109,6 +109,7 @@ export function VoteDays({ report, council, scope, votes, runsOpen = false, mark
               </>
             }
             aside={<DayMix report={report} votes={votes} />}
+            asideLabel={mixLabel(report, votes, lang, m)}
             open={isOpen}
             onToggle={() => setOpen((o) => ({ ...o, [key]: !isOpen }))}
           >
@@ -180,7 +181,7 @@ export function VoteDays({ report, council, scope, votes, runsOpen = false, mark
                         </span>
                         <span className="vl-quiet-t">
                           <strong>{m.rd.votes.quiet(hushed.length)}</strong>
-                          <span>{hushed.map((v) => [v.business.number, pick(v.business.title, lang).trim()].filter(Boolean).join(' ')).join('; ')}</span>
+                          <span>{hushed.map((v) => [v.business.number, pick(v.business.title, lang).trim()].filter(Boolean).join(' ')).join(m.punct.semicolon)}</span>
                         </span>
                         <span className="vl-quiet-go">
                           {m.rd.votes.quietShow}
@@ -217,7 +218,8 @@ function DownIcon() {
 // Gegenstand der Abstimmung im Wortlaut der Quelle, sonst die Art (Gesamtabstimmung, Eintreten …)
 function subjectOf(v: VoteSummary, report: SessionReport, lang: Lang, m: Messages): string {
   const s = localSubject(shownSubject(pick(v.subject ?? undefined, lang), v.voteType, report.source.rules, m.voteType[v.voteType]), lang)
-  return s || m.voteType[v.voteType]
+  // Nur ein Klammerzusatz der Quelle («(gilt auch für …)») sagt nicht, worüber abgestimmt wurde
+  return s && !s.startsWith('(') ? s : m.voteType[v.voteType]
 }
 
 // Vorlage mit amtlichem Titel, wenn das Geschäft an diesem Tag mehrere hat
@@ -226,9 +228,8 @@ function draftOf(v: VoteSummary, lang: Lang, m: Messages): string {
   return m.rd.votes.draftLine(v.draft.number, pick(v.draft.title ?? undefined, lang).trim())
 }
 
-// Häufigste Mehrheiten des Tages (gezählte Abstimmungen), als Balken mit Namen; auch zugeklappt sichtbar
-function DayMix({ report, votes }: { report: SessionReport; votes: VoteSummary[] }) {
-  const { lang, m } = useI18n()
+// Häufigste Mehrheiten des Tages (gezählte Abstimmungen): die MIX_TOP häufigsten und der Rest
+function mixParts(report: SessionReport, votes: VoteSummary[], lang: Lang, m: Messages) {
   const counts = new Map<string, number>()
   for (const v of votes) {
     if (v.filtered) continue
@@ -236,14 +237,26 @@ function DayMix({ report, votes }: { report: SessionReport; votes: VoteSummary[]
     if (name) counts.set(name, (counts.get(name) ?? 0) + 1)
   }
   const total = [...counts.values()].reduce((a, b) => a + b, 0)
-  if (!total) return null
   const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, MIX_TOP)
   const rest = total - top.reduce((a, [, c]) => a + c, 0)
-  const parts = [...top.map(([name, c], i) => ({ name, c, i })), ...(rest ? [{ name: m.rd.votes.mixRest(rest), c: rest, i: MIX_TOP }] : [])]
+  return total ? [...top.map(([name, c], i) => ({ name, c, i })), ...(rest ? [{ name: m.rd.votes.mixRest(rest), c: rest, i: MIX_TOP }] : [])] : []
+}
+
+function mixLabel(report: SessionReport, votes: VoteSummary[], lang: Lang, m: Messages): string {
+  const parts = mixParts(report, votes, lang, m)
+  if (!parts.length) return ''
+  return `${m.rd.votes.mixTitle}${m.punct.colon}${parts.map((p) => (p.i < MIX_TOP ? m.rd.votes.mixItem(p.c, p.name) : p.name)).join(', ')}`
+}
+
+// Als Balken mit Namen, auch zugeklappt sichtbar; vorgelesen über mixLabel (Beschreibung des Knopfs)
+function DayMix({ report, votes }: { report: SessionReport; votes: VoteSummary[] }) {
+  const { lang, m } = useI18n()
+  const parts = mixParts(report, votes, lang, m)
+  if (!parts.length) return null
   return (
     <span className="vl-mix">
       <span className="vl-mix-h">{m.rd.votes.mixTitle}</span>
-      <span className="vl-mix-b" aria-hidden="true">
+      <span className="vl-mix-b">
         {parts.map((p) => (
           <span key={p.i} className={`vl-mix-${p.i}`} style={{ flexGrow: p.c }} />
         ))}
@@ -251,11 +264,10 @@ function DayMix({ report, votes }: { report: SessionReport; votes: VoteSummary[]
       <span className="vl-mix-l">
         {parts.map((p) => (
           <span key={p.i}>
-            <i className={`vl-mix-${p.i}`} aria-hidden="true" />
+            <i className={`vl-mix-${p.i}`} />
             {p.i < MIX_TOP ? (
               <>
-                <b aria-hidden="true">{p.c}</b> <span aria-hidden="true">{p.name}</span>
-                <span className="visually-hidden">{m.rd.votes.mixItem(p.c, p.name)}</span>
+                <b>{p.c}</b> {p.name}
               </>
             ) : (
               p.name
@@ -274,6 +286,8 @@ function outcomeOf(v: VoteSummary, report: SessionReport, lang: Lang, m: Message
   const r = m.rd.votes
   if (v.result.outcome === 'undetermined') return { word: r.outTie, tone: 'side', yesMeant: '' }
   const yes = v.result.outcome === 'accepted'
+  // Qualifiziertes Mehr (Ausgabenbremse): mehr Ja als Nein, aber zu wenig Ja; dann nicht «Nein setzt sich durch»
+  const side = () => (yes ? r.outYes : v.result.qualifiedMajority && v.result.yes > v.result.no ? r.outQualified : r.outNo)
   // Wie die Stories (Klammertext), sonst wie die Seite der Abstimmung (ganzer Wortlaut gleich einer Formel)
   const whole = yesMeaning(v.meaningYes, report.source.rules)
   const ym = yesMeansOf(v, report.source.rules) ?? (whole ? { meaning: whole, word: (v.meaningYes?.de ?? '').toLowerCase() } : null)
@@ -286,8 +300,8 @@ function outcomeOf(v: VoteSummary, report: SessionReport, lang: Lang, m: Message
   // Wortlaut der Quelle; in fr und it nur, wenn er dort nicht bloss deutsch steht (keine Siegersprache)
   const text = pick(v.meaningYes, lang).trim()
   const own = lang === 'de' || (!!text && text !== (v.meaningYes?.de ?? '').trim())
-  if (!own) return { word: yes ? r.outYes : r.outNo, tone: 'side', yesMeant: '' }
-  return { word: yes ? r.outYes : r.outNo, tone: 'side', yesMeant: text ? r.yesMeant(text) : '' }
+  if (!own) return { word: side(), tone: 'side', yesMeant: '' }
+  return { word: side(), tone: 'side', yesMeant: text ? r.yesMeant(text) : '' }
 }
 
 function VoteRow({ v, report, council, scope, head, sub }: { v: VoteSummary; report: SessionReport; council: CouncilSlug; scope: string; head: ReactNode; sub: string }) {
