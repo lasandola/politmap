@@ -18,6 +18,23 @@ const de = {
   theme: { toDark: 'Zu dunkler Darstellung wechseln', toLight: 'Zu heller Darstellung wechseln' },
   // Satzzeichen, die der Code zwischen Teile setzt (fr: schmales geschütztes Leerzeichen davor)
   punct: { colon: ': ', semicolon: '; ', percent: '\u00a0%' },
+  // Name einer Mehrheit, der mit dem Unterschied beginnt (lib/majorityName.ts): names sind die fehlenden
+  // Fraktionen in der Darstellungsfolge, join die Aufzählung der Sprache
+  majorityName: {
+    except: (names: string[], join: (xs: string[]) => string) => `Alle ausser ${join(names)}`,
+    exceptInline: (names: string[], join: (xs: string[]) => string) => `alle ausser ${join(names)}`,
+  },
+  // Wer war wie oft in der Mehrheit? (viz/MajorityShare.tsx, majorityShare des Berichts). share: Prozent als
+  // Text oder null unter der Mindestzahl; spoken: ganze Prozent für Leseprogramme
+  majorityShare: {
+    title: 'Wer war wie oft in der Mehrheit?',
+    // Zwischentitel über der Musterliste, wenn die Säulen darüber stehen
+    listTitle: 'Die häufigsten Mehrheiten',
+    lead: (names: string, n: number, of: number, share: string | null) => `Am häufigsten in der Mehrheit: ${names}, in ${n} von ${of} Abstimmungen${share ? ` (${share})` : ''}.`,
+    of: (n: number, of: number) => `${n} von ${of}`,
+    item: (name: string, n: number, of: number, spoken: number | null) =>
+      `${name}: in ${n} von ${of} Abstimmungen in der Mehrheit${spoken != null ? `, ${spoken} Prozent` : ''}`,
+  },
   nav: {
     label: 'Hauptnavigation',
     report: 'Bilanz',
@@ -764,6 +781,8 @@ const de = {
     colShareOnly: 'Anteil',
     others: (groups: string) => `nicht in der Mehrheit: ${groups}`,
     othersNone: 'alle Fraktionen in der Mehrheit',
+    // Unterzeile, wenn der Name die fehlenden Fraktionen nennt («Alle ausser SVP»)
+    members: (groups: string) => `in der Mehrheit: ${groups}`,
     of: (counted: number) => `von ${counted}`,
     rowAria: (groups: string, n: number, counted: number, kind: string) => `${groups} bildeten die Mehrheit: ${n} von ${counted} Mal${kind ? `, ${kind}` : ''}.`,
     other: (n: number, k: number) =>
@@ -1481,6 +1500,8 @@ const de = {
     },
     filter: {
       majority: (names: string) => `nur Abstimmungen, in denen genau ${names} bei der Mehrheit waren`,
+      // names: «alle ausser SVP» (lib/majorityName.ts), schon genau
+      majorityExcept: (names: string) => `nur Abstimmungen, in denen ${names} bei der Mehrheit waren`,
       counted: 'nur gezählte Abstimmungen',
       business: (number: string) => `nur Abstimmungen zu ${number}`,
       businessAny: 'nur Abstimmungen zu diesem Geschäft',

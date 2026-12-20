@@ -1,9 +1,9 @@
 import { type Dispatch, type SetStateAction } from 'react'
 import type { Group, SessionReport, VoteSummary } from '../data/types'
-import { formatDayShort, listJoin, pick, useI18n } from '../i18n'
+import { formatDayShort, pick, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
 import { Chevron, RdAccordion } from '../layout/RdParts'
-import { abbrs } from '../lib/groups'
+import { voteMajorityName } from '../lib/majorityName'
 import { isBusinessKey } from '../lib/keyVote'
 import { type CouncilSlug, votePath } from '../lib/route'
 import { markParts, markRanges } from '../lib/search'
@@ -135,7 +135,9 @@ function VoteRow({ v, report, council, scope, alone }: { v: VoteSummary; report:
   const patternText = usePatternText()
   const entries = patternOfVote(report.groups, v)
   const inMajority = entries.filter((e) => e.side === 'in').map((e) => e.code)
-  const note = v.filtered ? m.rd.biz.tipFiltered : inMajority.length ? m.rd.biz.rowMajority(listJoin(abbrs(report.groups, inMajority, lang), m)) : ''
+  // «Alle ausser …» nur, wenn alle übrigen Fraktionen dagegen stimmten (lib/majorityName.ts)
+  const against = entries.filter((e) => e.side === 'out').map((e) => e.code)
+  const note = v.filtered ? m.rd.biz.tipFiltered : inMajority.length ? m.rd.biz.rowMajority(voteMajorityName(report.groups, inMajority, against, lang, m)) : ''
   // Umrandet nur, wo es etwas hervorhebt: Steht die Abstimmung über einen Vorstoss allein in ihrer
   // Gruppe, bleibt sie ohne Rahmen (sonst wären in Sessionen mit vielen Vorstössen fast alle umrandet)
   const key = isBusinessKey(v) && !(alone && v.voteType === 'proposal')

@@ -21,6 +21,7 @@ import { filterSearch } from '../lib/voteFilter'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { BusinessCards } from '../viz/BusinessCards'
 import { MajorityFigure, Nugget, ReiseFigure } from '../viz/Nugget'
+import { MajorityShare } from '../viz/MajorityShare'
 import { PatternRows } from '../viz/PatternRows'
 import { SessionDeck } from '../viz/SessionDeck'
 import type { IndexedSession } from '../viz/Timeline'
@@ -131,6 +132,16 @@ export function ReportPage({ report, sessions, title: pageTitle }: { report: Ses
           title={m.patterns.title(k)}
           sub={m.patterns.subCounted(counted)}
         >
+          {/* Wer war wie oft in der Mehrheit? Über der Musterliste, aus majorityShare des Berichts; darunter
+              der Zwischentitel der Musterliste wie in der Legislaturkarte (CouncilPatternCard) */}
+          {report.majorityShare?.length > 0 && (
+            <>
+              <div className="card card-l rd-pad rd-ms-card">
+                <MajorityShare groups={groups} shares={report.majorityShare} below={below} />
+              </div>
+              <h3 className="rd-h3 rd-prow-h">{m.majorityShare.listTitle}</h3>
+            </>
+          )}
           {/* Klasse kpis: Überwachung und Rauchtest verlangen hier mindestens eine Ziffer, vorgerendert
               und live gleich (Anzahl und Anteil je Muster aus dem Export) */}
           <div className="kpis rd-pkpis">

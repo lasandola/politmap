@@ -5,6 +5,7 @@ import { Link } from '../layout/Link'
 import { NewMark } from '../layout/NewMark'
 import { NumLink } from '../layout/NumLink'
 import { abbrs } from '../lib/groups'
+import { majorityName } from '../lib/majorityName'
 import { staggerDelays } from '../lib/highlight'
 import { motionAllowed, motionEase, motionMs } from '../lib/motion'
 import { patternOfVoteIndex } from '../lib/patterns'
@@ -72,7 +73,7 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
           {patterns.items.slice(0, 4).map((it, j) => (
             <li key={it.index}>
               <i className={`pat-${j + 1}`} aria-hidden="true" />
-              <span>{names(it.majority)}</span>
+              <span>{majorityName(groups, it.majority, lang, m)}</span>
             </li>
           ))}
           <li>

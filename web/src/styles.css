@@ -189,6 +189,9 @@
   --g-other: #9a9488;
   --topic-seg: #444444;
   --track: #2a2a2a;
+  /* Spur der Säulen «Wer war wie oft in der Mehrheit?» (.ms-track): --track gäbe zur SVP nur 2.98:1;
+     mit --bg mindestens 3.88:1 zu jeder Fraktionsfarbe (WCAG 1.4.11), zur Karte 1.10:1 */
+  --ms-track: var(--bg);
   --band: #4a4a4a;
   --seq-low: #2a2a2a;
   --seq-high: #ededed;
@@ -3782,6 +3785,45 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .rd-prow-n strong { font: 800 18px var(--font); }
 .rd-cols-block { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .rd-cols-block > .rd-small { margin: 0; }
+
+/* Wer war wie oft in der Mehrheit? (viz/MajorityShare.tsx, Tafel MehrheitLesen, 20.12.2026): Säulen je
+   Fraktion in der festen Folge, Prozent darüber, Kürzel und «n von N» darunter. Fraktionsfarbe nur als
+   Fläche (--c), Schrift --ink und --sec. Im schmalen Behälter waagrechte Balken: Name, Balken, Prozent. */
+.ms { container: ms / inline-size; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ms-lead { margin: 0; }
+.rd-prow-h { margin-top: 10px; }
+.rd-ms-card { margin-bottom: 16px; }
+.ms-list {
+  list-style: none; margin: 10px 0 0; padding: 0; min-width: 0;
+  display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 10px; align-items: end;
+}
+.ms-item { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; text-align: center; }
+.ms-val { font: 800 22px/1.1 var(--font); color: var(--ink); white-space: nowrap; }
+.ms-track { display: flex; align-items: flex-end; width: min(56px, 100%); height: 120px; background: var(--ms-track, var(--track)); border-radius: 6px; overflow: hidden; }
+.ms-track i { display: block; width: 100%; height: calc(var(--v) * 100%); background: var(--c); border-radius: 6px 6px 0 0; }
+.ms-name { margin-top: 2px; font: 700 15px/1.25 var(--font); color: var(--ink); overflow-wrap: anywhere; }
+.ms-count { font: 400 13px/1.3 var(--font); color: var(--sec); }
+.ms-list.is-below .ms-val { font-size: 20px; }
+/* Halbe Breite (zwei Karten nebeneinander): Säulen bleiben, Schrift kleiner, «n von N» darf umbrechen */
+@container ms (max-width: 560px) {
+  .ms-list { gap: 6px; }
+  .ms-val { font-size: 18px; }
+  .ms-name { font-size: 13px; }
+  .ms-count { font-size: 12px; }
+}
+/* Schmal: eine Zeile je Fraktion. Die Anzahl steht im Vorlesetext; sichtbar bleibt sie nur unter der Mindestzahl. */
+@container ms (max-width: 359px) {
+  .ms-list { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 6px; }
+  .ms-item { display: grid; grid-template-columns: minmax(72px, auto) minmax(0, 1fr) auto; grid-template-areas: 'name track val'; align-items: center; gap: 10px; text-align: left; }
+  .ms-name { grid-area: name; margin: 0; font-size: 14px; }
+  .ms-track { grid-area: track; width: 100%; height: 14px; border-radius: 7px; }
+  .ms-track i { width: calc(var(--v) * 100%); height: 100%; border-radius: 7px; }
+  .ms-val { grid-area: val; min-width: 3.2em; font-size: 14px; font-weight: 700; text-align: right; }
+  .ms-count { display: none; }
+  .ms-list.is-below .ms-item { grid-template-columns: minmax(72px, auto) auto minmax(0, 1fr); grid-template-areas: 'name val count'; }
+  .ms-list.is-below .ms-val { min-width: 0; font-size: 14px; }
+  .ms-list.is-below .ms-count { display: block; grid-area: count; }
+}
 /* Musterfarben (Tafel DSLegislatur, 16.12.2026): Kontrast zu --surface (WCAG 1.4.11): pat-1 und
    pat-2 als Fläche (hell 13.9:1 und 5.49:1, dunkel 11.87:1 und 7.43:1), pat-3 und pat-4 mit innerem
    Rand --pat-ring, übrige nur Rand --cell-line (hell 3.95:1, dunkel 3.97:1). Gilt für die Legende

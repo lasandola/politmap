@@ -1,13 +1,13 @@
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { useMemo } from 'react'
-import type { GroupCode, SessionReport } from '../data/types'
-import { listJoin, pick, useI18n } from '../i18n'
+import type { SessionReport } from '../data/types'
+import { pick, useI18n } from '../i18n'
 import { StandCapsule } from '../layout/StandCapsule'
 import { BoldCount } from '../layout/RdParts'
 import { councilCrumbs } from '../lib/crumbs'
 import { withStand } from '../lib/dataStatus'
-import { abbrs } from '../lib/groups'
+import { majorityName } from '../lib/majorityName'
 import { usePageHead } from '../lib/pageHead'
 import { patternOfVoteIndex, patternsOf } from '../lib/patterns'
 import { type CouncilSlug, navigate, sectionPath, splitSessionId, useSearchParam } from '../lib/route'
@@ -84,7 +84,6 @@ export function VotesPage({ report, council, scope, sessions, title }: { report:
   const ownSessions = sessions.filter((s) => splitSessionId(s.id).council === council).slice().reverse()
   const otherCouncil: CouncilSlug = council === 'nr' ? 'sr' : 'nr'
   const otherHas = sessions.some((s) => s.id === `${otherCouncil}-${scope}`)
-  const groupNames = (codes: GroupCode[]) => listJoin(abbrs(report.groups, codes, lang), m)
   const filtering = q !== '' || topic !== null || patternSel != null || hasVoteFilter(vf)
   const filterParts = useFilterParts(vf, report.groups, vf.business != null ? (report.businesses?.[String(vf.business)]?.number ?? null) : null)
   const topics = topicFieldsOf(report)
@@ -161,7 +160,7 @@ export function VotesPage({ report, council, scope, sessions, title }: { report:
                 <option value="alle">{m.rd.votes.anyPattern(patterns.length)}</option>
                 {patterns.map((p, i) => (
                   <option key={i} value={String(i + 1)}>
-                    {m.rd.votes.patternOption(i + 1, groupNames(p.majority))}
+                    {m.rd.votes.patternOption(i + 1, majorityName(report.groups, p.majority, lang, m))}
                   </option>
                 ))}
                 <option value="rest">{`${m.rd.votes.rest}, ${m.votes.notCounted}`}</option>
