@@ -168,7 +168,8 @@ export const NAV_EVENT = 'monitor:navigate'
 // Sprache auf derselben Seite, damit Adresse, Anzeige und noindex übereinstimmen. Ebenso die
 // Reihenfolge ?order= der Sessionsliste (14.12.2026) und die Filter, mit denen eine Zahl auf ihre
 // Abstimmungen führt (lib/voteFilter.ts), dazu der Rückweg einer Story-Karte (?story=) zur Geschäftsseite
-const LIST_PARAMS = ['q', 'order', 'mehrheit', 'geschaeft', 'gezaehlt', 'geschlossen', 'lager', 'story']
+// und das gewählte Mehrheitsmuster (?muster=, lib/patterns.ts): seine Nummer bedeutet je Session etwas anderes
+const LIST_PARAMS = ['q', 'order', 'mehrheit', 'geschaeft', 'gezaehlt', 'geschlossen', 'lager', 'story', 'muster']
 export function carriedSearch(fromPath: string, fromSearch: string, toPath: string): string {
   const keep = new URLSearchParams(fromSearch)
   const samePage = withLang(fromPath, 'de') === withLang(toPath, 'de')

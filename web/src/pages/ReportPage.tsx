@@ -6,7 +6,7 @@ import { PageSection } from '../components/PageSection'
 import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
-import { ScopePills } from '../layout/ScopePills'
+import { PeriodPicker } from '../layout/PeriodPicker'
 import { councilCrumbs } from '../lib/crumbs'
 import { withStand } from '../lib/dataStatus'
 import { deckLead } from '../lib/deckText'
@@ -16,14 +16,15 @@ import { usePageHead } from '../lib/pageHead'
 import { patternsOf, usePatternParam } from '../lib/patterns'
 import { type CouncilSlug, groupPath, navigate, reportPath, sectionPath, splitSessionId, workshopPath } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
-import { activeTopic, topicFieldsOf, topicLabel, topicStat, useTopicParam } from '../lib/topics'
+import { activeTopic, businessCount, topicChoices, useTopicParam } from '../lib/topics'
+import { TopicPick } from '../viz/Topics'
 import { filterSearch } from '../lib/voteFilter'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { BusinessCards } from '../viz/BusinessCards'
 import { MajorityFigure, Nugget, ReiseFigure } from '../viz/Nugget'
 import { PatternRows } from '../viz/PatternRows'
 import { SessionDeck } from '../viz/SessionDeck'
-import type { IndexedSession } from '../viz/Timeline'
+import type { IndexedSession } from '../lib/sessions'
 
 // Anker der früheren Detailgrafiken: Sie stehen jetzt in der Werkstatt, geteilte Links führen dorthin
 const MOVED = ['by-type', 'calculator', 'axis', 'axis-experts', 'cohesion', 'flow', 'guide']
@@ -94,7 +95,7 @@ export function ReportPage({ report, sessions, title: pageTitle }: { report: Ses
         tags={<StandCapsule heads={[report]} />}
         title={m.bilanz.kicker(council, title)}
         titleAside={<CouncilSwitch council={councilSlug} scope={scope} />}
-        lead={<ScopePills sessions={sessions} scope={scope} legislature={report.legislature} council={councilSlug} />}
+        lead={<PeriodPicker kind="report" sessions={sessions} scope={scope} council={councilSlug} name={title} />}
         aside={
           counted > 0 ? (
             <SessionDeck
@@ -195,22 +196,9 @@ export function ReportPage({ report, sessions, title: pageTitle }: { report: Ses
 
 // Themenfeld im Kopf von «Entscheide nach Geschäft»: hebt die Geschäfte dieses Felds nur hervor,
 // die Zahlen gelten für alle Themen. Gleicher Parameter wie überall (?thema=…). Felder in der Folge
-// von topics.yaml, nur solche mit Geschäften (und das gewählte).
+// von topics.yaml, nur solche mit Geschäften (und das gewählte). Pille mit Karte wie die Listen
+// (Entwurf ZeitraumWahl, 20.12.2026).
 function TopicSelect({ report, topic, onChange }: { report: SessionReport; topic: string | null; onChange: (id: string | null) => void }) {
   const { lang, m } = useI18n()
-  const fields = topicFieldsOf(report).filter((f) => (topicStat(report, f.id)?.businesses ?? 0) > 0 || f.id === topic)
-  if (!fields.length) return null
-  return (
-    <label className="rd-field rd-topic-select" title={m.topics.tileHint}>
-      <span className="visually-hidden">{m.scope.topic}</span>
-      <select value={topic ?? ''} onChange={(e) => onChange(e.target.value || null)}>
-        <option value="">{m.scope.allTopicsPill}</option>
-        {fields.map((f) => (
-          <option key={f.id} value={f.id}>
-            {topicLabel(report, f.id, lang)}
-          </option>
-        ))}
-      </select>
-    </label>
-  )
+  return <TopicPick fields={topicChoices(report, lang)} total={businessCount(report)} topic={topic} onChange={onChange} hint={`${m.topics.tileHint} ${m.scope.topicCountHint}`} />
 }

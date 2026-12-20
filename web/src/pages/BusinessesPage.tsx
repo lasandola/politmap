@@ -13,10 +13,13 @@ import { abbrs } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
 import { businessPath, sectionPath, sessionPagePath, useSearchParam } from '../lib/route'
 import { textMatches } from '../lib/search'
-import { sessionTitle } from '../lib/sessions'
+import { type IndexedSession, sessionTitle } from '../lib/sessions'
 import { finalSide } from '../lib/sessionView'
 import { useTopicParam } from '../lib/topics'
 import { type Load, useReport } from '../lib/useReport'
+import { PeriodPicker } from '../layout/PeriodPicker'
+import { Segments } from '../layout/Pop'
+import { TopicPick } from '../viz/Topics'
 import { ErrorState, EmptyState } from '../layout/States'
 import { useKept } from '../lib/keep'
 
@@ -25,9 +28,9 @@ const PAGE = 8 // Karten zu Beginn (Tafel DSGeschaefte), «Weitere n zeigen» ze
 
 // Geschäfte der Session beider Räte (/de/5216/businesses/):
 // zuerst die abgeschlossenen (Schlussabstimmung in beiden Räten), dann die übrigen, Standard «Meiste
-// Abstimmungen» (beide Räte zusammen), umstellbar auf «Neueste zuerst». Grundlage sind die Berichte
+// Abstimmungen» (beide Räte zusammen), umstellbar auf «Neuste zuerst». Grundlage sind die Berichte
 // beider Räte; gezählt wird nur, wie viele Abstimmungen pro Geschäft und Rat im Bericht stehen.
-export function BusinessesPage({ session }: { session: SessionBoth }) {
+export function BusinessesPage({ session, sessions }: { session: SessionBoth; sessions: IndexedSession[] }) {
   const { m } = useI18n()
   const nr = useReport(session.reports.nr ?? null)
   const sr = useReport(session.reports.sr ?? null)
@@ -40,10 +43,10 @@ export function BusinessesPage({ session }: { session: SessionBoth }) {
       </p>
     )
   const reports = loads.flatMap((x) => (x.state === 'ready' ? [x.data] : []))
-  return <BusinessesBody session={session} reports={reports} />
+  return <BusinessesBody session={session} reports={reports} sessions={sessions} />
 }
 
-function BusinessesBody({ session, reports }: { session: SessionBoth; reports: SessionReport[] }) {
+function BusinessesBody({ session, reports, sessions }: { session: SessionBoth; reports: SessionReport[]; sessions: IndexedSession[] }) {
   const { lang, m } = useI18n()
   const scope = String(session.sessionId)
   const title = sessionTitle(session, lang, m)
@@ -105,6 +108,7 @@ function BusinessesBody({ session, reports }: { session: SessionBoth; reports: S
         title={m.rd.list.title(title)}
       >
         <p className="rd-lead-sub rd-lead-l"><BoldCount text={m.rd.list.lead(session.businesses.total, !provisional)} /></p>
+        <PeriodPicker kind="businesses" sessions={sessions} scope={scope} name={title} />
       </PageHero>
 
       <div className="wrap rd-filters-wrap">
@@ -117,24 +121,22 @@ function BusinessesBody({ session, reports }: { session: SessionBoth; reports: S
             </svg>
             <input type="search" value={query} placeholder={`${m.rd.list.search}${m.punct.colon}${m.rd.list.searchPlaceholder}`} onChange={(e) => setQuery(e.target.value)} />
           </label>
-          {session.topicFields.length > 0 && (
-            <label className="rd-field">
-              <span className="visually-hidden">{m.rd.list.topic}</span>
-              <select value={topic?.id ?? ''} onChange={(e) => setTopic(e.target.value || null)}>
-                <option value="">{m.topics.all}</option>
-                {session.topicFields.map((t) => (
-                  <option key={t.id} value={t.id}>{`${pick(t.label, lang)} (${t.businesses})`}</option>
-                ))}
-              </select>
-            </label>
-          )}
-          <label className="rd-field">
-            <span className="visually-hidden">{m.rd.list.order}</span>
-            <select value={order} onChange={(e) => setOrder(e.target.value === 'new' ? 'new' : '')}>
-              <option value="most">{m.rd.list.orderMost}</option>
-              <option value="new">{m.rd.list.orderNew}</option>
-            </select>
-          </label>
+          <TopicPick
+            fields={session.topicFields.map((t) => ({ id: t.id, label: pick(t.label, lang), count: t.businesses }))}
+            total={session.businesses.total}
+            topic={topic?.id ?? null}
+            onChange={setTopic}
+            hint={m.scope.topicCountHint}
+          />
+          <Segments
+            label={m.rd.list.order}
+            value={order}
+            items={[
+              { value: 'most', label: m.rd.list.orderMost },
+              { value: 'new', label: m.rd.list.orderNew },
+            ]}
+            onChange={(v) => setOrder(v === 'new' ? 'new' : '')}
+          />
           <div className="rd-seg" role="radiogroup" aria-label={m.rd.list.councils}>
             {([null, 'nr', 'sr'] as const).map((c) => (
               <button key={c ?? 'both'} type="button" role="radio" className={`rd-seg-item${councilSel === c ? ' is-on' : ''}`} aria-checked={councilSel === c} onClick={() => setCouncil(c ?? '')}>

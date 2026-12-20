@@ -2,7 +2,9 @@ import { Fragment, type ReactNode } from 'react'
 import type { SessionReport } from '../data/types'
 import { pick, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
-import { type TopicField, businessCount, businessTopics, topicFieldsOf, topicLabel, topicStat } from '../lib/topics'
+import { CheckIcon, Option, Options, PopCard, PopPill } from '../layout/Pop'
+import { usePop } from '../lib/usePop'
+import { type TopicChoice, type TopicField, businessTopics, topicFieldsOf, topicLabel, topicStat } from '../lib/topics'
 import { useWidth } from '../lib/useWidth'
 
 // Zeichen der 12 Themenfelder (web/src/icons/topics/, Lucide, ISC-Lizenz). Einfarbig in der
@@ -73,33 +75,63 @@ export function TopicIcons({ report, businessId }: { report: TopicReport; busine
   )
 }
 
-// Themenfilter: Zahl = Geschäfte, nicht Abstimmungen. Felder ohne Geschäft fallen weg, ausser sie
-// sind gewählt (z. B. aus einem geteilten Link einer anderen Session).
-export function TopicFilter({
-  report,
-  topic,
-  onChange,
-}: {
-  report: TopicReport & Pick<SessionReport, 'votes'>
-  topic: string | null
-  onChange: (id: string | null) => void
-}) {
-  const { lang, m } = useI18n()
-  const fields = topicFieldsOf(report).filter((f) => (topicStat(report, f.id)?.businesses ?? 0) > 0 || f.id === topic)
-  // Kacheln mit grossem Zeichen (7.12.2026): die Zeichen sollen für sich sprechen, wenig Text
-  const tile = (id: string | null, label: string, n: number, icon: ReactNode) => (
-    <button key={id ?? 'all'} type="button" role="radio" className="topic-tile" aria-checked={topic === id} onClick={() => onChange(id)}>
-      <span className="tt-icon" aria-hidden="true">
+// Themenfilter als Pille mit Karte (Entwurf ZeitraumWahl, 20.12.2026): «Thema · Alle»; gesetzt
+// gefüllt mit Zeichen und Namen, × hebt es auf. Die Karte zeigt «Alle Themen» und die Felder als
+// Kacheln mit Zeichen, Name und Zahl der Geschäfte; gewählt gefüllt, die Zahl wird zum Häkchen.
+// Felder ohne Geschäft fallen weg, ausser sie sind gewählt (z. B. aus einem geteilten Link).
+export function TopicPick({ fields, total, topic, onChange, hint }: { fields: TopicChoice[]; total: number | null; topic: string | null; onChange: (id: string | null) => void; hint: string }) {
+  const { m } = useI18n()
+  const pop = usePop()
+  const shown = fields.filter((f) => f.count > 0 || f.id === topic)
+  if (!shown.length) return null
+  const current = shown.find((f) => f.id === topic) ?? null
+  const choose = (id: string | null) => {
+    onChange(id)
+    pop.close(true)
+  }
+  const tile = (id: string | null, label: string, n: number | null, icon: ReactNode) => {
+    const on = (current?.id ?? null) === id
+    return (
+      <Option key={id ?? 'all'} selected={on} onSelect={() => choose(id)} className={`pop-tile${on ? ' is-on' : ''}`}>
         {icon}
-      </span>
-      <span className="tt-label">{label}</span>
-      <span className="tt-count">{m.topics.businesses(n)}</span>
-    </button>
-  )
+        <span className="pop-tile-l">{label}</span>
+        {on ? (
+          <span className="pop-tile-n">
+            <CheckIcon />
+          </span>
+        ) : (
+          n != null && (
+            <>
+              <span className="pop-tile-n" aria-hidden="true">
+                {n}
+              </span>
+              {/* Vorgelesen mit Einheit: «Sozialstaat und Familie, 6 Geschäfte» */}
+              <span className="visually-hidden">{`, ${m.topics.businesses(n)}`}</span>
+            </>
+          )
+        )}
+      </Option>
+    )
+  }
   return (
-    <div className="topic-filter topic-tiles" role="radiogroup" aria-label={m.topics.filterLabel}>
-      {tile(null, m.topics.all, businessCount(report), <AllTopicsIcon />)}
-      {fields.map((f) => tile(f.id, pick(f.label, lang), topicStat(report, f.id)?.businesses ?? 0, <TopicIcon id={f.id} />))}
+    <div className="pop" ref={pop.rootRef}>
+      <PopPill
+        pop={pop}
+        label={m.scope.topic}
+        value={current ? current.label : m.scope.topicAll}
+        colon={m.punct.colon}
+        active={!!current}
+        icon={current ? <TopicIcon id={current.id} /> : undefined}
+        onClear={() => onChange(null)}
+        clearLabel={m.scope.clearTopic}
+      />
+      <PopCard pop={pop} title={m.scope.topic} float focusSelected className="pop-card-topics">
+        <Options label={m.topics.filterLabel} className="pop-tiles">
+          {tile(null, m.topics.all, total, <AllTopicsIcon />)}
+          {shown.map((f) => tile(f.id, f.label, f.count, <TopicIcon id={f.id} />))}
+        </Options>
+        <p className="pop-card-f">{hint}</p>
+      </PopCard>
     </div>
   )
 }

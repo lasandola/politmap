@@ -8,7 +8,7 @@ import { type StandHead, StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { NewMark } from '../layout/NewMark'
 import { NumLink, NumLinks } from '../layout/NumLink'
-import { ScopePills } from '../layout/ScopePills'
+import { PeriodPicker } from '../layout/PeriodPicker'
 import { filterSearch } from '../lib/voteFilter'
 import { councilsOf, latestDownload } from '../lib/combined'
 import { abbrs } from '../lib/groups'
@@ -23,7 +23,7 @@ import { sessionTitle } from '../lib/sessions'
 import { useReportHead, useStories } from '../lib/useReport'
 import { RaeteNugget, SessionNugget } from '../viz/NuggetPlaces'
 import { TopicIcon } from '../viz/Topics'
-import type { IndexedSession } from '../viz/Timeline'
+import type { IndexedSession } from '../lib/sessions'
 import { StoriesEntry } from '../viz/stories/StoriesEntry'
 import { useKept } from '../lib/keep'
 
@@ -193,7 +193,7 @@ export function SessionPage({ session, sessions = [] }: { session: SessionBoth; 
             )}
           </p>
         </div>
-        <ScopePills sessions={sessions} scope={String(session.sessionId)} legislature={session.legislature} />
+        <PeriodPicker kind="session" sessions={sessions} scope={String(session.sessionId)} name={title} />
       </PageHero>
 
       <section className="tg-sec tg-stats-sec" aria-labelledby="sx-stats-h">
