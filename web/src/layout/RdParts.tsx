@@ -53,6 +53,8 @@ export function RdAccordion({
   count,
   title,
   icon,
+  meta,
+  aside,
   open,
   onToggle,
   children,
@@ -62,6 +64,8 @@ export function RdAccordion({
   count?: string
   title: string
   icon?: ReactNode // Zeichen vor dem Titel (Themen)
+  meta?: ReactNode // Zeile unter dem Titel (Abstimmungsliste: Sitzungstag, Anzahl)
+  aside?: ReactNode // rechts vor dem Pfeil, auch zugeklappt sichtbar (Abstimmungsliste: Mehrheiten des Tages)
   open: boolean
   onToggle: () => void
   children: ReactNode
@@ -83,7 +87,9 @@ export function RdAccordion({
             ) : (
               <span className="rd-acc-t">{title}</span>
             )}
+            {meta && <span className="rd-acc-meta">{meta}</span>}
           </span>
+          {aside && <span className="rd-acc-aside">{aside}</span>}
           <svg className="rd-chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
