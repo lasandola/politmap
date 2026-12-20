@@ -19,3 +19,24 @@ export function seasonOf(s: { start: string; sessionType: string | null }): Seas
   if (month === 11 || month === 12) return 'winter'
   return null // Sondersession oder ausserordentliche Session
 }
+
+export interface CalendarSlot {
+  season: Season
+  year: number
+}
+
+// Ordentliche Sessionen einer Legislatur: Winter des Wahljahrs bis Herbst vier Jahre später (16)
+export function legislatureCalendar(n: number): { years: string; from: number; to: number; slots: CalendarSlot[] } {
+  const y0 = 2019 + (n - 51) * 4
+  const slots: CalendarSlot[] = [{ season: 'winter', year: y0 }]
+  for (let y = y0 + 1; y <= y0 + 4; y++) {
+    const seasons: Season[] = y === y0 + 4 ? ['spring', 'summer', 'autumn'] : ['spring', 'summer', 'autumn', 'winter']
+    for (const season of seasons) slots.push({ season, year: y })
+  }
+  return { years: `${y0}–${y0 + 4}`, from: y0, to: y0 + 4, slots }
+}
+
+export function slotOf(s: { start: string; sessionType: string | null }): CalendarSlot | null {
+  const season = seasonOf(s)
+  return season ? { season, year: Number(s.start.slice(0, 4)) } : null
+}

@@ -6,7 +6,7 @@ import { PageSection } from '../components/PageSection'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
-import { ScopePills } from '../layout/ScopePills'
+import { PeriodPicker } from '../layout/PeriodPicker'
 import { NumLink } from '../layout/NumLink'
 import { councilsOf } from '../lib/combined'
 import { abbrs, orderedGroups } from '../lib/groups'
@@ -24,7 +24,7 @@ import { useReportHead } from '../lib/useReport'
 import { CouncilPatternCard } from '../viz/CouncilPatternCard'
 import { LegislaturNugget } from '../viz/NuggetPlaces'
 import { PatternGlyph } from '../viz/PatternGlyph'
-import type { IndexedSession } from '../viz/Timeline'
+import type { IndexedSession } from '../lib/sessions'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 
@@ -106,7 +106,7 @@ export function LegislatureBothPage({ data, sessions }: { data: LegislatureBoth;
         }
         aside={hubs.length > 0 ? <HeroCards hubs={hubs} /> : undefined}
       >
-        <ScopePills sessions={sessions} scope={`leg${data.legislature}`} legislature={data.legislature} />
+        <PeriodPicker kind="session" sessions={sessions} scope={`leg${data.legislature}`} />
       </PageHero>
 
       {hubs.length > 0 && (

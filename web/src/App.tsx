@@ -5,7 +5,6 @@ import { I18nContext, catalogs, pick } from './i18n'
 import { Footer } from './layout/Footer'
 import { Header } from './layout/Header'
 import { LiveRegion } from './layout/LiveRegion'
-import { ScopePanel } from './layout/ScopePanel'
 import { StandCapsule } from './layout/StandCapsule'
 import { StandSlotContext } from './layout/standSlot'
 import { useBrandBox } from './lib/useBrandBox'
@@ -30,7 +29,7 @@ import { StoriesMissing, StoriesPage } from './pages/StoriesPage'
 import { stackPageTitle } from './viz/stories/helpers'
 import { VotePage } from './pages/VotePage'
 import { VotesPage } from './pages/VotesPage'
-import type { IndexedSession } from './viz/Timeline'
+import type { IndexedSession } from './lib/sessions'
 import { ErrorState } from './layout/States'
 
 // Begleitseiten mit Texten in drei Sprachen erst bei Bedarf laden
@@ -314,7 +313,7 @@ export default function App() {
       ) : both.state === 'error' ? (
         <ErrorState wrap />
       ) : both.data ? (
-        <BusinessesPage key={both.data.id} session={both.data} />
+        <BusinessesPage key={both.data.id} session={both.data} sessions={index.state === 'ready' ? index.data : []} />
       ) : (
         <BusinessesMissing key={route.sessionId} sessionId={route.sessionId} />
       )
@@ -352,7 +351,7 @@ export default function App() {
       ) : legBoth.state === 'error' ? (
         <ErrorState wrap />
       ) : legBoth.data ? (
-        <LegBusinessesPage key={legBoth.data.id} data={legBoth.data} />
+        <LegBusinessesPage key={legBoth.data.id} data={legBoth.data} sessions={index.state === 'ready' ? index.data : []} />
       ) : (
         <LegBusinessesMissing key={route.legislature} legislature={route.legislature} />
       )
@@ -380,7 +379,7 @@ export default function App() {
     // Werkstatt der Legislatur (Teaser der Legislaturseite, Tafel IALegislatur)
     body =
       aggregate?.state === 'ready' ? (
-        <WorkshopPage key={aggregate.data.id} report={aggregate.data} title={pageTitle} />
+        <WorkshopPage key={aggregate.data.id} report={aggregate.data} title={pageTitle} sessions={index.state === 'ready' ? index.data : []} />
       ) : aggregate?.state === 'error' ? (
         <ErrorState wrap />
       ) : (
@@ -421,7 +420,7 @@ export default function App() {
     )
   else if (route.page === 'vote')
     body = <VotePage key={`${report.data.id}-${route.voteId}`} report={report.data} council={route.council} scope={route.scope} voteId={route.voteId} title={pageTitle} />
-  else if (route.page === 'workshop') body = <WorkshopPage key={report.data.id} report={report.data} title={pageTitle} />
+  else if (route.page === 'workshop') body = <WorkshopPage key={report.data.id} report={report.data} title={pageTitle} sessions={index.state === 'ready' ? index.data : []} />
   else body = <ReportPage key={report.data.id} report={report.data} sessions={index.state === 'ready' ? index.data : []} title={pageTitle} />
 
   return (
@@ -429,15 +428,6 @@ export default function App() {
       <StandSlotContext.Provider value={standSlot}>
       <PageLinksContext.Provider value={links}>
         <Header path={path} homeHref={`${import.meta.env.BASE_URL}${lang}/`} reportHref={reportHref} votesHref={votesHref} businessesHref={businessesHref} active={active} standSlot={setStandSlot} />
-        {/* Auswahlband nur noch in der Werkstatt; Rats-, Legislatur- und Session-Seiten tragen den
-            Zeitraum als Pillen im roten Kopf (layout/ScopePills.tsx) */}
-        {route.page === 'workshop' &&
-          (index.state === 'ready' ? (
-            <ScopePanel sessions={index.data} council={route.council} scope={route.scope} report={data} page="workshop" />
-          ) : (
-            // Platz des Auswahlbands, bis der Index da ist (CLS)
-            index.state === 'loading' && <div className="scope scope-wait" aria-hidden="true" />
-          ))}
         {/* Begleitseiten: Datenstand der neusten Sessionen beider Räte */}
         {docSection && (
           <StandCapsule heads={[nrHead, srHead].flatMap((h) => (h?.state === 'ready' && h.data ? [h.data] : []))} />
