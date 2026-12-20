@@ -14,9 +14,12 @@ import { usePageHead } from '../lib/pageHead'
 import { legislaturePagePath, sessionBusinessesPath, useSearchParam } from '../lib/route'
 import { useTopicParam } from '../lib/topics'
 import { searchBusinesses } from '../lib/search'
-import { sessionTitle } from '../lib/sessions'
+import { type IndexedSession, sessionTitle } from '../lib/sessions'
 import { useStandHeads } from '../lib/standHeads'
 import { BusinessCard } from './BusinessesPage'
+import { PeriodPicker } from '../layout/PeriodPicker'
+import { Segments } from '../layout/Pop'
+import { TopicPick } from '../viz/Topics'
 import { EmptyState, ErrorState } from '../layout/States'
 import { useKept, useKeptFilter } from '../lib/keep'
 
@@ -45,7 +48,7 @@ type Res<T> = { state: 'loading' } | { state: 'error' } | { state: 'ready'; data
 // Filter wie die Liste der Session: ?q=, ?thema= und ?rat= aus dem Suchindex (Themenfelder und Abstimmungen
 // je Bericht), Sessionen ohne Treffer ausgeblendet, die zwei neusten mit Treffern offen; ?order=new ordnet
 // innerhalb der Session nach der letzten Abstimmung statt nach der Anzahl.
-export function LegBusinessesPage({ data }: { data: LegislatureBoth }) {
+export function LegBusinessesPage({ data, sessions }: { data: LegislatureBoth; sessions: IndexedSession[] }) {
   const { lang, m } = useI18n()
   const title = pick(data.title, lang).trim() || m.scope.legislatureN(data.legislature)
   const councils = councilsOf(data)
@@ -155,6 +158,7 @@ export function LegBusinessesPage({ data }: { data: LegislatureBoth }) {
         title={m.rd.legList.title(title)}
       >
         <p className="rd-lead-sub rd-lead-l">{lead}</p>
+        <PeriodPicker kind="businesses" sessions={sessions} scope={`leg${data.legislature}`} />
       </PageHero>
 
       <div className="wrap rd-filters-wrap">
@@ -167,24 +171,22 @@ export function LegBusinessesPage({ data }: { data: LegislatureBoth }) {
             </svg>
             <input type="search" value={query} placeholder={`${m.rd.list.search}${m.punct.colon}${m.rd.list.searchPlaceholder}`} onChange={(e) => setQuery(e.target.value)} />
           </label>
-          {data.topicFields.length > 0 && (
-            <label className="rd-field">
-              <span className="visually-hidden">{m.rd.list.topic}</span>
-              <select value={topic ?? ''} onChange={(e) => setTopic(e.target.value || null)}>
-                <option value="">{m.topics.all}</option>
-                {data.topicFields.map((t) => (
-                  <option key={t.id} value={t.id}>{`${pick(t.label, lang)} (${t.businesses})`}</option>
-                ))}
-              </select>
-            </label>
-          )}
-          <label className="rd-field">
-            <span className="visually-hidden">{m.rd.list.order}</span>
-            <select value={order} onChange={(e) => setOrder(e.target.value === 'new' ? 'new' : '')}>
-              <option value="most">{m.rd.list.orderMost}</option>
-              <option value="new">{m.rd.list.orderNew}</option>
-            </select>
-          </label>
+          <TopicPick
+            fields={data.topicFields.map((t) => ({ id: t.id, label: pick(t.label, lang), count: t.businesses }))}
+            total={data.businesses.total}
+            topic={topic}
+            onChange={setTopic}
+            hint={m.scope.topicCountHint}
+          />
+          <Segments
+            label={m.rd.list.order}
+            value={order}
+            items={[
+              { value: 'most', label: m.rd.list.orderMost },
+              { value: 'new', label: m.rd.list.orderNew },
+            ]}
+            onChange={(v) => setOrder(v === 'new' ? 'new' : '')}
+          />
           {councils.length > 1 && (
             <div className="rd-seg" role="radiogroup" aria-label={m.rd.list.councils}>
               {([null, ...councils] as const).map((c) => (

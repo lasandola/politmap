@@ -77,3 +77,14 @@ export function useTopicParam(): [string | null, (id: string | null) => void] {
 export function businessCount(report: Pick<SessionReport, 'votes'>): number {
   return new Set(report.votes.flatMap((v) => (v.businessId != null ? [v.businessId] : []))).size
 }
+
+// Wahl im Themenfilter (viz/Topics.tsx, TopicPick): Name in der Sprache der Seite, Zahl der Geschäfte
+export interface TopicChoice {
+  id: string
+  label: string
+  count: number // Geschäfte mit Abstimmung in diesem Thema
+}
+
+export function topicChoices(report: TopicMeta, lang: Lang): TopicChoice[] {
+  return topicFieldsOf(report).map((f) => ({ id: f.id, label: pick(f.label, lang), count: topicStat(report, f.id)?.businesses ?? 0 }))
+}

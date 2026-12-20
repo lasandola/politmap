@@ -61,6 +61,11 @@ test('Listenfilter ?q= bleibt nur beim Sprachwechsel auf derselben Seite', () =>
   // Reihenfolge der Liste wie der Filter: nur beim Sprachwechsel auf derselben Seite
   assert.equal(carriedSearch('/de/nr/5216/votes/', '?order=old', '/fr/nr/5216/votes/'), 'order=old')
   assert.equal(carriedSearch('/de/nr/5216/votes/', '?order=old', '/de/nr/5216/votes/39324/'), '')
+  // Wechsel der Session im Zeitraum-Wähler: Muster und Listenfilter bleiben zurück, Thema und Darstellung wandern mit
+  assert.equal(carriedSearch('/de/nr/5216/votes/', '?muster=1&geschaeft=x&q=armee&mehrheit=links&gezaehlt=1&order=old', '/de/nr/5215/votes/'), '')
+  assert.equal(carriedSearch('/de/nr/5216/votes/', '?muster=1&thema=8&theme=dark', '/de/nr/leg52/votes/'), 'thema=8&theme=dark')
+  // Sprachwechsel auf derselben Seite behält das Muster
+  assert.equal(carriedSearch('/de/nr/5216/votes/', '?muster=1', '/fr/nr/5216/votes/'), 'muster=1')
 })
 
 test('Stapel der Session-Stories: /de/5216/stories/<Tag oder sofar>/', () => {

@@ -19,7 +19,7 @@ import { FraktionFigure, GeschlossenFigure, Nugget } from '../viz/Nugget'
 import { introHall } from '../lib/intro'
 import { PatternGlyph } from '../viz/PatternGlyph'
 import { SeatHall } from '../viz/SeatHall'
-import type { IndexedSession } from '../viz/Timeline'
+import type { IndexedSession } from '../lib/sessions'
 
 interface Props {
   report: AggregateHead // Legislatur

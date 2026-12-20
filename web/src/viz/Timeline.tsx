@@ -1,24 +1,18 @@
-import { useLayoutEffect, useRef } from 'react'
-import type { ScopeIndex } from '../data/types'
 import { useI18n } from '../i18n'
-import { motionAllowed, motionEase, motionMs } from '../lib/motion'
-import { giveHandoff, takeHandoff } from '../lib/timelineHandoff'
-import { type CouncilSlug, navigate, reportPath, splitSessionId } from '../lib/route'
-import { legislatureCalendar, legislatureOf, sessionTitle, slotOf } from '../lib/sessions'
-
-export type IndexedSession = ScopeIndex['legislatures'][number]['sessions'][number]
+import { reportPath, splitSessionId } from '../lib/route'
+import { type IndexedSession, legislatureCalendar, legislatureOf, sessionTitle, slotOf } from '../lib/sessions'
+import { Link } from '../layout/Link'
 
 interface Props {
   sessions: IndexedSession[] // ausgewertete Sessionen dieses Rats
   selectedId: string
   width: number
-  // Ziel eines Felds: Bilanz (Standard) oder dieselbe Seite einer anderen Session, z. B. die Abstimmungsliste
-  pathFor?: (council: CouncilSlug, scope: string) => string
 }
 
-// Zeitleiste: Legislaturen als Bänder, ordentliche Sessionen als Felder.
-// Ausgewertete Sessionen sind wählbar, die übrigen gestrichelt.
-export function Timeline({ sessions, selectedId, width, pathFor }: Props) {
+// Zeitleiste der Seite Daten: Legislaturen als Bänder, ordentliche Sessionen als Felder.
+// Ausgewertete Sessionen führen zur Bilanz, die übrigen sind gestrichelt. Als Wähler des Zeitraums
+// ersetzt durch layout/PeriodPicker.tsx (Entwurf ZeitraumWahl, 20.12.2026), darum ohne Gleiten.
+export function Timeline({ sessions, selectedId, width }: Props) {
   const { lang, m } = useI18n()
   // Legislatur gewählt (selectedId wie nr-leg52): keine Session hervorgehoben, keine zusätzliche Legislatur
   const legs = [...new Set([...sessions.map((s) => s.legislature), legislatureOf(selectedId)])].filter(Number.isFinite).sort()
@@ -30,7 +24,6 @@ export function Timeline({ sessions, selectedId, width, pathFor }: Props) {
   const y0 = 30
   const H = 72
   const starts = cals.map((_, i) => cals.slice(0, i).reduce((s, c) => s + c.slots.length, 0))
-  const legsKey = legs.join(',')
   // Feld der gewählten Session über alle Legislaturen (null: Legislatur gewählt oder nicht ausgewertet)
   const selSlot = (() => {
     const s = sessions.find((x) => x.id === selectedId)
@@ -41,54 +34,10 @@ export function Timeline({ sessions, selectedId, width, pathFor }: Props) {
     return i >= 0 ? starts[ci] + i : null
   })()
 
-  // Der Rahmen der gewählten Session ist ein eigenes, stabiles Element über den Feldern. Wechselt die
-  // Session, gleitet er vom alten Feld zum neuen (transform, --motion-data, --ease-move); ein neuer
-  // Wechsel startet vom aktuellen Stand. Bei reduzierter Bewegung und automatisiert steht er sofort.
-  // Kam die Seite per Tastatur aus der Zeitleiste, bekommt das Feld der neuen Session den Fokus immer
-  // zurück, auch ohne Gleiten.
-  const svgRef = useRef<SVGSVGElement>(null)
-  const selRef = useRef<SVGGElement>(null)
-  const last = useRef<{ slot: number | null; pitch: number } | undefined>(undefined)
-  useLayoutEffect(() => {
-    const before = last.current
-    last.current = { slot: selSlot, pitch }
-    const el = selRef.current
-    if (!el || selSlot == null) return
-    let from: number | null = null
-    if (!before) {
-      const h = takeHandoff(legsKey)
-      if (h?.focus) svgRef.current?.querySelector<SVGAElement>('a[aria-current]')?.focus({ preventScroll: true })
-      from = h?.slot ?? null
-    } else from = before.slot
-    if (!motionAllowed()) return
-    const running = el.getAnimations()
-    // Nur die Breite änderte sich (erstes Messen nach dem Aufbau): ein laufendes Gleiten behält seinen
-    // Stand in Feldern und läuft zu Ende
-    if (before && before.slot === selSlot) {
-      if (before.pitch === pitch || !running.length) return
-      const a = running[0]
-      const left = Math.max(0, Number(a.effect?.getTiming().duration ?? 0) - Number(a.currentTime ?? 0))
-      const dx = (new DOMMatrix(getComputedStyle(el).transform).e * pitch) / before.pitch
-      for (const x of running) x.cancel()
-      el.animate([{ transform: `translateX(${dx}px)` }, { transform: 'translateX(0px)' }], { duration: left, easing: motionEase('--ease-move') })
-      return
-    }
-    if (from == null || from === selSlot) return
-    // Ein neuer Wechsel startet vom aktuellen Stand
-    let dx = (from - selSlot) * pitch
-    if (running.length) {
-      dx += new DOMMatrix(getComputedStyle(el).transform).e
-      for (const a of running) a.cancel()
-    }
-    el.animate([{ transform: `translateX(${dx}px)` }, { transform: 'translateX(0px)' }], {
-      duration: motionMs('--motion-data'),
-      easing: motionEase('--ease-move'),
-    })
-  }, [selSlot, pitch, legsKey])
   const selX = selSlot != null ? selSlot * pitch : null
 
   return (
-    <svg ref={svgRef} className="timeline" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="group" aria-label={m.scope.timeline}>
+    <svg className="timeline" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="group" aria-label={m.scope.timeline}>
       {cals.map((cal, ci) => {
         const start = starts[ci]
         const x0 = start * pitch
@@ -132,19 +81,10 @@ export function Timeline({ sessions, selectedId, width, pathFor }: Props) {
               }
               const selected = s.id === selectedId
               const { council, scope } = splitSessionId(s.id)
-              const href = pathFor ? pathFor(council, scope) : reportPath(lang, council, scope)
+              const href = reportPath(lang, council, scope)
               return (
                 <g key={i}>
-                  <a
-                    href={href}
-                    aria-label={sessionTitle(s, lang, m)}
-                    aria-current={selected ? 'page' : undefined}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      giveHandoff({ path: new URL(href, location.href).pathname, legs: legsKey, slot: selSlot, focus: e.currentTarget.matches(':focus-visible') })
-                      navigate(href)
-                    }}
-                  >
+                  <Link href={href} aria-label={sessionTitle(s, lang, m)} aria-current={selected ? 'page' : undefined}>
                     {/* Gewählt: darüber liegt der Rahmen mit dem Fokusring (unten) */}
                     <rect
                       className="cell"
@@ -156,7 +96,7 @@ export function Timeline({ sessions, selectedId, width, pathFor }: Props) {
                       style={{ fill: 'var(--surface)', stroke: 'var(--sec)', strokeWidth: 1 }}
                     />
                     <title>{sessionTitle(s, lang, m)}</title>
-                  </a>
+                  </Link>
                   {yearLabel}
                 </g>
               )
@@ -165,7 +105,7 @@ export function Timeline({ sessions, selectedId, width, pathFor }: Props) {
         )
       })}
       {selX != null && (
-        <g ref={selRef} className="tl-sel" aria-hidden="true" pointerEvents="none">
+        <g className="tl-sel" aria-hidden="true" pointerEvents="none">
           <rect x={selX} y={y0} width={cell} height={18} rx={2} style={{ fill: 'var(--ink)' }} />
           <circle cx={selX + cell / 2} cy={y0 + 9} r={2.2} style={{ fill: 'var(--bg)' }} />
           {/* Fokusring des gewählten Felds: liegt mit Abstand um den Rahmen, sichtbar nur mit Fokus (styles.css) */}

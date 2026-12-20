@@ -6,7 +6,7 @@ import { PageHero } from '../components/PageHero'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { FilterNote, useFilterParts } from '../layout/FilterNote'
 import { Link } from '../layout/Link'
-import { ScopePanel } from '../layout/ScopePanel'
+import { PeriodPicker } from '../layout/PeriodPicker'
 import { InStandBar, type StandHead, StandCapsule } from '../layout/StandCapsule'
 import { orderedGroups } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
@@ -17,7 +17,7 @@ import { searchBusinesses, votesByReport } from '../lib/search'
 import { sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { businessPositions, chronological } from '../lib/votes'
-import type { IndexedSession } from '../viz/Timeline'
+import type { IndexedSession } from '../lib/sessions'
 import { VoteDays } from './VoteDays'
 import { ErrorState } from '../layout/States'
 import { useKept, useKeptFilter } from '../lib/keep'
@@ -192,7 +192,6 @@ export function VotesLegPage({ council, scope, sessions, title }: { council: Cou
   // Legislatur ohne Sessionen in diesem Rat (z. B. /de/nr/leg51/votes/): wie jede unbekannte Adresse
   if (!own.length) return <p className="state wrap">{m.state.notFound}</p>
 
-  const panel = <ScopePanel sessions={sessions} council={council} scope={scope} report={null} page="votes" brand />
   // Pfad wie im Entwurf ListeLegislatur: Startseite › Legislatur beider Räte › Rat › Abstimmungen
   const legHref = leg?.id ? reportPath(lang, council, scope) : undefined
   const crumbs = [
@@ -202,13 +201,10 @@ export function VotesLegPage({ council, scope, sessions, title }: { council: Cou
   ]
   if (heads.state === 'error')
     return (
-      <>
-        {panel}
-        <main className="page wrap" id="main">
-          <Breadcrumbs items={crumbs} />
-          <ErrorState />
-        </main>
-      </>
+      <main className="page wrap" id="main">
+        <Breadcrumbs items={crumbs} />
+        <ErrorState />
+      </main>
     )
 
   const headData = heads.state === 'ready' ? heads.data : null
@@ -269,7 +265,6 @@ export function VotesLegPage({ council, scope, sessions, title }: { council: Cou
 
   return (
     <>
-      {panel}
       <main className="page rd-page ls-page" id="main">
         <PageHero
           id="ls-h"
@@ -294,7 +289,9 @@ export function VotesLegPage({ council, scope, sessions, title }: { council: Cou
             )
           }
           titleAside={councilSwitch}
-        />
+        >
+          <PeriodPicker kind="votes" sessions={sessions} scope={scope} council={council} />
+        </PageHero>
 
         <div className="wrap ls-wrap">
         <div className="ls-bar">

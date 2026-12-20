@@ -6,7 +6,7 @@ import { type Messages, formatMonthYear, listJoin, pick, useI18n } from '../i18n
 import { NAV_EVENT, type CouncilSlug, businessPath, groupPath, navigate, reportPath, sectionPath, sessionPagePath, splitSessionId } from '../lib/route'
 import { type Hit, labelScore, markParts, markRanges, searchBusinesses } from '../lib/search'
 import { sessionTitle } from '../lib/sessions'
-import type { IndexedSession } from '../viz/Timeline'
+import type { IndexedSession } from '../lib/sessions'
 
 // Suche im Kopf jeder Seite (12.12.2026, Tafeln SucheKopf, SucheMobil, SucheFaelle): Feld mit Lupe,
 // Taste «/» setzt den Fokus. Der Index der Sprache (search-<lang>.json) wird erst beim ersten Fokus
