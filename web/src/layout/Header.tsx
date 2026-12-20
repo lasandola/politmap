@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { DocIcon, HemiIcon, ListIcon, OverviewIcon, SearchIcon } from '../icons/nav'
+import { BallotIcon, BalanceIcon, DossierIcon, OverviewIcon, SearchIcon } from '../icons/nav'
 import { LANGS, catalogs, useI18n } from '../i18n'
 import { keyOf } from '../lib/keepStore'
 import { sectionPath, withLang } from '../lib/route'
@@ -182,7 +182,7 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
         </Link>
         {items.map((it) => (
           <Link key={it.key} className="tab" href={it.href} aria-current={active === it.key ? 'page' : undefined}>
-            {it.key === 'report' ? <HemiIcon /> : it.key === 'businesses' ? <DocIcon /> : <ListIcon />}
+            {it.key === 'report' ? <BalanceIcon /> : it.key === 'businesses' ? <DossierIcon /> : <BallotIcon />}
             {it.label}
           </Link>
         ))}

@@ -1,4 +1,5 @@
-// Zeichen der Tab-Leiste am Handy und der Pfeile in Knöpfen.
+// Zeichen der Tab-Leiste am Handy und der Pfeile in Knöpfen. Jedes Zeichen zeigt den Begriff
+// daneben (Übersicht, Bilanz, Geschäfte, Abstimmungen, Suche), nicht die Bildmarke.
 // Eigene Zeichen, Raster 24, Strich 1.6 wie icons/ui.tsx. Nur Schmuck: das Wort steht immer daneben.
 const STROKE = {
   fill: 'none',
@@ -21,61 +22,52 @@ function Svg({ className, size = 24, children }: IconProps & { children: React.R
   )
 }
 
-// Übersicht: fünf Sitze im Bogen (wie die Bildmarke, ohne Kippen)
+// Übersicht: vier Kacheln, eine gefüllt wie der Einstieg in die aktuelle Session
 export function OverviewIcon(p: IconProps) {
   return (
     <Svg {...p}>
-      <g transform="translate(0 2) scale(.2)" fill="currentColor">
-        <circle cx="12" cy="74" r="13" />
-        <circle cx="25" cy="44" r="13" />
-        <circle cx="55" cy="32" r="13" />
-        <circle cx="85" cy="44" r="13" />
-        <circle cx="98" cy="74" r="13" />
-      </g>
+      <rect x="3.8" y="3.8" width="7" height="7" rx="1.6" {...STROKE} fill="currentColor" />
+      <rect x="13.2" y="3.8" width="7" height="7" rx="1.6" {...STROKE} />
+      <rect x="3.8" y="13.2" width="7" height="7" rx="1.6" {...STROKE} />
+      <rect x="13.2" y="13.2" width="7" height="7" rx="1.6" {...STROKE} />
     </Svg>
   )
 }
 
-// Bilanz: kleines Halbrund
-export function HemiIcon(p: IconProps) {
+// Bilanz (bilan, bilancio, von ital. bilancia): Waage, die zur Mehrheit kippt; die volle Schale links
+export function BalanceIcon(p: IconProps) {
   return (
     <Svg {...p}>
-      <g fill="currentColor">
-        <circle cx="4" cy="18" r="2.2" />
-        <circle cx="5.6" cy="12" r="2.2" />
-        <circle cx="9.2" cy="7.8" r="2.2" />
-        <circle cx="14.8" cy="7.8" r="2.2" />
-        <circle cx="18.4" cy="12" r="2.2" />
-        <circle cx="20" cy="18" r="2.2" />
-        <circle cx="9.4" cy="15" r="2.2" />
-        <circle cx="14.6" cy="15" r="2.2" />
-      </g>
+      <path d="M6 8.7L18 6.3M12 7.5V20.2M8.5 20.2h7" {...STROKE} />
+      <path d="M6 8.7l-2.2 5.3M6 8.7l2.2 5.3M18 6.3l-2.2 5.3M18 6.3l2.2 5.3" {...STROKE} />
+      <path d="M3.5 14h5a2.5 2.5 0 0 1-5 0z" {...STROKE} fill="currentColor" />
+      <path d="M15.5 11.6h5a2.5 2.5 0 0 1-5 0z" {...STROKE} />
+      <circle cx="12" cy="7.5" r="1.4" fill="currentColor" />
     </Svg>
   )
 }
 
-// Geschäfte: Blatt mit Zeilen
-export function DocIcon(p: IconProps) {
+// Geschäfte (objets, oggetti): Dossier, aus dem ein Blatt ragt
+export function DossierIcon(p: IconProps) {
   return (
     <Svg {...p}>
-      <path d="M7 3.5h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z" {...STROKE} />
-      <path d="M13.5 3.5v4.5H18M9 12h6M9 15.5h6" {...STROKE} />
+      <path d="M6.5 8.5V4.5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v5.8M9.3 6.4h5.4" {...STROKE} />
+      <path d="M3.5 9.5a1 1 0 0 1 1-1h4l1.6 1.8h9.4a1 1 0 0 1 1 1v8.2a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z" {...STROKE} />
     </Svg>
   )
 }
 
-// Abstimmungen: Liste
-export function ListIcon(p: IconProps) {
+// Abstimmungen (votes, votazioni): Stimmzettel mit Haken, der in die Urne geht
+export function BallotIcon(p: IconProps) {
   return (
     <Svg {...p}>
-      <path d="M8.5 7h11M8.5 12h11M8.5 17h11" {...STROKE} />
-      <circle cx="4.5" cy="7" r="1.3" fill="currentColor" />
-      <circle cx="4.5" cy="12" r="1.3" fill="currentColor" />
-      <circle cx="4.5" cy="17" r="1.3" fill="currentColor" />
+      <path d="M8.3 12.2V4.5a1 1 0 0 1 1-1h5.4a1 1 0 0 1 1 1v7.7M10.4 7.9l1.2 1.2 2.2-2.5" {...STROKE} />
+      <path d="M3.5 12.2h17M5 12.2v7.3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7.3M9.5 16.5h5" {...STROKE} />
     </Svg>
   )
 }
 
+// Suche: Lupe
 export function SearchIcon(p: IconProps) {
   return (
     <Svg {...p}>
