@@ -11,6 +11,7 @@ on:
       - "config/**"
       - "content/**"
       - "!content/businesses/**"
+      - "!content/vorlagen/**"
       - "!**/CLAUDE.md"
       - ".github/workflows/ci-web.yml"
   push:
@@ -20,6 +21,7 @@ on:
       - "config/**"
       - "content/**"
       - "!content/businesses/**"
+      - "!content/vorlagen/**"
       - "!**/CLAUDE.md"
       - ".github/workflows/ci-web.yml"
 

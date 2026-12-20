@@ -17,9 +17,10 @@
     "updates.checks (config/schedule.yaml, Block checks): ganze Zahlen > 0 und «HH:MM» prüft checks/invariants.py (updates_checks).",
     "TextsWithheldByChecks (texts.yaml 0.20.0, docs/texte.md «Zurückgehalten von checks»): Form der Codes, Folge, Teaser und Bezug zu checks.withheld prüft checks/texts.py (text_withheld_by_checks).",
     "BusinessVorlagen (texts.yaml 0.23.0, docs/texte.md «Kurzbeschriebe zu Vorlagen», Export): nur in Bilanzen der Sessionen und in businesses/<k>.json; Freigabe der Sätze gegen content/vorlagen/<id>.yaml prüft checks (eigener Auftrag).",
+    "vorlagenWithheldByChecks (Schema 1.15.0, docs/texte.md «Zurückgehalten von checks»): Codes, sortiert, ohne Doppel, nie zusammen mit vorlagen; Deckung durch die Liste prüft checks.",
     "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
   ],
-  "version": "1.14.0",
+  "version": "1.15.0",
   "files": {
     "session": "SessionReport",
     "legislature": "LegislatureReport",
@@ -409,7 +410,8 @@
         "texts": "#BusinessTexts",
         "textsWithheldByChecks": "#TextsWithheldByChecks",
         "drafts": "[]#BusinessDraft",
-        "vorlagen": "#BusinessVorlagen"
+        "vorlagen": "#BusinessVorlagen",
+        "vorlagenWithheldByChecks": "[]string"
       }
     },
     "BusinessDraft": {
@@ -829,7 +831,7 @@
     },
     "ShardBusinessEntry": {
       "required": {"id": "number", "number": "string|null", "title": "#LocalizedText", "type": "object|null", "topicFields": "[]string"},
-      "optional": {"officialTopics": "[]string", "urls": "#BusinessUrls", "authority": "#LocalizedText", "committees": "[]#LocalizedText", "author": "#Author", "status": "#LocalizedText", "officialSummaryHtml": "#LocalizedText", "texts": "#BusinessTexts", "textsWithheldByChecks": "#TextsWithheldByChecks", "drafts": "[]#BusinessDraft", "vorlagen": "#BusinessVorlagen"}
+      "optional": {"officialTopics": "[]string", "urls": "#BusinessUrls", "authority": "#LocalizedText", "committees": "[]#LocalizedText", "author": "#Author", "status": "#LocalizedText", "officialSummaryHtml": "#LocalizedText", "texts": "#BusinessTexts", "textsWithheldByChecks": "#TextsWithheldByChecks", "drafts": "[]#BusinessDraft", "vorlagen": "#BusinessVorlagen", "vorlagenWithheldByChecks": "[]string"}
     },
     "ShardGroup": {
       "required": {"code": "string", "abbr": "#LocalizedText"}

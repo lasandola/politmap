@@ -93,6 +93,14 @@ Zahlen, Schema, Form der Texte (`text_empty`, `text_language_missing`),
 Wiedergabe der Datei (`text_file_mismatch`), Status und Vermerke. Die ID ist der Schlüssel
 unter `businesses` als ganze Zahl > 0; trägt der Eintrag eine andere `id`, gibt es kein Ziel.
 
+Seit `config/checks.yaml` 1.3.0 auch die Kurzbeschriebe zu Vorlagen (Ziel `kind` `vorlagen`, ohne
+Sprache, ganzes Feld `businesses[<id>].vorlagen`): `vorlagen_file_mismatch`, `vorlagen_file_hash`,
+`vorlagen_file_form`, `vorlagen_form`, `vorlagen_label`, `vorlagen_review`, `vorlagen_source`,
+`vorlagen_sentence`, `vorlagen_name_mask`, `vorlagen_numbers_differ`, `vorlagen_vote`,
+`vorlagen_vote_raw`. Hart bleiben `vorlagen_scope`, Schemabefunde und die Vermerke
+(`vorlagen_withheld_*`). Eintrag der Liste: `{"business": <ID>, "kind": "vorlagen", "code": <Code>}`
+(ohne `lang`; beim Lesen ist `lang` nur `null` erlaubt), nach den Textarten des Geschäfts geordnet.
+
 Ausgabe von `--text-findings` (UTF-8, genau das Eingabeformat von `--withhold-texts`): eine
 JSON-Liste, je Textbefund ein Eintrag `{"business": <ID>, "kind": "teaser"|"summary"|
 "summaryEasy", "lang": "de"|"fr"|"it"|null, "code": <Code>}`, ohne Wiederholung (derselbe Text
@@ -182,6 +190,61 @@ rule, check, where, message, snapshots?}`. `business` ist die Geschäftsnummer, 
 `summary`, `summaryEasy` oder `null` (ganzes Geschäft), `lang` `de`, `fr`, `it` oder `null`,
 `rule` die Regel aus `docs/texte.md` (`quote_not_found`, `missing_text`, `file`). Ohne Soll und
 Ist (Zitate nur im Log).
+
+### Kurzbeschriebe zu Vorlagen (`vorlagen.py`, `config/texts.yaml` ab 0.23.0)
+
+Grundlage: `docs/texte.md`, «Kurzbeschriebe zu Vorlagen» (Freigabe, Ablage, Export) und «Zahlen
+lesen», `vorlagen_probe` in `config/texts.yaml` (`levels`, `release`, `names.mask`, `content.folder`),
+`models.<key>.label`, `numbers`. Läuft in jedem `verify` nach allen Berichten. Derselbe Eintrag
+in mehreren Sessionsberichten wird einmal geprüft; die Schalen `businesses/<k>.json` übernehmen
+ihn aus dem jüngsten Bericht und sind über `business_shard_mismatch` (combined.py) abgedeckt.
+
+- Ort: `vorlagen` nur in Bilanzen der Sessionen.
+- Wiedergabe: Ist `fileHash` der Hash von `content/vorlagen/<id>.yaml`, wird das Feld aus der
+  Datei nach den Regeln 1 bis 8 neu gebaut und Feld für Feld verglichen: Review-Sperre
+  (`release.review_statuses`), Freigabe pro Satz (de, fr, it nicht leer, ohne Marke, kein Befund
+  fail; die Stufe aus `levels` und `release` der heutigen Konfiguration, nicht die gespeicherte),
+  Folge der Vorlagen und Artikel, `status` ok/warn, `generated.label` und `checker` aus
+  `models.<key>.label`, Quellen und `downloadedAt` als spätestes Datum. Weicht `fileHash` ab oder
+  fehlt die Datei, nur der Hinweis `vorlagen_file_not_compared` und die Prüfungen am Export.
+- Am Export immer: Kennzeichnung `ai`, `review.status`, Sätze in drei Sprachen ohne Marke (auch
+  in Zitaten), `source.downloadedAt`, gleiche Zahlen in de und fr/it
+  (`numbers_differ_between_languages` nach «Zahlen lesen», Schritte 1 bis 4), Typografie in fr.
+- Abstimmungen: jede Referenz eines Artikels ist eine Abstimmung des Geschäfts im Bericht ihres
+  Rats und ihrer Session; mit `--raw` zudem im Snapshot, mit `vote.number` = `voteNumber`.
+- Datei (einmal pro Datei, wenn ein Sessionsbericht das Geschäft führt): Form und Status nach
+  «Ablage».
+- **Nicht prüfbar:** ob ein Belegzitat wörtlich im Amtlichen Bulletin, im Entwurf oder in der
+  Botschaft (Fedlex) steht. Diese Quellen sind nicht Teil der Rohdaten von ws.parl.ch, und
+  `checks` ruft nichts ab. Massgebend dafür bleibt die Regel `quote_not_found` im Lauf.
+
+| Kennung | Befund |
+|---|---|
+| `vorlagen_scope` | Feld in einem Legislatur- oder Sachbereichsbericht |
+| `vorlagen_file_mismatch` | Export gibt die Datei nicht wieder (Pfad, erwartet, im Export), oder Feld, obwohl nach der Datei nichts erscheint |
+| `vorlagen_file_hash` | `fileHash` fehlt oder nicht 12 Zeichen 0-9a-f |
+| `vorlagen_file_not_compared` | Hinweis: Datei fehlt oder ist neuer als der Export |
+| `vorlagen_missing` | Warnung: Datei mit erscheinenden Sätzen, Bericht ohne Feld (Datei neuer als der Export?) |
+| `vorlagen_label`, `vorlagen_review`, `vorlagen_source`, `vorlagen_form` | Kennzeichnung, Review-Status oder Sprachen, spätestes Downloaddatum, Form im Export |
+| `vorlagen_sentence`, `vorlagen_name_mask` | Satz leer, mit Leerraum am Rand oder anderem Status als ok/warn; Marke im Satz oder Zitat |
+| `vorlagen_numbers_differ` | Zahlen der Übersetzung anders als im deutschen Satz |
+| `vorlagen_typography` | Warnung: U+202F in fr fehlt oder steht falsch |
+| `vorlagen_vote` | Referenz nicht im Bericht ihrer Session, anderes Geschäft, Rat, Session oder Nummer ungültig |
+| `vorlagen_vote_raw` | Mit Rohdaten: Abstimmung nicht eindeutig, andere `vote.number` oder anderes Geschäft |
+| `vorlagen_vote_unchecked` | Hinweis: Referenzen ohne Bericht und Snapshot ihrer Session im Lauf |
+| `vorlagen_file_form` | Datei: id gleich Dateiname, Schlüssel und Folge, `review.status` aus vier Werten, `status` gleich höchster gespeicherter Stufe, Abstimmung genau mit vier Schlüsseln, Marke ohne Befund `name_mask`, erscheinender Satz mit Marke im Zitat oder anderen Zahlen als de |
+| `vorlagen_withheld_by_checks` | Vermerk `vorlagenWithheldByChecks`: keine nicht leere Liste von Codes, nicht alphabetisch oder doppelt, oder neben `vorlagen` (hart) |
+| `vorlagen_withheld_listed` | Mit `--withhold-texts`: Geschäft mit `kind` `vorlagen` in der Liste hat in einem Bericht trotzdem `vorlagen` (hart) |
+| `vorlagen_withheld_unlisted` | Mit `--withhold-texts`: Vermerk ohne Eintrag der Liste oder mit anderen Codes (erwartet die Codes der Liste, im Export die des Vermerks), oder Geschäft ohne eindeutige ID (hart) |
+
+Zurückgehalten von checks (`config/checks.yaml` 1.3.0): Jeder Fehler oben, ausser `vorlagen_scope`
+und `vorlagen_withheld_*`, trägt das Ziel `(ID, vorlagen)`, wenn der Schlüssel unter `businesses`
+die ID ist (sonst hart). Der zweite Export lässt `vorlagen` weg und vermerkt die Codes in
+`vorlagenWithheldByChecks` (nur Bilanzen der Sessionen, sonst `vorlagen_scope`; Schalen über
+`business_shard_mismatch`). Für ein zurückgehaltenes Geschäft (Vermerk im Export oder Eintrag der
+Liste) sind `vorlagen_file_form` nur Warnungen und `vorlagen_missing` entfällt: Die Datei
+erreicht die Seite nicht, und der zweite Lauf soll grün werden können. Ein Vermerk ohne Liste ist
+kein Fehler.
 
 ## Prüfungen
 

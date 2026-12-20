@@ -1,35 +1,34 @@
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { useMemo } from 'react'
-import type { Business, BusinessAcross, CouncilKey, GroupCode, LocalizedText } from '../data/types'
-import { formatDayShort, listJoin, pick, useI18n } from '../i18n'
+import type { Business, BusinessAcross, BusinessVorlagen, CouncilKey, Lang } from '../data/types'
+import { listJoin, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { StatusIcon } from '../layout/StatusIcon'
 import { Link } from '../layout/Link'
 import { type StandHead, StandCapsule } from '../layout/StandCapsule'
-import { Arrow, Chevron, RdAccordion, TopicChips } from '../layout/RdParts'
+import { Arrow, RdAccordion, TopicChips } from '../layout/RdParts'
 import { aiTeaserText } from '../lib/aiTexts'
-import { type StationVote, journeyOf } from '../lib/businessView'
+import { journeyOf } from '../lib/businessView'
 import { COUNCILS } from '../lib/combined'
-import { isBusinessKey } from '../lib/keyVote'
 import { abbrOf, abbrs } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
-import { patternOfVoteIndex, patternsOf } from '../lib/patterns'
+import { patternsOf } from '../lib/patterns'
 import { type DecisionClass, decisionClasses, reiseOf } from '../lib/reise'
-import { sessionBusinessesPath, sessionPagePath, storiesPath, useSearchParam, votePath } from '../lib/route'
-import { finalSide } from '../lib/sessionView'
+import { sessionBusinessesPath, sessionPagePath, storiesPath, useSearchParam } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
 import { useReportHead } from '../lib/useReport'
-import { stationVoteText } from '../lib/stationVote'
 import { committeeNames, localizedUrl } from '../lib/votes'
 import { AiSummary } from '../viz/AiText'
 import { Nugget, ReiseFigure } from '../viz/Nugget'
 import { Reise, ReiseLegend, type ReisePatterns } from '../viz/Reise'
 import { useKept } from '../lib/keep'
+import { vorlagenOf } from '../lib/compat'
+import { StationRow } from '../viz/StationRow'
+import { VorlagenVotes } from '../viz/Vorlagen'
+import { vorlagenView } from '../lib/vorlagen'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
-const formatDateNumeric = (iso: string, m: { locale: string }) =>
-  new Intl.DateTimeFormat(m.locale, { day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date(`${iso}T12:00:00`))
 
 // Geschäft über Räte und Sessionen (/de/business/<id>/, Tafeln IAGeschaeft und IAGeschaeftMobil,
 // 11.12.2026): Kopf mit amtlichem Titel, Status und Datenstand, «Worum es geht» (KI-Karte wie auf der
@@ -76,6 +75,13 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
     const groups = item.groups[council] ?? []
     return items.length ? [{ council, names: items.map((p) => listJoin(abbrs(groups, p.majority, lang), m)), majority: items.map((p) => p.majority) }] : []
   })
+  // Kurzbeschriebe zu Vorlagen (businesses[<id>].vorlagen), geprüft in lib/compat.ts
+  const vorlagen = useMemo(() => vorlagenOf(b.vorlagen), [b.vorlagen])
+  // Vorlagen, die gerade Differenzen haben (Reise): beim Öffnen aufgeklappt
+  const differences = useMemo(
+    () => new Set(reiseOf(item, classes).rows.flatMap((r) => (r.tail?.kind === 'difference' && r.number != null ? [r.number] : []))),
+    [item, classes],
+  )
   const totalVotes = item.stations.reduce((n, s) => n + s.votes.length, 0)
   // Datenstand im Kopf wie auf allen Seiten: je Rat die jüngste Station, Sitzungstage aus ihrem Kopf
   const standHeads: StandHead[] = COUNCILS.flatMap((c) => {
@@ -187,7 +193,16 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
             <ReiseLegend item={item} classes={classes} />
           </div>
           <Nugget id="differenzen" figure={() => <ReiseFigure />} />
-          <StationList item={item} patterns={patterns} />
+          {/* Mit Kurzbeschrieben stehen die Abstimmungen nach Vorlage im eigenen Abschnitt darunter */}
+          {!vorlagen && <StationList item={item} patterns={patterns} />}
+        </PageSection>
+      )}
+
+      {item.stations.length > 0 && vorlagen && (
+        // Abstimmungen nach Vorlage und Artikel mit KI-Kurzbeschrieben (Tafeln DSVorlagenGeschaeft und
+        // DSVorlagenGeschaeftMobil, 20.12.2026); ältere Exporte ohne Feld zeigen «Alle Abstimmungen» oben
+        <PageSection id="vorlagen" title={m.vorlagen.title} sub={vorlagenLead(item, vorlagen, lang, m)}>
+          <VorlagenVotes item={item} vorlagen={vorlagen} patterns={patterns} differences={differences} />
         </PageSection>
       )}
 
@@ -249,50 +264,6 @@ function StationList({ item, patterns }: { item: BusinessAcross; patterns: Reise
       })}
     </div>
   )
-}
-
-function StationRow({ v, lane, scope, groups, names }: { v: StationVote; lane: CouncilKey; scope: string; groups: { code: GroupCode; abbr: LocalizedText }[]; names: string[] }) {
-  const { lang, m } = useI18n()
-  const { subject, what } = stationVoteText(v, lang, m)
-  const pi = patternOfVoteIndex(v)
-  const key = isBusinessKey(v)
-  return (
-    <li>
-      {/* Das Kästchen des Musters wächst beim Wechsel zum Musterzeichen der Abstimmung */}
-      <Link className={`rd-row${key ? ' is-key' : ''}`} href={votePath(lang, lane, scope, v.id)}>
-        <span className="rd-row-when">{`${formatDayShort(v.start.slice(0, 10), m).weekday} ${formatDateNumeric(v.start.slice(0, 10), m)}`}</span>
-        <span className="rd-row-what">
-          <strong>{what}</strong>
-          {subject && <span className="rd-row-type">{m.voteType[v.voteType]}</span>}
-          {key && v.groups && <FinalLine v={v} groups={groups} />}
-        </span>
-        <span className="rd-row-res">
-          <span aria-hidden="true">{m.sessionPage.result(v.result.yes, v.result.no)}</span>
-          <span className="visually-hidden">{`${m.sessionPage.resultSpoken(v.result.yes, v.result.no)}, ${m.vote[v.result.outcome]}`}</span>
-        </span>
-        {/* Mehrheit nach Namen statt «Muster 1» (Sar, 19.12.2026): die Reise zeigt keine Musterfarben mehr */}
-        <span className="rd-row-pat">
-          <span className="rd-row-pat-t">{v.filtered ? m.votes.notCounted : pi != null && names[pi] ? m.rd.biz.rowMajority(names[pi]) : m.rd.biz.rowRest}</span>
-        </span>
-        <Chevron />
-      </Link>
-    </li>
-  )
-}
-
-// Entscheidende Abstimmung (Schluss, Gesamt, Vorstoss): Fraktionen auf der Gegenseite (wie die Beschlüsse der Session-Seite)
-function FinalLine({ v, groups }: { v: StationVote; groups: { code: GroupCode; abbr: LocalizedText }[] }) {
-  const { lang, m } = useI18n()
-  const t = m.sessionPage
-  const side = finalSide({ result: v.result, groups: v.groups ?? [] }, groups)
-  const names = (codes: GroupCode[]) => listJoin(abbrs(groups, codes, lang), m)
-  const parts: string[] = []
-  if (side.outcome === 'undetermined') parts.push(t.tie)
-  else if (side.outcome === 'accepted') parts.push(side.opposite.length ? t.against(names(side.opposite)) : t.noneAgainst)
-  else parts.push(side.opposite.length ? t.for(names(side.opposite)) : t.noneFor)
-  if (side.split.length) parts.push(t.split(names(side.split)))
-  if (side.abstain.length) parts.push(t.abstain(names(side.abstain)))
-  return <span className="rd-row-ag">{parts.join('. ')}</span>
 }
 
 // «Angaben zum Geschäft» als Karte neben der Zusammenfassung: Typ, Departement, Kommission, Urheber
@@ -423,4 +394,18 @@ function ReiseSteps({ item, classes }: { item: BusinessAcross; classes: Map<stri
       )}
     </ol>
   )
+}
+
+// Einleitung des Abschnitts: Anzahlen und Sessionen, nur aus den Stationen
+function vorlagenLead(item: BusinessAcross, vorlagen: BusinessVorlagen, lang: Lang, m: ReturnType<typeof useI18n>['m']): string {
+  const list = vorlagenView(item.stations, vorlagen, item.business.drafts)
+  const votes = list.reduce((n, d) => n + d.votes.length, 0)
+  const drafts = list.filter((d) => d.number != null).length
+  const sessions: string[] = []
+  for (const st of item.stations) {
+    if (!st.votes.length) continue
+    const t = sessionTitle(st, lang, m)
+    if (!sessions.includes(t)) sessions.push(t)
+  }
+  return m.vorlagen.lead(votes, drafts, listJoin(sessions, m))
 }

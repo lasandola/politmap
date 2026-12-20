@@ -64,6 +64,8 @@ from .search import check_search
 from .stories import check_stories
 from .texts import check_quotes, check_texts
 from .topics import check_topic_fields_export, check_topic_fields_raw
+from .vorlagen import TARGET_KIND as VORLAGEN
+from .vorlagen import check_vorlagen
 from .withhold import (
     check_withheld_covered,
     check_withheld_list,
@@ -623,6 +625,16 @@ def run(
             )
     verifier = Verifier(raw_root, rules, tol, findings, allow_old_rules, current)
     verifier.verify(reports)
+    # Liste des zweiten Laufs zuerst lesen: Für ein Geschäft mit Kurzbeschrieben in der Liste
+    # sind Befunde seiner Datei nur Warnungen (Feld zurückgehalten, checks.yaml 1.3.0)
+    items, problems = read_withhold_list(withhold_texts) if withhold_texts else ([], [])
+    listed = {x["business"] for x in items if x["kind"] == VORLAGEN}
+    # Kurzbeschriebe zu Vorlagen (texts.yaml 0.23.0) nach allen Berichten: Die Abstimmungen
+    # eines Artikels stehen in Berichten anderer Sessionen und Räte, mit Rohdaten in deren
+    # Snapshots
+    findings.guard("P4", "Kurzbeschriebe zu Vorlagen", "Prüfung der Kurzbeschriebe",
+                   check_vorlagen, reports, findings, verifier.snapshots,
+                   listed=listed)  # fmt: skip
     if rules_from_exports:
         repo = load_rules()
         for rid, rep in sorted(reports.items()):
@@ -637,7 +649,6 @@ def run(
                     actual=version,
                 )
     if withhold_texts is not None:
-        items, problems = read_withhold_list(withhold_texts)
         for problem in problems:
             findings.error(
                 "P4",

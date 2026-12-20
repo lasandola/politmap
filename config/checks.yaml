@@ -10,8 +10,13 @@
 # 1.2.0 Namen von Ratsmitgliedern (config/texts.yaml 0.22.0, Entscheid vom 19.12.2026): person_name
 #       ist in amtlichen Texten und KI-Texten kein Befund und kein Textbefund mehr (an anderer
 #       Stelle weiter Fehler ohne Ziel), V(K) entfällt in checks/texts.py. Toleranzen unverändert.
+# 1.3.0 Kurzbeschriebe zu Vorlagen (config/texts.yaml 0.23.0, Entscheid E1): Befunde, die
+#       checks einem Geschäft zuordnet, sind Textbefunde mit Ziel kind "vorlagen" (Eintrag
+#       {business, kind: "vorlagen", code}); der zweite Export hat dann kein vorlagen, sondern
+#       vorlagenWithheldByChecks. vorlagen_scope und Schemabefunde bleiben hart. Toleranzen
+#       unverändert.
 
-version: "1.2.0"
+version: "1.3.0"
 
 tolerances:
   # Anteile: Der Export rundet manche Anteile auf 4 Stellen, die Abweichung daraus ist
@@ -30,8 +35,8 @@ tolerances:
 # Fehler mit diesen Codes sperren nur den KI-Text, wenn checks sie einem Geschäft (ID) und
 # einer Textart zuordnet (checks verify --text-findings). Jeder andere Fehler, auch einer
 # dieser Codes ohne Geschäft und Textart, sperrt den Release wie bisher. Zahlen, Schema, Form
-# und Wiedergabe der Datei sind nie Textbefunde. person_name (bis 1.1.0 hier) ist seit 1.2.0
-# kein Fehler mehr und hält darum nichts zurück.
+# und Wiedergabe der Datei sind bei KI-Texten nie Textbefunde (Kurzbeschriebe: unten).
+# person_name (bis 1.1.0 hier) ist seit 1.2.0 kein Fehler mehr und hält darum nichts zurück.
 text_findings:
   # Zitat eines Belegs nicht im amtlichen Feld, Feld unbekannt, Geschäft in der Sprache nicht
   # in den Rohdaten (P1, texts.py check_fact)
@@ -41,3 +46,20 @@ text_findings:
   # Erschienene Textart, die nach der Datei und der Freigaberegel gesperrt sein müsste; nur
   # dieser Fall trägt ein Ziel (texts.py _check_shown)
   - text_withheld
+  # Kurzbeschriebe zu Vorlagen (1.3.0, checks/vorlagen.py): Ziel ist das ganze Feld
+  # businesses[<id>].vorlagen (kind vorlagen). Hier zählen auch Wiedergabe und Form der Datei
+  # und des Felds: Die Sätze ändern keine Kennzahl, und ohne das Feld ist jeder dieser Befunde
+  # behoben. Hart bleiben vorlagen_scope (Feld in einem Legislatur- oder Sachbereichsbericht),
+  # Form und Deckung des Vermerks (vorlagen_withheld_*) und jeder Befund ohne eindeutige ID.
+  - vorlagen_file_mismatch
+  - vorlagen_file_hash
+  - vorlagen_file_form
+  - vorlagen_form
+  - vorlagen_label
+  - vorlagen_review
+  - vorlagen_source
+  - vorlagen_sentence
+  - vorlagen_name_mask
+  - vorlagen_numbers_differ
+  - vorlagen_vote
+  - vorlagen_vote_raw

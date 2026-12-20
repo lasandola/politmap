@@ -21,7 +21,9 @@ Zurückgehalten von checks (--withhold-texts, docs/texte.md «Zurückgehalten vo
 Entscheid E1 vom 17.12.2026): Meldet die unabhängige Prüfung Befunde nur in Texten, lässt ein
 zweiter Export genau diese Textarten dieser Geschäfte weg (load_withhold liest die Liste als
 reines JSON, ohne checks/ zu importieren). Vermerk: texts.checks.withheldByChecks, beim Teaser
-businesses[<id>].textsWithheldByChecks. Sonst ändert sich nichts.
+businesses[<id>].textsWithheldByChecks. Sonst ändert sich nichts. Seit Schema 1.15.0 auch
+die Kurzbeschriebe zu Vorlagen eines Geschäfts (kind «vorlagen»): dann kein
+businesses[<id>].vorlagen, sondern businesses[<id>].vorlagenWithheldByChecks (Codes).
 
 review.kinds[K] nennt seit config/texts.yaml 0.20.2 auch, wo die Redaktion den Text selbst
 geschrieben hat (written: jeder Satz mit hand: true, nur Sprachen aus H(K)) und, wenn die
@@ -52,6 +54,9 @@ from ..texts.source import BusinessSource, load_sources
 
 LANGS = ("de", "fr", "it")
 KINDS = ("teaser", "summary", "summaryEasy")
+# --withhold-texts: Kurzbeschriebe zu Vorlagen eines Geschäfts ganz zurückhalten
+VORLAGEN_KIND = "vorlagen"
+WITHHOLD_KINDS = (*KINDS, VORLAGEN_KIND)
 EXPORTED_REVIEW = ("unreviewed", "reviewed")
 # Länge von texts.fileHash (Hex-Zeichen), wie die übrigen Hashes der KI-Texte
 FILE_HASH_CHARS = 12
@@ -70,8 +75,9 @@ def load_withhold(path: Path) -> dict[int, dict[str, list[str]]]:
 
     Datei: JSON-Liste von Objekten {"business": <ID>, "kind": <Textart>, "lang": <Sprache>,
     "code": <Befundcode>}; lang ist freiwillig (auch null) und nur Auskunft, denn eine
-    gesperrte Textart ist in allen Sprachen leer. Ergebnis: Geschäft -> Textart -> Codes
-    (sortiert, ohne Wiederholung), Textarten in der Folge teaser, summary, summaryEasy.
+    gesperrte Textart ist in allen Sprachen leer. kind ist eine Textart oder «vorlagen»
+    (Kurzbeschriebe zu Vorlagen, seit Schema 1.15.0). Ergebnis: Geschäft -> Textart
+    -> Codes (sortiert, ohne Wiederholung), in der Folge teaser, summary, summaryEasy, vorlagen.
     Jede Abweichung vom Format ist ein Fehler (WithholdError), nie ein stilles Weglassen.
     """
     try:
@@ -90,15 +96,15 @@ def load_withhold(path: Path) -> dict[int, dict[str, list[str]]]:
         bid, kind, lang, code = (item.get(k) for k in ("business", "kind", "lang", "code"))
         if not isinstance(bid, int) or isinstance(bid, bool) or bid <= 0:
             raise WithholdError(f"{where}: business muss die ID des Geschäfts sein (Zahl > 0)")
-        if kind not in KINDS:
-            raise WithholdError(f"{where}: kind muss eine von {', '.join(KINDS)} sein")
+        if kind not in WITHHOLD_KINDS:
+            raise WithholdError(f"{where}: kind muss eine von {', '.join(WITHHOLD_KINDS)} sein")
         if lang is not None and lang not in LANGS:
             raise WithholdError(f"{where}: lang muss eine von {', '.join(LANGS)} sein")
         if not isinstance(code, str) or not WITHHOLD_CODE.fullmatch(code):
             raise WithholdError(f"{where}: code muss ein Befundcode sein (a-z, 0-9, _)")
         found.setdefault(bid, {}).setdefault(kind, set()).add(code)
     return {
-        bid: {k: sorted(kinds[k]) for k in KINDS if k in kinds}
+        bid: {k: sorted(kinds[k]) for k in WITHHOLD_KINDS if k in kinds}
         for bid, kinds in sorted(found.items())
     }
 
@@ -421,6 +427,10 @@ class BusinessTexts:
     # Kurzbeschriebe zu Vorlagen (content/vorlagen/, seit config/texts.yaml 0.23.0)
     vorlagen: dict[int, dict] = field(default_factory=dict)
     vorlagen_skipped: dict[int, str] = field(default_factory=dict)
+    # Kurzbeschriebe, die checks zurückhält (kind «vorlagen»): Geschäft -> Codes, dann im
+    # Bericht businesses[<id>].vorlagenWithheldByChecks statt vorlagen
+    vorlagen_held: dict[int, list[str]] = field(default_factory=dict)
+    vorlagen_held_ignored: dict[int, str] = field(default_factory=dict)
 
     @classmethod
     def load(
@@ -433,6 +443,12 @@ class BusinessTexts:
         """withhold: Textbefunde von checks (load_withhold); ohne wie bisher. vorlagen: Ordner
         der Kurzbeschriebe zu Vorlagen."""
         withhold = withhold or {}
+        held_drafts = {b: w[VORLAGEN_KIND] for b, w in withhold.items() if VORLAGEN_KIND in w}
+        withhold = {
+            b: kinds
+            for b, w in withhold.items()
+            if (kinds := {k: v for k, v in w.items() if k in KINDS})
+        }
         settings = load_text_settings()
         sources = load_sources(snapshots, LANGS, settings.source_fields)
         labels = {k: m["label"] for k, m in settings.raw["models"].items() if m.get("label")}
@@ -458,10 +474,23 @@ class BusinessTexts:
         for bid in sorted(set(withhold) - loaded):
             out.held_ignored[bid] = "keine Datei in content/businesses"
         out.vorlagen, out.vorlagen_skipped = load_vorlagen(vorlagen, settings)
+        for bid, codes in held_drafts.items():
+            if out.vorlagen.pop(bid, None) is not None:
+                out.vorlagen_held[bid] = list(codes)
+            else:
+                out.vorlagen_held_ignored[bid] = out.vorlagen_skipped.get(
+                    bid, "keine Datei in content/vorlagen"
+                )
         if withhold:
             print(
                 f"--withhold-texts: {len(withhold)} Geschäfte, {len(out.held)} davon "
                 f"zurückgehalten, {len(out.held_ignored)} ohne Wirkung"
+            )
+        if held_drafts:
+            print(
+                f"--withhold-texts (vorlagen): {len(held_drafts)} Geschäfte, "
+                f"{len(out.vorlagen_held)} davon zurückgehalten, "
+                f"{len(out.vorlagen_held_ignored)} ohne Wirkung"
             )
         return out
 
@@ -469,7 +498,9 @@ class BusinessTexts:
         """Setzt businesses[].texts. compact (Legislatur, Sachbereich): Sätze ohne Belege,
         die stehen in der Bilanz der Session. Ohne compact auch businesses[].vorlagen."""
         for key, business in report.get("businesses", {}).items():
-            if not compact and (vorlagen := self.vorlagen.get(int(key))) is not None:
+            if not compact and (held := self.vorlagen_held.get(int(key))):
+                business["vorlagenWithheldByChecks"] = list(held)
+            elif not compact and (vorlagen := self.vorlagen.get(int(key))) is not None:
                 business["vorlagen"] = vorlagen
             item = self.texts.get(int(key))
             if item is None:
@@ -508,3 +539,9 @@ class BusinessTexts:
             print(f"  von checks zurückgehalten {b}: {kinds}")
         for b in sorted(ids & set(self.held_ignored)):
             print(f"  --withhold-texts ohne Wirkung {b}: {self.held_ignored[b]}")
+        for b in sorted(ids & set(self.vorlagen_held)):
+            codes = ", ".join(self.vorlagen_held[b])
+            print(f"  Kurzbeschriebe von checks zurückgehalten {b}: {codes}")
+        for b, why in sorted(self.vorlagen_held_ignored.items()):
+            if b in ids:
+                print(f"  --withhold-texts (vorlagen) ohne Wirkung {b}: {why}")

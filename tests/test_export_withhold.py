@@ -419,3 +419,71 @@ def test_second_analyze_needs_no_api(cli_env, offline):
     assert _files(export) == first
     meta = json.loads((data / "last_run.json").read_text("utf-8"))
     assert meta["snapshots"] == ["nr/session_5216/20261206T160000Z"]
+
+
+def test_load_withhold_accepts_vorlagen(tmp_path):
+    """kind «vorlagen» (Schema 1.15.0): Codes pro Geschäft, sortiert, ohne Doppel, zuletzt."""
+    path = _write(
+        tmp_path,
+        [
+            {"business": 7, "kind": "vorlagen", "code": "vorlage_quote_not_found"},
+            {"business": 7, "kind": "summary", "code": "person_name"},
+            {"business": 7, "kind": "vorlagen", "lang": "fr", "code": "a_code"},
+            {"business": 7, "kind": "vorlagen", "code": "a_code"},
+        ],
+    )
+    loaded = load_withhold(path)
+    assert loaded == {
+        7: {"summary": ["person_name"], "vorlagen": ["a_code", "vorlage_quote_not_found"]}
+    }
+    assert list(loaded[7]) == ["summary", "vorlagen"]
+
+
+def test_withhold_vorlagen(loaded, monkeypatch, capsys):
+    """Kurzbeschriebe von checks zurückgehalten: kein vorlagen, dafür vorlagenWithheldByChecks
+    (nur in Bilanzen der Sessionen); texts unberührt; ohne Kurzbeschrieb ohne Wirkung."""
+    drafts = {1: {"ai": True, "drafts": []}, 2: {"ai": True, "drafts": []}}
+    monkeypatch.setattr(
+        export_texts, "load_vorlagen", lambda *a, **k: (dict(drafts), {3: "Review rejected"})
+    )
+    plain = loaded()
+    texts = loaded(
+        {
+            1: {"vorlagen": ["b", "a"]},
+            3: {"vorlagen": ["x"]},
+            9: {"vorlagen": ["x"]},
+        }
+    )
+    out = capsys.readouterr().out
+    assert "--withhold-texts (vorlagen): 3 Geschäfte, 1 davon zurückgehalten, 2 ohne Wirkung" in out
+    assert "--withhold-texts: " not in out  # keine Textart betroffen
+    assert texts.texts == plain.texts and not texts.held and not texts.held_ignored
+    assert texts.vorlagen_held == {1: ["b", "a"]}
+    assert texts.vorlagen_held_ignored == {
+        3: "Review rejected",
+        9: "keine Datei in content/vorlagen",
+    }
+    report = {"businesses": {str(b): {"id": b} for b in (1, 2, 3, 9)}}
+    texts.attach(report)
+    one, two = report["businesses"]["1"], report["businesses"]["2"]
+    assert "vorlagen" not in one and one["vorlagenWithheldByChecks"] == ["b", "a"]
+    assert one["texts"] == plain.texts[1]
+    assert two["vorlagen"] == drafts[2] and "vorlagenWithheldByChecks" not in two
+    assert "vorlagenWithheldByChecks" not in report["businesses"]["3"]
+    compact = {"businesses": {"1": {"id": 1}}}
+    texts.attach(compact, compact=True)
+    assert set(compact["businesses"]["1"]) == {"id", "texts"}
+    texts.log(report)
+    log = capsys.readouterr().out
+    assert "Kurzbeschriebe von checks zurückgehalten 1: b, a" in log
+    assert "--withhold-texts (vorlagen) ohne Wirkung 3: Review rejected" in log
+
+
+def test_withhold_vorlagen_in_schema():
+    """Neues Exportfeld steht im Schema (sonst sperrt schema_unknown_key den Zeitplan)."""
+    from checks.export_schema import ExportSchema, spec_text
+
+    schema = ExportSchema()
+    for name in ("Business", "ShardBusinessEntry"):
+        spec = schema.objects[name].optional["vorlagenWithheldByChecks"]
+        assert spec_text(spec) == "[]string"

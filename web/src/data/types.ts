@@ -397,10 +397,85 @@ export interface Business {
   // Entwürfe mit Erstrat und amtlichen Ratsbeschlüssen, Folge der Rohdaten (ab Regeln 0.15.0,
   // fehlt in älteren Exporten). Texte unverändert, auch Leerzeichen am Ende.
   drafts?: BusinessDraft[]
+  // KI-Kurzbeschriebe pro Vorlage und Artikel aus content/vorlagen/<id>.yaml (config/texts.yaml 0.23.0,
+  // docs/texte.md «Kurzbeschriebe zu Vorlagen», Schema 1.14.0 BusinessVorlagen). Nur in Bilanzen der
+  // Sessionen und in businesses/<k>.json; fehlt ohne freigegebene Datei und in älteren Exporten.
+  vorlagen?: BusinessVorlagen
+  // Kurzbeschriebe von der unabhängigen Prüfung zurückgehalten (Schema 1.15.0, docs/texte.md,
+  // «Kurzbeschriebe zurückhalten»): Befundcodes, nie zusammen mit vorlagen. Die Seite zeigt dann
+  // keine Kurzbeschriebe, wie ohne Feld; die Codes erscheinen nie.
+  vorlagenWithheldByChecks?: string[]
 }
 
 // Text pro Sprache, unverändert aus den Rohdaten; null, wenn die Sprache nicht passt
 export type DraftText = Record<Lang, string | null>
+
+// Kurzbeschriebe zu Vorlagen (Export, docs/texte.md «Kurzbeschriebe zu Vorlagen», Abschnitt Export).
+// Nur Sätze, die erscheinen (Freigabe in der Pipeline); immer als KI-Text kennzeichnen (ai: true).
+export interface BusinessVorlagen {
+  ai: boolean // true: Sätze von einem Sprachmodell
+  drafts: VorlageDraft[] // Folge der Vorlagen (Nummer)
+  review: { status: string; date: string | null; languages: string[] } // unreviewed | reviewed
+  generated: {
+    date: string | null
+    model: string | null
+    label: string | null // Anzeigename des Schreibers
+    family: string | null
+    checker: string | null // Anzeigename des Prüfers
+    configVersion: string | null
+    promptVersion: string | null
+  }
+  source: {
+    downloadedAt: string | null // spätestes Downloaddatum der Quellen
+    business: VorlagenSourceItem
+    bulletin: VorlagenSourceItem[]
+    fedlex: VorlagenFedlex[] // zuerst die Botschaft, dann die Entwürfe
+  }
+  fileHash?: string
+}
+
+export interface VorlagenSourceItem {
+  url: string | null
+  downloadedAt: string | null
+}
+
+export interface VorlagenFedlex {
+  kind: string // botschaft | entwurf
+  draft: number | null // Nummer der Vorlage bei kind entwurf
+  bbl: string | null // z. B. «BBl 2026 3143»
+  url: string
+  downloadedAt: string | null
+}
+
+export interface VorlageDraft {
+  number: number
+  title: DraftText // amtlich, unverändert
+  sentence: VorlageSentence | null // Satz zur ganzen Vorlage, null wenn er nicht erscheint
+  articles: VorlageArticle[] // Folge der ersten Abstimmung (Anzeige ordnet nach Gesetzesfolge)
+}
+
+export interface VorlageArticle {
+  key: string // Schlüssel aus dem Gegenstand der Abstimmung, deutsch, unverändert («Anhang 1 - BHÜG Art. 1»)
+  heading: string | null // Sachüberschrift im deutschen Entwurf
+  votes: VorlageVoteRef[]
+  bulletin: string[] // öffentliche Links ins Amtliche Bulletin
+  sentence: VorlageSentence
+}
+
+export interface VorlageVoteRef {
+  council: string // nr | sr
+  session: number
+  voteNumber: number // Nummer im Bulletin
+  voteId: string | null // = id der Abstimmung im Export
+}
+
+export interface VorlageSentence {
+  de: string
+  fr: string
+  it: string
+  quotes: { text: string; source: string | null }[] // wörtlich, deutsch; antrag | beratung | entwurf | botschaft
+  status: string // ok | warn
+}
 
 export interface BusinessDraft {
   number: number | null

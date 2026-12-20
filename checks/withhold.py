@@ -14,6 +14,11 @@ KI-Text sperrt nur diesen Text, ein Fehler in den Zahlen bleibt eine harte Sperr
   Export Sätze haben, beim Teaser hat das Geschäft kein texts. Umgekehrt muss jeder Vermerk
   withheldByChecks bzw. textsWithheldByChecks durch die Liste gedeckt sein (Geschäft als ID,
   Textart, Codes zusammengefasst). Ohne Liste ist ein Vermerk ohne Befund kein Fehler.
+- Kurzbeschriebe zu Vorlagen (config/checks.yaml 1.3.0): Ziel mit kind "vorlagen", Eintrag
+  {business, kind: "vorlagen", code} ohne lang. Im zweiten Lauf hat ein genanntes Geschäft kein
+  vorlagen, und jeder Vermerk vorlagenWithheldByChecks ist durch die Liste gedeckt (Codes der
+  Einträge zum Geschäft, alphabetisch ohne Wiederholung). Die Schalen businesses/<k>.json
+  übernehmen den Eintrag des jüngsten Berichts (combined.py, Feld für Feld).
 """
 
 from __future__ import annotations
@@ -24,12 +29,16 @@ from pathlib import Path
 
 from .findings import Finding, Findings, TextTarget
 from .texts import FINDING_CODE, KINDS, LANGS, business_id
+from .vorlagen import TARGET_KIND as VORLAGEN
+from .vorlagen import WITHHELD_FIELD as VORLAGEN_FIELD
 
 # Exit-Code von checks verify --text-findings: rot, aber nur Textbefunde (1 bleibt: hart rot)
 ONLY_TEXTS_EXIT = 3
 # Schlüssel eines Eintrags der Liste (docs/texte.md, Eingabe von --withhold-texts)
 ENTRY_REQUIRED = ("business", "kind", "code")
 ENTRY_OPTIONAL = ("lang",)
+# Ziele eines Textbefunds: die Textarten der KI-Texte und die Kurzbeschriebe zu Vorlagen
+TARGET_KINDS = (*KINDS, VORLAGEN)
 
 
 @dataclass(frozen=True)
@@ -52,8 +61,9 @@ def _valid_target(t: object) -> bool:
         and isinstance(t.business, int)
         and not isinstance(t.business, bool)
         and t.business > 0
-        and t.kind in KINDS
+        and t.kind in TARGET_KINDS
         and (t.lang is None or t.lang in LANGS)
+        and (t.kind != VORLAGEN or t.lang is None)
     )
 
 
@@ -68,10 +78,10 @@ def is_text_finding(f: Finding, codes: frozenset[str] | set[str]) -> bool:
 
 
 def _order(item: dict) -> tuple:
-    lang = item["lang"]
+    lang = item.get("lang")
     return (
         item["business"],
-        KINDS.index(item["kind"]),
+        TARGET_KINDS.index(item["kind"]),
         -1 if lang is None else LANGS.index(lang),
         item["code"],
     )
@@ -79,7 +89,8 @@ def _order(item: dict) -> tuple:
 
 def collect_text_findings(findings: Findings, codes: frozenset[str] | set[str]) -> TextFindings:
     """Einträge {business, kind, lang, code} je Textbefund, ohne Wiederholung (derselbe Text
-    steht in mehreren Berichten), geordnet nach Geschäft, Textart, Sprache und Code."""
+    steht in mehreren Berichten), geordnet nach Geschäft, Textart, Sprache und Code. Bei den
+    Kurzbeschrieben (kind vorlagen) ohne lang, wie im Vertrag mit der Pipeline."""
     items: dict[tuple, dict] = {}
     hard = 0
     errors = findings.errors()
@@ -89,6 +100,8 @@ def collect_text_findings(findings: Findings, codes: frozenset[str] | set[str]) 
             continue
         t = f.target
         item = {"business": t.business, "kind": t.kind, "lang": t.lang, "code": f.code}
+        if t.kind == VORLAGEN:
+            del item["lang"]
         items[(t.business, t.kind, t.lang, f.code)] = item
     ordered = sorted(items.values(), key=_order)
     return TextFindings(ordered, bool(errors) and hard == 0, hard)
@@ -114,8 +127,9 @@ def text_findings_line(result: TextFindings, errors: int) -> str:
 
 def read_withhold_list(path: Path) -> tuple[list[dict], list[str]]:
     """Liste für --withhold-texts lesen, Form wie in docs/texte.md (Eingabe): JSON-Liste von
-    Objekten mit genau business (ganze Zahl > 0), kind (Textart), code (FINDING_CODE) und
-    freiwillig lang (de, fr, it oder null). Ergebnis: gültige Einträge und Befunde zur Form."""
+    Objekten mit genau business (ganze Zahl > 0), kind (Textart oder vorlagen), code
+    (FINDING_CODE) und freiwillig lang (de, fr, it oder null; bei vorlagen nur null).
+    Ergebnis: gültige Einträge (vorlagen ohne lang) und Befunde zur Form."""
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, ValueError) as e:
@@ -141,14 +155,18 @@ def read_withhold_list(path: Path) -> tuple[list[dict], list[str]]:
             isinstance(business, int) and not isinstance(business, bool) and business > 0
         ):
             bad.append("business keine ganze Zahl > 0")
-        if "kind" in keys and kind not in KINDS:
-            bad.append("kind keine Textart")
+        if "kind" in keys and kind not in TARGET_KINDS:
+            bad.append("kind keine Textart und nicht vorlagen")
         if lang is not None and lang not in LANGS:
             bad.append("lang nicht de, fr, it oder null")
+        elif lang is not None and kind == VORLAGEN:
+            bad.append("lang bei vorlagen nur null")
         if "code" in keys and not (isinstance(code, str) and FINDING_CODE.fullmatch(code)):
             bad.append("code ungültig")
         if bad:
             problems.append(f"[{i}] {'; '.join(bad)}")
+        elif kind == VORLAGEN:
+            items.append({"business": business, "kind": kind, "code": code})
         else:
             items.append({"business": business, "kind": kind, "lang": lang, "code": code})
     return items, problems
@@ -169,6 +187,18 @@ def check_withheld_list(
             if not isinstance(b, dict):
                 continue
             where = f"{rid}: businesses[{b.get('number') or bid}]"
+            if VORLAGEN in kinds and "vorlagen" in b:
+                value = b.get("vorlagen")
+                drafts = value.get("drafts") if isinstance(value, dict) else None
+                findings.error(
+                    "P4",
+                    "vorlagen_withheld_listed",
+                    f"{where}.vorlagen",
+                    f"Kurzbeschriebe stehen in der Liste {label}, das Geschäft hat trotzdem "
+                    "vorlagen",
+                    expected="kein vorlagen",
+                    actual=f"{len(drafts) if isinstance(drafts, list) else 0} Vorlagen",
+                )
             t = b.get("texts")
             if "teaser" in kinds:
                 if "texts" in b:
@@ -235,6 +265,9 @@ def check_withheld_covered(
             if not isinstance(b, dict):
                 continue
             bid = business_id(key, b)
+            if VORLAGEN_FIELD in b:
+                where = f"{rid}: businesses[{b.get('number') or key}].{VORLAGEN_FIELD}"
+                _check_vorlagen_covered(bid, b[VORLAGEN_FIELD], listed, findings, where, label)
             for field, value in _vermerke(b):
                 where = f"{rid}: businesses[{b.get('number') or key}].{field}"
                 for kind in (k for k in KINDS if k in value):
@@ -285,6 +318,44 @@ def _check_covered(
         findings.error(
             "P4",
             "text_withheld_unlisted",
+            where,
+            f"Codes des Vermerks weichen von den Einträgen der Liste {label} ab "
+            "(zusammengefasst, alphabetisch, ohne Wiederholung)",
+            expected=expected,
+            actual=codes,
+        )
+
+
+def _check_vorlagen_covered(
+    bid: int | None,
+    codes: object,
+    listed: dict[tuple[int, str], set[str]],
+    findings: Findings,
+    where: str,
+    label: str,
+) -> None:
+    """Vermerk vorlagenWithheldByChecks: Eintrag der Liste zum Geschäft mit kind vorlagen,
+    dieselben Codes (Menge; Folge und Wiederholung prüft vorlagen.py)."""
+    wanted = listed.get((bid, VORLAGEN)) if bid is not None else None
+    if wanted is None:
+        findings.error(
+            "P4",
+            "vorlagen_withheld_unlisted",
+            where,
+            f"Kurzbeschriebe von checks zurückgehalten vermerkt, aber kein Eintrag in der Liste "
+            f"{label}",
+            expected=f"Eintrag business {bid}, kind {VORLAGEN}"
+            if bid is not None
+            else "Schlüssel unter businesses als ID (ganze Zahl > 0, gleich id)",
+            actual=codes,
+        )
+        return
+    expected = sorted(wanted)
+    given = sorted({c for c in codes if isinstance(c, str)}) if isinstance(codes, list) else None
+    if given != expected:
+        findings.error(
+            "P4",
+            "vorlagen_withheld_unlisted",
             where,
             f"Codes des Vermerks weichen von den Einträgen der Liste {label} ab "
             "(zusammengefasst, alphabetisch, ohne Wiederholung)",

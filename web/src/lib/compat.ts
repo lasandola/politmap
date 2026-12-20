@@ -63,3 +63,8 @@ export { majoritySideOf } from './hub.ts'
 // mit textsWithheldByChecks fehlt texts, die Seite zeigt dann keinen KI-Text, wie ohne Text. Kein
 // eigener Hinweis, keine Codes auf der Seite. Ältere Exporte ohne die Felder laufen wie bisher.
 export { withheldKinds } from './aiTexts.ts'
+
+// Kurzbeschriebe zu Vorlagen (businesses[<id>].vorlagen, config/texts.yaml 0.23.0, Schema 1.14.0):
+// Prüfung in lib/vorlagen.ts. Ältere Exporte ohne Feld oder mit anderer Form ergeben null; die
+// Geschäftsseite zeigt dann die Abstimmungen pro Station wie bisher, die Abstimmung keine Einordnung.
+export { vorlagenOf } from './vorlagen.ts'
