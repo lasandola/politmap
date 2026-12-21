@@ -186,15 +186,19 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   Hand»). Nie übersteuerbar sind «Text fehlt» und «Zitat steht nicht im amtlichen Text»
   (`review.not_overridable`; die Website zeigt das Zitat als amtlichen Wortlaut, und die
   Nachrechnung sperrt jedes Zitat, das nicht im amtlichen Text steht).
-  - Bei einer Sprache mit hartem Befund ist der Schalter sichtbar inaktiv, aber per Tastatur
-    erreichbar (`aria-disabled`); darunter stehen «hart: …» und «Übersteuern …». Das öffnet in der
-    Spalte eine kurze Rückfrage («Regel irrt hier? …», sonst den Satz bearbeiten oder neu schreiben
-    lassen; Esc bricht ab) mit «Übersteuern und freigeben»: Sprache und Übersteuern kommen zusammen in
-    den Entwurf, der Befund heisst dann «übersteuert · Entwurf». «zurücknehmen» bzw. der Schalter
-    nimmt beides weg. Übersteuert werden nur Regeln mit aktuellem hartem Befund in dieser Textart und
-    Sprache (auch Befunde ohne Textart, etwa an einem Beleg; ein solcher Befund ist erst übersteuert,
-    wenn die Textart in allen Sprachen von Hand freigegeben ist und ihn in jeder übersteuert; die
-    Rückfrage sagt es).
+  - Bei einer Sprache mit hartem Befund steht statt des Schalters das Häkchen «harte Regel
+    übersteuern» mit «gilt für: …» (die Regeln), auch ohne Bearbeitung (Entscheid der Redaktion
+    vom 21.12.2026; bis dahin eine Rückfrage «Übersteuern und freigeben»). Gesetzt gibt es die
+    Sprache von Hand frei und übersteuert die Regeln, beides sofort im Entwurf (Meldung und
+    Leiste wie bei jeder Änderung); der Befund heisst dann «übersteuert · Entwurf». Abgewählt
+    nimmt es Übersteuern und Freigabe zurück (`setLang` mit `over`, `langOverridden`). Darunter
+    steht «hart: …» (irrt die Regel nicht: den Satz bearbeiten oder neu schreiben lassen) bzw.
+    «von Hand freigegeben · übersteuert: …». Übersteuert werden nur Regeln mit aktuellem hartem
+    Befund in dieser Textart und Sprache (auch Befunde ohne Textart, etwa an einem Beleg; ein
+    solcher Befund ist erst übersteuert, wenn die Textart in allen Sprachen von Hand freigegeben ist
+    und ihn in jeder übersteuert; der Hinweis sagt es). Kommt ein neuer harter Befund dazu, ist das
+    Häkchen wieder aus und die Sprache gesperrt, bis es neu gesetzt ist. Ein Übersteuern ohne
+    Befund fällt beim Übernehmen weg (docs/texte.md, «Übersteuern nur mit Befund»).
   - Hat eine Sprache einen Befund, der sich nie übersteuern lässt, gibt es keinen Schalter, sondern
     «nicht freizugeben, nie übersteuerbar: …» (auch nicht für andere Regeln dieser Sprache, sie
     bliebe gesperrt). Bei «Zitat steht nicht im amtlichen Text» sagt ein Band oben im Geschäft, was
@@ -270,7 +274,7 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   verworfener Satz eine Sprache still frei. «Rückgängig» der Karte nimmt auch dieses Übersteuern
   weg. Einen harten Befund, den erst die Bearbeitung erzeugt, bietet das Feld noch
   nicht an: Er erscheint nach dem nächsten Website-Lauf und lässt sich dann mit «harte Regel
-  übersteuern» bzw. «Übersteuern …» freigeben.
+  übersteuern» freigeben.
   Das Bearbeitungsfeld sagt es. Satznummern zählen ab 1 im Stand der Datei, wie in den Befunden.
 - **Satz hinzufügen und Belege markieren** (Entscheid der Redaktion vom 17.12.2026, «Stelle im
   amtlichen Text markieren»; Methode in [texte.md](texte.md)): In de hat jede Textart unter dem
@@ -370,8 +374,8 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   Leiste unten ist immer sichtbar: Anzahl Änderungen, «Zuletzt: …», «Rückgängig», «Ansehen» (Liste
   mit «Entfernen»), «Verwerfen», «Speichern». Unter 720 px öffnet die Anzeige der Änderungen die
   Liste, «Verwerfen» steht dort als «Alles verwerfen». Ablehnen oder Aufheben und Bearbeiten derselben
-  Textart schliessen sich aus. Ein offenes Bearbeitungsfeld mit geändertem Text oder eine offene
-  Rückfrage «Übersteuern» steht noch nicht im Entwurf (`looseEdits`): «Speichern» zeigt dann zuerst
+  Textart schliessen sich aus. Ein offenes Bearbeitungsfeld mit geändertem Text steht noch nicht im Entwurf
+  (`looseEdits`): «Speichern» zeigt dann zuerst
   die Warnung «Nicht übernommen» (ein Klick führt hin) und speichert erst mit «Trotzdem speichern»
   (Esc oder «Abbrechen» führt zurück zu «Speichern»); das Verlassen der Seite warnt. «Speichern» schickt den Entwurf an `POST api/publish` als Teil `businesses` (pro Geschäft
   `base` = Hash der Datei, `actions` mit `approve`, Sprachen und bei Bedarf `override` =
