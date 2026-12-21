@@ -12,7 +12,8 @@ import { useWidth } from '../lib/useWidth'
 // Keine Grenze im Halbrund selbst, damit keine Mitte markiert ist: die Schwelle steht am Balken.
 // withVotes = false (Startseite): nur Sitze, ohne «gemeinsam bei der Mehrheit» und ohne Bezug zu Geschäften;
 // die Startseite setzt ihren Hinweis einmal unter beide Räte.
-export function MajorityCalculator({ report, withVotes = true }: { report: SessionHead; withVotes?: boolean }) {
+// seatsNote: «Sitze: Stand ‹Session›» direkt unter dem Halbrund, wenn die Sitze aus einer anderen Session stammen (M2.3)
+export function MajorityCalculator({ report, withVotes = true, seatsNote = null }: { report: SessionHead; withVotes?: boolean; seatsNote?: string | null }) {
   const { lang, m } = useI18n()
   const [ref, width] = useWidth<HTMLDivElement>(640)
   const [picked, setPicked] = useState<Set<GroupCode>>(new Set())
@@ -169,6 +170,7 @@ export function MajorityCalculator({ report, withVotes = true }: { report: Sessi
           )}
         </g>
       </svg>
+      {seatsNote && <p className="note">{seatsNote}</p>}
 
       <div className="calc-meter">
         <div className="calc-meter-head">
