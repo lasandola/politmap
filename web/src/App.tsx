@@ -272,7 +272,7 @@ export default function App() {
   const businessSource = businessData && businessStation ? { name: businessData.source.name, downloadedAt: businessStation.downloadedAt } : undefined
 
   let body: React.ReactNode
-  if (route.page === 'notFound' || legVotesMissing) body = <p className="state wrap">{m.state.notFound}</p>
+  if (route.page === 'notFound' || legVotesMissing) body = <h1 className="wrap state-title">{m.state.notFound}</h1>
   else if (docSection === 'method') body = <MethodPage sessions={sessions} failed={index.state === 'error'} />
   else if (docSection === 'data') body = <DataPage sessions={sessions} failed={index.state === 'error'} />
   else if (docSection === 'about') body = <AboutPage />

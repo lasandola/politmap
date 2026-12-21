@@ -45,7 +45,7 @@ export function Timeline({ sessions, selectedId, width }: Props) {
         return (
           <g key={cal.n}>
             <rect x={x0} y={14} width={x1 - x0} height={6} rx={3} style={{ fill: 'var(--one)' }} />
-            <text x={x0} y={9} style={{ font: '600 11.5px var(--sans)', fill: 'var(--ink)' }}>
+            <text x={x0} y={9} style={{ font: '600 12px var(--sans)', fill: 'var(--ink)' }}>
               {m.scope.legislatureLabel(cal.n, cal.years)}
             </text>
             {cal.slots.map((slot, i) => {
