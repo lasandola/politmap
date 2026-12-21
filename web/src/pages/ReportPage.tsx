@@ -6,6 +6,9 @@ import { PageSection } from '../components/PageSection'
 import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
+import { EmbedFrame, EmbedMissing } from '../layout/Embed'
+import { type ShareContext, useEmbed } from '../layout/embedSlot'
+import { patternSentence } from '../lib/shareSentence'
 import { PeriodPicker } from '../layout/PeriodPicker'
 import { councilCrumbs } from '../lib/crumbs'
 import { withStand } from '../lib/dataStatus'
@@ -93,6 +96,35 @@ export function ReportPage({ report, sessions, title: pageTitle }: { report: Ses
   // Ohne Folien sagt die Live-Region nach einem Wechsel den Satz der leeren Karte (sonst die Folien)
   useSwitchAnnounce(counted > 0 ? null : m.motion.switched(council, title, m.bilanz.headlineNone))
 
+  // Teilen-Menü und Einbettung der Muster (M2.2)
+  const embed = useEmbed()
+  const share: ShareContext = { page: 'report', period: title, councils: council, heads: [report], source: report.source, note: 'session' }
+  const patternsSection = patterns && (
+    <PageSection id="patterns" title={m.patterns.title(k)} sub={m.patterns.subCounted(counted)} menu={{ ctx: share, sentence: patternSentence({ ...report, groups }, patterns, lang, m) }}>
+      {/* Wer war wie oft in der Mehrheit? Über der Musterliste, aus majorityShare des Berichts; darunter
+          der Zwischentitel der Musterliste wie in der Legislaturkarte (CouncilPatternCard) */}
+      {report.majorityShare?.length > 0 && (
+        <>
+          <div className="card card-l rd-pad rd-ms-card">
+            <MajorityShare groups={groups} shares={report.majorityShare} below={below} />
+          </div>
+          <h3 className="rd-h3 rd-prow-h">{m.majorityShare.listTitle}</h3>
+        </>
+      )}
+      {/* Klasse kpis: Überwachung und Rauchtest verlangen hier mindestens eine Ziffer, vorgerendert
+          und live gleich (Anzahl und Anteil je Muster aus dem Export) */}
+      <div className="kpis rd-pkpis">
+        <PatternRows report={report} patterns={patterns} groups={groups} selected={selected} onSelect={setSelected} countHref={(i) => `${votesList}?muster=${i + 1}`} />
+      </div>
+      <p className="b-note rd-pnote">
+        {m.patterns.other(patterns.other.count, patterns.other.combinations)}
+        {!below && patterns.items.some((it) => it.scale) && ` ${m.patterns.bandNote(patterns.items.some((it) => it.scale?.basis === 'previous_legislature'))}`}
+      </p>
+      {report.councilSeats.total > 0 && <Nugget id="mehrheit" figure={() => <MajorityFigure total={report.councilSeats.total} council={report.council} />} />}
+    </PageSection>
+  )
+  if (embed) return patternsSection ? <EmbedFrame ctx={share} anchor={embed}>{patternsSection}</EmbedFrame> : <EmbedMissing />
+
   return (
     <main className="page rd-page rd-report" id="main">
       <PageHero
@@ -133,34 +165,7 @@ export function ReportPage({ report, sessions, title: pageTitle }: { report: Ses
         </div>
       )}
 
-      {patterns && (
-        <PageSection
-          id="patterns"
-          title={m.patterns.title(k)}
-          sub={m.patterns.subCounted(counted)}
-        >
-          {/* Wer war wie oft in der Mehrheit? Über der Musterliste, aus majorityShare des Berichts; darunter
-              der Zwischentitel der Musterliste wie in der Legislaturkarte (CouncilPatternCard) */}
-          {report.majorityShare?.length > 0 && (
-            <>
-              <div className="card card-l rd-pad rd-ms-card">
-                <MajorityShare groups={groups} shares={report.majorityShare} below={below} />
-              </div>
-              <h3 className="rd-h3 rd-prow-h">{m.majorityShare.listTitle}</h3>
-            </>
-          )}
-          {/* Klasse kpis: Überwachung und Rauchtest verlangen hier mindestens eine Ziffer, vorgerendert
-              und live gleich (Anzahl und Anteil je Muster aus dem Export) */}
-          <div className="kpis rd-pkpis">
-            <PatternRows report={report} patterns={patterns} groups={groups} selected={selected} onSelect={setSelected} countHref={(i) => `${votesList}?muster=${i + 1}`} />
-          </div>
-          <p className="b-note rd-pnote">
-            {m.patterns.other(patterns.other.count, patterns.other.combinations)}
-            {!below && patterns.items.some((it) => it.scale) && ` ${m.patterns.bandNote(patterns.items.some((it) => it.scale?.basis === 'previous_legislature'))}`}
-          </p>
-          {report.councilSeats.total > 0 && <Nugget id="mehrheit" figure={() => <MajorityFigure total={report.councilSeats.total} council={report.council} />} />}
-        </PageSection>
-      )}
+      {patternsSection}
 
       <PageSection id="businesses" title={m.cards.title} sub={m.cards.introOrder} tone="grey" head={<TopicSelect report={report} topic={topic} onChange={setTopic} />}>
         <BusinessCards report={report} patterns={patterns} groups={groups} selected={selected} topic={topic} />

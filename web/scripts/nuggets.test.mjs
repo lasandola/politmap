@@ -2,7 +2,7 @@
 // Aufruf: npm test
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { hallSeats } from '../src/lib/hall.ts'
+import { hallFit, hallSeats } from '../src/lib/hall.ts'
 import { readFileSync } from 'node:fs'
 import {
   ellipseAngles,
@@ -60,6 +60,18 @@ test('Grau liegt vorne in der Mitte auf der innersten Reihe', () => {
   const innermost = Math.min(...placed.seats.map((s) => Math.hypot(s.x, s.y)))
   assert.ok(Math.abs(Math.hypot(grey[0].x, grey[0].y) - innermost) < 1e-9)
   assert.ok(Math.abs(grey[0].a - Math.PI / 2) < 0.5)
+})
+
+test('Halbrund im Kopf der Bilanz: alle Sitze ganz in der Fläche, in jeder Ratsgrösse', () => {
+  const [W, H] = [400, 214]
+  for (const h of [NR, SR]) {
+    const { R, cx, cy } = hallFit(h.total, W, H)
+    const { seats, r } = hallSeats(h.total, h.groups, R, cx, cy)
+    for (const s of seats) {
+      assert.ok(s.x - r >= 0 && s.x + r <= W, `${h.council} waagrecht: ${s.x} ± ${r}`)
+      assert.ok(s.y - r >= 0 && s.y + r <= H, `${h.council} senkrecht: ${s.y} ± ${r}`)
+    }
+  }
 })
 
 test('widersprüchliche Sitzdaten: Rat fällt weg, kein Absturz', () => {

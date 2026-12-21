@@ -5407,12 +5407,8 @@ a.foot-link-card:hover .foot-h4 { text-decoration: underline; text-underline-off
 .more-card:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Über uns, Angebot, Datenschutz */
-.about-what { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: start; }
 .foot-text p { margin: 0 0 14px; font: 400 16px/1.5 var(--font); max-width: 680px; }
 .foot-text p.foot-lead { font-size: 18px; }
-.not-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.not-chips li { padding: 6px 14px; border-radius: 999px; background: var(--panel); font: 700 14px/1.2 var(--font); }
-.not-chips s { text-decoration-thickness: 1.5px; }
 /* Wie es begann (Tafel DSUeberUns, 16.12.2026): Text links, Zeitachse rechts; Punkt gefüllt = erreicht, Ring = geplant */
 .origin-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 36px; align-items: start; padding: 28px; }
 .origin-card > * { min-width: 0; }
@@ -5464,7 +5460,6 @@ a.foot-link-card:hover .foot-h4 { text-decoration: underline; text-underline-off
   .pc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .glass-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .foot-grid.three { grid-template-columns: minmax(0, 1fr); }
-  .about-what { grid-template-columns: minmax(0, 1fr); }
   .origin-card { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
 @media (max-width: 760px) {
@@ -5985,3 +5980,80 @@ a.zr-chip:hover { border-color: var(--primary); }
   .vl-yn { grid-area: yn; max-width: 220px; }
   .vl-row > .rd-chev-r { grid-area: chev; }
 }
+
+/* Teilen-Menü (M2.2, Entwurf «Teilen und Einbetten», layout/ShareMenu.tsx): ab 641 px Popover rechts unter dem
+   Knopf, am Handy Blatt von unten mit Abdunklung. Farben nur über Tokens, hell und dunkel. */
+.shm-wrap { position: relative; flex: none; }
+.shm {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: 400px; max-width: calc(100vw - 2 * var(--gutter));
+  background: var(--surface); border-radius: var(--r-l); box-shadow: var(--shadow), inset 0 0 0 1px var(--rule); padding: 8px; text-align: left;
+}
+.shm.up { top: auto; bottom: calc(100% + 8px); }
+.shm-shade { position: fixed; inset: 0; z-index: 90; background: rgb(8 8 8 / 50%); }
+/* Blatt offen: Die Seite dahinter scrollt nicht mit (layout/ShareMenu.tsx setzt und entfernt die Klasse) */
+html.shm-lock { overflow: hidden; }
+.shm-sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 91; max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--surface); border-radius: var(--r-l) var(--r-l) 0 0; box-shadow: var(--shadow); padding: 8px 12px calc(24px + env(safe-area-inset-bottom)); text-align: left;
+}
+.shm-grip { width: 40px; height: 4px; border-radius: 2px; background: var(--rule); margin: 4px auto 6px; }
+.shm-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 6px 12px; font: 600 13px/1.3 var(--font); color: var(--sec); }
+.shm-title > span { min-width: 0; }
+.shm-x { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; border-radius: 50%; color: var(--ink); background: none; border: 0; cursor: pointer; margin: -8px -4px -8px 0; }
+.shm-x:hover { background: var(--panel); }
+.shm-item { display: flex; gap: 14px; align-items: flex-start; width: 100%; text-align: left; background: none; border: 0; border-radius: var(--r-m); padding: 12px; cursor: pointer; font: inherit; color: var(--ink); min-height: 44px; }
+.shm-item:hover { background: var(--panel); }
+.shm-item > svg { flex: none; margin-top: 1px; }
+.shm-item > span { display: block; min-width: 0; }
+.shm-item strong { display: block; font: 600 16px/1.3 var(--font); }
+.shm-item span span { display: block; font: 400 14px/1.4 var(--font); color: var(--sec); margin-top: 2px; overflow-wrap: anywhere; }
+.shm-item span span.ok { color: var(--done); font-weight: 600; }
+.shm-head { display: flex; align-items: center; gap: 4px; padding: 0 4px 8px; }
+.shm-back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 10px 0 4px; border: 0; background: none; border-radius: var(--r-pill); font: 600 15px var(--font); color: var(--ink); cursor: pointer; }
+.shm-back:hover { background: var(--panel); }
+.shm-body { display: flex; flex-direction: column; gap: 12px; padding: 0 8px 8px; }
+.shm-quote { margin: 0; background: var(--panel); border-radius: var(--r-m); padding: 14px 16px; font: 400 15px/1.45 var(--font); color: var(--ink); }
+.shm-quote small { display: block; margin-top: 8px; font: 400 13px/1.45 var(--font); color: var(--sec); overflow-wrap: anywhere; }
+.shm-lbl { margin: 0; font: 600 13px/1.3 var(--font); color: var(--sec); }
+.shm-seg { display: flex; gap: 4px; padding: 4px; background: var(--panel); border-radius: var(--r-pill); }
+.shm-seg button { flex: 1; min-width: 0; min-height: 40px; border: 0; border-radius: var(--r-pill); background: none; font: 600 14px var(--font); color: var(--sec); cursor: pointer; }
+.shm-seg button[aria-pressed='true'] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-card), inset 0 0 0 1px var(--rule); }
+.shm-code {
+  margin: 0; max-height: 220px; overflow: auto; background: var(--panel); border-radius: var(--r-m); padding: 12px 14px;
+  font: 400 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.shm-check { display: flex; gap: 10px; align-items: flex-start; font: 400 14px/1.4 var(--font); color: var(--ink); cursor: pointer; min-height: 44px; padding-top: 2px; }
+.shm-check input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--primary); }
+.shm-check small { display: block; color: var(--sec); font-size: 13px; }
+.shm-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.shm-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 20px; border: 0; border-radius: var(--r-pill); background: var(--primary); color: var(--on-primary); font: 600 15px var(--font); cursor: pointer; }
+.shm-btn:hover { background: var(--primary-hover); }
+.shm-more { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font: 600 14px var(--font); color: var(--ink); }
+.shm-note { margin: 0; font: 400 13px/1.45 var(--font); color: var(--sec); }
+@media (pointer: coarse) { .shm-seg button { min-height: 44px; } }
+
+/* Einbettung eines Abschnitts (?embed=<Anker>, layout/Embed.tsx): ohne Kopf und Fuss, kein Platz für das
+   Fenster reserviert, damit die gemeldete Höhe dem Inhalt folgt. Vorgerendert bleibt die volle Seite
+   unsichtbar, bis die App getauscht hat (index.html setzt html.emb vor dem ersten Zeichnen). */
+html.emb #root[data-prerendered] { visibility: hidden; }
+html.emb .app-body { min-height: 0; }
+html.emb { scroll-padding-bottom: 0; }
+html.emb body { padding-bottom: 0; }
+/* Live-Region oben statt unter dem Fuss (dort verlängerte sie das Dokument um Rand und 1 px), versteckte
+   Texte ohne Standardrand */
+html.emb .visually-hidden { margin: 0; }
+html.emb .visually-hidden[aria-live] { top: 0; }
+.emb-main > section { padding: 20px 0 16px; }
+.emb-main > section > .wrap, .emb-main > .home-body { padding-left: 20px; padding-right: 20px; }
+.emb-main > .home-body { padding-top: 20px; padding-bottom: 16px; }
+.emb-kicker { margin: 0 0 6px; font: 600 14px/1.3 var(--font); color: var(--sec); }
+.emb-what { margin: 0 0 6px; font: 600 16px/1.35 var(--font); color: var(--ink); }
+.emb-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.emb-brand { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 700 15px var(--font); color: var(--ink); text-decoration: none; }
+.emb-brand .brand-mark { width: 26px; height: 17px; align-self: center; --mark-accent: var(--logo-accent-light); }
+.emb-meta { flex: 1 1 260px; min-width: 0; }
+.emb-meta p { margin: 0; font: 400 13px/1.45 var(--font); color: var(--sec); }
+.emb-meta p:first-child { color: var(--ink); font-weight: 600; }
+.emb-open { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 600 14px var(--font); color: var(--ink); }
+.emb-missing { padding: 24px 0; }
+.emb-missing p { margin: 0 0 8px; font: 400 15px/1.45 var(--font); color: var(--ink); }

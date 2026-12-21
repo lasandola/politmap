@@ -4,7 +4,7 @@ Jeder Satz steht mit einer ID (s1, s2, …), darunter der deutsche Satz, den er 
 
 Die Frage pro Satz: Sagt die Übersetzung etwas anderes als der deutsche Satz, oder fügt sie eine Tatsache hinzu?
 
-- verdict "contradiction": andere Zahl, anderes Datum, anderer Akteur, anderer Gegenstand, Gegenteil oder fehlende Verneinung.
+- verdict "contradiction": andere Zahl, anderes Datum, anderer Akteur, anderer Gegenstand, Gegenteil, fehlende Verneinung oder ein Fachbegriff mit anderer Bedeutung (etwa Ausgabenbremse statt Schuldenbremse); auch ein Wort in einer anderen Sprache oder Schrift als der Zielsprache.
 - verdict "new_fact": eine Tatsache, die im deutschen Satz nicht steht.
 - verdict "ok": sonst, auch bei anderer Wortwahl, anderem Satzbau, amtlichen Bezeichnungen der Zielsprache, Abkürzungen oder einer leicht kürzeren Fassung ohne andere Aussage.
 

@@ -13,6 +13,9 @@ const al = (day: string) => (/^(8|11)(?!\d)/.test(day) ? 'all’' : 'al ')
 const homeTexts = localize(home, 'it', 'home')
 const nuggetTexts = localize(nuggets, 'it', 'nuggets')
 
+// Teil nach einem Komma klein («dati completi, stato al …»)
+const lc = (s: string) => s.charAt(0).toLocaleLowerCase('it') + s.slice(1)
+
 // Artikel nur bei einer fehlenden Fraktion («Tutti tranne l’UDC»); mehrere oder ein unbekanntes Kürzel
 // ohne Artikel («Tutti tranne Verdi e PS»), wie im freigegebenen Wortlaut
 const IT_ARTICLE: Record<string, string> = {
@@ -68,6 +71,87 @@ const it: Messages = {
     label: 'Condividi',
     copied: 'Link copiato',
     aria: (section) => `Condividi: ${section}`,
+  },
+  shareMenu: {
+    close: 'Chiudi',
+    link: 'Copia il link',
+    linkCopied: 'Link copiato',
+    linkShare: 'Condividi il link',
+    linkShareSub: 'Con la funzione di condivisione del dispositivo',
+    quote: 'Copia la frase',
+    quoteSub: 'Con cifre, stato e fonte, per citare',
+    embed: 'Incorpora',
+    embedSub: 'Mostrare la sezione sul proprio sito, sempre aggiornata',
+    back: 'Indietro',
+    copied: 'Copiato',
+    copyCode: 'Copia il codice',
+    quoteNote: (license) => `Le cifre provengono dagli stessi dati verificati della sezione. Analisi e grafici sono sotto licenza ${license}.`,
+    themeLabel: 'Colori dell’incorporazione',
+    theme: { light: 'Chiaro', dark: 'Scuro', auto: 'Come il dispositivo' },
+    codeLabel: 'Codice da incorporare',
+    autoHeight: 'Adattare l’altezza automaticamente',
+    autoHeightSub: (host) => `aggiunge cinque righe di script che accettano solo messaggi da ${host}`,
+    preview: 'Anteprima',
+    newWindow: '(nuova finestra)',
+    embedNote: {
+      session: 'Senza conteggio delle visite. L’incorporazione mostra sempre lo stato più recente di questa sessione.',
+      legislature: 'Senza conteggio delle visite. L’incorporazione mostra sempre lo stato più recente di questa legislatura.',
+      vote: 'Senza conteggio delle visite. L’incorporazione mostra sempre lo stato più recente dei dati su questa votazione.',
+      latest: 'Senza conteggio delle visite. L’incorporazione mostra sempre lo stato più recente.',
+    },
+    frameTitle: (section, period, host) => [section, period, host].filter(Boolean).join(' · '),
+    both: 'entrambe le Camere',
+    cite: (sentence, councils, period, status, stand) => `${sentence} (${[councils, period, lc(status), stand && lc(stand)].filter(Boolean).join(', ')}).`,
+    citeSource: (host, name, fetched, license, url) =>
+      `Fonte: ${host}, analisi propria (non una pubblicazione ufficiale)${name ? `, dati: ${name}` : ''}${fetched ? `, scaricati il ${fetched}` : ''}, licenza ${license}. ${url}`,
+    embedStand: (status, stand) => [status, stand && lc(stand)].filter(Boolean).join(', '),
+    embedLicense: (license) => `Licenza ${license}.`,
+    copyFailed: 'Copia non possibile',
+    embedOpen: (host) => `Vedi su ${host}`,
+    embedMissing: 'Questa sezione non esiste su questa pagina.',
+    embedMissingLink: (host) => `Alla pagina su ${host}`,
+    quoted: (title) => `«${title}»`,
+    s: {
+      finals: (n, a, rn, rs, rb, t) => {
+        if (n === 1) {
+          const how = a ? 'è stato approvato' : rn ? 'è stato respinto dal Consiglio nazionale' : rs ? 'è stato respinto dal Consiglio degli Stati' : rb ? 'è stato respinto da entrambe le Camere' : null
+          return how ? `L’atto in votazione finale ${how}` : 'L’atto in votazione finale ha dato luogo a una parità di voti'
+        }
+        const parts = [
+          a > 0 ? `${a} ${a === 1 ? 'è stato approvato' : 'sono stati approvati'}` : '',
+          rn > 0 ? `${rn} ${rn === 1 ? 'è stato respinto' : 'sono stati respinti'} dal Consiglio nazionale` : '',
+          rs > 0 ? `${rs} ${rs === 1 ? 'è stato respinto' : 'sono stati respinti'} dal Consiglio degli Stati` : '',
+          rb > 0 ? `${rb} ${rb === 1 ? 'è stato respinto' : 'sono stati respinti'} da entrambe le Camere` : '',
+          t > 0 ? `${t} ${t === 1 ? 'ha dato' : 'hanno dato'} luogo a una parità di voti` : '',
+        ].filter(Boolean)
+        return `Su ${n} atti in votazione finale, ${parts.join(', ')}`
+      },
+      statsFinals: (n, opposed) =>
+        `${n === 1 ? '1 atto' : `${n} atti`} in votazione finale, ${opposed === 0 ? 'nessun gruppo si è opposto' : `in ${opposed} casi almeno un gruppo si è opposto`}`,
+      statsNoFinals: 'Finora nessuna votazione finale',
+      statsState: (week, weeks, parts) => `Settimana ${week} di ${weeks} della sessione, finora ${parts}`,
+      statsMost: (parts) => `Più votazioni contate ${parts}`,
+      statsMostIn: { NR: (n, title) => `in Consiglio nazionale: ${n} su ${title}`, SR: (n, title) => `in Consiglio degli Stati: ${n} su ${title}` },
+      statsMaj: (parts) => `Maggioranza più frequente ${parts}`,
+      statsMajIn: {
+        NR: (names, n, c) => `in Consiglio nazionale: ${names}, insieme nella maggioranza in ${n} di ${c} votazioni contate`,
+        SR: (names, n, c) => `in Consiglio degli Stati: ${names}, insieme nella maggioranza in ${n} di ${c} votazioni contate`,
+      },
+      pattern: (g, n, counted, share, tied) =>
+        `La maggioranza più frequente è stata formata da ${g}${tied ? `, ${tied}` : ''}: ${share ? `nel ${share} delle votazioni contate, ${n} di ${counted}` : `${n} di ${counted} votazioni contate`}`,
+      legPatternIn: {
+        NR: (g, n, counted, share, tied) => `in Consiglio nazionale ${g}${tied ? `, ${tied}` : ''}, ${share ? `nel ${share} delle votazioni contate, ${n} di ${counted}` : `${n} di ${counted} votazioni contate`}`,
+        SR: (g, n, counted, share, tied) => `in Consiglio degli Stati ${g}${tied ? `, ${tied}` : ''}, ${share ? `nel ${share} delle votazioni contate, ${n} di ${counted}` : `${n} di ${counted} votazioni contate`}`,
+      },
+      legPattern: (parts) => `Maggioranza più frequente della legislatura: ${parts}`,
+      sidesIn: {
+        NR: (since, counted, left, l, lp, right, r, rp, e, ep) =>
+          `In Consiglio nazionale da ${since}, in ${l} di ${counted} votazioni contate${lp ? ` (${lp})` : ''} la maggioranza comprendeva proporzionalmente più seggi di ${left}, in ${r}${rp ? ` (${rp})` : ''} più seggi di ${right}, ${e}${ep ? ` (${ep})` : ''} erano equilibrate`,
+        SR: (since, counted, left, l, lp, right, r, rp, e, ep) =>
+          `In Consiglio degli Stati da ${since}, in ${l} di ${counted} votazioni contate${lp ? ` (${lp})` : ''} la maggioranza comprendeva proporzionalmente più seggi di ${left}, in ${r}${rp ? ` (${rp})` : ''} più seggi di ${right}, ${e}${ep ? ` (${ep})` : ''} erano equilibrate`,
+      },
+      vote: (title, label, headline, kind) => `${title}, ${label}. ${headline}${kind ? `. Classificazione: ${kind}` : ''}`,
+    },
   },
   council: { NR: 'Consiglio nazionale', SR: 'Consiglio degli Stati' },
   crumbs: {
@@ -1742,7 +1826,7 @@ const it: Messages = {
     evidenceShow: (n) => (n === 1 ? 'Mostra la citazione' : `Mostra le ${n} citazioni`),
     evidenceHide: 'Nascondi le fonti',
     evidenceNote: 'Citazioni letterali dalle fonti ufficiali, in tedesco.',
-    quoteSource: { antrag: 'Proposta', beratung: 'Dibattito in Consiglio', entwurf: 'Disegno di atto', botschaft: 'Messaggio' },
+    quoteSource: { antrag: 'Proposta', beratung: 'Dibattito in Consiglio', entwurf: 'Disegno di atto', botschaft: 'Messaggio', abstimmung: 'Indicazioni sulla votazione' },
     bulletin: 'Bollettino ufficiale',
     bulletinN: (n) => `Bollettino ufficiale, parte ${n}`,
     sources: 'Fonti',

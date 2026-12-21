@@ -38,6 +38,7 @@ import re
 import shutil
 import subprocess
 import time
+import unicodedata
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -379,22 +380,24 @@ def overview_text(text: str, cfg: dict) -> str:
     return "\n".join(x for x in out if x)
 
 
+def _broken_word(before: str, after: str, keep: set[str]) -> bool:
+    """Trennstrich am Zeilenende vor einem klein geschriebenen Wort ausserhalb keep."""
+    word = re.match(r"[^\W\d_]+", after)
+    return bool(
+        re.search(r"[^\W\d_]-$", before)
+        and word
+        and after[0].islower()
+        and word.group(0).casefold() not in keep
+    )
+
+
 def _join_lines(lines: list[str], keep: set[str]) -> str:
     text = ""
     for x in lines:
-        if not text:
-            text = x
-            continue
-        word = re.match(r"[^\W\d_]+", x)
-        if (
-            re.search(r"[^\W\d_]-$", text)
-            and word
-            and x[0].islower()
-            and word.group(0).casefold() not in keep
-        ):
+        if text and _broken_word(text, x, keep):
             text = text[:-1] + x
         else:
-            text = f"{text} {x}"
+            text = f"{text} {x}" if text else x
     return text
 
 
@@ -419,55 +422,223 @@ def pdf_text(path: Path, timeout: float, last_page: int | None = None) -> str | 
 # --- Entwurf -----------------------------------------------------------------------------------
 
 
+@dataclass(frozen=True)
+class Place:
+    """Erlass, um den es an einer Stelle der Beratung oder des Entwurfs geht: Anhang (Nummer,
+    "" für den Hauptbeschluss, None unbekannt) und Ziffer unter «Änderung anderer Erlasse»."""
+
+    annex: str | None = None
+    ziffer: str | None = None
+
+
+MAIN = ""  # Place.annex des Hauptbeschlusses
+PLAIN_ANNEX = "Anhang"  # Place.annex eines Anhangs ohne Nummer
+
+
+@dataclass
+class DraftAct:
+    """Ein Erlass im Entwurf: Hauptbeschluss, Anhang, Beilage oder Ziffer unter «Änderung
+    anderer Erlasse» (Zeilen start bis vor end)."""
+
+    place: Place
+    title: str
+    start: int
+    end: int = 0
+
+
 @dataclass
 class DraftArticle:
     number: str  # z. B. 2a
-    heading: str
-    line: int
+    heading: str  # Sachüberschrift, leer bei «Art. 2 Abs. 2 und 3»
+    act: int  # Index in Draft.acts
     text: str
 
 
-def parse_articles(text: str, cfg: dict) -> tuple[list[DraftArticle], list[str]]:
-    """Artikel mit Sachüberschrift: Zeile nach segment.heading_pattern, Text bis zur nächsten."""
-    rx = re.compile(cfg["draft"]["heading_pattern"])
-    lines = text.splitlines()
-    starts = []
-    for i, line in enumerate(lines):
-        m = rx.match(line)
-        if m:
-            starts.append((i, m.group("number"), " ".join(m.group("heading").split())))
+@dataclass
+class Draft:
+    acts: list[DraftAct] = field(default_factory=list)
+    articles: list[DraftArticle] = field(default_factory=list)
+
+    def headed(self) -> list[DraftArticle]:
+        return [a for a in self.articles if a.heading]
+
+
+def _draft_lines(text: str, cfg: dict) -> list[str]:
+    """Zeilen des Entwurfs ohne Seitenzahl, Fussnoten mit Fundstelle (draft.drop_line_pattern)
+    und Kopfzeile der Seite (draft.header_pattern, dazu ihre Fortsetzung bis zur Leerzeile)."""
+    drop = re.compile(cfg["draft"]["drop_line_pattern"])
+    header = re.compile(cfg["draft"]["header_pattern"])
+    out: list[str] = []
+    in_header = False
+    for x in text.replace("\f", "\n").splitlines():
+        if header.search(x):
+            in_header = True
+            continue
+        in_header = in_header and bool(x.strip())
+        if not in_header and not drop.match(x):
+            out.append(x.rstrip())
+    return out
+
+
+def _paragraph(lines: list[str], start: int, stop: re.Pattern, limit: int = 12) -> str:
+    """Titel eines Erlasses: Zeilen ab start bis vor die erste nach stop, höchstens limit."""
     out = []
-    for k, (i, number, heading) in enumerate(starts):
-        end = starts[k + 1][0] if k + 1 < len(starts) else len(lines)
-        body = "\n".join(x.strip() for x in lines[i:end] if x.strip())
-        out.append(DraftArticle(number, heading, i, body))
-    return out, lines
+    for x in lines[start : start + limit]:
+        if stop.match(x):
+            break
+        if x.strip():
+            out.append(x.strip())
+    return _join_lines(out, set())
 
 
-def _law_token(law: str, stopwords: Iterable[str]) -> str | None:
+def parse_draft(text: str, cfg: dict) -> Draft:
+    """Erlasse und Artikel eines Entwurfs (docs/texte.md, Probelauf, Artikel).
+
+    Erlasse: Der Anfang ist der Hauptbeschluss. Eine Zeile «Anhang N» (draft.annex_pattern)
+    beginnt den Anhang N; «Anhang» ohne Nummer innerhalb eines nummerierten Anhangs (oder nach
+    dessen Beilage) bleibt bei dessen Nummer. «Beilage …» (attachment_pattern) beginnt einen
+    eigenen Erlass am selben Anhang. Nach dem Satz «… Erlasse werden wie folgt geändert:»
+    (list_pattern) beginnt jede Zeile «N. Titel» (item_pattern) nach einer Leerzeile mit der
+    nächsten Nummer eine Ziffer.
+    Artikel: Zeile nach draft.article_pattern, Sachüberschrift nach heading_pattern, Text bis
+    zum nächsten Artikel oder Erlass; Trennstriche am Zeilenende aufgelöst, Fussnotenzahl an
+    einer Jahreszahl entfernt."""
+    d = cfg["draft"]
+    annex_rx, item_rx = re.compile(d["annex_pattern"]), re.compile(d["item_pattern"])
+    attach_rx, list_rx = re.compile(d["attachment_pattern"]), re.compile(d["list_pattern"])
+    art_rx, head_rx = re.compile(d["article_pattern"]), re.compile(d["heading_pattern"])
+    title_end = re.compile(d["title_end_pattern"])
+    blank = re.compile(r"^\s*$")
+    keep = {str(x).casefold() for x in cfg["botschaft"]["keep_hyphen_before"]}
+    lines = _draft_lines(text, cfg)
+    acts = [DraftAct(Place(MAIN), "", 0)]
+    starts: list[tuple[int, int, str, str]] = []  # Zeile, Erlass, Nummer, Sachüberschrift
+    annex = MAIN
+    last_item: int | None = None  # letzte Ziffer der laufenden Liste, None ausserhalb
+    for i, line in enumerate(lines):
+        if m := annex_rx.match(line):
+            annex = m.group("number") or (annex if annex != MAIN else PLAIN_ANNEX)
+            acts.append(DraftAct(Place(annex), _paragraph(lines, i + 1, title_end), i))
+            last_item = None
+        elif m := attach_rx.match(line):
+            acts.append(DraftAct(Place(annex), m.group("title"), i))
+            last_item = None
+        elif list_rx.search(line):
+            last_item = 0
+        elif (
+            last_item is not None
+            and (m := item_rx.match(line))
+            and int(m.group("number")) == last_item + 1
+            and i > 0
+            and not lines[i - 1].strip()
+        ):
+            last_item += 1
+            acts.append(DraftAct(Place(annex, str(last_item)), _paragraph(lines, i, blank), i))
+        elif m := art_rx.match(line):
+            h = head_rx.match(line)
+            heading = _heading(lines, i, h, keep) if h else ""
+            starts.append((i, len(acts) - 1, m.group("number"), heading))
+    for k, act in enumerate(acts):
+        act.end = acts[k + 1].start if k + 1 < len(acts) else len(lines)
+    articles = []
+    for k, (i, act, number, heading) in enumerate(starts):
+        end = min(starts[k + 1][0] if k + 1 < len(starts) else len(lines), acts[act].end)
+        body = _join_hyphens([x.strip() for x in lines[i:end] if x.strip()], keep)
+        body = re.sub(d["footnote_year_pattern"], r"\1", body)
+        articles.append(DraftArticle(number, heading, act, body))
+    return Draft(acts, articles)
+
+
+def _heading(lines: list[str], i: int, m: re.Match, keep: set[str]) -> str:
+    """Sachüberschrift mit ihren Folgezeilen: gleich weit eingerückt wie die erste Zeile
+    (höchstens ein Zeichen Abweichung) und kein Absatz oder Buchstabe («2 …», «a. …»)."""
+    column = m.start("heading")
+    parts = [m.group("heading")]
+    for x in lines[i + 1 : i + 5]:
+        text = x.strip()
+        if not text or abs(len(x) - len(x.lstrip()) - column) > 1:
+            break
+        if re.match(r"\d+[a-z]*\s|[a-z]+\.\s", text):
+            break
+        parts.append(text)
+    return " ".join(_join_lines(parts, keep).split())
+
+
+def _join_hyphens(lines: list[str], keep: set[str]) -> str:
+    """Zeilen mit Zeilenumbruch verbunden, nach einem Trennstrich (Regel wie _join_lines) ohne."""
+    out: list[str] = []
+    for x in lines:
+        if out and _broken_word(out[-1], x, keep):
+            out[-1] = out[-1][:-1] + x
+        else:
+            out.append(x)
+    return "\n".join(out)
+
+
+def _law_words(law: str, stopwords: Iterable[str]) -> list[str]:
+    """Wörter ab 3 Buchstaben, die einen Erlass bezeichnen, ohne Endung «s» oder «es»."""
     stop = {s.casefold() for s in stopwords}
     words = [w for w in re.findall(r"[^\W\d_]{3,}", law) if w.casefold() not in stop]
-    return max(words, key=len) if words else None
+    return [re.sub(r"(?<=[a-zäöü]{4})e?s$", "", w).casefold() for w in words]
+
+
+def _narrow(acts: list[int], draft: Draft, test: Callable[[Place], bool]) -> list[int]:
+    """Erlasse, die test erfüllen, oder unverändert, wenn keiner es tut."""
+    return [i for i in acts if test(draft.acts[i].place)] or acts
 
 
 def find_article(
-    articles: list[DraftArticle], lines: list[str], law: str, number: str | None, cfg: dict
+    draft: Draft, law: str, number: str | None, places: Iterable[Place], cfg: dict
 ) -> DraftArticle | None:
-    """Artikel im Entwurf. Mit Erlass davor («Anhang 1 - BHÜG Art. 2») der erste Artikel
-    dieser Nummer nach der ersten Zeile, die das längste Wort des Erlasses nennt (ohne
-    draft.law_stopwords); ohne solche Zeile keiner."""
+    """Artikel im Entwurf, nur wenn der Erlass feststeht (docs/texte.md, Probelauf, Artikel).
+
+    Mit Erlass im Gegenstand («Anhang 1 - BHÜG Art. 2»): unter den Erlassen, die den Artikel
+    enthalten und deren Titel das längste Wort des Erlasses am Wortanfang nennt, die mit den
+    meisten gemeinsamen Wörtern; bei mehreren entscheiden Anhang und Ziffer aus dem Gegenstand,
+    dann places (Stelle im Bulletin). Ohne Erlass («Art. 6a»): der einzige Erlass des Entwurfs,
+    sonst der an der Stelle im Bulletin. Bleibt es offen oder mehrdeutig, gibt es keinen."""
     if number is None:
         return None
-    candidates = [a for a in articles if a.number == number]
-    if not law:
-        return candidates[0] if candidates else None
-    token = _law_token(law, cfg["draft"]["law_stopwords"])
-    if token is None:
+    having = sorted({a.act for a in draft.articles if a.number == number})
+    words = _law_words(law, cfg["draft"]["law_stopwords"])
+    known = {p for p in places if p.annex is not None}
+    place = next(iter(known)) if len(known) == 1 else None
+    numbered = any(a.place.annex not in (MAIN, PLAIN_ANNEX) for a in draft.acts)
+
+    def same_annex(p: Place) -> bool:
+        if place.annex == MAIN or p.annex == MAIN or numbered:
+            return p.annex == place.annex
+        return True  # Entwurf mit einem Anhang ohne Nummer, im Bulletin «Anhang 1»
+
+    if words:
+        titles = {i: draft.acts[i].title.casefold() for i in having}
+
+        def score(i: int, some: Iterable[str]) -> int:
+            return sum(bool(re.search(rf"(?<![^\W\d_]){re.escape(w)}", titles[i])) for w in some)
+
+        found = [i for i in having if score(i, [max(words, key=len)])]
+        best = max((score(i, words) for i in found), default=0)
+        found = [i for i in found if score(i, words) == best]
+        for key, rx in (("annex", r"Anhang\s+(\d+)"), ("ziffer", r"Ziff(?:er|\.)?\s*(\d+)")):
+            if m := re.search(rx, law):
+                found = _narrow(found, draft, lambda p, k=key, m=m: getattr(p, k) == m.group(1))
+        if len(found) > 1 and place is not None:
+            found = _narrow(found, draft, same_annex)
+            found = _narrow(found, draft, lambda p: p.ziffer == place.ziffer)
+    elif len(draft.acts) == 1:
+        found = having
+    elif place is not None:
+        found = [
+            i
+            for i in having
+            if same_annex(draft.acts[i].place) and draft.acts[i].place.ziffer == place.ziffer
+        ]
+    else:
+        found = []
+    if len(found) != 1:
         return None
-    first = next((i for i, x in enumerate(lines) if token in x), None)
-    if first is None:
-        return None
-    return next((a for a in candidates if a.line > first), None)
+    mine = [a for a in draft.articles if a.act == found[0] and a.number == number]
+    return next((a for a in mine if a.heading), max(mine, key=lambda a: len(a.text)))
 
 
 # --- Namen -------------------------------------------------------------------------------------
@@ -627,6 +798,8 @@ class Segment:
     motions: list["Motion"] = field(default_factory=list)
     council: str | None = None  # Rat der ersten Zeile (bulletin.councils)
     date: str = ""  # MeetingDate der ersten Zeile als JJJJ-MM-TT
+    places: dict[VoteKey, Place] = field(default_factory=dict)  # Erlass je Abstimmung
+    draft: int | None = None  # Vorlage, zu der die Anträge gehören (_set_drafts)
 
 
 def clean_speech(text: str, cfg: dict, mask: Callable[[str], str]) -> str:
@@ -650,6 +823,31 @@ class Motion:
     text: str
     vote: VoteKey | None = None  # Abstimmung, in deren Zeile (Type 2) der Antrag steht
     where: str = ""  # Rat und Datum der Zeile, z. B. «Nationalrat, 2026-12-10»
+    place: Place = Place()  # Erlass nach den Köpfen im Bulletin (PlaceTracker)
+
+
+class PlaceTracker:
+    """Folgt den fetten Köpfen des Bulletins (bulletin.places) und hält den Erlass, um den es
+    gerade geht: «Anhang 5 - Annexe 5», «Änderung anderer Erlasse», «Ziff. 6 Art. 9b», zurück
+    zum Hauptbeschluss mit «Titel», «Ingress …» oder dessen Titel «1. Bundesbeschluss …», auch
+    mit einem Artikel ohne Ziffer nach den Ziffern. Am Anfang eines IdSubject unbekannt."""
+
+    def __init__(self, cfg: dict):
+        self.rx = {k: re.compile(v) for k, v in cfg["bulletin"]["places"].items()}
+        self.place = Place()
+        self.items = False  # unter «Änderung anderer Erlasse»
+
+    def head(self, text: str) -> None:
+        if m := self.rx["annex"].match(text):
+            self.place, self.items = Place(m.group("number")), False
+        elif self.rx["main"].match(text) or (self.items and self.rx["article"].match(text)):
+            self.place, self.items = Place(MAIN), False
+        elif self.rx["items"].match(text):
+            self.place, self.items = Place(self.place.annex), True
+        elif self.rx["attachment"].match(text):
+            self.place, self.items = Place(self.place.annex), False
+        elif m := self.rx["item"].match(text):
+            self.place, self.items = Place(self.place.annex, m.group("number")), True
 
 
 _PARA = re.compile(r"<p\b[^>]*>(.*?)</p>", re.DOTALL | re.IGNORECASE)
@@ -686,7 +884,7 @@ def motion_kind(heading: str, cfg: dict) -> tuple[str, str]:
 
 
 def parse_motions(
-    html: str, cfg: dict, mask: Callable[[str], str]
+    html: str, cfg: dict, mask: Callable[[str], str], tracker: PlaceTracker | None = None
 ) -> tuple[list[Motion], str] | None:
     """Anträge einer Zeile des Bulletins und der übrige Text (Beratung). None ohne Antrag
     (dann gilt der Text wie bisher als Votum, clean_speech).
@@ -698,7 +896,8 @@ def parse_motions(
     foreign_pattern und einer Ergebniszeile (result_pattern). Ein kursiver Absatz nach
     foreign_pattern beginnt einen Antrag in fr oder it: übersprungen bis zum nächsten Ende.
     Artikel-Kopf: der letzte fette Absatz ohne speaker_pattern oder kursive Absatz ausserhalb
-    eines Antrags nach head_pattern. Ergebniszeilen gehören nie zum übrigen Text."""
+    eines Antrags nach head_pattern. Ergebniszeilen gehören nie zum übrigen Text. tracker
+    folgt den fetten Köpfen (auch ohne Antrag) und gibt jedem Antrag seinen Erlass."""
     mc = cfg["motions"]
     start, foreign = re.compile(mc["start_pattern"]), re.compile(mc["foreign_pattern"])
     end, members = re.compile(mc["end_pattern"]), re.compile(mc["members_pattern"])
@@ -706,7 +905,11 @@ def parse_motions(
     result = re.compile(mc["result_pattern"])
     minority = re.compile(cfg["segment"]["minority_pattern"])
     paras = _paragraphs(html, cfg)
+    tracker = tracker or PlaceTracker(cfg)
     if not any(st == "i" and start.search(t) for st, t, _ in paras):
+        for st, t, _ in paras:
+            if st == "b" and not speaker.search(t):
+                tracker.head(t)
         return None
     motions: list[Motion] = []
     rest: list[str] = []
@@ -726,6 +929,7 @@ def parse_motions(
                     m.group(1) if m else None,
                     " ".join(mask(current["head"]).split()),
                     mask("\n".join(current["lines"])),
+                    place=current["place"],
                 )
             )
         current = None
@@ -746,12 +950,14 @@ def parse_motions(
             state = "none"
             if not speaker.search(text):
                 head = text
+                tracker.head(text)
             rest.append(text)
             continue
         if style == "i" and start.search(text):
             close()
             state = "motion"
             current = {"heading": text, "head": head, "lines": [], "first": True}
+            current["place"] = tracker.place
             continue
         if style == "i" and foreign.search(text):
             close()
@@ -808,7 +1014,7 @@ def build_segments(
     IdSession; fehlt eine Angabe oder die Abstimmung (Rat, Session, VoteId), bleibt die Zeile
     ohne Zuordnung."""
     b = cfg["bulletin"]
-    speech, vote_type = int(b["speech_type"]), int(b["vote_type"])
+    speech, vote_type = {int(x) for x in b["speech_types"]}, int(b["vote_type"])
     councils = {str(k): str(v) for k, v in b["councils"].items()}
     names = {str(k): str(v) for k, v in (b.get("council_names") or {}).items()}
     wanted = _sessions(sessions)
@@ -835,13 +1041,14 @@ def build_segments(
 
     for sid in sorted(by_subject):
         current: Segment | None = None
+        tracker = PlaceTracker(cfg)
         for r in sorted(by_subject[sid], key=_sort_key):
             kind = r.get("Type")
-            if kind == speech:
+            if kind in speech:
                 if current is None or current.votes:
                     current = new_segment(sid, r)
                 raw_text = str(r.get("Text") or "")
-                parsed = parse_motions(raw_text, cfg, mask)
+                parsed = parse_motions(raw_text, cfg, mask, tracker)
                 if parsed is None:
                     text = clean_speech(raw_text, cfg, mask)
                 else:
@@ -866,12 +1073,31 @@ def build_segments(
                 current.votes.append(key)
                 assigned.setdefault(key, current.index)
                 # Anträge in der Abstimmungszeile (vor «Abstimmung»), nie das Ergebnis
-                parsed = parse_motions(str(r.get("Text") or ""), cfg, mask)
+                parsed = parse_motions(str(r.get("Text") or ""), cfg, mask, tracker)
+                current.places.setdefault(key, tracker.place)
                 if parsed is not None:
                     current.motions += [
                         dataclasses.replace(m, vote=key) for m in placed(current, parsed[0])
                     ]
+    _set_drafts(segments, votes, re.compile(b["places"]["entry_vote"]))
     return segments, assigned, unmatched
+
+
+def _set_drafts(segments: list[Segment], votes: dict[VoteKey, dict], entry: re.Pattern) -> None:
+    """Vorlage je Segment: die der ersten Abstimmung mit Vorlage. Vor einer Abstimmung über das
+    Eintreten (bulletin.places.entry_vote) und ohne Abstimmung geht es noch um die Vorlage
+    davor im selben IdSubject (sonst beim Eintreten um die neue, ohne Abstimmung unbekannt)."""
+    last: dict[int, int] = {}
+    for seg in segments:
+        own = [votes[k] for k in seg.votes if (_draft_number(votes[k]) or 0) >= 1]
+        before = last.get(seg.subject)
+        if not own:
+            seg.draft = before
+            continue
+        first = _draft_number(own[0])
+        opening = entry.search(str(own[0].get("subject") or ""))
+        seg.draft = before if opening and before is not None else first
+        last[seg.subject] = _draft_number(own[-1])
 
 
 @dataclass
@@ -895,8 +1121,14 @@ def article_of(subject: str, cfg: dict) -> tuple[str, str, str | None]:
         return subject, "", None
     law = re.sub(cfg["votes"]["law_dash_pattern"], " - ", subject[: m.start()])
     law = law.strip(" ,-–—")
-    article = f"Art. {m.group('number')}"
-    return (f"{law} {article}" if law else article), law, m.group("number")
+    number = _article_number(m)
+    article = f"Art. {number}"
+    return (f"{law} {article}" if law else article), law, number
+
+
+def _article_number(m: re.Match) -> str:
+    """Artikelnummer eines Treffers von votes.article_pattern, «41 d» als «41d»."""
+    return "".join(m.group("number").split())
 
 
 def _vote_order(v: dict) -> tuple:
@@ -986,23 +1218,92 @@ def option_kinds(votes: Iterable[dict], cfg: dict) -> tuple[set[str], set[str]]:
     return kinds, romans
 
 
+def _article_key(number: str) -> tuple[int, str]:
+    m = re.match(r"(\d+)([a-z]*)", number)
+    return (int(m.group(1)), m.group(2))
+
+
+def listed_articles(text: str) -> list[tuple[str, str]]:
+    """Artikel in einem Kopf oder Gegenstand als Bereiche (erster, letzter), auch in Listen
+    («Art. 8a-8i», «Art. 5a; 6 Titel, Abs. 1; 7», «Art. 2 und 3»). Zahlen nach Abs., Bst. oder
+    Ziff. bis zum nächsten «;» oder «Art.» sind keine Artikel. «Art. 41 d» gilt als 41d."""
+    text = re.sub(r"(\bArt\.\s*\d+)\s([a-z])(?![\w.])", r"\1\2", text)
+    out = []
+    for part in re.split(r";|(?=\bArt\.)", text):
+        m = re.match(r"\s*(?:Art\.)?\s*(?=\d+[a-z]*(?![\w.]))", part)
+        if not m:
+            continue
+        items = re.sub(r"\s(?:und|sowie|bis)\s+(?=\d)", ", ", part[m.end() :])
+        items = re.split(r"(?<!\w)[^\W\d_]{2,}", items)[0]  # bis zum ersten Wort
+        for a, b in re.findall(r"(\d+[a-z]*)(?:\s*[-–]\s*(\d+[a-z]*))?", items):
+            out.append((a, b or a))
+    return out
+
+
+def head_names(head: str, number: str) -> bool:
+    """Nennt ein Artikel-Kopf den Artikel (listed_articles)?"""
+    want = _article_key(number)
+    return any(_article_key(a) <= want <= _article_key(b) for a, b in listed_articles(head))
+
+
+def position_places(pos: Position, segments: list[Segment]) -> set[Place]:
+    """Erlasse nach den Köpfen im Bulletin bei den Abstimmungen eines Artikels."""
+    keys = [vote_key(v) for v in pos.votes]
+    return {segments[i].places[k] for i in pos.segments for k in keys if k in segments[i].places}
+
+
+def position_articles(pos: Position) -> list[str]:
+    """Artikel, die die Gegenstände der Abstimmungen nennen («Art. 22 und 24», bei Bereichen
+    Anfang und Ende), zuerst der Artikel des Schlüssels. Leer ohne Artikel."""
+    if pos.article is None:
+        return []
+    named = [n for v in pos.votes for r in listed_articles(str(v.get("subject") or "")) for n in r]
+    return list(dict.fromkeys([pos.article, *named]))
+
+
+def _unique(motions: Iterable[Motion]) -> list[Motion]:
+    """Gleiche Bezeichnung mit gleichem Wortlaut zum selben Kopf im selben Erlass nur einmal."""
+    out: dict[tuple, Motion] = {}
+    for m in motions:
+        out.setdefault((m.label, m.text, m.head, m.place), m)
+    return list(out.values())
+
+
+def _elsewhere(m: Motion, places: set[Place]) -> bool:
+    """Antrag steht nachweislich bei einem anderen Erlass als die Abstimmungen."""
+    return bool(places) and m.place.annex is not None and m.place not in places
+
+
+def _articles_match(m: Motion, numbers: list[str]) -> bool:
+    return any(head_names(m.head, n) for n in numbers)
+
+
+def _same_number(m: Motion, number: str) -> bool:
+    """Kopf zu einem Artikel mit derselben Zahl («Art. 21b» zu «Art. 21»)."""
+    digits = re.match(r"\d+", number).group(0)
+    return any(re.match(r"\d+", n).group(0) == digits for n in re.findall(_HEAD_ARTICLE, m.head))
+
+
+_HEAD_ARTICLE = r"\bArt\.\s*(\d+[a-z]*)"
+
+
 def select_motions(pos: Position, segments: list[Segment], cfg: dict) -> list[Motion]:
-    """Anträge eines Artikels (docs/texte.md, Probelauf, Anträge): alle Anträge der Segmente
-    seiner Abstimmungen; mit Artikelnummer nur die, deren Kopf oder Wortlaut den Artikel nennt
-    oder die in der Abstimmungszeile einer seiner Abstimmungen stehen (wenn es solche gibt);
-    davon nur die Arten und Minderheiten, die die Abstimmungen nennen (wenn es solche gibt).
-    Ohne Antrag in diesen Segmenten: die Anträge aller Segmente desselben IdSubject, die die
-    Minderheit einer Abstimmung mit ihrer Nummer tragen und (mit Artikelnummer) den Artikel
-    nennen (Fahne vorab gelesen, z. B. in der Eventualberatung).
-    Gleiche Bezeichnung und gleicher Wortlaut nur einmal, in der Folge der Beratung."""
-    rx = re.compile(rf"\bArt(?:ikel|\.)\s*{re.escape(pos.article)}\b") if pos.article else None
-    own = {vote_key(v) for v in pos.votes}
-
-    def names_article(m: Motion) -> bool:
-        if rx is None or m.vote in own:  # Antrag in der Zeile einer eigenen Abstimmung
-            return True
-        return bool(rx.search(m.head) or rx.search(m.text))
-
+    """Anträge eines Artikels (docs/texte.md, Probelauf, Anträge). Ohne Artikelnummer alle
+    Anträge der Segmente seiner Abstimmungen. Mit Artikelnummer nur Anträge zu diesem Artikel
+    und nie solche, die im Bulletin bei einem anderen Erlass stehen (_elsewhere, ausser in der
+    Zeile einer eigenen Abstimmung); der erste Schritt mit einem Treffer gilt:
+    (1) aus diesen Segmenten die, deren Kopf den Artikel nennt, deren Wortlaut einen Absatz mit
+    dem Artikel beginnt oder die in der Abstimmungszeile einer seiner Abstimmungen stehen, dazu
+    aus allen Segmenten desselben IdSubject zur selben Vorlage die, deren Kopf den Artikel im
+    selben Erlass nennt;
+    (2) die Minderheiten mit Nummer aus den Abstimmungen, die den Artikel irgendwo nennen
+    (Fahne vorab gelesen, z. B. in der Eventualberatung), aus allen Segmenten des IdSubject zur
+    selben Vorlage;
+    (3) aus den eigenen Segmenten die zu einem Artikel mit derselben Zahl, wenn es genau ein
+    solcher ist (Tippfehler im Gegenstand, «Art. 21» für «Art. 21b»).
+    Davon pro Artikel nur die Arten und Minderheiten, die die Abstimmungen nennen (wenn es
+    solche gibt). Gleiche Bezeichnung und gleicher Wortlaut nur einmal, in der Folge der
+    Beratung."""
     kinds, romans = option_kinds(pos.votes, cfg)
 
     def wanted(m: Motion) -> bool:
@@ -1010,26 +1311,84 @@ def select_motions(pos: Position, segments: list[Segment], cfg: dict) -> list[Mo
             return False
         return not (m.kind == "minority" and romans and m.roman and m.roman not in romans)
 
-    found = [m for i in sorted(pos.segments) for m in segments[i].motions]
-    if found:
-        found = [m for m in found if names_article(m)] or found
-        found = [m for m in found if wanted(m)] or found
-    elif romans:
-        subjects = {segments[i].subject for i in pos.segments}
+    numbers = position_articles(pos)
+    own_motions = [m for i in sorted(pos.segments) for m in segments[i].motions]
+    if not numbers:
+        return _unique([m for m in own_motions if wanted(m)] or own_motions)
+    listed = "|".join(map(re.escape, numbers))
+    named = re.compile(rf"\bArt(?:ikel|\.)\s*(?:{listed})\b")
+    own = {vote_key(v) for v in pos.votes}
+    places = {p for p in position_places(pos, segments) if p.annex is not None}
+    subjects = {segments[i].subject for i in pos.segments}
+    around = [(i, m) for i, x in enumerate(segments) if x.subject in subjects for m in x.motions]
+    found = [
+        m
+        for i, m in around
+        if (
+            i in pos.segments
+            and (
+                m.vote in own
+                or (
+                    not _elsewhere(m, places)
+                    and (
+                        _articles_match(m, numbers)
+                        or any(named.match(line) for line in m.text.split("\n"))
+                    )
+                )
+            )
+        )
+        or (segments[i].draft == pos.draft and m.place in places and _articles_match(m, numbers))
+    ]
+    if not found and romans:
         found = [
             m
-            for seg in segments
-            if seg.subject in subjects
-            for m in seg.motions
-            if m.kind == "minority" and m.roman in romans and names_article(m)
+            for i, m in around
+            if m.kind == "minority"
+            and segments[i].draft == pos.draft
+            and not _elsewhere(m, places)
+            and m.roman in romans
+            and (_articles_match(m, numbers) or named.search(m.text))
         ]
-    out: list[Motion] = []
-    seen: set[tuple[str, str]] = set()
+    if not found:
+        found = [
+            m for m in own_motions if _same_number(m, numbers[0]) and not _elsewhere(m, places)
+        ]
+        if len({n for m in found for n in re.findall(_HEAD_ARTICLE, m.head)}) != 1:
+            return []
+    # Auswahl nach Arten pro Artikel: «Art. 18 und Art. 19» darf keinen der beiden verlieren
+    groups: dict[str, list[Motion]] = {}
     for m in found:
-        if (m.label, m.text) not in seen:
-            seen.add((m.label, m.text))
-            out.append(m)
-    return out
+        groups.setdefault(next((n for n in numbers if head_names(m.head, n)), ""), []).append(m)
+    keep = {id(m) for g in groups.values() for m in ([x for x in g if wanted(x)] or g)}
+    return _unique(m for m in found if id(m) in keep)
+
+
+def referenced_motions(
+    pos: Position,
+    segments: list[Segment],
+    chosen: list[Motion],
+    cfg: dict,
+    single_act: bool = False,
+) -> list[Motion]:
+    """Anträge im anderen Rat zum selben Artikel desselben Erlasses derselben Vorlage, wenn ein
+    gewählter Antrag nur auf den Beschluss dieses Rats verweist (motions.refer_pattern,
+    «Zustimmung zum Beschluss des Ständerates»). single_act: Der Entwurf hat nur einen Erlass,
+    die Stelle im Bulletin spielt keine Rolle."""
+    rx = re.compile(cfg["motions"]["refer_pattern"])
+    names = {str(v): str(k) for k, v in cfg["bulletin"]["council_names"].items()}
+    councils = {names.get(m.group("council")) for x in chosen for m in rx.finditer(x.text)}
+    places = {p for p in position_places(pos, segments) if p.annex is not None}
+    numbers = position_articles(pos)
+    return _unique(
+        m
+        for x in segments
+        if x.council in councils and x.draft == pos.draft
+        for m in x.motions
+        if m not in chosen
+        and (single_act or m.place in places)
+        and _articles_match(m, numbers)
+        and not rx.search(m.text)
+    )
 
 
 @dataclass
@@ -1041,11 +1400,11 @@ class PackedMotions:
     chars: int
 
 
-def pack_motions(motions: list[Motion], cfg: dict) -> PackedMotions:
+def pack_motions(motions: list[Motion], cfg: dict, limit: str = "max_chars") -> PackedMotions:
     """Anträge für den Auftrag: je höchstens motions.max_block_chars, zusammen höchstens
-    motions.max_chars, in ihrer Folge; ein Antrag, der nicht mehr passt, fällt weg."""
+    motions.<limit>, in ihrer Folge; ein Antrag, der nicht mehr passt, fällt weg."""
     mc = cfg["motions"]
-    each, total = int(mc["max_block_chars"]), int(mc["max_chars"])
+    each, total = int(mc["max_block_chars"]), int(mc[limit])
     sep = "\n\n"
     parts: list[str] = []
     labels: list[str] = []
@@ -1115,10 +1474,11 @@ def rule_findings(
     cfg: dict,
     names: NameMask,
     motion_kinds: Iterable[str] = (),
+    by_commission: bool = False,
 ) -> tuple[list[dict], list[dict]]:
     """Regelprüfung eines Satzes (docs/texte.md, «Probelauf Kurzbeschrieb Vorlagen»).
-    motion_kinds: Arten der Anträge im Auftrag. Ergebnis: Befunde und Zitate mit Fundstelle
-    (Quelle oder None)."""
+    motion_kinds: Arten der Anträge im Auftrag, by_commission: Entwurf einer Kommission.
+    Ergebnis: Befunde und Zitate mit Fundstelle (Quelle oder None)."""
     out: list[dict] = []
     limits = cfg["limits"][kind]
     text = sentence.strip()
@@ -1142,6 +1502,12 @@ def rule_findings(
         out.append(_finding(cfg, "name_mask", "Marke für einen Namen im Satz"))
     if any(names.mask in q for q in quotes):
         out.append(_finding(cfg, "name_mask", "Marke für einen Namen im Zitat"))
+    if foreign := foreign_script(text):
+        out.append(_finding(cfg, "foreign_script", f"«{foreign}»"))
+    if kind == "artikel" and (m := re.search(cfg["no_content_pattern"], text)):
+        out.append(_finding(cfg, "no_content", f"«{m.group(0)}»"))
+    if by_commission and (m := re.search(cfg["authors"]["government_pattern"], text)):
+        out.append(_finding(cfg, "wrong_author", f"«{m.group(0)}», Entwurf einer Kommission"))
     if re.search(cfg["result_pattern"], text, flags=re.IGNORECASE):
         out.append(_finding(cfg, "result_statement"))
     for term in settings.banned_terms("de"):
@@ -1171,6 +1537,18 @@ def rule_findings(
     return out, placed
 
 
+def foreign_script(text: str) -> str:
+    """Buchstaben ausserhalb der lateinischen Schrift, z. B. ein koreanisches Wort."""
+    return "".join(
+        c for c in text if c.isalpha() and ord(c) > 0x24F and "LATIN" not in unicodedata.name(c, "")
+    )
+
+
+def guillemets(text: str) -> str:
+    """Anführungszeichen "…", „…“ und “…” als «…» (alle drei Sprachen)."""
+    return re.sub('["„“]([^"„“”«»]+)["“”]', r"«\1»", text)
+
+
 def status_of(findings: list[dict]) -> str:
     levels = {f["level"] for f in findings}
     return "fail" if "fail" in levels else "warn" if "warn" in levels else "ok"
@@ -1181,9 +1559,11 @@ def translation_findings(
 ) -> list[dict]:
     """Regeln für eine Übersetzung (seit 0.23.0, docs/texte.md «Kurzbeschriebe zu Vorlagen»):
     missing_translation (leer), name_mask (Marke im Satz), person_name (Name wie beim
-    Ersetzen) und numbers_differ_between_languages: A = Zahlen des deutschen Satzes, B = der
-    Übersetzung (je sentence_numbers in ihrer Sprache), W = Zahlen der Zahlwörter
-    (word_numbers); Befund, wenn A − B − W(Übersetzung) oder B − A − W(de) nicht leer ist."""
+    Ersetzen), foreign_script (andere Schrift), translate.term_checks (falscher Fachbegriff,
+    ausser der deutsche Satz trifft unless_de) und numbers_differ_between_languages:
+    A = Zahlen des deutschen Satzes, B = der Übersetzung (je sentence_numbers in ihrer
+    Sprache), W = Zahlen der Zahlwörter (word_numbers); Befund, wenn A − B − W(Übersetzung)
+    oder B − A − W(de) nicht leer ist."""
     text = text.strip()
     if not text:
         return [_finding(cfg, "missing_translation", "", lang)]
@@ -1192,6 +1572,13 @@ def translation_findings(
         out.append(_finding(cfg, "name_mask", "Marke für einen Namen im Satz", lang))
     if names.search(text):
         out.append(_finding(cfg, "person_name", "Name einer Person im Satz", lang))
+    if foreign := foreign_script(text):
+        out.append(_finding(cfg, "foreign_script", f"«{foreign}»", lang))
+    for t in cfg["translate"]["term_checks"]:
+        if t["lang"] != lang or (t.get("unless_de") and re.search(t["unless_de"], de)):
+            continue
+        if m := re.search(t["pattern"], text, flags=re.IGNORECASE):
+            out.append(_finding(cfg, str(t["check"]), f"«{m.group(0)}»", lang))
     a, b = sentence_numbers(de, "de", settings), sentence_numbers(text, lang, settings)
     only_de = sorted(a - b - word_numbers(text, lang, settings))
     only_lang = sorted(b - a - word_numbers(de, "de", settings))
@@ -1362,6 +1749,12 @@ def system_prompt(name: str, prompts: dict, settings: TextSettings, cfg: dict) -
         "mask": cfg["names"]["mask"],
     }
     return render(prompts[name], **values)
+
+
+REFERENCED = (
+    "Anträge im anderen Rat zu diesem Artikel (nur um «Beschluss des Ständerates» oder "
+    "«Beschluss des Nationalrates» zu verstehen; welcher Antrag dort galt, steht hier nicht)"
+)
 
 
 def _block(label: str, text: str | None) -> str:
@@ -1695,8 +2088,7 @@ def prepare_business(
         first_vote = (positions.get(draft_no) or [None])[0]
         title = titles.get(draft_no, "")
         entry: dict[str, Any] = {"number": draft_no, "title": title, "pdf": {}, "articles": []}
-        articles: list[DraftArticle] = []
-        lines: list[str] = []
+        parsed = Draft()
         ref = fedlex_reference(draft, cfg)
         if ref is not None:
             year, bbl = ref
@@ -1717,11 +2109,12 @@ def prepare_business(
                 "found": text is not None,
             }
             if text:
-                articles, lines = parse_articles(text, cfg)
-        entry["headings"] = len(articles)
+                parsed = parse_draft(text, cfg)
+        headed = parsed.headed()
+        entry["headings"] = len(headed)
         record["drafts"].append(entry)
         heading_list = "\n".join(
-            f"- Art. {a.number} {a.heading}" for a in articles[: int(seg_cfg["max_headings"])]
+            f"- Art. {a.number} {a.heading}" for a in headed[: int(seg_cfg["max_headings"])]
         )
         # Vorlage: Beratung der übrigen Abstimmungen (Eintreten usw.), sonst des ersten Artikels
         seg_ids = sorted(
@@ -1738,13 +2131,15 @@ def prepare_business(
             # Ohne Übersicht der Botschaft und ohne Sachüberschriften: kein Auftrag
             entry["sentence"]["open"] = NO_SOURCE
         else:
+            author = commission_author(title, cfg)
             bbl_label = entry["pdf"].get("bbl", "Bundesblatt")
             bot_label = record["botschaft"].get("bbl", "Bundesblatt")
             user = "\n\n".join(
                 [
                     f"Geschäft: {number} {record['business']['title']}",
                     "Vorlagen des Geschäfts:\n" + title_list,
-                    f"Diese Vorlage: Vorlage {draft_no}: {title or 'ohne Titel'}",
+                    f"Diese Vorlage: Vorlage {draft_no}: {title or 'ohne Titel'}"
+                    + (f"\nEntwurf von: {author}, nicht vom Bundesrat" if author else ""),
                     _block(f"Übersicht der Botschaft ({bot_label})", overview),
                     _block(f"Sachüberschriften im Entwurf ({bbl_label})", heading_list),
                     _block("Beratung im Rat (Auszug aus dem Amtlichen Bulletin)", debate.text),
@@ -1769,16 +2164,24 @@ def prepare_business(
                         "Beratung": debate.text,
                     },
                     "motionKinds": set(),
+                    "byCommission": author is not None,
                     "draft": draft_no,
                 }
             )
         for pos in positions.get(draft_no, []):
-            art = find_article(articles, lines, pos.law, pos.article, cfg)
+            places = position_places(pos, segments)
+            art = find_article(parsed, pos.law, pos.article, places, cfg)
             art_text = cut(art.text, int(seg_cfg["max_article_chars"])) if art else ""
-            motions = pack_motions(select_motions(pos, segments, cfg), cfg)
+            chosen = select_motions(pos, segments, cfg)
+            motions = pack_motions(chosen, cfg)
+            other = pack_motions(
+                referenced_motions(pos, segments, chosen, cfg, len(parsed.acts) == 1),
+                cfg,
+                "max_reference_chars",
+            )
             speeches = [s for i in sorted(pos.segments) for s in segments[i].speeches]
             # Anträge stehen immer; die Voten bekommen den Rest von max_segment_chars
-            room = max(0, int(seg_cfg["max_segment_chars"]) - motions.chars)
+            room = max(0, int(seg_cfg["max_segment_chars"]) - motions.chars - other.chars)
             packed = pack(speeches, cfg, room, "end", mention_patterns(pos, cfg))
             label = " ".join(mask(pos.key, fuzzy=True).split())
             options = [
@@ -1791,14 +2194,15 @@ def prepare_business(
             a_entry: dict[str, Any] = {
                 "key": pos.key,
                 "label": label,
-                "articleHeading": f"Art. {art.number} {art.heading}" if art else None,
-                "heading": art.heading if art else None,
+                "articleHeading": f"Art. {art.number} {art.heading}".strip() if art else None,
+                "heading": (art.heading or None) if art else None,
                 "votes": [vote_entry(v, mask, cfg) for v in pos.votes],
                 "bulletin": [public.format(id=s) for s in subjects],
                 "motions": {
                     "labels": motions.labels,
                     "found": motions.found,
                     "chars": motions.chars,
+                    "referenced": other.labels,
                 },
                 "segment": {
                     "speeches": packed.speeches,
@@ -1824,6 +2228,7 @@ def prepare_business(
                         "Anträge (Wortlaut aus dem Amtlichen Bulletin, ohne Mitgliederlisten)",
                         motions.text,
                     ),
+                    *([_block(REFERENCED, other.text)] if other.text else []),
                     _block(f"Text im Entwurf ({bbl_label})", art_text),
                     "Abstimmungen dazu (Gegenstand und Bedeutung von Ja und Nein, ohne Ergebnis):\n"
                     + options_text,
@@ -1837,7 +2242,7 @@ def prepare_business(
                     "label": label,
                     "call": Call("write", system_prompt("artikel", prompts, settings, cfg), user),
                     "sources": {
-                        "antrag": motions.text,
+                        "antrag": "\n\n".join(x for x in (motions.text, other.text) if x),
                         "beratung": packed.text,
                         "entwurf": art_text,
                         "titel": f"{number} {record['business']['title']} {title} {label}",
@@ -1845,6 +2250,7 @@ def prepare_business(
                     },
                     "check": {
                         "Anträge": motions.text,
+                        "Anträge im anderen Rat": other.text,
                         "Text im Entwurf": art_text,
                         "Abstimmungen": options_text,
                         "Beratung": packed.text,
@@ -1854,6 +2260,15 @@ def prepare_business(
                 }
             )
     return Prepared(number, record, tasks, mask, official, b_id)
+
+
+def commission_author(title: str, cfg: dict) -> str | None:
+    """Kommission, von der der Entwurf stammt, aus dem amtlichen Titel («(Entwurf der SPK-S vom
+    29.06.2026)»), sonst None."""
+    m = re.search(cfg["authors"]["commission_pattern"], title)
+    if m is None:
+        return None
+    return f"eine Kommission des {'Ständerats' if m.group('chamber') == 'S' else 'Nationalrats'}"
 
 
 def fetch_overview(
@@ -1947,6 +2362,13 @@ def translation_call(
         parts.append(
             "Amtliche Titel der Vorlagen in der Zielsprache:\n"
             + "\n".join(f"- Vorlage {n}: {t}" for n, t in named)
+        )
+    german = " ".join(t["target"]["text"] for _, t in batch)
+    terms = [x for x in cfg["translate"]["terms"] if re.search(x["pattern"], german)]
+    if terms:
+        parts.append(
+            "Begriffe der Beratung, immer so übersetzen:\n"
+            + "\n".join(f"- «{x['de']}»: «{x[lang]}»" for x in terms)
         )
     lines = []
     for sid, t in batch:
@@ -2128,10 +2550,18 @@ def _run_tasks(
                         }
                     )
                     continue
-                text = " ".join(data["sentence"].split())
+                text = guillemets(" ".join(data["sentence"].split()))
                 quotes = [" ".join(q.split()) for q in data["quotes"]]
                 findings, placed = rule_findings(
-                    t["kind"], text, quotes, t["sources"], settings, cfg, mask, t["motionKinds"]
+                    t["kind"],
+                    text,
+                    quotes,
+                    t["sources"],
+                    settings,
+                    cfg,
+                    mask,
+                    t["motionKinds"],
+                    bool(t.get("byCommission")),
                 )
                 s.update(
                     {
@@ -2224,7 +2654,7 @@ def _run_translations(
             got = {x["id"]: x["text"] for x in (data or {}).get("sentences") or []}
             for sid, t in batch:
                 s = t["target"]
-                text = " ".join(str(got.get(sid) or "").split())
+                text = guillemets(" ".join(str(got.get(sid) or "").split()))
                 if lang == "fr":
                     text = french_spacing(text)
                 s.setdefault("translations", {})[lang] = text
