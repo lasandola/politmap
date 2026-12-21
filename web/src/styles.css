@@ -1380,7 +1380,7 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 .nug-trip-head.is-halves span { text-align: center; }
 .nug-trip-rail { stroke: var(--one); stroke-width: 4; stroke-linecap: round; }
 .nug-trip-route { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
-.nug-trip-route.is-muted { stroke: var(--one); }
+.nug-trip-route.is-muted { stroke: var(--sec); }
 .nug-trip-dash { stroke: var(--sec); stroke-width: 2; stroke-dasharray: 4 4; }
 .nug-trip-vote { fill: var(--sec); stroke: var(--surface); stroke-width: 1.5; }
 .nug-trip-whole { stroke-width: 2.5; }
@@ -1404,6 +1404,7 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 .nug-trip-pill { position: absolute; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; border-radius: 999px; }
 .nug-trip-law { padding: 7px 20px; background: var(--accent); color: var(--accent-on); font: 600 15px/1.2 var(--sans); }
 .nug-trip-law.is-small { padding: 7px 14px; font-size: 13.5px; }
+@container nug (max-width: 300px) { .nug-trip-law.is-small { padding-inline: 9px; font-size: 12.5px; } }
 .nug-trip-ref { padding: 5px 14px; border: 1.5px dashed var(--sec); background: var(--surface); color: var(--sec); font: 500 13px/1.2 var(--sans); }
 .nug-trip-marker {
   position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; opacity: 0;

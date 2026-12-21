@@ -22,7 +22,7 @@ import { excludedSeats } from '../lib/seats'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { aiMark, aiSentences, aiTextsOf, joinSentences } from '../lib/aiTexts'
 import { businessTopics, topicLabel } from '../lib/topics'
-import { isMotionOrPostulate } from '../lib/nuggets'
+import { isWithBill } from '../lib/nuggets'
 import { Hemicycle } from '../viz/Hemicycle'
 import { PatternGlyph } from '../viz/PatternGlyph'
 import { SHARED_TARGET } from '../lib/motion'
@@ -140,8 +140,8 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
   // Häppchen «Mehrheit»: Sitze des Rats aus dem Bericht; ältere Exporte ohne Sitze zeigen es nicht
   const seatsTotal = (report as Partial<SessionReport>).councilSeats?.total ?? null
 
-  // Häppchen «Reise»: nur, wenn dieses Geschäft im Bericht mehrere Abstimmungen hat, nicht bei Motion und Postulat
-  const manyVotes = vote.businessId != null && !isMotionOrPostulate(business?.type) && list.filter((v) => v.businessId === vote.businessId).length > 1
+  // Häppchen «Reise»: nur, wenn dieses Geschäft im Bericht mehrere Abstimmungen hat und einen Erlass behandelt
+  const manyVotes = vote.businessId != null && isWithBill(business?.type) && list.filter((v) => v.businessId === vote.businessId).length > 1
 
   // Übrige nur als Anzahl Sitze, ohne Stimmen (keine Auswertung einzelner Ratsmitglieder)
   const restSeats = excludedSeats(vote)

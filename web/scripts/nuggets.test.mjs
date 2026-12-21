@@ -11,6 +11,7 @@ import {
   finalSchema,
   hallsLayout,
   isMotionOrPostulate,
+  isWithBill,
   KOM_MINORITY,
   KOM_SIZE,
   kommissionSchema,
@@ -543,4 +544,11 @@ test('Sessionen beider Räte: gleiche Session einmal, Sondersession eines Rats b
   assert.deepEqual(mergeSessions(sr, []).map((s) => s.start), sr.map((s) => s.start))
   assert.equal(sessionStrip('5216', both).bars.length, 5)
   assert.equal(legislatureAxis('2023-12-04', both).boxes.length, LEG.length)
+})
+
+test('Reise nur bei Geschäften mit einem Erlass, Motion und Postulat mit eigenem Häppchen', () => {
+  assert.ok(isWithBill({ code: 'GESCHAEFTDESBUNDESRA' }) && isWithBill({ code: 'PARLAMENTARISCHEINIT' }))
+  for (const code of ['MOTION', 'POSTULAT', 'PETITION', 'GESCHAEFTDESPARLAMEN']) assert.equal(isWithBill({ code }), false)
+  assert.equal(isWithBill(undefined), false)
+  assert.ok(isMotionOrPostulate({ code: 'POSTULAT' }) && !isMotionOrPostulate({ code: 'PETITION' }))
 })

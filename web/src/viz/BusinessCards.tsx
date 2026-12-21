@@ -150,7 +150,7 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
         </button>
       )}
       {notCounted.length > 0 && (
-        // Nur die Anzahl, Grund und Liste erst beim Aufklappen (Sar, 21.12.2026)
+        // Nur die Anzahl, Grund und Liste erst beim Aufklappen (21.12.2026)
         <details className="note biz-not-counted" open={restOpen} onToggle={(e) => setRestOpen(e.currentTarget.open)}>
           <summary>{m.cards.notCounted(notCounted.length)}</summary>
           <p>{m.cards.notCountedWhy}</p>

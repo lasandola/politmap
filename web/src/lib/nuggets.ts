@@ -315,7 +315,7 @@ export function tripSchema(): TripSchema {
 
 // --- Differenzen, Schlussabstimmung, Motion und Postulat: Schemata in der Sprache der Reise ----------
 
-// Reine Schemata (Freigabe Sar, 21.12.2026): keine Daten, keine Zahl aus Regeln. Bühne wie bei der Reise:
+// Reine Schemata (21.12.2026): keine Daten, keine Zahl aus Regeln. Bühne wie bei der Reise:
 // x in Prozent, y in px, Zeiten in Sekunden, jede Bewegung einmal und unter drei Sekunden.
 export interface SchemaLine extends TripLine {
   muted?: boolean // grau statt lila: dieser Weg führt nicht zum Beschluss
@@ -434,6 +434,10 @@ export function motionSchema(): MotionSchema {
 // Amtlicher Typ (type.code der Rohdaten) der Geschäfte, die das Häppchen «Motion oder Postulat» erklärt
 const MOTION_POSTULATE: readonly string[] = ['MOTION', 'POSTULAT']
 export const isMotionOrPostulate = (type: { code?: string } | null | undefined): boolean => MOTION_POSTULATE.includes(type?.code ?? '')
+
+// Typen mit einem Erlass auf dem Weg durch beide Räte: nur dort erklärt das Häppchen «Reise» die Seite
+const WITH_BILL: readonly string[] = ['GESCHAEFTDESBUNDESRA', 'PARLAMENTARISCHEINIT']
+export const isWithBill = (type: { code?: string } | null | undefined): boolean => WITH_BILL.includes(type?.code ?? '')
 
 // --- Was macht eine Kommission? Schema beider Räte mit je einer eigenen Kommission ----------------
 

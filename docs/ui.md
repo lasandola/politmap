@@ -580,7 +580,7 @@ Entwurf «Teilen und Einbetten» (M2.2, 21.12.2026).
     Geschlossenheit. Legislatur beider Räte: «Legislatur» unter den Mustern.
   - Fraktionsseite: «Fraktion» unter der Übereinstimmung, «Geschlossenheit» im gleichnamigen Abschnitt.
   - Abstimmung: «Mehrheit» unter der Tabelle der Stimmen, «Reise» unter «Das Geschäft» (nur wenn das Geschäft
-    im Bericht mehrere Abstimmungen hat und keine Motion und kein Postulat ist).
+    im Bericht mehrere Abstimmungen hat und ein Geschäft des Bundesrats oder eine parlamentarische Initiative ist).
   - Geschäftsseite: unter «Worum es geht» genau eines, «Motion oder Postulat» bei diesen Typen (amtlicher
     `type.code`), sonst «Kommission» mit federführender Kommission; «Differenzen» beim Weg durch die Räte,
     nur mit einem Beschluss der Klasse `difference` (`hasDifference` in `lib/reise.ts`).
