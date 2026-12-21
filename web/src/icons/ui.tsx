@@ -48,3 +48,52 @@ export function AiIcon({ className, size = 20 }: IconProps) {
     </svg>
   )
 }
+
+// Teilen-Menü (M2.2, Entwurf «Teilen und Einbetten»): Link, Zitat, Code, Zurück, Schliessen, neues Fenster
+export function LinkIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false">
+      <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" {...STROKE} />
+    </svg>
+  )
+}
+
+export function QuoteIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false">
+      <path d="M5 7h5v5c0 3-1.5 5-4 5.5M14 7h5v5c0 3-1.5 5-4 5.5" {...STROKE} />
+    </svg>
+  )
+}
+
+export function CodeIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false">
+      <path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5l-3 14" {...STROKE} />
+    </svg>
+  )
+}
+
+export function BackIcon({ className, size = 18 }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false">
+      <path d="M14.5 6L8.5 12l6 6" {...STROKE} />
+    </svg>
+  )
+}
+
+export function CloseIcon({ className, size = 18 }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false">
+      <path d="M6 6l12 12M18 6L6 18" {...STROKE} />
+    </svg>
+  )
+}
+
+export function ExternalIcon({ className, size = 16 }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false">
+      <path d="M9 5h10v10M19 5L6 18" {...STROKE} />
+    </svg>
+  )
+}

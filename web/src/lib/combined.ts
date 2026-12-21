@@ -89,6 +89,13 @@ export function latestDownload(s: Pick<SessionBoth, 'source'>): string | null {
   return times.sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1) ?? null
 }
 
+// Quelle des jüngsten Abrufs (Name und Zeit) wie in der Fusszeile; null ohne Quelle
+export function latestSource(s: Pick<SessionBoth, 'source'>): { name: string; downloadedAt: string } | null {
+  const at = latestDownload(s)
+  const src = COUNCILS.map((c) => s.source[c]).find((x) => x?.downloadedAt === at)
+  return src ? { name: src.name, downloadedAt: src.downloadedAt } : null
+}
+
 // Schale prüfen: kind, shard und shards müssen stimmen, sonst null
 export function businessShardOf(raw: unknown, k?: number): BusinessShard | null {
   if (!isObject(raw) || raw.kind !== 'businessShard') return null

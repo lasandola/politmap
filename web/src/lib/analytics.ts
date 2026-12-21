@@ -37,8 +37,8 @@ function framed(): boolean {
 }
 
 // Einbettungen (auch per iframe ohne ?theme=, Supervision BI3) und Besucher, die kein
-// Tracking wünschen, laden Matomo gar nicht erst
-function allowed(): boolean {
+// Tracking wünschen, laden Matomo gar nicht erst. Exportiert für die Probe (scripts/embed.test.mjs).
+export function allowed(): boolean {
   const q = new URLSearchParams(location.search)
   if (q.has('theme') || q.has('embed') || framed()) return false
   if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return false

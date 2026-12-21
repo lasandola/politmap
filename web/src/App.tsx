@@ -2,6 +2,8 @@ import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import { loadCouncilIndex } from './data/load'
 import type { ScopeIndex } from './data/types'
 import { I18nContext, catalogs, pick } from './i18n'
+import { EmbedMissing } from './layout/Embed'
+import { EmbedContext } from './layout/embedSlot'
 import { Footer } from './layout/Footer'
 import { Header } from './layout/Header'
 import { LiveRegion } from './layout/LiveRegion'
@@ -9,6 +11,7 @@ import { StandCapsule } from './layout/StandCapsule'
 import { StandSlotContext } from './layout/standSlot'
 import { useBrandBox } from './lib/useBrandBox'
 import { trackPage } from './lib/analytics'
+import { embedAnchor, embedFlag, embedSupported } from './lib/embed'
 import { latestDownload } from './lib/combined'
 import { orReload } from './lib/reload'
 import { type CouncilSlug, navigate, parseRoute, preferredLang, reportPath, sectionPath, sessionBusinessesPath, sessionId, sessionPagePath, splitSessionId, useLocationPath } from './lib/route'
@@ -65,6 +68,10 @@ export default function App() {
   const lang = route.lang ?? 'de'
   const m = catalogs[lang]
   const index = useIndexes()
+  // Einbettung eines Abschnitts (?embed=<Anker>, lib/embed.ts): ohne Kopf und Fuss, nur der Abschnitt.
+  // Die Adresse ändert sich in einer Einbettung nicht (alle Links öffnen ein neues Fenster).
+  const [embed] = useState(() => embedAnchor(location.search))
+  const [embedNoindex] = useState(() => embedFlag(location.search))
 
   const latestNr = index.state === 'ready' ? (index.data.filter((s) => s.id.startsWith('nr-')).at(-1) ?? index.data.at(-1)) : undefined
   const latestSr = index.state === 'ready' ? index.data.filter((s) => s.id.startsWith('sr-')).at(-1) : undefined
@@ -271,8 +278,22 @@ export default function App() {
   const businessStation = businessData?.stations.filter((x) => x.report === businessData.source.report).at(-1)
   const businessSource = businessData && businessStation ? { name: businessData.source.name, downloadedAt: businessStation.downloadedAt } : undefined
 
+  // Seiten ohne usePageHead (Startseite, Begleitseiten): noindex für Adressen mit ?embed= selbst setzen
+  const embedOk = !!embed && embedSupported(route.page, embed) && !(route.page === 'report' && legScope)
+  const ownHead = route.page === 'home' || route.page === 'later' || route.page === 'notFound' || (!!embed && !embedOk)
+  useEffect(() => {
+    document.documentElement.classList.toggle('emb', !!embed)
+    if (!embedNoindex || !ownHead || document.head.querySelector('meta[name="robots"]')) return
+    const robots = document.createElement('meta')
+    robots.name = 'robots'
+    robots.content = 'noindex'
+    document.head.appendChild(robots)
+    return () => robots.remove()
+  }, [embed, embedNoindex, ownHead])
+
   let body: React.ReactNode
-  if (route.page === 'notFound' || legVotesMissing) body = <h1 className="wrap state-title">{m.state.notFound}</h1>
+  if (embed && !embedOk) body = <EmbedMissing />
+  else if (route.page === 'notFound' || legVotesMissing) body = <h1 className="wrap state-title">{m.state.notFound}</h1>
   else if (docSection === 'method') body = <MethodPage sessions={sessions} failed={index.state === 'error'} />
   else if (docSection === 'data') body = <DataPage sessions={sessions} failed={index.state === 'error'} />
   else if (docSection === 'about') body = <AboutPage />
@@ -427,11 +448,12 @@ export default function App() {
 
   return (
     <I18nContext.Provider value={{ lang, m }}>
+      <EmbedContext.Provider value={embed}>
       <StandSlotContext.Provider value={standSlot}>
       <PageLinksContext.Provider value={links}>
-        <Header path={path} homeHref={`${import.meta.env.BASE_URL}${lang}/`} reportHref={reportHref} votesHref={votesHref} businessesHref={businessesHref} active={active} standSlot={setStandSlot} />
+        {!embed && <Header path={path} homeHref={`${import.meta.env.BASE_URL}${lang}/`} reportHref={reportHref} votesHref={votesHref} businessesHref={businessesHref} active={active} standSlot={setStandSlot} />}
         {/* Begleitseiten: Datenstand der neusten Sessionen beider Räte */}
-        {docSection && (
+        {docSection && !embed && (
           <StandCapsule heads={newestHeads} />
         )}
         {/* Mindestens so hoch wie das Fenster: Die Fusszeile steht beim Laden unter dem Rand und springt nicht (CLS) */}
@@ -439,9 +461,10 @@ export default function App() {
           <Suspense fallback={<p className="state wrap" aria-busy="true">{m.state.loading}</p>}>{body}</Suspense>
         </div>
         <LiveRegion />
-        <Footer source={legScope ? agg?.source : (data?.source ?? bothSource ?? storiesSource ?? legBothSource ?? businessSource ?? (nrHead?.state === 'ready' ? nrHead.data.source : undefined))} />
+        {!embed && <Footer source={legScope ? agg?.source : (data?.source ?? bothSource ?? storiesSource ?? legBothSource ?? businessSource ?? (nrHead?.state === 'ready' ? nrHead.data.source : undefined))} />}
       </PageLinksContext.Provider>
       </StandSlotContext.Provider>
+      </EmbedContext.Provider>
     </I18nContext.Provider>
   )
 }

@@ -77,7 +77,8 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   bleiben auf Weiss.
 - Kopf jeder Unterseite gleich (`components/PageHero.tsx`): rot, oben die Brotkrume, darunter Kapseln
   (Zeitraum, Datenstand), Titel, Unterzeile; die Aussage rechts als weisse Karte (ab 1000 px, sonst
-  darunter). Abschnitte mit `components/PageSection.tsx` (Titel, Unterzeile, «Teilen» nur als Link).
+  darunter). Abschnitte mit `components/PageSection.tsx` (Titel, Unterzeile, «Teilen» nur als Link, bei sechs
+  Abschnitten als Teilen-Menü, siehe «Teilen und Einbetten»).
   Startseite und Stories behalten eigene Inhalte, aber dieselben Abstände und dieselbe Lage der Kapsel.
   Zeitraum im roten Kopf als Zeitraum-Wähler (`layout/PeriodPicker.tsx`, Entwurf ZeitraumWahl,
   20.12.2026) auf Session, Legislatur beider Räte, Rat, Legislatur eines Rats, Geschäfte und
@@ -456,6 +457,37 @@ Tokens:
 - Ausnahme Hero: Der Hero der Startseite (`viz/PatternHemicycle.tsx`, `.phemi*`) behält seine eigene
   Bewegung und Dauern und nutzt keine Tokens. Ebenso unverändert: Intro, Häppchen, Halbrund der
   Abstimmung, Mehrheitsrechner und Stories.
+
+## Teilen und Einbetten
+
+Entwurf «Teilen und Einbetten» (M2.2, 21.12.2026).
+
+- «Teilen» ist überall derselbe kleine Knopf. Bei sechs Abschnitten öffnet er ein Menü (`layout/ShareMenu.tsx`):
+  Startseite «Welche Seite …» (`#seiten`), Session «Die Session in drei Aussagen» (`#stats`) und «Was das Parlament
+  beschlossen hat» (`#finals`), Ratsseite der Session und Legislatur beider Räte «Muster» (`#patterns`),
+  Abstimmung «Wer mit wem?» (`#wer-mit-wem`). Alle anderen Abschnitte teilen nur den Link (`layout/ShareButton.tsx`).
+  Frühere Anker der Session (`#sx-stats-h`, `#sx-finals-h`) bleiben als ids der Titel.
+- Ab 641 px Popover rechts unter dem Knopf (400 px), über dem Knopf, wenn unten der Platz fehlt; bis 640 px Blatt
+  von unten mit Abdunklung (modal, Tab bleibt darin, die Seite dahinter scrollt nicht). Drei Zeilen: «Link kopieren» (Unterzeile die Adresse ohne Schema, danach «Link kopiert»; am Handy mit Web
+  Share «Link teilen»), «Satz kopieren», «Einbetten». Fokus ins Menü und beim Schliessen auf den Knopf; Esc, Klick
+  daneben, Seitenwechsel und Zurück schliessen; «Kopiert» bzw. «Kopieren nicht möglich» über die Live-Region. Ziele mindestens 44 px (Umschalter
+  40 px, auf Touch 44 px).
+- Satz kopieren (`lib/shareSentence.ts`): je Abschnitt ein Satz aus denselben Zahlen wie der Abschnitt, Vorlagen
+  in den Katalogen, Zahlen nur als Parameter. Anteile nur, wo der Export sie liefert (unter der Mindestzahl nur
+  Anzahlen), Fraktionen in der Folge des Exports, amtliche Titel unverändert. Danach «(Rat oder beide Räte,
+  Zeitraum, Daten vorläufig|vollständig, Stand wie die Kapsel, immer mit Jahr)» und die Quellenzeile mit den
+  Pflichtangaben der Fusszeile (eigene Auswertung, keine amtliche Publikation, Name der Quelle aus dem Export,
+  Abrufzeit), Lizenz und Adresse mit Anker. Für `#seiten` gilt der Stand der Legislatur (wie `/de/leg52/`).
+- Einbetten: Umschalter Hell | Dunkel | Wie das Gerät (`&theme=light|dark|auto`), Code mit `<iframe>` und fester
+  Höhe je Abschnittsart (gemessen bei 360 px in der längsten Sprache, plus Reserve, `lib/embed.ts`), auf Wunsch fünf Zeilen Skript für die Höhe, das nur
+  Meldungen der eigenen Website und des eigenen Rahmens annimmt. «Vorschau» öffnet die Einbettung in neuem Fenster.
+- Einbettung `?embed=<Anker>` (`layout/Embed.tsx`): nur der Abschnitt, ohne Kopf, Fuss, Tab-Leiste, Häppchen und
+  Teilen; darüber der Kontext («Wintersession 2026 · beide Räte»), bei der Abstimmung der amtliche Titel, darunter
+  Wortmarke, Datenstand (mit Jahr), Quellenzeile der Fusszeile mit Lizenz und «Auf politmap.ch ansehen». Alle Links
+  öffnen die volle Seite in neuem Fenster, für Vorleser mit «(neues Fenster)». In einem Rahmen meldet die Seite die
+  Höhe des ganzen Dokuments (`politmap:height`), im Rahmen scrollt nichts. Unbekannter Anker oder Seite ohne den Abschnitt:
+  kurzer Hinweis mit Link. `?embed=1` bleibt ein Merkmal ohne Änderung der Seite. Adressen mit `?embed=` tragen
+  `noindex`, Canonical ohne Parameter, keine Besuchszählung.
 
 ## Responsiv
 
