@@ -157,7 +157,6 @@ const it: Messages = {
   crumbs: {
     label: 'Percorso',
     home: 'Pagina iniziale',
-    report: (council, period) => `${council}, ${period}`,
     group: (abbr) => `Gruppo ${abbr}`,
     business: (number) => `Oggetto ${number}`,
   },

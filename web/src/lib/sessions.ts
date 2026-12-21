@@ -1,7 +1,7 @@
 import type { Lang, ScopeIndex, SessionRef, SessionReport } from '../data/types'
 import type { Messages } from '../i18n/de'
 import { type CalendarSlot, type Season, legislatureCalendar, seasonOf, slotOf } from './season.ts'
-import { splitSessionId } from './route'
+import { splitSessionId } from './route.ts'
 
 export { type CalendarSlot, type Season, legislatureCalendar, seasonOf, slotOf }
 

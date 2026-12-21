@@ -8,8 +8,8 @@ export interface Crumb {
 
 // Pfad auf allen Unterseiten (7.12.2026, neu geordnet 11.12.2026): Startseite › Session › Rat ›
 // Seite, zuletzt die aktuelle Seite ohne Link. Trenner per CSS, damit Screenreader nur die Namen
-// vorlesen. Legislaturen haben keine Session: Startseite › Rat, Legislatur › Seite. Die
-// übergeordneten Seiten eines Rats liefert councilCrumbs (lib/crumbs.ts).
+// vorlesen. Bei einer Legislatur steht sie an der Stelle der Session: Startseite › Legislatur › Rat ›
+// Seite. Die übergeordneten Seiten eines Rats liefert councilCrumbs (lib/crumbs.ts).
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   const { lang, m } = useI18n()
   const all: Crumb[] = [{ label: m.crumbs.home, href: `${import.meta.env.BASE_URL}${lang}/` }, ...items]

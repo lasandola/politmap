@@ -3556,13 +3556,20 @@ main.page.rd-page { gap: 0; padding-block: 0; }
    Teile gleich verteilt (Sar, 20.12.2026: Rats-Umschalter überall gleich) */
 /* Immer in eigener Zeile direkt unter dem Titel: neben dem Titel stünde er je nach Titellänge, Sprache und
    Aussage-Karte einmal rechts, einmal darunter */
-.rd-hero-title:has(> .council-switch) { flex-direction: column; align-items: flex-start; gap: 16px; }
-.council-switch { flex: none; }
+.rd-hero-title:has(> .council-switch) { flex-direction: column; align-items: flex-start; gap: 16px; container-type: inline-size; }
+/* Immer eine Zeile, auch mit drei Einträgen: Neben der Aussage-Karte (ab 1000 px) ist die Spalte je nach Sprache
+   schmaler als die Namen. Dann erst knappere Ränder, darunter umbrechen die Namen im Feld, nie die Felder */
+.council-switch { flex: none; flex-wrap: nowrap; border-radius: 22px; }
 .council-switch :is(a, button) { font: 700 16px var(--font); min-height: 38px; padding: 0 18px; justify-content: center; text-align: center; }
+/* Italienisch hat die längsten Namen und braucht die knapperen Ränder schon neben der Karte bei 1280 px */
+@container (max-width: 560px) { .council-switch:lang(it) :is(a, button) { padding-inline: 10px; } }
+@container (max-width: 500px) {
+  .council-switch :is(a, button) { min-width: 0; padding: 4px 10px; border-radius: 18px; white-space: normal; line-height: 1.2; }
+}
 .rd-hero-title .council-switch a:not([aria-current]):hover,
 .rd-hero-title .council-switch button[aria-pressed='false']:not(:disabled):not(.current):hover { background: rgb(255 255 255 / 14%); }
 @media (max-width: 640px) {
-  :is(.rd-hero-title, .ia-title) .council-switch { display: flex; flex-wrap: nowrap; width: 100%; border-radius: 22px; }
+  :is(.rd-hero-title, .ia-title) .council-switch { display: flex; width: 100%; }
   :is(.rd-hero-title, .ia-title) .council-switch :is(a, button) { flex: 1 1 0; min-width: 0; white-space: normal; padding: 4px 8px; border-radius: 18px; }
 }
 @media (pointer: coarse) { .council-switch :is(a, button) { min-height: 44px; } }
@@ -4866,10 +4873,11 @@ main.page.tg-session { gap: 0; padding-block: 0; }
 .st-chip-dot { width: 0.6em; height: 0.6em; }
 .st-hoch.st-ig .st-src-only .st-src { max-width: calc(52 * var(--u)); }
 /* Tafelgenau: Rat, Legislatur, Fraktion */
-/* Kopf: Brotkrume, Kapsel und Titel unten bündig mit der Karte rechts; Titel der Legislatur und der
-   Fraktion grösser als auf der Ratsseite */
+/* Kopf: Kapsel und Titel beginnen oben neben der Karte, damit der Rats-Umschalter beim Wechsel zwischen
+   «Beide Räte» und einem Rat am Ort bleibt; ist der Titelblock höher, steht die Karte unten bündig. Titel der
+   Legislatur und der Fraktion grösser als auf der Ratsseite */
 @media (min-width: 1000px) {
-  :is(.rd-report, .legislature, .leg-both-page, .group-page) .rd-hero.with-aside .rd-hero-in { align-items: end; }
+  :is(.rd-report, .legislature, .leg-both-page, .group-page) .rd-hero.with-aside .rd-hero-aside { align-self: end; }
 }
 :is(.tg-session, .leg-both-page, .group-page) .rd-hero-title h1 { font-size: var(--fs-display); }
 :is(.business-page, .vote-page) .rd-hero-title h1 { font-size: var(--fs-title-long); }
@@ -5462,24 +5470,31 @@ a.foot-link-card:hover .foot-h4 { text-decoration: underline; text-underline-off
 .glass-facts strong { font: 700 18px/1.25 var(--font); }
 .gf-check { width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; background: #ffffff; color: #074639; }
 
-/* Abruf heute: Zeitleiste, Legende, Zustände */
+/* Abruf heute oder diese Woche: Zeitleiste, Legende, Zustände */
 .ct-card { padding: 24px 28px 18px; display: flex; flex-direction: column; gap: 14px; }
 .ct { width: 100%; min-width: 0; }
 .ct svg { display: block; overflow: visible; }
 .ct-window { fill: var(--st-window); }
+.ct-window.is-days { stroke: var(--st-active); stroke-width: 1; }
 .ct-grace { fill: var(--st-grace-bg); stroke: var(--st-grace-line); stroke-dasharray: 4 3; }
 .ct-line { stroke: var(--rule); stroke-width: 2; }
 .ct-dot { fill: var(--surface); stroke: var(--st-active); stroke-width: 1.4; }
 .ct-dot.is-done { fill: var(--st-active); }
 .ct-full { fill: var(--primary); }
+.ct-next { fill: none; stroke: var(--ink); stroke-width: 2; }
+.ct-today { fill: var(--panel); }
+.ct-sep { stroke-width: 1.5; }
 .ct-run { font: 700 14px var(--font); fill: var(--ink); }
 .ct-tick { font: 400 13px var(--font); fill: var(--sec); }
+.ct-tick.is-today { font-weight: 700; fill: var(--ink); }
+.ct-tick.is-tight { font-size: 12px; }
 .ct-now line { stroke: var(--st-now); stroke-width: 2.5; }
 .ct-now text { font: 700 14px var(--font); fill: var(--st-now); }
 .ct-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 14px; color: var(--sec); }
 .ct-legend li { display: inline-flex; align-items: center; gap: 8px; }
 .ct-key { flex: none; display: inline-block; }
 .ct-key-full { width: 18px; height: 18px; border-radius: 5px; background: var(--primary); }
+.ct-key-small { width: 10px; height: 10px; border-radius: 3px; background: var(--primary); }
 .ct-key-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--st-active); }
 .ct-key-window { width: 26px; height: 14px; border-radius: 4px; background: var(--st-window); }
 .ct-key-grace { width: 26px; height: 14px; border-radius: 4px; background: var(--st-grace-bg); outline: 1.5px dashed var(--st-grace-line); outline-offset: -1.5px; }
@@ -5661,7 +5676,8 @@ a.zr-seg-item:hover { background: color-mix(in srgb, var(--primary) 12%, transpa
 .zr-pick:hover { background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
 .zr-pick[aria-expanded='true'] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
 .zr-cal { flex: none; }
-.zr-pick-t { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Lange Namen (Sondersessionen) brechen in schmalen Spalten um, nie gekürzt */
+.zr-pick-t { min-width: 0; white-space: normal; line-height: 1.2; text-wrap: balance; }
 .pop-chev { flex: none; transition: transform var(--motion-feedback) var(--ease-out); }
 [aria-expanded='true'] > .pop-chev { transform: rotate(180deg); }
 .on-brand .zr-label { color: var(--on-brand-sec); }
@@ -5813,6 +5829,11 @@ a.zr-chip:hover { border-color: var(--primary); }
 @media (min-width: 641px) and (max-width: 900px) { .pop-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Schmale Handys: lange Sessionsnamen (it, fr) ganz lesbar, das Kalenderzeichen weicht */
 @media (max-width: 400px) { .zr-cal { display: none; } }
+/* Schmale Spalte neben der Aussage-Karte: dasselbe, damit kein Wort zerrissen wird */
+@media (min-width: 1000px) and (max-width: 1120px) {
+  .with-aside .zr-cal { display: none; }
+  .with-aside .zr-pick { padding: 4px 14px; gap: 8px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   :root { --motion-feedback: 0ms; --motion-switch: 0ms; --motion-data: 0ms; --motion-build: 0ms; --motion-stagger: 0ms; }

@@ -3,6 +3,7 @@ import type { CouncilKey, GroupCode, SessionBoth, SessionBothCouncil, SessionBot
 import { formatDay, listJoin, listParts, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { PageHero } from '../components/PageHero'
+import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { EmbedFoot, EmbedFrame, EmbedTop } from '../layout/Embed'
 import { type ShareContext, useEmbed } from '../layout/embedSlot'
 import { ShareMenu } from '../layout/ShareMenu'
@@ -231,6 +232,7 @@ export function SessionPage({ session, sessions = [] }: { session: SessionBoth; 
           </>
         }
         title={title}
+        titleAside={<CouncilSwitch council={null} scope={String(session.sessionId)} />}
       >
         {/* Klasse kpis: Überwachung und Vorrendern verlangen hier mindestens eine Ziffer (a.home-cta führt her) */}
         <div className="kpis sx-kpis" role="group" aria-label={title}>
