@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useId, useMemo, useRef } from 'react'
 import type { BusinessAcross, BusinessVorlagen, CouncilKey, GroupCode, Lang, VorlageSentence } from '../data/types'
 import { formatDay, useI18n } from '../i18n'
+import { plainNumeral } from '../i18n/subjects'
 import { AiIcon } from '../icons/ui'
 import { Link } from '../layout/Link'
 import { keptScroll, useKept } from '../lib/keep'
 import { prefersReducedMotion } from '../lib/motion'
 import { businessPath, sectionPath } from '../lib/route'
 import { localizedUrl } from '../lib/votes'
-import { type VlChapter, type VlDraft, type VlEntry, chaptersOf, draftAnchor, parseVoteAnchor, voteAnchor, navUseful, sentenceIn, shortTitles, vorlagenView } from '../lib/vorlagen'
+import { type VlChapter, type VlDraft, type VlEntry, chaptersOf, draftAnchor, isReviewed, parseVoteAnchor, voteAnchor, navUseful, sentenceIn, shortTitles, vorlagenView } from '../lib/vorlagen'
 import { chapterName } from '../lib/vorlagenText'
 import { StationRow } from './StationRow'
 import { type VlNavDraft, VorlagenNav } from './VorlagenNav'
@@ -21,10 +22,8 @@ import { type VlNavDraft, VorlagenNav } from './VorlagenNav'
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 type Msgs = ReturnType<typeof useI18n>['m']
 
-const isReviewed = (v: BusinessVorlagen, lang: Lang) => v.review.status === 'reviewed' && v.review.languages.includes(lang)
-
 // Kennzeichnung am Satz wie bei den KI-Texten (viz/AiText.tsx Chip), eigener Wortlaut für Leseprogramme
-function VlChip({ reviewed }: { reviewed: boolean }) {
+export function VlChip({ reviewed }: { reviewed: boolean }) {
   const { m } = useI18n()
   const label = reviewed ? m.vorlagen.chipLabelReviewed : m.vorlagen.chipLabel
   return (
@@ -444,7 +443,7 @@ function VlEntryBlock({ e, ...rest }: { e: VlEntry } & EntryProps) {
   const { m, isEntryOpen, toggleEntry } = rest
   const rowsId = useId()
   const open = isEntryOpen(e.id)
-  const label = e.label ?? m.vorlagen.restNote
+  const label = e.label ? plainNumeral(e.label) : m.vorlagen.restNote
   const labelLang = e.label ? 'de' : undefined
   return (
     <div className={`vl-entry${open ? ' is-open' : ''}`} id={e.id} data-vl="entry">
@@ -475,7 +474,7 @@ function EntryBody({ e, rowsId, item, patterns, reviewed }: { e: VlEntry; rowsId
           {/* Mehrere Sätze zum selben Artikel (die Räte bezeichnen ihn verschieden): amtliche Bezeichnung dazu */}
           {e.articles.length > 1 && (
             <p className="vl-part-key" lang="de">
-              {a.key}
+              {plainNumeral(a.key)}
             </p>
           )}
           <VlSentence s={a.sentence} bulletin={a.bulletin} reviewed={reviewed} keptId={e.articles.length > 1 ? `${e.id}:${a.key}` : e.id} />
@@ -541,7 +540,7 @@ export function VorlagePlace({
             <span className="vl-place-part">
               <span className="vl-place-k">{m.vorlagen.placeArticle}</span>
               <span className="vl-place-v">
-                <strong lang="de">{article.key}</strong>
+                <strong lang="de">{plainNumeral(article.key)}</strong>
                 {article.heading && (
                   <>
                     {' · '}

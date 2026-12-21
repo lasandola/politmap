@@ -1,9 +1,10 @@
 import { type MouseEvent, type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { BusinessAcross, CouncilKey, DraftText, Group, GroupCode, Lang } from '../data/types'
+import type { BusinessAcross, BusinessVorlagen, CouncilKey, DraftText, Group, GroupCode, Lang } from '../data/types'
 import { formatDay, formatDayShort, pick, useI18n } from '../i18n'
 import { stationMajorityName, stationVoteText } from '../lib/stationVote'
 import type { PatternEntry } from '../lib/votes'
 import { MajorityPattern } from './MajorityPattern'
+import { VlChip } from './Vorlagen'
 import { isBusinessKey } from '../lib/keyVote'
 import { patternOfVoteIndex } from '../lib/patterns'
 import {
@@ -21,6 +22,7 @@ import {
 import { automated, motionAllowed, motionEase, motionMs, prefersReducedMotion } from '../lib/motion'
 import { at, routeStops, shouldBuild } from '../lib/reiseBuild'
 import { navigate, votePath } from '../lib/route'
+import { isReviewed, placeOfVote, sentenceIn } from '../lib/vorlagen'
 
 // «Reise durch beide Räte»: pro Vorlage
 // zwei Bahnen, Ständerat oben, Nationalrat unten; die Linie pendelt pro Runde (Rat, Tag) zwischen
@@ -138,7 +140,7 @@ function useFinePointer() {
   return fine
 }
 
-export function Reise({ item, classes, laneLabel, patterns = [] }: { item: BusinessAcross; classes: Map<string, DecisionClass> | null; laneLabel: 'long' | 'short' | 'auto'; patterns?: ReisePatterns[] }) {
+export function Reise({ item, classes, laneLabel, patterns = [], vorlagen = null }: { item: BusinessAcross; classes: Map<string, DecisionClass> | null; laneLabel: 'long' | 'short' | 'auto'; patterns?: ReisePatterns[]; vorlagen?: BusinessVorlagen | null }) {
   const { lang, m } = useI18n()
   const fine = useFinePointer()
   const [hover, setHover] = useState<Hover | null>(null)
@@ -244,7 +246,7 @@ export function Reise({ item, classes, laneLabel, patterns = [] }: { item: Busin
         ) : (
           inner
         ))}
-      {fine && hover && <ReiseTip hover={hover} item={item} patterns={patterns} onEnter={keep} onLeave={drop} />}
+      {fine && hover && <ReiseTip hover={hover} item={item} patterns={patterns} vorlagen={vorlagen} onEnter={keep} onLeave={drop} />}
       {!fine && width > 0 && !picked && <p className="rd-pick-hint">{m.rd.biz.pickHint}</p>}
     </div>
   )
@@ -277,22 +279,42 @@ function PatternLine({ v, c, item, patterns, size }: { v: StationVote; c: Counci
   )
 }
 
-// Vorschau mit Maus: Tag, Abstimmung, Ergebnis, Muster; steht fest im Fenster unter (oder über) dem Kästchen
-function ReiseTip({ hover, item, patterns, onEnter, onLeave }: { hover: Hover; item: BusinessAcross; patterns: ReisePatterns[]; onEnter: () => void; onLeave: () => void }) {
+// Vorschau mit Maus: Tag, Abstimmung, Kurzbeschrieb des Artikels (KI, wenn vorhanden), Ergebnis, Muster; steht fest im Fenster unter (oder über) dem Kästchen
+function ReiseTip({ hover, item, patterns, vorlagen, onEnter, onLeave }: { hover: Hover; item: BusinessAcross; patterns: ReisePatterns[]; vorlagen: BusinessVorlagen | null; onEnter: () => void; onLeave: () => void }) {
   const { lang, m } = useI18n()
   const { v, c, rect } = hover
+  // Der Satz gilt dem Artikel, nicht der einzelnen Abstimmung: in der Vorschau nur, wenn der Artikel genau
+  // diese eine Abstimmung hat
+  const article = vorlagen ? placeOfVote(vorlagen, c, v.id, null)?.article : null
+  const sentence = article?.votes.length === 1 ? sentenceIn(article.sentence, lang) : null
   const w = 340
+  // Höhe nach dem Rendern gemessen (der Satz ist verschieden lang), dann ganz ins Fenster geschoben
+  const box = useRef<HTMLDivElement>(null)
+  const [h, setH] = useState(0)
+  useLayoutEffect(() => {
+    if (box.current) setH(box.current.offsetHeight)
+  }, [v.id, lang])
+  const need = h + 22
   // Kästchen des Ständerats liegen über der Bahn, die des Nationalrats darunter: die Vorschau geht von der
-  // Bahn weg, damit sie die Linie nicht verdeckt; reicht der Platz nicht, auf die andere Seite
-  const roomBelow = innerHeight - rect.bottom > 230
-  const roomAbove = rect.top > 230
-  const below = c === 'sr' ? !roomAbove && roomBelow : roomBelow || !roomAbove
+  // Bahn weg, damit sie die Linie nicht verdeckt; reicht der Platz nicht, auf die andere Seite;
+  // reicht er nirgends, auf die grössere
+  const spaceBelow = innerHeight - rect.bottom
+  const roomBelow = spaceBelow > need
+  const roomAbove = rect.top > need
+  const below = roomBelow && roomAbove ? c === 'nr' : roomBelow || (!roomAbove && spaceBelow > rect.top)
   const left = Math.max(12, Math.min(rect.left + rect.width / 2 - w / 2, innerWidth - w - 12))
-  const style = below ? { position: 'fixed' as const, left, top: rect.bottom + 10, width: w } : { position: 'fixed' as const, left, bottom: innerHeight - rect.top + 10, width: w }
+  const top = below ? rect.bottom + 10 : rect.top - 10 - h
+  const style = { position: 'fixed' as const, left, top: Math.max(12, Math.min(top, innerHeight - h - 12)), width: w }
   return (
-    <div className="tip rd-tip" role="tooltip" style={style} onPointerEnter={onEnter} onPointerLeave={onLeave}>
+    <div ref={box} className="tip rd-tip" role="tooltip" style={style} onPointerEnter={onEnter} onPointerLeave={onLeave}>
       <p className="tip-meta">{`${m.council[COUNCIL[c]]} · ${dayLabel(v.start.slice(0, 10), m)}`}</p>
       <p className="tip-title">{stationVoteText(v, lang, m).what}</p>
+      {sentence && vorlagen && (
+        <p className="rd-tip-ai">
+          <VlChip reviewed={isReviewed(vorlagen, lang)} />
+          <span lang={sentence.lang !== lang ? sentence.lang : undefined}>{sentence.text}</span>
+        </p>
+      )}
       <p className="rd-tip-res">
         <strong>{m.sessionPage.result(v.result.yes, v.result.no)}</strong> {m.vote[v.result.outcome]}
       </p>

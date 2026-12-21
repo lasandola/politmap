@@ -4213,6 +4213,8 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .rd-reise a { cursor: pointer; }
 .rd-tip { z-index: 30; }
 .rd-reise:focus { outline: none; }
+/* Kurzbeschrieb des Artikels in der Vorschau der Reise */
+.rd-tip-ai { font: 400 13px/1.45 var(--sans); }
 .rd-tip-res { font: 400 14px/1.4 var(--sans); }
 .rd-tip-res strong { font-variant-numeric: tabular-nums; }
 .rd-tip-hint { font: 400 12px/1.4 var(--sans); color: var(--sec); }

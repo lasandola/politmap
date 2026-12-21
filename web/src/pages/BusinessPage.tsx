@@ -175,7 +175,7 @@ export function BusinessPage({ item, standHeads }: { item: BusinessAcross; stand
           </p>
           <div id="reise-detail" className={`rd-reise-detail${detailOpen ? ' is-open' : ''}`}>
             <div className="card rd-reise-card">
-              <Reise item={item} classes={classes} laneLabel="auto" patterns={patterns} />
+              <Reise item={item} classes={classes} laneLabel="auto" patterns={patterns} vorlagen={vorlagen} />
             </div>
             <ReiseLegend item={item} classes={classes} />
           </div>
