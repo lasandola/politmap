@@ -17,7 +17,7 @@ Gehe bei Sätzen zu Anträgen so vor:
 Kein Befund (verdict "ok") sind insbesondere:
 - eine allgemeinere Bezeichnung derselben Sache: «eine Minderheit» für «Minderheit II» oder «Minderheit APK-N», «Minderheiten» für mehrere Minderheiten, «die Mehrheit» für «Mehrheit APK-N/Mehrheit WAK-N», «ein Antrag» oder «ein Einzelantrag» für einen bestimmten Antrag, «die Kommission» für eine Kommission mit Kürzel;
 - der Artikel statt seines Absatzes, Buchstabens oder seiner Ziffer («Art. 6» für «Art. 6 Abs. 2»), und mehrere Absätze desselben Artikels in einem Satz;
-- eine Zusammenfassung mehrerer Anträge mit gleicher Stossrichtung, und weggelassene Anträge oder Einzelheiten, solange der Satz dadurch keiner Seite etwas Falsches zuschreibt und keinen Gegensatz behauptet, den es nicht gibt;
+- eine Zusammenfassung mehrerer Anträge mit gleicher Stossrichtung, und weggelassene Anträge oder Einzelheiten, solange der Satz dadurch keiner Seite etwas Falsches zuschreibt, keinen Gegensatz behauptet, den es nicht gibt, und keine Bedingung verliert, ohne die er etwas anderes sagt (Schritt 4);
 - eine Haltung in der Form «die Mehrheit stimmte dem Vorschlag zu» oder «wollte», wenn ihr Antrag das verlangt: Das ist kein Ergebnis der Abstimmung;
 - die Schreibweise einer Zahl, und eine Zuschreibung an den Bundesrat («schlägt vor», «laut Botschaft»), die zur Übersicht der Botschaft passt.
 

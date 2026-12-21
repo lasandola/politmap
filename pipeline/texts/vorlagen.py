@@ -1218,25 +1218,32 @@ def option_kinds(votes: Iterable[dict], cfg: dict) -> tuple[set[str], set[str]]:
     return kinds, romans
 
 
-def head_names(head: str, number: str) -> bool:
-    """Nennt ein Artikel-Kopf den Artikel? Auch in Listen und Bereichen («Art. 8a-8i»,
-    «Art. 5a; 6 Titel, Abs. 1; 7»). Zahlen nach Abs., Bst. oder Ziff. bis zum nächsten «;» oder
-    «Art.» sind keine Artikel."""
+def _article_key(number: str) -> tuple[int, str]:
+    m = re.match(r"(\d+)([a-z]*)", number)
+    return (int(m.group(1)), m.group(2))
 
-    def key(n: str) -> tuple[int, str]:
-        m = re.match(r"(\d+)([a-z]*)", n)
-        return (int(m.group(1)), m.group(2))
 
-    want = key(number)
-    for part in re.split(r";|(?=\bArt\.)", head):
+def listed_articles(text: str) -> list[tuple[str, str]]:
+    """Artikel in einem Kopf oder Gegenstand als Bereiche (erster, letzter), auch in Listen
+    («Art. 8a-8i», «Art. 5a; 6 Titel, Abs. 1; 7», «Art. 2 und 3»). Zahlen nach Abs., Bst. oder
+    Ziff. bis zum nächsten «;» oder «Art.» sind keine Artikel. «Art. 41 d» gilt als 41d."""
+    text = re.sub(r"(\bArt\.\s*\d+)\s([a-z])(?![\w.])", r"\1\2", text)
+    out = []
+    for part in re.split(r";|(?=\bArt\.)", text):
         m = re.match(r"\s*(?:Art\.)?\s*(?=\d+[a-z]*(?![\w.]))", part)
         if not m:
             continue
-        items = re.split(r"(?<!\w)[^\W\d_]{2,}", part[m.end() :])[0]  # bis zum ersten Wort
+        items = re.sub(r"\s(?:und|sowie|bis)\s+(?=\d)", ", ", part[m.end() :])
+        items = re.split(r"(?<!\w)[^\W\d_]{2,}", items)[0]  # bis zum ersten Wort
         for a, b in re.findall(r"(\d+[a-z]*)(?:\s*[-–]\s*(\d+[a-z]*))?", items):
-            if key(a) == want or (b and key(a) <= want <= key(b)):
-                return True
-    return False
+            out.append((a, b or a))
+    return out
+
+
+def head_names(head: str, number: str) -> bool:
+    """Nennt ein Artikel-Kopf den Artikel (listed_articles)?"""
+    want = _article_key(number)
+    return any(_article_key(a) <= want <= _article_key(b) for a, b in listed_articles(head))
 
 
 def position_places(pos: Position, segments: list[Segment]) -> set[Place]:
@@ -1245,22 +1252,26 @@ def position_places(pos: Position, segments: list[Segment]) -> set[Place]:
     return {segments[i].places[k] for i in pos.segments for k in keys if k in segments[i].places}
 
 
-def position_articles(pos: Position, cfg: dict) -> list[str]:
-    """Artikel, die die Gegenstände der Abstimmungen nennen («Art. 22 und Art. 24»), zuerst der
-    Artikel des Schlüssels. Leer ohne Artikel."""
+def position_articles(pos: Position) -> list[str]:
+    """Artikel, die die Gegenstände der Abstimmungen nennen («Art. 22 und 24», bei Bereichen
+    Anfang und Ende), zuerst der Artikel des Schlüssels. Leer ohne Artikel."""
     if pos.article is None:
         return []
-    subjects = " ".join(str(v.get("subject") or "") for v in pos.votes)
-    named = [_article_number(m) for m in re.finditer(cfg["votes"]["article_pattern"], subjects)]
+    named = [n for v in pos.votes for r in listed_articles(str(v.get("subject") or "")) for n in r]
     return list(dict.fromkeys([pos.article, *named]))
 
 
 def _unique(motions: Iterable[Motion]) -> list[Motion]:
-    """Gleiche Bezeichnung mit gleichem Wortlaut nur einmal."""
-    out: dict[tuple[str, str], Motion] = {}
+    """Gleiche Bezeichnung mit gleichem Wortlaut zum selben Kopf im selben Erlass nur einmal."""
+    out: dict[tuple, Motion] = {}
     for m in motions:
-        out.setdefault((m.label, m.text), m)
+        out.setdefault((m.label, m.text, m.head, m.place), m)
     return list(out.values())
+
+
+def _elsewhere(m: Motion, places: set[Place]) -> bool:
+    """Antrag steht nachweislich bei einem anderen Erlass als die Abstimmungen."""
+    return bool(places) and m.place.annex is not None and m.place not in places
 
 
 def _articles_match(m: Motion, numbers: list[str]) -> bool:
@@ -1278,14 +1289,16 @@ _HEAD_ARTICLE = r"\bArt\.\s*(\d+[a-z]*)"
 
 def select_motions(pos: Position, segments: list[Segment], cfg: dict) -> list[Motion]:
     """Anträge eines Artikels (docs/texte.md, Probelauf, Anträge). Ohne Artikelnummer alle
-    Anträge der Segmente seiner Abstimmungen. Mit Artikelnummer nie Anträge zu einem anderen
-    Artikel, der erste Schritt mit einem Treffer gilt:
+    Anträge der Segmente seiner Abstimmungen. Mit Artikelnummer nur Anträge zu diesem Artikel
+    und nie solche, die im Bulletin bei einem anderen Erlass stehen (_elsewhere, ausser in der
+    Zeile einer eigenen Abstimmung); der erste Schritt mit einem Treffer gilt:
     (1) aus diesen Segmenten die, deren Kopf den Artikel nennt, deren Wortlaut einen Absatz mit
     dem Artikel beginnt oder die in der Abstimmungszeile einer seiner Abstimmungen stehen, dazu
     aus allen Segmenten desselben IdSubject zur selben Vorlage die, deren Kopf den Artikel im
     selben Erlass nennt;
     (2) die Minderheiten mit Nummer aus den Abstimmungen, die den Artikel irgendwo nennen
-    (Fahne vorab gelesen, z. B. in der Eventualberatung), aus allen Segmenten des IdSubject;
+    (Fahne vorab gelesen, z. B. in der Eventualberatung), aus allen Segmenten des IdSubject zur
+    selben Vorlage;
     (3) aus den eigenen Segmenten die zu einem Artikel mit derselben Zahl, wenn es genau ein
     solcher ist (Tippfehler im Gegenstand, «Art. 21» für «Art. 21b»).
     Davon pro Artikel nur die Arten und Minderheiten, die die Abstimmungen nennen (wenn es
@@ -1298,7 +1311,7 @@ def select_motions(pos: Position, segments: list[Segment], cfg: dict) -> list[Mo
             return False
         return not (m.kind == "minority" and romans and m.roman and m.roman not in romans)
 
-    numbers = position_articles(pos, cfg)
+    numbers = position_articles(pos)
     own_motions = [m for i in sorted(pos.segments) for m in segments[i].motions]
     if not numbers:
         return _unique([m for m in own_motions if wanted(m)] or own_motions)
@@ -1315,8 +1328,13 @@ def select_motions(pos: Position, segments: list[Segment], cfg: dict) -> list[Mo
             i in pos.segments
             and (
                 m.vote in own
-                or _articles_match(m, numbers)
-                or any(named.match(line) for line in m.text.split("\n"))
+                or (
+                    not _elsewhere(m, places)
+                    and (
+                        _articles_match(m, numbers)
+                        or any(named.match(line) for line in m.text.split("\n"))
+                    )
+                )
             )
         )
         or (segments[i].draft == pos.draft and m.place in places and _articles_match(m, numbers))
@@ -1324,13 +1342,17 @@ def select_motions(pos: Position, segments: list[Segment], cfg: dict) -> list[Mo
     if not found and romans:
         found = [
             m
-            for _, m in around
+            for i, m in around
             if m.kind == "minority"
+            and segments[i].draft == pos.draft
+            and not _elsewhere(m, places)
             and m.roman in romans
             and (_articles_match(m, numbers) or named.search(m.text))
         ]
     if not found:
-        found = [m for m in own_motions if _same_number(m, numbers[0])]
+        found = [
+            m for m in own_motions if _same_number(m, numbers[0]) and not _elsewhere(m, places)
+        ]
         if len({n for m in found for n in re.findall(_HEAD_ARTICLE, m.head)}) != 1:
             return []
     # Auswahl nach Arten pro Artikel: «Art. 18 und Art. 19» darf keinen der beiden verlieren
@@ -1342,23 +1364,28 @@ def select_motions(pos: Position, segments: list[Segment], cfg: dict) -> list[Mo
 
 
 def referenced_motions(
-    pos: Position, segments: list[Segment], chosen: list[Motion], cfg: dict
+    pos: Position,
+    segments: list[Segment],
+    chosen: list[Motion],
+    cfg: dict,
+    single_act: bool = False,
 ) -> list[Motion]:
     """Anträge im anderen Rat zum selben Artikel desselben Erlasses derselben Vorlage, wenn ein
     gewählter Antrag nur auf den Beschluss dieses Rats verweist (motions.refer_pattern,
-    «Zustimmung zum Beschluss des Ständerates»)."""
+    «Zustimmung zum Beschluss des Ständerates»). single_act: Der Entwurf hat nur einen Erlass,
+    die Stelle im Bulletin spielt keine Rolle."""
     rx = re.compile(cfg["motions"]["refer_pattern"])
     names = {str(v): str(k) for k, v in cfg["bulletin"]["council_names"].items()}
     councils = {names.get(m.group("council")) for x in chosen for m in rx.finditer(x.text)}
     places = {p for p in position_places(pos, segments) if p.annex is not None}
-    numbers = position_articles(pos, cfg)
+    numbers = position_articles(pos)
     return _unique(
         m
         for x in segments
         if x.council in councils and x.draft == pos.draft
         for m in x.motions
         if m not in chosen
-        and m.place in places
+        and (single_act or m.place in places)
         and _articles_match(m, numbers)
         and not rx.search(m.text)
     )
@@ -2148,7 +2175,9 @@ def prepare_business(
             chosen = select_motions(pos, segments, cfg)
             motions = pack_motions(chosen, cfg)
             other = pack_motions(
-                referenced_motions(pos, segments, chosen, cfg), cfg, "max_reference_chars"
+                referenced_motions(pos, segments, chosen, cfg, len(parsed.acts) == 1),
+                cfg,
+                "max_reference_chars",
             )
             speeches = [s for i in sorted(pos.segments) for s in segments[i].speeches]
             # Anträge stehen immer; die Voten bekommen den Rest von max_segment_chars

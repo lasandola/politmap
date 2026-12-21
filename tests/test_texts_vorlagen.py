@@ -771,12 +771,12 @@ def _motion(label: str, kind: str, roman: str | None, head: str, text: str) -> "
 
 
 def test_select_motions_article_options_and_fallback():
-    seg0 = V.Segment(0, 900)
+    seg0 = V.Segment(0, 900, draft=1)
     seg0.motions = [
         _motion("Antrag der Minderheit III", "minority", "III", "Art. 9", "Art. 4 Abs. 3 neu"),
         _motion("Antrag der Minderheit IV", "minority", "IV", "Art. 9", "Art. 4 Abs. 3 anders"),
     ]
-    seg1 = V.Segment(1, 900)
+    seg1 = V.Segment(1, 900, draft=1)
     seg1.motions = [
         _motion("Antrag der Mehrheit", "majority", None, "Art. 2", "Wortlaut zu Art. 2"),
         _motion("Antrag der Minderheit I", "minority", "I", "Art. 2", "Minderheit zu Art. 2"),
@@ -784,7 +784,7 @@ def test_select_motions_article_options_and_fallback():
         _motion("Antrag der Mehrheit", "majority", None, "Art. 2b", "zu Art. 2b"),
         _motion("Antrag der Mehrheit", "majority", None, "Art. 2", "Wortlaut zu Art. 2"),
     ]
-    seg2 = V.Segment(2, 900)
+    seg2 = V.Segment(2, 900, draft=1)
     v = {"_council": "nr", "_session": SESSION, "number": 1, "meaningYes": "Antrag der Mehrheit"}
     pos = V.Position(1, "Art. 2", "", "2", [{**v, "meaningNo": "Antrag der Minderheit I"}], [1])
     got = V.select_motions(pos, [seg0, seg1, seg2], CFG)
@@ -1048,3 +1048,68 @@ def test_translation_terms():
     call = V.translation_call([("fr.artikel.1", task)], "fr", SETTINGS, CFG, None, {})
     assert "«Einzelantrag»: «proposition individuelle»" in call.user
     assert "Schuldenbremse" not in call.user
+
+
+def test_listed_articles_in_subjects():
+    v = {"_council": "nr", "_session": SESSION, "number": 1}
+
+    def numbers(subject):
+        _, law, number = V.article_of(subject, CFG)
+        return V.position_articles(V.Position(1, subject, law, number, [{**v, "subject": subject}]))
+
+    assert numbers("Titel, Art. 2 und 3 sowie Entwurf 12") == ["2", "3"]
+    assert numbers("Art. 61a Abs. 1 und Art. 61b und 61c") == ["61a", "61b", "61c"]
+    assert numbers("Art. 85 Abs. 2 und 3") == ["85"]
+    assert numbers("Art. 8a-8i") == ["8a", "8i"]
+    assert V.head_names("Art. 18 und 19", "19")
+
+
+def test_select_motions_same_act_and_same_draft():
+    here, there = V.Place("5"), V.Place("4")
+    key = ("nr", SESSION, 1)
+
+    def motion(text, place, kind="majority", label="Antrag der Mehrheit", roman=None):
+        return V.Motion(kind, label, roman, "Art. 2", text, place=place)
+
+    seg = V.Segment(0, 900, draft=1, places={key: here})
+    seg.motions = [motion("Anhang 4", there), motion("Anhang 5", here)]
+    vote = {"_council": "nr", "_session": SESSION, "number": 1, "subject": "Art. 2"}
+    pos = V.Position(1, "Art. 2", "", "2", [vote], [0])
+    assert [m.text for m in V.select_motions(pos, [seg], CFG)] == ["Anhang 5"]
+    # Nummerierte Minderheit einer anderen Vorlage im selben IdSubject
+    seg.motions = [motion("Vorlage 1", V.Place(), "minority", "Antrag der Minderheit I", "I")]
+    empty = V.Segment(1, 900, draft=2)
+    vote2 = {**vote, "number": 2, "meaningNo": "Antrag der Minderheit I"}
+    pos2 = V.Position(2, "Art. 2", "", "2", [vote2], [1])
+    assert V.select_motions(pos2, [seg, empty], CFG) == []
+
+
+def test_referenced_motions_without_place():
+    ref = "Zustimmung zum Beschluss des Ständerates"
+    sr = V.Segment(0, 800, council="sr", draft=1)
+    sr.motions = [V.Motion("commission", "Antrag der Kommission", None, "Art. 5", "12 Monate")]
+    nr = V.Segment(1, 900, council="nr", draft=1)
+    nr.motions = [V.Motion("majority", "Antrag der Mehrheit", None, "Art. 5", ref)]
+    vote = {"_council": "nr", "_session": SESSION, "number": 1, "subject": "Art. 5"}
+    pos = V.Position(1, "Art. 5", "", "5", [vote], [1])
+    assert V.referenced_motions(pos, [sr, nr], nr.motions, CFG) == []
+    got = V.referenced_motions(pos, [sr, nr], nr.motions, CFG, single_act=True)
+    assert [m.text for m in got] == ["12 Monate"]
+
+
+def test_draft_ignores_article_in_running_text():
+    text = (
+        "Gesetz\nArt. 5          Frist\nDie Frist richtet sich nach\n"
+        "Art. 12 Absatz 2 und kostet 20000 Franken.\nArt. 6 Abs. 2\n2 Text\n"
+    )
+    draft = V.parse_draft(text, CFG)
+    assert [a.number for a in draft.articles] == ["5", "6"]
+    assert "20000 Franken" in draft.articles[0].text
+
+
+def test_result_statement_word_order():
+    assert "result_statement" in _rules("Einer Frist von zwölf Monaten stimmte der Ständerat zu.")
+    assert "result_statement" in _rules("Die Mehrheit stimmte gegen die Pflicht, Daten zu melden.")
+    assert _rules("Der Bundesrat stimmte einer Frist zu.") == {}
+    text = "Laut Botschaft regelt das Gesetz die Frist."
+    assert _rules(text, "vorlage", by_commission=True) == {"wrong_author": "fail"}
