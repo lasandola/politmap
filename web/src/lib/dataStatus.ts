@@ -32,9 +32,10 @@ export function standText(point: StandPoint, m: Messages, rel: 'today' | 'yester
 // Ein Wert für alle Räte (Entscheid 16.12.2026, lib/standPoint.ts): «Daten vorläufig» mit dem jüngsten
 // Zeitpunkt der letzten Abstimmung, «Daten vollständig» mit dem letzten Sitzungstag samt Jahr. Immer
 // absolut (Beschreibungen, Vorrendern). Ohne Abrufzeit (die steht im Fuss und auf der Seite Daten).
-export function standSummary(heads: StandHead[], m: Messages): { provisional: boolean; line: string | null; point: StandPoint | null } {
+// withYear: auch vorläufig mit Jahr (Zitat und Einbettung, die ohne die Seite weitergereicht werden)
+export function standSummary(heads: StandHead[], m: Messages, withYear = false): { provisional: boolean; line: string | null; point: StandPoint | null } {
   const { provisional, point } = standPoint(heads)
-  return { provisional, point, line: point ? standText(point, m) : null }
+  return { provisional, point, line: point ? standText(withYear ? { ...point, withYear: true } : point, m) : null }
 }
 
 // Beschreibung einer Seite mit vorläufigen Daten: «Satz. (Daten vorläufig, Stand 15. Dezember)», gleiches

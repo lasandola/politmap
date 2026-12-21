@@ -55,6 +55,105 @@ const de = {
     copied: 'Link kopiert',
     aria: (section: string) => `Teilen: ${section}`,
   },
+  // Teilen-Menü (M2.2, layout/ShareMenu.tsx) und Einbettung (?embed=<Anker>, layout/Embed.tsx). host: Adresse
+  // der Website ohne Schema (politmap.ch); license: Name der Lizenz aus lib/shareSentence.ts. Zahlen nur als Parameter.
+  shareMenu: {
+    close: 'Schliessen',
+    link: 'Link kopieren',
+    linkCopied: 'Link kopiert',
+    linkShare: 'Link teilen',
+    linkShareSub: 'Über das Teilen des Geräts',
+    quote: 'Satz kopieren',
+    quoteSub: 'Mit Zahlen, Stand und Quelle, zum Zitieren',
+    embed: 'Einbetten',
+    embedSub: 'Den Abschnitt auf einer eigenen Website zeigen, immer mit dem neusten Stand',
+    back: 'Zurück',
+    copied: 'Kopiert',
+    copyCode: 'Code kopieren',
+    quoteNote: (license: string) => `Die Zahlen stammen aus denselben geprüften Daten wie der Abschnitt. Auswertungen und Grafiken stehen unter ${license}.`,
+    themeLabel: 'Farben der Einbettung',
+    theme: { light: 'Hell', dark: 'Dunkel', auto: 'Wie das Gerät' },
+    codeLabel: 'Code zum Einbetten',
+    autoHeight: 'Höhe automatisch anpassen',
+    autoHeightSub: (host: string) => `fügt fünf Zeilen Skript dazu, die nur Meldungen von ${host} annehmen`,
+    preview: 'Vorschau',
+    newWindow: '(neues Fenster)',
+    embedNote: {
+      session: 'Ohne Besucherzählung. Die Einbettung zeigt immer den neusten Stand dieser Session.',
+      legislature: 'Ohne Besucherzählung. Die Einbettung zeigt immer den neusten Stand dieser Legislatur.',
+      vote: 'Ohne Besucherzählung. Die Einbettung zeigt immer den neusten Stand der Daten zu dieser Abstimmung.',
+      latest: 'Ohne Besucherzählung. Die Einbettung zeigt immer den neusten Stand.',
+    },
+    // Titel des Rahmens im Code zum Einbetten
+    frameTitle: (section: string, period: string, host: string) => [section, period, host].filter(Boolean).join(' · '),
+    both: 'beide Räte',
+    // Klammer nach dem Satz: Rat oder beide Räte, Zeitraum, Datenstand wie die Kapsel im Kopf
+    cite: (sentence: string, councils: string, period: string, status: string, stand: string | null) =>
+      `${sentence} (${[councils, period, status, stand].filter(Boolean).join(', ')}).`,
+    // Quellenzeile mit den Pflichtangaben der Fusszeile (keine amtliche Publikation, Name der Quelle aus dem
+    // Export, «abgerufen» mit Abrufzeit), dazu Lizenz und Adresse mit Anker
+    citeSource: (host: string, name: string | null, fetched: string | null, license: string, url: string) =>
+      `Quelle: ${host}, eigene Auswertung (keine amtliche Publikation)${name ? ` von Daten der ${name}` : ''}${fetched ? `, abgerufen ${fetched}\u00a0Uhr` : ''}, Lizenz ${license}. ${url}`,
+    // Fuss der Einbettung: Datenstand; darunter die Quellenzeile der Fusszeile (footer.sourceShort) und die Lizenz
+    embedStand: (status: string, stand: string | null) => [status, stand].filter(Boolean).join(', '),
+    embedLicense: (license: string) => `Lizenz ${license}.`,
+    copyFailed: 'Kopieren nicht möglich',
+    embedOpen: (host: string) => `Auf ${host} ansehen`,
+    embedMissing: 'Diesen Abschnitt gibt es auf dieser Seite nicht.',
+    embedMissingLink: (host: string) => `Zur Seite auf ${host}`,
+    // Amtlicher Titel im Satz, unverändert
+    quoted: (title: string) => `«${title}»`,
+    // Sätze je Abschnitt (lib/shareSentence.ts), ohne Schlusspunkt: die Klammer mit dem Stand folgt
+    s: {
+      // Erlasse in der Schlussabstimmung: a in allen Räten mit Schlussabstimmung angenommen, rn/rs nur im
+      // Nationalrat/Ständerat abgelehnt, rb in beiden, t Stimmengleichheit in mindestens einem Rat
+      finals: (n: number, a: number, rn: number, rs: number, rb: number, t: number) => {
+        if (n === 1) {
+          const how = a ? 'angenommen' : rn ? 'vom Nationalrat abgelehnt' : rs ? 'vom Ständerat abgelehnt' : rb ? 'von beiden Räten abgelehnt' : null
+          return how ? `Der Erlass in der Schlussabstimmung wurde ${how}` : 'Beim Erlass in der Schlussabstimmung gab es Stimmengleichheit'
+        }
+        const parts = [
+          a > 0 ? (a === 1 ? 'wurde 1 angenommen' : `wurden ${a} angenommen`) : '',
+          rn > 0 ? `${rn} lehnte der Nationalrat ab` : '',
+          rs > 0 ? `${rs} lehnte der Ständerat ab` : '',
+          rb > 0 ? `${rb} lehnten beide Räte ab` : '',
+          t > 0 ? `bei ${t} gab es Stimmengleichheit` : '',
+        ].filter(Boolean)
+        return `Von ${n} Erlassen in der Schlussabstimmung ${parts.join(', ')}`
+      },
+      // «Die Session in drei Aussagen»: Beschlossen bzw. Stand der Session, am meisten abgestimmt, häufigste Mehrheit
+      statsFinals: (n: number, opposed: number) =>
+        `${n === 1 ? '1 Erlass' : `${n} Erlasse`} in der Schlussabstimmung, ${opposed === 0 ? 'bei keinem stimmte eine Fraktion dagegen' : `bei ${opposed} stimmte mindestens eine Fraktion dagegen`}`,
+      statsNoFinals: 'Bisher keine Schlussabstimmung',
+      statsState: (week: number, weeks: number, parts: string) => `Woche ${week} von ${weeks} der Session, bisher ${parts}`,
+      statsMost: (parts: string) => `Am meisten gezählte Abstimmungen ${parts}`,
+      statsMostIn: { NR: (n: number, title: string) => `im Nationalrat: ${n} zu ${title}`, SR: (n: number, title: string) => `im Ständerat: ${n} zu ${title}` },
+      statsMaj: (parts: string) => `Häufigste Mehrheit ${parts}`,
+      statsMajIn: {
+        NR: (names: string, n: number, c: number) => `im Nationalrat: ${names}, gemeinsam bei der Mehrheit in ${n} von ${c} gezählten Abstimmungen`,
+        SR: (names: string, n: number, c: number) => `im Ständerat: ${names}, gemeinsam bei der Mehrheit in ${n} von ${c} gezählten Abstimmungen`,
+      },
+      // Muster: häufigste Mehrheit mit Anzahl, Anteil nur ab der Mindestzahl (share null darunter)
+      pattern: (g: string, n: number, counted: number, share: string | null, tied: string | null) =>
+        `Am häufigsten bildeten ${g} die Mehrheit${tied ? `, ${tied}` : ''}: ${share ? `bei ${share} der gezählten Abstimmungen, ${n} von ${counted}` : `${n} von ${counted} gezählten Abstimmungen`}`,
+      legPatternIn: {
+        NR: (g: string, n: number, counted: number, share: string | null, tied: string | null) =>
+          `im Nationalrat ${g}${tied ? `, ${tied}` : ''}, ${share ? `bei ${share} der gezählten Abstimmungen, ${n} von ${counted}` : `${n} von ${counted} gezählten Abstimmungen`}`,
+        SR: (g: string, n: number, counted: number, share: string | null, tied: string | null) =>
+          `im Ständerat ${g}${tied ? `, ${tied}` : ''}, ${share ? `bei ${share} der gezählten Abstimmungen, ${n} von ${counted}` : `${n} von ${counted} gezählten Abstimmungen`}`,
+      },
+      legPattern: (parts: string) => `Häufigste Mehrheit der Legislatur: ${parts}`,
+      // Seite der Mehrheit: l, r, e Anzahlen links, rechts, ausgeglichen; Anteile nur ab der Mindestzahl
+      sidesIn: {
+        NR: (since: string, counted: number, left: string, l: number, lp: string | null, right: string, r: number, rp: string | null, e: number, ep: string | null) =>
+          `Im Nationalrat standen seit ${since} bei ${l} von ${counted} gezählten Abstimmungen${lp ? ` (${lp})` : ''} anteilig mehr Sitze von ${left} bei der Mehrheit, bei ${r}${rp ? ` (${rp})` : ''} mehr von ${right}, ${e}${ep ? ` (${ep})` : ''} waren ausgeglichen`,
+        SR: (since: string, counted: number, left: string, l: number, lp: string | null, right: string, r: number, rp: string | null, e: number, ep: string | null) =>
+          `Im Ständerat standen seit ${since} bei ${l} von ${counted} gezählten Abstimmungen${lp ? ` (${lp})` : ''} anteilig mehr Sitze von ${left} bei der Mehrheit, bei ${r}${rp ? ` (${rp})` : ''} mehr von ${right}, ${e}${ep ? ` (${ep})` : ''} waren ausgeglichen`,
+      },
+      // Abstimmung: amtlicher Titel, Art, Ergebnissatz des Kopfs, Einordnung
+      vote: (title: string, label: string, headline: string, kind: string | null) => `${title}, ${label}. ${headline}${kind ? `. Einordnung: ${kind}` : ''}`,
+    },
+  },
   council: { NR: 'Nationalrat', SR: 'Ständerat' },
   crumbs: {
     label: 'Pfad',
@@ -1895,7 +1994,7 @@ const de = {
     evidenceShow: (n: number) => (n === 1 ? 'Beleg zeigen' : `${n} Belege zeigen`),
     evidenceHide: 'Belege ausblenden',
     evidenceNote: 'Wörtlich aus den amtlichen Quellen, auf Deutsch.',
-    quoteSource: { antrag: 'Antrag', beratung: 'Beratung im Rat', entwurf: 'Entwurf', botschaft: 'Botschaft' } as Record<string, string>,
+    quoteSource: { antrag: 'Antrag', beratung: 'Beratung im Rat', entwurf: 'Entwurf', botschaft: 'Botschaft', abstimmung: 'Angaben zur Abstimmung' } as Record<string, string>,
     bulletin: 'Amtliches Bulletin',
     bulletinN: (n: number) => `Amtliches Bulletin, Teil ${n}`,
     sources: 'Quellen',

@@ -4,14 +4,16 @@ import { formatDay, listJoin, listParts, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { PageHero } from '../components/PageHero'
 import { CouncilSwitch } from '../layout/CouncilSwitch'
-import { ShareButton } from '../layout/ShareButton'
+import { EmbedFoot, EmbedFrame, EmbedTop } from '../layout/Embed'
+import { type ShareContext, useEmbed } from '../layout/embedSlot'
+import { ShareMenu } from '../layout/ShareMenu'
 import { type StandHead, StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { NewMark } from '../layout/NewMark'
 import { NumLink, NumLinks } from '../layout/NumLink'
 import { PeriodPicker } from '../layout/PeriodPicker'
 import { filterSearch } from '../lib/voteFilter'
-import { councilsOf, latestDownload } from '../lib/combined'
+import { councilsOf, latestDownload, latestSource } from '../lib/combined'
 import { abbrs } from '../lib/groups'
 import { majorityName } from '../lib/majorityName'
 import { withStand } from '../lib/dataStatus'
@@ -28,6 +30,7 @@ import { TopicIcon } from '../viz/Topics'
 import type { IndexedSession } from '../lib/sessions'
 import { StoriesEntry } from '../viz/stories/StoriesEntry'
 import { useKept } from '../lib/keep'
+import { finalsSentence, statsSentence } from '../lib/shareSentence'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 
@@ -165,6 +168,57 @@ export function SessionPage({ session, sessions = [] }: { session: SessionBoth; 
     ],
   })
 
+  // Teilen-Menü und Einbettung (M2.2): Zeitraum, Räte und Datenstand wie im Kopf
+  const embed = useEmbed()
+  const share: ShareContext = {
+    page: 'session',
+    period: title,
+    councils: councils.length > 1 ? m.shareMenu.both : councils.length ? m.council[COUNCIL[councils[0]]] : '',
+    heads: standHeads,
+    source: latestSource(session),
+    note: 'session',
+  }
+  const statsText = statsSentence(
+    session,
+    councils,
+    { fetchedDay: fetched ? zurichDay(new Date(fetched)) : null, sittingDays, title: (t) => pick(t?.title, lang).trim() || t?.number || String(t?.businessId ?? ''), lang },
+    m,
+  )
+
+  const statsSection = (
+    <section className="tg-sec tg-stats-sec" id="stats" aria-labelledby="sx-stats-h">
+      <div className="wrap tg-sec-in">
+        <div className="tg-sec-head">
+          <div className="tg-sec-text">
+            <EmbedTop />
+            <h2 id="sx-stats-h">{m.sessionPage.statsTitle}</h2>
+          </div>
+          <ShareMenu anchor="stats" title={m.sessionPage.statsTitle} ctx={share} sentence={statsText} />
+        </div>
+        <div className="tg-stats">
+          {provisional && session.finalsSummary.entries === 0 && fetched ? (
+            <StateStat session={session} councils={councils} fetched={fetched} sittingDays={sittingDays} />
+          ) : (
+            <FinalsStat session={session} councils={councils} />
+          )}
+          <MostStat session={session} councils={councils} />
+          <MajorityStat session={session} councils={councils} />
+        </div>
+        {nuggetReport?.id && <SessionNugget report={nuggetReport} />}
+        <EmbedFoot />
+      </div>
+    </section>
+  )
+  const finalsSection = <Finals session={session} councils={councils} fresh={fresh} share={share} />
+
+  // Einbettung: nur der Abschnitt (App.tsx lässt nur die Anker dieser Seite durch)
+  if (embed)
+    return (
+      <EmbedFrame ctx={share} anchor={embed}>
+        {embed === 'stats' ? statsSection : finalsSection}
+      </EmbedFrame>
+    )
+
   return (
     <main className="page bilanz session-page tg-session" id="main">
       <PageHero
@@ -199,26 +253,9 @@ export function SessionPage({ session, sessions = [] }: { session: SessionBoth; 
         <PeriodPicker kind="session" sessions={sessions} scope={String(session.sessionId)} name={title} />
       </PageHero>
 
-      <section className="tg-sec tg-stats-sec" aria-labelledby="sx-stats-h">
-        <div className="wrap tg-sec-in">
-          <div className="tg-sec-head">
-            <h2 id="sx-stats-h">{m.sessionPage.statsTitle}</h2>
-            <ShareButton anchor="sx-stats-h" title={m.sessionPage.statsTitle} />
-          </div>
-          <div className="tg-stats">
-            {provisional && session.finalsSummary.entries === 0 && fetched ? (
-              <StateStat session={session} councils={councils} fetched={fetched} sittingDays={sittingDays} />
-            ) : (
-              <FinalsStat session={session} councils={councils} />
-            )}
-            <MostStat session={session} councils={councils} />
-            <MajorityStat session={session} councils={councils} />
-          </div>
-          {nuggetReport?.id && <SessionNugget report={nuggetReport} />}
-        </div>
-      </section>
+      {statsSection}
 
-      <Finals session={session} councils={councils} fresh={fresh} />
+      {finalsSection}
 
       <Topics session={session} sub={m.sessionPage.topicsSub(session.businesses.total, councils.length > 1)} />
 
@@ -384,6 +421,8 @@ function MajorityStat({ session, councils }: Part) {
 // «Beschlossen»: Anzahl Erlasse in der Schlussabstimmung, je Rat, und wie viele umstritten waren
 function FinalsStat({ session, councils }: Part) {
   const { m } = useI18n()
+  // In der Einbettung öffnet der Sprung die volle Seite in einem neuen Fenster (layout/Embed.tsx)
+  const embedded = useEmbed() !== null
   const { entries, opposed } = session.finalsSummary
   const per = councils.flatMap((c) => {
     const n = session.finalsSummary[c]
@@ -402,7 +441,10 @@ function FinalsStat({ session, councils }: Part) {
         )
       }
       chipClass={entries > 0 ? 'status-done' : 'tag-neutral'}
-      value={entries > 0 ? <a href="#sx-finals-h">{m.sessionPage.erlasse(entries)}</a> : m.sessionPage.erlasse(entries)}
+      value={entries > 0 ? <a href="#finals">
+            {m.sessionPage.erlasse(entries)}
+            {embedded && <span className="visually-hidden"> {m.shareMenu.newWindow}</span>}
+          </a> : m.sessionPage.erlasse(entries)}
     >
       <p>{entries > 0 ? `${m.sessionPage.finalsNote(listJoin(per, m))} ${m.sessionPage.opposedText(opposed)}` : m.sessionPage.finalsNone}</p>
     </Stat>
@@ -502,20 +544,21 @@ function MostStat({ session, councils }: Part) {
 }
 
 // «Was das Parlament beschlossen hat»: eine Karte pro Erlass, knappste zuerst, auf Grau
-function Finals({ session, councils, fresh }: Part & { fresh: Fresh }) {
+function Finals({ session, councils, fresh, share }: Part & { fresh: Fresh; share: ShareContext }) {
   const { lang, m } = useI18n()
   const [all, setAll] = useKept('session:finals-all', false)
   const finals = finalsForDisplay(session.finals)
   const shown = all ? finals : finals.slice(0, FIRST)
   return (
-    <section className="tg-sec tg-grey tg-finals-sec" aria-labelledby="sx-finals-h">
+    <section className="tg-sec tg-grey tg-finals-sec" id="finals" aria-labelledby="sx-finals-h">
       <div className="wrap tg-sec-in">
         <div className="tg-sec-head">
           <div className="tg-sec-text">
+            <EmbedTop />
             <h2 id="sx-finals-h">{m.sessionPage.finalsTitle}</h2>
             {finals.length > 0 && <p className="tg-sub">{m.sessionPage.finalsSub}</p>}
           </div>
-          {finals.length > 0 && <ShareButton anchor="sx-finals-h" title={m.sessionPage.finalsTitle} />}
+          {finals.length > 0 && <ShareMenu anchor="finals" title={m.sessionPage.finalsTitle} ctx={share} sentence={finalsSentence(finals, m)} />}
         </div>
         {finals.length ? (
           <div className={`tg-finals${all ? ' all' : ''}`}>
@@ -546,6 +589,7 @@ function Finals({ session, councils, fresh }: Part & { fresh: Fresh }) {
         ) : (
           <p className="tg-empty">{m.sessionPage.finalsEmpty}</p>
         )}
+        <EmbedFoot />
       </div>
     </section>
   )

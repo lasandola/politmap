@@ -333,7 +333,7 @@ def test_content_written_released_and_exported(snaps, tmp_path):
     }
     assert record["review"] == V.new_review()
     gen = record["generated"]
-    assert gen["configVersion"] == "0.23.0" and gen["promptVersion"] == "3"
+    assert gen["configVersion"] == "0.24.0" and gen["promptVersion"] == "4"
     assert gen["date"] == "2026-12-20" and gen["writer"]["key"] == "gemma-4-31b"
     assert [(s["council"], s["session"]) for s in gen["sessions"]] == [
         ("sr", SR_SESSION),

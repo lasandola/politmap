@@ -473,7 +473,7 @@ export interface VorlageSentence {
   de: string
   fr: string
   it: string
-  quotes: { text: string; source: string | null }[] // wörtlich, deutsch; antrag | beratung | entwurf | botschaft
+  quotes: { text: string; source: string | null }[] // wörtlich, deutsch; antrag | beratung | entwurf | botschaft | abstimmung
   status: string // ok | warn
 }
 

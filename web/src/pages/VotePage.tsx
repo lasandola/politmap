@@ -6,6 +6,9 @@ import { type Messages, dec2, formatDayLong, listJoin, pct, pick, useI18n, voteS
 import { StandCapsule } from '../layout/StandCapsule'
 import { AiMarkIcon, AiMarkName, Arrow, TopicChips } from '../layout/RdParts'
 import { Link } from '../layout/Link'
+import { EmbedFrame, EmbedMissing } from '../layout/Embed'
+import { type ShareContext, useEmbed } from '../layout/embedSlot'
+import { voteSentence } from '../lib/shareSentence'
 import { councilCrumbs } from '../lib/crumbs'
 import { abbrs, groupColor, orderedGroups } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
@@ -92,7 +95,9 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
   // Kopf. Unbekannte Abstimmung ohne Index wie andere fehlende Seiten.
   const headline = vote ? voteHeadline(vote, report, lang, m) : null
   usePageHead({ lang, path: `${council}/${scope}/votes/${voteId}/`, title: pageTitle, description: headline ?? m.detail.notFound, noindex: !vote })
+  const embed = useEmbed()
 
+  if ((!vote || headline == null) && embed) return <EmbedMissing />
   if (!vote || headline == null) {
     return (
       <main className="page wrap" id="main">
@@ -175,6 +180,38 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
   const topicChips = businessTopics(report, vote.businessId).map((id) => ({ id, label: topicLabel(report, id, lang) }))
   const sessionName = sessionTitle(report, lang, m)
   // Kurzbeschriebe zu Vorlagen (businesses[<id>].vorlagen): Vorlage und Artikel dieser Abstimmung
+  // Teilen-Menü und Einbettung von «Wer mit wem?» (M2.2): Satz aus Titel, Art, Ergebnissatz und Einordnung
+  const label = voteLabel(vote, m.voteType[vote.voteType])
+  const share: ShareContext = { page: 'vote', period: sessionName, councils: m.council[report.council], heads: [report], source: report.source, note: 'vote' }
+  const usualSection = (
+    <PageSection
+      id="wer-mit-wem"
+      title={m.detail.usualSection}
+      sub={m.rd.vote.usualSub}
+      menu={{ ctx: share, sentence: voteSentence(title, label, headline, vote.filtered ? m.vote.filtered : m.coalitionType[vote.coalitionType], m) }}
+    >
+      {/* Tafel DSAbstimmung: links das Zeichen der Mehrheit, in der Mitte Einordnung und Vergleich,
+          rechts das Band; die Begründung der Einordnung klein darunter */}
+      <div className={`card rd-card rd-why${glyph ? ' has-glyph' : ''}`}>
+        {glyph && <span className="rd-why-glyph">{glyph}</span>}
+        <div className="rd-why-main">
+          <span className={`badge ${kind}`}>{vote.filtered ? m.vote.filtered : m.coalitionType[vote.coalitionType]}</span>
+          <VoteUsual report={report} vote={vote} leg={leg} />
+          <p className="rd-why-note">
+            {why} {narrowText && `${narrowText} `}
+            <Link href={`${sectionPath(lang, 'method')}#cross-camp`}>{m.carpet.methodLink}</Link>
+          </p>
+        </div>
+      </div>
+      {seatsTotal != null && <Nugget id="mehrheit" figure={() => <MajorityFigure total={seatsTotal} council={report.council} />} />}
+    </PageSection>
+  )
+  if (embed)
+    return (
+      <EmbedFrame ctx={share} anchor={embed} what={[label, title].filter(Boolean).join(' · ')}>
+        {usualSection}
+      </EmbedFrame>
+    )
   const vorlagen = vorlagenOf(business?.vorlagen)
   const hit = vorlagen ? placeOfVote(vorlagen, council, vote.id, vote.draft?.number) : null
   const place = vorlagen && hit ? { vorlagen, ...hit } : null
@@ -230,22 +267,7 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
       )}
 
       {/* Wer mit wem: Begründung der Einordnung, Vergleich mit den Mustern, Häppchen «Mehrheit» */}
-      <PageSection id="wer-mit-wem" title={m.detail.usualSection} sub={m.rd.vote.usualSub}>
-        {/* Tafel DSAbstimmung: links das Zeichen der Mehrheit, in der Mitte Einordnung und Vergleich,
-            rechts das Band; die Begründung der Einordnung klein darunter */}
-        <div className={`card rd-card rd-why${glyph ? ' has-glyph' : ''}`}>
-          {glyph && <span className="rd-why-glyph">{glyph}</span>}
-          <div className="rd-why-main">
-            <span className={`badge ${kind}`}>{vote.filtered ? m.vote.filtered : m.coalitionType[vote.coalitionType]}</span>
-            <VoteUsual report={report} vote={vote} leg={leg} />
-            <p className="rd-why-note">
-              {why} {narrowText && `${narrowText} `}
-              <Link href={`${sectionPath(lang, 'method')}#cross-camp`}>{m.carpet.methodLink}</Link>
-            </p>
-          </div>
-        </div>
-        {seatsTotal != null && <Nugget id="mehrheit" figure={() => <MajorityFigure total={seatsTotal} council={report.council} />} />}
-      </PageSection>
+      {usualSection}
 
       <PageSection id="stimmen" title={m.detail.tableTitle} tone="grey" share={false}>
         <div className="card rd-card table-scroll">
