@@ -360,15 +360,158 @@ def test_article_keys_and_grouping(raw):
 
 
 def test_draft_articles_with_law():
-    articles, lines = V.parse_articles(PDF_TEXT, CFG)
-    assert [(a.number, a.heading) for a in articles] == [
+    draft = V.parse_draft(PDF_TEXT, CFG)
+    assert [(a.number, a.heading) for a in draft.articles] == [
         ("1", "Gegenstand"),
         ("2a", "Befristung"),
         ("3", "Gebühren"),
     ]
-    assert V.find_article(articles, lines, "", "2a", CFG).heading == "Befristung"
-    assert V.find_article(articles, lines, "Anhang 1 - PRÜFG", "3", CFG).heading == "Gebühren"
-    assert V.find_article(articles, lines, "Anhang 1 - FEHLTG", "3", CFG) is None
+    main, annex = V.Place(V.MAIN), V.Place("1")
+    assert V.find_article(draft, "", "2a", [main], CFG).heading == "Befristung"
+    assert V.find_article(draft, "Anhang 1 - PRÜFG", "3", [], CFG).heading == "Gebühren"
+    assert V.find_article(draft, "Anhang 1 - FEHLTG", "3", [], CFG) is None
+    # Ohne Erlass im Gegenstand entscheidet die Stelle im Bulletin, ohne Stelle keiner
+    assert V.find_article(draft, "", "3", [annex], CFG).heading == "Gebühren"
+    assert V.find_article(draft, "", "3", [main], CFG) is None
+    assert V.find_article(draft, "", "3", [], CFG) is None
+
+
+# Mantelerlass: derselbe Artikel in mehreren Erlassen, Änderungen ohne Sachüberschrift
+MANTEL = """Bundesbeschluss über Prüfungen und Gebühren
+Art. 1
+Die Änderungen im Anhang werden angenommen.
+
+2026-0001                                              BBl 2026 1234
+Prüfungen und Gebühren. BB                             BBl 2026 1234
+nach dem Abkommen
+
+                                                              Anhang 1
+                                                               (Art. 1)
+Bundesgesetz
+über die Aufsicht über Prüfungen
+(Prüfungsaufsichtsgesetz, PAG)
+
+vom …
+
+Art. 2          Aufgaben der Aufsichts-
+                behörde
+1 Die Behörde prüft gestützt auf das Gesetz vom 3. März 200512 die Prüfungsorga-
+nisationen.
+
+2 / 9
+Art. 47         Fortlaufende Prüfung
+Die Behörde prüft laufend.
+
+                                                              Anhang
+Änderung anderer Erlasse
+
+Die nachstehenden Erlasse werden wie folgt geändert:
+
+1. Musterrechtsgesetz vom 3. März 20054
+
+Art. 2 Abs. 3
+3 Muster ist frei.
+
+2. Hochschulgesetz vom 4. April 20066
+
+Art. 47 Abs. 1bis
+1bis Die Gebühr beträgt höchstens 30 Franken.
+
+                                                              Anhang 2
+Änderung des Gebührengesetzes (GebG)
+I
+Das Gebührengesetz vom 5. Mai 2007 wird wie folgt geändert:
+
+Art. 2 Abs. 2ter
+2ter Der Bundesrat regelt die Gebühr.
+"""
+
+
+def test_draft_article_only_from_the_right_act():
+    draft = V.parse_draft(MANTEL, CFG)
+    assert [(a.place.annex, a.place.ziffer) for a in draft.acts] == [
+        (V.MAIN, None),
+        ("1", None),
+        ("1", None),
+        ("1", "1"),
+        ("1", "2"),
+        ("2", None),
+    ]
+
+    def find(law, number, *places):
+        a = V.find_article(draft, law, number, places, CFG)
+        return a and (a.heading, a.text.split("\n")[-1])
+
+    # Falsche Überschrift vor 0.24.0: «Fortlaufende Prüfung» beim Hochschulgesetz
+    assert find("Anhang 1, Ziffer 2 Hochschulgesetz", "47") == (
+        "",
+        "1bis Die Gebühr beträgt höchstens 30 Franken.",
+    )
+    assert find("PAG", "47")[0] == "Fortlaufende Prüfung"
+    assert find("Änderung des Gebührengesetzes", "2") == (
+        "",
+        "2ter Der Bundesrat regelt die Gebühr.",
+    )
+    # Überschrift über zwei Zeilen, Trennstriche und Fussnote an der Jahreszahl weg
+    heading, text = find("Anhang 1 - PAG", "2")
+    assert heading == "Aufgaben der Aufsichtsbehörde"
+    assert text.endswith("vom 3. März 2005 die Prüfungsorganisationen.")
+    assert "Abkommen" not in " ".join(a.text for a in draft.articles)
+    # Ohne Erlass: nach der Stelle im Bulletin, sonst keiner
+    assert find("", "2", V.Place("1", "1"))[1] == "3 Muster ist frei."
+    assert find("", "2", V.Place("2"))[1] == "2ter Der Bundesrat regelt die Gebühr."
+    assert find("", "2") is None
+    assert find("", "2", V.Place(V.MAIN)) is None  # neuer Artikel des Hauptbeschlusses
+    assert find("Unbekanntes Gesetz", "2") is None
+
+
+def test_place_follows_heads():
+    t = V.PlaceTracker(CFG)
+    seen = []
+    for head in (
+        "Art. 1",
+        "Anhang 5 - Annexe 5",
+        "Art. 2",
+        "Änderung anderer Erlasse",
+        "Modification d'autres actes",
+        "Ziff. 3 Art. 2a",
+        "Ch. 3 art. 2a",
+        "Art. 1 Abs. 1 Bst. c",
+        "Anhang 6 - Annexe 6",
+        "Ziff. II",
+        "Titel",
+    ):
+        t.head(head)
+        seen.append((t.place.annex, t.place.ziffer))
+    assert seen == [
+        (None, None),
+        ("5", None),
+        ("5", None),
+        ("5", None),
+        ("5", None),
+        ("5", "3"),
+        ("5", "3"),
+        (V.MAIN, None),  # Artikel ohne Ziffer nach den Ziffern
+        ("6", None),
+        ("6", None),
+        (V.MAIN, None),
+    ]
+
+
+def test_head_names():
+    assert V.head_names("Art. 8a-8i; 8. Abschnitt Titel; Art. 8j, 8k", "8c")
+    assert V.head_names("Art. 5a; 6 Titel, Abs. 1 Einleitung, 1bis; 7", "6")
+    assert V.head_names("Ziff. 6 Art. 40ater Abs. 2bis", "40ater")
+    assert not V.head_names("Ziff. 6 Art. 40ater Abs. 2bis", "40")
+    assert not V.head_names("Ziff. 6 Art. 9b", "6")
+    assert not V.head_names("Art. 1 Abs. 2, 3", "3")
+    assert not V.head_names("7. Abschnitt Titel; Art. 8a", "7")
+
+
+def test_article_number_with_space():
+    assert V.article_of("Anhang 4 PAG Art. 41 d Abs. 1 und 2", CFG)[2] == "41d"
+    assert V.article_of("Art. 41 Abs. 1", CFG)[2] == "41"
+    assert V.article_of("Art. 40ater Abs. 1", CFG)[2] == "40ater"
 
 
 def test_pack_caps_and_prefers_mentions():
@@ -545,8 +688,8 @@ def test_offline_without_raw_fails(raw, tmp_path):
 
 
 def test_config_and_prompts():
-    assert SETTINGS.version == "0.23.0" and SETTINGS.prompt_version == "15"
-    assert CFG["prompt_version"] == "3"
+    assert SETTINGS.version == "0.24.0" and SETTINGS.prompt_version == "15"
+    assert CFG["prompt_version"] == "4"
     writer, checker = V.probe_models(SETTINGS, CFG)
     assert writer.key == "gemma-4-31b" and checker.key == "kimi-k2.6"
     assert float(CFG["max_chf"]) == 0.5
@@ -748,3 +891,160 @@ def test_botschaft_reference_and_no_source(raw, tmp_path):
         CFG,
     )
     assert "_Kein Satz: keine Quelle._" in md
+
+
+def test_select_motions_never_from_another_article():
+    v = {"_council": "nr", "_session": SESSION, "number": 1}
+    place = V.Place("4")
+
+    def motion(head, text, label="Antrag der Mehrheit", kind="majority", where=place):
+        return V.Motion(kind, label, None, head, text, place=where)
+
+    before = V.Segment(0, 900, council="nr", draft=1)
+    before.motions = [
+        motion("Art. 21c", "Beschränkung einführen"),
+        motion("Art. 21c", "anderer Erlass", where=V.Place("5")),
+        motion("Art. 21b", "zu 21b, verweist auf Artikel 21c im Text"),
+    ]
+    seg = V.Segment(1, 900, council="nr", draft=1, places={("nr", SESSION, 1): place})
+    seg.motions = [motion("Art. 27", "zu Art. 27")]
+    other_draft = V.Segment(2, 900, council="nr", draft=2)
+    other_draft.motions = [motion("Art. 21c", "andere Vorlage")]
+    segments = [before, seg, other_draft]
+
+    def texts(subject, number):
+        pos = V.Position(1, subject, "", number, [{**v, "subject": subject}], [1])
+        return [m.text for m in V.select_motions(pos, segments, CFG)]
+
+    # Antrag in einem früheren Segment desselben Erlasses und derselben Vorlage
+    assert texts("Art. 21c", "21c") == ["Beschränkung einführen"]
+    # Kein Antrag zum Artikel: keiner (vor 0.24.0 der Antrag zu Art. 27)
+    assert texts("Art. 30", "30") == []
+    # Tippfehler im Gegenstand: genau ein Artikel mit derselben Zahl
+    assert texts("Art. 27b", "27b") == ["zu Art. 27"]
+    # Zwei Artikel im Gegenstand: beide, auch mit verschiedenen Arten
+    seg.motions = [
+        motion("Art. 18", "zu 18", "Antrag der Kommission", "commission"),
+        motion("Art. 19", "zu 19"),
+    ]
+    votes = [{**v, "subject": "Art. 18 und Art. 19", "meaningYes": "Antrag der Mehrheit"}]
+    pos = V.Position(1, "Art. 18", "", "18", votes, [1])
+    assert [m.text for m in V.select_motions(pos, segments, CFG)] == ["zu 18", "zu 19"]
+
+
+def test_referenced_motions_from_the_other_council():
+    place = V.Place("4")
+    key = ("nr", SESSION, 1)
+    first = V.Segment(0, 800, council="sr", draft=1)
+    first.motions = [
+        V.Motion("majority", "Antrag der Mehrheit", None, "Art. 5", "Frist 12 Monate", place=place),
+        V.Motion("majority", "Antrag der Mehrheit", None, "Art. 6", "anderes", place=place),
+    ]
+    same = V.Segment(1, 801, council="sr", draft=2)
+    same.motions = [V.Motion("majority", "M", None, "Art. 5", "andere Vorlage", place=place)]
+    second = V.Segment(2, 900, council="nr", draft=1, places={key: place})
+    second.motions = [
+        V.Motion(
+            "majority",
+            "Antrag der Mehrheit",
+            None,
+            "Art. 5",
+            "Zustimmung zum Beschluss des Ständerates",
+            place=place,
+        )
+    ]
+    vote = {"_council": "nr", "_session": SESSION, "number": 1, "subject": "Art. 5"}
+    pos = V.Position(1, "Art. 5", "", "5", [vote], [2])
+    segments = [first, same, second]
+    chosen = V.select_motions(pos, segments, CFG)
+    assert [m.text for m in V.referenced_motions(pos, segments, chosen, CFG)] == ["Frist 12 Monate"]
+    second.motions[0].text = "Frist 6 Monate"
+    assert V.referenced_motions(pos, segments, second.motions, CFG) == []
+
+
+def test_speech_type_3_counts_and_segment_drafts():
+    def vote(n, draft, subject):
+        return {
+            "number": n,
+            "_council": "nr",
+            "_session": SESSION,
+            "business": {"number": NUMBER},
+            "draft": {"number": draft},
+            "subject": subject,
+        }
+
+    votes = {
+        ("nr", SESSION, n): vote(n, d, s) for n, d, s in ((1, 1, "Art. 5"), (2, 2, "Eintreten"))
+    }
+    fahne = "<p><b>Art. {}</b></p><p><i>Antrag der Mehrheit</i></p><p>Wortlaut {}</p>"
+
+    def row(i, kind, **kw):
+        return {
+            "ID": i,
+            "IdSubject": 900,
+            "IdSession": SESSION,
+            "Type": kind,
+            "MeetingDate": "20261202",
+            "SortOrder": i,
+            "MeetingCouncilAbbreviation": "N",
+            **kw,
+        }
+
+    rows = [
+        row(1, 3, Text=fahne.format(5, 5)),
+        row(2, 2, VoteId=1, Text=""),
+        row(3, 1, Text=fahne.format(6, 6)),
+        row(4, 2, VoteId=2, Text=""),
+    ]
+    segments, _, _ = V.build_segments(rows, SESSION, votes, NUMBER, CFG, masker())
+    assert [[m.text for m in s.motions] for s in segments] == [["Wortlaut 5"], ["Wortlaut 6"]]
+    # Vor dem Eintreten auf Vorlage 2 geht es noch um Vorlage 1
+    assert [s.draft for s in segments] == [1, 1]
+
+
+def _rules(text, kind="artikel", **kw):
+    names = V.NameMask.build(set(), set(), CFG)
+    quote = "Die Behörde prüft laufend."
+    found, placed = V.rule_findings(
+        kind, text, [quote], {"abstimmung": quote}, SETTINGS, CFG, names, ("majority",), **kw
+    )
+    assert placed[0]["source"] == "abstimmung"
+    return {f["check"]: f["level"] for f in found}
+
+
+def test_rules_after_review_of_26023():
+    assert _rules("Die Mehrheit stimmte einer Frist für die Prüfung zu.") == {}
+    assert "result_statement" in _rules("Der Nationalrat stimmte einer Frist zu.")
+    assert "result_statement" in _rules("Die Mehrheit stimmte für eine Frist.")
+    assert _rules("Die Mehrheit wollte eine 기본 Frist.") == {"foreign_script": "fail"}
+    assert _rules("Die Mehrheit wollte beim geltenden Recht bleiben.") == {"no_content": "warn"}
+    text = "Der Bundesrat schlägt eine Frist vor."
+    assert _rules(text, "vorlage") == {}
+    assert _rules(text, "vorlage", by_commission=True) == {"wrong_author": "fail"}
+    assert _rules("Der Bundesrat regelt die Frist.", "vorlage", by_commission=True) == {}
+    title = "Bundesgesetz über Prüfungen (Entwurf der SPK-S vom 29.06.2026)"
+    assert V.commission_author(title, CFG) == "eine Kommission des Ständerats"
+    assert V.commission_author("Bundesgesetz über Prüfungen", CFG) is None
+    assert V.guillemets('Die "Frist" und „Dauer“') == "Die «Frist» und «Dauer»"
+
+
+def test_translation_terms():
+    names = V.NameMask.build(set(), set(), CFG)
+
+    def checks(de, text, lang="fr"):
+        found = V.translation_findings(de, text, lang, SETTINGS, CFG, names)
+        return {f["check"]: f["level"] for f in found}
+
+    wrong = "La majorité voulait respecter le frein aux dépenses."
+    assert checks("Die Mehrheit wollte die Schuldenbremse einhalten.", wrong) == {
+        "wrong_term": "fail"
+    }
+    assert checks("Die Mehrheit wollte die Ausgabenbremse einhalten.", wrong) == {}
+    assert checks("Ein Einzelantrag wollte das.", "Un sous-amendement le voulait.") == {
+        "term_hint": "warn"
+    }
+    assert checks("Die Grundversorgung.", "L’approvisionnement 기본.") == {"foreign_script": "fail"}
+    task = {"kind": "artikel", "label": "Art. 1", "target": {"text": "Ein Einzelantrag."}}
+    call = V.translation_call([("fr.artikel.1", task)], "fr", SETTINGS, CFG, None, {})
+    assert "«Einzelantrag»: «proposition individuelle»" in call.user
+    assert "Schuldenbremse" not in call.user

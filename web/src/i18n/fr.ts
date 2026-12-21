@@ -1767,7 +1767,7 @@ const fr: Messages = {
     evidenceShow: (n) => (n === 1 ? 'Afficher l’extrait' : `Afficher les ${n} extraits`),
     evidenceHide: 'Masquer les sources',
     evidenceNote: 'Citations littérales des sources officielles, en allemand.',
-    quoteSource: { antrag: 'Proposition', beratung: 'Débat au conseil', entwurf: 'Projet d’acte', botschaft: 'Message' },
+    quoteSource: { antrag: 'Proposition', beratung: 'Débat au conseil', entwurf: 'Projet d’acte', botschaft: 'Message', abstimmung: 'Indications sur le vote' },
     bulletin: 'Bulletin officiel',
     bulletinN: (n) => `Bulletin officiel, partie ${n}`,
     sources: 'Sources',

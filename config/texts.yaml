@@ -212,7 +212,17 @@
 #        Hinweis), Export businesses[<id>].vorlagen, Deckel vorlagen_probe.content.max_chf.
 #        person_name im Probelauf Hinweis (wie seit 0.22.0), name_mask sperrt. Prompts des
 #        Probelaufs 3. Ändert keinen KI-Text zu Geschäften, keine Prüfung dort, keine Kennzahl.
-version: "0.23.0"
+# 0.24.0 Korrekturen nach der Prüfung der Sätze zu 26.023 vom 21.12.2026 (Auftrag der Redaktion):
+#        Text und Sachüberschrift eines Artikels nur aus dem richtigen Erlass (draft, Erlasse;
+#        bulletin.places), nie Anträge zu einem anderen Artikel, Anträge des anderen Rats bei
+#        «Zustimmung zum Beschluss des …» (motions.refer_pattern), Voten mit Type 3
+#        (bulletin.speech_types), Trennstriche im Entwurf aufgelöst, Entwürfe von Kommissionen
+#        erkannt (authors). Neue Regeln foreign_script, wrong_term, wrong_author (fail),
+#        term_hint, no_content (warn); Haltung mit «stimmte … zu» erlaubt; Belegzitat auch aus
+#        den Angaben zur Abstimmung; feste Begriffe der Übersetzung (translate.terms). Prompts
+#        des Probelaufs 4. Ändert keinen KI-Text zu Geschäften, keine Prüfung dort, keine
+#        Kennzahl.
+version: "0.24.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -1170,7 +1180,12 @@ vorlagen_probe:
   #    Bezeichnung (eine Minderheit, ein Antrag, Artikel statt Absatz) ist kein Widerspruch
   #    (check_vorlage); neu check_vorlage_translation (KI-Prüfung fr und it gegen de).
   #    Übersetzung mit config/prompts/translate.md (unverändert, Prompts der KI-Texte).
-  prompt_version: "3"
+  # 4: nach der Prüfung vom 21.12.2026: Kommissionen mit gegensätzlichen Mehrheiten beide nennen,
+  #    Gegensatz nur bei wirklich verschiedenen Anträgen, Bedingungen behalten, Verweise wie
+  #    «Zustimmung» sind kein Inhalt (artikel); Urheber eines Kommissionsentwurfs (vorlage);
+  #    Prüfer vergleicht Seiten und Gegensatz, Haltung am Antrag (check_vorlage); Fachbegriffe
+  #    und fremde Schrift (check_vorlage_translation).
+  prompt_version: "4"
   writer: gemma-4-31b
   checker: kimi-k2.6       # Prüfung nur als Hinweis, andere Familie als der Schreiber
   # Kostendeckel für den ganzen Lauf in CHF (höchstens budget.max_chf_per_run). Vor jedem
@@ -1196,6 +1211,17 @@ vorlagen_probe:
   translate:
     languages: [fr, it]
     batch: 15
+    # Begriffe, die im Auftrag stehen, wenn pattern einen deutschen Satz trifft (seit 0.24.0)
+    terms:
+      - {pattern: "Einzelantrag", de: "Einzelantrag", fr: "proposition individuelle", it: "proposta individuale"}
+      - {pattern: "Schuldenbremse", de: "Schuldenbremse", fr: "frein à l'endettement", it: "freno all'indebitamento"}
+      - {pattern: "Ausgabenbremse", de: "Ausgabenbremse", fr: "frein aux dépenses", it: "freno alle spese"}
+      - {pattern: "Daueraufenthalt", de: "Daueraufenthalt", fr: "séjour permanent", it: "soggiorno permanente"}
+    # Befund check, wenn pattern (ohne Gross/klein) die Übersetzung trifft und unless_de den
+    # deutschen Satz nicht trifft
+    term_checks:
+      - {check: wrong_term, lang: fr, pattern: "frein aux dépenses", unless_de: "Ausgabenbremse"}
+      - {check: term_hint, lang: fr, pattern: "sous-amendement"}
   # KI-Prüfung der Übersetzungen (check_vorlage_translation.md): Sätze pro Auftrag
   check_translation_batch: 15
   # Freigabe eines Satzes (docs/texte.md «Kurzbeschriebe zu Vorlagen», Freigabe): Ein Befund der
@@ -1215,11 +1241,20 @@ vorlagen_probe:
     page_size: 1000
     max_pages: 40
     timeout_seconds: 120
-    speech_type: 1         # Votum
+    speech_types: [1, 3]   # Votum; 3 seit 0.24.0 (gleiche Form, sonst fehlen Fahnen)
     vote_type: 2           # Abstimmung, VoteId = vote.number in ws.parl.ch (pro Rat)
     councils: {N: nr, S: sr}  # MeetingCouncilAbbreviation
     council_names: {nr: Nationalrat, sr: Ständerat}  # Rat beim Antrag im Auftrag
-    markup_pattern: "\\[[A-Z]{2,4}\\]"   # Steuerzeichen wie [NB], [GZ] im Text
+    markup_pattern: "\\[(?:[A-Z]{2,4}|PAGE \\d+)\\]"   # Steuerzeichen wie [NB], [GZ], [PAGE 12]
+    # Fette Köpfe, an denen der Code den Erlass verfolgt, um den es geht (seit 0.24.0)
+    places:
+      annex: "^Anhang(?:\\s+(?P<number>\\d+))?(?:\\s+-\\s+Annexe\\b.*)?$"
+      main: "^(?:\\d+\\.\\s+Bundes(?:beschluss|gesetz)\\b|Titel$|Ingress\\b)"
+      items: "^Änderung anderer Erlasse"
+      attachment: "^Beilage zu"
+      item: "^Ziff\\.\\s*(?P<number>\\d+)(?!\\w)"
+      article: "^Art\\."
+      entry_vote: "Eintreten"   # Gegenstand einer Abstimmung: davor noch die Vorlage davor
     public_url: "https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId={id}"
   # Antragswortlaut (Fahne) im Text des Bulletins (seit 0.22.1, docs/texte.md «Probelauf
   # Kurzbeschrieb Vorlagen», Anträge). Absätze <p>; ein Absatz ist fett oder kursiv, wenn sein
@@ -1257,6 +1292,10 @@ vorlagen_probe:
       individual: "\\bAntrag(?:es)?\\s+(?!der\\b|des\\b)[A-ZÄÖÜ\\[]"
     max_block_chars: 2500    # pro Antrag (an einem Leerzeichen gekürzt)
     max_chars: 6000          # Anträge pro Artikel, immer vor den Voten im Auftrag
+    # Antrag, der nur auf den Beschluss des anderen Rats verweist: dazu dessen Anträge zum
+    # selben Artikel, zusammen höchstens max_reference_chars (seit 0.24.0)
+    refer_pattern: "Beschluss des (?P<council>Ständerat|Nationalrat)(?:e?s)?\\b"
+    max_reference_chars: 2500
     # Haltung im Satz, die einen Antrag dieser Art im Auftrag braucht (stance_without_motion)
     stance_terms:
       majority: "\\bMehrheit"
@@ -1290,11 +1329,27 @@ vorlagen_probe:
     # Artikel mit Sachüberschrift in pdftotext -layout: «Art. 2a      Zweck»
     heading_pattern: "^\\s*Art\\.\\s*(?P<number>\\d+[a-z]*)\\s{2,}(?P<heading>\\S.*?)\\s*$"
     # Wörter, die keinen Erlass bezeichnen («Anhang 1 - BHÜG Art. 2» sucht nach «BHÜG»)
-    law_stopwords: [Anhang, Ziffer, Ziff, Abschnitt, Änderung, Bundesgesetz, über, und, der, die, das]
+    law_stopwords: [Anhang, Ziffer, Ziff, Abschnitt, Änderung, Bundesgesetz, über, und, der, die, das,
+                    des, den, dem, für, von, vom, zur, zum, bei, Titel, Ingress, Gliederungstitel, nach, vor]
+    # Erlasse im Entwurf (seit 0.24.0, docs/texte.md «Probelauf Kurzbeschrieb Vorlagen», Artikel)
+    article_pattern: "^\\s*Art\\.\\s*(?P<number>\\d+[a-z]*)\\b"   # auch ohne Sachüberschrift
+    annex_pattern: "^\\s*Anhang(?:\\s+(?P<number>\\d+))?\\s*$"
+    attachment_pattern: "^\\s*Beilage\\s+(?P<title>zu[rm]?\\s+(?!Anhang).*?)\\s*$"
+    list_pattern: "Erlasse werden wie folgt geändert:\\s*$"
+    item_pattern: "^\\s*(?P<number>\\d+)\\.\\s+(?!Kapitel|Abschnitt|Titel)[A-ZÄÖÜ]"
+    title_end_pattern: "^\\s*(?:vom …|I$|Art\\.|Die Bundesversammlung|Das .* wird wie folgt)"
+    drop_line_pattern: "^\\s*(?:\\d+\\s*/\\s*\\d+|\\d{1,3}\\s+(?:SR|AS|BBl)\\s.*)\\s*$"
+    header_pattern: "\\bBBl\\s+\\d{4}\\s+\\d+\\s*$"
+    footnote_year_pattern: "\\b((?:18|19|20)\\d{2})\\d{1,3}\\b"   # Fussnote an der Jahreszahl
+  # Entwurf einer Kommission statt des Bundesrats, erkennbar am amtlichen Titel (seit 0.24.0)
+  authors:
+    commission_pattern: "\\(Entwurf der [A-Z]+-(?P<chamber>[NS])\\b"
+    government_pattern: "\\bBundesrat\\w*\\s+(?:schlägt|will|möchte|beantragt|plant)|schlägt der Bundesrat|laut Botschaft"
   votes:
     # Nicht pro Artikel, sondern zur Vorlage (Beratung des Kurzbeschriebs der Vorlage)
     skip_subject: "Schlussabst|Gesamtabst|Eintreten|Rückweis|Ordnungsantrag"
-    article_pattern: "Art\\.\\s*(?P<number>\\d+[a-z]*)"
+    # «Art. 41 d Abs. 1» (Leerzeichen vor einem einzelnen Buchstaben) gilt als Art. 41d
+    article_pattern: "Art\\.\\s*(?P<number>\\d+(?:\\s[a-z](?![\\w.])|[a-z]*))"
     # Erlass vor dem Artikel: ein Strich mit Leerraum davor (oder Halbgeviert- und Geviertstrich
     # mit Leerraum danach) wird « - », sonst Leerraum einfach («WAK-N» bleibt)
     law_dash_pattern: "\\s+[-\u2013\u2014]\\s*|\\s*[\u2013\u2014]\\s+"
@@ -1316,9 +1371,13 @@ vorlagen_probe:
     min_chars: 15
     max_chars: 300
     # wo ein Belegzitat wörtlich stehen muss, in dieser Folge (Fundstelle = erster Treffer)
-    sources: [antrag, beratung, entwurf, botschaft]
-  # Aussagen über Ergebnisse (die zeigt der Monitor aus den Abstimmungen)
-  result_pattern: "\\b(?:angenommen|abgelehnt|setzte sich durch|folgte(?:n)? (?:der|dem)|stimmte|Stimmen\\b|gutgeheissen)"
+    # (abstimmung: Gegenstand und Bedeutung von Ja und Nein, seit 0.24.0)
+    sources: [antrag, beratung, entwurf, botschaft, abstimmung]
+  # Aussagen über Ergebnisse (die zeigt der Monitor aus den Abstimmungen). «stimmte … zu» ist
+  # eine Haltung und erlaubt, ausser bei einem Rat (seit 0.24.0)
+  result_pattern: "\\b(?:angenommen|abgelehnt|setzte sich durch|folgte(?:n)? (?:der|dem)|Stimmen\\b|gutgeheissen)|(?:rat|räte|kammer)\\s+stimmten?\\b|\\bstimmten?\\b(?!.*\\bzu\\b)"
+  # Satz pro Artikel, der nur auf anderes verweist statt den Inhalt zu nennen (no_content)
+  no_content_pattern: "Beschluss des (?:Ständerat|Nationalrat)|Fassung des (?:Ständerat|Nationalrat|Bundesrat)|gelten(?:de[mns]?) Recht"
   levels:
     missing_text: fail
     quote_missing: fail
@@ -1326,6 +1385,11 @@ vorlagen_probe:
     number_not_in_source: fail
     person_name: warn        # seit 0.23.0 Hinweis (Namen dürfen stehen, 0.22.0)
     result_statement: fail
+    foreign_script: fail     # Buchstaben einer anderen Schrift, in jeder Sprache
+    wrong_term: fail         # falscher Fachbegriff in der Übersetzung (translate.term_checks)
+    term_hint: warn          # unüblicher Fachbegriff in der Übersetzung
+    wrong_author: fail       # Bundesrat als Urheber beim Entwurf einer Kommission
+    no_content: warn         # Satz verweist nur, ohne Inhalt
     name_mask: fail          # seit 0.23.0: kein «[Name]» in einem erscheinenden Satz
     banned_term: warn
     too_long: warn
