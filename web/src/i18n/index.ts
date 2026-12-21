@@ -83,6 +83,12 @@ export function formatDayRange(from: string, to: string, m: Messages): string {
   return from === to ? f.format(parseDate(from)) : f.formatRange(parseDate(from), parseDate(to))
 }
 
+// Zeitraum kurz, z. B. «28.–30. Sept. 2026»; ein Tag allein «7. Dez. 2026»
+export function formatDayRangeShort(from: string, to: string, m: Messages): string {
+  const f = new Intl.DateTimeFormat(m.locale, { day: 'numeric', month: 'short', year: 'numeric' })
+  return from === to ? f.format(parseDate(from)) : f.formatRange(parseDate(from), parseDate(to))
+}
+
 // Monat und Jahr, z. B. «Dezember 2023»
 export function formatMonthYear(iso: string, m: Messages): string {
   return new Intl.DateTimeFormat(m.locale, { month: 'long', year: 'numeric' }).format(parseDate(iso))

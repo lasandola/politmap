@@ -1,17 +1,18 @@
 import { useCallback, useEffect, useId, useMemo, useRef } from 'react'
-import type { BusinessAcross, BusinessVorlagen, CouncilKey, GroupCode, Lang, VorlageSentence } from '../data/types'
+import type { BusinessAcross, BusinessVorlagen, CouncilKey, GroupCode, VorlageSentence } from '../data/types'
 import { formatDay, useI18n } from '../i18n'
 import { plainNumeral } from '../i18n/subjects'
 import { AiIcon } from '../icons/ui'
 import { Link } from '../layout/Link'
 import { keptScroll, useKept } from '../lib/keep'
 import { prefersReducedMotion } from '../lib/motion'
-import { type DecisionClass, type DraftJourney, journeyOfDraft, reiseOf } from '../lib/reise'
+import { isBusinessKey } from '../lib/keyVote'
+import { type DecisionClass, type DraftJourney, inCouncils, journeyOfDraft, reiseOf, stepsOf } from '../lib/reise'
 import { businessPath, sectionPath } from '../lib/route'
 import { localizedUrl } from '../lib/votes'
-import { type VlChapter, type VlDraft, type VlEntry, chaptersOf, draftAnchor, isReviewed, parseVoteAnchor, voteAnchor, navUseful, sentenceIn, shortTitles, vorlagenView } from '../lib/vorlagen'
+import { type PlacedVote, type VlChapter, type VlDraft, type VlEntry, chaptersOf, draftAnchor, isReviewed, parseVoteAnchor, voteAnchor, navUseful, sentenceIn, shortTitles, vorlagenView } from '../lib/vorlagen'
 import { chapterName } from '../lib/vorlagenText'
-import { DecisionList, DraftReise, draftState } from './Reise'
+import { DraftSteps } from './Reise'
 import { StationRow } from './StationRow'
 import { type VlNavDraft, VorlagenNav } from './VorlagenNav'
 
@@ -169,11 +170,17 @@ interface Patterns {
   majority: GroupCode[][]
 }
 
+// Bis zu so vielen Abstimmungen stehen alle in der Karte, ohne Knopf (reine Darstellung); ebenso, wenn alle
+// entscheidend sind
+const ALL_SHOWN_MAX = 3
+
 interface DraftView {
   d: VlDraft
   journey: DraftJourney
   id: string
   chapters: VlChapter[]
+  few: boolean // wenige oder nur entscheidende Abstimmungen: immer alle sichtbar
+  flat: boolean // dazu ohne Sätze zu Artikeln: nur die Zeilen, ohne Kapitel
   title: string
   titleLang: 'de' | undefined
 }
@@ -186,6 +193,7 @@ const soloOf = (c: VlChapter): VlEntry | null => (c.entries.length === 1 && (c.e
 function targetOf(views: DraftView[], id: string): { draft: string; entry: string | null } | null {
   for (const v of views) {
     if (v.id === id) return { draft: v.id, entry: null }
+    if (v.flat) continue
     for (const c of v.chapters) {
       if (c.id === id) return { draft: v.id, entry: soloOf(c)?.id ?? null }
       const e = soloOf(c) ? undefined : c.entries.find((x) => x.id === id)
@@ -207,9 +215,12 @@ const hashId = () => {
 // Kapitel, sonst die Vorlage
 function hashTarget(views: DraftView[]): string {
   const id = hashId()
+  // Kapitel und Artikel einer Vorlage ohne sichtbare Kapitel: der Anker führt zur Vorlage
+  const flat = views.find((v) => v.flat && v.chapters.some((c) => c.id === id || c.entries.some((e) => e.id === id)))
+  if (flat) return flat.id
   const ref = parseVoteAnchor(id)
   if (!ref) return id
-  const chapters = views.flatMap((v) => v.chapters)
+  const chapters = views.flatMap((v) => (v.flat ? [] : v.chapters))
   for (const c of chapters)
     for (const e of c.entries) if (e.votes.some((p) => p.council === ref.council && p.vote.id === ref.voteId)) return soloOf(c) ? c.id : e.id
   return ref.draft
@@ -253,8 +264,8 @@ export function draftsOf(item: BusinessAcross, vorlagen: BusinessVorlagen | null
     .filter((x) => x.journey.rounds.length > 0)
 }
 
-// Abschnitt der Geschäftsseite: jede Vorlage eine Karte mit Satz und Reise, die Abstimmungen zugeklappt
-// (bei einer einzigen Vorlage offen); ein Anker (#vorlage-1, auch eines Kapitels oder Artikels) öffnet seine
+// Abschnitt der Geschäftsseite: jede Vorlage eine Karte mit Satz, Reise und entscheidenden Abstimmungen, alle
+// Abstimmungen zugeklappt (bei einer einzigen Vorlage offen); ein Anker (#vorlage-1, auch eines Kapitels oder Artikels) öffnet seine
 // Vorlage. Offen und zu merkt lib/keep.ts pro Verlaufseintrag.
 export function VorlagenVotes({ item, vorlagen, classes, patterns }: { item: BusinessAcross; vorlagen: BusinessVorlagen | null; classes: Map<string, DecisionClass> | null; patterns: Patterns[] }) {
   const { lang, m } = useI18n()
@@ -263,11 +274,15 @@ export function VorlagenVotes({ item, vorlagen, classes, patterns }: { item: Bus
       draftsOf(item, vorlagen, classes).map(({ d, journey }) => {
         const own = (d.title?.[lang] ?? '').trim()
         const de = (d.title?.de ?? '').trim()
+        const chapters = chaptersOf(d)
+        const few = d.votes.length <= ALL_SHOWN_MAX || d.votes.every((p) => isBusinessKey(p.vote))
         return {
           d,
           journey,
           id: draftAnchor(d.number),
-          chapters: chaptersOf(d),
+          chapters,
+          few,
+          flat: few && !chapters.some((c) => c.entries.some((e) => e.articles.length)),
           title: own || de || (d.number == null ? m.rd.biz.loose : m.rd.biz.draft(String(d.number))),
           titleLang: !own && de ? 'de' : undefined,
         }
@@ -279,8 +294,9 @@ export function VorlagenVotes({ item, vorlagen, classes, patterns }: { item: Bus
   const [open, setOpen] = useKept<Record<string, boolean>>('vl:open', {})
   const [entriesOpen, setEntriesOpen] = useKept<Record<string, boolean>>('vl:grp', {})
   const reviewed = !!vorlagen && isReviewed(vorlagen, lang)
-  const isOpen = (id: string) => open[id] ?? (sole || first?.draft === id)
-  const isEntryOpen = (id: string) => entriesOpen[id] ?? (sole || first?.entry === id)
+  const running = inCouncils(item.business)
+  const isOpen = (v: DraftView) => v.few || (open[v.id] ?? (sole || first?.draft === v.id))
+  const isEntryOpen = (v: DraftView, id: string) => entriesOpen[id] ?? (sole || v.few || first?.entry === id)
 
   const listRef = useRef<HTMLDivElement>(null)
   // Ziel des letzten Sprungs, bis jemand selbst scrollt (viz/VorlagenNav.tsx)
@@ -343,7 +359,7 @@ export function VorlagenVotes({ item, vorlagen, classes, patterns }: { item: Bus
     if (!navUseful(views)) return null
     const short = shortTitles(views.map((v) => v.title))
     return views.map(
-      (v, i): VlNavDraft => ({ id: v.id, number: v.d.number, title: v.title, short: short[i], titleLang: v.titleLang, votes: v.d.votes.length, chapters: v.chapters, open: open[v.id] ?? (sole || first?.draft === v.id) }),
+      (v, i): VlNavDraft => ({ id: v.id, number: v.d.number, title: v.title, short: short[i], titleLang: v.titleLang, votes: v.d.votes.length, chapters: v.flat ? [] : v.chapters, open: v.few || (open[v.id] ?? (sole || first?.draft === v.id)) }),
     )
   }, [views, open, first, sole])
 
@@ -357,15 +373,14 @@ export function VorlagenVotes({ item, vorlagen, classes, patterns }: { item: Bus
               key={v.id}
               view={v}
               sole={sole}
-              vorlagen={vorlagen}
+              running={running}
               item={item}
               patterns={patterns}
               reviewed={reviewed}
-              open={isOpen(v.id)}
-              onToggle={() => setOpen((o) => ({ ...o, [v.id]: !isOpen(v.id) }))}
-              isEntryOpen={isEntryOpen}
-              toggleEntry={(id) => setEntriesOpen((o) => ({ ...o, [id]: !isEntryOpen(id) }))}
-              lang={lang}
+              open={isOpen(v)}
+              onToggle={() => setOpen((o) => ({ ...o, [v.id]: !isOpen(v) }))}
+              isEntryOpen={(id) => isEntryOpen(v, id)}
+              toggleEntry={(id) => setEntriesOpen((o) => ({ ...o, [id]: !isEntryOpen(v, id) }))}
               m={m}
             />
           ))}
@@ -394,51 +409,64 @@ interface EntryProps {
   m: Msgs
 }
 
-// Bis zu so vielen Tagen steht die Reise neben dem Text, sonst darunter in voller Breite (reine Darstellung)
-const SIDE_MAX_ROUNDS = 5
-
-function VlDraftCard({ view, sole, vorlagen, open, onToggle, lang, ...rest }: { view: DraftView; sole: boolean; vorlagen: BusinessVorlagen | null; open: boolean; onToggle: () => void; lang: Lang } & EntryProps) {
-  const { d, journey, id, chapters, title, titleLang } = view
+// Karte einer Vorlage: Titel, Satz, Reise, entscheidende Abstimmungen, dann der Knopf für alle. Sind alle offen,
+// weichen die entscheidenden Zeilen, damit keine Abstimmung zweimal dasteht.
+function VlDraftCard({ view, sole, running, open, onToggle, ...rest }: { view: DraftView; sole: boolean; running: boolean; open: boolean; onToggle: () => void } & EntryProps) {
+  const { d, journey, id, chapters, few, flat, title, titleLang } = view
   const { item, patterns, reviewed, m } = rest
   const hId = useId()
   const bodyId = useId()
-  const kicker = d.number ? m.rd.biz.draft(String(d.number)) : ''
-  const state = draftState(journey.row, lang, m)
-  const side = !sole && journey.rounds.length <= SIDE_MAX_ROUNDS
+  const kicker = d.number && !sole ? m.rd.biz.draft(String(d.number)) : ''
+  const steps = useMemo(() => stepsOf(journey, running), [journey, running])
+  const rows = flat ? d.votes : open ? [] : d.votes.filter((p) => isBusinessKey(p.vote))
   return (
-    <article className={`card vl-draft${open ? ' is-open' : ''}`} id={id} data-vl="draft" aria-labelledby={hId}>
-      <div className={`vl-top${side ? ' is-side' : ''}`}>
-        <div className="vl-draft-t">
-          {((kicker && !sole) || state) && (
-            <p className="vl-kicker">
-              {kicker && !sole && <strong>{kicker}</strong>}
-              {state && <span>{state}</span>}
-            </p>
-          )}
-          {/* Einzige Vorlage: der Titel steht schon im Kopf der Seite */}
-          <h3 id={hId} className={sole ? 'visually-hidden' : undefined} lang={titleLang} tabIndex={-1}>
-            {title}
-          </h3>
-          {d.draft?.sentence && <VlSentence s={d.draft.sentence} reviewed={reviewed} keptId={id} plain />}
-          <DecisionList row={journey.row} />
-        </div>
-        <DraftReise item={item} journey={journey} label={kicker} patterns={patterns} vorlagen={vorlagen} full={sole} />
+    <article className={`card vl-draft${open && !flat ? ' is-open' : ''}`} id={id} data-vl="draft" aria-labelledby={hId}>
+      <div className="vl-draft-t">
+        {kicker && <p className="vl-kicker">{kicker}</p>}
+        {/* Einzige Vorlage: der Titel steht schon im Kopf der Seite */}
+        <h3 id={hId} className={sole ? 'visually-hidden' : undefined} lang={titleLang} tabIndex={-1}>
+          {title}
+        </h3>
+        {d.draft?.sentence && <VlSentence s={d.draft.sentence} reviewed={reviewed} keptId={id} plain />}
       </div>
-      {d.votes.length > 0 && (
-        <button type="button" className="vl-toggle" aria-expanded={open} aria-controls={bodyId} onClick={onToggle}>
+      <DraftSteps steps={steps} />
+      {rows.length > 0 && <VoteRows votes={rows} label={flat ? m.rd.biz.allVotesRow : m.vorlagen.keyVotes} item={item} patterns={patterns} />}
+      {!few && (
+        <button type="button" className="btn btn-secondary vl-all" aria-expanded={open} aria-controls={bodyId} onClick={onToggle}>
           <span>{open ? m.vorlagen.hide : m.vorlagen.show(d.votes.length)}</span>
-          {kicker && !sole && <span className="visually-hidden">{`, ${kicker}`}</span>}
+          {kicker && <span className="visually-hidden">{`, ${kicker}`}</span>}
           <svg className="rd-chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
       )}
-      <div className="vl-body" id={bodyId} hidden={!open}>
-        {chapters.map((c) => (
-          <VlChapterBlock key={c.id} c={c} loose={d.number == null} {...rest} />
-        ))}
-      </div>
+      {!flat && (
+        <div className="vl-body" id={bodyId} hidden={!open}>
+          {chapters.map((c) => (
+            <VlChapterBlock key={c.id} c={c} loose={d.number == null} {...rest} />
+          ))}
+        </div>
+      )}
     </article>
+  )
+}
+
+function VoteRows({ votes, id, label, item, patterns }: { votes: PlacedVote[]; id?: string; label?: string; item: BusinessAcross; patterns: Patterns[] }) {
+  return (
+    <ul className="rd-rows vl-rows" id={id} aria-label={label}>
+      {votes.map((p) => (
+        <StationRow
+          key={`${p.council}-${p.vote.id}`}
+          v={p.vote}
+          lane={p.council}
+          scope={String(p.sessionId)}
+          groups={item.groups[p.council] ?? []}
+          majorities={patterns.find((x) => x.council === p.council)?.majority ?? []}
+          withCouncil
+          withDraft={false}
+        />
+      ))}
+    </ul>
   )
 }
 
@@ -525,22 +553,7 @@ function EntryBody({ e, rowsId, item, patterns, reviewed }: { e: VlEntry; rowsId
           <VlSentence s={a.sentence} bulletin={a.bulletin} reviewed={reviewed} keptId={e.articles.length > 1 ? `${e.id}:${a.key}` : e.id} />
         </div>
       ))}
-      {e.votes.length > 0 && (
-        <ul className="rd-rows vl-rows" id={rowsId}>
-          {e.votes.map((p) => (
-            <StationRow
-              key={`${p.council}-${p.vote.id}`}
-              v={p.vote}
-              lane={p.council}
-              scope={String(p.sessionId)}
-              groups={item.groups[p.council] ?? []}
-              majorities={patterns.find((x) => x.council === p.council)?.majority ?? []}
-              withCouncil
-              withDraft={false}
-            />
-          ))}
-        </ul>
-      )}
+      {e.votes.length > 0 && <VoteRows votes={e.votes} id={rowsId} item={item} patterns={patterns} />}
     </>
   )
 }

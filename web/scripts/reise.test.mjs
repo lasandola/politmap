@@ -2,7 +2,7 @@
 // Geschäftsseite. Zahlen und Schlüssel erfunden, Klassen wie im Export unter source.rules. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { decisionClasses, reiseGeometry, reiseOf, routePath, squareRows } from '../src/lib/reise.ts'
+import { decisionClasses, inCouncils, journeyOfDraft, reiseOf, stepsOf } from '../src/lib/reise.ts'
 
 const rules = { stories: { decision_classes: { adopted: ['a1'], agreed: ['g1'], difference: ['d1'], rejected: ['r1'] } } }
 const name = (de) => ({ de, fr: de, it: de })
@@ -73,15 +73,6 @@ test('ohne Entwürfe im Export: alle Abstimmungen lose, keine Zeilen', () => {
   assert.equal(r.loose[0].length, 1)
 })
 
-test('Lage: Mindestschritt, Kästchen pro Reihe, Pfad mit Kurve bei Bahnwechsel', () => {
-  const g = reiseGeometry(3, 200, 30, 44, 100)
-  assert.equal(g.step, 44)
-  assert.ok(g.width > 200)
-  assert.equal(squareRows(0, 4), 0)
-  assert.equal(squareRows(9, 4), 3)
-  assert.equal(routePath([{ x: 0, y: 10 }, { x: 10, y: 10 }, { x: 20, y: 50 }]), 'M0 10 L10 10 C15 10 15 50 20 50')
-})
-
 test('Räte einig: «Schluss» nur, wenn eine Schlussabstimmung sicher aussteht', () => {
   const agreedDraft = (number, title) => ({
     number,
@@ -112,4 +103,55 @@ test('Räte einig: «Schluss» nur, wenn eine Schlussabstimmung sicher aussteht'
   // Schlussabstimmung zur Vorlage schon in den Daten: nicht mehr offen
   const final = { ...vote('9', '2026-12-19T08:00:00', 1), voteType: 'final' }
   assert.deepEqual(tails([agreedDraft(1, 'Bundesgesetz über X')], open, [final]), [{ kind: 'agreed', finalPending: false }])
+})
+
+// Schritte einer Vorlage aus Beschlüssen [Tag, Rat, Schlüssel, Name] und Abstimmungen [Tag, Rat, Typ, Ergebnis]
+const steps = (decisions, votes = [], { status = 'In Beratung', title = 'Bundesbeschluss', running = true } = {}) => {
+  const placed = votes.map(([date, council, voteType, outcome = 'accepted'], i) => {
+    const v = { ...vote(`${i}`, `${date}T10:00:00`, 1), voteType }
+    return { council, vote: { ...v, result: { ...v.result, outcome } } }
+  })
+  const stations = ['nr', 'sr'].map((c) => station(c, placed.filter((p) => p.council === c).map((p) => p.vote)))
+  const drafts = [{ number: 1, title: name(title), firstCouncil: 'SR', decisions: decisions.map(([date, council, key, n = key]) => ({ date, council, key, name: name(n) })) }]
+  const { rows } = reiseOf({ stations, business: { drafts, status: name(status) } }, decisionClasses(rules))
+  return stepsOf(journeyOfDraft(rows[0] ?? null, placed), running)
+}
+const brief = (list) => list.map((s) => [s.councils.join('+'), s.from, s.to, s.cls, s.open])
+
+test('Schritte: Runden desselben Rats zusammen, letzter Beschluss zählt, dann der andere Rat', () => {
+  const s = steps([['2026-09-28', 'SR', 'x', 'Beginn'], ['2026-09-30', 'SR', 'a1'], ['2026-12-07', 'NR', 'x'], ['2026-12-16', 'NR', 'd1']], [['2026-12-08', 'nr', 'detail']])
+  assert.deepEqual(brief(s), [
+    ['sr', '2026-09-28', '2026-09-30', 'adopted', null],
+    ['nr', '2026-12-07', '2026-12-16', 'difference', null],
+    ['sr', null, null, null, 'again'],
+  ])
+  assert.deepEqual(s[0].decisions.map((d) => d.name.de), ['a1'])
+})
+
+test('Schritte: Schlussabstimmungen beider Räte am selben Tag sind einer, Zeichen aus dem Ergebnis', () => {
+  const decisions = [['2026-09-21', 'NR', 'a1'], ['2026-12-01', 'SR', 'g1'], ['2026-12-18', 'NR', 'x', 'Ablehnung in der Schlussabstimmung'], ['2026-12-18', 'SR', 'x', 'Annahme in der Schlussabstimmung']]
+  const s = steps(decisions, [['2026-12-18', 'nr', 'final', 'rejected'], ['2026-12-18', 'sr', 'final']])
+  assert.deepEqual(brief(s).at(-1), ['nr+sr', '2026-12-18', '2026-12-18', 'rejected', null])
+  assert.deepEqual(s.at(-1).outcomes, { nr: 'rejected', sr: 'accepted' })
+  assert.equal(s.length, 3)
+  assert.equal(steps([], [['2026-12-18', 'nr', 'final'], ['2026-12-18', 'sr', 'final']]).at(-1).cls, 'adopted')
+  // Einigungskonferenz: gleicher Tag, ein Schritt; andere Beschlüsse am selben Tag bleiben getrennt
+  assert.equal(steps([['2026-12-17', 'NR', 'x', 'Gemäss Einigungskonferenz'], ['2026-12-17', 'SR', 'x', 'Gemäss Einigungskonferenz']]).length, 1)
+  assert.equal(steps([['2026-12-17', 'NR', 'a1'], ['2026-12-17', 'SR', 'd1']]).filter((x) => !x.open).length, 2)
+})
+
+test('Schritte: offenes Ende nur, solange die Räte beraten', () => {
+  const first = [['2026-09-21', 'SR', 'a1']]
+  assert.deepEqual(brief(steps(first)).at(-1), ['nr', null, null, null, 'undecided'])
+  assert.equal(steps(first, [], { running: false }).length, 1)
+  // Der Nationalrat stimmt schon ab, ohne Beschluss: sein Schritt ist der offene
+  assert.deepEqual(brief(steps(first, [['2026-12-01', 'nr', 'detail']])).at(-1), ['nr', '2026-12-01', '2026-12-01', null, 'undecided'])
+  assert.deepEqual(brief(steps([], [['2026-12-01', 'nr', 'detail']])), [['nr', '2026-12-01', '2026-12-01', null, 'undecided']])
+  assert.deepEqual(brief(steps([...first, ['2026-12-01', 'NR', 'g1']], [], { title: 'Bundesgesetz' })).at(-1), ['nr+sr', null, null, null, 'final'])
+  // Im ersten Rat abgelehnt: der andere hat noch nicht beschlossen
+  assert.deepEqual(brief(steps([['2026-12-01', 'NR', 'r1']])).at(-1), ['sr', null, null, null, 'undecided'])
+  assert.equal(inCouncils({ status: name('Mehrere Entwürfe in Beratung'), type: { code: 'X' } }), true)
+  assert.equal(inCouncils({ status: name('Erledigt'), type: { code: 'X' } }), false)
+  assert.equal(inCouncils({ status: name('Überwiesen an den Bundesrat'), type: { code: 'MOTION' } }), false)
+  assert.equal(inCouncils({ status: name('In Kommission'), type: { code: 'POSTULAT' } }), false)
 })

@@ -56,7 +56,7 @@ export function StationRow({
           <span aria-hidden="true">{m.sessionPage.result(v.result.yes, v.result.no)}</span>
           <span className="visually-hidden">{`${m.sessionPage.resultSpoken(v.result.yes, v.result.no)}, ${m.vote[v.result.outcome]}`}</span>
         </span>
-        {/* Mehrheit nach Namen statt «Muster 1» (Sar, 19.12.2026): die Reise zeigt keine Musterfarben mehr */}
+        {/* Mehrheit nach Namen statt «Muster 1» (Sar, 19.12.2026) */}
         <span className="rd-row-pat">
           <span className="rd-row-pat-t">{v.filtered ? m.votes.notCounted : pi != null && majorities[pi] ? m.rd.biz.rowMajority(stationMajorityName(v, groups, majorities[pi], lang, m)) : m.rd.biz.rowRest}</span>
         </span>

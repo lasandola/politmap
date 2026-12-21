@@ -1,7 +1,8 @@
 import type { BusinessAcross, BusinessDraft, BusinessStation, CouncilKey, DraftText, LocalizedText } from '../data/types'
 
 // «Reise durch beide Räte» auf der Geschäftsseite (docs/ui.md, Learning Nuggets): pro Vorlage eine
-// Zickzack-Linie zwischen den Bahnen der Räte. Reine Helfer ohne React, geprüft in scripts/reise.test.mjs. Gezählt wird nichts: Beschlüsse kommen unverändert aus
+// kurze Folge von Schritten durch die Räte. Reine Helfer ohne React, geprüft in scripts/reise.test.mjs.
+// Gezählt wird nichts: Beschlüsse kommen unverändert aus
 // business.drafts der Schale, Abstimmungen aus den Stationen. Die Klasse eines Beschlusses
 // (beschlossen, zugestimmt, Differenz, abgelehnt) steht in den Regeln (rules.yaml
 // stories.decision_classes, im Export unter source.rules), nie im Code.
@@ -146,8 +147,7 @@ function tailOf(nodes: ReiseNode[]): ReiseTail {
 }
 
 // Reise einer einzelnen Vorlage: eigene Achse, nur mit den Runden, an denen sie einen Beschluss oder eine
-// Abstimmung hat. Die Abstimmungen kommen aus derselben Liste wie die Zeilen darunter (vorlagenView), damit
-// Kästchen und Anzahl übereinstimmen.
+// Abstimmung hat. Die Abstimmungen kommen aus derselben Liste wie die Zeilen darunter (vorlagenView).
 export interface DraftJourney {
   rounds: Round[]
   row: ReiseRow | null
@@ -171,51 +171,81 @@ export function journeyOfDraft(row: ReiseRow | null, placed: { council: CouncilK
   return { rounds, row: row && { ...row, nodes, votes }, votes }
 }
 
-// Offenes Ende rechts der letzten Runde (Schlussabstimmung oder der andere Rat)
-export const opensAhead = (t: ReiseTail) => t?.kind === 'difference' || t?.kind === 'pending' || (t?.kind === 'agreed' && t.finalPending)
-
-// Lage der Grafik (Pixel). Spalte pro Runde plus eine für «Schluss»; Kästchen über der oberen und
-// unter der unteren Bahn, so viele pro Reihe, wie in eine Spalte passen.
-export interface ReiseGeometry {
-  x0: number
-  step: number
-  width: number
-  xs: number[]
-  xEnd: number
-  per: number // Kästchen pro Reihe
-  sq: number // Seite eines Kästchens
-  gap: number // Abstand der Kästchen
+// Einfache Reise auf der Karte der Vorlage: aufeinanderfolgende Runden desselben Rats sind ein Schritt,
+// Schlussabstimmungen (und Beschlüsse zur Einigungskonferenz) beider Räte am selben Tag zusammen einer
+export interface ReiseStep {
+  councils: CouncilKey[] // zwei: «Beide Räte»
+  from: string | null // erster und letzter Tag; null: offener Schritt ohne Tag
+  to: string | null
+  decisions: ReiseNode[] // letzter amtlicher Beschluss je Rat, leer ohne Beschluss
+  final: boolean // Schlussabstimmung
+  outcomes: Partial<Record<CouncilKey, StationVote['result']['outcome']>> // Ergebnis der Schlussabstimmung je Rat
+  cls: DecisionClass | null // Zeichen; null: noch kein Beschluss
+  // Noch offen (gestrichelt): Rat ohne Beschluss, wieder am Zug nach einer Differenz, Schlussabstimmung steht aus
+  open: 'undecided' | 'again' | 'final' | null
 }
 
-export const SQ = 8
-export const SQ_GAP = 2
+// Amtlicher Wortlaut der Beschlüsse, die beide Räte am selben Tag zum selben Gegenstand fassen
+const JOINT = ['Schlussabstimmung', 'Einigungskonferenz']
 
-export function reiseGeometry(rounds: number, available: number, labelWidth: number, minStep: number, maxStep: number, end = true, sq = SQ, gap = SQ_GAP): ReiseGeometry {
-  const x0 = labelWidth + 22
-  const cols = rounds + (end ? 1 : 0)
-  const step = Math.max(minStep, Math.min(maxStep, (available - x0 - 28) / Math.max(1, cols - 0.5)))
-  const xs = Array.from({ length: rounds }, (_, i) => x0 + i * step)
-  const xEnd = x0 + rounds * step
-  const per = Math.max(2, Math.floor((step - 6) / (sq + gap)))
-  return { x0, step, width: Math.ceil((end ? xEnd : xEnd - step) + 28), xs, xEnd, per, sq, gap }
+// Beraten die Räte das Geschäft noch? Nur dann steht ein offenes Ende. Nie bei Postulaten (sie gehen nur
+// an einen Rat, ParlG Art. 123 und 124) und nicht, sobald der amtliche Stand den Abschluss nennt.
+const STATUS_OUT = ['Erledigt', 'Überwiesen', 'Zurückgewiesen', 'Bericht', 'Abschreibungsantrag']
+export function inCouncils(b: { status?: LocalizedText; type?: { code: string } | null }): boolean {
+  const status = b.status?.de?.trim() ?? ''
+  return b.type?.code !== 'POSTULAT' && !STATUS_OUT.some((s) => status.startsWith(s))
 }
 
-// Reihen von Kästchen, die eine Runde braucht
-export function squareRows(n: number, per: number): number {
-  return n ? Math.ceil(n / per) : 0
-}
-
-// Pfad durch die Knoten: gerade auf derselben Bahn, sonst eine S-Kurve
-export function routePath(points: { x: number; y: number }[]): string {
-  let d = ''
-  points.forEach((p, i) => {
-    if (i === 0) {
-      d = `M${p.x} ${p.y}`
-      return
+export function stepsOf({ rounds, row, votes }: DraftJourney, running: boolean): ReiseStep[] {
+  const last = (i: number) => row?.nodes.filter((n) => n.round === i).at(-1) ?? null
+  const finals = (i: number) => votes[i].filter((v) => v.voteType === 'final')
+  const jointKind = (i: number) => JOINT.find((w) => last(i)?.name.de?.includes(w)) ?? (finals(i).length ? JOINT[0] : null)
+  const isJoint = (i: number) => rounds[i + 1]?.date === rounds[i]?.date && jointKind(i) != null && jointKind(i) === jointKind(i + 1)
+  const steps: ReiseStep[] = []
+  const step = (at: number[]): ReiseStep => {
+    const councils = [...new Set(at.map((i) => rounds[i].council))]
+    const decisions = councils.flatMap((c) => at.filter((i) => rounds[i].council === c).map(last).filter((n) => n != null).slice(-1))
+    const end = at.at(-1)!
+    const final = jointKind(end) === JOINT[0]
+    const outcomes: ReiseStep['outcomes'] = {}
+    if (final) for (const i of at) for (const v of finals(i)) outcomes[rounds[i].council] = v.result.outcome
+    // Die Regeln ordnen die Schlussabstimmung keiner Klasse zu: Zeichen aus dem Ergebnis der Abstimmung
+    const results = councils.map((c) => outcomes[c])
+    const cls = results.includes('rejected') ? 'rejected' : results.every((r) => r === 'accepted') ? 'adopted' : (decisions.at(-1)?.cls ?? null)
+    return { councils, from: rounds[at[0]].date, to: rounds[end].date, decisions, final, outcomes, cls, open: null }
+  }
+  let run: number[] = []
+  const flush = () => {
+    if (run.length) steps.push(step(run))
+    run = []
+  }
+  for (let i = 0; i < rounds.length; i++) {
+    if (isJoint(i)) {
+      flush()
+      steps.push(step([i, i + 1]))
+      i++
+      continue
     }
-    const q = points[i - 1]
-    const mx = (q.x + p.x) / 2
-    d += q.y === p.y ? ` L${p.x} ${p.y}` : ` C${mx} ${q.y} ${mx} ${p.y} ${p.x} ${p.y}`
-  })
-  return d
+    // Die Schlussabstimmung nur eines Rats steht für sich, sie gehört nicht zur Beratung davor
+    if (run.length && (rounds[run[0]].council !== rounds[i].council || (jointKind(i) === JOINT[0] && jointKind(run.at(-1)!) !== JOINT[0]))) flush()
+    run.push(i)
+  }
+  flush()
+
+  const tail = row?.tail
+  if (!running || !row) return steps
+  const ahead = (councils: CouncilKey[], open: ReiseStep['open']) => {
+    const end = steps.at(-1)
+    // Der nächste Rat berät schon, hat aber noch nicht beschlossen: sein Schritt ist der offene
+    if (open !== 'final' && end && end.councils.length === 1 && end.councils[0] === councils[0] && !end.decisions.length) end.open = 'undecided'
+    else steps.push({ councils, from: null, to: null, decisions: [], final: open === 'final', outcomes: {}, cls: null, open })
+  }
+  if (!tail) {
+    if (steps.length && !row.nodes.length) steps.at(-1)!.open = 'undecided'
+  } else if (tail.kind === 'agreed') {
+    if (tail.finalPending) ahead(['nr', 'sr'], 'final')
+  } else if (tail.kind === 'difference') ahead([tail.to], 'again')
+  else if (tail.kind === 'pending') ahead([tail.to], 'undecided')
+  else if (tail.otherOpen && tail.node.cls === 'rejected') ahead([other(tail.node.council)], 'undecided')
+  return steps
 }

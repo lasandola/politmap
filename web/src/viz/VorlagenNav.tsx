@@ -166,7 +166,14 @@ function VlToc({ drafts, place, onGo, scrollRef }: { drafts: VlNavDraft[]; place
                     <span lang={d.titleLang}>{d.title}</span>
                   </span>
                 </a>
-                {d.votes > 0 && (
+                {/* Alle Abstimmungen stehen schon in der Karte: keine Kapitel, nur die Zahl */}
+                {d.votes > 0 && !d.chapters.length && (
+                  <span className="vl-toc-more is-plain">
+                    <span aria-hidden="true">{d.votes}</span>
+                    <span className="visually-hidden">{m.businessPage.votes(d.votes)}</span>
+                  </span>
+                )}
+                {d.votes > 0 && d.chapters.length > 0 && (
                   <button type="button" className="vl-toc-more" aria-expanded={open} aria-controls={listId} onClick={() => setManual({ at: place.draft, open: { ...byHand, [d.id]: !open } })}>
                     <span aria-hidden="true">{d.votes}</span>
                     <span className="visually-hidden">{`${d.number ? `${m.rd.biz.draft(String(d.number))}${m.punct.colon}` : ''}${m.businessPage.votes(d.votes)}, ${m.vorlagen.tocChapters}`}</span>

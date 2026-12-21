@@ -20,7 +20,6 @@ import { useReportHead } from '../lib/useReport'
 import { committeeNames, localizedUrl } from '../lib/votes'
 import { AiSummary } from '../viz/AiText'
 import { Nugget, ReiseFigure } from '../viz/Nugget'
-import { ReiseLegend } from '../viz/Reise'
 import { vorlagenOf } from '../lib/compat'
 import { draftsOf, VorlagenFoot, VorlagenVotes } from '../viz/Vorlagen'
 
@@ -151,7 +150,6 @@ export function BusinessPage({ item, standHeads }: { item: BusinessAcross; stand
 
       {item.stations.length > 0 && (
         <PageSection id="reise" title={m.businessPage.journeyTitle} sub={reiseLead(item, vorlagen, lang, m)} tone="grey">
-          <ReiseLegend item={item} classes={classes} />
           <VorlagenVotes item={item} vorlagen={vorlagen} classes={classes} patterns={patterns} />
           <Nugget id="differenzen" figure={() => <ReiseFigure />} />
           {vorlagen && <VorlagenFoot vorlagen={vorlagen} />}

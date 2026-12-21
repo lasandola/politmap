@@ -15,7 +15,6 @@
   --motion-feedback: 140ms;
   --motion-switch: 240ms;
   --motion-data: 600ms;
-  --motion-build: 1200ms;
   --motion-stagger: 30ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1); /* Erscheinen, Rückmeldung */
   --ease-move: cubic-bezier(0.5, 0, 0.2, 1); /* Gleiten zwischen zwei Werten */
@@ -4136,8 +4135,6 @@ main.page.st-page { padding-top: 0; }
 .sx-council-h { font: 700 14px/1.2 var(--font); }
 .tag-topic .topic-icon { color: var(--on-topic); }
 /* Seiten Geschäft, Geschäfte der Session, Abstimmung und Abstimmungen. Klassen mit Präfix rd-. */
-:root { --rd-pat-1: #003046; --rd-pat-rest: var(--grey-30); --rd-key-ring: var(--grey-100); }
-:root[data-theme='dark'] { --rd-pat-1: #c9dce8; --rd-pat-rest: #4a4a4a; --rd-key-ring: #ededed; }
 main.page.rd-page { gap: 0; padding-block: 0; }
 .rd-page > section, .rd-page > div { width: 100%; min-width: 0; }
 
@@ -4185,72 +4182,6 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .rd-facts dt { color: var(--sec); }
 .rd-facts dd { margin: 0; overflow-wrap: anywhere; }
 
-/* Reise durch beide Räte */
-.rd-reise { width: 100%; min-width: 0; }
-.rd-reise-scroll { overflow-x: auto; }
-.rd-reise-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.rd-reise-svg, .rd-reise-dates { display: block; overflow: visible; }
-.rd-band { fill: var(--surface); stroke: var(--rule); }
-.rd-band-t { font: 600 12px var(--font); fill: var(--sec); }
-.rd-date { font: 700 13px var(--font); fill: var(--ink); }
-.rd-lane { stroke: var(--panel); stroke-width: 10; stroke-linecap: round; }
-.rd-lane-t { font: 700 12px var(--font); fill: var(--sec); }
-.rd-route { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; }
-.rd-route.is-open { stroke: var(--open-line); stroke-width: 2.5; stroke-dasharray: 6 5; }
-.rd-end { fill: var(--surface); stroke: var(--open-line); stroke-width: 1.8; stroke-dasharray: 4 3; }
-.rd-next { fill: var(--surface); stroke: var(--open-line); stroke-width: 1.8; stroke-dasharray: 3 2.5; }
-.rd-node text { font: 800 15px var(--font); fill: var(--primary); }
-.rd-node.is-adopted circle { fill: var(--surface); stroke: var(--primary); stroke-width: 2.5; }
-.rd-node.is-agreed circle { fill: var(--done-bg); stroke: var(--primary); stroke-width: 1.5; }
-.rd-node.is-difference circle { fill: var(--surface); stroke: var(--open-line); stroke-width: 1.8; stroke-dasharray: 3 2.5; }
-.rd-node.is-rejected circle { fill: var(--panel); stroke: var(--muted-line); stroke-width: 1.5; }
-.rd-node.is-rejected path { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
-.rd-node.is-other circle { fill: var(--primary); }
-.rd-sq { stroke: none; fill: var(--rd-pat-1); }
-/* Reise ohne Muster (19.12.2026): Kästchen einfarbig, Muster in der Vorschau (Maus) oder in der Tageskarte (Touch) */
-.rd-swatch.rd-sq-swatch { background: var(--rd-pat-1); }
-.rd-swatch.rd-sq-swatch.is-key { background: var(--surface); box-shadow: inset 0 0 0 2px var(--rd-pat-1); }
-.rd-reise { position: relative; }
-.rd-reise a { cursor: pointer; }
-.rd-tip { z-index: 30; }
-.rd-reise:focus { outline: none; }
-/* Kurzbeschrieb des Artikels in der Vorschau der Reise */
-.rd-tip-ai { font: 400 13px/1.45 var(--sans); }
-.rd-tip-res { font: 400 14px/1.4 var(--sans); }
-.rd-tip-res strong { font-variant-numeric: tabular-nums; }
-.rd-tip-hint { font: 400 12px/1.4 var(--sans); color: var(--sec); }
-.rd-pat-line { display: inline-flex; align-items: center; gap: 10px; font: 400 13px/1.4 var(--sans); color: var(--sec); }
-.rd-pat-line .pattern { flex: none; }
-.rd-col-hit { fill: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.rd-col-sel { fill: var(--panel); stroke: var(--primary); stroke-width: 1.5; }
-.rd-pick-hint { margin: 10px 0 2px; font: 400 14px/1.4 var(--sans); color: var(--sec); display: flex; gap: 8px; align-items: center; }
-.rd-pick-hint::before { content: ''; flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--primary); box-shadow: inset 0 0 0 4px var(--surface), inset 0 0 0 9px var(--primary); }
-.rd-day { grid-column: 1 / -1; position: sticky; left: 0; box-sizing: border-box; margin: 8px 0 0; border-top: var(--hairline); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; scroll-margin: 110px 0 110px; }
-.rd-day-head { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px 36px; align-items: center; gap: 4px; }
-.rd-day-t { display: flex; flex-direction: column; gap: 2px; text-align: center; min-width: 0; }
-.rd-day-meta { font: 500 12px/1.3 var(--sans); color: var(--sec); }
-.rd-day-t strong { font: 700 15px/1.3 var(--sans); }
-.rd-day-nav, .rd-day-x { width: 44px; height: 44px; border-radius: 50%; border: var(--hairline); background: var(--surface); color: var(--ink); font: 400 24px/1 var(--sans); cursor: pointer; }
-.rd-day-x { width: 36px; height: 36px; border: 0; font-size: 22px; color: var(--sec); }
-@media (pointer: coarse) { .rd-day-x { width: 44px; height: 44px; } .rd-day-head { grid-template-columns: 44px minmax(0, 1fr) 44px 44px; } }
-.rd-day-nav:disabled { opacity: 0.35; cursor: default; }
-.rd-day-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.rd-day-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px; border-radius: var(--r-m); background: var(--panel); color: inherit; text-decoration: none; border-left: 3px solid transparent; }
-.rd-day-row.is-key { border-left-color: var(--rd-key-ring); }
-.rd-day-what { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.rd-day-what strong { font: 600 14px/1.35 var(--sans); }
-.rd-day-what .rd-pat-line { font-size: 13px; }
-.rd-day-res { font: 700 15px/1 var(--sans); font-variant-numeric: tabular-nums; }
-.rd-day-go { font: 400 20px/1 var(--sans); color: var(--sec); }
-.rd-day-empty { margin: 0; font: 400 14px/1.4 var(--sans); color: var(--sec); }
-.rd-sq.is-key { fill: var(--surface); stroke: var(--rd-pat-1); stroke-width: 2; }
-a:hover > .rd-sq { stroke: var(--focus); stroke-width: 2; }
-.rd-legend { display: flex; flex-direction: column; gap: 10px; }
-.rd-legend-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font: 400 14px/1.35 var(--font); }
-.rd-legend-row li { display: inline-flex; align-items: center; gap: 8px; }
-.rd-legend-k { font-weight: 600; }
-.rd-swatch { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: var(--rd-pat-rest); }
-.rd-swatch.is-key { box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 3px var(--rd-key-ring); }
 .rd-stations { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
 
 /* Aufklapper und Zeilen */
@@ -4864,8 +4795,6 @@ main.page.tg-session { gap: 0; padding-block: 0; }
 .rd-report .biz .show-more { margin-top: 0; }
 /* Legislatur: Muster je Rat mit Trennlinien wie die Tafel, auch über der ersten Zeile */
 .leg-both-page .rd-prow-names { font-size: 16px; }
-/* Legende der Muster in einer Zeile (die gleichnamige Klasse der Reise stapelt sonst untereinander) */
-.rd-report ul.rd-legend { flex-direction: row; gap: 8px 20px; }
 /* Musterzeichen in den Zeilen der Legislatur so gross wie auf der Tafel */
 .leg-both-page .rd-prow .pg-mini { gap: 3px; }
 .leg-both-page .rd-prow .pg-mini .pg-cell { width: 13px; height: 13px; border-radius: 3px; }
@@ -4927,11 +4856,6 @@ main.page.tg-session { gap: 0; padding-block: 0; }
 /* Angaben zum Geschäft */
 .business-page .rd-facts .rd-h3 { font-size: 18px; }
 
-/* Legende der Reise: eine ruhige Zeile */
-.business-page .rd-legend { gap: 8px; }
-.business-page .rd-legend-row { gap: 6px 18px; font-size: 13px; color: var(--sec); }
-.business-page .rd-pick-hint { margin: 4px 0 0; }
-
 /* Alle Abstimmungen und Weiter */
 .business-page .rd-stations > .rd-h3 { font: 700 24px/1.2 var(--font); margin-top: 12px; }
 @media (max-width: 640px) {
@@ -4944,8 +4868,6 @@ main.page.tg-session { gap: 0; padding-block: 0; }
   :root[data-theme='dark'] .business-page .btn-tertiary.rd-next-session { background: var(--primary); color: var(--on-primary); }
   :root[data-theme='dark'] .business-page .btn-tertiary.rd-next-session:hover { background: var(--primary-hover); color: var(--on-primary); }
 }
-.business-page .rd-legend-row { font-size: 14px; }
-.business-page .rd-legend-row li { gap: 6px; }
 @media (min-width: 641px) { .business-page #weiter .rd-btns .btn { padding-inline: 22px; } }
 
 /* Geschäfte der Session (Tafel DSGeschaefte) */
@@ -5060,10 +4982,6 @@ main.page.tg-session { gap: 0; padding-block: 0; }
 .rd-prow.off > .rd-sw { opacity: 0.25; transition: opacity var(--motion-switch) var(--ease-out); }
 .pcol-stack i { transition: transform var(--motion-data) var(--ease-move), opacity var(--motion-switch) var(--ease-out); }
 .pcol-stack i.off { opacity: 0.25; }
-/* Aufbau der Reise: Startzustand erst nach dem Laden per Klasse (lib/reiseBuild.ts), die Linie mit pathLength 1 */
-.rd-reise.is-build .rd-route:not(.is-open) { stroke-dasharray: 1 2; }
-.rd-reise.is-pre .rd-route:not(.is-open) { stroke-dashoffset: 1; }
-.rd-reise.is-pre :is(.rd-node-at, .rd-sq, .rd-route.is-open, .rd-end, .rd-next) { opacity: 0; }
 /* Nähe-Leiter: gewählte Fraktion in den anderen Zeilen mit Ring, die übrigen Punkte verblassen */
 .ladder-mk, .ladder-ring { transition: opacity var(--motion-switch) var(--ease-out); }
 .ladder-mk.is-off { opacity: 0.25; }
@@ -5766,7 +5684,7 @@ a.zr-chip:hover { border-color: var(--primary); }
 @media (max-width: 400px) { .zr-cal { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --motion-feedback: 0ms; --motion-switch: 0ms; --motion-data: 0ms; --motion-build: 0ms; --motion-stagger: 0ms; }
+  :root { --motion-feedback: 0ms; --motion-switch: 0ms; --motion-data: 0ms; --motion-stagger: 0ms; }
   .di.open > .di-body, .tip, .chart-tip, .guide-stage, .live-dot, .stand-cap-update { animation: none; }
 }
 
@@ -5777,25 +5695,46 @@ a.zr-chip:hover { border-color: var(--primary); }
 .vl-made { margin: 0; }
 .vl-list { display: flex; flex-direction: column; gap: 16px; }
 .vl-draft { display: flex; flex-direction: column; gap: 14px; padding: 20px 24px; min-width: 0; }
-.vl-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 32px; align-items: start; }
-@media (min-width: 900px) { .vl-top.is-side { grid-template-columns: minmax(0, 1fr) 340px; } }
 .vl-draft-t { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.vl-kicker { margin: 0; font: 400 14px/1.4 var(--font); color: var(--sec); }
-.vl-kicker::first-letter { text-transform: uppercase; }
-.vl-kicker strong { margin-right: 10px; font-weight: 700; color: var(--ink); }
+/* Einzige Vorlage ohne Satz: nur der verborgene Titel, kein Abstand */
+.vl-draft-t:has(> .visually-hidden:only-child) { margin-bottom: -14px; }
+.vl-kicker { margin: 0; font: 700 14px/1.4 var(--font); }
 .vl-draft h3 { margin: 0; font: 700 18px/1.3 var(--font); overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 14 6 6; }
 .vl-meta { margin: 0; font: 400 14px/1.4 var(--font); color: var(--sec); }
-.vl-toggle {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 0 -24px -20px; padding: 10px 24px;
-  border: 0; border-top: var(--hairline); border-radius: 0 0 var(--r-l) var(--r-l); background: none; color: var(--ink); font: 600 15px/1.3 var(--font); text-align: left; cursor: pointer;
+/* Reise der Vorlage (viz/Reise.tsx): Schritte im Raster mit Linie von Zeichen zu Zeichen, schmal untereinander */
+.vl-way { container-type: inline-size; min-width: 0; }
+.vl-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 0; }
+.vl-step { position: relative; min-width: 0; display: grid; grid-template-columns: 22px minmax(0, auto) minmax(12px, 1fr); column-gap: 8px; align-content: start; align-items: center; }
+/* Linie zum nächsten Schritt, zu einem offenen gestrichelt; sie füllt den Rest der Zeile neben dem Namen */
+.vl-step:not(:last-child)::after { content: ''; grid-row: 1; grid-column: 3; margin-right: 8px; border-top: 2px solid var(--primary); }
+.vl-step:has(+ .is-open)::after { border-top: 2px dashed var(--open-line); }
+.vl-sign { flex: none; display: block; fill: none; stroke: var(--primary); stroke-width: 2; stroke-linecap: round; }
+.vl-sign circle { fill: var(--surface); }
+.vl-sign.is-agreed circle { fill: var(--done-bg); stroke-width: 1.5; }
+.vl-sign.is-difference circle { stroke: var(--open-line); stroke-width: 1.5; }
+.vl-sign.is-rejected { stroke: var(--ink); }
+.vl-sign.is-rejected circle { fill: var(--panel); stroke: var(--muted-line); stroke-width: 1.5; }
+.vl-sign.is-other circle { fill: var(--primary); stroke: none; }
+.vl-sign.is-next { stroke: var(--open-line); }
+.vl-sign.is-next circle { stroke-dasharray: 4 3; stroke-linecap: butt; }
+.vl-step-c { grid-row: 1; grid-column: 2; font: 700 15px/22px var(--font); }
+.vl-step-d, .vl-step-r { grid-column: 2 / -1; font: 400 13px/1.35 var(--font); overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 16 6 6; }
+.vl-step-d { color: var(--sec); font-variant-numeric: tabular-nums; }
+@container (max-width: 520px) {
+  .vl-steps { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .vl-step { grid-template-columns: 22px auto minmax(0, 1fr); }
+  .vl-step-d { grid-row: 1; grid-column: 3; }
+  .vl-step-r { font-size: 14px; }
+  .vl-step:not(:last-child)::after { grid-area: auto; position: absolute; left: 10px; top: 24px; bottom: -8px; margin: 0; border-top: 0; border-left: 2px solid var(--primary); }
+  .vl-step:has(+ .is-open)::after { border-top: 0; border-left: 2px dashed var(--open-line); }
 }
-.vl-toggle:hover { background: var(--panel); }
-.vl-draft.is-open > .vl-toggle { border-radius: 0; margin-bottom: 0; }
-.vl-draft.is-open > .vl-toggle .rd-chev { transform: rotate(180deg); }
+/* Knopf für alle Abstimmungen */
+.vl-all { align-self: flex-start; }
+.vl-draft.is-open > .vl-all .rd-chev { transform: rotate(180deg); }
 .vl-sent { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border: var(--hairline); border-radius: var(--r-m); background: var(--surface); min-width: 0; }
 :root[data-theme='dark'] .vl-sent { background: var(--panel); }
 .vl-toc .vl-toc-n { background: var(--surface); }
-.vl-toc :is(.vl-toc-dh a, .vl-toc-more, .vl-toc-cl):hover { background: var(--surface); }
+.vl-toc :is(.vl-toc-dh a, .vl-toc-more:not(.is-plain), .vl-toc-cl):hover { background: var(--surface); }
 .vl-sent.is-plain, :root[data-theme='dark'] .vl-sent.is-plain { padding: 0; border: 0; border-radius: 0; background: none; }
 .vl-sent-icon { width: 28px; height: 28px; }
 .vl-sent-main { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
@@ -5810,7 +5749,7 @@ a.zr-chip:hover { border-color: var(--primary); }
 .vl-quotes blockquote p { margin: 0; font: 400 14px/1.45 var(--font); overflow-wrap: anywhere; }
 .vl-q-src { display: block; padding-left: 14px; font: 400 12px/1.4 var(--font); color: var(--sec); }
 .vl-ev-links { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 400 14px/1.6 var(--font); }
-.vl-body { margin: -14px -24px -20px; border-top: var(--hairline); }
+.vl-body { margin: 0 -24px -20px; border-top: var(--hairline); }
 .vl-body[hidden] { display: none; }
 /* Kapitel nach dem amtlichen Gegenstand (Tafel GeschaeftNavigation, 21.12.2026), darin die Artikel */
 .vl-chapter + .vl-chapter { border-top: var(--hairline); }
@@ -5851,9 +5790,10 @@ a.zr-chip:hover { border-color: var(--primary); }
   display: flex; align-items: flex-start; justify-content: flex-end; gap: 3px; min-width: 44px; min-height: 28px; padding: 6px 6px 6px 4px; border: 0; border-radius: 8px;
   background: none; color: var(--sec); font: 400 13px/18px var(--font); font-variant-numeric: tabular-nums; cursor: pointer;
 }
+.vl-toc-more.is-plain { cursor: default; padding-right: 25px; }
 .vl-toc-more .rd-chev { margin-top: 1px; }
 .vl-toc-more[aria-expanded='true'] .rd-chev { transform: rotate(180deg); }
-:is(.vl-toc-dh a, .vl-toc-more, .vl-toc-cl):hover { background: var(--panel); }
+:is(.vl-toc-dh a, .vl-toc-more:not(.is-plain), .vl-toc-cl):hover { background: var(--panel); }
 .vl-toc-draft:is(.is-on, .is-open) > .vl-toc-dh .vl-toc-dt { font-weight: 700; }
 .vl-toc-draft:is(.is-on, .is-open) > .vl-toc-dh .vl-toc-more { color: var(--ink); font-weight: 700; }
 .vl-toc-draft:is(.is-on, .is-open) > .vl-toc-dh .vl-toc-n { background: var(--primary); color: var(--on-primary); }
@@ -5958,8 +5898,10 @@ a.zr-chip:hover { border-color: var(--primary); }
 /* Handy (Tafel DSVorlagenGeschaeftMobil): Vorlage mit rundem Knopf, Artikel einzeln aufklappbar, der Satz bleibt sichtbar */
 @media (max-width: 640px) {
   .vl-draft { padding: 16px; gap: 12px; }
-  .vl-toggle { margin: 0 -16px -16px; padding-inline: 16px; }
-  .vl-body { margin: -12px -16px -16px; }
+  .vl-draft-t:has(> .visually-hidden:only-child) { margin-bottom: -12px; }
+  .vl-rows .rd-row-c { display: inline; margin-right: 6px; }
+  .vl-all { align-self: stretch; justify-content: center; }
+  .vl-body { margin: 0 -16px -16px; }
   .vl-ch-head { padding: 18px 16px 12px; }
   /* Lange Namen über die ganze Breite, die Zahl darunter */
   .vl-ch-t { flex-wrap: wrap; }
@@ -5975,7 +5917,6 @@ a.zr-chip:hover { border-color: var(--primary); }
   .vl-sent-text { font-size: 15px; }
 }
 .vl-round:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.vl-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
 .vl-foot { display: flex; flex-direction: column; gap: 20px; }
 /* Abstimmungsliste nach Sitzungstag (Tafel AbstimmungslisteNeu, 20.12.2026): Tageskopf mit Mehrheiten,
    Blöcke nach Geschäft oder Art, Zeilen ohne Karte: Ergebnis als Wort, Titel, Mehrheit kurz, Muster,
