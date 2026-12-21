@@ -788,9 +788,6 @@ const pages = {
   },
 
   aboutBoard: {
-    notTitle: 'Was Politmap nicht ist',
-    not: ['Einzelne Ratsmitglieder', 'Ranglisten', 'Prognosen', 'Wahlhilfe', 'Amtliche Publikation'],
-    notLabel: 'Was Politmap nicht ist',
     pilotChip: 'Pilot',
     groupTitle: 'Name, Sprachen, wer dahinter steht',
     privacyText: 'Keine Angaben nötig, keine Cookies, nichts von Dritten.',
@@ -801,11 +798,12 @@ const pages = {
     originText: 'Politmap geht auf die Diplomarbeit «Politik für alle!» von Sario Haladjian zurück, Interaction Design HF an der Schule für Gestaltung Zürich, 2024. Sie dachte Politik als Ganzes an einem Ort: Wahlen, Abstimmungen, Unterschriften für Initiativen und Referenden und das Geschehen im Parlament. Politmap nimmt daraus einen Teil auf, wer im Parlament mit wem Mehrheiten bildet, und das Design-System.',
     originLink: 'Zur Diplomarbeit',
     newTab: '(öffnet in neuem Tab)',
-    stepsLabel: 'Stationen von Politmap',
+    stepsLabel: 'Stationen',
     done: 'erreicht',
     upcoming: 'geplant',
     // Stationen: Jahreszahlen sind feste Tatsachen, keine Zahlen aus Regeln oder Daten (digits-allow.json)
     steps: [
+      { when: '2013', title: 'Eintritt in die Politik', text: 'Sario Haladjian beginnt, sich politisch zu engagieren.', done: true },
       { when: '2024', title: 'Diplomarbeit «Politik für alle!»', text: 'Interaction Design HF, Schule für Gestaltung Zürich. Politik als Ganzes an einem Ort.', done: true },
       { when: 'Dezember 2026', title: 'Pilot', text: 'Erste Sessionsbilanz mit echten Daten, beide Räte, nach offenen Regeln.', done: true },
       { when: 'Herbst 2027', title: 'Legislaturbilanz', text: 'Die ganze 52. Legislatur auf einen Blick.', done: false },

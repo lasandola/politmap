@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import type { Group, GroupCode } from '../data/types'
 import { groupColor } from '../lib/groups'
-import { hallSeats } from '../lib/hall'
+import { hallFit, hallSeats } from '../lib/hall'
 
 interface Props {
   groups: readonly Pick<Group, 'code' | 'seats'>[] // in Darstellungsfolge
@@ -18,7 +18,10 @@ const H = 214
 // filled, umrandet die übrigen in ihrer Farbe, grau die Sitze ohne ausgewertete Fraktion. Lage aus
 // lib/hall.ts (gleich wie Intro und Häppchen), Sitze aus dem Export. Nur auf weisser Fläche.
 export function SeatHall({ groups, total, filled, label, faint = false }: Props) {
-  const hall = useMemo(() => hallSeats(total, groups, W / 2 - 8, W / 2, H - 8), [total, groups])
+  const hall = useMemo(() => {
+    const { R, cx, cy } = hallFit(total, W, H)
+    return hallSeats(total, groups, R, cx, cy)
+  }, [total, groups])
   if (!hall) return null
   const on = new Set(filled)
   const r = hall.r
