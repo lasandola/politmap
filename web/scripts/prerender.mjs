@@ -142,7 +142,7 @@ for (const lang of LANGS) {
       const text = (sel) => clean(root?.querySelector(sel)?.textContent)
       const firstP = [...(root?.querySelectorAll('main p') ?? [])].map((x) => clean(x.textContent)).find((t) => t.length > 60) ?? ''
       // Datenstand aus der Kapsel im Kopf (layout/StandCapsule.tsx), auf allen Seiten gleich:
-      // «Vorläufig · Stand 15. Dezember, 13:15 Uhr». Die Abrufzeit steht nur im Fuss.
+      // «Daten vorläufig · Stand 15. Dezember, 13:15 Uhr». Die Abrufzeit steht nur im Fuss.
       const cap = root?.querySelector('.stand-bar .stand-cap')
       return {
         title: document.title,
@@ -165,7 +165,7 @@ for (const lang of LANGS) {
     await page.close()
     if ((p.kind === 'home' || p.kind === 'session' || p.kind === 'sessionBoth' || p.kind === 'legislatureBoth') && !/\d/.test(r.kpis)) errors.push('Kennzahlen ohne Ziffer')
     if (!r.inner || r.busy) errors.push(`kein fertiger Inhalt${r.stateText ? ` («${r.stateText}»)` : ''}`)
-    if (p.provisional && !(r.badge && r.asOf)) errors.push('Datenstand (Kapsel «Vorläufig · Stand …») nicht gefunden')
+    if (p.provisional && !(r.badge && r.asOf)) errors.push('Datenstand (Kapsel «Daten vorläufig · Stand …») nicht gefunden')
     if (errors.length) {
       report(label, errors.join('; '))
       continue
@@ -175,7 +175,7 @@ for (const lang of LANGS) {
     const title = seo?.title || r.title
     // Stapel der Session-Stories: kurze Beschreibung der Seite selbst (mit Stand bei vorläufigen Daten).
     // Geschäfte: der Satz unter dem Titel (usePageHead), nicht der erste Absatz der Liste. Sonst der
-    // Kernsatz der Seite; bei vorläufigen Daten überall «(Vorläufig, Stand …)» aus der Kapsel.
+    // Kernsatz der Seite; bei vorläufigen Daten überall «(Daten vorläufig, Stand …)» aus der Kapsel.
     const lead = p.kind === 'businesses' && r.headDescription ? r.headDescription : r.lead || r.firstP
     const status = p.provisional ? { provisional: true, badge: r.badge, asOf: r.asOf } : null
     const description = seo?.description

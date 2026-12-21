@@ -80,7 +80,7 @@ export function WorkshopPage({ report, title, sessions }: { report: SessionRepor
   const exampleVote = session && has.guide ? session.votes.find((v) => v.id === session.exampleVote?.voteId) : undefined
   const ab = (codes: GroupCode[]) => abbrs(report.groups, codes, lang)
   // Kopf zur Laufzeit (Werkstatt wird nicht vorgerendert): Beschreibung ist der Einleitungssatz, mit Stand
-  const intro = m.workshop.intro(report.status === 'provisional' ? m.status.provisional : m.status.final, counted)
+  const intro = m.workshop.intro(report.status === 'provisional' ? m.status.dataProvisional : m.status.dataFinal, counted)
   usePageHead({ lang, path: `${councilSlug}/${scope}/workshop/`, title, description: withStand(intro, [report], m) })
 
   const crossItem = report.coalitionTypes.find((c) => c.type === 'cross_camp')

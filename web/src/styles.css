@@ -5328,9 +5328,13 @@ body .on-brand[data-brand-top] { background: var(--brand-to) var(--brand) 0 calc
      (vorgelesen wird weiter alles) */
   .stand-cap.has-update .stand-cap-fold-line { grid-template-columns: 0fr; opacity: 0; }
 }
-/* Unter 340 px passt «Neue Daten · neu laden» nicht in jeder Sprache (fr): sichtbar nur «Neue Daten», der
+/* Unter 352 px etwas kleiner, damit der Stand mit Uhrzeit auch auf Französisch ganz zu lesen ist */
+@media (max-width: 351px) {
+  .stand-bar .stand-cap { font-size: 11px; padding-inline: 8px 10px; }
+}
+/* Unter 390 px passt «Neue Daten · neu laden» nicht in jeder Sprache (fr): sichtbar nur «Neue Daten», der
    Klick lädt trotzdem neu, vorgelesen wird der ganze Name (wie .visually-hidden) */
-@media (max-width: 339px) {
+@media (max-width: 389px) {
   .stand-cap-reload { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-width: 640px) {
