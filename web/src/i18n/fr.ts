@@ -1740,14 +1740,18 @@ const fr: Messages = {
   vorlagen: {
     title: 'Votes par projet',
     lead: (votes, drafts, sessions) =>
-      `${votes === 1 ? '1 vote' : `${votes} votes`} dans ${drafts === 1 ? '1 projet' : `${drafts} projets`}, ${sessions}. Dans chaque projet, classés par article, puis dans l’ordre chronologique. Objet et titre officiels.`,
+      `${votes === 1 ? '1 vote' : `${votes} votes`} dans ${drafts === 1 ? '1 projet' : `${drafts} projets`}, ${sessions}. Dans chaque projet, classés par chapitre et par article, puis dans l’ordre chronologique. Objet et titre officiels.`,
     perCouncil: (council, n) => `${council} ${n}`,
     show: (n) => (n === 1 ? 'Afficher le vote' : `Afficher les ${n} votes`),
     hide: 'Masquer les votes',
     articleShow: 'Afficher les votes sur l’article',
     whole: 'Sur l’ensemble du projet',
+    own: 'Articles du projet',
     rest: 'Autres votes',
     restNote: 'sans brève description d’un article',
+    // Verzeichnis (viz/VorlagenNav.tsx); tocChapters nur für Leseprogramme
+    toc: 'Sommaire',
+    tocChapters: 'chapitres',
     noVotes: 'Votes absents de ces données',
     lastDecision: (council, name, date) => `${council} : ${name}, ${date}`,
     chipLabel: 'Rédigé par IA, pas encore vérifié par des personnes',

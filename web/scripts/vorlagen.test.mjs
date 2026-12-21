@@ -1,9 +1,9 @@
-// Probe für src/lib/vorlagen.ts: Abstimmungen nach Vorlage und Artikel, Gesetzesfolge, aufgeklappte
-// Vorlage, Einordnung einer Abstimmung und Prüfung älterer Exporte. Zahlen, Titel und Sätze erfunden,
+// Probe für src/lib/vorlagen.ts: Abstimmungen nach Vorlage und Artikel, Gesetzesfolge, Kapitel,
+// Kurztitel, Einordnung einer Abstimmung und Prüfung älterer Exporte. Zahlen, Titel und Sätze erfunden,
 // keine Namen. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { articleKey, articleOrder, openByDefault, placeOfVote, sentenceIn, vorlagenOf, vorlagenView } from '../src/lib/vorlagen.ts'
+import { articleKey, articleOrder, chaptersOf, navUseful, placeOfVote, sentenceIn, shortTitles, slugOf, vorlagenOf, vorlagenView, parseVoteAnchor, voteAnchor } from '../src/lib/vorlagen.ts'
 
 const vote = (id, start, voteType, draft, subject = null) => ({
   id,
@@ -104,11 +104,137 @@ test('vorlagenView: jede Abstimmung genau einmal, ganze Vorlage zuerst, übrige 
   assert.equal(list[3].groups[0].votes[0].vote.id, 'v9')
 })
 
-test('openByDefault: Differenzen zuerst, sonst die jüngste Abstimmung', () => {
-  const list = vorlagenView(stations, vorlagen)
-  assert.equal(openByDefault(list, new Set()), 1)
-  assert.equal(openByDefault(list, new Set([3])), 3)
-  assert.equal(openByDefault([], new Set()), null)
+// Kapitel: Vorlage aus Artikeln mit Satz (key → Anzahl) und Abstimmungen ohne Satz (Gegenstand, Art, Rat).
+// Namen erfunden
+function draftWith(articles, loose, number = 1) {
+  const votes = []
+  const arts = articles.map(([key, n = 1], i) =>
+    article(
+      key,
+      Array.from({ length: n }, (_, j) => {
+        const id = `a${i}-${j}`
+        votes.push(vote(id, `2026-12-01T10:${String(i).padStart(2, '0')}:0${j}`, 'detail', number, key))
+        return ref('nr', id)
+      }),
+    ),
+  )
+  loose.forEach(([subject, type = 'detail'], i) => votes.push(vote(`l${i}`, `2026-12-02T10:${String(i).padStart(2, '0')}:00`, type, number, subject)))
+  const v = { ...vorlagen, drafts: [{ number, title: { de: 'Erlass', fr: null, it: null }, sentence: sentence('Satz.'), articles: arts }] }
+  return { list: vorlagenView([{ council: 'nr', sessionId: 5216, votes }], v), total: votes.length }
+}
+const outline = (chapters) => chapters.map((c) => [c.kind, c.label, c.votes])
+const pills = (c) => c.entries.map((e) => e.pill)
+
+test('chaptersOf: Folge, Summe und jede Abstimmung genau einmal', () => {
+  const { list, total } = draftWith(
+    [['Anhang 5', 2], ['Zoll Einfuhr'], ['Zoll Ausfuhr'], ['Ersatz von Ausdrücken'], ['Art. 10'], ['Art. 2', 2], ['Wassergesetz Art. 3'], ['Anhang 1 - Ziff. 2 Forstgesetz Art. 7'], ['Anhang 4 - Statistik']],
+    [['Gesamtabstimmung', 'overall'], ['Eintreten', 'entry'], ['Art. 2 Abs. 3'], ['Anhang 10 - Bericht'], ['Zoll Durchfuhr'], [null], ['Titel, Art. 1 Abs. 2, Art. 2 und 3']],
+  )
+  const chapters = chaptersOf(list[0])
+  assert.deepEqual(outline(chapters), [
+    ['whole', null, 2],
+    ['topic', 'Zoll', 3],
+    ['own', null, 5],
+    ['law', 'Forstgesetz', 1],
+    ['law', 'Wassergesetz', 1],
+    ['annex', 'Anhang 4', 1],
+    ['annex', 'Anhang 5', 2],
+    ['annex', 'Anhang 10', 1],
+    ['rest', null, 2],
+  ])
+  const ids = chapters.flatMap((c) => c.entries.flatMap((e) => e.votes.map((p) => p.vote.id)))
+  assert.equal(ids.length, total)
+  assert.equal(new Set(ids).size, total)
+  // Artikel nach Nummer, die Abstimmung ohne Satz beim gleichen Artikel, dann Titel ohne Artikel
+  const own = chapters[2]
+  assert.deepEqual(own.entries.map((e) => [e.label, e.votes.length, e.articles.length]), [['Art. 2', 3, 1], ['Art. 10', 1, 1], ['Ersatz von Ausdrücken', 1, 1]])
+  assert.equal(own.votes, own.entries.reduce((n, e) => n + e.votes.length, 0))
+})
+
+test('chaptersOf: Schreibvarianten, Kurzform und Angaben der Stelle ergeben ein Gesetz', () => {
+  const { list } = draftWith(
+    [
+      ['Anhang 1 - BHÜG Art. 3'],
+      ['Bundesgesetz über die Überwachung von staatlichen Beihilfen Art. 3'],
+      ['Anhang 6, Ziffer 5 Wald- und - weidegesetz Art. 47'],
+      ['Änderung des Strassen- und Wegegesetzes Art. 2'],
+      ['Anhang Ziff. 3BG über die Brücken Art. 2a'],
+      ['Entsendegesetz 7. Abschnitt Art. 8a'],
+    ],
+    [['Anhang 6 Wald- und -weidegesetz Art. 47 Abs. 1bis'], ['Anhang 4 Strassen- und Wegegesetz Art. 2'], ['Anhang 1 - BHÜG Rückweisung'], ['2. Entsendegesetz Art. 8a Abs. 1'], ['Ziff. römisch II Art. 4']],
+  )
+  const chapters = chaptersOf(list[0])
+  assert.deepEqual(outline(chapters), [
+    ['own', null, 1],
+    ['law', 'BG über die Brücken', 1],
+    ['law', 'Bundesgesetz über die Überwachung von staatlichen Beihilfen', 3],
+    ['law', 'Entsendegesetz', 2],
+    ['law', 'Strassen- und Wegegesetz', 2],
+    ['law', 'Wald- und -weidegesetz', 2],
+  ])
+  // Zwei amtliche Schlüssel auf Art. 3: beide Sätze bleiben, Rückweisung zuletzt
+  const subsidies = chapters[2]
+  assert.deepEqual(pills(subsidies), ['3', 'Rückweisung'])
+  assert.deepEqual(subsidies.entries[0].articles.map((a) => a.key), ['Anhang 1 - BHÜG Art. 3', 'Bundesgesetz über die Überwachung von staatlichen Beihilfen Art. 3'])
+})
+
+test('chaptersOf: «Art. 41 d» = Art. 41d, «Art. 15a bis» = Art. 15abis', () => {
+  const { list } = draftWith([['Waldgesetz Art. 41d']], [['Waldgesetz Art. 41 d Abs. 1 und 2'], ['Waldgesetz Art. 15a bis Abs. 1 -3'], ['Waldgesetz Art. 15b'], ['Waldgesetz Art. 15a Abs. 6'], ['Waldgesetz Art. 6 und 7']])
+  const [law] = chaptersOf(list[0])
+  assert.deepEqual(pills(law), ['6', '15a', '15abis', '15b', '41d'])
+  assert.equal(law.entries[4].votes.length, 2)
+  // Der amtliche Gegenstand bleibt in der Zeile unverändert
+  assert.equal(law.entries[4].votes[1].vote.subject.de, 'Waldgesetz Art. 41 d Abs. 1 und 2')
+})
+
+test('chaptersOf: Anträge bleiben in «Weitere», nie ein Name als Kapitel oder Pille', () => {
+  const subjects = ['Einzelantrag Muster Ziffer 3bis', 'Einzelantrag Muster Art. 5', 'Einzelantrag Beispiel Ziffer 9 Waldgesetz Art. 2', 'Antrag Muster (Art. 4)', 'Muster Art. 6', 'McMuster Art. 6', 'Musterrecht Art. 6 (Einzelantrag Muster)']
+  const { list, total } = draftWith([['Einzelantrag Muster Art. 7'], ['Einzelantrag Beispiel'], ['Einzelantrag Muster']], [...subjects.map((s) => [s]), ['Ordnungsantrag Muster Anhang 5 Waldgesetz', 'procedural'], ['Waldgesetz Art. 1', 'procedural']])
+  const chapters = chaptersOf(list[0])
+  assert.deepEqual(outline(chapters), [
+    ['law', 'Musterrecht', 1],
+    ['rest', null, total - 1],
+  ])
+  const shown = chapters.flatMap((c) => [c.label, c.id, ...pills(c)]).filter(Boolean)
+  assert.ok(shown.every((s) => !/antrag|beispiel|mcmuster|muster(?!recht)/i.test(s)), shown.join(' | '))
+})
+
+test('chaptersOf: Anker eindeutig und stabil', () => {
+  const { list } = draftWith([['Wald- und Weidegesetz Art. 2a'], ['Art. 2a']], [['Gesamtabstimmung', 'overall'], [null]], 3)
+  const chapters = chaptersOf(list[0])
+  assert.deepEqual(chapters.map((c) => c.id), ['vorlage-3-ganze', 'vorlage-3-artikel', 'vorlage-3-wald-und-weidegesetz', 'vorlage-3-weitere'])
+  assert.equal(chapters[2].entries[0].id, 'vorlage-3-wald-und-weidegesetz-art-2a')
+  const ids = chapters.flatMap((c) => [c.id, ...c.entries.map((e) => e.id)])
+  assert.equal(new Set(ids).size, ids.length)
+  assert.equal(slugOf('Hochschulförderungs- und - koordinationsgesetz'), 'hochschulfoerderungs-und-koordinationsgesetz')
+  assert.equal(chaptersOf(vorlagenView(stations, vorlagen).at(-1))[0].id, 'vorlage-ohne-weitere')
+})
+
+test('shortTitles: ab dem ersten unterscheidenden Wort, seltene Art des Erlasses bleibt', () => {
+  assert.deepEqual(
+    shortTitles([
+      'Paket «Wald»',
+      'Bundesbeschluss über die Genehmigung der Abkommen über den Wald',
+      'Bundesbeschluss über die Genehmigung des Protokolls über das Wasser',
+      'Bundesbeschluss über einen Kredit',
+      'Bundesgesetz über die Umsetzung der Abkommen über den Wald',
+      'Bundesgesetz über die Umsetzung des Protokolls über das Wasser',
+    ]),
+    ['Paket «Wald»', '… der Abkommen über den Wald', '… des Protokolls über das Wasser', '… einen Kredit', 'Bundesgesetz … der Abkommen über den Wald', 'Bundesgesetz … des Protokolls über das Wasser'],
+  )
+  // Einzeln, gleich oder nur ein gemeinsames Wort: ganz
+  assert.deepEqual(shortTitles(['Bundesgesetz über den Wald']), ['Bundesgesetz über den Wald'])
+  assert.deepEqual(shortTitles(['Gleicher Titel', 'Gleicher Titel']), ['Gleicher Titel', 'Gleicher Titel'])
+  assert.deepEqual(shortTitles(['Loi sur l’eau', 'Loi relative au bois']), ['Loi sur l’eau', 'Loi relative au bois'])
+  assert.deepEqual(shortTitles([]), [])
+})
+
+test('navUseful: ab zwei Vorlagen oder mehreren Kapiteln', () => {
+  const ch = (n) => ({ chapters: Array.from({ length: n }, () => ({})) })
+  assert.equal(navUseful([ch(2)]), false)
+  assert.equal(navUseful([ch(3)]), true)
+  assert.equal(navUseful([ch(1), ch(1)]), true)
+  assert.equal(navUseful([]), false)
 })
 
 test('placeOfVote: Artikel über Rat und ID, sonst die Vorlage', () => {
@@ -134,4 +260,10 @@ test('vorlagenOf: ältere Exporte und fremde Formen ergeben null', () => {
   const broken = vorlagenOf({ ...vorlagen, drafts: [{ number: 1, title: vorlagen.drafts[0].title, sentence: null, articles: [{ key: 'Art. 1' }] }, vorlagen.drafts[1]] })
   assert.deepEqual(broken.drafts.map((d) => d.number), [2])
   assert.deepEqual(vorlagenOf({ ...vorlagen, source: { downloadedAt: null } }).source.fedlex, [])
+})
+
+test('Anker einer Abstimmung: hin und zurück, andere Anker nicht', () => {
+  assert.deepEqual(parseVoteAnchor(voteAnchor(1, 'nr', '39015')), { draft: 'vorlage-1', council: 'nr', voteId: '39015' })
+  assert.equal(parseVoteAnchor('vorlage-1-entsendegesetz-art-2'), null)
+  assert.equal(parseVoteAnchor('vorlage-1'), null)
 })

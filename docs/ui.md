@@ -1,6 +1,6 @@
 # Gestaltung, Wortlaut und Responsiv
 
-Stand: 16. Dezember 2026. Die Werte selbst stehen als CSS-Variablen in `web/src/styles.css` (hell und
+Stand: 21. Dezember 2026. Die Werte selbst stehen als CSS-Variablen in `web/src/styles.css` (hell und
 dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 
 ## Leitlinien
@@ -334,6 +334,20 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   von 7: Titel», `aria-current="step"`) und springen wie Zurück und Weiter; der Balken bleibt schmal, die
   Trefferfläche reicht in den Rand. Leere Segmente in `--intro-seg`, mindestens 3:1 zur Fläche
   (WCAG 1.4.11), nicht `--hero-line` (10.12.2026).
+- Lange Geschäfte (21.12.2026, Tafel GeschaeftNavigation, `viz/Vorlagen.tsx`, `viz/VorlagenNav.tsx`, Logik
+  `lib/vorlagen.ts`, Probe `scripts/vorlagen.test.mjs`): «Abstimmungen nach Vorlage» gliedert jede Vorlage in Kapitel
+  aus dem amtlichen Gegenstand: ganze Vorlage, Thema (gleiches erstes Wort), Artikel der Vorlage, Gesetze nach
+  Alphabet, Anhänge, Weitere; darin die Artikel. Jede Abstimmung steht genau einmal, die amtliche Bezeichnung bleibt in
+  der Zeile. Kurzformen eines Rats führt `LAW_ALIAS` zusammen. Anträge und Verfahren stehen unter «Weitere», nie ein
+  Name eines Ratsmitglieds als Kapitel oder Pille. Alle Vorlagen starten zugeklappt; jede Vorlage, jedes Kapitel und jeder
+  Artikel hat einen Anker (`#vorlage-1-entsendegesetz-art-2`), der beim Öffnen des Links aufklappt und hinspringt.
+  Der Link von der Abstimmungsseite führt zum Artikel der Abstimmung (`#vorlage-1-abstimmung-nr-…`).
+  Das Verzeichnis «Inhalt» zeigt dieselben Kapitel (ab zwei Vorlagen oder drei Kapiteln): ab 1100 px als Spalte links unter
+  dem Kopf mit eigenem Scrollbereich, darunter als schwebende Pille mit der aktuellen Stelle (am Handy über der
+  Tab-Leiste, nur solange die Liste im Bild ist), die ein Blatt von unten öffnet. Aktiv mit `aria-current="location"`, im
+  aktiven Kapitel die Artikel als Pillen. Ein Klick öffnet, springt unter den Kopf und setzt den Fokus auf den Titel;
+  gleiten nur auf kurzen Wegen, bei reduzierter Bewegung nie. Vorlagentitel gekürzt ab dem ersten unterscheidenden Wort («… »), voll
+  beim Darüberfahren und für Leseprogramme.
 - Zurück und Vorwärts (19.12.2026, `lib/keep.ts`): Zurück landet an derselben Stelle mit denselben offenen
   Abschnitten wie beim Absprung, auch nach Neuladen oder von einer fremden Seite; die Höhe wird erst gesetzt,
   wenn die aktuelle Seite fertig ist (kein Lade-Platzhalter, Höhe ruhig und hoch genug für das Ziel), und
@@ -351,7 +365,8 @@ Entscheid A104. Werte in `web/src/styles.css` (`:root`), Abfragen in `web/src/li
 
 - Ändern statt Erscheinen: bewegt wird, was sich in den Daten ändert. Was nur auftaucht (Seite,
   Listenzeilen, Auswahlkarte), steht sofort da. Ausnahme: kurze Rückmeldung auf Bedienung (Zeigen,
-  Fokus, Antippen, Klappe, Tooltip), höchstens 160 ms und höchstens 4 px Weg.
+  Fokus, Antippen, Klappe, Tooltip), höchstens 160 ms und höchstens 4 px Weg. Zweite Ausnahme: das Blatt des
+  Verzeichnisses (Navigation, lange Geschäfte) gleitet in `--motion-switch` von unten herein.
 - Dieselbe Sache bleibt dieselbe Marke (Fraktion, Abstimmung, Session) und gleitet zum neuen Wert;
   stabile React-Keys. Folge aus den Daten (Zeit, `displayOrder`), nie zufällig.
 - Bewegung trägt nie allein eine Aussage; nach einem Wechsel bleibt der alte Wert als hohle, blasse
