@@ -1772,7 +1772,7 @@ const it: Messages = {
     evidenceShow: (n) => (n === 1 ? 'Mostra la citazione' : `Mostra le ${n} citazioni`),
     evidenceHide: 'Nascondi le fonti',
     evidenceNote: 'Citazioni letterali dalle fonti ufficiali, in tedesco.',
-    quoteSource: { antrag: 'Proposta', beratung: 'Dibattito in Consiglio', entwurf: 'Disegno di atto', botschaft: 'Messaggio' },
+    quoteSource: { antrag: 'Proposta', beratung: 'Dibattito in Consiglio', entwurf: 'Disegno di atto', botschaft: 'Messaggio', abstimmung: 'Indicazioni sulla votazione' },
     bulletin: 'Bollettino ufficiale',
     bulletinN: (n) => `Bollettino ufficiale, parte ${n}`,
     sources: 'Fonti',

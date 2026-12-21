@@ -1896,7 +1896,7 @@ const de = {
     evidenceShow: (n: number) => (n === 1 ? 'Beleg zeigen' : `${n} Belege zeigen`),
     evidenceHide: 'Belege ausblenden',
     evidenceNote: 'Wörtlich aus den amtlichen Quellen, auf Deutsch.',
-    quoteSource: { antrag: 'Antrag', beratung: 'Beratung im Rat', entwurf: 'Entwurf', botschaft: 'Botschaft' } as Record<string, string>,
+    quoteSource: { antrag: 'Antrag', beratung: 'Beratung im Rat', entwurf: 'Entwurf', botschaft: 'Botschaft', abstimmung: 'Angaben zur Abstimmung' } as Record<string, string>,
     bulletin: 'Amtliches Bulletin',
     bulletinN: (n: number) => `Amtliches Bulletin, Teil ${n}`,
     sources: 'Quellen',
