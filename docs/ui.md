@@ -213,12 +213,20 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   kein Hinweis. Fehler bleiben still. Die geplanten
   Abrufe und der Zustand der Prüfung (aktiv, Nachlauf, pausiert, verzögert, `lib/checkState.ts`, Probe
   `scripts/checkState.test.mjs`) stehen nur auf der Seite Daten: Glas-Tafel im roten Kopf und Abschnitt «Abruf heute»
-  (Zeitleiste 06–24 Uhr, Zustände als Karten). Gerechnet im Browser nach dem Laden aus `updates.checks`, den Sessionen,
-  `lastVoteAt` und `/pruefung.json` des Auslösers; vorgerendert nur ein neutraler Hinweis. Fehlt die Datei, gilt der
+  (Grafik und Zustände als Karten). Die Grafik folgt dem Zürcher Tag (`checkView`, 21.12.2026): am Sessionstag die
+  Tagesachse 06–24 Uhr mit Prüffenster, Prüfungen und Nachlauf; am Tag nach dem Sessionsende nur die vollen Läufe; sonst
+  «Abruf diese Woche» über acht Tage vom letzten bis zum nächsten wöchentlichen Lauf (`weekPlan`), der nächste mit Ring
+  (und Wort, wenn es in die Spalte passt), Sessionstage als Band mit kleinen Quadraten. Die Legende zeigt nur Zeichen, die vorkommen; der Satz darüber nennt den Zustand.
+  «jetzt» steht in einer eigenen Zeile über dem Band, die Uhrzeiten darunter. Geplante volle Läufe heissen nie «erledigt».
+  Der nächste Lauf trägt ab übermorgen das Datum («Montag, 28. Dezember, 07:00»). Gerechnet im Browser nach dem Laden aus `updates.checks`, den Sessionen,
+  `lastVoteAt` und `/pruefung.json` des Auslösers; vorgerendert nur ein neutraler Hinweis
+  und der Ablauf eines Sessionstags ohne «jetzt» (auch der Rückfall ohne `updates.outsideSession`). Fehlt die Datei, gilt der
   Zeitplan allein, «noch keine Meldung», nie ein Fehler. Sessionstag heisst jeder Tag vom ersten bis zum letzten Tag der Session, auch das Wochenende dazwischen (wie Auslöser und Pipeline).
+  Zeitangaben heissen in der Oberfläche «Schweizer Zeit», «heure suisse», «ora svizzera», nie nach Zürich (22.12.2026).
   «Bilanz» heissen nur Seiten beider Räte; Ratsseiten tragen den Rat im Titel («Nationalrat · ‹Session›»).
-  Darunter steht immer der wöchentliche Abruf «Ausserhalb der Session: jeden ‹Wochentag›, ‹Zeit› Uhr»,
-  Tag und Zeit aus `updates.outsideSession` des Exports; ohne `updates` keine Zeile (10.12.2026).
+  Unter den Karten steht der wöchentliche Abruf «Ausserhalb der Session: jeden ‹Wochentag› um ‹Zeit› Uhr»,
+  ausser in der Wochenansicht (dort nennt ihn der Satz über der Grafik); Tag und Zeit aus
+  `updates.outsideSession` des Exports, ohne `updates` keine Zeile (10.12.2026, 21.12.2026).
 - Hero der Startseite: Unter dem Halbrund «Nationalrat · Sitze in der Wintersession …», während einer
   laufenden Session «Nationalrat · Wintersession …, bis ‹letzter Sitzungstag›»; der Rat kommt aus dem
   gezeigten Export (10.12.2026, 12.12.2026).
