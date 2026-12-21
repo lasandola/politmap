@@ -5255,15 +5255,19 @@ body .on-brand[data-brand-top] { background: var(--brand-to) var(--brand) 0 calc
     border-color var(--motion-feedback) var(--ease-out);
 }
 .stand-bar .stand-cap .status-icon { width: 12px; height: 12px; }
-/* Kapsel als Knopf (layout/StandCapsule.tsx): zugeklappt nur Symbol und Zustandswort. Der Rest des Satzes
-   bleibt im Baum und wird nur abgeschnitten (Spalte 0fr, für Leseprogramme ganz da); auf- und zuklappen
+/* Kapsel als Link zur Seite Daten, bei neuen Daten als Knopf (layout/StandCapsule.tsx): zugeklappt
+   nur Symbol und Zustandswort. Der Rest des Satzes bleibt im Baum und wird nur abgeschnitten (Spalte 0fr, für Leseprogramme ganz da); auf- und zuklappen
    in --motion-switch, bei reduzierter Bewegung sofort. Ausnahme zu «Bedienelemente bewegen sich nie»
    (Entscheid 17.12.2026). Fokus als Ring innen in der Schriftfarbe: aussen läge er gescrollt auf dem
    Inhalt. */
-.stand-bar button.stand-cap { cursor: pointer; text-align: start; }
+.stand-bar :is(a, button).stand-cap { cursor: pointer; text-align: start; text-decoration: none; }
+.stand-bar a.stand-cap .stand-cap-line {
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px;
+}
+.stand-bar a.stand-cap:is(:hover, :focus-visible) .stand-cap-line { text-decoration-color: currentColor; }
 .stand-bar .stand-cap:focus-visible { outline: 2px solid var(--on-brand); outline-offset: -5px; }
 @media (hover: hover) {
-  .site-header:not(.is-stuck) .stand-bar button.stand-cap:hover { background: rgb(255 255 255 / 16%); }
+  .site-header:not(.is-stuck) .stand-bar :is(a, button).stand-cap:hover { background: rgb(255 255 255 / 16%); }
 }
 .stand-cap-text { display: inline-flex; align-items: baseline; min-width: 0; white-space: nowrap; }
 .stand-cap-fold {

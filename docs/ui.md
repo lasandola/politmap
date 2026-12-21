@@ -178,23 +178,25 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Kapsel spricht immer von den Daten (seit 21.12.2026), nie «Abgeschlossen» allein: Neben dem Status eines Geschäfts
   («in Beratung») läse sich das als Widerspruch. Geschäftsseiten zeigen den Stand der neusten Sessionen beider
   Räte, nicht die letzte Abstimmung zum Geschäft. Laufende Legislaturen bleiben «Daten vorläufig». «Abgeschlossen»
-  steht nur dort, wo die Session daneben genannt ist (Seite Daten). Unter 352 px Schrift 11 px. Die genaue Angabe je Rat (letzte Abstimmung mit Uhrzeit, Abruf) steht nur auf
-  der Seite Daten (Kachel «Abgerufen»); die Abrufzeit sonst nur in der Quellenzeile im Fuss und auf
-  der Seite Daten. Beschreibungen vorläufiger Seiten: «Satz. (Daten vorläufig, Stand …)». Verhalten der Kapsel
-  (Entscheid 17.12.2026): ein Knopf mit `aria-expanded`. Nach dem Laden offen, nach 7 s weich zugeklappt auf Symbol
-  und Zustandswort («Daten vorläufig», «Daten vollständig»); Maus darüber (nur Geräte mit Überfahren) klappt auf, Tippen,
-  Klicken oder Enter schaltet um. Jedes Aufklappen klappt nach 7 s wieder zu, auch von Hand
-  geöffnet (Entscheid 19.12.2026); liegt die Maus dann noch darauf, erst beim Verlassen.
-  Zustand und Frist gelten über Seitenwechsel. Zugeklappt wird nur
-  abgeschnitten (Spalte 0fr), der ganze Satz bleibt für Leseprogramme im Baum; Bewegung in `--motion-switch`,
-  bei reduzierter Bewegung sofort (Ausnahme zu «Bedienelemente bewegen sich nie»). Vorrendern und Einbettungen:
-  immer offen, kein Zeitgeber. Neue Daten (`lib/standUpdate.ts`, `lib/useStandUpdate.ts`): Solange die Seite
-  sichtbar ist und vorläufige Daten zeigt, holt sie alle 5 Minuten die Kopfdateien der gezeigten Sessionen
-  (`<id>.head.json`, `cache: 'no-cache'`). Ist die letzte Abstimmung dort später (ältere Exporte ohne
-  `lastVoteAt`: die Abrufzeit), stehen neben dem Symbol kreisende Pfeile (drei Umdrehungen, dann still;
-  reduziert: still), die Kapsel klappt auf, sagt «Neue Daten · neu laden» (am Handy statt des Stands) und lädt
-  beim Klick die Seite neu; Leseprogramme hören den Hinweis einmal über die Live-Region. Eine neue Abrufzeit
-  ohne neue Abstimmung ist kein Hinweis. Fehler bleiben still. Die geplanten
+  steht nur dort, wo die Session daneben genannt ist (Seite Daten). Unter 352 px Schrift 11 px. Die genaue
+  Angabe je Rat (letzte Abstimmung mit Uhrzeit, Abruf) steht nur auf der Seite Daten (Kachel «Abgerufen»);
+  die Abrufzeit sonst nur in der Quellenzeile im Fuss und auf der Seite Daten. Beschreibungen vorläufiger
+  Seiten: «Satz. (Daten vorläufig, Stand …)». Verhalten der Kapsel (Entscheid 17.12.2026, Link seit
+  21.12.2026): ein Link zur Seite Daten, der Stand leicht unterstrichen. Nach dem Laden offen, nach 7 s
+  weich zugeklappt auf Symbol und Zustandswort («Daten vorläufig», «Daten vollständig»); Maus darüber (nur
+  Geräte mit Überfahren) und Tastaturfokus klappen auf, Tippen, Klicken oder Enter führt auch zugeklappt zur
+  Seite Daten. Jedes Aufklappen klappt nach 7 s wieder zu (Entscheid 19.12.2026); liegt Maus oder Fokus dann
+  noch darauf, erst beim Verlassen. Zustand und Frist gelten über Seitenwechsel. Zugeklappt wird nur
+  abgeschnitten (Spalte 0fr), der ganze Satz bleibt für Leseprogramme im Baum; Bewegung in
+  `--motion-switch`, bei reduzierter Bewegung sofort (Ausnahme zu «Bedienelemente bewegen sich nie»).
+  Vorrendern und Einbettungen: immer offen, kein Zeitgeber. Neue Daten (`lib/standUpdate.ts`,
+  `lib/useStandUpdate.ts`): Solange die Seite sichtbar ist und vorläufige Daten zeigt, holt sie alle 5
+  Minuten die Kopfdateien der gezeigten Sessionen (`<id>.head.json`, `cache: 'no-cache'`). Ist die letzte
+  Abstimmung dort später (ältere Exporte ohne `lastVoteAt`: die Abrufzeit), stehen neben dem Symbol
+  kreisende Pfeile (drei Umdrehungen, dann still; reduziert: still), die Kapsel klappt auf, sagt «Neue Daten
+  · neu laden» (am Handy statt des Stands), ist dann ein Knopf und lädt beim Klick die Seite neu;
+  Leseprogramme hören den Hinweis einmal über die Live-Region. Eine neue Abrufzeit ohne neue Abstimmung ist
+  kein Hinweis. Fehler bleiben still. Die geplanten
   Abrufe und der Zustand der Prüfung (aktiv, Nachlauf, pausiert, verzögert, `lib/checkState.ts`, Probe
   `scripts/checkState.test.mjs`) stehen nur auf der Seite Daten: Glas-Tafel im roten Kopf und Abschnitt «Abruf heute»
   (Zeitleiste 06–24 Uhr, Zustände als Karten). Gerechnet im Browser nach dem Laden aus `updates.checks`, den Sessionen,
