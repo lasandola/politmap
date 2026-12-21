@@ -145,6 +145,35 @@ function tailOf(nodes: ReiseNode[]): ReiseTail {
   return { kind: 'last', node: last, otherOpen: !nodes.some((n) => n.council !== last.council) }
 }
 
+// Reise einer einzelnen Vorlage: eigene Achse, nur mit den Runden, an denen sie einen Beschluss oder eine
+// Abstimmung hat. Die Abstimmungen kommen aus derselben Liste wie die Zeilen darunter (vorlagenView), damit
+// Kästchen und Anzahl übereinstimmen.
+export interface DraftJourney {
+  rounds: Round[]
+  row: ReiseRow | null
+  votes: StationVote[][]
+}
+
+export function journeyOfDraft(row: ReiseRow | null, placed: { council: CouncilKey; vote: StationVote }[]): DraftJourney {
+  const key = (r: Round) => `${r.date}|${r.council}`
+  const map = new Map<string, Round>()
+  for (const n of row?.nodes ?? []) map.set(key(n), { date: n.date, council: n.council })
+  for (const p of placed) {
+    const r = { date: p.vote.start.slice(0, 10), council: p.council }
+    map.set(key(r), r)
+  }
+  const rounds = [...map.values()].sort((a, b) => a.date.localeCompare(b.date) || ORDER[a.council] - ORDER[b.council])
+  const at = new Map(rounds.map((r, i) => [key(r), i]))
+  const votes: StationVote[][] = rounds.map(() => [])
+  for (const p of placed) votes[at.get(`${p.vote.start.slice(0, 10)}|${p.council}`)!].push(p.vote)
+  for (const c of votes) c.sort(byTime)
+  const nodes = (row?.nodes ?? []).map((n) => ({ ...n, round: at.get(key(n))! }))
+  return { rounds, row: row && { ...row, nodes, votes }, votes }
+}
+
+// Offenes Ende rechts der letzten Runde (Schlussabstimmung oder der andere Rat)
+export const opensAhead = (t: ReiseTail) => t?.kind === 'difference' || t?.kind === 'pending' || (t?.kind === 'agreed' && t.finalPending)
+
 // Lage der Grafik (Pixel). Spalte pro Runde plus eine für «Schluss»; Kästchen über der oberen und
 // unter der unteren Bahn, so viele pro Reihe, wie in eine Spalte passen.
 export interface ReiseGeometry {
@@ -154,19 +183,21 @@ export interface ReiseGeometry {
   xs: number[]
   xEnd: number
   per: number // Kästchen pro Reihe
+  sq: number // Seite eines Kästchens
+  gap: number // Abstand der Kästchen
 }
 
 export const SQ = 8
 export const SQ_GAP = 2
 
-export function reiseGeometry(rounds: number, available: number, labelWidth: number, minStep: number, maxStep: number): ReiseGeometry {
+export function reiseGeometry(rounds: number, available: number, labelWidth: number, minStep: number, maxStep: number, end = true, sq = SQ, gap = SQ_GAP): ReiseGeometry {
   const x0 = labelWidth + 22
-  const cols = rounds + 1
+  const cols = rounds + (end ? 1 : 0)
   const step = Math.max(minStep, Math.min(maxStep, (available - x0 - 28) / Math.max(1, cols - 0.5)))
   const xs = Array.from({ length: rounds }, (_, i) => x0 + i * step)
   const xEnd = x0 + rounds * step
-  const per = Math.max(2, Math.floor((step - 6) / (SQ + SQ_GAP)))
-  return { x0, step, width: Math.ceil(xEnd + 28), xs, xEnd, per }
+  const per = Math.max(2, Math.floor((step - 6) / (sq + gap)))
+  return { x0, step, width: Math.ceil((end ? xEnd : xEnd - step) + 28), xs, xEnd, per, sq, gap }
 }
 
 // Reihen von Kästchen, die eine Runde braucht

@@ -1336,14 +1336,14 @@ const fr: Messages = {
       end: 'Fin',
       scroll: 'Voyage à travers les deux conseils, défilement horizontal',
       cls: {
-        adopted: 'Décision d’un conseil',
-        difference: 'Divergence\u202f: les conseils divergent, le projet repart',
-        agreed: 'Adhésion\u202f: les conseils sont d’accord',
-        rejected: 'Rejet ou non-entrée en matière',
-        other: 'autre décision officielle',
+        adopted: 'décision',
+        difference: 'divergence',
+        agreed: 'conseils d’accord',
+        rejected: 'rejet, non-entrée en matière',
+        other: 'autre décision',
       },
       open: 'encore ouvert',
-      squares: 'Carrés\u202f: un vote chacun',
+      squares: 'un vote',
       squareKey: (bill, proposal) =>
         `cerclé\u202f: ${bill && proposal ? 'vote sur l’ensemble, vote final ou vote sur une intervention parlementaire' : proposal ? 'vote sur une intervention parlementaire' : 'vote sur l’ensemble ou vote final'}`,
       tailAgreed: 'Conseils d’accord, vote final encore ouvert.',
@@ -1739,8 +1739,10 @@ const fr: Messages = {
   },
   vorlagen: {
     title: 'Votes par projet',
-    lead: (votes, drafts, sessions) =>
-      `${votes === 1 ? '1 vote' : `${votes} votes`} dans ${drafts === 1 ? '1 projet' : `${drafts} projets`}, ${sessions}. Dans chaque projet, classés par chapitre et par article, puis dans l’ordre chronologique. Objet et titre officiels.`,
+    lead: (votes, drafts, sessions) => {
+      const n = votes === 1 ? '1 vote' : `${votes} votes`
+      return drafts > 1 ? `${n} sur ${drafts} projets (${sessions}). Chaque projet avec son parcours\u202f; les votes s’affichent sur demande.` : `${n} (${sessions}).`
+    },
     perCouncil: (council, n) => `${council} ${n}`,
     show: (n) => (n === 1 ? 'Afficher le vote' : `Afficher les ${n} votes`),
     hide: 'Masquer les votes',

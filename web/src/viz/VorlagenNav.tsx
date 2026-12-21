@@ -153,7 +153,7 @@ function VlToc({ drafts, place, onGo, scrollRef }: { drafts: VlNavDraft[]; place
             <li key={d.id} className={`vl-toc-draft${open ? ' is-open' : ''}${on ? ' is-on' : ''}`}>
               <div className="vl-toc-dh" data-on={on ? 'draft' : undefined}>
                 <a {...link(d.id)} title={d.title} aria-current={on && !place.chapter ? 'location' : undefined}>
-                  {d.number != null && (
+                  {!!d.number && (
                     <span className="vl-toc-n" aria-hidden="true">
                       {d.number}
                     </span>
@@ -162,14 +162,14 @@ function VlToc({ drafts, place, onGo, scrollRef }: { drafts: VlNavDraft[]; place
                     {d.short}
                   </span>
                   <span className="visually-hidden">
-                    {d.number != null && `${m.rd.biz.draft(String(d.number))}${m.punct.colon}`}
+                    {!!d.number && `${m.rd.biz.draft(String(d.number))}${m.punct.colon}`}
                     <span lang={d.titleLang}>{d.title}</span>
                   </span>
                 </a>
                 {d.votes > 0 && (
                   <button type="button" className="vl-toc-more" aria-expanded={open} aria-controls={listId} onClick={() => setManual({ at: place.draft, open: { ...byHand, [d.id]: !open } })}>
                     <span aria-hidden="true">{d.votes}</span>
-                    <span className="visually-hidden">{`${d.number != null ? `${m.rd.biz.draft(String(d.number))}${m.punct.colon}` : ''}${m.businessPage.votes(d.votes)}, ${m.vorlagen.tocChapters}`}</span>
+                    <span className="visually-hidden">{`${d.number ? `${m.rd.biz.draft(String(d.number))}${m.punct.colon}` : ''}${m.businessPage.votes(d.votes)}, ${m.vorlagen.tocChapters}`}</span>
                     <Chev />
                   </button>
                 )}
@@ -236,7 +236,7 @@ export function VorlagenNav({ drafts, rootRef, pin, onGo }: { drafts: VlNavDraft
   const draft = drafts.find((d) => d.id === place.draft)
   const chapter = draft?.chapters.find((c) => c.id === place.chapter)
   const name = chapter && draft ? chapterName(chapter, draft.number == null, m) : null
-  const kicker = draft?.number != null ? m.rd.biz.draft(String(draft.number)) : ''
+  const kicker = draft?.number ? m.rd.biz.draft(String(draft.number)) : ''
   return (
     <>
       <nav className="vl-toc" aria-labelledby={hId}>

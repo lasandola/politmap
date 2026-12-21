@@ -1426,14 +1426,14 @@ const de = {
       end: 'Schluss',
       scroll: 'Reise durch beide Räte, waagrecht verschiebbar',
       cls: {
-        adopted: 'Beschluss eines Rats',
-        difference: 'Differenz: Räte uneins, Vorlage geht zurück',
-        agreed: 'Zustimmung: Räte einig',
-        rejected: 'Ablehnung oder Nichteintreten',
-        other: 'anderer amtlicher Beschluss',
+        adopted: 'Beschluss',
+        difference: 'Räte uneins',
+        agreed: 'Räte einig',
+        rejected: 'Ablehnung, Nichteintreten',
+        other: 'anderer Beschluss',
       },
       open: 'noch offen',
-      squares: 'Kästchen: eine Abstimmung',
+      squares: 'eine Abstimmung',
       // bill: Gesamt- oder Schlussabstimmung kommt vor, proposal: Abstimmung über einen Vorstoss
       squareKey: (bill: boolean, proposal: boolean) =>
         `umrandet: ${bill && proposal ? 'Gesamt-, Schlussabstimmung oder Abstimmung über einen Vorstoss' : proposal ? 'Abstimmung über einen Vorstoss' : 'Gesamt- oder Schlussabstimmung'}`,
@@ -1867,8 +1867,12 @@ const de = {
   // Kurzbeschriebe zu Vorlagen (docs/texte.md, Tafeln DSVorlagenGeschaeft, DSVorlagenAbstimmung)
   vorlagen: {
     title: 'Abstimmungen nach Vorlage',
-    lead: (votes: number, drafts: number, sessions: string) =>
-      `${votes === 1 ? '1 Abstimmung' : `${votes} Abstimmungen`} in ${drafts === 1 ? '1 Vorlage' : `${drafts} Vorlagen`}, ${sessions}. In jeder Vorlage geordnet nach Kapitel und Artikel, darin nach Zeit. Gegenstand und Titel amtlich.`,
+    lead: (votes: number, drafts: number, sessions: string) => {
+      const n = votes === 1 ? '1 Abstimmung' : `${votes} Abstimmungen`
+      return drafts > 1
+        ? `${n} zu ${drafts} Vorlagen in der ${sessions}. Jede Vorlage mit ihrem Weg, die Abstimmungen dazu lassen sich aufklappen.`
+        : `${n} in der ${sessions}.`
+    },
     perCouncil: (council: string, n: number) => `${council} ${n}`,
     show: (n: number) => (n === 1 ? 'Abstimmung zeigen' : `${n} Abstimmungen zeigen`),
     hide: 'Abstimmungen ausblenden',
