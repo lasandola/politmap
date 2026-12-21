@@ -1,19 +1,23 @@
-import { useId, useMemo } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef } from 'react'
 import type { BusinessAcross, BusinessVorlagen, CouncilKey, GroupCode, Lang, VorlageSentence } from '../data/types'
 import { formatDay, useI18n } from '../i18n'
 import { plainNumeral } from '../i18n/subjects'
 import { AiIcon } from '../icons/ui'
 import { Link } from '../layout/Link'
-import { useKept } from '../lib/keep'
+import { keptScroll, useKept } from '../lib/keep'
+import { prefersReducedMotion } from '../lib/motion'
 import { businessPath, sectionPath } from '../lib/route'
 import { localizedUrl } from '../lib/votes'
-import { type VlDraft, type VlGroup, isReviewed, openByDefault, sentenceIn, vorlagenView } from '../lib/vorlagen'
+import { type VlChapter, type VlDraft, type VlEntry, chaptersOf, draftAnchor, isReviewed, parseVoteAnchor, voteAnchor, navUseful, sentenceIn, shortTitles, vorlagenView } from '../lib/vorlagen'
+import { chapterName } from '../lib/vorlagenText'
 import { StationRow } from './StationRow'
+import { type VlNavDraft, VorlagenNav } from './VorlagenNav'
 
 // «Abstimmungen nach Vorlage» auf der Geschäftsseite und die Einordnung auf der Abstimmung (Tafeln
 // DSVorlagenGeschaeft, DSVorlagenGeschaeftMobil, DSVorlagenAbstimmung, 20.12.2026). Die Sätze sind
 // KI-Texte (docs/texte.md «Kurzbeschriebe zu Vorlagen»): immer mit Chip, getrennt von den amtlichen
-// Angaben; Schlüssel, Sachüberschrift und Belege nur auf Deutsch (lang="de"). Gegenstand und Titel amtlich.
+// Angaben; in jeder Vorlage Kapitel nach dem amtlichen Gegenstand, daneben das Verzeichnis
+// (viz/VorlagenNav.tsx, Tafel GeschaeftNavigation, 21.12.2026). Schlüssel, Sachüberschrift und Belege nur auf Deutsch (lang="de"). Gegenstand und Titel amtlich.
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 type Msgs = ReturnType<typeof useI18n>['m']
@@ -161,77 +165,197 @@ interface Patterns {
   majority: GroupCode[][]
 }
 
-// Abschnitt der Geschäftsseite. differences: Nummern der Vorlagen, die gerade Differenzen haben (Reise)
-export function VorlagenVotes({ item, vorlagen, patterns, differences }: { item: BusinessAcross; vorlagen: BusinessVorlagen; patterns: Patterns[]; differences: Set<number> }) {
+interface DraftView {
+  d: VlDraft
+  id: string
+  chapters: VlChapter[]
+  title: string
+  titleLang: 'de' | undefined
+}
+
+// Ein Kapitel mit nur einem Eintrag ohne eigenen Namen (ganze Vorlage, weitere, «Anhang 5»): Der Titel des
+// Kapitels genügt, der Knopf am Handy steht dort
+const soloOf = (c: VlChapter): VlEntry | null => (c.entries.length === 1 && (c.entries[0].label == null || c.entries[0].label === c.label) ? c.entries[0] : null)
+
+// Was ein Anker der Seite öffnet: die Vorlage und am Handy den Artikel (oder das Kapitel mit einem Eintrag)
+function targetOf(views: DraftView[], id: string): { draft: string; entry: string | null } | null {
+  for (const v of views) {
+    if (v.id === id) return { draft: v.id, entry: null }
+    for (const c of v.chapters) {
+      if (c.id === id) return { draft: v.id, entry: soloOf(c)?.id ?? null }
+      const e = soloOf(c) ? undefined : c.entries.find((x) => x.id === id)
+      if (e) return { draft: v.id, entry: e.id }
+    }
+  }
+  return null
+}
+
+const hashId = () => {
+  try {
+    return typeof location === 'undefined' ? '' : decodeURIComponent(location.hash.slice(1))
+  } catch {
+    return '' // kein gültiger Anker
+  }
+}
+
+// Anker der Adresse. Der Link der Abstimmungsseite nennt die Abstimmung (voteAnchor): Ziel ist ihr Artikel oder
+// Kapitel, sonst die Vorlage
+function hashTarget(views: DraftView[]): string {
+  const id = hashId()
+  const ref = parseVoteAnchor(id)
+  if (!ref) return id
+  const chapters = views.flatMap((v) => v.chapters)
+  for (const c of chapters)
+    for (const e of c.entries) if (e.votes.some((p) => p.council === ref.council && p.vote.id === ref.voteId)) return soloOf(c) ? c.id : e.id
+  return ref.draft
+}
+
+// Gleiten nur auf kurzen Wegen: über viele Kapitel hinweg wäre es lang und unruhig
+const SMOOTH_SCREENS = 2.5
+// So lange nach dem Öffnen eines Links mit Anker nachrichten (Schriften, nachgeladene Namen der Mehrheiten)
+const SETTLE_MS = 3000
+
+function scrollToTarget(id: string, smooth: boolean): HTMLElement | null {
+  const el = document.getElementById(id)
+  if (!el) return null
+  const near = Math.abs(el.getBoundingClientRect().top) < window.innerHeight * SMOOTH_SCREENS
+  el.scrollIntoView({ block: 'start', behavior: smooth && near && !prefersReducedMotion() ? 'smooth' : 'instant' })
+  return el
+}
+
+// Abschnitt der Geschäftsseite. Alle Vorlagen starten zugeklappt; ein Anker (#vorlage-1, auch eines Kapitels
+// oder Artikels) öffnet seine Vorlage. Offen und zu merkt lib/keep.ts pro Verlaufseintrag.
+export function VorlagenVotes({ item, vorlagen, patterns }: { item: BusinessAcross; vorlagen: BusinessVorlagen; patterns: Patterns[] }) {
   const { lang, m } = useI18n()
-  const list = useMemo(() => vorlagenView(item.stations, vorlagen, item.business.drafts), [item, vorlagen])
-  // Sprung von der Abstimmung (#vorlage-n) öffnet diese Vorlage, sonst die nach openByDefault
-  const first = useMemo(() => {
-    const hit = /^#vorlage-(\d+)$/.exec(typeof location === 'undefined' ? '' : location.hash)
-    const n = hit ? Number(hit[1]) : null
-    return n != null && list.some((d) => d.number === n) ? n : openByDefault(list, differences)
-  }, [list, differences])
+  const views = useMemo<DraftView[]>(
+    () =>
+      vorlagenView(item.stations, vorlagen, item.business.drafts).map((d) => {
+        const own = (d.title?.[lang] ?? '').trim()
+        const de = (d.title?.de ?? '').trim()
+        return {
+          d,
+          id: draftAnchor(d.number),
+          chapters: chaptersOf(d),
+          title: own || de || (d.number == null ? m.rd.biz.loose : m.rd.biz.draft(String(d.number))),
+          titleLang: !own && de ? 'de' : undefined,
+        }
+      }),
+    [item, vorlagen, lang, m],
+  )
+  const first = useMemo(() => targetOf(views, hashTarget(views)), [views])
   const [open, setOpen] = useKept<Record<string, boolean>>('vl:open', {})
-  const [groupsOpen, setGroupsOpen] = useKept<Record<string, boolean>>('vl:grp', {})
+  const [entriesOpen, setEntriesOpen] = useKept<Record<string, boolean>>('vl:grp', {})
   const reviewed = isReviewed(vorlagen, lang)
+  const isOpen = (id: string) => open[id] ?? first?.draft === id
+  const isEntryOpen = (id: string) => entriesOpen[id] ?? first?.entry === id
+
+  const listRef = useRef<HTMLDivElement>(null)
+  // Ziel des letzten Sprungs, bis jemand selbst scrollt (viz/VorlagenNav.tsx)
+  const pin = useRef<string | null>(null)
+
+  // Sprung aus dem Verzeichnis: öffnen, Adresse teilbar machen, unter den Kopf scrollen, Fokus auf den Titel
+  const go = useCallback(
+    (id: string) => {
+      const t = targetOf(views, id)
+      if (!t) return
+      setOpen((o) => ({ ...o, [t.draft]: true }))
+      if (t.entry) setEntriesOpen((o) => ({ ...o, [t.entry!]: true }))
+      history.replaceState(history.state, '', `#${id}`)
+      pin.current = id
+      // Erst nach dem Zeichnen: die Vorlage ist dann offen und das Blatt zu
+      requestAnimationFrame(() => {
+        const el = scrollToTarget(id, true)
+        el?.querySelector<HTMLElement>('h3, h4, h5')?.focus({ preventScroll: true })
+      })
+    },
+    [views, setOpen, setEntriesOpen],
+  )
+
+  // Geteilter Link: nach dem Tausch des vorgerenderten Inhalts zum Anker, auch wenn sich die Höhe darüber
+  // noch ändert. Zurück und Neuladen: die gemerkte Stelle gewinnt (keptScroll).
+  useEffect(() => {
+    const id = hashTarget(views)
+    const list = listRef.current
+    if (!list || !targetOf(views, id) || keptScroll()) return
+    let ro: ResizeObserver | null = null
+    let timer = 0
+    const start = () => {
+      if (keptScroll()) return
+      pin.current = id
+      const align = () => {
+        if (pin.current === id) scrollToTarget(id, false)
+      }
+      requestAnimationFrame(align)
+      ro = new ResizeObserver(align)
+      ro.observe(document.body)
+      timer = window.setTimeout(() => ro?.disconnect(), SETTLE_MS)
+    }
+    if (document.getElementById('root')?.hasAttribute('data-ready')) start()
+    else document.addEventListener('politmap:ready', start, { once: true })
+    return () => {
+      document.removeEventListener('politmap:ready', start)
+      ro?.disconnect()
+      clearTimeout(timer)
+    }
+    // Nur beim Anlegen: danach springen go und hashchange
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    const onHash = () => go(hashTarget(views))
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [go, views])
+
+  const nav = useMemo(() => {
+    if (!navUseful(views)) return null
+    const short = shortTitles(views.map((v) => v.title))
+    return views.map(
+      (v, i): VlNavDraft => ({ id: v.id, number: v.d.number, title: v.title, short: short[i], titleLang: v.titleLang, votes: v.d.votes.length, chapters: v.chapters, open: open[v.id] ?? first?.draft === v.id }),
+    )
+  }, [views, open, first])
+
   return (
     <div className="vl" id="all-votes">
       <VlNote v={vorlagen} />
-      <div className="vl-list">
-        {list.map((d) => {
-          const key = d.number == null ? 'none' : String(d.number)
-          const isOpen = open[key] ?? d.number === first
-          return (
+      <div className={nav ? 'vl-cols' : undefined}>
+        {nav && <VorlagenNav drafts={nav} rootRef={listRef} pin={pin} onGo={go} />}
+        <div className="vl-list" ref={listRef}>
+          {views.map((v) => (
             <VlDraftCard
-              key={key}
-              d={d}
+              key={v.id}
+              view={v}
               item={item}
               patterns={patterns}
               reviewed={reviewed}
-              open={isOpen}
-              onToggle={() => setOpen((o) => ({ ...o, [key]: !isOpen }))}
-              groupsOpen={groupsOpen}
-              toggleGroup={(g) => setGroupsOpen((o) => ({ ...o, [g]: !o[g] }))}
+              open={isOpen(v.id)}
+              onToggle={() => setOpen((o) => ({ ...o, [v.id]: !isOpen(v.id) }))}
+              isEntryOpen={isEntryOpen}
+              toggleEntry={(id) => setEntriesOpen((o) => ({ ...o, [id]: !isEntryOpen(id) }))}
               lang={lang}
               m={m}
             />
-          )
-        })}
+          ))}
+        </div>
       </div>
       <VlSources v={vorlagen} />
     </div>
   )
 }
 
-function VlDraftCard({
-  d,
-  item,
-  patterns,
-  reviewed,
-  open,
-  onToggle,
-  groupsOpen,
-  toggleGroup,
-  lang,
-  m,
-}: {
-  d: VlDraft
+interface EntryProps {
   item: BusinessAcross
   patterns: Patterns[]
   reviewed: boolean
-  open: boolean
-  onToggle: () => void
-  groupsOpen: Record<string, boolean>
-  toggleGroup: (key: string) => void
-  lang: Lang
+  isEntryOpen: (id: string) => boolean
+  toggleEntry: (id: string) => void
   m: Msgs
-}) {
+}
+
+function VlDraftCard({ view, open, onToggle, lang, ...rest }: { view: DraftView; open: boolean; onToggle: () => void; lang: Lang } & EntryProps) {
+  const { d, id, chapters, title, titleLang } = view
+  const { item, reviewed, m } = rest
   const hId = useId()
   const bodyId = useId()
-  const anchor = d.number == null ? 'vorlage-ohne' : `vorlage-${d.number}`
-  const titleOwn = d.title ? (d.title[lang] ?? '').trim() : ''
-  const title = titleOwn || (d.title?.de ?? '').trim() || (d.number == null ? m.rd.biz.loose : m.rd.biz.draft(String(d.number)))
-  const titleLang = !titleOwn && d.title?.de ? 'de' : undefined
   const per = (['nr', 'sr'] as const)
     .map((c) => ({ c, n: d.votes.filter((p) => p.council === c).length }))
     .filter((x) => x.n > 0)
@@ -244,11 +368,11 @@ function VlDraftCard({
     return x && name ? [m.vorlagen.lastDecision(m.council[c], name, formatDay(x.date!, m, true))] : []
   })
   return (
-    <article className={`card vl-draft${open ? ' is-open' : ''}`} id={anchor} aria-labelledby={hId}>
+    <article className={`card vl-draft${open ? ' is-open' : ''}`} id={id} data-vl="draft" aria-labelledby={hId}>
       <div className="vl-draft-head">
         <div className="vl-draft-t">
           {d.number != null && <p className="vl-kicker">{m.rd.biz.draft(String(d.number))}</p>}
-          <h3 id={hId} lang={titleLang}>
+          <h3 id={hId} lang={titleLang} tabIndex={-1}>
             {title}
           </h3>
           <p className="vl-meta">{[m.businessPage.votes(d.votes.length), per.join(', ')].filter(Boolean).join(' · ')}</p>
@@ -263,86 +387,116 @@ function VlDraftCard({
           </button>
         )}
       </div>
-      {d.draft?.sentence && <VlSentence s={d.draft.sentence} reviewed={reviewed} keptId={`${anchor}`} />}
+      {d.draft?.sentence && <VlSentence s={d.draft.sentence} reviewed={reviewed} keptId={id} />}
       <div className="vl-body" id={bodyId} hidden={!open}>
-        {d.groups.map((g, i) => (
-          <VlGroupRow key={g.key} g={g} gid={`${anchor}:${i}`} single={d.number == null} item={item} patterns={patterns} reviewed={reviewed} open={!!groupsOpen[`${anchor}:${g.key}`]} onToggle={() => toggleGroup(`${anchor}:${g.key}`)} m={m} />
+        {chapters.map((c) => (
+          <VlChapterBlock key={c.id} c={c} loose={d.number == null} {...rest} />
         ))}
       </div>
     </article>
   )
 }
 
-function VlGroupRow({
-  g,
-  gid,
-  single,
-  item,
-  patterns,
-  reviewed,
-  open,
-  onToggle,
-  m,
-}: {
-  g: VlGroup
-  gid: string
-  single: boolean
-  item: BusinessAcross
-  patterns: Patterns[]
-  reviewed: boolean
-  open: boolean
-  onToggle: () => void
-  m: Msgs
-}) {
-  const hId = useId()
+function VlChapterBlock({ c, loose, ...rest }: { c: VlChapter; loose: boolean } & EntryProps) {
+  const { m, isEntryOpen, toggleEntry } = rest
   const rowsId = useId()
-  const label = g.article ? plainNumeral(g.article.key) : g.kind === 'whole' ? m.vorlagen.whole : single ? m.rd.biz.allVotesRow : m.vorlagen.rest
-  const isArticle = !!g.article
+  const name = chapterName(c, loose, m)
+  const solo = soloOf(c)
   return (
-    <section className={`vl-group${open ? ' is-open' : ''}${g.votes.length ? '' : ' no-votes'}`} aria-labelledby={hId}>
-      <div className="vl-group-head">
-        <div className="vl-group-t">
-          <h4 id={hId} lang={isArticle ? 'de' : undefined}>
-            {label}
+    <div className="vl-chapter" id={c.id} data-vl="chapter">
+      <div className="vl-ch-head">
+        <div className="vl-ch-t">
+          <h4 lang={name.lang} tabIndex={-1}>
+            {name.text}
           </h4>
-          {g.article?.heading && (
+          <span className="vl-ch-n">{c.votes ? m.businessPage.votes(c.votes) : m.vorlagen.noVotes}</span>
+        </div>
+        {solo && solo.votes.length > 0 && <EntryToggle label={name.text} lang={name.lang} open={isEntryOpen(solo.id)} rowsId={rowsId} onToggle={() => toggleEntry(solo.id)} m={m} />}
+      </div>
+      {solo ? (
+        <div className={`vl-entry${isEntryOpen(solo.id) ? ' is-open' : ''}`}>
+          <EntryBody e={solo} rowsId={rowsId} {...rest} />
+        </div>
+      ) : (
+        c.entries.map((e) => <VlEntryBlock key={e.id} e={e} {...rest} />)
+      )}
+    </div>
+  )
+}
+
+// Nur am Handy sichtbar (Tafel DSVorlagenGeschaeftMobil): klappt die Abstimmungen des Artikels auf
+function EntryToggle({ label, lang, open, rowsId, onToggle, m }: { label: string; lang: 'de' | undefined; open: boolean; rowsId: string; onToggle: () => void; m: Msgs }) {
+  return (
+    <button type="button" className="vl-round vl-entry-toggle" aria-expanded={open} aria-controls={rowsId} onClick={onToggle}>
+      <span className="visually-hidden">
+        {`${m.vorlagen.articleShow}${m.punct.colon}`}
+        <span lang={lang}>{label}</span>
+      </span>
+      <svg className="rd-chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </button>
+  )
+}
+
+function VlEntryBlock({ e, ...rest }: { e: VlEntry } & EntryProps) {
+  const { m, isEntryOpen, toggleEntry } = rest
+  const rowsId = useId()
+  const open = isEntryOpen(e.id)
+  const label = e.label ? plainNumeral(e.label) : m.vorlagen.restNote
+  const labelLang = e.label ? 'de' : undefined
+  return (
+    <div className={`vl-entry${open ? ' is-open' : ''}`} id={e.id} data-vl="entry">
+      <div className="vl-entry-head">
+        <div className="vl-entry-t">
+          <h5 lang={labelLang} tabIndex={-1}>
+            {label}
+          </h5>
+          {e.heading && (
             <p className="vl-heading" lang="de">
-              {g.article.heading}
+              {e.heading}
             </p>
           )}
-          {g.kind === 'rest' && !single && <p className="vl-group-n">{m.vorlagen.restNote}</p>}
-          <p className="vl-group-n">{g.votes.length ? m.businessPage.votes(g.votes.length) : m.vorlagen.noVotes}</p>
+          <p className="vl-entry-n">{e.votes.length ? m.businessPage.votes(e.votes.length) : m.vorlagen.noVotes}</p>
         </div>
-        {g.votes.length > 0 && (
-          // Nur am Handy sichtbar (Tafel DSVorlagenGeschaeftMobil): klappt die Abstimmungen des Artikels auf
-          <button type="button" className="vl-group-toggle" aria-expanded={open} aria-controls={rowsId} onClick={onToggle}>
-            <span className="visually-hidden">{`${m.vorlagen.articleShow}${m.punct.colon}${label}`}</span>
-            <svg className="rd-chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-        )}
+        {e.votes.length > 0 && <EntryToggle label={label} lang={labelLang} open={open} rowsId={rowsId} onToggle={() => toggleEntry(e.id)} m={m} />}
       </div>
-      <div className="vl-group-main">
-        {g.article && <VlSentence s={g.article.sentence} bulletin={g.article.bulletin} reviewed={reviewed} keptId={gid} />}
-        {g.votes.length > 0 && (
-          <ul className="rd-rows vl-rows" id={rowsId}>
-            {g.votes.map((p) => (
-              <StationRow
-                key={`${p.council}-${p.vote.id}`}
-                v={p.vote}
-                lane={p.council}
-                scope={String(p.sessionId)}
-                groups={item.groups[p.council] ?? []}
-                majorities={patterns.find((x) => x.council === p.council)?.majority ?? []}
-                withCouncil
-                withDraft={false}
-              />
-            ))}
-          </ul>
-        )}
-      </div>
-    </section>
+      <EntryBody e={e} rowsId={rowsId} {...rest} />
+    </div>
+  )
+}
+
+function EntryBody({ e, rowsId, item, patterns, reviewed }: { e: VlEntry; rowsId: string } & EntryProps) {
+  return (
+    <>
+      {e.articles.map((a) => (
+        <div key={a.key} className="vl-part">
+          {/* Mehrere Sätze zum selben Artikel (die Räte bezeichnen ihn verschieden): amtliche Bezeichnung dazu */}
+          {e.articles.length > 1 && (
+            <p className="vl-part-key" lang="de">
+              {plainNumeral(a.key)}
+            </p>
+          )}
+          <VlSentence s={a.sentence} bulletin={a.bulletin} reviewed={reviewed} keptId={e.articles.length > 1 ? `${e.id}:${a.key}` : e.id} />
+        </div>
+      ))}
+      {e.votes.length > 0 && (
+        <ul className="rd-rows vl-rows" id={rowsId}>
+          {e.votes.map((p) => (
+            <StationRow
+              key={`${p.council}-${p.vote.id}`}
+              v={p.vote}
+              lane={p.council}
+              scope={String(p.sessionId)}
+              groups={item.groups[p.council] ?? []}
+              majorities={patterns.find((x) => x.council === p.council)?.majority ?? []}
+              withCouncil
+              withDraft={false}
+            />
+          ))}
+        </ul>
+      )}
+    </>
   )
 }
 
@@ -353,18 +507,22 @@ export function VorlagePlace({
   draft,
   article,
   businessId,
+  council,
+  voteId,
 }: {
   vorlagen: BusinessVorlagen
   draft: BusinessVorlagen['drafts'][number]
   article: BusinessVorlagen['drafts'][number]['articles'][number] | null
   businessId: number
+  council: CouncilKey
+  voteId: string
 }) {
   const { lang, m } = useI18n()
   const reviewed = isReviewed(vorlagen, lang)
   const titleOwn = (draft.title[lang] ?? '').trim()
   const title = titleOwn || (draft.title.de ?? '').trim()
   const sentence = article ? article.sentence : draft.sentence
-  const href = `${businessPath(lang, businessId)}#vorlage-${draft.number}`
+  const href = `${businessPath(lang, businessId)}#${voteAnchor(draft.number, council, voteId)}`
   return (
     <div className="vl-place">
       <div className="vl-place-path">

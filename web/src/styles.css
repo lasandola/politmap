@@ -5814,7 +5814,7 @@ a.zr-chip:hover { border-color: var(--primary); }
 .vl-note { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .vl-made { margin: 0; }
 .vl-list { display: flex; flex-direction: column; gap: 16px; }
-.vl-draft { display: flex; flex-direction: column; gap: 14px; padding: 20px 24px; min-width: 0; scroll-margin-top: calc(var(--header-h, 60px) + 16px); }
+.vl-draft { display: flex; flex-direction: column; gap: 14px; padding: 20px 24px; min-width: 0; }
 .vl-draft-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 20px; align-items: start; }
 .vl-draft-t { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .vl-kicker { margin: 0; font: 400 13px/1.3 var(--font); color: var(--sec); }
@@ -5839,16 +5839,134 @@ a.zr-chip:hover { border-color: var(--primary); }
 .vl-ev-links { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 400 14px/1.6 var(--font); }
 .vl-body { margin: 4px -24px -20px; border-top: var(--hairline); }
 .vl-body[hidden] { display: none; }
-.vl-group { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px 28px; padding: 18px 24px; }
-.vl-group + .vl-group { border-top: var(--hairline); }
-.vl-group-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; min-width: 0; }
-.vl-group-t { min-width: 0; }
-.vl-group h4 { margin: 0; font: 700 16px/1.3 var(--font); overflow-wrap: anywhere; }
-.vl-heading { margin: 2px 0 0; font: 500 15px/1.35 var(--font); overflow-wrap: anywhere; }
-.vl-group-n { margin: 4px 0 0; font: 400 13px/1.35 var(--font); color: var(--sec); }
-.vl-group-toggle { display: none; }
-.vl-group-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.vl-group-main > .vl-sent { align-self: stretch; }
+/* Kapitel nach dem amtlichen Gegenstand (Tafel GeschaeftNavigation, 21.12.2026), darin die Artikel */
+.vl-chapter + .vl-chapter { border-top: var(--hairline); }
+.vl-ch-head { display: flex; align-items: center; gap: 12px; padding: 20px 24px 14px; min-width: 0; }
+.vl-ch-t { flex: 1; min-width: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 2px 16px; }
+.vl-ch-head h4 { min-width: 0; margin: 0; font: 700 22px/1.25 var(--font); overflow-wrap: anywhere; hyphens: auto; }
+.vl-ch-n { flex: none; font: 400 14px/1.4 var(--font); color: var(--sec); font-variant-numeric: tabular-nums; }
+.vl-entry { display: flex; flex-direction: column; gap: 8px; padding: 18px 24px; min-width: 0; }
+.vl-ch-head + .vl-entry { padding-top: 2px; }
+.vl-entry + .vl-entry { border-top: var(--hairline); }
+.vl-entry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; min-width: 0; }
+.vl-entry-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
+.vl-entry h5 { margin: 0; font: 700 16px/1.3 var(--font); overflow-wrap: anywhere; }
+.vl-draft :is(h3, h4, h5):focus-visible { outline-offset: 4px; border-radius: 2px; }
+.vl-heading { margin: 0; font: 500 15px/1.35 var(--font); overflow-wrap: anywhere; }
+.vl-entry-n { margin: 0; font: 400 13px/1.35 var(--font); color: var(--sec); }
+.vl-part { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.vl-part-key { margin: 0; font: 400 13px/1.35 var(--font); color: var(--sec); overflow-wrap: anywhere; }
+.vl-round {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+  border: var(--hairline); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.vl-entry-toggle { display: none; }
+
+/* Verzeichnis: ab 1100 px Spalte links, klebt unter dem Kopf mit eigenem Scrollbereich; darunter Pille und
+   Blatt. Die Breite steht auch in viz/VorlagenNav.tsx (WIDE). */
+.vl-toc { display: none; }
+.vl-toc-h { margin: 0; padding: 0 0 8px 8px; font: 700 13px/1.45 var(--font); color: var(--sec); }
+.vl-toc-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--muted-line) transparent; }
+.vl-toc-scroll ul { list-style: none; margin: 0; padding: 0; }
+.vl-toc-scroll a { color: var(--ink); text-decoration: none; }
+.vl-toc-scroll :is(a, button):focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.vl-toc-dh { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; border-radius: 8px; }
+.vl-toc-dh a { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: start; padding: 6px 4px 6px 8px; border-radius: 8px; }
+.vl-toc-dt { grid-column: 2; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font: 400 13.5px/1.3 var(--font); }
+.vl-toc-n { display: flex; align-items: center; justify-content: center; height: 22px; margin-top: -1px; border-radius: 6px; background: var(--panel); font: 700 13px/1 var(--font); font-variant-numeric: tabular-nums; }
+.vl-toc-more {
+  display: flex; align-items: flex-start; justify-content: flex-end; gap: 3px; min-width: 44px; min-height: 28px; padding: 6px 6px 6px 4px; border: 0; border-radius: 8px;
+  background: none; color: var(--sec); font: 400 13px/18px var(--font); font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.vl-toc-more .rd-chev { margin-top: 1px; }
+.vl-toc-more[aria-expanded='true'] .rd-chev { transform: rotate(180deg); }
+:is(.vl-toc-dh a, .vl-toc-more, .vl-toc-cl):hover { background: var(--panel); }
+.vl-toc-draft:is(.is-on, .is-open) > .vl-toc-dh .vl-toc-dt { font-weight: 700; }
+.vl-toc-draft:is(.is-on, .is-open) > .vl-toc-dh .vl-toc-more { color: var(--ink); font-weight: 700; }
+.vl-toc-draft:is(.is-on, .is-open) > .vl-toc-dh .vl-toc-n { background: var(--primary); color: var(--on-primary); }
+.vl-toc-scroll .vl-toc-chapters { margin: 2px 0 8px 20px; border-left: 1px solid var(--rule); }
+.vl-toc-scroll .vl-toc-chapters[hidden] { display: none; }
+.vl-toc-ch { margin-left: -1px; border-left: 3px solid transparent; border-radius: 0 8px 8px 0; }
+.vl-toc-cl { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 5px 6px 5px 13px; border-radius: 0 8px 8px 0; }
+.vl-toc-ct { min-width: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 16 6 6; font: 400 14px/1.3 var(--font); }
+.vl-toc-cn { flex: none; width: 34px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font: 400 13px/16px var(--font); font-variant-numeric: tabular-nums; color: var(--sec); }
+.vl-toc-cn i { height: 3px; border-radius: 2px; background: var(--open-line); }
+.vl-toc-ch.is-on { padding-bottom: 5px; background: var(--done-bg); border-left-color: var(--primary); }
+.vl-toc-ch.is-on .vl-toc-cl { padding-top: 8px; }
+.vl-toc-ch.is-on .vl-toc-cl:hover { background: none; }
+.vl-toc-ch.is-on .vl-toc-ct { font-weight: 700; }
+.vl-toc-ch.is-on .vl-toc-cn { color: var(--ink); font-weight: 700; }
+.vl-toc-ch.is-on .vl-toc-cn i { background: var(--primary); }
+.vl-toc-arts { position: relative; padding: 3px 8px 5px 13px; }
+.vl-toc-arts ul { display: flex; flex-wrap: wrap; gap: 4px; }
+.vl-toc-al { position: absolute; left: 13px; top: 3px; font: 400 12px/24px var(--font); color: var(--sec); }
+.vl-toc-al + ul > li:first-child { margin-left: 25px; }
+.vl-toc-ap {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 24px; padding: 0 6px; border: 1px solid var(--rule);
+  border-radius: var(--r-pill); background: var(--surface); font: 600 12px/1 var(--font); font-variant-numeric: tabular-nums;
+}
+.vl-toc-ap:hover { border-color: var(--muted-line); }
+.vl-toc-scroll .vl-toc-ap[aria-current] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.vl-toc-scroll .vl-toc-ap[aria-current]:focus-visible { outline-offset: 2px; }
+
+/* Pille: über der Tab-Leiste (Handy) oder am unteren Rand (Tablet), nur solange die Liste im Bild ist */
+.vl-fab {
+  position: fixed; z-index: 15; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 10px; height: 48px; max-width: min(420px, calc(100vw - 32px)); padding: 0 16px;
+  border: 0; border-radius: var(--r-pill); background: var(--primary); color: var(--on-primary); box-shadow: 0 8px 28px rgb(0 0 0 / 28%);
+  font: 400 16px/1.2 var(--font); cursor: pointer;
+}
+.vl-fab svg { flex: none; }
+.vl-fab-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vl-fab:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+/* Fokus und Sprungziele nie unter der Pille (WCAG 2.4.11): 20 + 48 + 12 px Luft */
+@media (min-width: 641px) and (max-width: 1099.98px) { html:has(.vl-fab) { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); } }
+@media (max-width: 640px) {
+  .vl-fab { bottom: calc(92px + env(safe-area-inset-bottom)); }
+  html:has(.vl-fab) { scroll-padding-bottom: calc(152px + env(safe-area-inset-bottom)); }
+}
+
+/* Blatt von unten (natives <dialog>). Gleitet in --motion-switch herein, bei reduzierter Bewegung sofort. */
+.vl-sheet {
+  position: fixed; inset: auto 0 0; width: 100%; max-width: 640px; height: calc(100dvh - 110px); max-height: none; margin: 0 auto; padding: 0;
+  border: 0; border-radius: 20px 20px 0 0; background: var(--surface); color: var(--ink); overflow: hidden;
+  animation: vl-sheet-in var(--motion-switch) var(--ease-out) both;
+}
+@keyframes vl-sheet-in { from { transform: translateY(100%); } to { transform: none; } }
+.vl-sheet::backdrop { background: rgb(8 8 8 / 50%); }
+.vl-sheet-in { display: flex; flex-direction: column; height: 100%; padding: 8px 16px 0; }
+.vl-sheet-grab { flex: none; align-self: center; width: 40px; height: 4px; border-radius: 4px; background: var(--muted-line); }
+.vl-sheet-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 2px 0 6px 8px; }
+.vl-sheet-head h2 { margin: 0; font: 700 20px/1.3 var(--font); }
+.vl-sheet-nav { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-right: -12px; }
+.vl-sheet .vl-toc-scroll { flex: 1; padding: 0 12px calc(24px + env(safe-area-inset-bottom)) 0; }
+.vl-sheet .vl-toc-dh a { min-height: 48px; padding: 12px 8px; }
+.vl-sheet .vl-toc-dt, .vl-sheet .vl-toc-ct { font-size: 16px; }
+.vl-sheet .vl-toc-more { min-width: 56px; min-height: 48px; padding: 12px 8px 12px 4px; font-size: 14px; line-height: 21px; }
+.vl-sheet .vl-toc-more .rd-chev { margin-top: 2px; }
+.vl-sheet .vl-toc-cl { min-height: 46px; padding: 12px 8px 12px 13px; }
+.vl-sheet .vl-toc-ch.is-on .vl-toc-cl { padding-top: 12px; }
+.vl-sheet .vl-toc-cn { font-size: 14px; }
+.vl-sheet .vl-toc-arts { padding-bottom: 9px; }
+.vl-sheet .vl-toc-arts ul { gap: 8px; }
+.vl-sheet .vl-toc-al { font-size: 14px; line-height: 44px; }
+.vl-sheet .vl-toc-al + ul > li:first-child { margin-left: 28px; }
+.vl-sheet .vl-toc-ap { min-width: 48px; height: 44px; padding: 0 12px; font-size: 15px; }
+/* Niedrige Fenster (Handy quer): das Blatt fast in voller Höhe */
+@media (max-height: 500px) {
+  .vl-sheet { height: calc(100dvh - 24px); }
+  /* Pille rechts und kleiner, damit sie wenig vom niedrigen Bild deckt */
+  .vl-fab { left: auto; right: 16px; transform: none; height: 44px; max-width: min(280px, calc(100vw - 32px)); font-size: 14px; }
+}
+
+@media (min-width: 1100px) {
+  .vl-cols { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; }
+  .vl-toc { position: sticky; top: calc(var(--header-h, 76px) + 16px); display: flex; flex-direction: column; max-height: calc(100dvh - var(--header-h, 76px) - 32px); min-width: 0; }
+  /* Unten ausblenden; der Rand darunter lässt auch den letzten Eintrag ganz frei scrollen */
+  .vl-toc .vl-toc-scroll { padding: 0 8px 40px 0; scroll-padding-block: 8px 48px; -webkit-mask-image: linear-gradient(#000 calc(100% - 40px), transparent); mask-image: linear-gradient(#000 calc(100% - 40px), transparent); }
+  .vl-fab, .vl-sheet { display: none; }
+}
+@media (min-width: 1100px) and (max-height: 500px) { .vl-toc { top: 16px; max-height: calc(100dvh - 32px); } }
 .rd-row-c { display: block; }
 .vl-sources { display: flex; flex-direction: column; gap: 6px; }
 .vl-sources-h { margin: 0; font: 700 15px/1.3 var(--font); }
@@ -5864,27 +5982,28 @@ a.zr-chip:hover { border-color: var(--primary); }
 .vl-place-sep { font: 400 18px/1.35 var(--font); color: var(--sec); }
 .vl-place-go { margin: 0; font: 400 14px/1.45 var(--font); }
 .vl-place-note { color: var(--sec); }
-@media (max-width: 900px) {
-  .vl-group { grid-template-columns: minmax(0, 1fr); }
-}
 /* Handy (Tafel DSVorlagenGeschaeftMobil): Vorlage mit rundem Knopf, Artikel einzeln aufklappbar, der Satz bleibt sichtbar */
 @media (max-width: 640px) {
   .vl-draft { padding: 16px; gap: 12px; }
   .vl-draft h3 { font-size: 18px; }
   .vl-body { margin: 2px -16px -16px; }
-  .vl-group { padding: 16px; gap: 10px; }
+  .vl-ch-head { padding: 18px 16px 12px; }
+  /* Lange Namen über die ganze Breite, die Zahl darunter */
+  .vl-ch-t { flex-wrap: wrap; }
+  .vl-entry { padding: 16px; }
+  .vl-ch-head + .vl-entry { padding-top: 0; }
+  .vl-entry-t { flex-direction: column; }
   .vl-toggle { width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; }
   .vl-toggle-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .vl-group-toggle {
-    display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
-    border: var(--hairline); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer;
-  }
-  .vl-group.is-open .vl-group-toggle .rd-chev { transform: rotate(180deg); }
-  .vl-group:not(.is-open) .vl-rows { display: none; }
+  .vl-entry-toggle { display: inline-flex; }
+  .vl-entry-toggle[aria-expanded='true'] .rd-chev { transform: rotate(180deg); }
+  .vl-entry:not(.is-open) .vl-rows { display: none; }
+  /* Kapitel ohne Satz mit einem Eintrag zugeklappt: nur der Titel */
+  .vl-ch-head + .vl-entry:not(.is-open):not(:has(.vl-part)):not([id]) { display: none; }
   .vl-sent { padding: 10px 12px; gap: 10px; }
   .vl-sent-text { font-size: 15px; }
 }
-.vl-group-toggle:focus-visible, .vl-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.vl-round:focus-visible, .vl-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* Abstimmungsliste nach Sitzungstag (Tafel AbstimmungslisteNeu, 20.12.2026): Tageskopf mit Mehrheiten,
    Blöcke nach Geschäft oder Art, Zeilen ohne Karte: Ergebnis als Wort, Titel, Mehrheit kurz, Muster,
    Ja-Nein-Balken. Ergebnis und Balken in Cornflower, nie Rot oder Grün (Verwechslung mit Fraktionen). */

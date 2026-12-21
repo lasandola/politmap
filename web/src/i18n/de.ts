@@ -1868,14 +1868,18 @@ const de = {
   vorlagen: {
     title: 'Abstimmungen nach Vorlage',
     lead: (votes: number, drafts: number, sessions: string) =>
-      `${votes === 1 ? '1 Abstimmung' : `${votes} Abstimmungen`} in ${drafts === 1 ? '1 Vorlage' : `${drafts} Vorlagen`}, ${sessions}. In jeder Vorlage geordnet nach Artikel, darin nach Zeit. Gegenstand und Titel amtlich.`,
+      `${votes === 1 ? '1 Abstimmung' : `${votes} Abstimmungen`} in ${drafts === 1 ? '1 Vorlage' : `${drafts} Vorlagen`}, ${sessions}. In jeder Vorlage geordnet nach Kapitel und Artikel, darin nach Zeit. Gegenstand und Titel amtlich.`,
     perCouncil: (council: string, n: number) => `${council} ${n}`,
     show: (n: number) => (n === 1 ? 'Abstimmung zeigen' : `${n} Abstimmungen zeigen`),
     hide: 'Abstimmungen ausblenden',
     articleShow: 'Abstimmungen zum Artikel zeigen',
     whole: 'Zur ganzen Vorlage',
+    own: 'Artikel der Vorlage',
     rest: 'Weitere Abstimmungen',
     restNote: 'ohne Kurzbeschrieb zu einem Artikel',
+    // Verzeichnis (viz/VorlagenNav.tsx); tocChapters nur für Leseprogramme
+    toc: 'Inhalt',
+    tocChapters: 'Kapitel',
     noVotes: 'Abstimmungen nicht in diesen Daten',
     lastDecision: (council: string, name: string, date: string) => `${council}: ${name}, ${date}`,
     // Kennzeichnung: wie die KI-Texte zu Geschäften (Chip «KI, ungeprüft»), eigener Wortlaut für Leseprogramme

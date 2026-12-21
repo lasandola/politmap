@@ -78,11 +78,6 @@ export function BusinessPage({ item, standHeads }: { item: BusinessAcross; stand
   })
   // Kurzbeschriebe zu Vorlagen (businesses[<id>].vorlagen), geprüft in lib/compat.ts
   const vorlagen = useMemo(() => vorlagenOf(b.vorlagen), [b.vorlagen])
-  // Vorlagen, die gerade Differenzen haben (Reise): beim Öffnen aufgeklappt
-  const differences = useMemo(
-    () => new Set(reiseOf(item, classes).rows.flatMap((r) => (r.tail?.kind === 'difference' && r.number != null ? [r.number] : []))),
-    [item, classes],
-  )
   const totalVotes = item.stations.reduce((n, s) => n + s.votes.length, 0)
   usePageHead({
     lang,
@@ -194,7 +189,7 @@ export function BusinessPage({ item, standHeads }: { item: BusinessAcross; stand
         // Abstimmungen nach Vorlage und Artikel mit KI-Kurzbeschrieben (Tafeln DSVorlagenGeschaeft und
         // DSVorlagenGeschaeftMobil, 20.12.2026); ältere Exporte ohne Feld zeigen «Alle Abstimmungen» oben
         <PageSection id="vorlagen" title={m.vorlagen.title} sub={vorlagenLead(item, vorlagen, lang, m)}>
-          <VorlagenVotes item={item} vorlagen={vorlagen} patterns={patterns} differences={differences} />
+          <VorlagenVotes item={item} vorlagen={vorlagen} patterns={patterns} />
         </PageSection>
       )}
 

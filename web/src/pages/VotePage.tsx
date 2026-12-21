@@ -224,7 +224,7 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
         // Einordnung in Vorlage und Artikel mit dem KI-Kurzbeschrieb (Tafel DSVorlagenAbstimmung, 20.12.2026)
         <section className="rd-sec vl-place-sec" aria-label={m.vorlagen.placeLabel}>
           <div className="wrap rd-sec-in">
-            <VorlagePlace vorlagen={place.vorlagen} draft={place.draft} article={place.article} businessId={vote.businessId} />
+            <VorlagePlace vorlagen={place.vorlagen} draft={place.draft} article={place.article} businessId={vote.businessId} council={council} voteId={vote.id} />
           </div>
         </section>
       )}
