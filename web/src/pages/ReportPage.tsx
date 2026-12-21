@@ -23,6 +23,7 @@ import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { BusinessCards } from '../viz/BusinessCards'
 import { MajorityFigure, Nugget, ReiseFigure } from '../viz/Nugget'
 import { MajorityShare } from '../viz/MajorityShare'
+import { seatsSourceOf } from '../lib/seatsSource'
 import { PatternRows } from '../viz/PatternRows'
 import { SessionDeck } from '../viz/SessionDeck'
 import type { IndexedSession } from '../lib/sessions'
@@ -53,6 +54,10 @@ export function ReportPage({ report, sessions, title: pageTitle }: { report: Ses
   const below = report.belowMinimum
   const workshop = workshopPath(lang, councilSlug, scope)
   const votesList = sectionPath(lang, 'votes', councilSlug, scope)
+  // Sitze einer früheren Session stammen aus der neusten Session der Legislatur (M2.3)
+  const seatsFrom = seatsSourceOf(report)
+  const seatsSession = seatsFrom ? sessions.find((x) => x.id === seatsFrom) : undefined
+  const seatsNote = seatsSession ? m.intro.seatsAsOf(sessionTitle(seatsSession, lang, m)) : null
 
   // Geteilte Links auf frühere Detailgrafiken (#axis, #cohesion …) öffnen die Werkstatt
   useEffect(() => {
@@ -108,6 +113,7 @@ export function ReportPage({ report, sessions, title: pageTitle }: { report: Ses
               countHref={(majority) => `${votesList}${filterSearch({ majority })}`}
               council={councilSlug}
               announce={{ council, period: title }}
+              seatsNote={seatsNote}
             />
           ) : (
             <div className="card card-l rd-hero-empty">

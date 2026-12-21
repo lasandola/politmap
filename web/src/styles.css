@@ -3583,8 +3583,10 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .bk-card .bk-boxes, .bk-card .bk-legend, .bk-card .bk-cap { margin-top: 0; }
 .bk-card .bk-cmp { margin-top: 2px; padding-top: 10px; }
 .bk-card .bk-cmp-slide .bk-plot { --bw: 6px; --bgap: 3px; --h: 36px; }
-.bk-hall { display: flex; justify-content: center; align-self: stretch; width: 100%; }
+.bk-hall { display: flex; flex-wrap: wrap; justify-content: center; align-self: stretch; width: 100%; }
 .bk-hall .rd-hall { width: 100%; max-width: 440px; }
+/* «Sitze: Stand …» bei älteren Sessionen (M2.3) */
+.bk-hall-note { flex-basis: 100%; margin: 6px 0 0; font: 400 12.5px/1.4 var(--sans); color: var(--sec); text-align: center; }
 @media (max-width: 759px) {
   .bk.bk-card { padding: 16px 18px; }
   .bk-card .bk-h { font-size: 19px; }

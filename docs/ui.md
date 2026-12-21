@@ -169,6 +169,10 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   wird das ganze Muster. Auch der Filter nennt «Mehrheit» mit Zeichen und Namen, nie «Muster n».
 - Unter 30 gezählten Abstimmungen nur Anzahlen, auch in Teilen-Bildern und kopierten Sätzen (M5).
 - Graue Sitze: «ohne ausgewertete Fraktion».
+- Sitze früherer Sessionen: Sie stammen aus der letzten Abstimmung der neusten Session der Legislatur
+  (`docs/methode.md`). Zeigt eine Seite Sitze einer anderen Session, steht dabei «Sitze: Stand ‹Session›»:
+  Fraktionsseite, unter dem Halbrund im Kopf der Ratsseite, beim Mehrheitsrechner und bei «Wie eine
+  Mehrheit entsteht» in der Werkstatt (`lib/seats.ts`, 21.12.2026).
 - Datenstand im Kopf jeder Seite als Kapsel (`layout/StandCapsule.tsx`, 16.12.2026): ein Wert für alle
   Räte der Seite, nie getrennt nach Nationalrat und Ständerat. «Daten vorläufig · Stand ‹Tag›, ‹Uhrzeit›» mit
   dem jüngsten `lastVoteAt` der Räte (Ratsseiten: der Wert des Rats), im Browser nach dem Laden «Stand

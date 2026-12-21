@@ -17,6 +17,7 @@ import { usePageHead } from '../lib/pageHead'
 import { sectionPath, splitSessionId } from '../lib/route'
 import { type IndexedSession, sessionTitle } from '../lib/sessions'
 import { ruleValues, shareKey } from '../lib/rulesView'
+import { seatsSourceOf } from '../lib/seatsSource'
 import { AgreementLadder } from '../viz/AgreementLadder'
 import { AgreementMatrix, AgreementScale, AxisChart } from '../viz/AxisChart'
 import { MajorityCalculator } from '../viz/MajorityCalculator'
@@ -78,6 +79,11 @@ export function WorkshopPage({ report, title, sessions }: { report: SessionRepor
   const session = report.kind === 'session' ? report : null
   // Ablauf und geführter Einstieg (bis zur Tafel DSRat auf der Ratsseite) brauchen die Abstimmungen der Session
   const exampleVote = session && has.guide ? session.votes.find((v) => v.id === session.exampleVote?.voteId) : undefined
+  // Mehrheitsrechner und geführter Einstieg zeigen Sitze; bei einer früheren Session stammen sie aus der
+  // neusten Session der Legislatur (docs/methode.md, M2.3)
+  const seatsFrom = session ? seatsSourceOf(session) : null
+  const seatsSession = seatsFrom ? sessions.find((x) => x.id === seatsFrom) : undefined
+  const seatsNote = seatsSession ? <p className="note">{m.intro.seatsAsOf(sessionTitle(seatsSession, lang, m))}</p> : null
   const ab = (codes: GroupCode[]) => abbrs(report.groups, codes, lang)
   // Kopf zur Laufzeit (Werkstatt wird nicht vorgerendert): Beschreibung ist der Einleitungssatz, mit Stand
   const intro = m.workshop.intro(report.status === 'provisional' ? m.status.dataProvisional : m.status.dataFinal, counted)
@@ -303,6 +309,7 @@ export function WorkshopPage({ report, title, sessions }: { report: SessionRepor
           {has.calculator && session && (
             <Question id="calculator" n={n('calculator')} title={m.workshop.calculatorTitle} intro={m.calculator.intro} wide>
               <MajorityCalculator report={session} />
+              {seatsNote}
             </Question>
           )}
 
@@ -325,6 +332,7 @@ export function WorkshopPage({ report, title, sessions }: { report: SessionRepor
           {session && exampleVote && (
             <Question id="guide" n={n('guide')} title={m.guide.label} intro={m.guide.finding} wide>
               <GuidedIntro report={session} vote={exampleVote} />
+              {seatsNote}
             </Question>
           )}
 
