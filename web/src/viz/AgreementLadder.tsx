@@ -149,7 +149,7 @@ export function AgreementLadder({ report }: { report: ReportHead }) {
                         y={top + lanesY[mk.lane]}
                         textAnchor="middle"
                         className="num"
-                        style={{ font: `400 ${narrow ? 11 : 12.5}px var(--sans)`, fill: 'var(--ink)' }}
+                        style={{ font: `400 ${narrow ? 11 : 13}px var(--sans)`, fill: 'var(--ink)' }}
                       >
                         {mk.label}
                       </text>

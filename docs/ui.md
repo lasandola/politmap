@@ -22,7 +22,11 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 
 ## Look
 
-- Schrift: Figtree (variabel, lokal, nur latin und latin-ext) für alles; Ziffern tabellarisch.
+- Schrift: Figtree (variabel, lokal, nur latin und latin-ext) für alles; Ziffern tabellarisch. Grössen in ganzen
+  Pixeln (Ausnahme: Intro, Stories, Folien und Häppchen).
+- Seitentitel (`h1`) in drei Grössen, überall Schnitt 800 (21.12.2026): `--fs-display` (52, Handy 36 px) für Startseite,
+  Session, Legislatur beider Räte und Fraktion; `--fs-title` (44, Handy 30 px) für alle übrigen Seiten;
+  `--fs-title-long` (40, Handy 28 px) für amtliche Titel (Geschäft, Abstimmung).
 - Marke: Rot-Verlauf Sienna → Plum (`--brand`) nur in Kopf, Hero und Titelflächen (`.on-brand`), Schrift
   darauf weiss. Daten immer auf Weiss: Fraktionsfarben nie auf Rot. Primär Cornflower (`--primary`) für
   Knöpfe, Links und Muster-Stufe 1, Muster in vier Cornflower-Stufen, übrige Grau. Grau in sechs Stufen.
@@ -34,9 +38,14 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   immer mit Wort; Tafel DSDaten, 16.12.2026) und dieselben Werte auf der Seite Status der Redaktion
   (Tafel DSStatus, 17.12.2026).
 - Knöpfe als Pille, mindestens 44 px: auf Weiss Cornflower gefüllt bzw. weiss mit Linie; auf Rot weiss
-  mit Schrift Cornflower, Zweitknopf weiss umrandet. Schalter (`.segmented`) auf Rot weiss umrandet; in
-  weissen Karten, auch im roten Kopf, normale Farben (gewählt `--primary` mit `--on-primary`).
-- Karten weiss mit Haarlinie Grau 30 und Hauch Schatten, Ecken 6/12/16 px; auf Rot weisse Linie.
+  mit Schrift Cornflower, Zweitknopf weiss umrandet. Kleine Zweitknöpfe («Teilen», «Genauer», «Zeigen»: `.btn-share`,
+  `.btn-outline`) weiss mit Haarlinie, 15 px, 40 px hoch, auf Touch 44 px. Am Handy brechen lange Beschriftungen um.
+- Schalter (`.segmented`, `.zr-seg`, `.rd-seg`, `.home-switch`) überall gleich (21.12.2026): ohne eigene Fläche, Linie
+  1.5 px, gewählt gefüllt. Auf Weiss Linie und Füllung `--primary`, auf Rot Linie Weiss 60 % und Füllung Weiss mit
+  Schrift Cornflower; in weissen Karten, auch im roten Kopf, die Farben auf Weiss.
+- Hervorgehobene Werte ohne Fraktionsbezug (diese Session im Massstab, Balken je Art) in `--primary`, nicht schwarz.
+- Karten weiss mit Haarlinie Grau 30 und Hauch Schatten, Ecken 6/12/16 px; auf Rot weisse Linie. Die Seite
+  dahinter ist Grau 10 (`--bg`) oder ein Abschnitt in Grau 20, nie Weiss. Abschnitte 64 px Luft oben und unten, Handy 48 px.
 - Logo «Kippender Sitz»: Wortmarke mit punktlosem ı und farbigem Punkt, auf Weiss Cornflower, auf Rot Tacha.
 - Lila nur für «Kurz erklärt» (Häppchen und ihre Bilder).
 - Kopf auf allen Seiten (Tafeln DS*, DSRat, DSGeschaeftMobil, 16.12.2026; ohne Fläche seit 17.12.2026; Glas ohne
@@ -100,7 +109,7 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Segment-Umschalter (`Segments`), ohne Karte. Optionen als `listbox`, Pfeiltasten, Esc und Klick
   daneben schliessen. Der Rat gehört nicht in die Filterleiste (Sar, 20.12.2026: Rats-Umschalter überall
   gleich): ein Bauteil `layout/CouncilSwitch.tsx`, im roten Kopf in eigener Zeile direkt unter dem Titel
-  (Werkstatt: weisser Kopf, neben dem Titel), am Handy volle Breite, 44 px bei `pointer: coarse`. Auf Seiten eines Rats (Bilanz, Werkstatt,
+  (Werkstatt: heller Kopf ohne Rot, neben dem Titel), am Handy volle Breite, 44 px bei `pointer: coarse`. Auf Seiten eines Rats (Bilanz, Werkstatt,
   Abstimmungen, je Session und Legislatur) Links «Nationalrat | Ständerat» mit `aria-current`, Wechsel zur
   gleichen Session oder Legislatur, sonst zur neusten des anderen Rats, Adresse nur über `carriedSearch`.
   Auf den Geschäften beider Räte «Beide Räte | Nationalrat | Ständerat» als Knöpfe mit `aria-pressed`
