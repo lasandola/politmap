@@ -1,12 +1,13 @@
 import { useId, useMemo } from 'react'
 import type { BusinessAcross, BusinessVorlagen, CouncilKey, GroupCode, Lang, VorlageSentence } from '../data/types'
 import { formatDay, useI18n } from '../i18n'
+import { plainNumeral } from '../i18n/subjects'
 import { AiIcon } from '../icons/ui'
 import { Link } from '../layout/Link'
 import { useKept } from '../lib/keep'
 import { businessPath, sectionPath } from '../lib/route'
 import { localizedUrl } from '../lib/votes'
-import { type VlDraft, type VlGroup, openByDefault, sentenceIn, vorlagenView } from '../lib/vorlagen'
+import { type VlDraft, type VlGroup, isReviewed, openByDefault, sentenceIn, vorlagenView } from '../lib/vorlagen'
 import { StationRow } from './StationRow'
 
 // «Abstimmungen nach Vorlage» auf der Geschäftsseite und die Einordnung auf der Abstimmung (Tafeln
@@ -17,10 +18,8 @@ import { StationRow } from './StationRow'
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 type Msgs = ReturnType<typeof useI18n>['m']
 
-const isReviewed = (v: BusinessVorlagen, lang: Lang) => v.review.status === 'reviewed' && v.review.languages.includes(lang)
-
 // Kennzeichnung am Satz wie bei den KI-Texten (viz/AiText.tsx Chip), eigener Wortlaut für Leseprogramme
-function VlChip({ reviewed }: { reviewed: boolean }) {
+export function VlChip({ reviewed }: { reviewed: boolean }) {
   const { m } = useI18n()
   const label = reviewed ? m.vorlagen.chipLabelReviewed : m.vorlagen.chipLabel
   return (
@@ -297,7 +296,7 @@ function VlGroupRow({
 }) {
   const hId = useId()
   const rowsId = useId()
-  const label = g.article ? g.article.key : g.kind === 'whole' ? m.vorlagen.whole : single ? m.rd.biz.allVotesRow : m.vorlagen.rest
+  const label = g.article ? plainNumeral(g.article.key) : g.kind === 'whole' ? m.vorlagen.whole : single ? m.rd.biz.allVotesRow : m.vorlagen.rest
   const isArticle = !!g.article
   return (
     <section className={`vl-group${open ? ' is-open' : ''}${g.votes.length ? '' : ' no-votes'}`} aria-labelledby={hId}>
@@ -383,7 +382,7 @@ export function VorlagePlace({
             <span className="vl-place-part">
               <span className="vl-place-k">{m.vorlagen.placeArticle}</span>
               <span className="vl-place-v">
-                <strong lang="de">{article.key}</strong>
+                <strong lang="de">{plainNumeral(article.key)}</strong>
                 {article.heading && (
                   <>
                     {' · '}

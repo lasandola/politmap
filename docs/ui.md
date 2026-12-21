@@ -15,7 +15,9 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Gegenstand einer Abstimmung: Die Schnittstelle liefert ihn nur in der Sprache, in der ihn die
   Parlamentsdienste erfasst haben (in de, fr und it gleich). Feste Formeln wie «Abstimmung über das
   Postulat» / «Vote sur le postulat» erscheinen in der Sprache der Seite (`web/src/i18n/subjects.ts`),
-  jeder andere Gegenstand im Wortlaut der Quelle. Rechnung und Abstimmungstyp nutzen immer den Wortlaut
+  jeder andere Gegenstand im Wortlaut der Quelle. Einzige Ausnahme: Das mitgeschriebene Wort «römisch»
+  («Ziffer römisch IIa», «Chiff. rom. I») fällt vor einer römischen Zahl weg, wie im Amtlichen Bulletin.
+  Rechnung und Abstimmungstyp nutzen immer den Wortlaut
   der Quelle.
 
 ## Look
@@ -157,7 +159,8 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Gesetze unter den vielen Vorstössen unter.
 - Reise der Geschäftsseite ohne Musterfarben (19.12.2026, Tafel ReiseEinfach): Kästchen einfarbig, die
   entscheidende Abstimmung hohl mit Rand; Legende nur Beschlüsse und «umrandet». Das Muster steht in der
-  Vorschau: mit Maus beim Darüberfahren über ein Kästchen (bleibt beim Überfahren offen, Esc schliesst), auf
+  Vorschau: mit Maus beim Darüberfahren über ein Kästchen (bleibt beim Überfahren offen, Esc schliesst; hat
+  der Artikel einen KI-Kurzbeschrieb und nur diese eine Abstimmung, steht der Satz mit Chip unter dem Gegenstand), auf
   Touch (`hover: none` oder grober Zeiger) ist ein Tag die Tippfläche und öffnet direkt unter der Vorlage
   eine Tageskarte mit ‹ › und Schliessen. «Alle Abstimmungen» nennt «Mehrheit: ‹Name›» statt «Muster 1» (Namensregel oben).
 - Liste der Abstimmungen ohne Musterlegende (19.12.2026): Jede Zeile zeigt das Mehrheitsmuster der

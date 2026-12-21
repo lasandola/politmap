@@ -143,6 +143,9 @@ export function sentenceIn(s: VorlageSentence, lang: Lang): { text: string; lang
   return own ? { text: own, lang } : { text: s.de.trim(), lang: 'de' }
 }
 
+// Von Menschen geprüft, in dieser Sprache (Kennzeichnung am Satz)
+export const isReviewed = (v: BusinessVorlagen, lang: Lang) => v.review.status === 'reviewed' && v.review.languages.includes(lang)
+
 // Einordnung einer Abstimmung (Abstimmungsseite): Vorlage und, wenn vorhanden, Artikel
 export function placeOfVote(vorlagen: BusinessVorlagen, council: CouncilKey, voteId: string, draftNumber: string | number | null | undefined): { draft: VorlageDraft; article: VorlageArticle | null } | null {
   for (const d of vorlagen.drafts)
