@@ -121,6 +121,8 @@ const it: Messages = {
   status: {
     provisional: 'Provvisorio',
     final: 'Conclusa',
+    dataProvisional: 'Dati provvisori',
+    dataFinal: 'Dati completi',
     standRegion: 'Stato dei dati',
     update: 'Nuovi dati',
     reload: 'ricaricare',

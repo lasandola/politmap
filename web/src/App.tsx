@@ -94,8 +94,10 @@ export default function App() {
   const docSection = route.page === 'later' && route.section !== 'votes' ? route.section : null
   const report = useReport(reportId)
   // Startseite und Begleitseiten brauchen nur den Kopf (Sitze, Sätze, Quelle), nicht die Abstimmungen
-  const nrHead = useReportHead(!reportId && (docSection || isHome) ? (latestNr?.id ?? null) : null)
-  const srHead = useReportHead(!reportId && (docSection || isHome) ? (latestSr?.id ?? null) : null)
+  const nrHead = useReportHead(!reportId && (docSection || isHome || route.page === 'business') ? (latestNr?.id ?? null) : null)
+  const srHead = useReportHead(!reportId && (docSection || isHome || route.page === 'business') ? (latestSr?.id ?? null) : null)
+  // Datenstand der neusten Sessionen beider Räte: Begleitseiten und Geschäftsseite
+  const newestHeads = [nrHead, srHead].flatMap((h) => (h?.state === 'ready' && h.data ? [h.data] : []))
   // Statusleiste im Kopf (layout/Header.tsx): Ziel der Kapsel Datenstand (layout/StandCapsule.tsx)
   const [standSlot, setStandSlot] = useState<HTMLElement | null>(null)
   useBrandBox()
@@ -362,7 +364,7 @@ export default function App() {
       ) : business.state === 'error' ? (
         <ErrorState wrap />
       ) : business.data ? (
-        <BusinessPage key={business.data.businessId} item={business.data} />
+        <BusinessPage key={business.data.businessId} item={business.data} standHeads={newestHeads} />
       ) : (
         <BusinessMissing key={route.businessId} businessId={route.businessId} />
       )
@@ -430,7 +432,7 @@ export default function App() {
         <Header path={path} homeHref={`${import.meta.env.BASE_URL}${lang}/`} reportHref={reportHref} votesHref={votesHref} businessesHref={businessesHref} active={active} standSlot={setStandSlot} />
         {/* Begleitseiten: Datenstand der neusten Sessionen beider Räte */}
         {docSection && (
-          <StandCapsule heads={[nrHead, srHead].flatMap((h) => (h?.state === 'ready' && h.data ? [h.data] : []))} />
+          <StandCapsule heads={newestHeads} />
         )}
         {/* Mindestens so hoch wie das Fenster: Die Fusszeile steht beim Laden unter dem Rand und springt nicht (CLS) */}
         <div className="app-body">

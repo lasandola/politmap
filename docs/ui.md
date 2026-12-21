@@ -167,15 +167,19 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Unter 30 gezählten Abstimmungen nur Anzahlen, auch in Teilen-Bildern und kopierten Sätzen (M5).
 - Graue Sitze: «ohne ausgewertete Fraktion».
 - Datenstand im Kopf jeder Seite als Kapsel (`layout/StandCapsule.tsx`, 16.12.2026): ein Wert für alle
-  Räte der Seite, nie getrennt nach Nationalrat und Ständerat. «Vorläufig · Stand ‹Tag›, ‹Uhrzeit›» mit
+  Räte der Seite, nie getrennt nach Nationalrat und Ständerat. «Daten vorläufig · Stand ‹Tag›, ‹Uhrzeit›» mit
   dem jüngsten `lastVoteAt` der Räte (Ratsseiten: der Wert des Rats), im Browser nach dem Laden «Stand
   heute, …» bzw. «gestern» (Zürcher Kalendertag; vorgerendert und in Beschreibungen immer das Datum);
-  ohne `lastVoteAt` (ältere Exporte) nur der letzte Sitzungstag. «Abgeschlossen · Stand ‹letzter
-  Sitzungstag mit Jahr›». Die genaue Angabe je Rat (letzte Abstimmung mit Uhrzeit, Abruf) steht nur auf
+  ohne `lastVoteAt` (ältere Exporte) nur der letzte Sitzungstag. «Daten vollständig · Stand ‹letzter
+  Sitzungstag mit Jahr›». «Vollständig» heisst `status: final`, also nach dem letzten Sessionstag abgerufen. Die
+  Kapsel spricht immer von den Daten (seit 21.12.2026), nie «Abgeschlossen» allein: Neben dem Status eines Geschäfts
+  («in Beratung») läse sich das als Widerspruch. Geschäftsseiten zeigen den Stand der neusten Sessionen beider
+  Räte, nicht die letzte Abstimmung zum Geschäft. Laufende Legislaturen bleiben «Daten vorläufig». «Abgeschlossen»
+  steht nur dort, wo die Session daneben genannt ist (Seite Daten). Unter 352 px Schrift 11 px. Die genaue Angabe je Rat (letzte Abstimmung mit Uhrzeit, Abruf) steht nur auf
   der Seite Daten (Kachel «Abgerufen»); die Abrufzeit sonst nur in der Quellenzeile im Fuss und auf
-  der Seite Daten. Beschreibungen vorläufiger Seiten: «Satz. (Vorläufig, Stand …)». Verhalten der Kapsel
+  der Seite Daten. Beschreibungen vorläufiger Seiten: «Satz. (Daten vorläufig, Stand …)». Verhalten der Kapsel
   (Entscheid 17.12.2026): ein Knopf mit `aria-expanded`. Nach dem Laden offen, nach 7 s weich zugeklappt auf Symbol
-  und Zustandswort («Vorläufig», «Abgeschlossen»); Maus darüber (nur Geräte mit Überfahren) klappt auf, Tippen,
+  und Zustandswort («Daten vorläufig», «Daten vollständig»); Maus darüber (nur Geräte mit Überfahren) klappt auf, Tippen,
   Klicken oder Enter schaltet um. Jedes Aufklappen klappt nach 7 s wieder zu, auch von Hand
   geöffnet (Entscheid 19.12.2026); liegt die Maus dann noch darauf, erst beim Verlassen.
   Zustand und Frist gelten über Seitenwechsel. Zugeklappt wird nur
