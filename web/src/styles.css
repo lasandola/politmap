@@ -3067,7 +3067,7 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 }
 .st-capsule svg, .st-tile-clock svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .st-title {
-  margin: 0; font: var(--fw-title) min(27px, 4.4cqh)/1.13 var(--serif); letter-spacing: -0.005em; color: var(--c-ink); text-wrap: balance; hyphens: auto;
+  margin: 0; font: var(--fw-title) min(27px, 4.4cqh)/1.13 var(--serif); letter-spacing: -0.005em; color: var(--c-ink); text-wrap: balance; hyphens: auto; overflow-wrap: break-word;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
 }
 .st-sub { margin: 4px 0 0; font: 400 12px/1.4 var(--sans); color: var(--c-sec); }
@@ -3257,6 +3257,8 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-quer .st-slist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
 .st-quer .st-slist .st-ditem:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
 .st-quer .st-type-decision .st-title:not(.st-title-full), .st-quer.st-type-decision .st-title:not(.st-title-full) { font-size: min(44px, 8cqh); }
+/* Langer Kurzname auch quer eine Stufe kleiner, sonst ragt ein langes Wort über die Textspalte hinaus */
+.st-quer.st-type-decision .st-title.st-title-long:not(.st-title-full) { font-size: min(34px, 6.2cqh); }
 .st-quer .st-big-dec { font-size: min(72px, 13cqh); }
 .st-quer .st-title.st-title-full { font-size: min(28px, 5.4cqh); -webkit-line-clamp: 3; line-clamp: 3; }
 .st-quer .st-heads { max-width: 62%; }
