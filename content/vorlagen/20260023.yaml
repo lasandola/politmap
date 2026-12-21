@@ -480,7 +480,7 @@ drafts:
     bulletin:
     - https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=82953
     sentence:
-      status: ok
+      status: fail
       texts:
         de: Die Kommissionen wollten eine jährliche «Lenkungsabgabe» von mindestens 4000 Franken für Zuwandernde einführen, während ein Einzelantrag diese Massnahme ablehnte.
         fr: Les commissions souhaitaient introduire une « taxe d'orientation » annuelle d'au moins 4000 francs pour les immigrés, tandis qu'une proposition individuelle rejetait cette mesure.
@@ -490,7 +490,11 @@ drafts:
         source: beratung
       - text: 'Mindestbeträge festgelegt: 4000 Franken pro Jahr und Person'
         source: beratung
-      findings: []
+      findings:
+      - check: withdrawn
+        level: fail
+        lang: de
+        detail: 'Prüfung 21.12.2026: Haltung des Einzelantrags'
       ai:
         de:
           verdict: ok
@@ -1803,7 +1807,7 @@ drafts:
           reason: Der Satz widerspricht den Quellen. Die Minderheiten wollten nicht nur «Abs. 2 Streichen», sondern beide Minderheiten beantragten «Abs. 2 Streichen» – der Satz suggeriert, es ginge um den ganzen Artikel 37a, während die Quellen zeigen, dass die Mehrheit den ganzen Artikel beibehalten wollte und nur Abs. 2 gestrichen werden sollte. Zudem ist die Formulierung «Beschwerdelegitimation bei Beihilferegelungen beibehalten» irreführend, da die Beschwerdelegitimation in Abs. 1 geregelt ist und Abs. 2 einen erweiterten Kreis betrifft.
           words: Beschwerdelegitimation bei Beihilferegelungen beibehalten
   - key: Anhang 5 Entsendegesetz Art. 2
-    heading: Begriffe
+    heading: null
     votes:
     - council: nr
       session: 5216
@@ -2223,7 +2227,7 @@ drafts:
           reason: Der Satz widerspricht den Quellen bei der Zuordnung der Anträge. Die Minderheit APK-N verlangte die Einbeziehung von «Nachfolgeunternehmen mit ähnlicher Eigentümerstruktur», nicht die Mehrheit. Die Mehrheit APK-N wollte den Ständeratsbeschluss übernehmen. Der Satz schreibt den Antrag der Minderheit fälschlich der Mehrheit zu.
           words: eine Minderheit verlangte
   - key: Anhang 5 Entsendegesetz Art. 12
-    heading: Zeitpunkt der Anmeldung
+    heading: null
     votes:
     - council: nr
       session: 5216
@@ -2441,7 +2445,7 @@ drafts:
           reason: 'Beide Sätze stimmen überein: Mehrheit für Zustimmung zum Ständeratsbeschluss, zwei Minderheiten für Streichung des Artikels. ''Eliminare'' ist synonym zu ''Streichen''.'
           words: ''
   - key: Art. 1
-    heading: Gegenstand und Geltungsbereich
+    heading: null
     votes:
     - council: nr
       session: 5216
@@ -2733,7 +2737,7 @@ drafts:
           reason: Die Übersetzung entspricht dem deutschen Satz, «orientati secondo criteri di rischio trasparenti» ist die korrekte Übersetzung von «nach transparenten Risikokriterien auszurichten».
           words: ''
   - key: Art. 3
-    heading: Grundsätze
+    heading: null
     votes:
     - council: nr
       session: 5216
@@ -2775,7 +2779,7 @@ drafts:
           reason: Die Übersetzung fügt «sul lavoro» hinzu, was im Deutschen nicht explizit steht; der deutsche Satz hat «Arbeits- und öffentliche Sicherheit» als zusammengesetzten Begriff, während das Italienische «sicurezza... sul lavoro» als separate Kategorie aufführt.
           words: sul lavoro
   - key: Art. 9
-    heading: Ausnahmen von der Anmeldepflicht
+    heading: null
     votes:
     - council: nr
       session: 5216
@@ -2955,7 +2959,7 @@ drafts:
           reason: Die Quellen zeigen, dass die Mehrheit APK-N/WBK-N Zustimmung zum Beschluss des Ständerates und zum Entwurf des Bundesrates wollte; die Minderheiten verlangten teils «Gemäss geltendem Recht», teils Zustimmung zum Beschluss des Ständerates. Der Satz behauptet pauschal, Minderheiten verlangten «Gemäss geltendem Recht», was nicht alle Minderheiten trifft (Minderheit II APK-N und Minderheit I WBK-N wollten Zustimmung zum Beschluss des Ständerates).
           words: Minderheiten die Beibehaltung «Gemäss geltendem Recht» verlangten
   - key: Anhang 6, Ziffer 5 Hochschulförderungs- und - koordinationsgesetz Art. 47
-    heading: Fortlaufende Prüfung
+    heading: null
     votes:
     - council: nr
       session: 5216
@@ -2997,7 +3001,7 @@ drafts:
           reason: Die Übersetzung entspricht dem deutschen Satz, «sopprimerlo» ist die korrekte Übersetzung von «Streichen».
           words: ''
   - key: Anhang 6, Ziffer 5 Hochschulförderungs- und - koordinationsgesetz Art. 48
-    heading: Prüfung bei bestehenden Beihilferegelungen
+    heading: null
     votes:
     - council: nr
       session: 5216
@@ -3126,7 +3130,7 @@ drafts:
     bulletin:
     - https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83641
     sentence:
-      status: warn
+      status: fail
       texts:
         de: Die Mehrheit wollte den Beschluss des Ständerates übernehmen, während eine Minderheit verlangte, dass das Gesetz vorrangig vor dem FZA und dem EFTA-Übereinkommen anzuwenden ist.
         fr: La majorité voulait reprendre la décision du Conseil des États, tandis qu'une minorité demandait que la loi soit appliquée prioritairement par rapport à l'ALCP et à la Convention de l'AELE.
@@ -3137,6 +3141,10 @@ drafts:
       - text: vorrangig vor dem FZA anzuwenden
         source: antrag
       findings:
+      - check: withdrawn
+        level: fail
+        lang: de
+        detail: 'Prüfung 21.12.2026: Zuschreibung: auch eine Kommissionsmehrheit stellte den Antrag'
       - check: ai_contradiction
         level: warn
         lang: fr
@@ -3252,7 +3260,7 @@ drafts:
     bulletin:
     - https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83641
     sentence:
-      status: ok
+      status: fail
       texts:
         de: Die Mehrheit wollte die Meldepflichten für EU-Staatsangehörige regeln, während Minderheiten verlangten, dass betroffene Personen zur Mitwirkung verpflichtet sind und das Aufenthaltsrecht verweigert wird, wenn sie eine Gefahr darstellen.
         fr: La majorité voulait régler les obligations d'annonce pour les ressortissants de l'UE, tandis que des minorités demandaient que les personnes concernées soient tenues de collaborer et que le droit de séjour soit refusé si elles représentent un danger.
@@ -3262,7 +3270,11 @@ drafts:
         source: antrag
       - text: so wird ihr das Aufenthaltsrecht nach dem FZA verweigert.
         source: antrag
-      findings: []
+      findings:
+      - check: withdrawn
+        level: fail
+        lang: de
+        detail: 'Prüfung 21.12.2026: Gegensatz: auch die Mehrheit wollte Mitwirkung und Verweigerung bei Gefahr'
       ai:
         de:
           verdict: ok
@@ -3624,7 +3636,7 @@ drafts:
     bulletin:
     - https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83641
     sentence:
-      status: ok
+      status: fail
       texts:
         de: Mehrheiten wollten das Erlöschen des Aufenthaltsrechts von EU-Bürgern regeln, während Minderheiten verlangten, dass das Recht bereits mit der "rechtskräftigen Landesverweisung" erlischt und die Behörde dies "feststellt".
         fr: Des majorités voulaient régler l'extinction du droit de séjour des citoyens de l'UE, tandis que des minorités demandaient que le droit s'éteigne dès l'« expulsion du pays entrée en force » et que l'autorité le « constate ».
@@ -3634,7 +3646,11 @@ drafts:
         source: antrag
       - text: Die zuständige Behörde stellt das Erlöschen des Aufenthaltsrechts von Staatsangehörigen der EU-Mitgliedstaaten nach dem FZA fest
         source: antrag
-      findings: []
+      findings:
+      - check: withdrawn
+        level: fail
+        lang: de
+        detail: 'Prüfung 21.12.2026: Zuschreibung: auch eine Kommissionsmehrheit stellte den Antrag'
       ai:
         de:
           verdict: ok
@@ -4712,7 +4728,7 @@ drafts:
     bulletin:
     - https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83697
     sentence:
-      status: warn
+      status: fail
       texts:
         de: Mehrheiten forderten, dass die Mitwirkung der Kantone bei EU-Abkommen "jederzeit gewährleistet ist", während eine Minderheit wollte, dass der Bundesrat mit den Kantonen eine Vereinbarung abschliesst, in der diese Mitwirkung "konkretisiert wird".
         fr: Des majorités ont demandé que la participation des cantons aux accords avec l'UE soit « garantie à tout moment », tandis qu'une minorité a voulu que le Conseil fédéral conclue un accord avec les cantons pour « concrétiser » cette participation.
@@ -4723,6 +4739,10 @@ drafts:
       - text: konkretisiert wird
         source: antrag
       findings:
+      - check: withdrawn
+        level: fail
+        lang: de
+        detail: 'Prüfung 21.12.2026: Zuschreibung und Gegensatz der Anträge'
       - check: over_target
         level: warn
         lang: de
@@ -5359,7 +5379,7 @@ drafts:
           reason: Die Übersetzung entspricht dem deutschen Satz. «avvenisse» im Konjunktiv entspricht «erfolge».
           words: ''
   - key: Art. 2a
-    heading: Auslagenentschädigung
+    heading: null
     votes:
     - council: nr
       session: 5216
@@ -5629,7 +5649,7 @@ drafts:
     bulletin:
     - https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83364
     sentence:
-      status: warn
+      status: fail
       texts:
         de: Die Mehrheit wollte den Entwurf des Bundesrates mit einem Anspruch auf Grundversorgung für Verbrauchsstätten unter 50 MWh, während eine Minderheit verlangte, diese Schwelle bei "weniger als 100 MWh" zu belassen.
         fr: La majorité voulait le projet d’acte du Conseil fédéral avec un droit à l'approvisionnement 기본 pour les sites de consommation inférieurs à 50 MWh, tandis qu'une minorité demandait de maintenir ce seuil à « moins de 100 MWh ».
@@ -5638,6 +5658,10 @@ drafts:
       - text: Endverbraucher haben an Verbrauchsstätten mit einem Jahresverbrauch von weniger als 100 MWh Anspruch auf Grundversorgung.
         source: antrag
       findings:
+      - check: withdrawn
+        level: fail
+        lang: fr
+        detail: 'Prüfung 21.12.2026: fremde Schriftzeichen'
       - check: ai_new_fact
         level: warn
         lang: fr
@@ -5707,7 +5731,7 @@ drafts:
     bulletin:
     - https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83364
     sentence:
-      status: warn
+      status: fail
       texts:
         de: Die Mehrheit wollte die Pflicht streichen, Elektrizität aus eigenen Anlagen der Grundversorgung zuzuweisen, während eine Minderheit die Zustimmung zum Entwurf des Bundesrates verlangte.
         fr: La majorité voulait supprimer l'obligation d'affecter l'électricité provenant de ses propres installations à l'approvisionnement 기본, tandis qu'une minorité demandait l'approbation du projet d’acte du Conseil fédéral.
@@ -5716,6 +5740,10 @@ drafts:
       - text: Wollen sie Elektrizität aus eigenen Anlagen oder aus Anlagen, an denen sie beteiligt sind, in der Grundversorgung verwenden, so müssen sie diese Elektrizität für eine angemessen lange Dauer der Grundversorgung zuweisen
         source: entwurf
       findings:
+      - check: withdrawn
+        level: fail
+        lang: fr
+        detail: 'Prüfung 21.12.2026: fremde Schriftzeichen'
       - check: ai_new_fact
         level: warn
         lang: fr
@@ -6794,7 +6822,7 @@ drafts:
     bulletin:
     - https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=83641
     sentence:
-      status: warn
+      status: fail
       texts:
         de: Eine Minderheit verlangte, dass die Zahlungen für das Bildungsprogramm nur geleistet werden dürfen, wenn die "Vorgaben der Schuldenbremse eingehalten sind".
         fr: Une minorité demandait que les paiements pour le programme d'éducation ne puissent être effectués que si les « prescriptions du frein aux dépenses sont respectées ».
@@ -6803,6 +6831,10 @@ drafts:
       - text: Vorgaben der Schuldenbremse eingehalten sind
         source: antrag
       findings:
+      - check: withdrawn
+        level: fail
+        lang: fr
+        detail: 'Prüfung 21.12.2026: «frein aux dépenses» für Schuldenbremse'
       - check: ai_contradiction
         level: warn
         lang: fr
@@ -6827,7 +6859,7 @@ drafts:
     it: Legge federale che traspone nel diritto svizzero gli Accordi relativi alla stabilizzazione delle relazioni Svizzera–UE (Bilaterali III) (Progetto della CIP-E del 29.06.2026)
   fedlex: null
   sentence:
-    status: ok
+    status: fail
     texts:
       de: Der Bundesrat schlägt ein Gesetz vor, das die völkerrechtlichen Abkommen zur Stabilisierung der Beziehungen zur EU sowie die dazugehörigen inländischen Begleitmassnahmen umsetzt.
       fr: Le Conseil fédéral propose une loi qui met en œuvre les accords de droit international relatifs à la stabilisation des relations avec l'UE ainsi que les mesures d'accompagnement nationales correspondantes.
@@ -6835,7 +6867,11 @@ drafts:
     quotes:
     - text: beantragt dem Parlament die Genehmigung der Abkommen und Protokolle und der dazu gehörenden Umsetzungsgesetzgebung sowie der Begleitmassnahmen mit Gesetzesanpassungen
       source: botschaft
-    findings: []
+    findings:
+    - check: withdrawn
+      level: fail
+      lang: de
+      detail: 'Prüfung 21.12.2026: Urheber: Entwurf der SPK-S, nicht des Bundesrats'
     ai:
       de:
         verdict: ok
