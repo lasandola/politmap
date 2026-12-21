@@ -5526,12 +5526,8 @@ a.foot-link-card:hover .foot-h4 { text-decoration: underline; text-underline-off
 .more-card:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Über uns, Angebot, Datenschutz */
-.about-what { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: start; }
 .foot-text p { margin: 0 0 14px; font: 400 16px/1.5 var(--font); max-width: 680px; }
 .foot-text p.foot-lead { font-size: 18px; }
-.not-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.not-chips li { padding: 6px 14px; border-radius: 999px; background: var(--panel); font: 700 14px/1.2 var(--font); }
-.not-chips s { text-decoration-thickness: 1.5px; }
 /* Wie es begann (Tafel DSUeberUns, 16.12.2026): Text links, Zeitachse rechts; Punkt gefüllt = erreicht, Ring = geplant */
 .origin-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 36px; align-items: start; padding: 28px; }
 .origin-card > * { min-width: 0; }
@@ -5583,7 +5579,6 @@ a.foot-link-card:hover .foot-h4 { text-decoration: underline; text-underline-off
   .pc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .glass-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .foot-grid.three { grid-template-columns: minmax(0, 1fr); }
-  .about-what { grid-template-columns: minmax(0, 1fr); }
   .origin-card { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
 @media (max-width: 760px) {

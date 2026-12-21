@@ -8,8 +8,8 @@ import { DocPage, FootSection } from './doc/DocLayout'
 import { Rich } from './doc/Rich'
 import { splitLead } from './doc/split'
 
-// Über uns (Tafel DSUeberUns, 16.12.2026): was Politmap ist und nicht ist, Grundsätze als Karten,
-// Ursprung (#origin, Diplomarbeit und Zeitachse, Texte mit Jahreszahlen aus i18n/pages), Pilotbetrieb (#pilot), Name, Sprachen, wer dahinter steht (#who). Alle übrigen Texte aus content/seiten/about.json,
+// Über uns (Tafel DSUeberUns, 16.12.2026): was Politmap macht, Grundsätze als Karten,
+// Ursprung (#origin, Diplomarbeit und Zeitachse ab 2013, Texte mit Jahreszahlen aus i18n/pages), Pilotbetrieb (#pilot), Name, Sprachen, wer dahinter steht (#who). Alle übrigen Texte aus content/seiten/about.json,
 // vollständig. Der Datenschutz hat eine eigene Seite (/{lang}/privacy/); alte Links auf #privacy führen dorthin,
 // der Abschnitt #privacy bleibt als Verweis stehen.
 // Diplomarbeit, auf die Politmap zurückgeht (eigene Website der Autorin, Link öffnet in neuem Tab)
@@ -35,24 +35,12 @@ export function AboutPage() {
       top={
         <>
           <FootSection id="what" title={t.what.title}>
-            <div className="foot-grid about-what">
-              <div className="foot-text">
-                {t.what.text.map((x, i) => (
-                  <p key={i} className={i === 0 ? 'foot-lead' : undefined}>
-                    <Rich text={x} />
-                  </p>
-                ))}
-              </div>
-              <div className="card foot-card">
-                <span className="eyebrow">{ab.notTitle}</span>
-                <ul className="not-chips" aria-label={ab.notLabel}>
-                  {ab.not.map((x) => (
-                    <li key={x}>
-                      <s>{x}</s>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div className="foot-text">
+              {t.what.text.map((x, i) => (
+                <p key={i} className={i === 0 ? 'foot-lead' : undefined}>
+                  <Rich text={x} />
+                </p>
+              ))}
             </div>
           </FootSection>
           <FootSection id="origin" title={ab.originTitle} tone="grey">
