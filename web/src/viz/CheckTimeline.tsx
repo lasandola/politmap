@@ -147,8 +147,9 @@ function Week({ plan, W, now, nowLabel }: { plan: WeekPlan; W: number; now: numb
   // Kleine Quadrate alle gleich gross, so dass auch die nächstgelegenen Läufe getrennt bleiben
   const small = Math.max(4, Math.min(12, 0.78 * Math.min(col, ...runs.map((r) => r.gap))))
   const nextRun = runs.find((r) => r.isNext)
-  const nextText = nextRun ? nextLabel(nextRun.time) : ''
-  // In der eigenen Spalte, wenn der Text dort Platz hat, sonst mindestens in der Grafik
+  // Mit Wort nur, wenn es in die eigene Spalte passt: sonst ragt es in den Vortag und liest sich als dessen Lauf
+  const nextLong = nextRun ? nextLabel(nextRun.time) : ''
+  const nextText = textWidth(nextLong) <= col ? nextLong : (nextRun?.time ?? '')
   const inCol = textWidth(nextText) <= col
   const nextCol = days.findIndex((d) => d.day === next?.day)
   const nextX = !nextRun ? 0 : inCol ? x(nextCol) + fit(nextRun.x - x(nextCol), nextText, col) : fit(nextRun.x, nextText, W)
@@ -171,7 +172,7 @@ function Week({ plan, W, now, nowLabel }: { plan: WeekPlan; W: number; now: numb
     <>
       {ti >= 0 && <rect className="ct-today" x={x(ti)} y={Y_BAND - 8} width={col} height={H - Y_BAND + 8} rx={8} />}
       {bands.map(([a, b]) => (
-        <rect key={a} className="ct-window" x={x(a)} y={Y_BAND} width={x(b) - x(a)} height={H_BAND} rx={6} />
+        <rect key={a} className="ct-window is-days" x={x(a)} y={Y_BAND} width={x(b) - x(a)} height={H_BAND} rx={6} />
       ))}
       <line className="ct-line" x1={pad} x2={W - pad} y1={Y_LINE} y2={Y_LINE} />
       {days.slice(1).map((d, i) => (

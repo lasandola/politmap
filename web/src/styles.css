@@ -5450,6 +5450,7 @@ a.foot-link-card:hover .foot-h4 { text-decoration: underline; text-underline-off
 .ct { width: 100%; min-width: 0; }
 .ct svg { display: block; overflow: visible; }
 .ct-window { fill: var(--st-window); }
+.ct-window.is-days { stroke: var(--st-active); stroke-width: 1; }
 .ct-grace { fill: var(--st-grace-bg); stroke: var(--st-grace-line); stroke-dasharray: 4 3; }
 .ct-line { stroke: var(--rule); stroke-width: 2; }
 .ct-dot { fill: var(--surface); stroke: var(--st-active); stroke-width: 1.4; }

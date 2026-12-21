@@ -670,7 +670,10 @@ const pages = {
         closing: 'Die Session ist gestern zu Ende gegangen. Heute laufen nur noch die vollen Abrufe, ohne Prüfung dazwischen.',
         closingGrace: (until: string | null) =>
           `Die Session ist gestern zu Ende gegangen, der Nachlauf dauert noch${until ? ` bis ${until} Uhr` : ' an'}. Danach laufen heute nur noch die vollen Abrufe.`,
-        week: (next: string) => `Zurzeit ist keine Session. Darum genügt ein voller Lauf pro Woche, der nächste ${next}.`,
+        closingDone: (next: string) => `Die Session ist gestern zu Ende gegangen, die vollen Läufe von heute sind vorbei. Der nächste ist ${next} geplant.`,
+        night: (until: string | null) => `Der Nachlauf von gestern dauert noch${until ? ` bis ${until} Uhr` : ' an'}. Danach läuft heute ein neuer Sessionstag ab.`,
+        // Ohne «zurzeit keine Session»: die Website kennt eine Session erst mit ihrem ersten Export
+        week: (next: string) => `Bis zur nächsten Session genügt ein voller Lauf pro Woche, der nächste ist ${next} geplant.`,
         sample: 'Heute ist kein Sessionstag. So läuft ein Sessionstag ab.',
       },
       // Zeitpunkt im Satz: heute oder mit Wochentag und Datum

@@ -215,7 +215,7 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   (Grafik und Zustände als Karten). Die Grafik folgt dem Zürcher Tag (`checkView`, 21.12.2026): am Sessionstag die
   Tagesachse 06–24 Uhr mit Prüffenster, Prüfungen und Nachlauf; am Tag nach dem Sessionsende nur die vollen Läufe; sonst
   «Abruf diese Woche» über acht Tage vom letzten bis zum nächsten wöchentlichen Lauf (`weekPlan`), der nächste mit Ring
-  und Wort, Sessionstage als Band mit kleinen Quadraten. Die Legende zeigt nur Zeichen, die vorkommen; der Satz darüber nennt den Zustand.
+  (und Wort, wenn es in die Spalte passt), Sessionstage als Band mit kleinen Quadraten. Die Legende zeigt nur Zeichen, die vorkommen; der Satz darüber nennt den Zustand.
   «jetzt» steht in einer eigenen Zeile über dem Band, die Uhrzeiten darunter. Geplante volle Läufe heissen nie «erledigt».
   Der nächste Lauf trägt ab übermorgen das Datum («Montag, 28. Dezember, 07:00»). Gerechnet im Browser nach dem Laden aus `updates.checks`, den Sessionen,
   `lastVoteAt` und `/pruefung.json` des Auslösers; vorgerendert nur ein neutraler Hinweis

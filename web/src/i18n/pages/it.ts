@@ -647,7 +647,9 @@ const pages: PageMessages = {
         closing: 'La sessione è terminata ieri. Oggi ci sono solo gli aggiornamenti completi, senza controllo nel frattempo.',
         closingGrace: (until) =>
           `La sessione è terminata ieri, la proroga dura ancora${until ? ` fino alle ${until}` : ''}. Poi oggi ci saranno solo gli aggiornamenti completi.`,
-        week: (next) => `Al momento non c’è alcuna sessione. Basta quindi un aggiornamento completo alla settimana, il prossimo ${next}.`,
+        closingDone: (next) => `La sessione è terminata ieri, gli aggiornamenti completi di oggi sono passati. Il prossimo è previsto ${next}.`,
+        night: (until) => `La proroga di ieri dura ancora${until ? ` fino alle ${until}` : ''}. Poi oggi comincia un nuovo giorno di sessione.`,
+        week: (next) => `Fino alla prossima sessione basta un aggiornamento completo alla settimana. Il prossimo è previsto ${next}.`,
         sample: 'Oggi non è un giorno di sessione. Ecco come si svolge un giorno di sessione.',
       },
       at: {

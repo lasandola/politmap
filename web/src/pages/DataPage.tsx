@@ -227,7 +227,8 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
 
   const nowMin = live ? live.minute : null
   const graceEndMin = (() => {
-    if (!live?.graceUntil || !u?.checks) return null
+    // Vor dem Fenster gehört der Nachlauf zum Vortag, nicht auf die Achse von heute
+    if (!live?.graceUntil || !u?.checks || live.minute < toMinute(u.checks.from)) return null
     const g = toMinute(live.graceUntil)
     return g < toMinute(u.checks.until) ? g + 1440 : g
   })()
@@ -239,7 +240,7 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
       k === 'active'
         ? c.active.line(u?.checks?.intervalMinutes ?? 0)
         : k === 'grace'
-          ? c.grace.line(live?.graceUntil ?? null)
+          ? c.grace.line(live?.scheduled === 'grace' ? live.graceUntil : null)
           : k === 'paused'
             ? c.paused.line(live ? whenText(live.nextFull, live.today) : null)
             : c.delayed.line(live?.state === 'delayed' && ago != null ? b.today.ago(ago) : null)
@@ -276,9 +277,13 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
       ? b.today.hint.neutral
       : view === 'closing' && live.scheduled === 'grace'
         ? b.today.hint.closingGrace(live.graceUntil)
-        : view === 'week'
-          ? b.today.hint.week(nextAt ?? '')
-          : b.today.hint[view]
+        : view === 'closing' && nextAt && live.nextFull?.day !== live.today
+          ? b.today.hint.closingDone(nextAt)
+          : view === 'session' && live.scheduled === 'grace' && live.minute < toMinute(u0?.checks?.from ?? '00:00')
+            ? b.today.hint.night(live.graceUntil)
+            : view === 'week'
+              ? b.today.hint.week(nextAt ?? '')
+              : b.today.hint[view]
 
   const abruf = u?.checks ? (() => {
     const { checks: c, duringSession } = u
