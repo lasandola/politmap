@@ -67,7 +67,6 @@ const fr: Messages = {
   crumbs: {
     label: 'Fil d’Ariane',
     home: 'Accueil',
-    report: (council, period) => `${council}, ${period}`,
     group: (abbr) => `Groupe ${abbr}`,
     business: (number) => `Objet ${number}`,
   },

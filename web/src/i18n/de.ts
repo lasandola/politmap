@@ -59,7 +59,6 @@ const de = {
   crumbs: {
     label: 'Pfad',
     home: 'Startseite',
-    report: (council: string, period: string) => `${council}, ${period}`,
     group: (abbr: string) => `Fraktion ${abbr}`,
     business: (number: string) => `Geschäft ${number}`,
   },
