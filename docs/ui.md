@@ -221,6 +221,7 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   `lastVoteAt` und `/pruefung.json` des Auslösers; vorgerendert nur ein neutraler Hinweis
   und der Ablauf eines Sessionstags ohne «jetzt» (auch der Rückfall ohne `updates.outsideSession`). Fehlt die Datei, gilt der
   Zeitplan allein, «noch keine Meldung», nie ein Fehler. Sessionstag heisst jeder Tag vom ersten bis zum letzten Tag der Session, auch das Wochenende dazwischen (wie Auslöser und Pipeline).
+  Zeitangaben heissen in der Oberfläche «Schweizer Zeit», «heure suisse», «ora svizzera», nie nach Zürich (22.12.2026).
   «Bilanz» heissen nur Seiten beider Räte; Ratsseiten tragen den Rat im Titel («Nationalrat · ‹Session›»).
   Unter den Karten steht der wöchentliche Abruf «Ausserhalb der Session: jeden ‹Wochentag› um ‹Zeit› Uhr»,
   ausser in der Wochenansicht (dort nennt ihn der Satz über der Grafik); Tag und Zeit aus

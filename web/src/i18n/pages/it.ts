@@ -515,7 +515,7 @@ const pages: PageMessages = {
         unknown: 'Un codice sconosciuto interrompe l’elaborazione, invece di contare in modo sbagliato in silenzio.',
         sums: (nr, sr) =>
           `Per ogni votazione i voti individuali devono corrispondere, codice per codice, al risultato indicato dall’interfaccia stessa. Non ci sono mai più voti individuali che seggi${nr != null && sr != null ? ` (${nr} o ${sr})` : ''}. Altrimenti l’elaborazione si interrompe e nulla viene pubblicato.`,
-        final: 'Un bilancio è concluso solo se il download è avvenuto dopo l’ultimo giorno di sessione (ora di Zurigo). Prima è provvisorio.',
+        final: 'Un bilancio è concluso solo se il download è avvenuto dopo l’ultimo giorno di sessione (ora svizzera). Prima è provvisorio.',
         checks:
           'Il secondo programma non condivide codice con l’analisi. Ricalcola dai dati grezzi la cifra chiave, la classificazione di ogni votazione e le posizioni dei gruppi, e verifica regole come «nessuna quota sotto il minimo» e «ogni citazione di un testo IA figura alla lettera nella fonte». Un errore blocca una pubblicazione automatica.',
       },
@@ -527,11 +527,11 @@ const pages: PageMessages = {
       },
       lead: (times, weekday, weeklyTime, checks = null) =>
         times && checks
-          ? `Durante una sessione verifichiamo dalle ${checks.from} alle ${checks.until} (ora di Zurigo) ogni ${checks.interval} minuti se ci sono nuove votazioni, e scarichiamo i dati solo in quel caso. Se una seduta si prolunga, continuiamo finché arrivano nuove votazioni. Inoltre scarichiamo tutto ogni giorno alle ${times}, e un’ultima volta il giorno dopo la fine della sessione. Fuori sessione una volta alla settimana${
+          ? `Durante una sessione verifichiamo dalle ${checks.from} alle ${checks.until} (ora svizzera) ogni ${checks.interval} minuti se ci sono nuove votazioni, e scarichiamo i dati solo in quel caso. Se una seduta si prolunga, continuiamo finché arrivano nuove votazioni. Inoltre scarichiamo tutto ogni giorno alle ${times}, e un’ultima volta il giorno dopo la fine della sessione. Fuori sessione una volta alla settimana${
               weekday && weeklyTime ? `, il ${weekday} alle ${weeklyTime}` : ''
             }.`
           : times
-          ? `Durante una sessione scarichiamo i dati ogni giorno alle ${times} (ora di Zurigo), e un’ultima volta il giorno dopo la fine della sessione. Fuori sessione una volta alla settimana${
+          ? `Durante una sessione scarichiamo i dati ogni giorno alle ${times} (ora svizzera), e un’ultima volta il giorno dopo la fine della sessione. Fuori sessione una volta alla settimana${
               weekday && weeklyTime ? `, il ${weekday} alle ${weeklyTime}` : ''
             }.`
           : 'Durante una sessione scarichiamo i dati più volte al giorno, fuori sessione una volta alla settimana.',
@@ -639,7 +639,7 @@ const pages: PageMessages = {
     },
     today: {
       title: 'Aggiornamenti oggi',
-      sub: 'Quando scarichiamo i dati e se il controllo è in corso. Orari di Zurigo.',
+      sub: 'Quando scarichiamo i dati e se il controllo è in corso. Ora svizzera.',
       weekTitle: 'Aggiornamenti questa settimana',
       hint: {
         neutral: 'Ecco come si svolge un giorno di sessione.',

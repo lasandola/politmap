@@ -516,7 +516,7 @@ const pages: PageMessages = {
         unknown: 'Un code inconnu interrompt le traitement, plutôt que de compter faux en silence.',
         sums: (nr, sr) =>
           `Pour chaque vote, les voix individuelles doivent correspondre, code par code, au résultat que l’interface indique elle-même. Il n’y a jamais plus de voix individuelles que de sièges${nr != null && sr != null ? ` (${nr} ou ${sr})` : ''}. Sinon, le traitement s’interrompt et rien n’est publié.`,
-        final: 'Un bilan n’est terminé que si le téléchargement a eu lieu après le dernier jour de session (heure de Zurich). Avant, il est provisoire.',
+        final: 'Un bilan n’est terminé que si le téléchargement a eu lieu après le dernier jour de session (heure suisse). Avant, il est provisoire.',
         checks:
           'Le deuxième programme ne partage aucun code avec l’analyse. Il recalcule à partir des données brutes le chiffre clé, le classement de chaque vote et les positions des groupes, et vérifie des règles comme «\u202fpas de parts sous le minimum\u202f» et «\u202fchaque citation d’un texte IA figure mot pour mot dans la source\u202f». Une erreur bloque une publication automatique.',
       },
@@ -528,11 +528,11 @@ const pages: PageMessages = {
       },
       lead: (times, weekday, weeklyTime, checks = null) =>
         times && checks
-          ? `Pendant une session, nous vérifions de ${checks.from} à ${checks.until} (heure de Zurich) toutes les ${checks.interval} minutes s’il y a de nouveaux votes, et ne téléchargeons les données que dans ce cas. Si une séance se prolonge, nous continuons tant que de nouveaux votes arrivent. En outre, nous téléchargeons tout chaque jour à ${times}, et une dernière fois le lendemain de la fin de la session. En dehors des sessions, une fois par semaine${
+          ? `Pendant une session, nous vérifions de ${checks.from} à ${checks.until} (heure suisse) toutes les ${checks.interval} minutes s’il y a de nouveaux votes, et ne téléchargeons les données que dans ce cas. Si une séance se prolonge, nous continuons tant que de nouveaux votes arrivent. En outre, nous téléchargeons tout chaque jour à ${times}, et une dernière fois le lendemain de la fin de la session. En dehors des sessions, une fois par semaine${
               weekday && weeklyTime ? `, le ${weekday} à ${weeklyTime}` : ''
             }.`
           : times
-          ? `Pendant une session, nous téléchargeons les données chaque jour à ${times} (heure de Zurich), et une dernière fois le lendemain de la fin de la session. En dehors des sessions, une fois par semaine${
+          ? `Pendant une session, nous téléchargeons les données chaque jour à ${times} (heure suisse), et une dernière fois le lendemain de la fin de la session. En dehors des sessions, une fois par semaine${
               weekday && weeklyTime ? `, le ${weekday} à ${weeklyTime}` : ''
             }.`
           : 'Pendant une session, nous téléchargeons les données plusieurs fois par jour, en dehors des sessions une fois par semaine.',
@@ -640,7 +640,7 @@ const pages: PageMessages = {
     },
     today: {
       title: 'Récupération aujourd’hui',
-      sub: 'Quand nous récupérons les données et si le contrôle est en cours. Heures de Zurich.',
+      sub: 'Quand nous récupérons les données et si le contrôle est en cours. Heure suisse.',
       weekTitle: 'Récupération cette semaine',
       hint: {
         neutral: 'Voici le déroulement d’un jour de session.',

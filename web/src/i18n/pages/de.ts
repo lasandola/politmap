@@ -528,7 +528,7 @@ const pages = {
         // Sitze laut Gesetz aus councilSeats.total der Berichte; ohne beide Räte ohne Klammer
         sums: (nr: number | null, sr: number | null) =>
           `Die Einzelstimmen jeder Abstimmung müssen pro Code dem Resultat entsprechen, das die Schnittstelle selbst angibt. Es sind nie mehr Einzelstimmen als Sitze${nr != null && sr != null ? ` (${nr} bzw. ${sr})` : ''}. Sonst bricht der Lauf ab, und nichts wird veröffentlicht.`,
-        final: 'Eine Bilanz gilt erst als abgeschlossen, wenn der Abruf nach dem letzten Sessionstag lag (Zürcher Zeit). Vorher ist sie vorläufig.',
+        final: 'Eine Bilanz gilt erst als abgeschlossen, wenn der Abruf nach dem letzten Sessionstag lag (Schweizer Zeit). Vorher ist sie vorläufig.',
         checks:
           'Das zweite Programm teilt keinen Code mit der Auswertung. Es rechnet aus den Rohdaten die Kernzahl, die Einordnung jeder Abstimmung und die Positionen der Fraktionen neu und prüft Regeln wie «keine Anteile unter der Mindestzahl» und «jedes Zitat in einem KI-Text steht wörtlich in der Quelle». Ein Fehler hält eine automatische Veröffentlichung auf.',
       },
@@ -546,11 +546,11 @@ const pages = {
         checks: { interval: number; from: string; until: string } | null = null,
       ) =>
         times && checks
-          ? `Während einer Session prüfen wir von ${checks.from} bis ${checks.until} Uhr (Zürcher Zeit) alle ${checks.interval} Minuten, ob es neue Abstimmungen gibt, und laden die Daten nur dann. Dauert eine Sitzung länger, prüfen wir weiter, solange neue Abstimmungen kommen. Dazu rufen wir täglich um ${times} Uhr alles ab, am Tag nach dem Sessionsende ein letztes Mal. Ausserhalb der Sessionen einmal pro Woche${
+          ? `Während einer Session prüfen wir von ${checks.from} bis ${checks.until} Uhr (Schweizer Zeit) alle ${checks.interval} Minuten, ob es neue Abstimmungen gibt, und laden die Daten nur dann. Dauert eine Sitzung länger, prüfen wir weiter, solange neue Abstimmungen kommen. Dazu rufen wir täglich um ${times} Uhr alles ab, am Tag nach dem Sessionsende ein letztes Mal. Ausserhalb der Sessionen einmal pro Woche${
               weekday && weeklyTime ? `, am ${weekday} um ${weeklyTime} Uhr` : ''
             }.`
           : times
-          ? `Während einer Session rufen wir die Daten täglich um ${times} Uhr ab (Zürcher Zeit), am Tag nach dem Sessionsende ein letztes Mal. Ausserhalb der Sessionen einmal pro Woche${
+          ? `Während einer Session rufen wir die Daten täglich um ${times} Uhr ab (Schweizer Zeit), am Tag nach dem Sessionsende ein letztes Mal. Ausserhalb der Sessionen einmal pro Woche${
               weekday && weeklyTime ? `, am ${weekday} um ${weeklyTime} Uhr` : ''
             }.`
           : 'Während einer Session rufen wir die Daten mehrmals täglich ab, ausserhalb der Sessionen einmal pro Woche.',
@@ -661,7 +661,7 @@ const pages = {
     },
     today: {
       title: 'Abruf heute',
-      sub: 'Wann wir abrufen und ob die Prüfung gerade läuft. Zeiten in Zürcher Zeit.',
+      sub: 'Wann wir abrufen und ob die Prüfung gerade läuft. Zeiten in Schweizer Zeit.',
       weekTitle: 'Abruf diese Woche',
       // Satz über der Grafik je Ansicht (lib/checkState.ts, checkView); immer einer, gegen Sprünge
       hint: {
