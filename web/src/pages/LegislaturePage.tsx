@@ -9,6 +9,7 @@ import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { NumLink } from '../layout/NumLink'
 import { PeriodPicker } from '../layout/PeriodPicker'
+import { councilCrumbs } from '../lib/crumbs'
 import { withStand } from '../lib/dataStatus'
 import { deckLead } from '../lib/deckText'
 import { useSwitchAnnounce } from '../lib/glide'
@@ -89,7 +90,7 @@ export function LegislaturePage({ report, council, scope, sessions, title }: Pro
     <main className="page rd-page legislature" id="main">
       <PageHero
         id="leg-h"
-        crumbs={[{ label: m.crumbs.report(council_, legLabel) }]}
+        crumbs={councilCrumbs(lang, m, report, council, scope)}
         tags={<StandCapsule heads={standHeads} />}
         title={m.bilanz.kicker(council_, legLabel)}
         titleAside={<CouncilSwitch council={council} scope={scope} />}

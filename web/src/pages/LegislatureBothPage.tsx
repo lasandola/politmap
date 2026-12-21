@@ -3,6 +3,7 @@ import type { CouncilKey, LegislatureBoth, ScopeIndex, SessionHead } from '../da
 import { formatMonthYear, pct, pick, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
+import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
@@ -127,6 +128,7 @@ export function LegislatureBothPage({ data, sessions }: { data: LegislatureBoth;
           </>
         }
         title={title}
+        titleAside={<CouncilSwitch council={null} scope={`leg${data.legislature}`} />}
         lead={
           // Klasse kpis wie auf der Session-Seite: mindestens eine Ziffer (Vorrendern, Überwachung)
           <div className="kpis sx-kpis" role="group" aria-label={title}>

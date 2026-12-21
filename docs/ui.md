@@ -77,12 +77,14 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   bleiben auf Weiss.
 - Kopf jeder Unterseite gleich (`components/PageHero.tsx`): rot, oben die Brotkrume, darunter Kapseln
   (Zeitraum, Datenstand), Titel, Unterzeile; die Aussage rechts als weisse Karte (ab 1000 px, sonst
-  darunter). Abschnitte mit `components/PageSection.tsx` (Titel, Unterzeile, «Teilen» nur als Link, bei sechs
-  Abschnitten als Teilen-Menü, siehe «Teilen und Einbetten»).
+  darunter). Neben der Karte beginnt der Titelblock oben, damit der Rats-Umschalter beim Wechsel möglichst am
+  Ort bleibt; ist er höher als die Karte, steht die Karte unten bündig. Abschnitte mit
+  `components/PageSection.tsx` (Titel, Unterzeile, «Teilen» nur als Link, bei sechs Abschnitten als
+  Teilen-Menü, siehe «Teilen und Einbetten»).
   Startseite und Stories behalten eigene Inhalte, aber dieselben Abstände und dieselbe Lage der Kapsel.
   Zeitraum im roten Kopf als Zeitraum-Wähler (`layout/PeriodPicker.tsx`, Entwurf ZeitraumWahl,
-  20.12.2026) auf Session, Legislatur beider Räte, Rat, Legislatur eines Rats, Geschäfte und
-  Abstimmungen (je Session und Legislatur) sowie in der Werkstatt (auch dort mit Umschalter, weil die
+  20.12.2026) auf Session, Legislatur beider Räte, Rat, Legislatur eines Rats, Fraktion (führt zur selben
+  Fraktion, nur in Legislaturen, in denen es sie gibt), Geschäfte und Abstimmungen (je Session und Legislatur) sowie in der Werkstatt (auch dort mit Umschalter, weil die
   Legislatur eines Rats ihre Werkstatt verlinkt). Aufbau: Beschriftung «Zeitraum», Segment «Session | Legislatur» (gewählt weiss mit
   Cornflower; fehlt die Legislatur, ist die Hälfte gesperrt, mit Schloss und Hinweis «Folgt, sobald …»),
   daneben der Wähler als weisse Pille mit Kalenderzeichen, Namen und ‹ › zur vorherigen und nächsten
@@ -95,7 +97,8 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   der Adresse wandern mit, Listenfilter und Mehrheitsmuster nicht (`carriedSearch`, `lib/route.ts`).
   Pfeiltasten im Raster, Esc schliesst mit Fokus zurück, Klick daneben schliesst. Handy (bis 640 px): Beschriftung,
   Segment und Wähler untereinander in voller Breite, Segment und Felder 44 bis 46 px, Raster enger;
-  unter 400 px weicht das Kalenderzeichen, damit lange Namen (fr, it) ganz stehen. Tablet und Desktop:
+  unter 400 px und in der schmalen Spalte neben der Karte (1000 bis 1120 px) weicht das Kalenderzeichen, damit lange Namen (fr, it) ganz stehen; reicht der Platz nicht, bricht der
+  Name um, er wird nie gekürzt. Tablet und Desktop:
   eine Zeile, Karte höchstens 620 px. Hell und dunkel nur über Tokens (`--surface`, `--primary`,
   `--bg`, `--panel`). Kein Auswahlband mehr über dem Kopf.
 - Hell/Dunkel: Schalter im Kopf, sonst gespeicherte Wahl, sonst System. `?theme=` für Einbettungen.
@@ -110,9 +113,14 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Segment-Umschalter (`Segments`), ohne Karte. Optionen als `listbox`, Pfeiltasten, Esc und Klick
   daneben schliessen. Der Rat gehört nicht in die Filterleiste (Sar, 20.12.2026: Rats-Umschalter überall
   gleich): ein Bauteil `layout/CouncilSwitch.tsx`, im roten Kopf in eigener Zeile direkt unter dem Titel
-  (Werkstatt: heller Kopf ohne Rot, neben dem Titel), am Handy volle Breite, 44 px bei `pointer: coarse`. Auf Seiten eines Rats (Bilanz, Werkstatt,
-  Abstimmungen, je Session und Legislatur) Links «Nationalrat | Ständerat» mit `aria-current`, Wechsel zur
-  gleichen Session oder Legislatur, sonst zur neusten des anderen Rats, Adresse nur über `carriedSearch`.
+  (Werkstatt: heller Kopf ohne Rot, neben dem Titel), am Handy volle Breite, 44 px bei `pointer: coarse`. Immer eine
+  Zeile: in schmalen Spalten knappere Ränder, dann umbrechen die Namen im Feld. Als Navigation Links mit
+  `aria-current`, je Session und Legislatur, Adresse nur über `carriedSearch`: auf den vier Seiten der Bilanz
+  (Session und Legislatur, beide Räte und je Rat) «Beide Räte | Nationalrat | Ständerat»; auf Fraktion, Werkstatt
+  und Abstimmungen «Nationalrat | Ständerat», denn sie haben keine Seite beider Räte. Der Wechsel führt zur gleichen
+  Session oder Legislatur. Gibt es sie dort nicht (Sondersession nur in einem Rat, Fraktion nur in einem Rat),
+  ist der Eintrag auf Bilanz und Fraktion inaktiv, nie still eine andere Session; Werkstatt und
+  Abstimmungen führen dann zur neusten des anderen Rats (`lib/councilTarget.ts`).
   Auf den Geschäften beider Räte «Beide Räte | Nationalrat | Ständerat» als Knöpfe mit `aria-pressed`
   für `?rat=` (bleibt `noindex`); «Auswahl zurücksetzen» lässt den Rat stehen, der Zähler zählt im
   gewählten Rat.
@@ -310,8 +318,9 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   Abstimmung, Fraktion und Werkstatt; Geschäftsseite `/{lang}/business/{id}/`; Geschäfte der Legislatur
   `/{lang}/leg{n}/businesses/` (16.12.2026). «Bilanz» im Kopf und `a.home-cta` führen zur Session-Seite
   der neusten Session («Los geht’s» im Intro schliesst nur das Intro, die Startseite bleibt); fehlt deren `session-<id>.json`, die Ratsseite der neusten Session (NR vor SR).
-- Brotkrumen auf jeder Seite unter dem Kopf: Startseite › Session › Rat › Seite (`layout/Breadcrumbs.tsx`).
-- Rat steht am Seitentitel (Schalter NR/SR, `layout/CouncilSwitch.tsx`); der Zeitraum steht als Zeitraum-Wähler im
+- Brotkrumen auf jeder Seite unter dem Kopf: Startseite › Session › Rat › Seite, bei einer Legislatur
+  Startseite › Legislatur › Rat › Seite (`layout/Breadcrumbs.tsx`, `lib/crumbs.ts`).
+- Rat steht am Seitentitel (Rats-Umschalter, auf der Bilanz mit «Beide Räte», `layout/CouncilSwitch.tsx`); der Zeitraum steht als Zeitraum-Wähler im
   Kopf, das Thema als Filterpille mit Kacheln im Abschnitt «Entscheide nach Geschäft» (hebt nur hervor, `?thema=`), das
   Muster gehört nicht in die Auswahl (die Liste zeigt den Rat weiter im Band). Ablauf und «Wie eine Mehrheit
   entsteht» stehen in der Werkstatt, nicht auf der Ratsseite (DSRat, 16.12.2026).
@@ -322,8 +331,10 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   (`explainedVariance`, Bootstrap). `majorityShare` je Fraktion steht hier nicht; es steht über den Musterlisten (Ausnahme zu A37 oben).
 - Seiten beider Räte: Zeitraum-Wähler ohne Thema (A63): «Session» führt zur neusten Session der
   Legislatur, das Raster zu den Session-Seiten, «Legislatur» direkt auf die Legislatur beider Räte
-  `/{lang}/leg{n}/` (dort gewählt; ohne ausgewertete Legislatur gesperrt). Die Legislatur je Rat erreicht man über «Zu den Räten»
-  (12.12.2026).
+  `/{lang}/leg{n}/` (dort gewählt; ohne ausgewertete Legislatur gesperrt). Die Legislatur je Rat erreicht man über den
+  Rats-Umschalter im Kopf und über «Zu den Räten» am Seitenende.
+- Fraktionsseite: im Kopf Rats-Umschalter und Zeitraum-Wähler, beide mit Ziel derselben Fraktion. Kapsel über dem Titel
+  nur bei gewählter Session («‹Legislatur› und ‹Session›»), weil die Seite dann beide Zeiträume zeigt.
 - Oben: Bilanz, Abstimmungen, Angebot. Methode, Daten, Über uns, Datenschutz (`/{lang}/privacy/`, eigene Seite seit
   16.12.2026, `#privacy` auf Über uns leitet dorthin) im Fuss. Fussseiten im Aufbau der Tafeln DSDaten, DSMethode,
   DSAngebot, DSUeberUns, DSDatenschutz: roter Kopf, Abschnitte der Tafel, darunter alle Einzelheiten (nichts fällt weg). Name im Kopf führt zur
