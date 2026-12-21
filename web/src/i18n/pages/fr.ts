@@ -739,9 +739,6 @@ const pages: PageMessages = {
   },
 
   aboutBoard: {
-    notTitle: 'Ce que Politmap n’est pas',
-    not: ['Parlementaires individuels', 'Classements', 'Prévisions', 'Aide au vote', 'Publication officielle'],
-    notLabel: 'Ce que Politmap n’est pas',
     pilotChip: 'Pilote',
     groupTitle: 'Nom, langues, qui est derrière',
     privacyText: 'Aucune donnée requise, pas de cookies, rien de tiers.',
@@ -752,11 +749,12 @@ const pages: PageMessages = {
     originText: 'Politmap remonte au travail de diplôme «\u202fPolitik für alle!\u202f» de Sario Haladjian, Interaction Design HF à la Schule für Gestaltung Zürich, 2024. Ce travail pensait la politique comme un tout, en un seul lieu\u202f: élections, votations, signatures pour les initiatives et les référendums et ce qui se passe au Parlement. Politmap en reprend une partie, qui forme des majorités avec qui au Parlement, ainsi que le design system.',
     originLink: 'Vers le travail de diplôme',
     newTab: '(s’ouvre dans un nouvel onglet)',
-    stepsLabel: 'Étapes de Politmap',
+    stepsLabel: 'Étapes',
     done: 'atteint',
     upcoming: 'prévu',
     // Stationen: Jahreszahlen sind feste Tatsachen, keine Zahlen aus Regeln oder Daten (digits-allow.json)
     steps: [
+      { when: '2013', title: 'Entrée en politique', text: 'Sario Haladjian commence à s’engager en politique.', done: true },
       { when: '2024', title: 'Travail de diplôme «\u202fPolitik für alle!\u202f»', text: 'Interaction Design HF, Schule für Gestaltung Zürich. La politique comme un tout, en un seul lieu.', done: true },
       { when: 'Décembre 2026', title: 'Pilote', text: 'Premier bilan de session avec des données réelles, les deux conseils, selon des règles publiques.', done: true },
       { when: 'Automne 2027', title: 'Bilan de législature', text: 'Toute la 52e législature en un coup d’œil.', done: false },
