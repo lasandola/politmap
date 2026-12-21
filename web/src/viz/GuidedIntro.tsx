@@ -17,7 +17,9 @@ const STEPS = 4
 // (exampleVote, rules.yaml example_vote), nie von Hand. Bewegung nur auf Antippen; bei
 // «Bewegung reduzieren» wechselt das Bild direkt (styles.css). Kein Scrollen, das die Seite
 // übernimmt. Jeder Schritt ist ein Satz, das Bild ergänzt ihn.
-export function GuidedIntro({ report, vote }: { report: SessionReport; vote: VoteSummary }) {
+// seatsNote: «Sitze: Stand ‹Session›» bei den Sitzbalken (Schritt 2), wenn die Sitze aus einer anderen Session stammen (M2.3);
+// die Halbrunde in Schritt 1 und 3 zeigen die Beispielabstimmung selbst
+export function GuidedIntro({ report, vote, seatsNote = null }: { report: SessionReport; vote: VoteSummary; seatsNote?: string | null }) {
   const { lang, m } = useI18n()
   const [step, setStep] = useState(0)
   const box = useRef<HTMLDivElement>(null)
@@ -115,6 +117,7 @@ export function GuidedIntro({ report, vote }: { report: SessionReport; vote: Vot
         )}
         {step === 2 && <SortingHemicycle vote={vote} report={report} />}
         {step === 1 && <SeatBars report={report} />}
+        {step === 1 && seatsNote && <p className="note">{seatsNote}</p>}
         {step === 2 && (
           <div className="guide-pattern">
             <MajorityPatternLarge entries={patternOfVote(report.groups, vote)} groups={report.groups} />

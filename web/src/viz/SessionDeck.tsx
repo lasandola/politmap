@@ -45,6 +45,8 @@ interface Props {
   // mit Zeitraum für die Ansage des neuen Satzes
   council?: string
   announce?: { council: string; period: string }
+  // «Sitze: Stand ‹Session›» unter dem Halbrund, wenn die Sitze aus einer anderen Session stammen (M2.3)
+  seatsNote?: string | null
 }
 
 interface Slide {
@@ -148,7 +150,7 @@ function onPicture(target: Element): boolean {
   return !!target.closest(PICTURE)
 }
 
-export function SessionDeck({ report, patterns, groups, perSession, indexItems, mode = 'session', countHref, council, announce }: Props) {
+export function SessionDeck({ report, patterns, groups, perSession, indexItems, mode = 'session', countHref, council, announce, seatsNote = null }: Props) {
   const { lang, m } = useI18n()
   const counted = report.totals.counted
   const below = report.belowMinimum
@@ -325,6 +327,7 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
                   minSessions={minSessions}
                   closedOnly={leg && !!perSession && perSession.some((p) => p.status !== 'final')}
                   glide={council && !leg ? `${council}|${slideIdentity(s)}` : null}
+                  seatsNote={seatsNote}
                   m={m}
                 />
               </div>
@@ -354,13 +357,14 @@ interface BodyProps {
   minSessions: number | null
   closedOnly: boolean // Legislatur: die Spanne gilt nur für die abgeschlossenen Sessionen
   glide: string | null
+  seatsNote: string | null
   m: Messages
 }
 
 // Eine Folie als Raster mit benannten Bereichen (styles.css, .bk-slide): am Handy eine Spalte mit
 // Zeichen und Zähler nebeneinander, ab 1000 px zwei Spalten (links Satz, Zeichen, Lager-Satz;
 // rechts Zähler, Kästchen, Legende, Vergleich). Jeder Teil steht nur einmal im HTML.
-function SlideBody({ slide: s, first, counted, groups, seats, hallLabel, provisional, below, minVotes, minSessions, closedOnly, glide, m }: BodyProps) {
+function SlideBody({ slide: s, first, counted, groups, seats, hallLabel, provisional, below, minVotes, minSessions, closedOnly, glide, seatsNote, m }: BodyProps) {
   const cross = s.majority == null
   return (
     <>
@@ -370,6 +374,7 @@ function SlideBody({ slide: s, first, counted, groups, seats, hallLabel, provisi
         {s.majority ? (
           <div className="bk-hall">
             <SeatHall groups={groups} total={seats} filled={s.majority} label={hallLabel} />
+            {seatsNote && <p className="bk-hall-note">{seatsNote}</p>}
           </div>
         ) : (
           <p className="bk-count">
