@@ -87,9 +87,9 @@ function useFold(): [boolean, (open: boolean) => void, (over: boolean) => void] 
 }
 
 // Datenstand-Kapsel im Kopf jeder Seite (docs/ui.md, Wortlaut, Entscheid 16.12.2026): ein Wert für alle
-// Räte, nie getrennt nach Nationalrat und Ständerat. «Vorläufig · Stand 15. Dezember, 13:15 Uhr» (jüngste
+// Räte, nie getrennt nach Nationalrat und Ständerat. «Daten vorläufig · Stand 15. Dezember, 13:15 Uhr» (jüngste
 // letzte Abstimmung der Räte, ohne lastVoteAt nur der Tag), im Browser «Stand heute, 13:15 Uhr» bzw.
-// «gestern»; «Abgeschlossen · Stand 2. Oktober 2026». Abrufzeit und Stand je Rat stehen nur im Fuss und
+// «gestern»; «Daten vollständig · Stand 2. Oktober 2026». Abrufzeit und Stand je Rat stehen nur im Fuss und
 // auf der Seite Daten. Das Vorrendern liest .stand-cap-status und .stand-cap-line für die Beschreibung
 // vorläufiger Seiten (scripts/prerender.mjs): beide Klassen und ihr Text bleiben, auch zugeklappt.
 // Als Knopf: zugeklappt bleibt der ganze Satz im Baum (nur abgeschnitten, styles.css .stand-cap-fold),
@@ -135,7 +135,7 @@ export function StandCapsule({ heads, className }: { heads: StandHead[]; classNa
         <StatusIcon provisional={provisional} />
         {update && <UpdateIcon />}
         <span className="stand-cap-text">
-          <span className="stand-cap-status">{provisional ? m.status.provisional : m.status.final}</span>
+          <span className="stand-cap-status">{provisional ? m.status.dataProvisional : m.status.dataFinal}</span>
           {text && (
             <span className="stand-cap-fold stand-cap-fold-line">
               <span>

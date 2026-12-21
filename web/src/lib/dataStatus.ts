@@ -29,18 +29,18 @@ export function standText(point: StandPoint, m: Messages, rel: 'today' | 'yester
   return m.status.stand(point.time ? m.status.standTime(day, point.time) : day)
 }
 
-// Ein Wert für alle Räte (Entscheid 16.12.2026, lib/standPoint.ts): «Vorläufig» mit dem jüngsten
-// Zeitpunkt der letzten Abstimmung, «Abgeschlossen» mit dem letzten Sitzungstag samt Jahr. Immer
+// Ein Wert für alle Räte (Entscheid 16.12.2026, lib/standPoint.ts): «Daten vorläufig» mit dem jüngsten
+// Zeitpunkt der letzten Abstimmung, «Daten vollständig» mit dem letzten Sitzungstag samt Jahr. Immer
 // absolut (Beschreibungen, Vorrendern). Ohne Abrufzeit (die steht im Fuss und auf der Seite Daten).
 export function standSummary(heads: StandHead[], m: Messages): { provisional: boolean; line: string | null; point: StandPoint | null } {
   const { provisional, point } = standPoint(heads)
   return { provisional, point, line: point ? standText(point, m) : null }
 }
 
-// Beschreibung einer Seite mit vorläufigen Daten: «Satz. (Vorläufig, Stand 15. Dezember)», gleiches
+// Beschreibung einer Seite mit vorläufigen Daten: «Satz. (Daten vorläufig, Stand 15. Dezember)», gleiches
 // Muster wie beim Vorrendern (scripts/prerender-head.mjs, bilanzDescription)
 export function withStand(text: string, heads: StandHead[], m: Messages): string {
   const s = standSummary(heads, m)
   if (!s.provisional) return text
-  return `${text} (${[m.status.provisional, s.line].filter(Boolean).join(', ')})`
+  return `${text} (${[m.status.dataProvisional, s.line].filter(Boolean).join(', ')})`
 }

@@ -34,7 +34,9 @@ const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 // 11.12.2026): Kopf mit amtlichem Titel, Status und Datenstand, «Worum es geht» (KI-Karte wie auf der
 // Abstimmung), der Weg durch die Räte mit einem Punkt pro Abstimmung, die amtlichen Angaben und Links
 // weiter. Alles aus der Schale businesses/<k>.json; die Tafel zeigt kein Häppchen.
-export function BusinessPage({ item }: { item: BusinessAcross }) {
+// Datenstand (standHeads) aus den neusten Sessionen beider Räte, nicht aus der letzten Station: Bis dahin
+// ist das Geschäft ausgewertet, auch wenn seit Sessionen nicht mehr darüber abgestimmt wurde.
+export function BusinessPage({ item, standHeads }: { item: BusinessAcross; standHeads: StandHead[] }) {
   const { lang, m } = useI18n()
   const b = item.business
   const number = b.number ?? String(item.businessId)
@@ -82,15 +84,6 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
     [item, classes],
   )
   const totalVotes = item.stations.reduce((n, s) => n + s.votes.length, 0)
-  // Datenstand im Kopf wie auf allen Seiten: je Rat die jüngste Station, Sitzungstage aus ihrem Kopf
-  const standHeads: StandHead[] = COUNCILS.flatMap((c) => {
-    const st = item.stations.filter((s) => s.council === c).at(-1)
-    if (!st) return []
-    const h = c === 'nr' ? nrHead : srHead
-    const head = h?.state === 'ready' ? h.data : null
-    return [{ council: COUNCIL[c], status: st.status, source: { downloadedAt: st.downloadedAt }, end: st.end, sittingDays: head?.sittingDays, lastSittingDay: head?.lastSittingDay, lastVoteAt: head?.lastVoteAt, id: head?.id }]
-  })
-
   usePageHead({
     lang,
     path: `business/${item.businessId}/`,

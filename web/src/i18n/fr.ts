@@ -116,6 +116,8 @@ const fr: Messages = {
   status: {
     provisional: 'Provisoire',
     final: 'Terminée',
+    dataProvisional: 'Données provisoires',
+    dataFinal: 'Données complètes',
     standRegion: 'État des données',
     update: 'Nouvelles données',
     reload: 'recharger',

@@ -108,6 +108,10 @@ const de = {
   status: {
     provisional: 'Vorläufig',
     final: 'Abgeschlossen',
+    // Kapsel im Kopf und Beschreibungen: ausdrücklich zu den Daten, nie «Abgeschlossen» allein. Neben dem
+    // Status eines Geschäfts («in Beratung») läse sich das als Widerspruch (docs/ui.md)
+    dataProvisional: 'Daten vorläufig',
+    dataFinal: 'Daten vollständig',
     // Name der Statusleiste unter dem Kopf (Landmarke)
     standRegion: 'Datenstand',
     // Kapsel Datenstand: neue Daten auf dem Server (lib/useStandUpdate.ts), sichtbar «Neue Daten · neu laden»,
