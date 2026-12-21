@@ -8,12 +8,15 @@ import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
 import { PeriodPicker } from '../layout/PeriodPicker'
 import { NumLink } from '../layout/NumLink'
-import { councilsOf } from '../lib/combined'
+import { councilsOf, latestSource } from '../lib/combined'
+import { EmbedFrame, EmbedMissing } from '../layout/Embed'
+import { type ShareContext, useEmbed } from '../layout/embedSlot'
+import { legPatternSentence } from '../lib/shareSentence'
 import { orderedGroups } from '../lib/groups'
 import { majorityName } from '../lib/majorityName'
 import { withStand } from '../lib/dataStatus'
 import { usePageHead } from '../lib/pageHead'
-import { useStandHeads } from '../lib/standHeads'
+import { legStandSources, useStandHeads } from '../lib/standHeads'
 import { type CouncilSlug, legBusinessesPath, reportPath, sectionPath, sessionPagePath, splitSessionId } from '../lib/route'
 import { filterSearch } from '../lib/voteFilter'
 import { sessionTitle } from '../lib/sessions'
@@ -40,20 +43,11 @@ export function LegislatureBothPage({ data, sessions }: { data: LegislatureBoth;
   const lead = nr && sr ? m.legBoth.lead(total, nr.businesses, sr.businesses, data.businesses.both) : councils.length ? m.legBoth.leadOne(m.council[COUNCIL[councils[0]]], total) : ''
   const [leadA, ...leadB] = lead.split(total)
   const provisional = data.status === 'provisional'
-  const hubs = useHubs(data.legislature, data.reports)
+  const { hubs, loading: hubsLoading } = useHubs(data.legislature, data.reports)
   const k = Math.max(0, ...hubs.map((h) => Math.min(4, h.patterns.items.length)))
   const newest = data.sessions.at(-1)
   // Datenstand im Kopf wie auf allen Seiten: je Rat Sitzungstage aus seiner jüngsten Session
-  const standHeads = useStandHeads(
-    Object.fromEntries(
-      councils.flatMap((c) => {
-        const x = data.councils[c]
-        const src = data.source[c]
-        const last = data.sessions.filter((s) => s.councils.includes(c)).at(-1)
-        return x && src ? [[c, { status: x.status, downloadedAt: src.downloadedAt, end: x.end, session: last ? `${c}-${last.sessionId}` : null }]] : []
-      }),
-    ),
-  )
+  const standHeads = useStandHeads(legStandSources(data, councils))
 
   usePageHead({
     lang,
@@ -61,6 +55,65 @@ export function LegislatureBothPage({ data, sessions }: { data: LegislatureBoth;
     title: [title, m.brand].join(' · '),
     description: withStand(lead, standHeads, m),
   })
+
+  // Teilen-Menü und Einbettung der Muster je Rat (M2.2)
+  const embed = useEmbed()
+  const share: ShareContext = {
+    page: 'legislatureBoth',
+    period: title,
+    councils: councils.length > 1 ? m.shareMenu.both : councils.length ? m.council[COUNCIL[councils[0]]] : '',
+    heads: standHeads,
+    source: latestSource(data),
+    note: 'legislature',
+  }
+  const patternsSection = hubs.length > 0 && (
+    <PageSection
+      id="patterns"
+      title={m.legBoth.patternsTitle(k)}
+      sub={m.legBoth.patternsSub}
+      menu={{ ctx: share, sentence: legPatternSentence(hubs.map((h) => ({ council: h.council, groups: orderedGroups(h.report), items: h.patterns.items, counted: h.counted })), lang, m) }}
+    >
+      <div className={`rd-council-grid${hubs.length > 1 ? ' two' : ''}`}>
+        {hubs.map((h) => (
+          <CouncilPatternCard
+            key={h.council}
+            council={m.council[h.council]}
+            showCouncil
+            groups={orderedGroups(h.report)}
+            items={h.patterns.items}
+            counted={h.counted}
+            perSession={h.perSession}
+            sessions={h.leg.sessions}
+            hrefOf={(id) => {
+              const { council, scope } = splitSessionId(id)
+              return reportPath(lang, council, scope)
+            }}
+            minVotes={h.minVotes}
+            shares={h.report.majorityShare}
+            below={h.report.belowMinimum}
+            countHref={(majority) => `${sectionPath(lang, 'votes', h.council === 'NR' ? 'nr' : 'sr', `leg${data.legislature}`)}${filterSearch({ majority })}`}
+            sessionCountHref={(id, majority) => {
+              const { council, scope } = splitSessionId(id)
+              return `${sectionPath(lang, 'votes', council, scope)}${filterSearch({ majority })}`
+            }}
+          />
+        ))}
+      </div>
+      {councils.length > 0 && <LegislaturNugget council={COUNCIL[councils[0]]} legislature={data.legislature} />}
+    </PageSection>
+  )
+  if (embed)
+    return patternsSection ? (
+      <EmbedFrame ctx={share} anchor={embed}>
+        {patternsSection}
+      </EmbedFrame>
+    ) : hubsLoading ? (
+      <p className="state wrap" aria-busy="true">
+        {m.legBoth.loading}
+      </p>
+    ) : (
+      <EmbedMissing />
+    )
 
   return (
     <main className="page rd-page leg-both-page" id="main">
@@ -97,37 +150,7 @@ export function LegislatureBothPage({ data, sessions }: { data: LegislatureBoth;
         <PeriodPicker kind="session" sessions={sessions} scope={`leg${data.legislature}`} />
       </PageHero>
 
-      {hubs.length > 0 && (
-        <PageSection id="patterns" title={m.legBoth.patternsTitle(k)} sub={m.legBoth.patternsSub}>
-          <div className={`rd-council-grid${hubs.length > 1 ? ' two' : ''}`}>
-            {hubs.map((h) => (
-              <CouncilPatternCard
-                key={h.council}
-                council={m.council[h.council]}
-                showCouncil
-                groups={orderedGroups(h.report)}
-                items={h.patterns.items}
-                counted={h.counted}
-                perSession={h.perSession}
-                sessions={h.leg.sessions}
-                hrefOf={(id) => {
-                  const { council, scope } = splitSessionId(id)
-                  return reportPath(lang, council, scope)
-                }}
-                minVotes={h.minVotes}
-                shares={h.report.majorityShare}
-                below={h.report.belowMinimum}
-                countHref={(majority) => `${sectionPath(lang, 'votes', h.council === 'NR' ? 'nr' : 'sr', `leg${data.legislature}`)}${filterSearch({ majority })}`}
-                sessionCountHref={(id, majority) => {
-                  const { council, scope } = splitSessionId(id)
-                  return `${sectionPath(lang, 'votes', council, scope)}${filterSearch({ majority })}`
-                }}
-              />
-            ))}
-          </div>
-          {councils.length > 0 && <LegislaturNugget council={COUNCIL[councils[0]]} legislature={data.legislature} />}
-        </PageSection>
-      )}
+      {patternsSection}
 
       <PageSection id="next" title={m.bilanz.nextTitle} share={false} className="rd-next">
         <div className="rd-btns">
@@ -170,17 +193,20 @@ function hubOf(council: 'NR' | 'SR', index: ScopeIndex | null | undefined, legis
   return { council, leg, counted: leg.counted, patterns, perSession: leg.perSession, report, minVotes: index.minVotes ?? report.minVotes }
 }
 
-function useHubs(legislature: number, reports: Partial<Record<CouncilKey, string>>): Hub[] {
+// loading: Index oder Kopf eines Rats mit Bericht noch unterwegs (Einbettung: Platzhalter statt Hinweis)
+function useHubs(legislature: number, reports: Partial<Record<CouncilKey, string>>): { hubs: Hub[]; loading: boolean } {
   const nrIndex = useCouncilIndex('nr')
   const srIndex = useCouncilIndex('sr')
   const nrLoad = useReportHead(reports.nr ?? null)
   const srLoad = useReportHead(reports.sr ?? null)
   const nrHead = nrLoad?.state === 'ready' ? nrLoad.data : null
   const srHead = srLoad?.state === 'ready' ? srLoad.data : null
-  return useMemo(
+  const hubs = useMemo(
     () => [hubOf('NR', nrIndex, legislature, nrHead), hubOf('SR', srIndex, legislature, srHead)].filter((x) => x !== null),
     [nrIndex, srIndex, legislature, nrHead, srHead],
   )
+  const pending = (id: string | undefined, index: ScopeIndex | null | undefined, load: ReturnType<typeof useReportHead>) => !!id && (index === undefined || !load || load.state === 'loading')
+  return { hubs, loading: pending(reports.nr, nrIndex, nrLoad) || pending(reports.sr, srIndex, srLoad) }
 }
 
 // Kopf: je Rat die häufigste Mehrheit der Legislatur als weisse Karte (Anteil und Anzahl aus dem Index)

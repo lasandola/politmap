@@ -23,7 +23,11 @@
       // eigene Wahl über den Schalter (localStorage), sonst die Systemeinstellung.
       ;(function () {
         var root = document.documentElement
-        var p = new URLSearchParams(location.search).get('theme')
+        var q = new URLSearchParams(location.search)
+        var p = q.get('theme')
+        // Einbettung eines Abschnitts (?embed=<Anker>, nicht «1»): vorgerenderte volle Seite nicht zeigen
+        var e = (q.get('embed') || '').trim()
+        if (e && e !== '1') root.classList.add('emb')
         var s = null
         try {
           s = localStorage.getItem('monitor.theme')

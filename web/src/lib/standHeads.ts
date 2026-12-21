@@ -1,4 +1,4 @@
-import type { CouncilKey, Status, Stories } from '../data/types'
+import type { CouncilKey, LegislatureBoth, Status, Stories } from '../data/types'
 import type { StandHead } from './dataStatus'
 import { useReportHead } from './useReport'
 
@@ -24,6 +24,19 @@ export function useStandHeads(src: Partial<Record<CouncilKey, StandSource>>): St
     const head = h?.state === 'ready' ? h.data : null
     return [{ council: KEY[c], status: x.status, source: { downloadedAt: x.downloadedAt }, end: x.end, sittingDays: head?.sittingDays, lastSittingDay: head?.lastSittingDay, lastVoteAt: head?.lastVoteAt, id: head?.id }]
   })
+}
+
+// Quellen für useStandHeads aus der Legislatur beider Räte (Seite /de/leg52/ und Startseite «Welche Seite …»):
+// je Rat Status und Ende der Legislatur, Abruf, jüngste Session des Rats im Zeitraum
+export function legStandSources(data: Pick<LegislatureBoth, 'councils' | 'source' | 'sessions'>, councils: readonly CouncilKey[]): Partial<Record<CouncilKey, StandSource>> {
+  return Object.fromEntries(
+    councils.flatMap((c) => {
+      const x = data.councils[c]
+      const src = data.source[c]
+      const last = data.sessions.filter((s) => s.councils.includes(c)).at(-1)
+      return x && src ? [[c, { status: x.status, downloadedAt: src.downloadedAt, end: x.end, session: last ? `${c}-${last.sessionId}` : null }]] : []
+    }),
+  )
 }
 
 // Datenstand der Session-Stories (Kapsel der Stapelseite, Fuss jeder Karte): Status, Abruf und

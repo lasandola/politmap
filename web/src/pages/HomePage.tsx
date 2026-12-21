@@ -5,6 +5,9 @@ import { ArrowIcon } from '../icons/nav'
 import { Link } from '../layout/Link'
 import { NumLink, NumLinks } from '../layout/NumLink'
 import { ShareButton } from '../layout/ShareButton'
+import { EmbedFoot, EmbedFrame, EmbedTop } from '../layout/Embed'
+import { type ShareContext, useEmbed } from '../layout/embedSlot'
+import { ShareMenu } from '../layout/ShareMenu'
 import { StandCapsule } from '../layout/StandCapsule'
 import { majoritySideOf } from '../lib/compat'
 import { type DecidedItem, finalsDecided, sessionDecided } from '../lib/decided'
@@ -26,6 +29,9 @@ import { StoriesEntry } from '../viz/stories/StoriesEntry'
 import { dayShort } from '../viz/stories/helpers'
 import { INTRO_HASH, introWanted, markIntroSeen } from '../lib/introSeen'
 import { filterSearch } from '../lib/voteFilter'
+import { sidesSentence } from '../lib/shareSentence'
+import { latestSource } from '../lib/combined'
+import { legStandSources, useStandHeads } from '../lib/standHeads'
 import { ErrorState } from '../layout/States'
 
 type Latest = { council: CouncilSlug; scope: string } | null
@@ -223,6 +229,44 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
     <HomeDecided session={decidedFrom.data} stories={inSession ? storiesData : null} current={inSession} />
   )
 
+  // Teilen-Menü und Einbettung des Abschnitts «Welche Seite …» (M2.2): Die Zahlen gelten für die ganze
+  // Legislatur, darum Datenstand und Quelle der Legislatur wie auf ihrer Seite (LegislatureBothPage); ohne
+  // Datei beider Räte Status und Ende aus dem Index des Rats, Abruf aus dessen neuster Session
+  const embed = useEmbed()
+  const sideCouncils = (
+    [
+      ['NR', 'nr', nrLeg, nrReport],
+      ['SR', 'sr', srLeg, srReport],
+    ] as const
+  ).filter(([, , l]) => majoritySideOf(l?.majoritySide))
+  const legBothData = legBoth?.state === 'ready' ? legBoth.data : null
+  const sideKeys = sideCouncils.map(([, key]) => key)
+  const sideSources = legBothData
+    ? legStandSources(legBothData, sideKeys)
+    : Object.fromEntries(
+        sideCouncils.flatMap(([, key, l, head]) =>
+          l?.status && head ? [[key, { status: l.status, downloadedAt: head.source.downloadedAt, end: l.to, session: l.sessions.at(-1)?.id ?? null }]] : [],
+        ),
+      )
+  const sideHeads = useStandHeads(sideSources)
+  const headSources = sideCouncils.flatMap(([, , , head]) => (head ? [head.source] : []))
+  const sidesLeg = sideCouncils[0]?.[2] ?? null
+  const sidesShare: ShareContext = {
+    page: 'home',
+    period: sidesLeg ? m.scope.legislatureN(sidesLeg.number) : '',
+    councils: sideCouncils.length > 1 ? m.shareMenu.both : sideCouncils.length ? m.council[sideCouncils[0][0]] : '',
+    heads: sideHeads,
+    source: legBothData ? latestSource(legBothData) : (headSources.sort((x, y) => Date.parse(x.downloadedAt) - Date.parse(y.downloadedAt)).at(-1) ?? null),
+    note: 'latest', // die Startseite zeigt immer die laufende Legislatur
+  }
+  const sides = <HomeSides nrLeg={nrLeg} srLeg={srLeg} nrReport={nrReport} srReport={srReport} legHref={legTarget?.href ?? null} legCouncil={legCouncil} legK={legK} share={sidesShare} />
+  if (embed)
+    return (
+      <EmbedFrame ctx={sidesShare} anchor={embed}>
+        {state ? <p className="state wrap">{state}</p> : bodyLoading ? <p className="state wrap" aria-busy="true">{m.state.loading}</p> : <div className="wrap home-body">{sides}</div>}
+      </EmbedFrame>
+    )
+
   return (
     <main className="page home" id="main">
       <section className="home-hero on-brand" aria-labelledby="home-h">
@@ -319,7 +363,7 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
       {!state && !bodyLoading && (
         <>
           <div className="wrap home-body">
-            <HomeSides nrLeg={nrLeg} srLeg={srLeg} nrReport={nrReport} srReport={srReport} legHref={legTarget?.href ?? null} legCouncil={legCouncil} legK={legK} />
+            {sides}
           </div>
 
           <section className="home-go-block" aria-labelledby="home-go-h">
@@ -437,7 +481,7 @@ function HomeDecided({ session, stories, current }: { session: SessionBoth; stor
             <ArrowIcon />
           </Link>
         ) : (
-          <Link className="btn btn-primary" href={`${sessionPagePath(lang, session.sessionId)}#sx-finals-h`}>
+          <Link className="btn btn-primary" href={`${sessionPagePath(lang, session.sessionId)}#finals`}>
             {m.homeRd.allFinals(title)}
             <ArrowIcon />
           </Link>
@@ -517,6 +561,7 @@ function HomeSides({
   legHref,
   legCouncil,
   legK,
+  share,
 }: {
   nrLeg: Legislature | null
   srLeg: Legislature | null
@@ -525,8 +570,10 @@ function HomeSides({
   legHref: string | null
   legCouncil: string | null // Rückfall auf die Legislatur eines Rats
   legK: { k: number | null; neutral: boolean }
+  share: ShareContext
 }) {
   const { lang, m } = useI18n()
+  const embedded = useEmbed() !== null
   const cards = (
     [
       ['NR', nrLeg],
@@ -537,7 +584,7 @@ function HomeSides({
     return leg && side ? [{ council, leg, side }] : []
   })
   const halls = useMemo(() => [nrReport, srReport].flatMap((r) => (r ? [introHall(r, lang)] : [])).filter((h) => h !== null), [nrReport, srReport, lang])
-  if (!cards.length) return null
+  if (!cards.length) return embedded ? <p className="state">{m.shareMenu.embedMissing}</p> : null
 
   const orderFrom = nrReport ?? srReport
   const order = orderFrom ? displayOrderOf(orderFrom) : []
@@ -551,6 +598,7 @@ function HomeSides({
     <section className="home-sides-block" id="seiten" aria-labelledby="home-sides-h">
       <div className="home-sec-head">
         <div>
+          <EmbedTop />
           <p className="home-eyebrow">{m.homeRd.since(since)}</p>
           <h2 id="home-sides-h" className="type-h2">
             {title}
@@ -560,7 +608,16 @@ function HomeSides({
             {m.home.sidesSub(sameSides(sides) ? { left: names(sideGroups(sides, 'left', order)), right: names(sideGroups(sides, 'right', order)) } : null, cards.length > 1)}
           </p>
         </div>
-        <ShareButton anchor="seiten" title={title} />
+        <ShareMenu
+          anchor="seiten"
+          title={title}
+          ctx={share}
+          sentence={sidesSentence(
+            cards.map(({ council, leg, side }) => ({ council, since: formatMonthYear(leg.from, m), side })),
+            names,
+            m,
+          )}
+        />
       </div>
       {halls.length > 0 && <Nugget id="fraktion" figure={() => <FraktionFigure halls={halls} order={order} seatsNote={seatsNote} />} />}
       <div className="home-sides">
@@ -583,6 +640,7 @@ function HomeSides({
           </Link>
         </p>
       )}
+      <EmbedFoot />
     </section>
   )
 }

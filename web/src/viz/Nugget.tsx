@@ -18,6 +18,7 @@ import {
 } from '../lib/nuggets'
 import { sessionTitle } from '../lib/sessions'
 import { useKept } from '../lib/keep'
+import { useEmbed } from '../layout/embedSlot'
 
 // Häppchen «Kurz erklärt» (Learning Nuggets, Welle 1, 9.12.2026). Eine Pille mit der Frage öffnet darunter im Fluss eine Karte: Kicker, Titel,
 // Bild, Text, Fundstelle, «Nochmals abspielen» und «Schliessen». Frage und Antwort stehen immer im
@@ -40,7 +41,9 @@ export function Nugget({ id, figure }: Props) {
   const [open, setOpen] = useKept(`nug:${id}`, false) // pro Verlaufseintrag gemerkt (lib/keep.ts)
   const [run, setRun] = useState(0) // neuer Schlüssel = Bewegung von vorn
   const pill = useRef<HTMLButtonElement>(null)
-  if (!t) return null
+  // Einbettungen (?embed=<Anker>) zeigen keine Häppchen
+  const embedded = useEmbed() !== null
+  if (!t || embedded) return null
   const cardId = `nug-${id}`
   const close = () => {
     setOpen(false)
