@@ -15,8 +15,8 @@ import { filterSearch } from '../lib/voteFilter'
 import { NumLink } from '../layout/NumLink'
 import { sessionTitle } from '../lib/sessions'
 import { useStandHeads } from '../lib/standHeads'
-import { FraktionFigure, GeschlossenFigure, Nugget } from '../viz/Nugget'
-import { introHall } from '../lib/intro'
+import { GeschlossenFigure, Nugget } from '../viz/Nugget'
+import { FraktionNugget } from '../viz/NuggetPlaces'
 import { PatternGlyph } from '../viz/PatternGlyph'
 import { SeatHall } from '../viz/SeatHall'
 import type { IndexedSession } from '../lib/sessions'
@@ -76,7 +76,6 @@ export function GroupPage({ report, session, council, scope, code, sessions, tit
   const sessionBelow = !session || session.belowMinimum
 
   const abbr = pick(g.abbr, lang)
-  const hall = introHall({ council: report.council, groups, councilSeats: report.councilSeats }, lang)
   const legPath = reportPath(lang, council, `leg${report.legislature}`)
   return (
     <main className="page rd-page group-page" id="main">
@@ -139,7 +138,7 @@ export function GroupPage({ report, session, council, scope, code, sessions, tit
           </ul>
         </div>
         {/* Häppchen «Fraktion» im ersten Inhaltsabschnitt (nie im Kopf, nie direkt vor «Geschlossenheit») */}
-        {hall && <Nugget id="fraktion" figure={() => <FraktionFigure halls={[hall]} order={groups.map((x) => x.code)} seatsNote={m.intro.seatsAsOf(seatsAsOf ?? legLabel)} />} />}
+        <FraktionNugget report={report} at={latest ?? null} seatsTitle={seatsAsOf ?? legLabel} />
       </PageSection>
 
       <PageSection id="unity" title={m.group.unityTitle} sub={m.group.unitySub} tone="grey">

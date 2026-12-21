@@ -569,13 +569,27 @@ Entwurf «Teilen und Einbetten» (M2.2, 21.12.2026).
   Bild links, Text rechts, sobald die Karte selbst mindestens 680 px breit ist (Container Query auf
   `.nug`, nicht nach Fensterbreite), in halben Spalten bleibt sie gestapelt. Kein Overlay, kein Tooltip,
   höchstens ein Häppchen pro Abschnitt.
-- Nie im Kopf oder Hero einer Seite, erst unten bei den Inhalten, und nie zwei Häppchen direkt
-  untereinander (A55). Orte: «Fraktion» auf der Startseite (unter dem Untertitel von «Welche Seite war öfter bei der Mehrheit?»), «Session» unter den drei Aussagen und
-  «Zwei Räte» bei «Zu den Räten» auf der Session-Seite, «Reise» auf der Ratsseite bei «Entscheide nach
-  Geschäft», «Differenzen» auf der Geschäftsseite bei der Reise (Bild wie «Reise»), «Kommission» unter «Das Geschäft» und «Mehrheit» unter «Wer mit wem?» auf der
-  Abstimmung, «Legislatur» im Musterabschnitt der Legislatur, «Geschlossenheit» auf
-  der Fraktionsseite. Legislatur beider Räte: «Legislatur» unter den drei Aussagen, «Fraktion» am Ende der häufigsten
-  Mehrheiten, «Zwei Räte» bei «Zu den Räten» (wie die Session-Seite).
+- Ort (21.12.2026): Ein Häppchen steht direkt unter der Grafik oder Liste, in der sein Begriff zu sehen
+  ist, nie zwischen Titel und Inhalt, nie im Kopf oder Hero, nie zwei direkt untereinander (A55), und nur,
+  wenn der Fall auf der Seite vorkommt. Keine Häppchen auf Abstimmungsliste, Stories und Werkstatt.
+  - Startseite: «Fraktion» unter den Karten von «Welche Seite war öfter bei der Mehrheit?», vor dem Knopf.
+  - Session beider Räte: «Session» unter den drei Aussagen, «Schlussabstimmung» am Ende der Beschlüsse (nur
+    mit Schlussabstimmungen), «Zwei Räte» unter den Karten der Räte.
+  - Ratsseite: «Fraktion» unter den Mustern, «Reise» unter «Entscheide nach Geschäft».
+  - Legislatur eines Rats: «Legislatur» unter den Mustern, «Geschlossenheit» unter den Balken der
+    Geschlossenheit. Legislatur beider Räte: «Legislatur» unter den Mustern.
+  - Fraktionsseite: «Fraktion» unter der Übereinstimmung, «Geschlossenheit» im gleichnamigen Abschnitt.
+  - Abstimmung: «Mehrheit» unter der Tabelle der Stimmen, «Reise» unter «Das Geschäft» (nur wenn das Geschäft
+    im Bericht mehrere Abstimmungen hat und keine Motion und kein Postulat ist).
+  - Geschäftsseite: unter «Worum es geht» genau eines, «Motion oder Postulat» bei diesen Typen (amtlicher
+    `type.code`), sonst «Kommission» mit federführender Kommission; «Differenzen» beim Weg durch die Räte,
+    nur mit einem Beschluss der Klasse `difference` (`hasDifference` in `lib/reise.ts`).
+  - Geschäfte der Session: «Schlussabstimmung» unter den abgeschlossenen Geschäften.
+- Beide Räte sind gleichwertig: Auf Seiten beider Räte zeigen «Session» und «Legislatur» die Sessionen beider
+  Rats-Indexe vereint (`mergeSessions`), eine Sondersession nur eines Rats mit «nur Nationalrat» bzw.
+  «nur Ständerat» im Schlüssel; «Fraktion» zeigt überall beide Halbrunde. Fehlt ein Rat in den Daten, der andere allein.
+- Laden: Die Pille steht sofort und fällt erst weg, wenn die Daten sicher fehlen; Dateien nur für das Bild
+  laden beim Öffnen (`viz/NuggetPlaces.tsx`).
 - Bildsprache des Intros: Punkt = Sitz, Fraktionsfarben nur bei echten Daten mit Schlüsselzeile,
   Schemata neutral und als Schema beschriftet. Bewegung einmal beim Öffnen, unter 3 s, bei
   reduzierter Bewegung sofort das Endbild.
@@ -583,15 +597,19 @@ Entwurf «Teilen und Einbetten» (M2.2, 21.12.2026).
   gleich starke graue Spuren für die Räte, Lila nur für die gefahrene Route, Haken und «Gesetz»;
   Kästchen = Abstimmung, gestrichelt = nicht in den Abstimmungsdaten. Bühne ohne viewBox, damit die
   Beschriftungen bei jeder Breite 12 bis 13 px bleiben.
-- Kommissionen (Häppchen «Kommission», Abstimmung im Abschnitt «Das Geschäft»): zwei getrennte, gleich starke
+- In derselben Bildsprache (`diffSchema`, `finalSchema`, `motionSchema`): «Differenzen» bis zu drei Beratungen
+  im Zickzack, dann Pille «Einigungskonferenz» und beide Haken; «Schlussabstimmung» zwei Fälle untereinander,
+  zweimal Ja lila, ein Nein mit umrandetem Kreuz, grauen Wegen und gestrichelter Pille; «Motion oder Postulat»
+  zwei Haken zum Auftrag, einer zum Prüfauftrag, Namen unter den Haken brechen um (fr, it, 320 px).
+- Kommissionen (Häppchen «Kommission», Geschäftsseite unter «Worum es geht»): zwei getrennte, gleich starke
   Spalten, aus jedem Halbrund setzen sich neutrale Punkte an einen eigenen Tisch mit Schloss, die
   kleinere Gruppe wird hohl, zwei Antrags-Pillen (● Mehrheit, ○ Minderheit) führen lila nur in den
   eigenen Rat zurück; Ratsgrössen aus den Daten, Kommissionsgrössen als Schema-Konstanten.
 - Zeit als Streifen (Welle 3): «Session» auf der Session-Seite unter den drei Aussagen (nie in
   `.kpis`), zwölf Monate bis zum Monat, in dem die gezeigte Session endet (bei wenig Daten ab der
   frühesten, nie über die jüngste hinaus); «Legislatur» im Musterabschnitt der Legislaturseite, Achse
-  vom Beginn der Legislatur bis zur nächsten Wahl (`TERM_YEARS`, BV Art. 145). Beide nur aus dem
-  Rats-Index, ohne Index kein Häppchen. Balken und Kästchen in echter Dauer (mindestens 5 px; auf der
+  vom Beginn der Legislatur bis zur nächsten Wahl (`TERM_YEARS`, BV Art. 145). Beide nur aus den
+  Rats-Indexen, ohne Index kein Häppchen. Balken und Kästchen in echter Dauer (mindestens 5 px; auf der
   Legislaturachse bleiben bis zum nächsten Kästchen immer 3 px frei, das geht vor, `LEG_BOX`),
   Sondersession niedriger (Form, nicht nur Farbe), Lila nur für die gezeigte bzw. zuletzt ausgewertete
   Session mit Namen (vorläufige mit «, vorläufig» wie auf der Fraktionsseite); künftige Zeit
@@ -605,7 +623,7 @@ Entwurf «Teilen und Einbetten» (M2.2, 21.12.2026).
   aus der Geschlossenheit darüber; unter 340 px Bildbreite Felder untereinander (Container Query).
 - Beschriftungen, die an einem x hängen, mit `left: var(--p); transform: translateX(calc(-1 * var(--p)))`:
   am Rand bündig, in der Mitte zentriert, nie ausserhalb der Bühne. Lage und Zeiten als reine
-  Funktionen in `lib/nuggets.ts` (`sessionStrip`, `legislatureAxis`, `uniSchema`), geprüft in
+  Funktionen in `lib/nuggets.ts` (`sessionStrip`, `legislatureAxis`, `uniSchema` und die Schemata oben), geprüft in
   `scripts/nuggets.test.mjs`; Keyframes statisch in `styles.css`, Werte nur als CSS-Variablen (CSP).
 - Frage und Text stehen immer im HTML (Vorrendern), das Bild entsteht erst beim Öffnen. Escape
   schliesst. Texte in `web/src/content/seiten/nuggets.json` (Editor), Baustein `viz/Nugget.tsx`.

@@ -28,3 +28,13 @@ export function sessionTitle(s: Pick<SessionRef, 'title' | 'start'> & { sessionT
 export function isProvisional(r: Pick<SessionReport, 'status'>): boolean {
   return r.status === 'provisional'
 }
+
+// Session eines Rats zur selben Zeit wie at (gleiche Nummer der Parlamentsdienste), sonst die jüngste
+// davor: Sitze des anderen Rats für die Häppchen. Ohne Index oder Session null.
+export function sessionAtSameTime(index: ScopeIndex | null | undefined, at: { id: string; start: string }): IndexedSession | null {
+  if (!index) return null
+  const all = index.legislatures.flatMap((l) => l.sessions)
+  const { scope } = splitSessionId(at.id)
+  const same = all.find((s) => splitSessionId(s.id).scope === scope)
+  return same ?? all.filter((s) => s.start <= at.start).sort((a, b) => a.start.localeCompare(b.start)).at(-1) ?? null
+}

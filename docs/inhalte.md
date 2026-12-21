@@ -9,7 +9,7 @@ ohne Code anzufassen.
 | Datei | Seite | Was darin steht |
 | --- | --- | --- |
 | `home.json` | Startseite | Titel, Grundsätze (Karten); der Sitzrechner in der Werkstatt hat seine Texte im Code |
-| `nuggets.json` | Startseite, Session-Seite, Ratsseite, Abstimmung, Fraktion und Legislatur (im Editor eigene Seite) | Häppchen: kurze Erklärungen, die neben Grafiken aufklappen (Frage, Kernsatz, Erklärung, Grundlage) |
+| `nuggets.json` | Startseite, Session-Seite, Ratsseite, Geschäft, Geschäftsliste, Abstimmung, Fraktion und Legislatur (im Editor eigene Seite) | Häppchen: kurze Erklärungen, die neben Grafiken aufklappen (Frage, Kernsatz, Erklärung, Grundlage) |
 | `workshop.json` | Werkstatt (im Editor eigene Seite) | Je Frage drei kurze Erklärungen: worum es geht, was es zeigt, wozu (Felder `what`, `says`, `use`) |
 | `about.json` | Über uns | ganze Seite |
 | `strategy.json` | Angebot | ganze Seite |
@@ -45,7 +45,8 @@ Feld hat, steht im Schema, und jeder muss in jeder Sprache vorkommen.
   «Abdeckung» auf der Seite Daten darf Ziffern enthalten (Jahre ab 2015 bzw. 2022); später als
   Platzhalter aus den Daten (CE4).
 - Häppchen (`nuggets.json`): Die Einträge sind fest (`ids` im Schema: `fraktion`, `mehrheit`,
-  `raete`, `reise`, `differenzen`, `kommission`, `session`, `geschlossen`, `legislatur`), weil die Website jedes
+  `raete`, `reise`, `differenzen`, `kommission`, `session`, `geschlossen`, `legislatur`,
+  `schluss`, `vorstoss`), weil die Website jedes
   einer Grafik oder einem Seitenkopf zuordnet; Text ändern und umordnen geht, Hinzufügen und Löschen nur per PR (dabei `NuggetId` in `web/src/content/index.ts`
   nachführen). Im Feld «Grundlage» sind Ziffern nur als Artikelnummer nach «Art.» erlaubt (`digits: "articles"`,
   z. B. «Art. 148, 149 und 156», auch Bereiche «Art. 89 bis 93», «art. 89 à 93», «art. 84 e da 89 a

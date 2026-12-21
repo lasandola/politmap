@@ -851,7 +851,8 @@ const it: Messages = {
     introOrder: 'Prima gli oggetti con più votazioni contate. La barra mostra quante volte ciascuno schema ha formato la maggioranza.',
     showAllCounted: (n) => `Tutti i ${n} oggetti con votazioni contate`,
     showFewer: 'Mostra meno',
-    notCounted: (items) => `Senza votazione contata, perché quasi unanime o in parità: ${items}`,
+    notCounted: (n) => (n === 1 ? '1 altro oggetto senza votazione contata' : `${n} altri oggetti senza votazione contata`),
+    notCountedWhy: 'Votazioni quasi unanimi o in parità, perciò non contate.',
     countedOf: (n, all) => `${n} contate su ${all}`,
     legendLabel: 'Colori degli schemi',
     legendOther: 'altri',
@@ -1039,9 +1040,40 @@ const it: Messages = {
       referendum: 'Referendum possibile',
       keyVote: 'votazione',
       keyOutside: 'non nei dati di voto',
-      note: 'Schema per una legge, spesso su più sessioni; altri oggetti hanno un percorso più breve. Qui inizia il Consiglio nazionale, ma può anche essere il Consiglio degli Stati.',
+      note: 'Schema per una legge, spesso su più sessioni; altri oggetti seguono un altro percorso. Qui inizia il Consiglio nazionale, ma può anche essere il Consiglio degli Stati.',
       figure:
         'Schema del percorso di un progetto attraverso entrambi i Consigli, nessun dato reale. Due binari di pari peso, a sinistra il Consiglio nazionale, a destra il Consiglio degli Stati. Nel primo Consiglio una commissione svolge dapprima l’esame preliminare, poi il Consiglio decide sull’entrata in materia, vota su molti articoli e proposte e infine sull’insieme, nella votazione sul complesso. Poi l’altro Consiglio fa lo stesso. In caso di divergenze il progetto va avanti e indietro finché i Consigli trovano un accordo. Nella votazione finale entrambi i Consigli approvano, e nasce la legge. Poi è possibile un referendum.',
+    },
+    differenzen: {
+      round: (n) => `${n}a deliberazione`,
+      openOnly: 'solo punti in sospeso',
+      conference: 'Conferenza di conciliazione',
+      both: 'entrambi dicono sì',
+      note: 'Schema. I Consigli possono accordarsi anche prima. Qui inizia il Consiglio nazionale, ma può anche essere il Consiglio degli Stati.',
+      figure:
+        'Schema: un progetto passa fino a tre volte tra il Consiglio nazionale e il Consiglio degli Stati, dalla seconda deliberazione solo con i punti in sospeso. Poi una conferenza di conciliazione dei due Consigli cerca una soluzione, che entrambi i Consigli devono approvare.',
+    },
+    schluss: {
+      twice: 'due volte sì',
+      once: 'un no',
+      passed: 'adottato',
+      failed: 'non adottato',
+      note: 'Schema, nessuna votazione reale. Il no può venire dall’uno o dall’altro Consiglio.',
+      figurePassed: 'Consiglio nazionale sì, Consiglio degli Stati sì: adottato',
+      figureFailed: 'Consiglio nazionale no, Consiglio degli Stati sì: non adottato',
+    },
+    vorstoss: {
+      motion: 'Mozione',
+      postulat: 'Postulato',
+      one: 'basta un Consiglio',
+      mandate: 'Mandato',
+      study: 'Mandato d’esame',
+      government: 'Consiglio federale',
+      acts: 'agisce',
+      reports: 'riferisce',
+      note: 'Schema.',
+      figure:
+        'Schema: una mozione richiede di regola il sì di entrambi i Consigli e dà un mandato al Consiglio federale. Un postulato richiede il sì di un solo Consiglio e gli dà un mandato d’esame.',
     },
     kommission: {
       commission: 'Commissione',
@@ -1055,13 +1087,15 @@ const it: Messages = {
     session: {
       ordinary: 'sessione ordinaria',
       special: 'sessione speciale',
+      specialOnly: { NR: 'sessione speciale, solo Consiglio nazionale', SR: 'sessione speciale, solo Consiglio degli Stati' },
       prepare: 'Lavoro delle commissioni',
       note: {
         NR: (range) => `Sessioni del Consiglio nazionale, ${range}`,
         SR: (range) => `Sessioni del Consiglio degli Stati, ${range}`,
+        both: (range) => `Sessioni di entrambi i Consigli, ${range}`,
       },
-      figure: (list, shown, special) =>
-        `Striscia temporale, una barra per sessione secondo la durata reale${special ? ', le sessioni speciali più basse' : ''}: ${list}. In evidenza: ${shown}. Tra una sessione e l’altra ci sono settimane senza sedute, in cui le commissioni preparano gli oggetti.`,
+      figure: (list, shown, special, both, only) =>
+        `Striscia temporale${both ? ' di entrambi i Consigli' : ''}, una barra per sessione secondo la durata reale${special ? `, le sessioni speciali${only ? ` (solo ${only})` : ''} più basse` : ''}: ${list}. In evidenza: ${shown}. Tra una sessione e l’altra ci sono settimane senza sedute, in cui le commissioni preparano gli oggetti.`,
     },
     geschlossen: {
       head: 'Un gruppo, tre votazioni',
@@ -1074,13 +1108,14 @@ const it: Messages = {
       nextElection: 'prossima elezione',
       latest: 'analizzata per ultima',
       open: 'ancora da svolgere',
+      both: 'Entrambi i Consigli',
       note: (council, final) => `${council}: sessioni analizzate di questa legislatura${final ? '' : ', senza quelle future'}.`,
-      figure: (num, y0, y1, n, special, latest) =>
-        `Asse temporale della ${num}a legislatura, dall’elezione ${y0} alla prossima elezione ${y1}. Analizzate finora: ${n === 1 ? 'una sessione' : `${n} sessioni`}${special ? `, di cui ${special === 1 ? 'una sessione speciale' : `${special} sessioni speciali`}` : ''}, ognuna come casella alla sua data. Analizzata per ultima: ${latest}. Il tempo fino alla prossima elezione è tratteggiato, senza sessioni future.`,
-      figureFinal: (num, y0, y1, n, special) =>
-        `Asse temporale della ${num}a legislatura, conclusa, dall’elezione ${y0} alla prossima elezione ${y1}, a tratto continuo fino alla fine. ${n ? `Analizzate: ${n === 1 ? 'una sessione' : `${n} sessioni`}${special ? `, di cui ${special === 1 ? 'una sessione speciale' : `${special} sessioni speciali`}` : ''}, ognuna come casella alla sua data.` : 'Nessuna sessione analizzata.'}`,
-      figureEmpty: (num, y0, y1) =>
-        `Asse temporale della ${num}a legislatura, dall’elezione ${y0} alla prossima elezione ${y1}. Nessuna sessione ancora analizzata; tutto il tempo fino alla prossima elezione è tratteggiato.`,
+      figure: (num, y0, y1, n, special, latest, both) =>
+        `Asse temporale della ${num}a legislatura${both ? ' di entrambi i Consigli' : ''}, dall’elezione ${y0} alla prossima elezione ${y1}. Analizzate finora: ${n === 1 ? 'una sessione' : `${n} sessioni`}${special ? `, di cui ${special === 1 ? 'una sessione speciale' : `${special} sessioni speciali`}` : ''}, ognuna come casella alla sua data. Analizzata per ultima: ${latest}. Il tempo fino alla prossima elezione è tratteggiato, senza sessioni future.`,
+      figureFinal: (num, y0, y1, n, special, both) =>
+        `Asse temporale della ${num}a legislatura${both ? ' di entrambi i Consigli' : ''}, conclusa, dall’elezione ${y0} alla prossima elezione ${y1}, a tratto continuo fino alla fine. ${n ? `Analizzate: ${n === 1 ? 'una sessione' : `${n} sessioni`}${special ? `, di cui ${special === 1 ? 'una sessione speciale' : `${special} sessioni speciali`}` : ''}, ognuna come casella alla sua data.` : 'Nessuna sessione analizzata.'}`,
+      figureEmpty: (num, y0, y1, both) =>
+        `Asse temporale della ${num}a legislatura${both ? ' di entrambi i Consigli' : ''}, dall’elezione ${y0} alla prossima elezione ${y1}. Nessuna sessione ancora analizzata; tutto il tempo fino alla prossima elezione è tratteggiato.`,
     },
   },
   get nuggets() {

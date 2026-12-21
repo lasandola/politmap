@@ -313,6 +313,128 @@ export function tripSchema(): TripSchema {
   }
 }
 
+// --- Differenzen, Schlussabstimmung, Motion und Postulat: Schemata in der Sprache der Reise ----------
+
+// Reine Schemata (Freigabe Sar, 21.12.2026): keine Daten, keine Zahl aus Regeln. Bühne wie bei der Reise:
+// x in Prozent, y in px, Zeiten in Sekunden, jede Bewegung einmal und unter drei Sekunden.
+export interface SchemaLine extends TripLine {
+  muted?: boolean // grau statt lila: dieser Weg führt nicht zum Beschluss
+}
+export interface SchemaMark {
+  x: number
+  y: number
+  d: number
+}
+
+const DIFF_H = 326
+const DIFF_FINAL = 306 // beide Haken
+const DIFF_PILL = 244 // Pille «Einigungskonferenz»
+const DIFF_STEP = 0.22 // eine Querung
+
+export interface DiffSchema {
+  H: number
+  final: number
+  pill: SchemaMark
+  lines: SchemaLine[]
+  boxes: SchemaMark[] // Beratungen, abwechselnd in beiden Räten
+  labels: { round: number | null; y: number; d: number }[] // Beratung 1 bis 3, null: beide sagen Ja
+  ok: number // beide Haken
+  end: number
+}
+
+// Bis zu drei Beratungen je Rat (ParlG Art. 89 und 91), dann die Einigungskonferenz und beide Räte
+export function diffSchema(): DiffSchema {
+  const at = (i: number) => TRIP_T0 + i * DIFF_STEP
+  const boxes: SchemaMark[] = [16, 52, 88, 124, 160, 196].map((y, i) => ({ x: i % 2 ? 100 : 0, y, d: at(i) }))
+  const lines: SchemaLine[] = boxes.slice(1).map((b, i) => ({ x1: boxes[i].x, y1: boxes[i].y, x2: b.x, y2: b.y, d: at(i), dur: DIFF_STEP }))
+  const last = boxes[boxes.length - 1]
+  const conf = last.d + 0.16
+  lines.push({ x1: last.x, y1: last.y, x2: 50, y2: DIFF_PILL - 4, d: last.d, dur: 0.16 })
+  const fork = { d: conf + 0.3, dur: 0.22 }
+  for (const x of [0, 100]) lines.push({ x1: 50, y1: DIFF_PILL - 4, x2: x, y2: DIFF_FINAL, ...fork })
+  const ok = fork.d + fork.dur
+  return {
+    H: DIFF_H,
+    final: DIFF_FINAL,
+    pill: { x: 50, y: DIFF_PILL, d: conf },
+    lines,
+    boxes,
+    labels: [
+      { round: 1, y: 34, d: at(0) },
+      { round: 2, y: 106, d: at(2) },
+      { round: 3, y: 178, d: at(4) },
+      { round: null, y: DIFF_FINAL, d: ok },
+    ],
+    ok,
+    end: ok + TRIP_FADE,
+  }
+}
+
+export interface FinalCase {
+  key: 'passed' | 'failed'
+  marks: (SchemaMark & { council: 'NR' | 'SR'; yes: boolean })[]
+  lines: SchemaLine[]
+  label: SchemaMark
+  pill: SchemaMark
+}
+
+const FINAL_H = 106
+
+// Zwei Fälle untereinander: zweimal Ja, danach ein Nein (hier im Nationalrat, die Notiz nennt beide Räte)
+export function finalSchema(): { H: number; cases: FinalCase[]; end: number } {
+  const cases = (['passed', 'failed'] as const).map((key, n): FinalCase => {
+    const t = TRIP_T0 + n * 1.1
+    const failed = key === 'failed'
+    const marks = [
+      { council: 'NR' as const, x: 15, y: 18, d: t, yes: !failed },
+      { council: 'SR' as const, x: 85, y: 18, d: t + 0.15, yes: true },
+    ]
+    return {
+      key,
+      marks,
+      lines: marks.map((k) => ({ x1: k.x, y1: k.y, x2: 50, y2: 86, d: t + 0.45, dur: 0.25, ...(failed && { muted: true }) })),
+      label: { x: 50, y: 18, d: t + 0.3 },
+      pill: { x: 50, y: 86, d: t + 0.7 },
+    }
+  })
+  return { H: FINAL_H, cases, end: cases[1].pill.d + TRIP_FADE }
+}
+
+export interface MotionSchema {
+  H: number
+  marks: (SchemaMark & { key: 'NR' | 'SR' | 'one' })[] // Haken mit Beschriftung darunter
+  subY: number // Oberkante dieser Beschriftungen
+  lines: SchemaLine[]
+  pills: (SchemaMark & { key: 'motion' | 'postulat' })[]
+  results: (SchemaMark & { key: 'motion' | 'postulat' })[] // Bundesrat handelt bzw. berichtet
+  end: number
+}
+
+// Links die Motion mit zwei Haken (in der Regel beide Räte, ParlG Art. 121), rechts das Postulat mit einem
+export function motionSchema(): MotionSchema {
+  const y = 20
+  const pill = 92
+  const marks = [
+    { key: 'NR' as const, x: 10, y, d: TRIP_T0 },
+    { key: 'SR' as const, x: 40, y, d: TRIP_T0 + 0.15 },
+    { key: 'one' as const, x: 75, y, d: TRIP_T0 + 0.9 },
+  ]
+  const pills = [
+    { key: 'motion' as const, x: 25, y: pill, d: TRIP_T0 + 0.55 },
+    { key: 'postulat' as const, x: 75, y: pill, d: TRIP_T0 + 1.35 },
+  ]
+  const lines = marks.map((k) => {
+    const to = k.key === 'one' ? pills[1] : pills[0]
+    return { x1: k.x, y1: y, x2: to.x, y2: pill - 8, d: to.d - 0.25, dur: 0.25 }
+  })
+  const results = pills.map((p) => ({ key: p.key, x: p.x, y: 132, d: p.d + 0.2 }))
+  return { H: 150, marks, subY: 38, lines, pills, results, end: results[1].d + TRIP_FADE }
+}
+
+// Amtlicher Typ (type.code der Rohdaten) der Geschäfte, die das Häppchen «Motion oder Postulat» erklärt
+const MOTION_POSTULATE: readonly string[] = ['MOTION', 'POSTULAT']
+export const isMotionOrPostulate = (type: { code?: string } | null | undefined): boolean => MOTION_POSTULATE.includes(type?.code ?? '')
+
 // --- Was macht eine Kommission? Schema beider Räte mit je einer eigenen Kommission ----------------
 
 // Reines Schema (Entwurf designer, Häppchen Kommission, A50): Nur die Ratsgrössen kommen aus den Daten (councilSeats.total),
@@ -524,6 +646,39 @@ export interface DatedSession {
   start: string // JJJJ-MM-TT
   end: string // JJJJ-MM-TT, letzter Sitzungstag (inklusive)
   sessionType: string | null
+}
+
+// Sessionen beider Räte vereint: gleiche Session (gleiche Nummer der Parlamentsdienste) einmal, eine
+// Session nur eines Rats bleibt. Die id ist danach die Nummer ohne Rat, councils nennt die Räte.
+// Zeitraum über beide Räte; vorläufig, sobald ein Rat vorläufig ist.
+export type MergedSession<S extends DatedSession = DatedSession> = S & { councils: ('NR' | 'SR')[] }
+
+export function mergeSessions<S extends DatedSession & { status?: string }>(nr: readonly S[], sr: readonly S[]): MergedSession<S>[] {
+  const out = new Map<string, MergedSession<S>>()
+  for (const [council, list] of [['NR', nr], ['SR', sr]] as const) {
+    for (const s of list) {
+      const id = s.id.slice(s.id.indexOf('-') + 1)
+      const x = out.get(id)
+      if (!x) out.set(id, { ...s, id, councils: [council] })
+      else
+        out.set(id, {
+          ...x,
+          start: s.start < x.start ? s.start : x.start,
+          end: s.end > x.end ? s.end : x.end,
+          ...(s.status === 'provisional' && { status: s.status }),
+          councils: [...x.councils, council],
+        })
+    }
+  }
+  return [...out.values()].sort((a, b) => a.start.localeCompare(b.start))
+}
+
+// Rat, den alle gezeigten Sondersessionen allein betreffen (Schlüssel «Sondersession, nur Nationalrat»);
+// null ohne Sondersession, bei gemischten oder ohne Angabe der Räte
+export function onlyCouncil(sessions: readonly { sessionType: string | null; councils?: readonly ('NR' | 'SR')[] }[]): 'NR' | 'SR' | null {
+  const special = sessions.filter((s) => s.sessionType === SESSION_TYPE_SPECIAL)
+  const first = special[0]?.councils?.[0]
+  return first && special.every((s) => s.councils?.length === 1 && s.councils[0] === first) ? first : null
 }
 
 // UTC-Mitternacht eines Datums JJJJ-MM-TT

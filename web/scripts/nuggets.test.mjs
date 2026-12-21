@@ -4,9 +4,13 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { hallFit, hallSeats } from '../src/lib/hall.ts'
 import { readFileSync } from 'node:fs'
+import { decisionClasses, hasDifference } from '../src/lib/reise.ts'
 import {
+  diffSchema,
   ellipseAngles,
+  finalSchema,
   hallsLayout,
+  isMotionOrPostulate,
   KOM_MINORITY,
   KOM_SIZE,
   kommissionSchema,
@@ -15,6 +19,9 @@ import {
   legBoxPx,
   legislatureAxis,
   majoritySchema,
+  mergeSessions,
+  motionSchema,
+  onlyCouncil,
   seatCounts,
   sessionStrip,
   TERM_YEARS,
@@ -467,4 +474,73 @@ test('Legislatur und Session: Schlüssel und Bildbeschreibung nur mit dem, was i
   assert.match(src, /open=\{ax\.final \? null : t\.open\}/)
   // Vorläufige Session unter «zuletzt ausgewertet» wie auf der Fraktionsseite benannt
   assert.match(src, /m\.group\.sessionLabel\(sessionTitle\(latest\.session, lang, m\), latest\.session\.status === 'provisional'\)/)
+})
+
+// --- Differenzen, Schlussabstimmung, Motion oder Postulat (21.12.2026) ------------------------------
+
+test('Differenzen: drei Beratungen je Rat abwechselnd, dann die Einigungskonferenz und beide Räte', () => {
+  const t = diffSchema()
+  assert.deepEqual(t.boxes.map((b) => b.x), [0, 100, 0, 100, 0, 100])
+  // Jeder Weg beginnt, wo der vorige endet; am Schluss führen zwei zu den Haken
+  const [trip, fork] = [t.lines.slice(0, 6), t.lines.slice(6)]
+  for (let i = 1; i < trip.length; i++) assert.deepEqual([trip[i].x1, trip[i].y1], [trip[i - 1].x2, trip[i - 1].y2])
+  assert.deepEqual(fork.map((l) => [l.x2, l.y2]), [[0, t.final], [100, t.final]])
+  for (const [i, b] of t.boxes.entries()) if (i) assert.ok(b.d >= trip[i - 1].d + trip[i - 1].dur - 1e-9, 'Kästchen erst bei der Ankunft')
+  assert.ok(fork[0].d >= t.pill.d && t.ok >= fork[0].d + fork[0].dur - 1e-9)
+  assert.ok(t.end < 3, `Ende ${t.end}`)
+  for (const y of [...t.boxes, ...t.labels, t.pill].map((x) => x.y)) assert.ok(y > 0 && y < t.H)
+})
+
+test('Schlussabstimmung: zweimal Ja beschlossen, ein Nein nicht, unter drei Sekunden', () => {
+  const t = finalSchema()
+  assert.deepEqual(t.cases.map((c) => c.key), ['passed', 'failed'])
+  for (const c of t.cases) {
+    assert.equal(c.key === 'passed', c.marks.every((k) => k.yes), 'beschlossen nur mit zwei Ja')
+    assert.ok(c.lines.every((l) => !!l.muted === (c.key === 'failed')))
+    assert.ok(c.pill.d >= Math.max(...c.lines.map((l) => l.d + l.dur)) - 1e-9)
+  }
+  assert.equal(t.cases[1].marks.filter((k) => !k.yes).length, 1)
+  assert.ok(t.end < 3, `Ende ${t.end}`)
+})
+
+test('Motion oder Postulat: zwei Haken führen zum Auftrag, einer zum Prüfauftrag', () => {
+  const t = motionSchema()
+  const to = (key) => t.lines.filter((l) => l.x2 === t.pills.find((p) => p.key === key).x)
+  assert.equal(to('motion').length, 2)
+  assert.equal(to('postulat').length, 1)
+  for (const p of t.pills) for (const l of to(p.key)) assert.ok(p.d >= l.d + l.dur - 1e-9)
+  assert.ok(t.end < 3, `Ende ${t.end}`)
+})
+
+test('Motion oder Postulat: am amtlichen Typ erkannt, nicht am übersetzten Text', () => {
+  assert.ok(isMotionOrPostulate({ code: 'MOTION' }) && isMotionOrPostulate({ code: 'POSTULAT' }))
+  for (const x of [{ code: 'PARLAMENTARISCHEINIT' }, { code: 'GESCHAEFTDESBUNDESRA' }, { code: 'Motion' }, {}, null, undefined]) assert.ok(!isMotionOrPostulate(x))
+})
+
+test('Differenzen nur mit einem Beschluss dieser Klasse aus den Regeln', () => {
+  const classes = decisionClasses({ stories: { decision_classes: { adopted: ['a'], difference: ['x'] } } })
+  const draft = (...keys) => ({ number: 1, title: null, decisions: keys.map((key) => ({ key, council: 'NR', date: '2026-12-01', name: {} })) })
+  assert.ok(hasDifference([draft('a'), draft('a', 'x')], classes))
+  assert.ok(!hasDifference([draft('a', null)], classes))
+  assert.ok(!hasDifference([draft('x')], null))
+  assert.ok(!hasDifference(undefined, classes))
+})
+
+test('Sessionen beider Räte: gleiche Session einmal, Sondersession eines Rats bleibt und ist so benannt', () => {
+  const sr = LEG.filter((s) => s.sessionType === O).map((s) => ({ ...s, id: s.id.replace('nr-', 'sr-') }))
+  const both = mergeSessions(LEG, sr)
+  assert.deepEqual(both.map((s) => s.id), LEG.map((s) => s.id.slice(3)))
+  for (const s of both) assert.deepEqual(s.councils, s.sessionType === SP ? ['NR'] : ['NR', 'SR'])
+  assert.equal(onlyCouncil(both), 'NR')
+  // Hat eine Sondersession beide Räte oder gibt es keine, kein Zusatz; ebenso ohne Angabe der Räte
+  assert.equal(onlyCouncil(mergeSessions(LEG, LEG.map((s) => ({ ...s, id: s.id.replace('nr-', 'sr-') })))), null)
+  assert.equal(onlyCouncil(mergeSessions(sr, sr)), null)
+  assert.equal(onlyCouncil(LEG), null)
+  // Zeitraum über beide Räte, vorläufig sobald ein Rat vorläufig ist; Reihenfolge der Räte egal
+  const [x] = mergeSessions([{ ...LEG[0], status: 'final' }], [{ ...LEG[0], id: 'sr-5201', end: '2023-12-23', status: 'provisional' }])
+  assert.deepEqual([x.start, x.end, x.status], ['2023-12-04', '2023-12-23', 'provisional'])
+  // Nur ein Index: dessen Sessionen unverändert; Bilder nehmen die vereinte Liste
+  assert.deepEqual(mergeSessions(sr, []).map((s) => s.start), sr.map((s) => s.start))
+  assert.equal(sessionStrip('5216', both).bars.length, 5)
+  assert.equal(legislatureAxis('2023-12-04', both).boxes.length, LEG.length)
 })

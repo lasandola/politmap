@@ -22,6 +22,7 @@ import { filterSearch } from '../lib/voteFilter'
 import { AgreementLadder } from '../viz/AgreementLadder'
 import { CouncilPatternCard } from '../viz/CouncilPatternCard'
 import { CrossTrend } from '../viz/CrossTrend'
+import { GeschlossenFigure, Nugget } from '../viz/Nugget'
 import { LegislaturNugget } from '../viz/NuggetPlaces'
 import { SessionDeck } from '../viz/SessionDeck'
 import type { IndexedSession } from '../lib/sessions'
@@ -171,6 +172,7 @@ export function LegislaturePage({ report, council, scope, sessions, title }: Pro
         <div className="card card-l rd-pad">
           <UnityBars report={report} />
         </div>
+        <Nugget id="geschlossen" figure={() => <GeschlossenFigure />} />
       </PageSection>
 
       {(perSession.length > 0 || (report.topicFields?.fields.length ?? 0) > 0) && (

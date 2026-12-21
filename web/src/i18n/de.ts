@@ -913,7 +913,8 @@ const de = {
     introOrder: 'Geschäfte mit den meisten gezählten Abstimmungen zuerst. Der Balken zeigt, welches Muster wie oft die Mehrheit bildete.',
     showAllCounted: (n: number) => `Alle ${n} Geschäfte mit gezählten Abstimmungen`,
     showFewer: 'Weniger zeigen',
-    notCounted: (items: string) => `Ohne gezählte Abstimmung, weil fast einstimmig oder mit Stimmengleichheit: ${items}`,
+    notCounted: (n: number) => (n === 1 ? '1 weiteres Geschäft ohne gezählte Abstimmung' : `${n} weitere Geschäfte ohne gezählte Abstimmung`),
+    notCountedWhy: 'Fast einstimmig oder mit Stimmengleichheit, darum nicht gezählt.',
     countedOf: (n: number, all: number) => `${n} gezählte von ${all}`,
     legendLabel: 'Farben der Muster',
     legendOther: 'übrige',
@@ -1111,9 +1112,40 @@ const de = {
       referendum: 'Referendum möglich',
       keyVote: 'Abstimmung',
       keyOutside: 'nicht in den Abstimmungsdaten',
-      note: 'Schema für ein Gesetz, oft über mehrere Sessionen; andere Geschäfte haben kürzere Wege. Hier beginnt der Nationalrat, es kann auch der Ständerat sein.',
+      note: 'Schema für ein Gesetz, oft über mehrere Sessionen; andere Geschäfte haben einen anderen Weg. Hier beginnt der Nationalrat, es kann auch der Ständerat sein.',
       figure:
         'Schema der Reise einer Vorlage durch beide Räte, keine echten Daten. Zwei gleich starke Spuren, links der Nationalrat, rechts der Ständerat. Im ersten Rat berät zuerst eine Kommission vor, dann entscheidet der Rat über das Eintreten, stimmt über viele Artikel und Anträge ab und am Ende in der Gesamtabstimmung über das Ganze. Danach macht der andere Rat dasselbe. Bei Differenzen geht die Vorlage hin und her, bis sich die Räte einigen. In der Schlussabstimmung stimmen beide Räte zu, dann entsteht das Gesetz. Danach ist ein Referendum möglich.',
+    },
+    differenzen: {
+      round: (n: number) => `${n}. Beratung`,
+      openOnly: 'nur offene Punkte',
+      conference: 'Einigungskonferenz',
+      both: 'beide sagen Ja',
+      note: 'Schema. Einig werden können die Räte schon früher. Hier beginnt der Nationalrat, es kann auch der Ständerat sein.',
+      figure:
+        'Schema: Eine Vorlage geht zwischen Nationalrat und Ständerat bis zu dreimal hin und her, ab der zweiten Beratung nur mit den offenen Punkten. Danach sucht eine Einigungskonferenz aus beiden Räten eine Lösung, der beide Räte zustimmen müssen.',
+    },
+    schluss: {
+      twice: 'zweimal Ja',
+      once: 'ein Nein',
+      passed: 'beschlossen',
+      failed: 'nicht zustande gekommen',
+      note: 'Schema, keine echte Abstimmung. Das Nein kann aus jedem der beiden Räte kommen.',
+      figurePassed: 'Nationalrat Ja, Ständerat Ja: beschlossen',
+      figureFailed: 'Nationalrat Nein, Ständerat Ja: nicht zustande gekommen',
+    },
+    vorstoss: {
+      motion: 'Motion',
+      postulat: 'Postulat',
+      one: 'ein Rat genügt',
+      mandate: 'Auftrag',
+      study: 'Prüfauftrag',
+      government: 'Bundesrat',
+      acts: 'handelt',
+      reports: 'berichtet',
+      note: 'Schema.',
+      figure:
+        'Schema: Eine Motion braucht in der Regel das Ja beider Räte und gibt dem Bundesrat einen Auftrag. Ein Postulat braucht das Ja eines Rats und gibt ihm einen Prüfauftrag.',
     },
     kommission: {
       commission: 'Kommission',
@@ -1127,14 +1159,18 @@ const de = {
     session: {
       ordinary: 'ordentliche Session',
       special: 'Sondersession',
+      // alle gezeigten Sondersessionen betreffen nur einen Rat (Streifen beider Räte)
+      specialOnly: { NR: 'Sondersession, nur Nationalrat', SR: 'Sondersession, nur Ständerat' },
       prepare: 'Kommissionen bereiten vor',
       note: {
         NR: (range: string) => `Sessionen des Nationalrats, ${range}`,
         SR: (range: string) => `Sessionen des Ständerats, ${range}`,
+        both: (range: string) => `Sessionen beider Räte, ${range}`,
       },
       // Zeitraum steht in der Notiz direkt darunter (note), darum nicht in der Bildbeschreibung
-      figure: (list: string, shown: string, special: boolean) =>
-        `Zeitstreifen, ein Balken pro Session in ihrer echten Dauer${special ? ', Sondersessionen niedriger gezeichnet' : ''}: ${list}. Hervorgehoben: ${shown}. Dazwischen liegen Wochen ohne Session, in denen die Kommissionen die Geschäfte vorbereiten.`,
+      // only: Rat, den alle gezeigten Sondersessionen allein betreffen
+      figure: (list: string, shown: string, special: boolean, both: boolean, only: string | null) =>
+        `Zeitstreifen${both ? ' beider Räte' : ''}, ein Balken pro Session in ihrer echten Dauer${special ? `, Sondersessionen${only ? ` (nur ${only})` : ''} niedriger gezeichnet` : ''}: ${list}. Hervorgehoben: ${shown}. Dazwischen liegen Wochen ohne Session, in denen die Kommissionen die Geschäfte vorbereiten.`,
     },
     geschlossen: {
       head: 'Eine Fraktion, drei Abstimmungen',
@@ -1148,13 +1184,14 @@ const de = {
       nextElection: 'nächste Wahl',
       latest: 'zuletzt ausgewertet',
       open: 'noch offen',
+      both: 'Beide Räte',
       note: (council: string, final: boolean) => `${council}: ausgewertete Sessionen dieser Legislatur${final ? '' : ', ohne künftige'}.`,
-      figure: (num: number, y0: number, y1: number, n: number, special: number, latest: string) =>
-        `Zeitachse der ${num}. Legislatur von der Wahl ${y0} bis zur nächsten Wahl ${y1}. Bisher ausgewertet: ${n === 1 ? 'eine Session' : `${n} Sessionen`}${special ? `, davon ${special === 1 ? 'eine Sondersession' : `${special} Sondersessionen`}` : ''}, je als Kästchen an ihrem Datum. Zuletzt ausgewertet: ${latest}. Die Zeit bis zur nächsten Wahl ist gestrichelt, ohne künftige Sessionen.`,
-      figureFinal: (num: number, y0: number, y1: number, n: number, special: number) =>
-        `Zeitachse der abgeschlossenen ${num}. Legislatur von der Wahl ${y0} bis zur nächsten Wahl ${y1}, durchgezogen bis zum Ende. ${n ? `Ausgewertet: ${n === 1 ? 'eine Session' : `${n} Sessionen`}${special ? `, davon ${special === 1 ? 'eine Sondersession' : `${special} Sondersessionen`}` : ''}, je als Kästchen an ihrem Datum.` : 'Keine Session ausgewertet.'}`,
-      figureEmpty: (num: number, y0: number, y1: number) =>
-        `Zeitachse der ${num}. Legislatur von der Wahl ${y0} bis zur nächsten Wahl ${y1}. Noch keine Session ausgewertet; die ganze Zeit bis zur nächsten Wahl ist gestrichelt.`,
+      figure: (num: number, y0: number, y1: number, n: number, special: number, latest: string, both: boolean) =>
+        `Zeitachse der ${num}. Legislatur${both ? ' beider Räte' : ''} von der Wahl ${y0} bis zur nächsten Wahl ${y1}. Bisher ausgewertet: ${n === 1 ? 'eine Session' : `${n} Sessionen`}${special ? `, davon ${special === 1 ? 'eine Sondersession' : `${special} Sondersessionen`}` : ''}, je als Kästchen an ihrem Datum. Zuletzt ausgewertet: ${latest}. Die Zeit bis zur nächsten Wahl ist gestrichelt, ohne künftige Sessionen.`,
+      figureFinal: (num: number, y0: number, y1: number, n: number, special: number, both: boolean) =>
+        `Zeitachse der abgeschlossenen ${num}. Legislatur${both ? ' beider Räte' : ''} von der Wahl ${y0} bis zur nächsten Wahl ${y1}, durchgezogen bis zum Ende. ${n ? `Ausgewertet: ${n === 1 ? 'eine Session' : `${n} Sessionen`}${special ? `, davon ${special === 1 ? 'eine Sondersession' : `${special} Sondersessionen`}` : ''}, je als Kästchen an ihrem Datum.` : 'Keine Session ausgewertet.'}`,
+      figureEmpty: (num: number, y0: number, y1: number, both: boolean) =>
+        `Zeitachse der ${num}. Legislatur${both ? ' beider Räte' : ''} von der Wahl ${y0} bis zur nächsten Wahl ${y1}. Noch keine Session ausgewertet; die ganze Zeit bis zur nächsten Wahl ist gestrichelt.`,
     },
   },
   // Häppchen neben Grafiken (content/seiten/nuggets.json), nach id: m.nuggets.fraktion.question

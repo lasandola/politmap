@@ -44,6 +44,7 @@ interface Card {
 export function BusinessCards({ report, patterns, groups, selected, topic }: Props) {
   const { lang, m } = useI18n()
   const [all, setAll] = useKept(`more:cards:${report.id}`, false)
+  const [restOpen, setRestOpen] = useKept(`more:rest:${report.id}`, false)
   const { council, scope } = splitSessionId(report.id)
   // Abstimmungen seit dem letzten Besuch dieses Rats und dieser Session
   const fresh = useNewVotes(report.id, report.votes)
@@ -149,9 +150,16 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
         </button>
       )}
       {notCounted.length > 0 && (
-        <p className="note biz-not-counted">
-          {m.cards.notCounted(notCounted.map((c) => businessLine(c.votes[0].business, lang)).join(' · '))}
-        </p>
+        // Nur die Anzahl, Grund und Liste erst beim Aufklappen (Sar, 21.12.2026)
+        <details className="note biz-not-counted" open={restOpen} onToggle={(e) => setRestOpen(e.currentTarget.open)}>
+          <summary>{m.cards.notCounted(notCounted.length)}</summary>
+          <p>{m.cards.notCountedWhy}</p>
+          <ul>
+            {notCounted.map((c) => (
+              <li key={c.key}>{businessLine(c.votes[0].business, lang)}</li>
+            ))}
+          </ul>
+        </details>
       )}
     </div>
   )
