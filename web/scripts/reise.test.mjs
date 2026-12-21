@@ -1,4 +1,4 @@
-// Probe für src/lib/reise.ts: Runden, Knoten und offenes Ende der Reise durch beide Räte auf der
+// Probe für src/lib/reise.ts: Runden, Knoten, Schritte und offenes Ende des Wegs durch beide Räte auf der
 // Geschäftsseite. Zahlen und Schlüssel erfunden, Klassen wie im Export unter source.rules. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
@@ -154,4 +154,28 @@ test('Schritte: offenes Ende nur, solange die Räte beraten', () => {
   assert.equal(inCouncils({ status: name('Erledigt'), type: { code: 'X' } }), false)
   assert.equal(inCouncils({ status: name('Überwiesen an den Bundesrat'), type: { code: 'MOTION' } }), false)
   assert.equal(inCouncils({ status: name('In Kommission'), type: { code: 'POSTULAT' } }), false)
+})
+
+test('Schritte: ab drei Differenzen hintereinander ein Schritt beider Räte, eine oder zwei bleiben einzeln', () => {
+  const first = ['2026-09-21', 'SR', 'a1']
+  const back = [['2026-12-01', 'NR', 'd1'], ['2026-12-03', 'SR', 'd1'], ['2026-12-08', 'NR', 'd1'], ['2026-12-09', 'SR', 'd1']]
+  const end = ['2026-12-10', 'NR', 'g1']
+  const s = steps([first, ...back, end])
+  assert.deepEqual(brief(s), [
+    ['sr', '2026-09-21', '2026-09-21', 'adopted', null],
+    ['nr+sr', '2026-12-01', '2026-12-09', 'difference', null],
+    ['nr', '2026-12-10', '2026-12-10', 'agreed', null],
+  ])
+  assert.equal(s[1].rounds, 4)
+  assert.equal(s[0].rounds, undefined)
+  // Genau drei, danach offen: der Rat am Zug bleibt ein eigener Schritt
+  const open = steps([first, ...back.slice(0, 3)])
+  assert.deepEqual(brief(open).slice(1), [
+    ['nr+sr', '2026-12-01', '2026-12-08', 'difference', null],
+    ['sr', null, null, null, 'again'],
+  ])
+  assert.equal(open[1].rounds, 3)
+  // Zwei bleiben einzeln; ein anderer Beschluss dazwischen trennt die Folge
+  assert.deepEqual(steps([first, ...back.slice(0, 2), end]).map((x) => x.councils.length), [1, 1, 1, 1])
+  assert.ok(steps([first, ...back.slice(0, 2), ['2026-12-05', 'NR', 'x'], ['2026-12-07', 'SR', 'd1']]).every((x) => !x.rounds))
 })

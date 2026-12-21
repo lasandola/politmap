@@ -28,6 +28,7 @@ function resultText(s: ReiseStep, lang: Lang, m: ReturnType<typeof useI18n>['m']
   if (s.open === 'final') return t.stepFinalOpen
   if (s.open === 'again') return t.stepAgain
   if (s.open === 'undecided') return t.noDecision
+  if (s.rounds) return t.stepDifferences(s.rounds)
   const [a, b] = s.councils
   const oa = s.outcomes[a]
   const ob = b && s.outcomes[b]

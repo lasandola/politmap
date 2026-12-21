@@ -98,27 +98,6 @@ function clearName(el: Element) {
   if (!h.style.length) h.removeAttribute('style')
 }
 
-// Formen in einem SVG (z. B. ein Kästchen der Reise) kann der Browser nicht einzeln als geteiltes
-// Element abbilden: dann trägt ein Stellvertreter in Lage und Füllfarbe der Form den Namen, nur bis
-// das alte Bild steht
-function shareable(el: Element): { el: Element; remove?: () => void } {
-  if (!(el instanceof SVGElement) || el instanceof SVGSVGElement) return { el }
-  const r = el.getBoundingClientRect()
-  const d = document.createElement('div')
-  const set = (k: string, v: string) => d.style.setProperty(k, v)
-  set('position', 'fixed')
-  set('left', `${r.left}px`)
-  set('top', `${r.top}px`)
-  set('width', `${r.width}px`)
-  set('height', `${r.height}px`)
-  set('background', getComputedStyle(el).fill)
-  set('border-radius', '2px')
-  set('pointer-events', 'none')
-  d.setAttribute('aria-hidden', 'true')
-  document.body.append(d)
-  return { el: d, remove: () => d.remove() }
-}
-
 function waitUntil(ready: () => boolean, ms: number): Promise<void> {
   return new Promise((resolve) => {
     const start = performance.now()
@@ -151,23 +130,19 @@ export function withViewTransition(update: () => void, opts: ViewTransitionOptio
     named.push(el)
     before.push({ el, name, x: r.left, y: r.top })
   }
-  const from = opts.from ? shareable(opts.from) : null
+  const from = opts.from ?? null
   if (from) {
-    setName(from.el, SHARED_NAME)
-    named.push(from.el as HTMLElement)
+    setName(from, SHARED_NAME)
+    named.push(from as HTMLElement)
   }
   const cleanup = () => {
     for (const el of named) clearName(el)
-    from?.remove?.()
   }
   let transition: ViewTransition
   try {
     transition = document.startViewTransition(async () => {
       // Das geteilte Element gehört nur zum alten Bild
-      if (from) {
-        clearName(from.el)
-        from.remove?.()
-      }
+      if (from) clearName(from)
       update()
       if (opts.ready) await waitUntil(opts.ready, opts.waitMs ?? 400)
       // Gegenseite des geteilten Elements: nur sichtbar, sonst blendet das alte Element aus

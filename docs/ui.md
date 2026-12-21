@@ -162,17 +162,30 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   «Intervention»), it «Intervento parlamentare» (kurz «Intervento»). Ältere Exporte kennen ihn nicht.
 - Hervorhebung pro Geschäft (16.12.2026): Entscheidend ist die Schlussabstimmung, sonst die
   Gesamtabstimmung, sonst die Abstimmung über einen Vorstoss, jeweils die späteste (`lib/keyVote.ts`).
-  Gilt für Geschäftsliste, Abstimmungszeilen (`is-key`), Reise und Gegenseite der Geschäftsseite; die
-  Legende der Reise nennt nur vorkommende Typen. In der Abstimmungsliste der Session bleibt eine
+  Gilt für Geschäftsliste, Abstimmungszeilen (`is-key`) und die entscheidenden Zeilen der Karte je Vorlage. In der Abstimmungsliste der Session bleibt eine
   Vorstoss-Abstimmung, die allein in ihrer Gruppe steht, ohne Rahmen. Die wichtigen Entscheide der Session (KeyVotes,
   Markierung im Teppich, `isKeyVote`) bleiben bei Schluss- und Gesamtabstimmungen, sonst gingen die
   Gesetze unter den vielen Vorstössen unter.
-- Reise der Geschäftsseite ohne Musterfarben (19.12.2026, Tafel ReiseEinfach): Kästchen einfarbig, die
-  entscheidende Abstimmung hohl mit Rand; Legende nur Beschlüsse und «umrandet». Das Muster steht in der
-  Vorschau: mit Maus beim Darüberfahren über ein Kästchen (bleibt beim Überfahren offen, Esc schliesst; hat
-  der Artikel einen KI-Kurzbeschrieb und nur diese eine Abstimmung, steht der Satz mit Chip unter dem Gegenstand), auf
-  Touch (`hover: none` oder grober Zeiger) ist ein Tag die Tippfläche und öffnet direkt unter der Vorlage
-  eine Tageskarte mit ‹ › und Schliessen. «Alle Abstimmungen» nennt «Mehrheit: ‹Name›» statt «Muster 1» (Namensregel oben).
+- Geschäftsseite, Abschnitt «Weg und Abstimmungen» (21.12.2026, Anker `#reise`, `viz/Vorlagen.tsx`, `viz/Reise.tsx`,
+  `lib/reise.ts`, Probe `scripts/reise.test.mjs`): je Vorlage eine Karte mit Titel, KI-Satz, Link «Entwurf im Bundesblatt»,
+  Schritten, entscheidenden Abstimmungen und dem Knopf «Alle n Abstimmungen zeigen». Keine Grafik mit einzelnen
+  Abstimmungen: Der Weg erklärt den Ablauf, die Zeilen führen zu den Abstimmungen, keine steht zweimal da.
+  - Schritte: Zeichen, Rat, Zeitraum und amtlicher Beschluss in Worten, das Zeichen sagt nie allein etwas aus. Mehrere Tage
+    desselben Rats sind ein Schritt; Schlussabstimmungen und Beschlüsse zur Einigungskonferenz beider Räte am selben Tag
+    sind einer («Beide Räte»). Ab drei Differenzen hintereinander ein Schritt «Räte uneins, n Runden», n aus den Daten;
+    eine oder zwei bleiben einzeln. Offene Schritte gestrichelt, nur solange die Räte beraten. Waagrecht mit Linie, in
+    schmalen Karten senkrecht (Container Query).
+  - Entscheidende Abstimmungen: immer sichtbar, mit der Gegenseite («Dagegen: …») und ohne «Mehrheit: …», weil beides
+    dasselbe sagt; «nicht gezählt» bleibt. Sind alle Abstimmungen aufgeklappt, weichen sie der ganzen Liste, dort
+    steht «Mehrheit: ‹Name›» (Namensregel oben).
+  - Knopf: entfällt nur, wenn die Vorlage keine Sätze zu Artikeln hat und die Zeilen der Karte schon alle Abstimmungen
+    zeigen (höchstens drei oder lauter entscheidende).
+- Quellen auf der Geschäftsseite (21.12.2026): Der Entwurf steht in der Karte seiner Vorlage, Curia Vista und Botschaft unter
+  «Angaben zum Geschäft»; unten steht nur, was oben fehlt. «Debatten nachlesen» ordnet das Amtliche Bulletin nach Rat und
+  Session, je Tag eine Pille («28. Sept.»), mehrere Debatten am selben Tag nummeriert («30. Sept. 1 2 3»), vorgelesen
+  «Debatte im Ständerat, 30. September 2026, Teil 2». Belege der Artikel und die Seite der Abstimmung nennen Rat und Tag gleich
+  («Debatte im Nationalrat, 10. Dezember 2026»). Rat und Tag kommen aus den optionalen Feldern `council` und `date` von
+  `vorlagen.source.bulletin`; ohne sie steht «Amtliches Bulletin, Teil n».
 - Liste der Abstimmungen ohne Musterlegende (19.12.2026): Jede Zeile zeigt das Mehrheitsmuster der
   Abstimmung (Kacheln in Fraktionsfarben, oben Mehrheit, unten Minderheit, auf der Linie gespalten) und
   darunter die Notiz «Mehrheit: ‹Name›» (Namensregel oben), bei nicht gezählten «Nicht gezählt: …». Vorgelesen
@@ -354,11 +367,11 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   Trefferfläche reicht in den Rand. Leere Segmente in `--intro-seg`, mindestens 3:1 zur Fläche
   (WCAG 1.4.11), nicht `--hero-line` (10.12.2026).
 - Lange Geschäfte (21.12.2026, Tafel GeschaeftNavigation, `viz/Vorlagen.tsx`, `viz/VorlagenNav.tsx`, Logik
-  `lib/vorlagen.ts`, Probe `scripts/vorlagen.test.mjs`): «Abstimmungen nach Vorlage» gliedert jede Vorlage in Kapitel
+  `lib/vorlagen.ts`, Probe `scripts/vorlagen.test.mjs`): Die ganze Liste einer Vorlage gliedert sich in Kapitel
   aus dem amtlichen Gegenstand: ganze Vorlage, Thema (gleiches erstes Wort), Artikel der Vorlage, Gesetze nach
   Alphabet, Anhänge, Weitere; darin die Artikel. Jede Abstimmung steht genau einmal, die amtliche Bezeichnung bleibt in
   der Zeile. Kurzformen eines Rats führt `LAW_ALIAS` zusammen. Anträge und Verfahren stehen unter «Weitere», nie ein
-  Name eines Ratsmitglieds als Kapitel oder Pille. Alle Vorlagen starten zugeklappt; jede Vorlage, jedes Kapitel und jeder
+  Name eines Ratsmitglieds als Kapitel oder Pille. Ab zwei Vorlagen starten alle Listen zugeklappt; jede Vorlage, jedes Kapitel und jeder
   Artikel hat einen Anker (`#vorlage-1-entsendegesetz-art-2`), der beim Öffnen des Links aufklappt und hinspringt.
   Der Link von der Abstimmungsseite führt zum Artikel der Abstimmung (`#vorlage-1-abstimmung-nr-…`).
   Das Verzeichnis «Inhalt» zeigt dieselben Kapitel (ab zwei Vorlagen oder drei Kapiteln): ab 1100 px als Spalte links unter
@@ -402,7 +415,6 @@ Tokens:
 | `--motion-feedback` | 140ms | Zeigen, Fokus, Antippen, Klappe, Farbe und Rahmen |
 | `--motion-switch` | 240ms | Ansicht umschalten, Hervorheben und Verblassen, Seitenwechsel |
 | `--motion-data` | 600ms | Marken gleiten zu neuen Werten |
-| `--motion-build` | 1200ms | Aufbau in Folge, gesamte Dauer |
 | `--motion-stagger` | 30ms | je Schritt einer Staffel, gesamt höchstens 400ms |
 | `--ease-out` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Erscheinen, Rückmeldung |
 | `--ease-move` | `cubic-bezier(0.5, 0, 0.2, 1)` | Gleiten zwischen zwei Werten |
@@ -425,7 +437,7 @@ Tokens:
   Zurück und Vor im Browser ohne Übergang. `navigate(href, { from })` gibt ein angetipptes Element als
   geteiltes Element mit (Name `vt-shared`). Ohne «types».
 - Reduzierte Bewegung: ein Sammelblock am Ende von `styles.css` setzt alle `--motion-*` auf 0ms; keine
-  View Transition, kein Aufbau, sofort das Endbild. Vorher-Marke, Hervorheben und Verblassen bleiben,
+  View Transition, sofort das Endbild. Vorher-Marke, Hervorheben und Verblassen bleiben,
   nur ohne Übergang. Blöcke, die ein Endbild erzwingen (`transform: none`), stehen bei ihrem Baustein.
   Skripte fragen nur `lib/motion.ts` (`prefersReducedMotion()`, `useMotion()`), nie selbst; Dauern
   und Kurven der Tokens lesen sie ebenso nur dort (`motionMs()`, `motionEase()`).
@@ -447,8 +459,6 @@ Tokens:
   - Muster antippen: auf der Rat-Seite verblassen übrige Abstimmungen, passende leuchten in Zeitfolge
     auf (`lib/highlight.ts`); in der Legislatur-Karte rutscht der Anteil an die Grundlinie; in der
     Nähe-Leiter wird die gewählte Fraktion in allen Zeilen markiert.
-  - Reise durch beide Räte: einmaliger Aufbau Runde für Runde beim ersten Sichtbarwerden, nur wenn die
-    Grafik beim Laden ausserhalb des Bildschirms lag; Antippen oder eine Taste springt ans Ende.
   - Herkunft: ein angetipptes Abstimmungskästchen wächst beim Wechsel zur Karte «So stimmte der Rat»
     (`data-vt-target`). Der Zeitraum-Wähler wechselt die Seite ohne Gleiten; die Zeitleiste steht nur
     noch auf der Seite Daten, ohne Bewegung.
@@ -572,7 +582,7 @@ Entwurf «Teilen und Einbetten» (M2.2, 21.12.2026).
 - Nie im Kopf oder Hero einer Seite, erst unten bei den Inhalten, und nie zwei Häppchen direkt
   untereinander (A55). Orte: «Fraktion» auf der Startseite (unter dem Untertitel von «Welche Seite war öfter bei der Mehrheit?»), «Session» unter den drei Aussagen und
   «Zwei Räte» bei «Zu den Räten» auf der Session-Seite, «Reise» auf der Ratsseite bei «Entscheide nach
-  Geschäft», «Differenzen» auf der Geschäftsseite bei der Reise (Bild wie «Reise»), «Kommission» unter «Das Geschäft» und «Mehrheit» unter «Wer mit wem?» auf der
+  Geschäft», «Differenzen» auf der Geschäftsseite unter den Karten je Vorlage (Bild wie «Reise»), «Kommission» unter «Das Geschäft» und «Mehrheit» unter «Wer mit wem?» auf der
   Abstimmung, «Legislatur» im Musterabschnitt der Legislatur, «Geschlossenheit» auf
   der Fraktionsseite. Legislatur beider Räte: «Legislatur» unter den drei Aussagen, «Fraktion» am Ende der häufigsten
   Mehrheiten, «Zwei Räte» bei «Zu den Räten» (wie die Session-Seite).

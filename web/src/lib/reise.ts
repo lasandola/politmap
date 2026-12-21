@@ -1,6 +1,6 @@
 import type { BusinessAcross, BusinessDraft, BusinessStation, CouncilKey, DraftText, LocalizedText } from '../data/types'
 
-// «Reise durch beide Räte» auf der Geschäftsseite (docs/ui.md, Learning Nuggets): pro Vorlage eine
+// Weg der Vorlagen durch die Räte auf der Geschäftsseite (docs/ui.md, Karte je Vorlage): pro Vorlage eine
 // kurze Folge von Schritten durch die Räte. Reine Helfer ohne React, geprüft in scripts/reise.test.mjs.
 // Gezählt wird nichts: Beschlüsse kommen unverändert aus
 // business.drafts der Schale, Abstimmungen aus den Stationen. Die Klasse eines Beschlusses
@@ -183,6 +183,7 @@ export interface ReiseStep {
   cls: DecisionClass | null // Zeichen; null: noch kein Beschluss
   // Noch offen (gestrichelt): Rat ohne Beschluss, wieder am Zug nach einer Differenz, Schlussabstimmung steht aus
   open: 'undecided' | 'again' | 'final' | null
+  rounds?: number // zusammengefasste Differenzen: so oft waren die Räte nacheinander uneins
 }
 
 // Amtlicher Wortlaut der Beschlüsse, die beide Räte am selben Tag zum selben Gegenstand fassen
@@ -196,7 +197,27 @@ export function inCouncils(b: { status?: LocalizedText; type?: { code: string } 
   return b.type?.code !== 'POSTULAT' && !STATUS_OUT.some((s) => status.startsWith(s))
 }
 
-export function stepsOf({ rounds, row, votes }: DraftJourney, running: boolean): ReiseStep[] {
+// Ab so vielen Differenzen hintereinander steht das Hin und Her als ein Schritt (reine Darstellung)
+const DIFFERENCE_RUN = 3
+
+function joinDifferences(steps: ReiseStep[]): ReiseStep[] {
+  const isDifference = (s: ReiseStep) => s.cls === 'difference' && !s.open && s.councils.length === 1
+  const out: ReiseStep[] = []
+  for (let i = 0; i < steps.length; ) {
+    let end = i
+    while (end < steps.length && isDifference(steps[end])) end++
+    const run = steps.slice(i, end)
+    if (run.length >= DIFFERENCE_RUN)
+      out.push({ ...run[0], councils: ['nr', 'sr'], to: run.at(-1)!.to, decisions: run.flatMap((s) => s.decisions), rounds: run.length })
+    else out.push(...(run.length ? run : [steps[i]]))
+    i = Math.max(end, i + 1)
+  }
+  return out
+}
+
+export const stepsOf = (journey: DraftJourney, running: boolean): ReiseStep[] => joinDifferences(allSteps(journey, running))
+
+function allSteps({ rounds, row, votes }: DraftJourney, running: boolean): ReiseStep[] {
   const last = (i: number) => row?.nodes.filter((n) => n.round === i).at(-1) ?? null
   const finals = (i: number) => votes[i].filter((v) => v.voteType === 'final')
   const jointKind = (i: number) => JOINT.find((w) => last(i)?.name.de?.includes(w)) ?? (finals(i).length ? JOINT[0] : null)

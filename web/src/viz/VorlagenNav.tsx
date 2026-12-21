@@ -3,7 +3,7 @@ import { useI18n } from '../i18n'
 import type { VlChapter } from '../lib/vorlagen'
 import { chapterName } from '../lib/vorlagenText'
 
-// Verzeichnis zu «Abstimmungen nach Vorlage» (Tafel GeschaeftNavigation, 21.12.2026): ab 1100 px als Spalte
+// Verzeichnis zu «Weg und Abstimmungen» (Tafel GeschaeftNavigation, 21.12.2026): ab 1100 px als Spalte
 // links, darunter eine schwebende Pille, die dasselbe Verzeichnis als Blatt von unten öffnet. Die Stelle auf
 // der Seite wird beim Scrollen markiert; das Verzeichnis scrollt nur in sich selbst, nie die Seite.
 

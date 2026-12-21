@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef } from 'react'
-import type { BusinessAcross, BusinessVorlagen, CouncilKey, GroupCode, VorlageSentence } from '../data/types'
-import { formatDay, useI18n } from '../i18n'
+import type { BusinessAcross, BusinessVorlagen, CouncilKey, GroupCode, VorlagenFedlex, VorlageSentence } from '../data/types'
+import { formatDay, formatDayMonth, useI18n } from '../i18n'
 import { plainNumeral } from '../i18n/subjects'
 import { AiIcon } from '../icons/ui'
 import { Link } from '../layout/Link'
@@ -9,20 +9,25 @@ import { prefersReducedMotion } from '../lib/motion'
 import { isBusinessKey } from '../lib/keyVote'
 import { type DecisionClass, type DraftJourney, inCouncils, journeyOfDraft, reiseOf, stepsOf } from '../lib/reise'
 import { businessPath, sectionPath } from '../lib/route'
+import { sessionTitle } from '../lib/sessions'
 import { localizedUrl } from '../lib/votes'
-import { type PlacedVote, type VlChapter, type VlDraft, type VlEntry, chaptersOf, draftAnchor, isReviewed, parseVoteAnchor, voteAnchor, navUseful, sentenceIn, shortTitles, vorlagenView } from '../lib/vorlagen'
+import { type Debate, type PlacedVote, type VlChapter, type VlDraft, type VlEntry, chaptersOf, debateId, debateRows, debatesOf, draftAnchor, isReviewed, parseVoteAnchor, voteAnchor, navUseful, sentenceIn, shortTitles, vorlagenView } from '../lib/vorlagen'
 import { chapterName } from '../lib/vorlagenText'
 import { DraftSteps } from './Reise'
 import { StationRow } from './StationRow'
 import { type VlNavDraft, VorlagenNav } from './VorlagenNav'
 
-// «Abstimmungen nach Vorlage» auf der Geschäftsseite und die Einordnung auf der Abstimmung (Tafeln
+// Karten je Vorlage («Weg und Abstimmungen») auf der Geschäftsseite und die Einordnung auf der Abstimmung (Tafeln
 // DSVorlagenGeschaeft, DSVorlagenGeschaeftMobil, DSVorlagenAbstimmung, 20.12.2026). Die Sätze sind
 // KI-Texte (docs/texte.md «Kurzbeschriebe zu Vorlagen»): immer mit Chip, getrennt von den amtlichen
 // Angaben; in jeder Vorlage Kapitel nach dem amtlichen Gegenstand, daneben das Verzeichnis
 // (viz/VorlagenNav.tsx, Tafel GeschaeftNavigation, 21.12.2026). Schlüssel, Sachüberschrift und Belege nur auf Deutsch (lang="de"). Gegenstand und Titel amtlich.
 
 type Msgs = ReturnType<typeof useI18n>['m']
+const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
+
+// «Debatte im Nationalrat, 10. Dezember 2026», bei mehreren am selben Tag mit Teil; leer ohne Rat und Tag im Export
+const debateLabel = (d: Debate | undefined, m: Msgs) => (d?.council && d.date ? m.vorlagen.debate(m.council[COUNCIL[d.council]], formatDay(d.date, m, true), d.part) : '')
 
 // Kennzeichnung am Satz wie bei den KI-Texten (viz/AiText.tsx Chip), eigener Wortlaut für Leseprogramme
 export function VlChip({ reviewed }: { reviewed: boolean }) {
@@ -40,13 +45,16 @@ export function VlChip({ reviewed }: { reviewed: boolean }) {
 
 // Ein Satz (Vorlage oder Artikel) mit Belegen zum Aufklappen
 // plain: ohne Rahmen und Zeichen, als Fliesstext in der Karte der Vorlage
-export function VlSentence({ s, bulletin = [], reviewed, keptId, plain = false }: { s: VorlageSentence; bulletin?: string[]; reviewed: boolean; keptId: string; plain?: boolean }) {
+export function VlSentence({ s, bulletin = [], debates, reviewed, keptId, plain = false }: { s: VorlageSentence; bulletin?: string[]; debates?: Map<string, Debate>; reviewed: boolean; keptId: string; plain?: boolean }) {
   const { lang, m } = useI18n()
   const [open, setOpen] = useKept(`vl:ev:${keptId}`, false)
   const evId = useId()
   const shown = sentenceIn(s, lang)
   const quotes = s.quotes.filter((q) => q.text.trim())
-  const links = bulletin.map((u) => localizedUrl(u, lang)).filter((u): u is string => !!u)
+  const links = bulletin.flatMap((u, i) => {
+    const href = localizedUrl(u, lang)
+    return href ? [{ href, label: debateLabel(debates?.get(debateId(u)), m) || (bulletin.length > 1 ? m.vorlagen.bulletinN(i + 1) : m.vorlagen.bulletin) }] : []
+  })
   const hasEvidence = quotes.length > 0 || links.length > 0
   return (
     <div className={`vl-sent${plain ? ' is-plain' : ''}`}>
@@ -85,9 +93,9 @@ export function VlSentence({ s, bulletin = [], reviewed, keptId, plain = false }
             )}
             {links.length > 0 && (
               <p className="vl-ev-links">
-                {links.map((u, i) => (
-                  <a key={u} href={u} target="_blank" rel="noreferrer">
-                    {links.length > 1 ? m.vorlagen.bulletinN(i + 1) : m.vorlagen.bulletin}
+                {links.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
+                    {l.label}
                   </a>
                 ))}
               </p>
@@ -128,25 +136,76 @@ function VlNote({ v }: { v: BusinessVorlagen }) {
   )
 }
 
-// Quellen mit Downloaddatum (docs/texte.md, Export Punkt 7)
-function VlSources({ v }: { v: BusinessVorlagen }) {
+// Entwurf des Bundesrats im Bundesblatt, bei seiner Vorlage (Datei auf Deutsch)
+function DraftSource({ f }: { f: VorlagenFedlex }) {
+  const { m } = useI18n()
+  const note = [f.bbl, /\.pdf$/i.test(f.url) ? 'PDF' : ''].filter(Boolean).join(', ')
+  return (
+    <p className="vl-draft-src">
+      <a href={f.url} target="_blank" rel="noreferrer" hrefLang="de">
+        {m.vorlagen.draftLink}
+      </a>
+      {note && ` (${note})`}
+    </p>
+  )
+}
+const draftSources = (v: BusinessVorlagen | null, number: number | null) => (number == null ? [] : (v?.source.fedlex ?? []).filter((f) => f.kind === 'entwurf' && f.draft === number))
+
+// Debatten je Rat und Session, darin je Tag, mit Downloaddatum (docs/texte.md, Export Punkt 7). Ohne Rat und Tag im
+// Export die einfache Liste. Was schon oben steht (Angaben zum Geschäft, Karten der Vorlagen), fällt hier weg.
+function VlSources({ v, item }: { v: BusinessVorlagen; item: BusinessAcross }) {
   const { lang, m } = useI18n()
   const s = v.source
-  const items: { href: string; label: string; lang?: string }[] = []
-  const biz = localizedUrl(s.business.url, lang)
+  const debates = [...debatesOf(s.bulletin).values()]
+  const rows = debateRows(debates, item.stations)
+  const urls = item.business.urls
+  const cards = useMemo(() => new Set(draftsOf(item, v, null).map((x) => x.d.number)), [item, v])
+  const items: { href: string; label: string }[] = []
+  const biz = urls?.curiaVista ? null : localizedUrl(s.business.url, lang)
   if (biz) items.push({ href: biz, label: m.vorlagen.sourceBusiness })
-  s.bulletin.forEach((b, i) => {
-    const u = localizedUrl(b.url, lang)
-    if (u) items.push({ href: u, label: s.bulletin.length > 1 ? m.vorlagen.bulletinN(i + 1) : m.vorlagen.bulletin })
-  })
+  for (const d of debates) if (!d.council) items.push({ href: localizedUrl(d.url, lang)!, label: debates.length > 1 ? m.vorlagen.bulletinN(d.n) : m.vorlagen.bulletin })
   for (const f of s.fedlex) {
     const bbl = f.bbl ?? ''
-    if (f.kind === 'botschaft') items.push({ href: f.url, label: bbl ? m.vorlagen.botschaft(bbl) : m.vorlagen.quoteSource.botschaft })
-    else if (f.kind === 'entwurf') items.push({ href: f.url, label: m.vorlagen.entwurf(f.draft != null ? String(f.draft) : '', bbl).replace(' ()', '') })
+    if (f.kind === 'botschaft' && !urls?.message) items.push({ href: f.url, label: bbl ? m.vorlagen.botschaft(bbl) : m.vorlagen.quoteSource.botschaft })
+    else if (f.kind === 'entwurf' && !cards.has(f.draft)) items.push({ href: f.url, label: m.vorlagen.entwurf(f.draft != null ? String(f.draft) : '', bbl).replace(' ()', '') })
   }
+  const link = (d: Debate, text: string) => (
+    <a key={d.url} href={localizedUrl(d.url, lang)!} target="_blank" rel="noreferrer" aria-label={debateLabel(d, m)}>
+      {text}
+    </a>
+  )
   return (
     <div className="vl-sources">
-      <h3 className="vl-sources-h">{m.vorlagen.sources}</h3>
+      <h3 className="vl-sources-h">{debates.length ? m.vorlagen.debates : m.vorlagen.sources}</h3>
+      {rows.length > 0 && (
+        <>
+          <p className="vl-sources-note">{[m.vorlagen.debatesNote, debates.some((d) => d.part != null) ? m.vorlagen.debatesParts : ''].filter(Boolean).join(' ')}</p>
+          <ul className="vl-debates">
+            {rows.map((r) => (
+              <li key={`${r.council}-${r.session?.sessionId ?? r.year}`}>
+                <p className="vl-debates-k">
+                  <strong>{m.council[COUNCIL[r.council]]}</strong>
+                  <span>{r.session ? sessionTitle(r.session, lang, m) : r.year}</span>
+                </p>
+                <ul className="vl-debates-days">
+                  {r.days.map(({ date, debates: list }) => (
+                    <li key={date} className="vl-debate">
+                      {list.length === 1 ? (
+                        link(list[0], formatDayMonth(date, m))
+                      ) : (
+                        <>
+                          <span>{formatDayMonth(date, m)}</span>
+                          {list.map((d) => link(d, String(d.part)))}
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       {items.length > 0 && (
         <ul className="vl-sources-list">
           {items.map((it) => (
@@ -170,8 +229,8 @@ interface Patterns {
   majority: GroupCode[][]
 }
 
-// Bis zu so vielen Abstimmungen stehen alle in der Karte, ohne Knopf (reine Darstellung); ebenso, wenn alle
-// entscheidend sind
+// Bis zu so vielen Abstimmungen stehen ohne Artikelsätze alle in der Karte, mit Artikelsätzen am Handy gleich
+// aufgeklappt unter ihren Artikeln (reine Darstellung)
 const ALL_SHOWN_MAX = 3
 
 interface DraftView {
@@ -179,8 +238,9 @@ interface DraftView {
   journey: DraftJourney
   id: string
   chapters: VlChapter[]
-  few: boolean // wenige oder nur entscheidende Abstimmungen: immer alle sichtbar
-  flat: boolean // dazu ohne Sätze zu Artikeln: nur die Zeilen, ohne Kapitel
+  few: boolean // wenige Abstimmungen
+  flat: boolean // keine Sätze zu Artikeln, und die Zeilen der Karte zeigen schon alles: ohne Kapitel und Knopf
+  sources: VorlagenFedlex[] // Entwurf im Bundesblatt
   title: string
   titleLang: 'de' | undefined
 }
@@ -275,14 +335,15 @@ export function VorlagenVotes({ item, vorlagen, classes, patterns }: { item: Bus
         const own = (d.title?.[lang] ?? '').trim()
         const de = (d.title?.de ?? '').trim()
         const chapters = chaptersOf(d)
-        const few = d.votes.length <= ALL_SHOWN_MAX || d.votes.every((p) => isBusinessKey(p.vote))
+        const few = d.votes.length <= ALL_SHOWN_MAX
         return {
           d,
           journey,
           id: draftAnchor(d.number),
           chapters,
           few,
-          flat: few && !chapters.some((c) => c.entries.some((e) => e.articles.length)),
+          flat: (few || d.votes.every((p) => isBusinessKey(p.vote))) && !chapters.some((c) => c.entries.some((e) => e.articles.length)),
+          sources: draftSources(vorlagen, d.number),
           title: own || de || (d.number == null ? m.rd.biz.loose : m.rd.biz.draft(String(d.number))),
           titleLang: !own && de ? 'de' : undefined,
         }
@@ -295,7 +356,8 @@ export function VorlagenVotes({ item, vorlagen, classes, patterns }: { item: Bus
   const [entriesOpen, setEntriesOpen] = useKept<Record<string, boolean>>('vl:grp', {})
   const reviewed = !!vorlagen && isReviewed(vorlagen, lang)
   const running = inCouncils(item.business)
-  const isOpen = (v: DraftView) => v.few || (open[v.id] ?? (sole || first?.draft === v.id))
+  const debates = useMemo(() => debatesOf(vorlagen?.source.bulletin ?? []), [vorlagen])
+  const isOpen = (v: DraftView) => v.flat || (open[v.id] ?? (sole || first?.draft === v.id))
   const isEntryOpen = (v: DraftView, id: string) => entriesOpen[id] ?? (sole || v.few || first?.entry === id)
 
   const listRef = useRef<HTMLDivElement>(null)
@@ -359,7 +421,7 @@ export function VorlagenVotes({ item, vorlagen, classes, patterns }: { item: Bus
     if (!navUseful(views)) return null
     const short = shortTitles(views.map((v) => v.title))
     return views.map(
-      (v, i): VlNavDraft => ({ id: v.id, number: v.d.number, title: v.title, short: short[i], titleLang: v.titleLang, votes: v.d.votes.length, chapters: v.flat ? [] : v.chapters, open: v.few || (open[v.id] ?? (sole || first?.draft === v.id)) }),
+      (v, i): VlNavDraft => ({ id: v.id, number: v.d.number, title: v.title, short: short[i], titleLang: v.titleLang, votes: v.d.votes.length, chapters: v.flat ? [] : v.chapters, open: v.flat || (open[v.id] ?? (sole || first?.draft === v.id)) }),
     )
   }, [views, open, first, sole])
 
@@ -377,6 +439,7 @@ export function VorlagenVotes({ item, vorlagen, classes, patterns }: { item: Bus
               item={item}
               patterns={patterns}
               reviewed={reviewed}
+              debates={debates}
               open={isOpen(v)}
               onToggle={() => setOpen((o) => ({ ...o, [v.id]: !isOpen(v) }))}
               isEntryOpen={(id) => isEntryOpen(v, id)}
@@ -391,11 +454,11 @@ export function VorlagenVotes({ item, vorlagen, classes, patterns }: { item: Bus
 }
 
 // Fuss des Abschnitts: Kennzeichnung der KI-Sätze und Quellen
-export function VorlagenFoot({ vorlagen }: { vorlagen: BusinessVorlagen }) {
+export function VorlagenFoot({ vorlagen, item }: { vorlagen: BusinessVorlagen; item: BusinessAcross }) {
   return (
     <div className="vl-foot">
       <VlNote v={vorlagen} />
-      <VlSources v={vorlagen} />
+      <VlSources v={vorlagen} item={item} />
     </div>
   )
 }
@@ -404,15 +467,16 @@ interface EntryProps {
   item: BusinessAcross
   patterns: Patterns[]
   reviewed: boolean
+  debates: Map<string, Debate>
   isEntryOpen: (id: string) => boolean
   toggleEntry: (id: string) => void
   m: Msgs
 }
 
-// Karte einer Vorlage: Titel, Satz, Reise, entscheidende Abstimmungen, dann der Knopf für alle. Sind alle offen,
+// Karte einer Vorlage: Titel, Satz, Entwurf, Schritte, entscheidende Abstimmungen, dann der Knopf für alle. Sind alle offen,
 // weichen die entscheidenden Zeilen, damit keine Abstimmung zweimal dasteht.
 function VlDraftCard({ view, sole, running, open, onToggle, ...rest }: { view: DraftView; sole: boolean; running: boolean; open: boolean; onToggle: () => void } & EntryProps) {
-  const { d, journey, id, chapters, few, flat, title, titleLang } = view
+  const { d, journey, id, chapters, flat, sources, title, titleLang } = view
   const { item, patterns, reviewed, m } = rest
   const hId = useId()
   const bodyId = useId()
@@ -428,10 +492,13 @@ function VlDraftCard({ view, sole, running, open, onToggle, ...rest }: { view: D
           {title}
         </h3>
         {d.draft?.sentence && <VlSentence s={d.draft.sentence} reviewed={reviewed} keptId={id} plain />}
+        {sources.map((f) => (
+          <DraftSource key={f.url} f={f} />
+        ))}
       </div>
       <DraftSteps steps={steps} />
-      {rows.length > 0 && <VoteRows votes={rows} label={flat ? m.rd.biz.allVotesRow : m.vorlagen.keyVotes} item={item} patterns={patterns} />}
-      {!few && (
+      {rows.length > 0 && <VoteRows votes={rows} label={flat ? m.rd.biz.allVotesRow : m.vorlagen.keyVotes} item={item} patterns={patterns} withMajority={false} />}
+      {!flat && (
         <button type="button" className="btn btn-secondary vl-all" aria-expanded={open} aria-controls={bodyId} onClick={onToggle}>
           <span>{open ? m.vorlagen.hide : m.vorlagen.show(d.votes.length)}</span>
           {kicker && <span className="visually-hidden">{`, ${kicker}`}</span>}
@@ -451,7 +518,7 @@ function VlDraftCard({ view, sole, running, open, onToggle, ...rest }: { view: D
   )
 }
 
-function VoteRows({ votes, id, label, item, patterns }: { votes: PlacedVote[]; id?: string; label?: string; item: BusinessAcross; patterns: Patterns[] }) {
+function VoteRows({ votes, id, label, item, patterns, withMajority }: { votes: PlacedVote[]; id?: string; label?: string; item: BusinessAcross; patterns: Patterns[]; withMajority?: boolean }) {
   return (
     <ul className="rd-rows vl-rows" id={id} aria-label={label}>
       {votes.map((p) => (
@@ -464,6 +531,7 @@ function VoteRows({ votes, id, label, item, patterns }: { votes: PlacedVote[]; i
           majorities={patterns.find((x) => x.council === p.council)?.majority ?? []}
           withCouncil
           withDraft={false}
+          withMajority={withMajority}
         />
       ))}
     </ul>
@@ -539,7 +607,7 @@ function VlEntryBlock({ e, ...rest }: { e: VlEntry } & EntryProps) {
   )
 }
 
-function EntryBody({ e, rowsId, item, patterns, reviewed }: { e: VlEntry; rowsId: string } & EntryProps) {
+function EntryBody({ e, rowsId, item, patterns, reviewed, debates }: { e: VlEntry; rowsId: string } & EntryProps) {
   return (
     <>
       {e.articles.map((a) => (
@@ -550,7 +618,7 @@ function EntryBody({ e, rowsId, item, patterns, reviewed }: { e: VlEntry; rowsId
               {plainNumeral(a.key)}
             </p>
           )}
-          <VlSentence s={a.sentence} bulletin={a.bulletin} reviewed={reviewed} keptId={e.articles.length > 1 ? `${e.id}:${a.key}` : e.id} />
+          <VlSentence s={a.sentence} bulletin={a.bulletin} debates={debates} reviewed={reviewed} keptId={e.articles.length > 1 ? `${e.id}:${a.key}` : e.id} />
         </div>
       ))}
       {e.votes.length > 0 && <VoteRows votes={e.votes} id={rowsId} item={item} patterns={patterns} />}
@@ -577,6 +645,7 @@ export function VorlagePlace({
 }) {
   const { lang, m } = useI18n()
   const reviewed = isReviewed(vorlagen, lang)
+  const debates = useMemo(() => debatesOf(vorlagen.source.bulletin), [vorlagen])
   const titleOwn = (draft.title[lang] ?? '').trim()
   const title = titleOwn || (draft.title.de ?? '').trim()
   const sentence = article ? article.sentence : draft.sentence
@@ -610,7 +679,7 @@ export function VorlagePlace({
           </>
         )}
       </div>
-      {sentence && <VlSentence s={sentence} bulletin={article?.bulletin ?? []} reviewed={reviewed} keptId={`place:${draft.number}:${article?.key ?? ''}`} />}
+      {sentence && <VlSentence s={sentence} bulletin={article?.bulletin ?? []} debates={debates} reviewed={reviewed} keptId={`place:${draft.number}:${article?.key ?? ''}`} />}
       <p className="vl-place-go">
         <Link href={href}>
           {m.vorlagen.toDraft} <span aria-hidden="true">→</span>

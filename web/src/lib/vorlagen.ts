@@ -1,4 +1,4 @@
-import type { BusinessStation, BusinessVorlagen, CouncilKey, DraftText, Lang, VorlageArticle, VorlageDraft, VorlageSentence } from '../data/types'
+import type { BusinessStation, BusinessVorlagen, CouncilKey, DraftText, Lang, VorlageArticle, VorlageDraft, VorlagenDebate, VorlageSentence } from '../data/types'
 
 // Kurzbeschriebe zu Vorlagen (docs/texte.md «Kurzbeschriebe zu Vorlagen», Tafeln DSVorlagenGeschaeft,
 // DSVorlagenGeschaeftMobil, DSVorlagenAbstimmung). Reine Helfer ohne React, geprüft in
@@ -369,8 +369,68 @@ export function placeOfVote(vorlagen: BusinessVorlagen, council: CouncilKey, vot
   return d ? { draft: d, article: null } : null
 }
 
+// ---------- Debatten im Amtlichen Bulletin ----------
+// Rat und Tag stehen, wenn der Export sie trägt, bei source.bulletin; die Artikel nennen nur Adressen.
+
+export interface Debate {
+  url: string
+  n: number // Stelle in der Liste, für die Beschriftung ohne Rat und Tag
+  council: CouncilKey | null // Rat und Tag nur zusammen
+  date: string | null
+  part: number | null // Teil, wenn der Rat das Geschäft am selben Tag mehrmals beriet
+}
+
+// Kennung einer Debatte, unabhängig von der Sprache der Adresse
+export const debateId = (url: string) => /[?&]SubjectId=(\d+)/i.exec(url)?.[1] ?? url.replace(/\/(?:de|fr|it)\//, '/')
+
+export function debatesOf(bulletin: VorlagenDebate[]): Map<string, Debate> {
+  const out = new Map<string, Debate>()
+  const days = new Map<string, Debate[]>()
+  for (const b of bulletin) {
+    if (!b.url || out.has(debateId(b.url))) continue
+    const known = b.council && b.date
+    const d: Debate = { url: b.url, n: out.size + 1, council: known ? b.council! : null, date: known ? b.date! : null, part: null }
+    out.set(debateId(b.url), d)
+    if (known) days.set(`${d.council}|${d.date}`, [...(days.get(`${d.council}|${d.date}`) ?? []), d])
+  }
+  for (const list of days.values()) if (list.length > 1) list.forEach((d, i) => (d.part = i + 1))
+  return out
+}
+
+export interface DebateRow<S> {
+  council: CouncilKey
+  session: S | null // null: keine Station deckt den Tag, dann steht das Jahr
+  year: string
+  days: { date: string; debates: Debate[] }[]
+}
+
+// Debatten mit Rat und Tag in Zeilen je Rat und Session, darin je Tag; die Session kommt aus den Stationen
+export function debateRows<S extends Pick<BusinessStation, 'council' | 'sessionId' | 'start' | 'end'>>(debates: Iterable<Debate>, stations: S[]): DebateRow<S>[] {
+  const rows = new Map<string, DebateRow<S>>()
+  const dated = [...debates].filter((d) => d.council && d.date).sort((a, b) => a.date!.localeCompare(b.date!) || a.n - b.n)
+  for (const d of dated) {
+    const date = d.date!
+    const during = stations.filter((s) => s.start.slice(0, 10) <= date && date <= s.end.slice(0, 10))
+    const session = during.find((s) => s.council === d.council) ?? during[0] ?? null
+    const year = date.slice(0, 4)
+    const key = `${d.council}|${session ? session.sessionId : year}`
+    let row = rows.get(key)
+    if (!row) rows.set(key, (row = { council: d.council!, session, year, days: [] }))
+    const day = row.days.find((x) => x.date === date)
+    if (day) day.debates.push(d)
+    else row.days.push({ date, debates: [d] })
+  }
+  return [...rows.values()]
+}
+
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
 const isStr = (x: unknown): x is string => typeof x === 'string'
+const isDay = (x: unknown): x is string => isStr(x) && /^\d{4}-\d{2}-\d{2}$/.test(x) && !Number.isNaN(Date.parse(x))
+// Rat und Tag einer Debatte nur in gültiger Form, sonst wie ein Export ohne diese Felder
+const debateOf = ({ council, date, ...rest }: Record<string, unknown>): VorlagenDebate => ({
+  ...(rest as unknown as VorlagenDebate),
+  ...((council === 'nr' || council === 'sr') && isDay(date) ? { council, date } : {}),
+})
 const isSentence = (x: unknown): x is VorlageSentence => isObj(x) && isStr(x.de) && isStr(x.fr) && isStr(x.it) && Array.isArray(x.quotes)
 
 // Prüfung beim Anzeigen (lib/compat.ts): ältere Exporte ohne Feld oder mit anderer Form ergeben null,
@@ -392,7 +452,7 @@ export function vorlagenOf(raw: unknown): BusinessVorlagen | null {
     source: {
       downloadedAt: isStr(src.downloadedAt) ? src.downloadedAt : null,
       business: isObj(src.business) ? (src.business as unknown as BusinessVorlagen['source']['business']) : { url: null, downloadedAt: null },
-      bulletin: Array.isArray(src.bulletin) ? (src.bulletin as BusinessVorlagen['source']['bulletin']) : [],
+      bulletin: Array.isArray(src.bulletin) ? src.bulletin.filter(isObj).map(debateOf) : [],
       fedlex: Array.isArray(src.fedlex) ? (src.fedlex as BusinessVorlagen['source']['fedlex']) : [],
     },
   }

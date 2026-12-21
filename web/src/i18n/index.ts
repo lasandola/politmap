@@ -89,6 +89,11 @@ export function formatDayRangeShort(from: string, to: string, m: Messages): stri
   return from === to ? f.format(parseDate(from)) : f.formatRange(parseDate(from), parseDate(to))
 }
 
+// Tag ohne Jahr, kurz, z. B. «28. Sept.»
+export function formatDayMonth(iso: string, m: Messages): string {
+  return new Intl.DateTimeFormat(m.locale, { day: 'numeric', month: 'short' }).format(parseDate(iso))
+}
+
 // Monat und Jahr, z. B. «Dezember 2023»
 export function formatMonthYear(iso: string, m: Messages): string {
   return new Intl.DateTimeFormat(m.locale, { month: 'long', year: 'numeric' }).format(parseDate(iso))

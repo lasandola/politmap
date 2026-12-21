@@ -3,7 +3,7 @@
 // keine Namen. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { articleKey, articleOrder, chaptersOf, navUseful, placeOfVote, sentenceIn, shortTitles, slugOf, vorlagenOf, vorlagenView, parseVoteAnchor, voteAnchor } from '../src/lib/vorlagen.ts'
+import { articleKey, articleOrder, chaptersOf, debateId, debateRows, debatesOf, navUseful, placeOfVote, sentenceIn, shortTitles, slugOf, vorlagenOf, vorlagenView, parseVoteAnchor, voteAnchor } from '../src/lib/vorlagen.ts'
 
 const vote = (id, start, voteType, draft, subject = null) => ({
   id,
@@ -266,4 +266,32 @@ test('Anker einer Abstimmung: hin und zurück, andere Anker nicht', () => {
   assert.deepEqual(parseVoteAnchor(voteAnchor(1, 'nr', '39015')), { draft: 'vorlage-1', council: 'nr', voteId: '39015' })
   assert.equal(parseVoteAnchor('vorlage-1-entsendegesetz-art-2'), null)
   assert.equal(parseVoteAnchor('vorlage-1'), null)
+})
+
+test('Debatten: nach Rat, Session und Tag, Teile nur bei mehreren am selben Tag, Adresse in jeder Sprache', () => {
+  const url = (id, lang = 'de') => `https://www.parlament.ch/${lang}/ratsbetrieb/amtliches-bulletin/x?SubjectId=${id}`
+  const raw = (id, council, date) => ({ url: url(id), downloadedAt: null, council, date })
+  const list = [raw(1, 'sr', '2026-09-28'), raw(2, 'sr', '2026-09-30'), raw(3, 'sr', '2026-09-30'), raw(4, 'nr', '2026-12-07'), raw(5, 'nr', '2027-01-20')]
+  const debates = debatesOf(list)
+  assert.equal(debateId(url(3, 'fr')), debateId(url(3)))
+  assert.equal(debates.get(debateId(url(3, 'it'))).part, 2)
+  assert.equal(debates.get('1').part, null)
+  const at = (council, sessionId, start, end) => ({ council, sessionId, start: `${start}T00:00:00`, end: `${end}T00:00:00` })
+  // Der Nationalrat hat im Dezember keine Station: dieselbe Session aus der Station des anderen Rats
+  const rows = debateRows(debates.values(), [at('sr', 1, '2026-09-14', '2026-10-02'), at('sr', 2, '2026-11-30', '2026-12-18')])
+  assert.deepEqual(rows.map((r) => [r.council, r.session?.sessionId ?? null, r.year, r.days.map((d) => d.debates.length)]), [
+    ['sr', 1, '2026', [1, 2]],
+    ['nr', 2, '2026', [1]],
+    ['nr', null, '2027', [1]],
+  ])
+})
+
+test('Debatten: ohne oder mit ungültigen Feldern wie bisher', () => {
+  const bulletin = [{ url: 'https://x/de/a?SubjectId=1', downloadedAt: null }, { url: 'https://x/de/a?SubjectId=2', council: 'NR', date: '2026-12-07' }, { url: 'https://x/de/a?SubjectId=3', council: 'nr', date: '7.12.2026' }, null]
+  const src = vorlagenOf({ ...vorlagen, source: { ...vorlagen.source, bulletin } }).source
+  assert.equal(src.bulletin.length, 3)
+  assert.ok(src.bulletin.every((b) => !('council' in b) && !('date' in b)))
+  const debates = debatesOf(src.bulletin)
+  assert.deepEqual([...debates.values()].map((d) => [d.n, d.council, d.part]), [[1, null, null], [2, null, null], [3, null, null]])
+  assert.deepEqual(debateRows(debates.values(), []), [])
 })

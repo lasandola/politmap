@@ -428,7 +428,7 @@ export interface BusinessVorlagen {
   source: {
     downloadedAt: string | null // spätestes Downloaddatum der Quellen
     business: VorlagenSourceItem
-    bulletin: VorlagenSourceItem[]
+    bulletin: VorlagenDebate[]
     fedlex: VorlagenFedlex[] // zuerst die Botschaft, dann die Entwürfe
   }
   fileHash?: string
@@ -437,6 +437,12 @@ export interface BusinessVorlagen {
 export interface VorlagenSourceItem {
   url: string | null
   downloadedAt: string | null
+}
+
+// Debatte im Amtlichen Bulletin. Rat und Sitzungstag sind optional: ohne sie zeigt die Seite «Amtliches Bulletin, Teil n»
+export interface VorlagenDebate extends VorlagenSourceItem {
+  council?: CouncilKey
+  date?: string // JJJJ-MM-TT
 }
 
 export interface VorlagenFedlex {

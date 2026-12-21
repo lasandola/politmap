@@ -152,7 +152,7 @@ export function BusinessPage({ item, standHeads }: { item: BusinessAcross; stand
         <PageSection id="reise" title={m.businessPage.journeyTitle} sub={reiseLead(item, vorlagen, lang, m)} tone="grey">
           <VorlagenVotes item={item} vorlagen={vorlagen} classes={classes} patterns={patterns} />
           <Nugget id="differenzen" figure={() => <ReiseFigure />} />
-          {vorlagen && <VorlagenFoot vorlagen={vorlagen} />}
+          {vorlagen && <VorlagenFoot vorlagen={vorlagen} item={item} />}
         </PageSection>
       )}
 
