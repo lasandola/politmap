@@ -19,6 +19,11 @@ Markieren von Belegen: pro Session <session>.json mit generatedAt, fieldLabels u
 (ID -> Feld -> Text aus source.fields["de"], wie ihn quote_not_found prüft). Nur Geschäfte mit
 Datei, jedes einmal in seiner neusten Session (max(sessions) des Eintrags), Felder in der Folge
 title und source.fields, leere weg. Die Quellen lädt build ohnehin (load_sources), einmal.
+
+Mit --details <Ordner> (M9.15) teilt split die Daten: Die Datei --out ist nur noch die Übersicht
+(alles für Liste, Filter und Zählung, unter overview statt businesses), die ganzen Einträge liegen
+pro Session in <session>.json, jedes Geschäft einmal in seiner neusten Session. Das Dashboard
+lädt eine Session erst, wenn ein Geschäft daraus offen ist. Ohne --details bleibt alles in --out.
 """
 
 import json
@@ -64,6 +69,9 @@ STATES = {
     MISSING: "fehlt",
     REJECTED: "abgelehnt",
 }
+# Felder eines Eintrags, die nur in der Datei seiner Session stehen (split); Liste, Filter und
+# Zählung im Dashboard kommen ohne sie aus (web/src/editor/kiModel.ts)
+DETAIL_FIELDS = ("texts", "facts", "findings", "history", "previous")
 # Reihenfolge im Dashboard: zuerst, was Arbeit braucht
 ORDER = {"nichts": 0, "ohne": 1, "quelle": 2, "abgelehnt": 3, "teil": 4, "ganz": 5, "offen": 6}
 EXPORT_FILE = re.compile(r"(nr|sr)-(\d{4})\.json")
@@ -570,8 +578,31 @@ def source_files(
     return dict(sorted(out.items()))
 
 
+def split(data: dict) -> tuple[dict, dict[int, dict]]:
+    """Dashboard-Daten aus build geteilt: Übersicht und Session -> Inhalt von <session>.json.
+
+    Übersicht: wie data, aber die Geschäfte unter overview statt businesses (ein Editor von vor
+    der Teilung lehnt sie so ab, statt Geschäfte ohne Sätze zu zeigen). Ein Eintrag mit Datei
+    verliert DETAIL_FIELDS und nennt unter details die Session seiner Datei, max(sessions);
+    einer ohne Datei hat nichts nachzuladen und bleibt ganz. Session-Datei: generatedAt, commit
+    und die ganzen Einträge, damit Sätze und fileHash immer aus demselben Stand kommen."""
+    overview, files = [], {}
+    for b in data["businesses"]:
+        if not b["file"]:
+            overview.append(b)
+            continue
+        session = max(b["sessions"])
+        overview.append(
+            {k: v for k, v in b.items() if k not in DETAIL_FIELDS} | {"details": session}
+        )
+        stamp = {"generatedAt": data["generatedAt"], "commit": data["commit"]}
+        files.setdefault(session, stamp | {"businesses": []})["businesses"].append(b)
+    head = {k: v for k, v in data.items() if k != "businesses"}
+    return head | {"overview": overview}, dict(sorted(files.items()))
+
+
 def write_sources(files: dict[int, dict], folder: Path) -> list[Path]:
-    """Schreibt <Ordner>/<session>.json je Session (kompakt, UTF-8)."""
+    """Schreibt <Ordner>/<session>.json je Session (kompakt, UTF-8), für --sources und --details."""
     folder.mkdir(parents=True, exist_ok=True)
     paths = []
     for session, data in sorted(files.items()):

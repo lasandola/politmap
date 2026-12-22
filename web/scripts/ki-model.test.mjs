@@ -23,6 +23,9 @@ import {
   keptSentences,
   markRefs,
   matchFact,
+  MISMATCH,
+  mergeDetails,
+  missingDetails,
   nextSentence,
   normalizeQuote,
   quoteProblem,
@@ -118,6 +121,72 @@ test('Testdaten im Format der Spec, ohne Namen', () => {
   // Der Hinweis «Name eines Ratsmitglieds» nennt nie einen Namen (Detail wie pipeline/texts/checks.py)
   const nameDetail = /^((Satz|Fakt \w+) nennt ein Ratsmitglied( mit Vor- und Nachnamen)?)?$/
   for (const b of data.businesses) for (const f of b.findings) if (f.check === 'person_name') assert.match(f.detail, nameDetail)
+})
+
+// Wie `monitor texts dashboard --details` (split in pipeline/texts/dashboard.py)
+const DETAIL_FIELDS = ['texts', 'facts', 'findings', 'history', 'previous']
+const newest = (b) => Math.max(...b.sessions)
+const { businesses: rawList, ...rawHead } = raw
+const overview = {
+  ...rawHead,
+  overview: rawList.map((b) => (b.fileHash ? { ...Object.fromEntries(Object.entries(b).filter(([k]) => !DETAIL_FIELDS.includes(k))), details: newest(b) } : b)),
+}
+const part = (s) => ({ generatedAt: raw.generatedAt, commit: raw.commit, businesses: rawList.filter((b) => b.fileHash && newest(b) === s) })
+
+test('Übersicht und Session-Dateien: Liste sofort gleich, nach dem Laden alles gleich', () => {
+  const board = normalize(overview)
+  const ids = (list) => list.map((b) => b.id)
+  assert.deepEqual(ids(board.businesses), ids(data.businesses))
+  assert.deepEqual(counts(board.businesses), counts(data.businesses))
+  assert.deepEqual(reasonOptions(board.businesses), reasonOptions(data.businesses))
+  for (const [i, b] of board.businesses.entries()) {
+    const full = data.businesses[i]
+    assert.equal(b.details, full.fileHash ? newest(full) : undefined)
+    for (const k of KINDS) assert.equal(waitsForTeaser(b, k), waitsForTeaser(full, k))
+    assert.equal(wholeInDraft({}, b), wholeInDraft({}, full))
+  }
+  // Nur die Session des gewählten Geschäfts fehlt; danach ist sie ganz da, die anderen warten weiter
+  const id = biz('26.4901').id
+  assert.deepEqual(missingDetails(board, [id, String(id)]), [5216])
+  const one = mergeDetails(board, part(5216), 5216)
+  assert.deepEqual(missingDetails(one, [id]), [])
+  assert.deepEqual(one.businesses.find((b) => b.id === id), biz('26.4901'))
+  const sessions = missingDetails(one, ids(one.businesses))
+  assert.ok(sessions.length > 0 && !sessions.includes(5216))
+  assert.deepEqual(sessions.reduce((d, s) => mergeDetails(d, part(s), s), one), data)
+})
+
+test('Session-Datei aus einem neueren Stand: Sätze und Hash bleiben zusammen', () => {
+  const board = normalize(overview)
+  const b = biz('26.4901')
+  const later = { ...part(5216), generatedAt: '2026-12-16T11:58:00Z', commit: '1111111', businesses: part(5216).businesses.map((x) => (x.id === b.id ? { ...x, fileHash: 'f'.repeat(64) } : x)) }
+  const merged = mergeDetails(board, later, 5216)
+  const got = merged.businesses.find((x) => x.id === b.id)
+  assert.equal(got.fileHash, 'f'.repeat(64))
+  assert.equal(setAction({}, got, { kind: 'teaser', action: 'reject' })[b.id].base, got.fileHash)
+  // Schon Geladenes bleibt, denn der Entwurf beruht darauf
+  assert.deepEqual(mergeDetails(merged, part(5216), 5216), merged)
+  // Fehlt das Geschäft in der Datei, wartet es weiter; falsche Form bricht ab
+  const without = mergeDetails(board, { ...part(5216), businesses: [] }, 5216)
+  assert.deepEqual(missingDetails(without, [b.id]), [5216])
+  assert.throws(() => mergeDetails(board, {}, 5216), /Unerwartetes Format/)
+  assert.throws(() => normalize({}), /Unerwartetes Format/)
+})
+
+test('Session-Datei aus einem älteren Stand: abgelehnt (Upload läuft gerade)', () => {
+  const board = normalize(overview)
+  const old = (x) => () => mergeDetails(board, { ...part(5216), ...x }, 5216)
+  const mismatch = { message: MISMATCH }
+  assert.throws(old({ generatedAt: '2026-12-16T09:58:00Z', commit: '1111111' }), mismatch)
+  assert.throws(old({ generatedAt: '2026-12-16T09:58:00Z' }), mismatch)
+  // Nicht als neuer erkennbar: gleiche Zeit mit anderem Commit, ohne oder mit unlesbarer Zeit
+  assert.throws(old({ commit: '1111111' }), mismatch)
+  assert.throws(old({ generatedAt: undefined }), mismatch)
+  assert.throws(old({ generatedAt: 'gestern' }), mismatch)
+  // Die Übersicht wartet danach weiter und nimmt die passende Datei an
+  const id = biz('26.4901').id
+  assert.deepEqual(missingDetails(board, [id]), [5216])
+  assert.deepEqual(missingDetails(mergeDetails(board, part(5216), 5216), [id]), [])
 })
 
 test('Zählen, Filtern, Gründe', () => {

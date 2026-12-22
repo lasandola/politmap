@@ -66,6 +66,27 @@ if [ -f "$dashboard" ]; then
   echo "Dashboard KI-Texte: ohne Anmeldung nicht abrufbar"
 fi
 
+# Sätze, Belege und Befunde des Dashboards pro Session (redaktion/quellen/ki-texte/<session>.json,
+# docs/inhalte.md): gleich geprüft wie die Übersicht, mit einer der Dateien. Ältere Builds
+# (Rollback) haben alles in ki-texte.json und den Ordner nicht.
+detail_file=
+if [ -d "$src/redaktion/quellen/ki-texte" ]; then
+  detail_file=$(find "$src/redaktion/quellen/ki-texte" -maxdepth 1 -name '[0-9][0-9][0-9][0-9].json' | sort | head -n 1)
+fi
+if [ -n "$detail_file" ]; then
+  name=$(basename "$detail_file")
+  for path in "/redaktion/quellen/ki-texte/$name" "/redaktion/api/ki-texte/${name%.json}"; do
+    # Ohne -f: Eine Absage (401, 403, 404) ist hier das erwartete Ergebnis.
+    rm -f "$online/details"
+    curl -sS --connect-timeout 15 --max-time 60 --retry 6 --retry-delay 10 --retry-connrefused \
+      -o "$online/details" "$url$path" || fail "$url$path nicht erreichbar"
+    if cmp -s "$detail_file" "$online/details"; then
+      fail "$url$path liefert das Dashboard KI-Texte ohne Anmeldung"
+    fi
+  done
+  echo "Dashboard KI-Texte pro Session: ohne Anmeldung nicht abrufbar"
+fi
+
 # Amtlicher Text für das Dashboard (redaktion/quellen/<session>.json, Felder können Namen
 # enthalten): ebenso nur nach der Anmeldung. Geprüft wird eine Datei, direkt und über api/quelle.
 # Ältere Builds (Rollback) haben den Ordner nicht.

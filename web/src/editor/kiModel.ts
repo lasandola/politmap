@@ -124,6 +124,10 @@ export interface Business {
   review: Review | null
   history: HistoryEntry[]
   previous: Partial<Record<Kind, { text: string }[]>> | null
+  // Nur Übersicht: Sätze, Belege, Befunde und Verlauf fehlen noch und liegen in der Datei dieser
+  // Session (GET api/ki-texte/<session>); mergeDetails setzt den ganzen Eintrag ein. Solange es
+  // gesetzt ist, zeigt die Oberfläche das Geschäft nicht und nimmt nichts davon in den Entwurf.
+  details?: number
 }
 export interface KiData {
   generatedAt: string | null
@@ -147,11 +151,11 @@ function overridesOf(x: unknown): Overrides {
   return out
 }
 
-// Fehlende Teile ergänzen: Geschäfte ohne Datei haben nur Nummer, Titel und Sessionen
-export function normalize(raw: unknown): KiData {
-  if (!isObj(raw) || !Array.isArray(raw.businesses)) throw new Error('Unerwartetes Format: businesses fehlt')
+// Fehlende Teile ergänzen: Geschäfte ohne Datei haben nur Nummer, Titel und Sessionen. Mit
+// overview: Einträge der Übersicht, deren Rest pro Session folgt (details)
+function normalizeList(list: unknown[], overview: boolean): Business[] {
   const businesses: Business[] = []
-  for (const b of raw.businesses as unknown[]) {
+  for (const b of list) {
     if (!isObj(b) || typeof b.id !== 'number') continue
     const review = isObj(b.review) ? (b.review as Review) : null
     let state = (typeof b.state === 'string' ? b.state : 'offen') as BizState
@@ -184,8 +188,18 @@ export function normalize(raw: unknown): KiData {
       review,
       history: Array.isArray(b.history) ? (b.history as HistoryEntry[]).filter(isObj) : [],
       previous: isObj(b.previous) ? (b.previous as Business['previous']) : null,
+      ...(overview && typeof b.details === 'number' ? { details: b.details } : {}),
     })
   }
+  return businesses
+}
+
+// Daten aus api/ki-texte: die Übersicht (overview, M9.15) oder alles in einer Datei (businesses:
+// Build von vor der Teilung nach einem Rollback, Testdaten, lokale Datei)
+export function normalize(raw: unknown): KiData {
+  const overview = isObj(raw) && Array.isArray(raw.overview)
+  const list = isObj(raw) ? (overview ? raw.overview : raw.businesses) : null
+  if (!isObj(raw) || !Array.isArray(list)) throw new Error('Unerwartetes Format: businesses fehlt')
   return {
     generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : null,
     commit: typeof raw.commit === 'string' ? raw.commit : null,
@@ -193,8 +207,33 @@ export function normalize(raw: unknown): KiData {
     sessions: isObj(raw.sessions) ? (Object.fromEntries(Object.entries(raw.sessions).filter(([, v]) => typeof v === 'string')) as Record<string, string>) : {},
     labels: isObj(raw.labels) ? (raw.labels as Record<string, string>) : {},
     hard: strs(raw.hard),
-    businesses: sortBusinesses(businesses),
+    businesses: sortBusinesses(normalizeList(list, overview)),
   }
+}
+
+// Derselbe Bau (generatedAt und commit gleich) oder ein späterer; gleiche Zeit mit anderem Commit
+// oder eine unlesbare Zeit zählt als älter
+function sameOrNewer(raw: Record<string, unknown>, data: KiData): boolean {
+  if ((raw.generatedAt ?? null) === data.generatedAt && (raw.commit ?? null) === data.commit) return true
+  return Date.parse(String(raw.generatedAt)) > Date.parse(String(data.generatedAt))
+}
+
+// Datei einer Session einsetzen: jeder Eintrag, der noch auf sie wartet, ganz aus dieser Datei, also
+// Sätze und fileHash aus demselben Stand, auch wenn sie neuer ist als die Übersicht. Eine ältere
+// Datei lehnt es ab (der Upload läuft Datei für Datei): Ihre Sätze gälten sonst als neuer Stand. Schon
+// geladene Einträge bleiben (der Entwurf beruht auf ihnen); fehlt ein Geschäft, wartet es weiter.
+export const MISMATCH = 'Übersicht und Texte passen nicht zusammen; bitte in einigen Minuten noch einmal laden.'
+export function mergeDetails(data: KiData, raw: unknown, session: number): KiData {
+  if (!isObj(raw) || !Array.isArray(raw.businesses)) throw new Error('Unerwartetes Format: businesses fehlt')
+  if (!sameOrNewer(raw, data)) throw new Error(MISMATCH)
+  const full = new Map(normalizeList(raw.businesses, false).map((b) => [b.id, b]))
+  return { ...data, businesses: sortBusinesses(data.businesses.map((b) => (b.details === session ? (full.get(b.id) ?? b) : b))) }
+}
+
+// Sessionen, deren Datei für diese Geschäfte noch fehlt, je einmal
+export function missingDetails(data: KiData, ids: readonly (string | number)[]): number[] {
+  const want = new Set(ids.map(String))
+  return [...new Set(data.businesses.flatMap((b) => (b.details !== undefined && want.has(String(b.id)) ? [b.details] : [])))]
 }
 
 // Was zu tun ist zuerst: nichts freigegeben, dann geänderte Quelle, …; darin neuste Session zuerst

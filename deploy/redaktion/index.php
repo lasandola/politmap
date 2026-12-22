@@ -24,6 +24,7 @@
 //   (Vorschlag Deploy-Thread, 7.12.2026).
 // - Dashboard KI-Texte (/redaktion/de/ki-texte/): Daten aus ki-texte.json in diesem Ordner (legt
 //   der Website-Lauf ab, nur angemeldet über api/ki-texte), Läufe über api/lauf und api/laeufe.
+//   Sätze, Belege und Befunde pro Session: quellen/ki-texte/<session>.json (api/ki-texte/<session>).
 //   Der amtliche Text zum Markieren neuer Belege liegt pro Session in quellen/<session>.json
 //   (ebenfalls vom Website-Lauf, nur angemeldet über api/quelle/<session>).
 // - Seite Status (/redaktion/de/status/, M18): api/status sammelt Läufe, Jobs, Issues «Störung»,
@@ -666,23 +667,31 @@ if ($route === 'api/ki-texte') {
     if (!is_file($file)) {
         json_out(404, ['error' => 'Noch keine Daten: ki-texte.json entsteht beim nächsten Website-Lauf.']);
     }
+    session_write_close();  // Sperre der Sitzung lösen: Weitere Anfragen warten nicht auf die grosse Datei
     header('Content-Type: application/json; charset=utf-8');
     readfile($file);
     exit;
 }
 
-// Amtlicher Text pro Session (Dashboard «Stelle im amtlichen Text markieren», python -m
-// pipeline.texts dashboard --sources): wie ki-texte.json nur angemeldet, weil die Felder Namen
+// Zwei Arten von Dateien pro Session unter quellen/, beide erst auf Abruf geladen:
+// api/ki-texte/<session>: Sätze, Belege und Befunde der Geschäfte (quellen/ki-texte/, python -m
+// pipeline.texts dashboard --details); ki-texte.json ist dann nur die Übersicht. Der Ordner liegt
+// unter quellen/, weil Paket und Abholskript alles darunter schon als «nur angemeldet» kennen.
+// api/quelle/<session>: amtlicher Text (Dashboard «Stelle im amtlichen Text markieren», python -m
+// pipeline.texts dashboard --sources). Beide wie ki-texte.json nur angemeldet, weil sie Namen
 // enthalten können (.htaccess leitet auch /redaktion/quellen/… durch diese Datei). Session genau
 // vier Ziffern, damit der Pfad nie aus quellen/ hinausführt.
-if (preg_match('#^api/quelle/([0-9]{4})$#', $route, $m)) {
+if (preg_match('#^api/(quelle|ki-texte)/([0-9]{4})$#', $route, $m)) {
     if ($method !== 'GET') {
         json_out(405, ['error' => 'nur GET']);
     }
-    $file = __DIR__ . "/quellen/{$m[1]}.json";
+    [$dir, $what] = $m[1] === 'quelle' ? ['quellen', 'Noch kein amtlicher Text'] : ['quellen/ki-texte', 'Keine KI-Texte'];
+    $file = __DIR__ . "/$dir/{$m[2]}.json";
     if (!is_file($file)) {
-        json_out(404, ['error' => "Noch kein amtlicher Text für Session {$m[1]}: entsteht beim nächsten Website-Lauf."]);
+        $when = $m[1] === 'quelle' ? 'entsteht beim nächsten Website-Lauf' : 'der Stand auf der Website hat sich geändert';
+        json_out(404, ['error' => "$what für Session {$m[2]}: $when."]);
     }
+    session_write_close();  // Sperre der Sitzung lösen: Weitere Anfragen warten nicht auf die grosse Datei
     header('Content-Type: application/json; charset=utf-8');
     readfile($file);
     exit;

@@ -467,6 +467,26 @@ def test_ki_dashboard(site):
     for client in (c, Client(base)):
         assert "quelle-geheim" not in client.request("/redaktion/quellen/5216.json")[2]
 
+    # Sätze und Befunde pro Session (quellen/ki-texte/): gleich geschützt
+    path = "/redaktion/api/ki-texte/5216"
+    status, body = api(c, session, path)
+    assert status == 404 and "5216" in body["error"]
+    detail = {"generatedAt": "2026-12-17T08:00:00Z", "businesses": [{"title": "detail-geheim"}]}
+    (web / "quellen" / "ki-texte").mkdir()
+    (web / "quellen" / "ki-texte" / "5216.json").write_text(json.dumps(detail), "utf-8")
+    status, headers, text = c.request(path)
+    assert status == 200 and json.loads(text) == detail
+    assert headers["Content-Type"].startswith("application/json")
+    assert "no-store" in headers["Cache-Control"]
+    assert Client(base).request(path)[0] == 401
+    assert c.request(path, b"{}", {"X-CSRF-Token": session["csrf"]})[0] == 405
+    for wrong in ("52160", "521", "abcd", "5216.json", "..%2F5216", "5216/x"):
+        status, _, text = c.request(f"/redaktion/api/ki-texte/{wrong}")
+        assert status == 404 and "geheim" not in text, wrong
+    assert c.request("/redaktion/api/quelle/ki-texte/5216")[0] == 404
+    for client in (c, Client(base)):
+        assert "geheim" not in client.request("/redaktion/quellen/ki-texte/5216.json")[2]
+
     # Entwurf mit KI-Texten: geprüft, abgelegt, Workflow «Inhalte» gestartet
     h = "b" * 64
     draft = {

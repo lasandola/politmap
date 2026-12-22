@@ -1,5 +1,5 @@
 import { type ReactNode, type RefObject, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { type RunsResponse, type Session, type SourceResult, loadKiTexte, loadRuns, loadSource, publishBusinesses, startRun } from './api'
+import { type RunsResponse, type Session, type SourceResult, forgetKiDetails, loadKiDetails, loadKiTexte, loadRuns, loadSource, publishBusinesses, startRun } from './api'
 import { businessesDraft } from './draft'
 import {
   type ApproveOption,
@@ -83,6 +83,9 @@ import {
   looseEdits,
   markRefs,
   matchFact,
+  MISMATCH,
+  mergeDetails,
+  missingDetails,
   newestSession,
   nextSentence,
   normalize,
@@ -313,6 +316,11 @@ export function KiTexte(props: KiTexteProps) {
   const { session, draft, setDraft, undo, setUndo, submitted, setSubmitted, sent, setSent, started, setStarted, translating, setTranslating, onSwitch } = props
   const [data, setData] = useState<KiData | null>(cache)
   const [loadError, setLoadError] = useState<string | null>(null)
+  // Datei der Session des offenen Geschäfts nicht geladen (id: Geschäft); retry zählt die Versuche
+  const [detailError, setDetailError] = useState<{ id: number; text: string } | null>(null)
+  const [retry, setRetry] = useState(0)
+  // Nummer des zuletzt nachgeladenen Geschäfts, für die Meldung «geladen» (Statusregion)
+  const [loaded, setLoaded] = useState('')
   const [filter, setFilter] = useState<Filter>({ session: 'alle', sub: '', group: '', why: '', q: '' })
   const [shown, setShown] = useState(PAGE)
   const [curId, setCurId] = useState<number | null>(hashId)
@@ -452,6 +460,50 @@ export function KiTexte(props: KiTexteProps) {
   const prev = ix > 0 ? list[ix - 1] : null
   const next = ix >= 0 ? (list[ix + 1] ?? null) : (list[0] ?? null)
 
+  // Geschäfte, die nach «Neuen Stand laden» ganz da sein müssen: im Entwurf, mit offenem Feld, gezeigt
+  const neededRef = useRef<(string | number)[]>([])
+  const curRef = useRef<number | null>(null)
+  useEffect(() => {
+    curRef.current = cur?.id ?? null
+    neededRef.current = [...Object.keys(draft), ...openEdits.map((e) => e.id), ...(cur ? [cur.id] : [])]
+  })
+  // Sätze und Befunde des offenen Geschäfts: erst jetzt laden, mit allen seiner Session. Ein neuer
+  // Stand (generatedAt, commit) fängt neu an, damit nie eine alte Session-Datei hineinkommt.
+  const curKey = cur?.id
+  const pending = cur?.details
+  const failed = !!cur && detailError?.id === cur.id
+  const curName = cur ? String(cur.number ?? cur.id) : ''
+  const version = data ? `${data.generatedAt} ${data.commit}` : ''
+  // Beim Suchen wechselt am Desktop das erste Geschäft der Liste mit jedem Buchstaben: kurz warten,
+  // damit nicht jede Zwischenstufe eine Datei lädt. Ein gewähltes Geschäft lädt sofort.
+  const wait = filter.q && curId !== curKey ? 300 : 0
+  useEffect(() => {
+    if (pending === undefined || curKey === undefined) return
+    let off = false
+    const load = async () => {
+      try {
+        const raw = await loadKiDetails(pending)
+        if (off || !cache) return
+        const merged = mergeDetails(cache, raw, pending)
+        if (missingDetails(merged, [curKey]).length) throw new Error(MISMATCH)
+        cache = merged
+        setData(merged)
+        setLoaded(curName)
+      } catch (e) {
+        if (off) return
+        // Eine Datei, die nicht passt, nicht im Speicher lassen: Der nächste Versuch holt sie neu
+        forgetKiDetails(pending)
+        setDetailError({ id: curKey, text: e instanceof Error ? e.message : String(e) })
+      }
+    }
+    const timer = setTimeout(() => void load(), wait)
+    return () => {
+      off = true
+      clearTimeout(timer)
+      setDetailError(null)
+    }
+  }, [curKey, curName, pending, version, retry, wait])
+
   const update = (p: Partial<Filter>) => {
     setFilter((x) => ({ ...x, session: session0, why: f.why, group: f.group, ...p }))
     setShown(PAGE)
@@ -471,7 +523,8 @@ export function KiTexte(props: KiTexteProps) {
       focusLater(`ki-row-${was}`)
     }
   }
-  // Nach dem Öffnen: Geschäft oben zeigen (eine Scrollfläche), Zeile in der Leiste sichtbar
+  // Nach dem Öffnen: Geschäft oben zeigen (eine Scrollfläche), Zeile in der Leiste sichtbar. Sofort, auch
+  // wenn die Sätze noch laden (Nummer und Titel stehen schon da): danach springt nichts mehr.
   useEffect(() => {
     const mode = afterOpen.current
     if (!mode || !cur) return
@@ -629,33 +682,69 @@ export function KiTexte(props: KiTexteProps) {
 
   // «Neuen Stand laden»: api/ki-texte neu, nur wenn der Website-Lauf eine neue Datei geschrieben hat.
   // Der Entwurf bleibt für Geschäfte, deren Datei gleich blieb (sonst lehnte der Workflow ab).
-  const reloadData = async () => {
+  // Was schon offen oder im Entwurf ist, kommt gleich mit seinen Sätzen, sonst bleibt der alte Stand.
+  // again: «Noch einmal laden» am Geschäft; ohne neuen Stand nur dessen Session noch einmal.
+  // Verglichen wird erst unmittelbar vor dem Ersetzen, mit dem Stand von dann (cache, draftRef): Während
+  // des Ladens kann ein Geschäft dazukommen oder der Entwurf sich ändern.
+  const reloadData = async (again = false) => {
     if (!data) return
     setReloading(true)
+    if (again) setDetailError(null)
+    const id0 = curRef.current
     try {
-      const fresh = normalize(await loadKiTexte())
-      if (fresh.generatedAt === data.generatedAt && fresh.commit === data.commit) {
+      let fresh = normalize(await loadKiTexte())
+      if (fresh.generatedAt === cache?.generatedAt && fresh.commit === cache.commit) {
+        if (again) {
+          forgetKiDetails()
+          setRetry((n) => n + 1)
+          return
+        }
         say(`Noch kein neuer Stand: weiter der Stand vom ${when(data.generatedAt)}. Der Website-Lauf nach «Inhalte» dauert einige Minuten.`, false)
         return
       }
-      const hash = (id: string) => fresh.businesses.find((b) => String(b.id) === id)?.fileHash ?? null
-      const dropped = Object.entries(draft)
+      forgetKiDetails()
+      for (let need = missingDetails(fresh, neededRef.current); need.length; need = missingDetails(fresh, neededRef.current)) {
+        const parts = await Promise.all(need.map((s) => loadKiDetails(s)))
+        need.forEach((s, i) => {
+          fresh = mergeDetails(fresh, parts[i], s)
+        })
+        if (missingDetails(fresh, neededRef.current).some((s) => need.includes(s))) throw new Error(MISMATCH)
+      }
+      const next = fresh
+      const before = cache
+      const draftNow = draftRef.current
+      const known = (id: string | number) => before?.businesses.find((b) => String(b.id) === String(id)) ?? null
+      const hash = (id: string) => next.businesses.find((b) => String(b.id) === id)?.fileHash ?? null
+      const same = (id: string | number) => hash(String(id)) === (known(id)?.fileHash ?? null)
+      const dropped = Object.entries(draftNow)
         .filter(([id, d]) => hash(id) !== d.base)
-        .map(([id]) => byId(id)?.number ?? id)
-      cache = fresh
-      setData(fresh)
+        .map(([id]) => known(id)?.number ?? id)
+      cache = next
+      setData(next)
+      setDetailError(null)
       setDraft((d) => Object.fromEntries(Object.entries(d).filter(([id, x]) => hash(id) === x.base)))
-      setWholeBefore((w) => Object.fromEntries(Object.entries(w).filter(([id]) => id in draft && hash(id) === draft[id].base)))
+      setWholeBefore((w) => Object.fromEntries(Object.entries(w).filter(([id]) => id in draftNow && hash(id) === draftNow[id].base)))
       setUndo(() => [])
-      setSubmitted((s) => Object.fromEntries(Object.entries(s).filter(([id]) => hash(id) === (byId(id)?.fileHash ?? null))))
-      setEditing((e) => Object.fromEntries(Object.entries(e).filter(([, x]) => hash(String(x.id)) === (byId(x.id)?.fileHash ?? null))))
-      setSent((s) => (s ? { ...s, loaded: fresh.generatedAt } : s))
-      say(`Neuer Stand geladen (${when(fresh.generatedAt)}).${dropped.length ? ` Entwurf verworfen für ${dropped.join(', ')}: Datei inzwischen geändert.` : ''}`, false)
+      setSubmitted((s) => Object.fromEntries(Object.entries(s).filter(([id]) => same(id))))
+      setEditing((e) => Object.fromEntries(Object.entries(e).filter(([, x]) => same(x.id))))
+      setSent((s) => (s ? { ...s, loaded: next.generatedAt } : s))
+      say(`Neuer Stand geladen (${when(next.generatedAt)}).${dropped.length ? ` Entwurf verworfen für ${dropped.join(', ')}: Datei inzwischen geändert.` : ''}`, false)
     } catch (e) {
-      say(`Neuer Stand nicht geladen: ${e instanceof Error ? e.message : String(e)}`, false)
+      const text = e instanceof Error ? e.message : String(e)
+      forgetKiDetails()
+      // «Noch einmal laden»: Meldung am Geschäft statt unten, ausser es ist inzwischen ein anderes offen
+      if (again && id0 !== null && curRef.current === id0) setDetailError({ id: id0, text })
+      else say(`Neuer Stand nicht geladen: ${text}`, false)
     } finally {
       setReloading(false)
     }
+  }
+
+  const onReload = () => void reloadData()
+  // Der Knopf fällt weg, sobald es lädt: Fokus auf die Überschrift des Geschäfts, sie bleibt stehen
+  const onRetry = () => {
+    titleRef.current?.focus({ preventScroll: true })
+    void reloadData(true)
   }
 
   // Tastenkürzel (Hilfe mit «?» bzw. «Kürzel»): j/k, 1/2/3, ⌘Z/Ctrl+Z; Esc schliesst
@@ -1004,7 +1093,7 @@ export function KiTexte(props: KiTexteProps) {
         </section>
       </div>
 
-      <div className={`ki-wrap ki-work${cur ? ' is-detail' : ' is-list'}`} ref={workRef}>
+      <div className={`ki-wrap ki-work${cur || !data ? ' is-detail' : ' is-list'}`} ref={workRef}>
         {data && (
           <Rail
             list={list}
@@ -1035,9 +1124,27 @@ export function KiTexte(props: KiTexteProps) {
             </div>
           )}
           {data && !cur && !narrow && <p className="ki-empty">Kein Geschäft passt zu diesem Filter.</p>}
-          {data && cur && <Biz key={cur.id} b={cur} ctl={ctl} prev={prev} next={next} narrow={narrow} submittedAt={submitted[String(cur.id)] ?? null} />}
+          {data && cur && (
+            <Biz
+              key={cur.id}
+              b={cur}
+              ctl={ctl}
+              prev={prev}
+              next={next}
+              narrow={narrow}
+              submittedAt={submitted[String(cur.id)] ?? null}
+              loadError={detailError?.id === cur.id ? detailError.text : null}
+              onRetry={onRetry}
+            />
+          )}
         </main>
       </div>
+
+      {/* Laden und Geladen für Screenreader: immer da, damit jede Änderung gemeldet wird (WCAG 4.1.3);
+          Fehler stehen als role="alert" am Ort */}
+      <p className="ki-sr" id="ki-load-live" role="status">
+        {loadError || failed ? '' : !data || pending !== undefined ? 'KI-Texte werden geladen …' : loaded === curName && loaded ? `KI-Texte zu ${loaded} geladen.` : ''}
+      </p>
 
       <div className="ki-toast-live" role="status" aria-live="polite" aria-atomic="true">
         {toast && (
@@ -1106,7 +1213,7 @@ export function KiTexte(props: KiTexteProps) {
               now={now}
               started={started}
               reloading={reloading}
-              onReload={reloadData}
+              onReload={onReload}
               onHide={() => setSent(() => null)}
               publish={
                 <RunButton
@@ -1500,7 +1607,28 @@ function Chip({ f, over, draftOver, labels, lang }: { f: Finding; over: boolean;
   )
 }
 
-function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ctl; prev: Business | null; next: Business | null; narrow: boolean; submittedAt: string | null }) {
+// Solange die Sätze fehlen (b.details), stehen Kopf, Titel und Links schon da, darunter «werden geladen»
+// oder der Fehler; danach bleiben dieselben Elemente stehen, auch der Fokus auf der Überschrift.
+function Biz({
+  b,
+  ctl,
+  prev,
+  next,
+  narrow,
+  submittedAt,
+  loadError,
+  onRetry,
+}: {
+  b: Business
+  ctl: Ctl
+  prev: Business | null
+  next: Business | null
+  narrow: boolean
+  submittedAt: string | null
+  loadError: string | null
+  onRetry: () => void
+}) {
+  const pending = b.details !== undefined
   const { data, draft, lock } = ctl
   const sessions = [...b.sessions].sort((x, y) => y - x).map((s) => data.sessions[String(s)] ?? String(s))
   // KI-Lauf für dieses Geschäft gestartet: Ändert er die Datei, lehnte der Workflow einen Entwurf
@@ -1539,12 +1667,12 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
   const wholeBtn = (id: string) =>
     acting && !whole && !unrejected ? (
       fileRejected ? (
-        <button type="button" id={id} className="ki-btn ki-whole" onClick={() => ctl.resetWhole(b)}>
+        <button type="button" id={id} className="ki-btn ki-whole" disabled={pending} onClick={() => ctl.resetWhole(b)}>
           <Icon name="undo" />
           Ablehnung aufheben
         </button>
       ) : (
-        <button type="button" id={id} className="ki-btn ki-danger ki-whole" onClick={ctl.askWhole}>
+        <button type="button" id={id} className="ki-btn ki-danger ki-whole" disabled={pending} onClick={ctl.askWhole}>
           <Icon name="cross" />
           Ganzes Geschäft ablehnen
         </button>
@@ -1555,48 +1683,80 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
   // Karten der Textarten: mit Text, oder ohne Text zum Schreiben von Hand
   const cards = textual || handText
 
+  const head = (
+    <div className="ki-bizhead" ref={headRef}>
+      {narrow && (
+        <button type="button" className="ki-navbtn ki-back" onClick={ctl.back}>
+          <Icon name="left" />
+          Liste
+        </button>
+      )}
+      <h2 id="ki-biz-h" className="ki-biz-h" tabIndex={-1} ref={ctl.titleRef}>
+        {b.number ?? b.id}
+        <span className="ki-sr"> {b.title}</span>
+      </h2>
+      <span className="ki-bt" aria-hidden="true" title={b.title ?? undefined}>
+        {b.title}
+      </span>
+      <span className="ki-nav">
+        <button type="button" className="ki-navbtn" disabled={!prev} onClick={() => ctl.go(-1)} aria-label={`Voriges Geschäft${prev ? ` ${prev.number ?? prev.id}` : ''}`}>
+          <Icon name="left" />
+          <kbd aria-hidden="true">k</kbd>
+        </button>
+        <button type="button" className="ki-navbtn" disabled={!next} onClick={() => ctl.go(1)} aria-label={`Nächstes Geschäft${next ? ` ${next.number ?? next.id}` : ''}`}>
+          <kbd aria-hidden="true">j</kbd>
+          <Icon name="right" />
+        </button>
+      </span>
+      <span className="ki-whole-d">{wholeBtn('ki-whole-btn')}</span>
+    </div>
+  )
+  const intro = (
+    <>
+      <p className="ki-biz-title">{b.title}</p>
+      <p className="ki-links">
+        {b.url && (
+          <a href={b.url} rel="noopener noreferrer" target="_blank">
+            parlament.ch<span className="ki-sr"> (neues Fenster)</span>
+          </a>
+        )}
+        <a href={`/de/business/${b.id}/`} rel="noopener" target="_blank">
+          Auf der Website<span className="ki-sr"> (neues Fenster)</span>
+        </a>
+        <span>{sessions.join(', ')}</span>
+      </p>
+    </>
+  )
+
+  if (pending)
+    return (
+      <article className="ki-bizin is-pending" aria-labelledby="ki-biz-h">
+        {head}
+        <div className="ki-bizintro">
+          {intro}
+          <span className="ki-whole-m">{wholeBtn('ki-whole-btn-m')}</span>
+        </div>
+        {loadError ? (
+          <div className="ki-note ki-note-error" role="alert">
+            <p>
+              <strong>KI-Texte nicht geladen:</strong> {loadError}
+            </p>
+            <button type="button" className="ki-btn ki-small" onClick={onRetry}>
+              Noch einmal laden
+            </button>
+          </div>
+        ) : (
+          <p className="ki-empty">KI-Texte werden geladen …</p>
+        )}
+      </article>
+    )
+
   return (
     <article className="ki-bizin" aria-labelledby="ki-biz-h">
-      <div className="ki-bizhead" ref={headRef}>
-        {narrow && (
-          <button type="button" className="ki-navbtn ki-back" onClick={ctl.back}>
-            <Icon name="left" />
-            Liste
-          </button>
-        )}
-        <h2 id="ki-biz-h" className="ki-biz-h" tabIndex={-1} ref={ctl.titleRef}>
-          {b.number ?? b.id}
-          <span className="ki-sr"> {b.title}</span>
-        </h2>
-        <span className="ki-bt" aria-hidden="true" title={b.title ?? undefined}>
-          {b.title}
-        </span>
-        <span className="ki-nav">
-          <button type="button" className="ki-navbtn" disabled={!prev} onClick={() => ctl.go(-1)} aria-label={`Voriges Geschäft${prev ? ` ${prev.number ?? prev.id}` : ''}`}>
-            <Icon name="left" />
-            <kbd aria-hidden="true">k</kbd>
-          </button>
-          <button type="button" className="ki-navbtn" disabled={!next} onClick={() => ctl.go(1)} aria-label={`Nächstes Geschäft${next ? ` ${next.number ?? next.id}` : ''}`}>
-            <kbd aria-hidden="true">j</kbd>
-            <Icon name="right" />
-          </button>
-        </span>
-        <span className="ki-whole-d">{wholeBtn('ki-whole-btn')}</span>
-      </div>
+      {head}
 
       <div className="ki-bizintro">
-        <p className="ki-biz-title">{b.title}</p>
-        <p className="ki-links">
-          {b.url && (
-            <a href={b.url} rel="noopener noreferrer" target="_blank">
-              parlament.ch<span className="ki-sr"> (neues Fenster)</span>
-            </a>
-          )}
-          <a href={`/de/business/${b.id}/`} rel="noopener" target="_blank">
-            Auf der Website<span className="ki-sr"> (neues Fenster)</span>
-          </a>
-          <span>{sessions.join(', ')}</span>
-        </p>
+        {intro}
 
         {runAt && !submittedAt && canAct(b) && (
           <div className="ki-strip is-info">

@@ -113,13 +113,18 @@ def test_build_refuses_symlinks_and_missing_index(tmp_path):
 
 def test_build_leaves_out_files_only_for_logged_in_editors(tmp_path):
     dist = _site(tmp_path)
-    (dist / "redaktion" / "quellen").mkdir(parents=True)
+    (dist / "redaktion" / "quellen" / "ki-texte").mkdir(parents=True)
     (dist / "redaktion" / "index.php").write_text("<?php")
     (dist / "redaktion" / "ki-texte.json").write_text("{}")
     (dist / "redaktion" / "quellen" / "5216.json").write_text("{}")
+    (dist / "redaktion" / "quellen" / "ki-texte" / "5216.json").write_text("{}")
     out, manifest = _build(tmp_path, dist)
     assert "redaktion/index.php" in manifest["files"]
-    assert manifest["omitted"] == ["redaktion/ki-texte.json", "redaktion/quellen/5216.json"]
+    assert manifest["omitted"] == [
+        "redaktion/ki-texte.json",
+        "redaktion/quellen/5216.json",
+        "redaktion/quellen/ki-texte/5216.json",
+    ]
     with tarfile.open(out / paket.ARCHIVE) as tar:
         names = set(tar.getnames())
     assert not any(n.startswith("redaktion/quellen") or n.endswith("ki-texte.json") for n in names)

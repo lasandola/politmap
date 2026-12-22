@@ -403,7 +403,8 @@ def test_redaktion_htaccess_sends_dashboard_through_index():
     # Datei aus; «^» ist die Umleitung auf HTTPS und die letzte Regel nach index.php.
     # Die Bibliothek passkeys/ ebenso: Ihre PHP-Dateien führt der Server so nie direkt aus,
     # sie laufen nur per require aus index.php.
-    hidden = ["ki-texte.json", "quellen/5216.json", "lib.php", "editor.html"]
+    hidden = ["ki-texte.json", "quellen/5216.json", "quellen/ki-texte/5216.json"]
+    hidden += ["lib.php", "editor.html"]
     hidden.append("ki-vertrag.json")
     hidden += [name for name in REDAKTION_FILES if name.startswith("passkeys/")]
     assert "passkeys/WebAuthn.php" in hidden
@@ -431,6 +432,7 @@ def test_website_rebuilds_for_business_texts():
     assert "web/dist/redaktion/ki-texte.json" in run
     # Amtlicher Text zum Markieren von Belegen; ein Fehler nimmt ihn mit dem Dashboard weg
     assert "--sources web/dist/redaktion/quellen" in run
+    assert "--details web/dist/redaktion/quellen/ki-texte" in run
     assert 'rm -rf "$out" web/dist/redaktion/quellen' in run
     # Pushes mit GITHUB_TOKEN lösen nichts aus: texte.yml startet deploy.yml selbst, nur der
     # Job «uebernehmen» hat dafür actions: write.
@@ -461,7 +463,8 @@ def test_schedule_publish_without_ai_texts():
 def _smoke_site(tmp_path, exposed: str | None):
     """Gebauter Stand und ein kleiner Server, der ihn so ausliefert wie das Hosting.
 
-    exposed: «dashboard», «quellen», «quelle» bzw. «library» liefert ki-texte.json, die Datei
+    exposed: «details» und «detail» liefern die KI-Texte einer Session (direkt oder über
+    api/ki-texte), «dashboard», «quellen», «quelle» bzw. «library» liefert ki-texte.json, die Datei
     unter quellen/ (direkt oder über api/quelle) bzw. den Quelltext der Passkey-Bibliothek ohne
     Anmeldung aus (Server-Regeln greifen nicht). «gesperrt»: Die Redaktion kann ihre Vertragsdatei
     nicht lesen.
@@ -479,6 +482,9 @@ def _smoke_site(tmp_path, exposed: str | None):
     (site / "redaktion" / "ki-vertrag.json").write_text("{}", "utf-8")
     (site / "redaktion" / "quellen").mkdir()
     (site / "redaktion" / "quellen" / "5216.json").write_text('{"businesses": {}}', "utf-8")
+    (site / "redaktion" / "quellen" / "ki-texte").mkdir()
+    detail = site / "redaktion" / "quellen" / "ki-texte" / "5216.json"
+    detail.write_text('{"businesses": [1]}', "utf-8")
     (site / "redaktion" / "passkeys").mkdir()
     (site / "redaktion" / "passkey.js").write_text("start()", "utf-8")
     (site / "redaktion" / "passkeys" / "WebAuthn.php").write_text("<?php\nclass W {}\n", "utf-8")
@@ -507,6 +513,11 @@ def _smoke_site(tmp_path, exposed: str | None):
                 ("/redaktion/api/quelle/5216", "quelle"),
             ):
                 body = (site / "redaktion" / "quellen" / "5216.json").read_bytes()
+            elif (path, exposed) in (
+                ("/redaktion/quellen/ki-texte/5216.json", "details"),
+                ("/redaktion/api/ki-texte/5216", "detail"),
+            ):
+                body = detail.read_bytes()
             elif path == "/redaktion/" and exposed == "gesperrt":
                 # Hosting: 503; hier 200, damit curl nicht eine Minute lang wiederholt
                 body = b"<title>Redaktion nicht bereit</title>"
@@ -533,7 +544,19 @@ def _smoke_site(tmp_path, exposed: str | None):
 
 
 @pytest.mark.parametrize(
-    "exposed", [None, "dashboard", "quellen", "quelle", "library", "gesperrt", "rollback"]
+    "exposed",
+    [
+        None,
+        "dashboard",
+        "details",
+        "detail",
+        "quellen",
+        "quelle",
+        "library",
+        "gesperrt",
+        "rollback",
+        "rollback-ungeteilt",
+    ],
 )
 def test_smoke_fails_when_dashboard_is_public(tmp_path, exposed):
     import shutil
@@ -545,6 +568,9 @@ def test_smoke_fails_when_dashboard_is_public(tmp_path, exposed):
         # Älterer Build ohne quellen/ und Vertragsdatei: kein Fehler
         shutil.rmtree(site / "redaktion" / "quellen")
         (site / "redaktion" / "ki-vertrag.json").unlink()
+    if exposed == "rollback-ungeteilt":
+        # Build von vor der Teilung: quellen/ ohne ki-texte/
+        shutil.rmtree(site / "redaktion" / "quellen" / "ki-texte")
     url = f"http://127.0.0.1:{server.server_address[1]}"
     try:
         run = subprocess.run(
@@ -556,7 +582,7 @@ def test_smoke_fails_when_dashboard_is_public(tmp_path, exposed):
         )
     finally:
         server.shutdown()
-    if exposed == "dashboard":
+    if exposed in ("dashboard", "details", "detail"):
         assert run.returncode == 1
         assert "Dashboard KI-Texte ohne Anmeldung" in run.stderr
     elif exposed in ("quellen", "quelle"):
@@ -570,7 +596,9 @@ def test_smoke_fails_when_dashboard_is_public(tmp_path, exposed):
         assert "ki-vertrag.json fehlt oder ist ungültig" in run.stderr
     else:
         assert run.returncode == 0, run.stderr
-        if exposed is None:
+        per_session = "Dashboard KI-Texte pro Session: ohne Anmeldung nicht abrufbar"
+        assert (per_session in run.stdout) == (exposed is None)
+        if exposed in (None, "rollback-ungeteilt"):
             assert "Amtlicher Text der Redaktion: ohne Anmeldung nicht abrufbar" in run.stdout
         else:
             assert "Amtlicher Text" not in run.stdout
