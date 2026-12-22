@@ -510,13 +510,13 @@ def raw(vid: str, number: int, business: int = BID) -> RawVote:
 
 
 def test_vote_number_against_raw(tmp_path):
-    snaps = {(5216, "20261220T080000Z"): Snap("NR", [raw("9001", 101), raw("9002", 102)])}
+    snaps = {("NR", 5216, "20261220T080000Z"): Snap("NR", [raw("9001", 101), raw("9002", 102)])}
     assert codes(run(tmp_path, snapshots=snaps)) == set()
-    snaps = {(5216, "20261220T080000Z"): Snap("NR", [raw("9001", 111), raw("9002", 102)])}
+    snaps = {("NR", 5216, "20261220T080000Z"): Snap("NR", [raw("9001", 111), raw("9002", 102)])}
     f = run(tmp_path, snapshots=snaps)
     assert codes(f) == {"vorlagen_vote_raw"}
     assert [(x.expected, x.actual) for x in f.errors()] == [(111, 101)]
-    snaps = {(5216, "20261220T080000Z"): Snap("NR", [raw("9001", 101, 1), raw("9002", 102)])}
+    snaps = {("NR", 5216, "20261220T080000Z"): Snap("NR", [raw("9001", 101, 1), raw("9002", 102)])}
     assert codes(run(tmp_path, snapshots=snaps)) == {"vorlagen_vote_raw"}
 
 
@@ -683,7 +683,7 @@ def test_vorlagen_findings_carry_target(tmp_path, mutate, code):
 
 
 def test_vote_raw_and_file_form_carry_target(tmp_path):
-    snaps = {(5216, "20261220T080000Z"): Snap("NR", [raw("9001", 111), raw("9002", 102)])}
+    snaps = {("NR", 5216, "20261220T080000Z"): Snap("NR", [raw("9001", 111), raw("9002", 102)])}
     f = run(tmp_path, snapshots=snaps)
     assert [(x.code, x.target) for x in f.errors()] == [("vorlagen_vote_raw", T)]
     doc = stored()

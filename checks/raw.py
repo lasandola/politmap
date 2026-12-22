@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
+from .config import council_slugs
 from .files import Unreadable, read_bytes, read_json, report_unreadable
 from .findings import Findings
 
@@ -295,18 +296,26 @@ def _organs(b: dict, lang: str) -> list[Organ]:
     return out
 
 
-def find_snapshot(root: Path, snapshot: str, session_id: int | None = None) -> Path | None:
-    """Snapshot-Ordner unter root suchen (Pipeline-Ablage oder entpacktes Release-Archiv)."""
+def find_snapshot(
+    root: Path, snapshot: str, session_id: int | None = None, council: str | None = None
+) -> Path | None:
+    """Snapshot-Ordner unter root suchen (Pipeline-Ablage oder entpacktes Release-Archiv).
+    council: Ordner, die nach der Ablage <rat>/session_<id>/<snapshot> dem anderen Rat gehören,
+    zählen nicht (beide Räte können im selben Augenblick geladen sein)."""
     # Ist session.json eines Kandidaten unlesbar, wirft read_json Unreadable: nicht raten.
     # Zuerst die bekannten Ablagen, erst dann den ganzen Baum (Legislatur: viele Dateien).
+    others = set(council_slugs()) - {council.lower()} if council else set()
+
+    def usable(p: Path) -> bool:
+        return p.absolute().parent.parent.name not in others and (p / "session.json").exists()
+
     direct = [root / snapshot]
     if session_id is not None:
         direct += [root / f"session_{session_id}" / snapshot]
         direct += [c / f"session_{session_id}" / snapshot for c in root.iterdir() if c.is_dir()]
-    candidates = [p for p in direct if (p / "session.json").exists()]
+    candidates = [p for p in direct if usable(p)]
     if not candidates:
-        found = root.rglob(snapshot)
-        candidates = [p for p in found if p.is_dir() and (p / "session.json").exists()]
+        candidates = [p for p in root.rglob(snapshot) if p.is_dir() and usable(p)]
     if session_id is not None:
         candidates = [
             p

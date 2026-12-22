@@ -4,12 +4,15 @@ Textbefunde (Entscheid E1): verify ... --text-findings <liste.json> schreibt die
 --withhold-texts der Pipeline; Exit 3, wenn der Lauf rot ist und jeder Fehler ein Textbefund.
 
 KI-Texte ohne Export: uv run python -m checks texts --raw <Ordner> [--files ...] [--json ...]
+
+Kennungen der Befunde mit Bedeutung: uv run python -m checks codes [Anfang ...]
 """
 
 import argparse
 import sys
 from pathlib import Path
 
+from .codes import listing
 from .files import Unreadable
 from .findings import combined_line, console_line
 from .verify import run
@@ -94,7 +97,16 @@ def main() -> int:
         help="Textdateien oder Ordner (Standard: alle unter content/businesses/)",
     )
     t.add_argument("--json", type=Path, help="Befunde als JSON-Liste für den Workflow")
+    c = sub.add_parser("codes", help="Kennungen der Befunde mit Schweregrad und Bedeutung")
+    c.add_argument("prefix", nargs="*", help="Nur Kennungen mit diesem Anfang, z. B. vorlagen_")
     args = parser.parse_args()
+    if args.command == "codes":
+        lines = listing(args.prefix)
+        if not lines:
+            print(f"Keine Kennung mit dem Anfang {', '.join(args.prefix)}", file=sys.stderr)
+            return 1
+        print("\n".join(lines))
+        return 0
     if args.command == "texts":
         return texts_main(parser, args)
     if args.latest_session and (args.raw or args.tag):

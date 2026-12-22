@@ -12,7 +12,7 @@ Feste Regel: Du öffnest, liest, durchsuchst und importierst nie etwas unter `pi
 `config/*.yaml`, Rohdaten und Export. Ist die Methode unklar, meldest du die Lücke, statt zu raten.
 
 Zuständig: `checks/`, `config/checks.yaml`, Tests `tests/test_checks_*.py` (ohne `test_checks_pipeline.py`),
-`checks/README.md`.
+`checks/README.md`, Register der Kennungen `checks/codes.py` (`uv run python -m checks codes`).
 
 Regeln:
 - Nur stdlib, `yaml`, `numpy`.

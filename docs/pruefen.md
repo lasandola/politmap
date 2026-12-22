@@ -83,7 +83,8 @@ KI-Texte ohne Export: `uv run python -m checks texts --raw data/raw [--files …
 Dateien unter `content/businesses/` mit den Regeln von `checks/` gegen die Rohdaten (Zitat im
 amtlichen Text jedes Snapshots mit dem Geschäft, Form der Textarten, die erscheinen; Namen von
 Ratsmitgliedern nur als Hinweis). Rohdaten lokal mit `uv run monitor texts download --legislature 52`.
-Aufruf, Kennungen und Ausgabe: `checks/README.md`, Abschnitt «KI-Texte ohne Export».
+Aufruf und Ausgabe: `checks/README.md`, Abschnitt «KI-Texte ohne Export». Kennungen mit Bedeutung:
+`uv run python -m checks codes text_ person_name`.
 
 Textbefund sperrt nur den Text (Entscheid E1): `checks verify … --text-findings <liste.json>`
 schreibt die Fehler, die nur einen KI-Text betreffen (Codes unter `text_findings` in
@@ -92,8 +93,8 @@ Pipeline. Exit 0 grün, 1 hart rot (mindestens ein anderer Fehler), 3 rot nur mi
 dann zweiter Export mit der Liste und erneut `checks verify … --withhold-texts <liste.json>`
 (keine genannte Textart darf Sätze haben, und jeder Vermerk `withheldByChecks` oder
 `textsWithheldByChecks` muss in der Liste stehen, sonst `text_withheld_unlisted`, Exit 1).
-Format und Kennungen: `checks/README.md`, Abschnitt
-«Textbefunde und zurückgehaltene Texte».
+Format: `docs/texte.md`, «Zurückgehalten von checks»; Regeln: `checks/README.md`, Abschnitt
+«Textbefunde und zurückgehaltene Texte». Kennungen: `uv run python -m checks codes`.
 
 Der Hook prüft heruntergeladene Exporte, nicht die Ausgabe des Codes im Commit. Für Änderungen in
 `pipeline/` zeigt `tests/test_checks_pipeline.py` Abweichungen. Bei einer Regeländerung (Version in
