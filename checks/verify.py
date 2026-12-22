@@ -86,6 +86,8 @@ from .withhold import (
     read_withhold_list,
 )
 
+SESSION_INDEX = "index.json"  # Sessionsliste beider Räte
+
 
 def _report_name() -> re.Pattern:
     """Name eines Berichts: <rat>-….json (auch Sachbereiche)."""
@@ -201,15 +203,32 @@ def latest_session_files(paths: list[Path], findings: Findings) -> list[Path]:
     return out
 
 
+def _current_folder(folder: Path, by_path: dict[Path, dict], current: str) -> bool:
+    return any(
+        p.parent == folder and _source(doc).get("rulesVersion") == current
+        for p, doc in by_path.items()
+    )
+
+
+def _session_indexes(
+    paths: list[Path], by_path: dict[Path, dict], current: str, loader: JsonFiles
+) -> list[tuple[str, object, bool]]:
+    """(Name, Inhalt, streng) der Sessionsliste index.json jedes Ordners, streng wie die
+    Dateien beider Räte. Eine unlesbare Liste meldet der Lader."""
+    out = []
+    for p in paths:
+        f = p / SESSION_INDEX
+        if p.is_dir() and f.is_file() and (got := loader.read(f)):
+            out.append((f.name, got[0], _current_folder(p, by_path, current)))
+    return out
+
+
 def _combined_documents(derived: list, by_path: dict[Path, dict], current: str) -> list:
     """(Name, Inhalt, streng) jeder abgeleiteten Datei für das Schema. Streng, wenn ein
     Sessionsbericht des Ordners mit den aktuellen Regeln rechnet (sie entstehen im selben Bau)."""
     out = []
     for d in derived:
-        strict = any(
-            p.parent == d.folder and _source(doc).get("rulesVersion") == current
-            for p, doc in by_path.items()
-        )
+        strict = _current_folder(d.folder, by_path, current)
         for name, doc in d.documents():
             # Stories und Stand tragen den Regelstand von combine selbst (rulesVersion)
             own = isinstance(doc, dict) and doc.get("kind") in ("stories", "stand")
@@ -638,6 +657,7 @@ def run(
         findings,
         combined=_combined_documents(derived, by_path, current),
         blocks=blocks,
+        session_indexes=_session_indexes(list(exports), by_path, current, loader),
     )
     report_skipped(blocks, findings)
     broken = {id(reports[rid]) for rid in blocks.reports}

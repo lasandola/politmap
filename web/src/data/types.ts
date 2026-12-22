@@ -895,7 +895,7 @@ export interface StoriesCouncil {
   status: Status
   sittingDays: string[]
   displayOrder: GroupCode[]
-  minVotes: number | null
+  minVotes: number
   // groups in displayOrder (nur ausgewertete Fraktionen); other: übrige Sitze, nur Anzahl
   seats: { total: number; groups: { code: GroupCode; abbr: LocalizedText; seats: number }[]; other: number }
 }
@@ -1035,7 +1035,7 @@ export interface StoryVote {
     qualifiedMajority: boolean
   }
   // nur ausgewertete Fraktionen, in displayOrder
-  groups: { group: GroupCode; yes: number; no: number; abstain: number; absent: number; position: Position | null }[]
+  groups: { group: GroupCode; yes: number; no: number; abstain: number; absent: number; position: Position }[]
   seatsWithoutGroup: number // nur Anzahl, nie ihre Stimme
   groupSumsMatch: boolean // false: «Säulen: nur Stimmen der Fraktionen»
   against: GroupCode[] // Fraktionen mit Position gegen das Ergebnis
@@ -1049,7 +1049,7 @@ export interface StoryPattern {
 
 export interface StoryPatternCouncil {
   counted: number
-  minVotes: number | null
+  minVotes: number
   belowMinimum: boolean
   top: {
     index: number

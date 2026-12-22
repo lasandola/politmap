@@ -76,7 +76,7 @@ erreichbar.
 `.githooks/pre-commit` startet `npm run --prefix web check:data`, wenn der Commit Daten, Regeln oder
 Texte berührt: Inhaltsprüfung, Ziffernprüfung der Oberflächentexte (`web/scripts/check-texts.mjs`),
 dann `checks verify` ohne Rohdaten über alle Exporte in `web/public/data/sessions/` (in der Cloud rund 50 s; ohne
-Exporte nur die Schema-Tests). Den Hook richtet `.claude/settings.json` beim Start jeder Session ein; von Hand:
+Exporte nur die Schema-Tests, samt Abgleich von `web/src/data/types.ts` mit `checks/schema/export.json`). Den Hook richtet `.claude/settings.json` beim Start jeder Session ein; von Hand:
 `git config core.hooksPath .githooks`.
 
 KI-Texte ohne Export: `uv run python -m checks texts --raw data/raw [--files …] [--json …]` prüft

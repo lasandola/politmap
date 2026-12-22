@@ -527,17 +527,33 @@ eine Warnung.
 
 Schema des Exports (P4, `export_schema.py`, `schema/export.json`): Allowlist der
 Exportschlüssel. Das Schema nennt für Sessionsbericht, Legislatur, Sachbereich, Kopfdatei
-(Bericht ohne `heads.without`), `index-<rat>.json` und die Dateien beider Räte (Arten
-`sessionBoth`, `legislatureBoth`, `businessShard` und `search`, streng, wenn ein Sessionsbericht des Ordners mit den
-aktuellen Regeln rechnet) die Pflichtfelder (`required`) und die
-erlaubten Felder (`optional`) auf oberster Ebene und in den verschachtelten Objekten (u. a.
-`source`, `groups[]`, `votes[]`, `businesses{}`, `patterns`, `Scale`, `headline`), je mit Typ
+(Bericht ohne `heads.without`), `index-<rat>.json`, die Sessionsliste `index.json`
+(`sessionIndex`, nur mit ihrem Ordner, nicht mit `--latest-session`; geprüft wird die Form, nicht
+der Inhalt gegen die Berichte) und die Dateien beider Räte (Arten `sessionBoth`,
+`legislatureBoth`, `businessShard`, `search`, `stories`, `stand` und `openBusinesses`, streng,
+wenn ein Sessionsbericht des Ordners mit den aktuellen Regeln rechnet) die Pflichtfelder
+(`required`) und die erlaubten Felder (`optional`) auf oberster Ebene und in den verschachtelten
+Objekten (u. a. `source`, `groups[]`, `votes[]`, `businesses{}`, `patterns`, `Scale`,
+`headline`), je mit Typ
 (`string`, `number`, `boolean`, `null`, `object`, `array`, Listen `[]X`, Zuordnungen `{}X`,
 Varianten `A|B`). Grundlage sind `web/src/data/types.ts` und echte Exporte; wo der Export mehr
-hat als `types.ts` (z. B. `votes[].sessionId`, `null` in `votes[].business`), gilt der Export.
+hat als `types.ts`, gilt der Export (die Fälle stehen in `KNOWN`, siehe unten).
 Felder, die `types.ts` als optional führt, die der aktuelle Regelstand aber immer schreibt
-(`patterns`, `headline`, `displayOrder`, `updates` u. a.), sind Pflicht. Ein Test hält fest,
-dass jedes Pflichtfeld der obersten Ebene aus `types.ts` im Schema Pflicht ist.
+(`patterns`, `headline`, `displayOrder`, `updates` u. a.), sind Pflicht.
+
+Abgleich mit `types.ts` (`tests/test_checks_schema.py`, Leser in `tests/ts_contract.py`): Jede
+Dateiart ausser `openBusinesses` (die Website liest sie nicht) wird auf jeder Ebene verglichen:
+Feldnamen, Pflicht oder optional, Grundtyp samt `null`. Begründete Abweichungen stehen in `KNOWN` und
+`OPTIONAL_FOR_OLDER_EXPORTS`; der Vergleich ist genau, auch ein überholter Eintrag macht den Test
+rot. Ein neuer Typ, eine neue Dateiart oder ein Objekt, das nirgends verglichen wird, ebenso. Der
+Leser kennt nur die TypeScript-Formen, die `types.ts` braucht, und bricht bei jeder anderen ab.
+Das Schema kennt für die Karten der Stories nur ein gemeinsames Objekt. Welche Felder zu welcher
+Karte gehören, steht darum in `CARD_FIELDS`, verglichen mit `types.ts` und mit den Karten, die
+`stories.py` nachrechnet. Die Spalten einer Zeile im Suchindex (die Website liest nach Position)
+stehen mit Typ in `SEARCH_COLUMNS`, verglichen mit `types.ts` und `COLUMNS` in `search.py`.
+Nicht verglichen: Werte fester Listen (`'yes' | 'no'`; das Schema führt sie als `string`; nur
+`kind` wird geprüft) und vertauschte Spalten mit gleichem Typ (`number`, `title`, `type`), weil
+das Tupel in `types.ts` keine Namen trägt.
 
 | Kennung | Befund |
 |---|---|

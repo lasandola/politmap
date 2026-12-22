@@ -20,14 +20,17 @@
     "vorlagenWithheldByChecks (Schema 1.15.0, docs/texte.md «Zurückgehalten von checks»): Codes, sortiert, ohne Doppel, nie zusammen mit vorlagen; Deckung durch die Liste prüft checks.",
     "VorlagenDebate (Schema 1.16.0, docs/texte.md «Kurzbeschriebe zu Vorlagen», Export Punkt 7): council und date einer Debatte nur zusammen und nur gültig, sonst fehlen beide; das prüft checks/vorlagen.py (vorlagen_source).",
     "stand (stand-<id>.json) und openBusinesses (<rat>-leg<n>-open.json), Schema 1.17.0, Regeln 0.18.0: docs/methode.md «Stand heute je Vorlage und Vorstoss»; state decided, agreed, open, mandate, closed, failed, recommendation; next NR, SR, conciliation, finalVote, committee oder null; Zustände und Fassungen prüft checks (eigener Auftrag).",
+    "sessionIndex (index.json), Schema 1.18.0: Liste der Sessionen beider Räte ohne kind; leer im Repo (Platzhalter). Dazu genauere Typen: Geschäftstyp in businesses/<k>.json, Zeilen des Suchindex, number, title und result der Stories.",
+    "tests/test_checks_schema.py vergleicht jede Dateiart auf jeder Ebene mit web/src/data/types.ts; begründete Abweichungen stehen dort.",
     "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
   ],
-  "version": "1.17.0",
+  "version": "1.18.0",
   "files": {
     "session": "SessionReport",
     "legislature": "LegislatureReport",
     "topic": "TopicReport",
     "index": "ScopeIndex",
+    "sessionIndex": "SessionIndex",
     "sessionBoth": "SessionBoth",
     "legislatureBoth": "LegislatureBoth",
     "businessShard": "BusinessShard",
@@ -668,14 +671,22 @@
         "share": "number|null"
       }
     },
-    "IndexSession": {
+    "SessionIndex": {
+      "required": {"sessions": "[]#SessionRef"}
+    },
+    "SessionRef": {
       "required": {
         "id": "string",
         "council": "string",
         "title": "#LocalizedText",
         "start": "string",
         "end": "string",
-        "status": "string",
+        "status": "string"
+      }
+    },
+    "IndexSession": {
+      "extends": "SessionRef",
+      "required": {
         "legislature": "number",
         "sessionType": "string|null",
         "counted": "number",
@@ -860,7 +871,7 @@
       "required": {"name": "string", "report": "string"}
     },
     "ShardBusinessEntry": {
-      "required": {"id": "number", "number": "string|null", "title": "#LocalizedText", "type": "object|null", "topicFields": "[]string"},
+      "required": {"id": "number", "number": "string|null", "title": "#LocalizedText", "type": "#BusinessType|null", "topicFields": "[]string"},
       "optional": {"officialTopics": "[]string", "urls": "#BusinessUrls", "authority": "#LocalizedText", "committees": "[]#LocalizedText", "author": "#Author", "status": "#LocalizedText", "officialSummaryHtml": "#LocalizedText", "texts": "#BusinessTexts", "textsWithheldByChecks": "#TextsWithheldByChecks", "drafts": "[]#BusinessDraft", "vorlagen": "#BusinessVorlagen", "vorlagenWithheldByChecks": "[]string"}
     },
     "ShardGroup": {
@@ -906,7 +917,7 @@
         "topicFieldsVersion": "string|null",
         "topicFields": "[]#SearchTopicField",
         "columns": "[]string",
-        "businesses": "[][]any"
+        "businesses": "[][](number|string|null|[]string|{}number)"
       }
     },
     "SearchTopicField": {
@@ -979,8 +990,8 @@
         "councils": "{}(#StoriesCardCouncil|[]string|number)",
         "headlines": "[]#StoriesHeadline",
         "businessId": "number",
-        "number": "string|null",
-        "title": "#LocalizedText|null",
+        "number": "string",
+        "title": "#LocalizedText",
         "draft": "#StoriesDraft",
         "businessType": "#BusinessType|null",
         "basis": "string",
@@ -1003,8 +1014,8 @@
       "required": {
         "council": "string",
         "businessId": "number",
-        "number": "string|null",
-        "title": "#LocalizedText|null",
+        "number": "string",
+        "title": "#LocalizedText",
         "draft": "#StoriesDraft",
         "businessType": "#BusinessType|null",
         "basis": "string",
@@ -1035,8 +1046,8 @@
         "top": "#StoriesTop|null",
         "other": "#StoriesOther",
         "businessId": "number",
-        "number": "string|null",
-        "title": "#LocalizedText|null",
+        "number": "string",
+        "title": "#LocalizedText",
         "debateDay": "number",
         "debateDays": "number",
         "closest": "#StoriesVote|null"
@@ -1055,11 +1066,22 @@
         "voteType": "string",
         "subject": "#LocalizedText|null",
         "draft": "#Draft|null",
-        "result": "#VoteResult",
+        "result": "#StoriesVoteResult",
         "groups": "[]#StoriesVoteGroup",
         "seatsWithoutGroup": "number",
         "groupSumsMatch": "boolean",
         "against": "[]string"
+      }
+    },
+    "StoriesVoteResult": {
+      "required": {
+        "yes": "number",
+        "no": "number",
+        "abstain": "number",
+        "absent": "number",
+        "president": "number",
+        "outcome": "string",
+        "qualifiedMajority": "boolean"
       }
     },
     "StoriesVoteGroup": {

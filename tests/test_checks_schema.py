@@ -10,6 +10,20 @@ import re
 from pathlib import Path
 
 import pytest
+from test_checks_stories import _folder, _load, _reports
+from ts_contract import (
+    NOT_IN_SCHEMA,
+    NOT_IN_TYPES,
+    ONLY_SCHEMA_OPTIONAL,
+    ONLY_TYPES_OPTIONAL,
+    TYPE,
+    SchemaShapes,
+    TsError,
+    TsTypes,
+    compare,
+    union,
+    variant_fields,
+)
 
 from checks.config import load_rules
 from checks.export_schema import (
@@ -21,6 +35,7 @@ from checks.export_schema import (
 )
 from checks.findings import Findings
 from checks.heads import DROPPED
+from checks.search import COLUMNS
 from checks.verify import run
 
 TYPES_TS = Path("web/src/data/types.ts")
@@ -29,58 +44,330 @@ CURRENT = load_rules().version
 CODES = {"schema_missing_key", "schema_unknown_key", "schema_type", "schema_person_key"}
 
 
-# Datenvertrag aus types.ts (Textvergleich der Interface-Felder auf oberster Ebene) ----------
+# Datenvertrag aus types.ts: jede Dateiart, jede Ebene (tests/ts_contract.py) ---------------
+
+# Typ in types.ts -> Arten im Schema (files). AggregateReport deckt zwei Arten ab: Pflicht ist
+# dort, was in beiden Pflicht ist (topicId nur Sachbereich, perSession nur Legislatur).
+FILE_TYPES = {
+    "SessionReport": ("session",),
+    "AggregateReport": ("legislature", "topic"),
+    "ScopeIndex": ("index",),
+    "SessionIndex": ("sessionIndex",),
+    "SessionBoth": ("sessionBoth",),
+    "LegislatureBoth": ("legislatureBoth",),
+    "BusinessShard": ("businessShard",),
+    "SearchIndex": ("search",),
+    "Stories": ("stories",),
+    "StandFile": ("stand",),
+}
+HEAD_TYPES = {"SessionHead": ("session",), "AggregateHead": ("legislature", "topic")}
+# Arten ohne Typ in types.ts: Die Website liest sie nicht (Eingabe von monitor combine)
+KINDS_WITHOUT_TYPE = {"openBusinesses"}
+# Typen, die in keiner Datei vorkommen: Sammelnamen der Website
+TYPES_WITHOUT_FILE = {"Report", "ReportHead", "ReportKind"}
+
+# Begründete Abweichungen. Der Vergleich ist genau: Eine neue Abweichung macht den Test rot, ein
+# Eintrag, der nicht mehr zutrifft, auch.
+# In types.ts optional, weil ältere Exporte das Feld nicht haben; beim aktuellen Regelstand Pflicht
+OPTIONAL_FOR_OLDER_EXPORTS = {
+    "BothFinalVote": "filtered pattern",
+    "Business": "topicFields",
+    "CompactVote": "pattern",
+    "Headline": "coverage",
+    "LegislatureBothSession": "finalVotes",
+    "ReportBase": "crossCampScale displayOrder headline majoritySide patterns topBusiness "
+    "topicFieldStats topicFields updates",
+    "SessionReport": "lastVoteAt",
+    "ShardBusiness": "stand standAsOf",
+    "ShardBusinessEntry": "topicFields",
+    "StoriesRules": "contestedWeight effortCap effortWeight kindWeights maxAlso maxDecisions "
+    "maxSessionDecisions",
+    "Vote": "pattern",
+}
+KNOWN = {
+    (ONLY_TYPES_OPTIONAL, f"{obj}.{key}")
+    for obj, keys in OPTIONAL_FOR_OLDER_EXPORTS.items()
+    for key in keys.split()
+} | {
+    # erlaubt, aber im Export nicht geschrieben (Stand Regeln 0.19.0)
+    (NOT_IN_TYPES, "IndexLegislature.topBusiness"),
+    # Karten bis Regeln 0.14.0, die Website blendet solche Dateien aus (lib/stories.ts)
+    (NOT_IN_TYPES, "StoriesCard.field"),
+    (NOT_IN_TYPES, "StoriesCardCouncil.businesses"),
+    (NOT_IN_TYPES, "StoriesCardCouncil.perBusiness"),
+    (TYPE, "StoriesCard.councils{} (types.ts object, Schema array|number|object)"),
+}
 
 
-def _interface(name: str) -> tuple[dict[str, bool], str]:
-    """Felder eines Interface (Name -> optional) und seine Kopfzeile bis zur Klammer."""
+def _differences(text: str, schema: ExportSchema) -> tuple[set, TsTypes, SchemaShapes]:
+    ts, shapes = TsTypes(text), SchemaShapes(schema)
+    out = set()
+    for types, head in ((FILE_TYPES, False), (HEAD_TYPES, True)):
+        for name, kinds in types.items():
+            both = union(shapes.shape(schema.files[k], head) for k in kinds)
+            out |= compare(ts.shape(name), both, name)
+    return out, ts, shapes
+
+
+def test_types_ts_matches_schema_on_every_level():
+    """Feldnamen, Pflicht oder optional und Grundtyp jeder Dateiart, auch verschachtelt."""
+    out, ts, shapes = _differences(TYPES_TS.read_text(encoding="utf-8"), SCHEMA)
+    assert out - KNOWN == set(), "neue Abweichung zwischen types.ts und export.json"
+    assert KNOWN - out == set(), "Ausnahme trifft nicht mehr zu, aus der Liste nehmen"
+    # Nichts bleibt unverglichen: jede Art, jeder Typ, jedes Objekt des Schemas
+    kinds = {k for ks in FILE_TYPES.values() for k in ks}
+    assert kinds | KINDS_WITHOUT_TYPE == set(SCHEMA.files)
+    assert set(ts.decls) - ts.visited == TYPES_WITHOUT_FILE
+    for kind in KINDS_WITHOUT_TYPE:
+        shapes.shape(SCHEMA.files[kind])
+    assert set(SCHEMA.objects) == shapes.visited
+
+
+def test_types_ts_kind_matches_file_kind():
+    """Der Wert von kind in types.ts ist die Art im Schema (index und index.json ohne kind)."""
+    ts = TsTypes(TYPES_TS.read_text(encoding="utf-8"))
+    for name, kinds in {**FILE_TYPES, **HEAD_TYPES}.items():
+        obj = ts.shape(name).obj
+        assert obj is not None
+        if name in ("ScopeIndex", "SessionIndex"):
+            assert "kind" not in obj.fields
+        else:
+            assert obj.fields["kind"][1].literals == set(kinds), name
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "expected"),
+    [
+        # tief verschachtelt: Feld fehlt, heisst anders, ist neu
+        ("    agreementIndex: number | null\n", "", (NOT_IN_TYPES, "VoteGroup.agreementIndex")),
+        ("  rejectedBy?:", "  refusedBy?:", (NOT_IN_SCHEMA, "StandEntry.refusedBy")),
+        ("{ sitting: boolean }>>", "{ sitting: boolean; closed: boolean }>>",
+         (NOT_IN_SCHEMA, "StoriesCardCouncil.closed")),
+        ("  minGroupSize: number\n", "  minGroupSize: number\n  extra?: string\n",
+         (NOT_IN_SCHEMA, "ScopeIndex.extra")),
+        # Pflicht und optional
+        ("; standAsOf: string }>", "; standAsOf?: string }>",
+         (ONLY_TYPES_OPTIONAL, "StandBusiness.standAsOf")),
+        ("  facts: AiFact[]", "  facts?: AiFact[]", (ONLY_TYPES_OPTIONAL, "AiSentence.facts")),
+        ("  fileHash?: string // Datei", "  fileHash: string // Datei",
+         (ONLY_SCHEMA_OPTIONAL, "BusinessTexts.fileHash")),
+        # Grundtyp, auch null, Listen und Zuordnungen
+        ("  shards: number", "  shards: string",
+         (TYPE, "BusinessShard.shards (types.ts string, Schema number)")),
+        ("  opposed: boolean[]", "  opposed: boolean",
+         (TYPE, "LegislatureBothSession.opposed (types.ts boolean, Schema array)")),
+        ("counts: Record<string, number>", "counts: Record<string, string>",
+         (TYPE, "IndexTopic.counts{} (types.ts string, Schema number)")),
+        ("  snapshotUrl: string | null", "  snapshotUrl: string",
+         (TYPE, "Source.snapshotUrl (types.ts string, Schema null|string)")),
+        ("Record<string, number>, number]", "Record<string, number>, boolean]",
+         None),  # Spalten einer Zeile: siehe expected unten
+        ("  status: Status\n}\n\nexport interface SourceInfo",
+         "  status: number\n}\n\nexport interface SourceInfo",
+         (TYPE, "SessionRef.status (types.ts number, Schema string)")),
+    ],
+)  # fmt: skip
+def test_types_ts_mutation(old, new, expected):
     text = TYPES_TS.read_text(encoding="utf-8")
-    m = re.search(rf"^export interface {name}\b(?P<head>[^{{]*)\{{\n(?P<body>.*?)^\}}", text,
-                  re.S | re.M)  # fmt: skip
-    assert m, name
-    fields = {
-        f.group(1): bool(f.group(2)) for f in re.finditer(r"^  (\w+)(\?)?:", m.group("body"), re.M)
-    }
-    return fields, m.group("head")
+    assert old in text
+    out, *_ = _differences(text.replace(old, new, 1), SCHEMA)
+    expected = expected or (TYPE, "SearchIndex.businesses[][] (types.ts array|boolean|null|number"
+                            "|object|string, Schema array|null|number|object|string)")  # fmt: skip
+    assert expected in out - KNOWN
 
 
-def _omitted(head: str) -> set[str]:
-    m = re.search(r"Omit<\w+,\s*([^>]*)>", head)
-    return set(re.findall(r"'(\w+)'", m.group(1))) if m else set()
+# Karten der Stories: Das Schema führt ein gemeinsames Objekt (StoriesCard, StoriesCardCouncil,
+# StoriesItem). Welche Karte welche Felder hat, steht hier; «?» heisst optional. "" ist die Karte
+# selbst, councils und items sind die Objekte darin.
+_ITEM = "council businessId number title draft businessType basis class"
+CARD_FIELDS = {
+    "StoryOverview": {
+        "": "type scope sittingDay week weeks councils headlines?",
+        "councils": "sitting",
+    },
+    "StoryDecision": {
+        "": f"type scope {_ITEM} nextStep yesMeans? effort debateDay topicFields vote",
+    },
+    "StoryAlsoDecided": {"": "type scope items", "items": f"{_ITEM} vote yesMeans?"},
+    "StoryWholeDay": {
+        "": "type scope councils",
+        "councils": "businessId number title votes debateDay debateDays closest",
+    },
+    "StorySessionDecisions": {"": "type scope items", "items": f"{_ITEM} date status"},
+    "StoryPattern": {
+        "": "type scope councils",
+        "councils": "counted minVotes belowMinimum top other",
+    },
+}
+NESTED = ("councils", "items")
+# Zeile im Suchindex: Spalte -> Typ in der Schreibweise des Schemas, die Website liest nach Position
+SEARCH_COLUMNS = {
+    "id": "number",
+    "number": "string|null",
+    "title": "string|null",
+    "type": "string|null",
+    "topicFields": "[]string",
+    "votes": "{}number",
+    "last": "number",
+}
 
 
-def _contract() -> dict[str, dict[str, bool]]:
-    session, _ = _interface("SessionReport")
-    aggregate, head = _interface("AggregateReport")
-    inherited = {k: v for k, v in session.items() if k not in _omitted(head)}
-    index, _ = _interface("ScopeIndex")
-    return {
-        "session": session,
-        "legislature": {**inherited, **aggregate},
-        "topic": {**inherited, **aggregate},
-        "index": index,
-    }
+def _card_differences(text: str) -> set[tuple[str, str]]:
+    """Abweichungen der Karten von CARD_FIELDS (Karte, Feld) und ihrer Typen vom Schema."""
+    ts, out = TsTypes(text), set()
+    schema = SchemaShapes(SCHEMA).shape("StoriesCard")
+    cards = ts.variants("StoryCard")
+    for name in cards.keys() | CARD_FIELDS.keys():
+        have = variant_fields(cards[name], NESTED) if name in cards else {}
+        want = CARD_FIELDS.get(name, {})
+        for part in have.keys() | want.keys():
+            fields = set(have.get(part, "").split()) ^ set(want.get(part, "").split())
+            out |= {(f"{name}.{part}".rstrip("."), f) for f in fields}
+        if name in cards:
+            types = compare(cards[name], schema, name) - KNOWN
+            out |= {(name, where) for kind, where in types if kind == TYPE}
+    return out
 
 
-@pytest.mark.parametrize("kind", ["session", "legislature", "topic", "index"])
-def test_types_ts_fields_in_schema(kind):
-    """Jedes Pflichtfeld aus types.ts ist im Schema Pflicht, jedes andere Feld erlaubt."""
-    obj = SCHEMA.objects[SCHEMA.files[kind]]
-    fields = _contract()[kind]
-    required = {k for k, optional in fields.items() if not optional}
-    assert required - set(obj.required) == set()
-    # AggregateReport deckt Legislatur und Sachbereich ab (topicId nur Sachbereich,
-    # perSession nur Legislatur): erlaubt in mindestens einer der beiden Arten
-    kinds = ("legislature", "topic") if kind in ("legislature", "topic") else (kind,)
-    allowed = set().union(*(SCHEMA.objects[SCHEMA.files[k]].keys for k in kinds))
-    assert set(fields) - allowed == set()
+def _column_differences(text: str) -> list[str]:
+    ts, shapes = TsTypes(text), SchemaShapes(SCHEMA)
+    have = ts.columns("SearchRow")
+    if len(have) != len(SEARCH_COLUMNS):
+        return [f"{len(have)} Spalten"]
+    return [
+        col
+        for shape, (col, spec) in zip(have, SEARCH_COLUMNS.items(), strict=True)
+        if compare(shape, shapes._spec(parse_spec(spec)), col)
+    ]
 
 
-def test_heads_drop_what_types_ts_drops():
+def test_story_cards_match_types_ts():
     text = TYPES_TS.read_text(encoding="utf-8")
-    m = re.search(r"export type SessionHead = (Omit<SessionReport, [^>]*>)", text)
-    assert m
-    assert set(SCHEMA.head_without) == _omitted(m.group(1)) == set(DROPPED)
+    assert _card_differences(text) == set()
+    # Keine andere Vereinigung von Objekten und kein anderes Tupel bleibt ungenau verglichen
+    _, ts, _ = _differences(text, SCHEMA)
+    assert ts.object_unions == [ts.decls["StoryCard"]]
+    assert ts.tuples == [ts.decls["SearchRow"]]
+
+
+def test_story_cards_match_recomputed_cards(tmp_path):
+    """CARD_FIELDS gegen die Karten, die checks/stories.py nachrechnet: jede Karte kommt vor, mit
+    allen Pflichtfeldern und ohne weitere; jedes optionale Feld kommt mindestens einmal vor."""
+    ts = TsTypes(TYPES_TS.read_text(encoding="utf-8"))
+    names = {}
+    for name, shape in ts.variants("StoryCard").items():
+        assert shape.obj is not None
+        (card_type,) = shape.obj.fields["type"][1].literals
+        names[card_type] = name
+    seen: dict[tuple[str, str], list[set]] = {}
+    for stack in _load(_folder(tmp_path, _reports()))["stacks"]:
+        for card in stack["cards"]:
+            name = names[card["type"]]
+            seen.setdefault((name, ""), []).append(set(card))
+            for part in NESTED:
+                values = card.get(part) or []
+                for v in values.values() if isinstance(values, dict) else values:
+                    seen.setdefault((name, part), []).append(set(v))
+    assert set(seen) == {(n, part) for n, parts in CARD_FIELDS.items() for part in parts}
+    for (name, part), keys in seen.items():
+        fields = CARD_FIELDS[name][part].split()
+        required = {f for f in fields if not f.endswith("?")}
+        assert set.union(*keys) == {f.rstrip("?") for f in fields}, (name, part)
+        assert required <= set.intersection(*keys), (name, part)
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "expected"),
+    [
+        ("  effort: number // Abst", "  effort?: number // Abst", ("StoryDecision", "effort?")),
+        # Feld, das eine andere Karte kennt
+        ("  type: 'pattern'\n", "  type: 'pattern'\n  week: number\n", ("StoryPattern", "week")),
+        ("  belowMinimum: boolean\n  top: {", "  belowMinimum: boolean\n  votes: number\n  top: {",
+         ("StoryPattern.councils", "votes")),
+        ("    date: string // Tag des Haupt", "    date?: string // Tag des Haupt",
+         ("StorySessionDecisions.items", "date?")),
+        ("  | StoryWholeDay\n", "", ("StoryWholeDay.councils", "closest")),
+        # Typ nur in einer Karte enger, die Vereinigung bleibt gleich
+        ("  businessType: { code: string; label: LocalizedText } | null\n  basis: DecisionBasis\n"
+         "  class: DecisionClass\n  nextStep",
+         "  businessType: { code: string; label: LocalizedText }\n  basis: DecisionBasis\n"
+         "  class: DecisionClass\n  nextStep",
+         ("StoryDecision", "StoriesCard.businessType (types.ts object, Schema null|object)")),
+    ],
+)  # fmt: skip
+def test_story_card_mutation(old, new, expected):
+    text = TYPES_TS.read_text(encoding="utf-8")
+    assert text.count(old) == 1
+    assert expected in _card_differences(text.replace(old, new))
+
+
+def test_search_columns_match_types_ts():
+    assert list(SEARCH_COLUMNS) == COLUMNS
+    assert _column_differences(TYPES_TS.read_text(encoding="utf-8")) == []
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "expected"),
+    [
+        ("SearchRow = [number, string | null, ", "SearchRow = [number, ", ["6 Spalten"]),
+        ("Record<string, number>, number]", "Record<string, number>, number, number]",
+         ["8 Spalten"]),
+        ("string[], Record<string, number>, number]", "Record<string, number>, string[], number]",
+         ["topicFields", "votes"]),
+        ("SearchRow = [number, string | null,", "SearchRow = [number, string,", ["number"]),
+        ("Record<string, number>, number]", "Record<string, number>, string]", ["last"]),
+    ],
+)  # fmt: skip
+def test_search_columns_mutation(old, new, expected):
+    text = TYPES_TS.read_text(encoding="utf-8")
+    assert text.count(old) == 1
+    assert _column_differences(text.replace(old, new)) == expected
+
+
+@pytest.mark.parametrize(
+    ("obj", "part", "key", "spec", "expected"),
+    [
+        ("StoriesScale", "required", "digits", "number", (NOT_IN_TYPES, "StoriesScale.digits")),
+        ("VorlagenDebate", "optional", "date", "number",
+         (TYPE, "VorlagenDebate.date (types.ts string, Schema number)")),
+        ("BothPatternItem", "required", "share", None, (NOT_IN_SCHEMA, "BothPatternItem.share")),
+        ("SessionBoth", "required", "reports", "[]string",
+         (TYPE, "SessionBoth.reports (types.ts object, Schema array)")),
+    ],
+)  # fmt: skip
+def test_schema_mutation(obj, part, key, spec, expected):
+    raw = load_schema()
+    raw["objects"][obj][part].pop(key, None)
+    if spec is not None:
+        raw["objects"][obj][part][key] = spec
+    out, *_ = _differences(TYPES_TS.read_text(encoding="utf-8"), ExportSchema(raw))
+    assert expected in out - KNOWN
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "export type A = Readonly<B>",
+        "export type A = keyof B",
+        "export interface A { [key: string]: number }",
+        "export interface A { a: number b: string }",
+        "export interface A { a: number; a: string }",
+        "export type A = Omit<B, 'x'>\nexport interface B { a: number }",
+        "export type A = Fehlt",
+        "export type A = B['x']\nexport interface B { a: number }",
+        "export type A = A[]",
+        "export interface A { b: B | null }\nexport interface B { a?: A }",
+        "export const a = 1",
+    ],
+)
+def test_unknown_typescript_is_an_error(text):
+    """Was der Leser nicht versteht, bricht ab, statt unverglichen zu bleiben."""
+    with pytest.raises(TsError):
+        TsTypes(text).shape("A")
+
+
+def test_heads_drop_the_same_fields():
+    assert set(SCHEMA.head_without) == set(DROPPED)
 
 
 def test_schema_is_versioned_and_complete():
@@ -343,6 +630,33 @@ def test_run_reports_schema(tmp_path):
     assert all(f.check == "P4" for f in findings.items if f.code in CODES)
     assert meta["schema_version"] == SCHEMA.version
     assert "Schema des Exports" in (tmp_path / "out" / "pruefbericht.md").read_text("utf-8")
+
+
+def test_run_checks_session_index(tmp_path):
+    """index.json (Sessionsliste): Platzhalter grün, falsches Feld rot, ältere Regeln Hinweis."""
+    ref = _example(("ref", "SessionRef"))
+
+    def codes(doc: object, version: str = CURRENT) -> tuple[set, set]:
+        report = example("session", version=version)
+        (tmp_path / "nr-5216.json").write_text(json.dumps(report), encoding="utf-8")
+        (tmp_path / "index.json").write_text(json.dumps(doc), encoding="utf-8")
+        items = [
+            x for x in run([tmp_path], None, None)[0].items if x.where.startswith("index.json")
+        ]
+        return ({(x.code, x.where) for x in items if x.severity == "error"},
+                {x.code for x in items if x.severity == "info"})  # fmt: skip
+
+    assert codes({"sessions": []}) == codes({"sessions": [ref]}) == (set(), set())
+    bad = {"sessions": [{**{k: v for k, v in ref.items() if k != "status"}, "start": 1, "x": 1}]}
+    assert codes(bad)[0] == {
+        ("schema_missing_key", "index.json: sessions[].status"),
+        ("schema_type", "index.json: sessions[].start"),
+        ("schema_unknown_key", "index.json: sessions[].x"),
+    }
+    assert codes(bad, "0.0.1") == (
+        set(),
+        {"schema_missing_key", "schema_type", "schema_unknown_key"},
+    )
 
 
 def test_local_export_matches_schema():
