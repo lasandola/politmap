@@ -2,8 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { BallotIcon, BalanceIcon, DossierIcon, OverviewIcon, SearchIcon } from '../icons/nav'
 import { LANGS, catalogs, useI18n } from '../i18n'
 import { keyOf } from '../lib/keepStore'
+import { useNavGlide } from '../lib/navGlide'
 import { sectionPath, withLang } from '../lib/route'
-import { BRAND_AREA_EVENT, brandArea } from '../lib/useBrandBox'
+import { BRAND_AREA_EVENT, brandArea, settleHead } from '../lib/useBrandBox'
 import { BrandMark, BrandName } from './BrandMark'
 import { Link } from './Link'
 import { SiteSearch } from './SiteSearch'
@@ -71,15 +72,32 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
       if (bottom > brandArea.bottom) return true
       return brandArea.boxes.some((b) => b.right > r.left && b.left < r.right && b.top < bottom)
     }
-    const check = () => {
-      frame = 0
-      if (!(window.scrollY > 0 && sticky())) {
-        setGlass('')
-        return
-      }
+    const state = () => {
+      if (!(window.scrollY > 0 && sticky())) return ''
       // Pille und Kapsel wechseln zusammen: ein Glas für den ganzen Kopf
       const page = onPage(el.querySelector('.site-pill')?.getBoundingClientRect()) || onPage(el.querySelector('.stand-bar .stand-cap')?.getBoundingClientRect())
-      setGlass(page ? 'is-stuck nav-on-page cap-on-page' : 'is-stuck')
+      return page ? 'is-stuck nav-on-page cap-on-page' : 'is-stuck'
+    }
+    const check = () => {
+      frame = 0
+      setGlass(state())
+    }
+    // Neue Seite oder neuer Inhalt unter dem Kopf: Zustand im selben Schritt und ohne Farbübergang
+    // (data-settle), sonst stünde kurz weisse Schrift auf hellem Grund. Die Klassen setzt React danach
+    // gleich noch einmal. Beim Scrollen gilt der Übergang.
+    const settle = () => {
+      if (frame) cancelAnimationFrame(frame)
+      frame = 0
+      document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`)
+      const next = state()
+      const cls = next ? `site-header ${next}` : 'site-header'
+      if (el.className !== cls) {
+        el.setAttribute('data-settle', '')
+        el.className = cls
+        void getComputedStyle(el.querySelector('.site-pill') ?? el).backgroundColor
+        el.removeAttribute('data-settle')
+      }
+      setGlass(next)
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(check)
@@ -110,18 +128,24 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
     check()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', schedule, { passive: true })
-    window.addEventListener(BRAND_AREA_EVENT, schedule)
+    window.addEventListener(BRAND_AREA_EVENT, settle)
     opaque.addEventListener('change', schedule)
     el.addEventListener('focusin', onFocusIn)
     return () => {
       if (frame) cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', schedule)
-      window.removeEventListener(BRAND_AREA_EVENT, schedule)
+      window.removeEventListener(BRAND_AREA_EVENT, settle)
       opaque.removeEventListener('change', schedule)
       el.removeEventListener('focusin', onFocusIn)
     }
   }, [])
+  // Seitenwechsel, auch ohne Übergang und mit Zurück: erst der Zustand des Kopfs, dann gleitet die Auswahl
+  useLayoutEffect(() => settleHead(), [path])
+  const navRef = useRef<HTMLElement>(null)
+  const tabsRef = useRef<HTMLElement>(null)
+  useNavGlide(navRef, active)
+  useNavGlide(tabsRef, active)
   return (
     <header className={glass ? `site-header ${glass}` : 'site-header'} ref={ref}>
       <a className="skip-link" href="#main">
@@ -141,9 +165,9 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
             {m.pilot.label}
           </Link>
         </div>
-        <nav className="site-nav" aria-label={m.nav.label}>
+        <nav className="site-nav" ref={navRef} aria-label={m.nav.label}>
           {items.map((it) => (
-            <Link key={it.key} href={it.href} aria-current={active === it.key ? 'page' : undefined}>
+            <Link key={it.key} href={it.href} press aria-current={active === it.key ? 'page' : undefined}>
               {it.label}
             </Link>
           ))}
@@ -175,13 +199,13 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
       </div>
       {/* Handy: Tab-Leiste unten, dieselben Ziele wie oben plus Übersicht und Suche.
           Unter 641 px ersetzt sie das Menü im Kopf (styles.css). */}
-      <nav className="tabbar" aria-label={m.nav.tabs}>
-        <Link className="tab" href={homeHref} aria-current={active === 'home' ? 'page' : undefined}>
+      <nav className="tabbar" ref={tabsRef} aria-label={m.nav.tabs}>
+        <Link className="tab" press data-label={m.nav.home} href={homeHref} aria-current={active === 'home' ? 'page' : undefined}>
           <OverviewIcon />
           {m.nav.home}
         </Link>
         {items.map((it) => (
-          <Link key={it.key} className="tab" href={it.href} aria-current={active === it.key ? 'page' : undefined}>
+          <Link key={it.key} className="tab" press data-label={it.label} href={it.href} aria-current={active === it.key ? 'page' : undefined}>
             {it.key === 'report' ? <BalanceIcon /> : it.key === 'businesses' ? <DossierIcon /> : <BallotIcon />}
             {it.label}
           </Link>
@@ -189,6 +213,7 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
         <button
           type="button"
           className="tab"
+          data-label={m.nav.search}
           aria-haspopup="dialog"
           onClick={() => ref.current?.querySelector<HTMLButtonElement>('.search-btn')?.click()}
         >

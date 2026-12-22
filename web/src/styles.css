@@ -244,10 +244,34 @@ button { font: inherit; color: inherit; }
 /* Pilotbetrieb: eigene, ruhige Plakette (Umriss gestrichelt), nicht wie ein Datenstatus */
 .pilot-badge { font: 600 11px var(--sans); letter-spacing: 0.02em; color: var(--on-brand); text-decoration: none; border: 1px dashed var(--on-brand-line); border-radius: var(--r-pill); padding: 2px 8px; white-space: nowrap; }
 .pilot-badge:hover { color: var(--on-brand); border-color: var(--on-brand); }
-.site-nav { display: flex; gap: 6px; flex-wrap: wrap; flex: 1 1 auto; }
-.site-nav a { font: 700 15px var(--sans); color: var(--on-brand); text-decoration: none; padding: 8px 16px; border-radius: var(--r-pill); }
-.site-nav a:hover { color: var(--on-brand); background: var(--nav-hover, rgb(255 255 255 / 14%)); }
-.site-nav a[aria-current='page'] { background: var(--on-brand); color: var(--cornflower); }
+/* Auswahl der Navigation (Pille im Kopf, getönte Fläche in der Tab-Leiste): das ::before des Links, unter
+   der Schrift aller Links (die Navigation ist der Stapel). Beim Wechsel gleitet es (lib/navGlide.ts).
+   --nav-on sagt, wie weit ein Link auf der Fläche liegt, und mischt seine Schrift von --nav-ink zu
+   --nav-cur. Eigene Eigenschaften mit Typ, damit sie sich bewegen lassen; ein Übergang auf color selbst
+   liefe der Mischung hinterher. */
+@property --nav-on { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --nav-ink { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --nav-cur { syntax: '<color>'; inherits: true; initial-value: #003046; }
+.site-nav { display: flex; gap: 6px; flex-wrap: wrap; flex: 1 1 auto; isolation: isolate; }
+.site-nav a { font: 700 15px var(--sans); text-decoration: none; padding: 8px 16px; border-radius: var(--r-pill); }
+.site-nav a, .tabbar .tab {
+  position: relative; --nav-on: 0; --nav-ink: var(--on-brand); --nav-cur: var(--cornflower);
+  color: color-mix(in srgb, var(--nav-cur) calc(var(--nav-on) * 100%), var(--nav-ink));
+}
+.site-nav a::before, .tabbar .tab::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: var(--r-pill); background: var(--on-brand);
+  opacity: 0; transform-origin: 0 0; pointer-events: none;
+}
+.site-nav a[aria-current='page'], .tabbar .tab[aria-current='page'] { --nav-on: 1; }
+.site-nav a[aria-current='page']::before, .tabbar .tab[aria-current='page']::before { opacity: 1; }
+.site-nav a:not([aria-current='page']):hover { background: var(--nav-hover, rgb(255 255 255 / 14%)); }
+/* Gedrückt, sofort und ohne Übergang: data-pending setzt lib/route.ts, bis die neue Seite steht */
+.site-nav a:is(:active, [data-pending]) { box-shadow: inset 0 0 0 2px currentColor; transition: none; }
+.site-nav a:not([aria-current='page']):is(:active, [data-pending]) { background: var(--nav-hover, rgb(255 255 255 / 14%)); }
+/* Erzwungene Farben: Die Pille hat dort die Farbe des Grunds, die aktuelle Seite ist unterstrichen */
+@media (forced-colors: active) {
+  .site-nav a[aria-current='page'], .tabbar .tab[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+}
 .header-tools { display: flex; align-items: center; gap: 12px; margin-left: auto; }
 .lang-switch { display: flex; gap: 2px; }
 .lang-switch a { font: 600 13px var(--sans); color: var(--on-brand-sec); text-decoration: none; padding: 6px 6px; border-radius: var(--r-s); }
@@ -2009,14 +2033,14 @@ main.page.workshop { gap: 32px; padding-block: 40px 96px; }
 /* Übergänge (Bewegung, A104): Farbe, Rahmen und Deckkraft beim Zeigen und Wählen als kurze
    Rückmeldung; Hervorheben und Verblassen in der Dauer des Umschaltens. Was nur erscheint (Seite,
    Listenzeilen, Auswahlkarte), steht sofort da. Klappen und Tooltips melden sich kurz, höchstens 4 px. */
-a, button, input, .vote-row, .key-row, .pr-row, .biz-card, .topic-chip, .chip, .badge, .lang-switch a, .site-nav a {
+a, button, input, .vote-row, .key-row, .pr-row, .biz-card, .topic-chip, .chip, .badge, .lang-switch a {
   transition: background-color var(--motion-feedback) var(--ease-out), color var(--motion-feedback) var(--ease-out),
     border-color var(--motion-feedback) var(--ease-out), box-shadow var(--motion-feedback) var(--ease-out),
     opacity var(--motion-feedback) var(--ease-out), text-decoration-color var(--motion-feedback) var(--ease-out);
 }
 /* Hero der Startseite: Übergänge unverändert wie vor den Tokens, auch bei reduzierter Bewegung
    (docs/ui.md «Bewegung»: der Hero bleibt eigen). Gleiche Selektoren und Gewichte wie oben. */
-:where(.home-hero) a, :where(.home-hero) button, :where(.home-hero) input, :where(.home-hero) .vote-row, :where(.home-hero) .key-row, :where(.home-hero) .pr-row, :where(.home-hero) .biz-card, :where(.home-hero) .topic-chip, :where(.home-hero) .chip, :where(.home-hero) .badge, :where(.home-hero) .lang-switch a, :where(.home-hero) .site-nav a {
+:where(.home-hero) a, :where(.home-hero) button, :where(.home-hero) input, :where(.home-hero) .vote-row, :where(.home-hero) .key-row, :where(.home-hero) .pr-row, :where(.home-hero) .biz-card, :where(.home-hero) .topic-chip, :where(.home-hero) .chip, :where(.home-hero) .badge, :where(.home-hero) .lang-switch a {
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease,
     box-shadow 160ms ease, opacity 160ms ease, text-decoration-color 160ms ease;
 }
@@ -2032,10 +2056,29 @@ a, button, input, .vote-row, .key-row, .pr-row, .biz-card, .topic-chip, .chip, .
 .tip, .chart-tip { animation: tip-in var(--motion-feedback) var(--ease-out) both; }
 .guide-stage { animation-timing-function: var(--ease-out); }
 
-/* Seitenwechsel (lib/route.ts): die Seite überblendet, ohne zu verschieben. Kopf, Tab-Leiste und
-   Kapsel Datenstand tragen ihren Namen nur, wenn sie am selben Ort bleiben (lib/motion.ts). */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--motion-switch); animation-timing-function: var(--ease-out); }
+/* Seitenwechsel (lib/route.ts): Die neue Seite steht sofort da, die alte liegt darüber und blendet aus,
+   ohne zu verschieben. Ausgespart ist der Streifen des Kopfs (--header-h, weiche Kante; --vt-top setzt
+   lib/motion.ts): Dort liegt sofort das neue Rot, nie weisse Schrift auf hellem Grund. */
+@keyframes vt-out { to { opacity: 0; } }
 ::view-transition-group(*) { animation-duration: var(--motion-switch); animation-timing-function: var(--ease-out); }
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) {
+  --vt-edge: calc(var(--vt-top, 0px) + var(--header-h, 76px));
+  z-index: 1; mix-blend-mode: normal; animation: vt-out var(--motion-switch) var(--ease-out) both;
+  -webkit-mask-image: linear-gradient(transparent var(--vt-edge), #000 calc(var(--vt-edge) + 24px));
+  mask-image: linear-gradient(transparent var(--vt-edge), #000 calc(var(--vt-edge) + 24px));
+}
+/* Kopf, Kapsel Datenstand und Tab-Leiste bleiben durchgehend stehen: nur das neue Bild, es ist lebendig
+   und zeigt das Gleiten der Auswahl. Ihren Namen tragen sie nur, wenn sie am selben Ort bleiben
+   (lib/motion.ts); fällt eines weg (nur altes Bild), blendet es aus. */
+::view-transition-group(site-header), ::view-transition-group(stand-cap), ::view-transition-group(site-tabbar) { animation: none; }
+::view-transition-new(site-header), ::view-transition-new(stand-cap), ::view-transition-new(site-tabbar) { animation: none; opacity: 1; mix-blend-mode: normal; }
+::view-transition-old(site-header), ::view-transition-old(stand-cap), ::view-transition-old(site-tabbar) { display: none; }
+::view-transition-old(site-header):only-child, ::view-transition-old(stand-cap):only-child, ::view-transition-old(site-tabbar):only-child {
+  display: block; mix-blend-mode: normal; animation: vt-out var(--motion-feedback) var(--ease-out) both;
+}
+/* Das Bild der Tab-Leiste verliert ihre Unschärfe: Der Rahmen trägt sie (Werte wie .tabbar) */
+::view-transition-group(site-tabbar) { border-radius: 26px; -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
 
 /* Abstimmung nach der neuen Vision (PR 4): Satz mit Musterzeichen, Vergleich mit den Mustern, Halbrund daneben */
 main.page.vote-page { gap: 40px; padding-block: 28px 96px; }
@@ -3868,14 +3911,19 @@ main.page.rd-page { gap: 0; padding-block: 0; }
     padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); background: var(--panel); box-shadow: 0 -1px 0 var(--rule);
   }
   .tabbar .tab {
-    flex: 1 1 0; min-width: 0; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    padding: 4px 2px; border: 0; border-radius: var(--r-s); background: none; color: var(--sec); font: 500 12px/1.15 var(--font);
+    flex: 1 0 auto; min-width: 44px; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    padding: 4px 2px; border: 0; border-radius: 20px; background: none; font: 500 12px/1.15 var(--font);
     text-decoration: none; text-align: center; cursor: pointer; overflow-wrap: anywhere;
   }
-  .tabbar .tab svg { width: 24px; height: 24px; color: var(--muted-line); }
-  .tabbar .tab[aria-current='page'] { color: var(--primary); font-weight: 700; }
-  .tabbar .tab[aria-current='page'] svg { color: var(--primary); }
-  .tabbar .tab:hover { color: var(--ink); }
+  .tabbar .tab { --nav-ink: var(--sec); --nav-cur: var(--primary); --tab-tint: color-mix(in srgb, var(--primary) 10%, transparent); }
+  /* Breite nach der fetten Beschriftung (unsichtbar): Die Fläche fasst das Wort ganz, und beim Wechsel
+     verschiebt sich nichts */
+  .tabbar .tab::after { content: attr(data-label); content: attr(data-label) / ''; height: 0; margin-top: -3px; overflow: hidden; visibility: hidden; font-weight: 700; }
+  .tabbar .tab::before { border-radius: 20px; background: var(--tab-tint); }
+  .tabbar .tab svg { width: 24px; height: 24px; color: color-mix(in srgb, var(--nav-cur) calc(var(--nav-on) * 100%), var(--muted-line)); }
+  .tabbar .tab[aria-current='page'] { font-weight: 700; }
+  .tabbar .tab:hover { --nav-ink: var(--ink); }
+  .tabbar .tab:is(:active, [data-pending]) { --nav-ink: var(--primary); --nav-on: 1; background: var(--tab-tint); transition: none; }
   .tabbar .tab:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
   body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 }
@@ -5206,7 +5254,7 @@ main.page.tg-session { gap: 0; padding-block: 0; }
   --st-grace-bg: #3a2712;
   --st-grace-line: #c77a2c;
   --st-now: #f07a85;
-  --tabbar-glass: rgb(28 28 28 / 78%);
+  --tabbar-glass: rgb(28 28 28 / 85%);
 }
 [data-brand-host] { background: var(--brand) 0 0 / 100% var(--brand-box) no-repeat; }
 .site-header { --pill-x-start: 22px; --pill-x-end: 10px; background: var(--brand-from) var(--brand) 0 0 / 100% var(--brand-box) no-repeat; }
@@ -5238,10 +5286,18 @@ body .on-brand[data-brand-top] { background: var(--brand-to) var(--brand) 0 calc
   transition: background-color var(--motion-feedback) var(--ease-out), border-color var(--motion-feedback) var(--ease-out),
     box-shadow var(--motion-feedback) var(--ease-out);
 }
-.site-pill :is(.brand, .pilot-badge, .site-nav a, .lang-switch a, .theme-toggle, .search-btn, .site-search) {
+.site-pill :is(.brand, .pilot-badge, .lang-switch a, .theme-toggle, .search-btn, .site-search) {
   transition: color var(--motion-feedback) var(--ease-out), background-color var(--motion-feedback) var(--ease-out),
     border-color var(--motion-feedback) var(--ease-out);
 }
+/* Schrift der Navigation: Übergang auf ihren Farben, nicht auf color (siehe --nav-on) */
+.site-nav a, .tabbar .tab {
+  transition: --nav-ink var(--motion-feedback) var(--ease-out), --nav-cur var(--motion-feedback) var(--ease-out),
+    background-color var(--motion-feedback) var(--ease-out), box-shadow var(--motion-feedback) var(--ease-out);
+}
+.site-nav a::before { transition: background-color var(--motion-feedback) var(--ease-out); }
+/* Seitenwechsel: neuer Zustand in einem Schritt (layout/Header.tsx) */
+.site-header[data-settle], .site-header[data-settle] :not(.stand-cap-fold), .site-header[data-settle] a::before { transition: none !important; }
 .site-header.is-stuck { pointer-events: none; }
 .site-header.is-stuck :is(.site-pill, .stand-cap, .tabbar, .skip-link) { pointer-events: auto; }
 .site-header.is-stuck :is(.site-pill, .stand-bar .stand-cap) {
@@ -5262,7 +5318,8 @@ body .on-brand[data-brand-top] { background: var(--brand-to) var(--brand) 0 calc
   -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
 }
 .site-header.nav-on-page .brand, .site-header.nav-on-page .brand:hover { --mark-accent: var(--logo-accent-light); color: var(--ink); }
-.site-header.nav-on-page .site-nav a[aria-current='page'] { background: var(--primary); color: var(--on-primary); }
+.site-header.nav-on-page .site-nav a { --nav-cur: var(--on-primary); }
+.site-header.nav-on-page .site-nav a::before { background: var(--primary); }
 .site-header.nav-on-page .site-search { background: var(--surface); border-color: var(--muted-line); }
 .site-header.nav-on-page .site-search:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent); }
 .site-header.nav-on-page .site-search input::placeholder { color: var(--sec); }
@@ -5320,6 +5377,11 @@ body .on-brand[data-brand-top] { background: var(--brand-to) var(--brand) 0 calc
   .stand-bar .stand-cap, .glass-panel, .glass-steps a, .glass-facts li { background: rgb(255 255 255 / 14%); }
   .site-header.is-stuck.nav-on-page .site-pill, .site-header.is-stuck.cap-on-page .stand-bar .stand-cap { background: var(--nav-glass-solid); }
 }
+/* Seitenwechsel, solange das alte Bild steht (lib/motion.ts): Die Unschärfe fehlt darin, darum deckend */
+[data-vt-hold] .site-header.is-stuck.nav-on-page .site-pill, [data-vt-hold] .site-header.is-stuck.cap-on-page .stand-bar .stand-cap {
+  background: var(--surface); transition: none;
+}
+[data-vt-hold] .site-header .tabbar { background: var(--surface); }
 @media (prefers-reduced-transparency: reduce) {
   .stand-bar .stand-cap, .glass-panel, .glass-steps a, .glass-facts li {
     background: var(--brand-from); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-color: var(--on-brand-faint);
@@ -5328,6 +5390,7 @@ body .on-brand[data-brand-top] { background: var(--brand-to) var(--brand) 0 calc
     background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none;
   }
   .tabbar { background: var(--surface) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  ::view-transition-group(site-tabbar) { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 /* Mittlere Breiten: Kopf bleibt einzeilig; Pilot-Plakette nur am breiten Desktop ab 1201 px, auch
    am Handy ausgeblendet (der Fuss nennt den Pilot) */

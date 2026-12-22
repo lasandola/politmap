@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import type { Lang } from '../data/types'
 import { pushEntry, replaceEntry } from './keep.ts'
-import { withViewTransition } from './motion.ts'
+import { canTransition, withViewTransition } from './motion.ts'
+import { settleHead } from './useBrandBox.ts'
 
 // Adressschema (mit dem Bau-Thread vereinbart):
 //   /{lang}/{rat}/{zeitraum}/            Bilanz, z. B. /de/nr/5216/, später /de/nr/leg52/, /de/nr/all/
@@ -189,6 +190,7 @@ export function pageKind(pathname: string): string {
 export interface NavigateOptions {
   replace?: boolean // Adresse ersetzen statt neuer Verlaufseintrag (Weiterleitungen), nie mit Übergang
   from?: Element | null // angetipptes Element, das als geteiltes Element mitwandert (Gegenseite: SHARED_TARGET)
+  press?: HTMLElement | null // angetippter Link der Navigation: bis zur neuen Seite gedrückt (data-pending)
 }
 
 // Was beim Seitenwechsel stehen bleibt (docs/ui.md, Bewegung): Kopf, Tab-Leiste am Handy und die
@@ -204,10 +206,32 @@ function bodyReady(): boolean {
   return !document.querySelector('.app-body [aria-busy="true"]')
 }
 
+// Ein Bild zeichnen lassen, bevor der Übergang das Bild einfriert: so ist der gedrückte Link zu sehen.
+// Spätestens nach PRESS_MS, auch wenn der Browser gerade nicht zeichnet.
+const PRESS_MS = 32
+let waiting: (() => void) | null = null // bricht einen Wechsel ab, der noch nicht begonnen hat
+function afterPaint(run: () => void): () => void {
+  let done = false
+  const go = () => {
+    if (done) return
+    done = true
+    run()
+  }
+  const frame = requestAnimationFrame(() => setTimeout(go))
+  const timer = setTimeout(go, PRESS_MS)
+  return () => {
+    done = true
+    cancelAnimationFrame(frame)
+    clearTimeout(timer)
+  }
+}
+
 export function navigate(href: string, opts: boolean | NavigateOptions = false) {
-  const { replace = false, from = null } = typeof opts === 'boolean' ? { replace: opts } : opts
+  const { replace = false, from = null, press = null } = typeof opts === 'boolean' ? { replace: opts } : opts
   const url = new URL(href, location.href)
   if (!url.search && location.search) url.search = carriedSearch(location.pathname, location.search, url.pathname)
+  // Ein neuer Klick ersetzt einen Wechsel, der noch auf sein Bild wartet: kein Verlaufseintrag dafür
+  waiting?.()
   const change = () => {
     // Mit Schlüssel für «Verlauf merken» (lib/keep.ts): pushEntry sichert vorher die Stelle der alten Seite
     if (replace) replaceEntry(null, url)
@@ -218,7 +242,38 @@ export function navigate(href: string, opts: boolean | NavigateOptions = false) 
   // Überblenden nur beim Wechsel des Seitentyps; bleibt er gleich (anderer Rat, andere Session, anderer
   // Zeitraum), wechselt die Seite ohne Übergang (dort gleiten später die Marken)
   if (replace || pageKind(location.pathname) === pageKind(url.pathname)) return change()
-  withViewTransition(() => flushSync(change), { from, keep: KEEP, ready: bodyReady })
+  const release = () => press?.removeAttribute('data-pending')
+  const start = () =>
+    withViewTransition(
+      () => flushSync(change),
+      {
+        from,
+        keep: KEEP,
+        ready: bodyReady,
+        // Erst nach dem Kopf lösen: So blendet der gedrückte Zustand aus, während die Auswahl kommt
+        settle: () => {
+          settleHead()
+          release()
+        },
+      },
+    )
+  if (!press || !canTransition()) return start()
+  press.setAttribute('data-pending', '')
+  const stop = afterPaint(() => {
+    drop()
+    start()
+  })
+  const drop = () => {
+    waiting = null
+    window.removeEventListener('popstate', cancel)
+  }
+  const cancel = () => {
+    stop()
+    drop()
+    release()
+  }
+  waiting = cancel
+  window.addEventListener('popstate', cancel)
 }
 
 // Ein Parameter der Adresse als Zustand (z. B. der Listenfilter ?q=): Eingaben schreiben ihn ohne neuen
