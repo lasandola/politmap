@@ -17,7 +17,7 @@ import { dayShort } from './helpers'
 // Bedienung: ← → blättern, Leertaste hält an (überall im Dialog), Esc schliesst (Fokus zurück), Wischen, Tippen auf das
 // linke oder rechte Drittel, Fortschritt als Knöpfe. Von selbst weiter nach STORY_CARD_MS (Füllen des
 // Segments, CSS), nie bei «Bewegung reduzieren» (WCAG 2.2.2: Anhalten-Knopf auf jeder Karte), nicht solange
-// Maus oder Fokus auf der Karte liegen. Anfangsfokus auf Anhalten (reduziert: Weiter), nie auf Schliessen.
+// Maus oder Fokus auf der Karte liegen oder das Teilen-Menü offen ist. Anfangsfokus auf Anhalten (reduziert: Weiter), nie auf Schliessen.
 
 interface Props {
   stories: Stories
@@ -95,7 +95,9 @@ export function StoryViewer({ stories, stack, done, onClose }: Props) {
   // Gemerkt wird die Karte (idx), auf der Maus oder Fokus liegen: beim Blättern gilt es für die neue Karte nicht mehr
   const [hover, setHover] = useState<number | null>(null)
   const [focusIn, setFocusIn] = useState<number | null>(null)
-  const held = hover === idx || focusIn === idx
+  // Offenes Teilen-Menü hält ebenfalls an (Menü als Schicht oder Blatt ausserhalb der Karte)
+  const [menu, setMenu] = useState(false)
+  const held = hover === idx || focusIn === idx || menu
   const onFocusCard = (e: FocusEvent<HTMLDivElement>) => setFocusIn((e.target as HTMLElement).closest('.play-pause') ? null : idx)
   const onBlurCard = (e: FocusEvent<HTMLDivElement>) => {
     if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocusIn(null)
@@ -234,6 +236,7 @@ export function StoryViewer({ stories, stack, done, onClose }: Props) {
                   onClose,
                   onPrev: () => go(-1),
                   onNext: () => go(1),
+                  onMenu: active ? setMenu : undefined,
                   footArrows: !quer,
                 }}
               />

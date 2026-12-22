@@ -82,7 +82,7 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   (Zeitraum, Datenstand), Titel, Unterzeile; die Aussage rechts als weisse Karte (ab 1000 px, sonst
   darunter). Neben der Karte beginnt der Titelblock oben, damit der Rats-Umschalter beim Wechsel möglichst am
   Ort bleibt; ist er höher als die Karte, steht die Karte unten bündig. Abschnitte mit
-  `components/PageSection.tsx` (Titel, Unterzeile, «Teilen» nur als Link, bei sechs Abschnitten als
+  `components/PageSection.tsx` (Titel, Unterzeile, «Teilen» mit nur «Link kopieren», bei sechs Abschnitten das ganze
   Teilen-Menü, siehe «Teilen und Einbetten»).
   Startseite und Stories behalten eigene Inhalte, aber dieselben Abstände und dieselbe Lage der Kapsel.
   Zeitraum im roten Kopf als Zeitraum-Wähler (`layout/PeriodPicker.tsx`, Entwurf ZeitraumWahl,
@@ -555,16 +555,24 @@ Tokens:
 
 Entwurf «Teilen und Einbetten» (M2.2, 21.12.2026).
 
-- «Teilen» ist überall derselbe kleine Knopf. Bei sechs Abschnitten öffnet er ein Menü (`layout/ShareMenu.tsx`):
+- «Teilen» ist überall derselbe kleine Knopf und öffnet immer das Politmap-Menü (`layout/ShareMenu.tsx`), nie den
+  Teilen-Dialog des Geräts (kein `navigator.share`). Bei sechs Abschnitten mit allen drei Zeilen:
   Startseite «Welche Seite …» (`#seiten`), Session «Die Session in drei Aussagen» (`#stats`) und «Was das Parlament
   beschlossen hat» (`#finals`), Ratsseite der Session und Legislatur beider Räte «Muster» (`#patterns`),
-  Abstimmung «Wer mit wem?» (`#wer-mit-wem`). Alle anderen Abschnitte teilen nur den Link (`layout/ShareButton.tsx`).
+  Abstimmung «Wer mit wem?» (`#wer-mit-wem`). Alle anderen Abschnitte (auch Startseite «Entschieden», Legislatur
+  «Lagerübergreifend pro Session» und «Nach Themenfeld», Story-Karten) zeigen dasselbe Menü mit nur «Link kopieren».
   Frühere Anker der Session (`#sx-stats-h`, `#sx-finals-h`) bleiben als ids der Titel.
-- Ab 641 px Popover rechts unter dem Knopf (400 px), über dem Knopf, wenn unten der Platz fehlt; bis 640 px Blatt
-  von unten mit Abdunklung (modal, Tab bleibt darin, die Seite dahinter scrollt nicht). Drei Zeilen: «Link kopieren» (Unterzeile die Adresse ohne Schema, danach «Link kopiert»; am Handy mit Web
-  Share «Link teilen»), «Satz kopieren», «Einbetten». Fokus ins Menü und beim Schliessen auf den Knopf; Esc, Klick
-  daneben, Seitenwechsel und Zurück schliessen; «Kopiert» bzw. «Kopieren nicht möglich» über die Live-Region. Ziele mindestens 44 px (Umschalter
+- Ab 641 px Popover rechts unter dem Knopf (400 px), über dem Knopf, wenn unten der Platz fehlt; fehlt links der
+  Platz, linksbündig mit dem Knopf; waagrecht bleibt es immer ganz im Fenster (mindestens 16 px zum Rand, bei knappem
+  Fenster schmaler), eine neue Fensterbreite schliesst es; bis 640 px Blatt
+  von unten mit Abdunklung (modal, Tab bleibt darin, die Seite dahinter scrollt nicht). Drei Zeilen: «Link kopieren» (Unterzeile die Adresse ohne Schema, danach «Link kopiert»; auch am Handy
+  in die Zwischenablage), «Satz kopieren», «Einbetten». Fokus ins Menü und beim Schliessen auf den Knopf; Esc, Klick
+  daneben, Seitenwechsel und Zurück schliessen; «Kopiert» bzw. «Kopieren nicht möglich» über eine eigene Live-Region im Menü (auch im Story-Betrachter hörbar). Ziele mindestens 44 px (Umschalter
   40 px, auf Touch 44 px).
+- Im Story-Betrachter nur als Zeichen (`iconOnly`, mit `aria-label` und `title`), Adresse der Karte auf der Seite
+  ihres Stapels. Das Popover liegt als eigene Schicht im Betrachter (fest zum Fenster, die Karte schneidet es nicht
+  ab), das Blatt über dem Betrachter. Solange das Menü offen ist, ruht das Weiterblättern; Esc schliesst zuerst das
+  Menü, Tasten und Klicks im Menü blättern nicht und schliessen den Betrachter nicht.
 - Satz kopieren (`lib/shareSentence.ts`): je Abschnitt ein Satz aus denselben Zahlen wie der Abschnitt, Vorlagen
   in den Katalogen, Zahlen nur als Parameter. Anteile nur, wo der Export sie liefert (unter der Mindestzahl nur
   Anzahlen), Fraktionen in der Folge des Exports, amtliche Titel unverändert. Danach «(Rat oder beide Räte,
