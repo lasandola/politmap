@@ -5,7 +5,7 @@ Alle Schwellen, Gewichte und Zuordnungen stehen in `config/rules.yaml`; die gelt
 ## Daten
 
 - Quelle: Open Data Webservice der Parlamentsdienste (ws.parl.ch), Nationalrat und Ständerat, Einzelstimmen pro Abstimmung. Jeder Rat wird getrennt ausgewertet.
-- Zeitraum: Nationalrat ab der Wintersession 2015, Ständerat ab der Frühjahrssession 2022 (`config/councils.yaml`). Vorher fehlen im Ständerat bei den meisten Abstimmungen die Namenslisten, eine Auswertung wäre verzerrt.
+- Zeitraum: beide Räte ab der 52. Legislatur (Wintersession 2023), Entscheid D32, bestätigt 22.12.2026. Ältere Legislaturen sind nicht aufgenommen, weil ihre Daten nicht vollständig sind. `first_complete_session` in `config/councils.yaml` (Nationalrat Wintersession 2015, Ständerat Frühjahrssession 2022) ist nur die technische Untergrenze: Vorher fehlen bei Abstimmungen die Namenslisten, im Ständerat bei den meisten, und die Pipeline lädt keine ältere Session. Diese Untergrenze ist nicht der Zeitraum der Auswertung.
 - Ständerat: Die Schnittstelle ordnet seine Abstimmungen keiner Session zu. Die Pipeline ordnet sie über das Datum zu: Eine Abstimmung gehört zur Session, wenn sie zwischen deren erstem und letztem Tag liegt. Seit 2022 fällt jede Abstimmung in genau eine Session (geprüft 6.12.2026).
 - Die gezählten Einzelstimmen müssen pro Stimmcode dem Resultat entsprechen, das die Schnittstelle selbst angibt. Es sind nie mehr Einzelstimmen als Sitze (200 bzw. 46), weniger nur bei vakanten Sitzen. Sonst bricht die Pipeline ab.
 - Die Fraktion stammt aus dem Stimmdatensatz der jeweiligen Abstimmung.
@@ -20,7 +20,9 @@ Alle Schwellen, Gewichte und Zuordnungen stehen in `config/rules.yaml`; die gelt
 Die Schnittstelle liefert kein Feld «angenommen» oder «abgelehnt». Das Ergebnis wird deshalb aus den Stimmen bestimmt:
 
 - **Einfaches Mehr:** mehr Ja als Nein.
-- **Qualifiziertes Mehr:** Ausgabenbremse und Dringlichkeit verlangen die Mehrheit aller Mitglieder des Rats, also mindestens 101 Ja im Nationalrat und 24 Ja im Ständerat (`outcome.qualified_majority_yes`). Erkannt wird es nur an Mustern im Gegenstand der Abstimmung (`outcome.qualified_patterns`): «Ausgabenbremse», «Dringlichkeitsklausel». Bedeutungstexte zählen nicht, weil sie solche Wörter auch in anderen Zusammenhängen enthalten. Jede Erkennung wird protokolliert.
+- **Qualifiziertes Mehr:** Ausgabenbremse und Dringlichkeit verlangen die Mehrheit aller Mitglieder des Rats, also mindestens 101 Ja im Nationalrat und 24 Ja im Ständerat (`outcome.qualified_majority_yes`). Erkannt wird es nur an Mustern im Gegenstand der Abstimmung (`outcome.qualified_patterns`): «Ausgabenbremse», «Dringlichkeitsklausel», «Dringlicherklärung», «Abstimmung über die Dringlichkeit» nur am Anfang des Gegenstands, und dieselben Begriffe auf Französisch und Italienisch. Bedeutungstexte zählen nicht, weil sie solche Wörter auch in anderen Zusammenhängen enthalten. Jede Erkennung wird protokolliert.
+  - Regel zum Nachrechnen: Gegenstand = `subject` der Abstimmung aus der deutschen Antwort (`votes_de_p*.json`, auch wenn der Text französisch oder italienisch ist), unverändert (Leerzeichen am Rand bleiben), fehlt er, gilt der leere Text. Die Abstimmung verlangt das qualifizierte Mehr (`qualifiedMajority` = true, dazu `required` = Quorum des Rats), wenn mindestens ein Muster aus `outcome.qualified_patterns` als regulärer Ausdruck darin vorkommt (Python `re.search` auf dem Gegenstand in Kleinbuchstaben, `str.lower`; gleichwertig `re.search` mit `re.IGNORECASE`). Dann ist sie angenommen, wenn die Ja mindestens `outcome.qualified_majority_yes` des Rats erreichen, sonst abgelehnt, unabhängig von den Nein.
+  - Ab Regeln 0.19.0 (Entscheid 22.12.2026, «eng ergänzen»): zwei Muster dazu. `^\s*abstimmung über die dringlichkeit` fasst die Form des Ständerats («Abstimmung über die Dringlichkeit (Art. 4)»), nur am Anfang des Gegenstands: «Dringliche …» im Titel eines Entwurfs und Verweise wie «unter Vorbehalt des Beschlusses über Dringlichkeit» sind keine Abstimmung über die Dringlichkeit. `f(r?ei|rai)n aux? d[ée]pen` ersetzt `frein aux d[ée]penses` und fasst auch die Tippfehler der Rohdaten «frein au dépenses», «frein aux dépenes», «frain aux dépenses» und «fein aux dépenses». In der Legislatur 52 (Rohdaten bis 19.12.2026) erkennt 0.19.0 genau fünf Abstimmungen mehr als die Regeln davor (Ständerat 10530, Nationalrat 35112, 35254, 35265 und 35302), keine fällt weg. Ihr Ergebnis ändert sich nicht, weil die Ja das Quorum in beide Richtungen eindeutig erreichen bzw. verfehlen.
 - **Gleichstand** ohne Stichentscheid in den Daten: Das Ergebnis bleibt offen, und die Abstimmung wird ausgeschlossen (`filterReason: tie`).
 
 ## Position einer Fraktion
@@ -29,11 +31,11 @@ Die Position ist die Option mit den meisten Stimmen unter den anwesenden Mitglie
 
 Entscheid vom 6.12.2026: Die Schwelle bleibt bei 50 %. Genau die Hälfte der Anwesenden reicht also für eine Seite, ein Gleichstand der zwei stärksten Optionen nicht. Liegt die stärkste Option unter `group_position.narrow_below` (60 %), ist die Position knapp. Der Export kennzeichnet sie (`narrow`, bei lagerübergreifenden Mehrheiten zusätzlich in `crossCampBecause.narrow`). Die Kennzeichnung ändert keine Zahl. Zur Einordnung rechnet die Pipeline die Kernzahl auch mit den Schwellen aus `group_position.side_share_sensitivity` (50, 60 und 67 %), mit gleicher Achse und gleichem Zentrum (`sideShareSensitivity`).
 
-Die Geschlossenheit wird mit dem Agreement-Index nach Hix, Noury und Roland gemessen: (max − 0,5 × (n − max)) / n.
+Die Geschlossenheit wird mit dem Agreement-Index nach Hix, Noury und Roland gemessen: (max − 0,5 × (n − max)) / n. Eine Enthaltung bei Position Ja oder Nein zählt als Abweichung, wie im Agreement-Index, der die Enthaltung als eigene Option führt (Entscheid 22.12.2026: bleibt wie bisher).
 
 ## Filter
 
-Fast einstimmige Abstimmungen fallen weg. Massgeblich ist der Anteil der kleineren Seite an Ja + Nein, Enthaltungen zählen nicht mit. Die Schwelle steht in `filter.min_minority_share`. Die Kernzahl wird zusätzlich für die Schwellen aus `filter.sensitivity_shares` gerechnet.
+Fast einstimmige Abstimmungen fallen weg. Massgeblich ist der Anteil der kleineren Seite an Ja + Nein, Enthaltungen zählen nicht mit. Die Schwelle steht in `filter.min_minority_share`. Entscheid vom 22.12.2026, ab Regeln 0.19.0: 5 % (vorher 10 %), damit Abstimmungen, in denen eine ganze kleine Fraktion allein dagegen stand, nicht wegfallen. Eine Abstimmung zählt, wenn min(Ja, Nein) / (Ja + Nein) mindestens diese Schwelle erreicht (Grenze eingeschlossen) und das Ergebnis bestimmt ist; ohne Ja und Nein ist der Anteil 0. Die Kernzahl wird zusätzlich für die Schwellen aus `filter.sensitivity_shares` gerechnet.
 
 ## Achse und Zentrum
 
@@ -62,6 +64,8 @@ Entscheid vom 6.12.2026: Das Zentrum bildet allein keine Seite. Eine Mehrheit is
 
 Beispiel aus der Wintersession 2026: Die Achse ordnet SP, Grüne, GLP, Mitte, FDP, SVP von links nach rechts, das Zentrum ist die Mitte-Fraktion. Die Mehrheit «GLP, Mitte, FDP und SVP gegen SP und Grüne» ist lagerübergreifend, weil mit der GLP eine Fraktion links des Zentrums und mit FDP und SVP Fraktionen rechts davon auf der Siegerseite stehen. «Mitte, FDP und SVP gegen links» ist es nicht: Ausser dem Zentrum steht dort nur die rechte Seite.
 
+Im Nationalrat liegt die GLP in der 52. Legislatur links des Zentrums (Achse gerechnet), darum gilt eine Mehrheit aus GLP, Mitte, FDP und SVP als lagerübergreifend. Achse und Zentrum bleiben so bestimmt (Entscheid bestätigt 22.12.2026).
+
 Zur Einordnung rechnet die Pipeline Alternativen mit:
 - Das Zentrum zählt zu beiden Seiten.
 - Das Zentrum zählt nach links.
@@ -87,7 +91,7 @@ Mit den Exporten vom 11.12.2026 (Legislatur 52, gleiche Achse): Nationalrat 4047
 
 ## Keine Gewichte
 
-Entscheid vom 6.12.2026: Jede Abstimmung zählt gleich. Die Kernzahl wird zusätzlich getrennt nach Abstimmungstyp ausgewiesen, jeweils mit Anzahl (`byVoteType`, Feld `voteType` jeder Abstimmung). Der Typ dient nur dieser Aufschlüsselung; er gewichtet nichts und ändert weder die Kernzahl noch die Muster.
+Entscheid vom 6.12.2026, bestätigt 22.12.2026: Jede Abstimmung zählt gleich. Die Kernzahl wird zusätzlich getrennt nach Abstimmungstyp ausgewiesen, jeweils mit Anzahl (`byVoteType`, Feld `voteType` jeder Abstimmung). Der Typ dient nur dieser Aufschlüsselung; er gewichtet nichts und ändert weder die Kernzahl noch die Muster.
 
 Abstimmungstyp einer Abstimmung (ab Regeln 0.17.0, Entscheid vom 16.12.2026), in dieser Reihenfolge, das Erste, was zutrifft, gilt:
 
@@ -116,7 +120,7 @@ Entscheide vom 7.12.2026 (neue Vision): Ein Muster ist die Menge der Fraktionen 
 Entscheide vom 7.12.2026: Neben jeder Kernzahl (lagerübergreifend, jedes Muster, Abdeckung) steht das Band abgeschlossener Sessionen (`scale`): kleinster, grösster und mittlerer Wert (Median, bei gerader Zahl das Mittel der beiden mittleren).
 
 - Ins Band kommen Sessionen derselben Legislatur, die abgeschlossen sind (Rohdaten nach dem letzten Sessionstag abgerufen), mindestens die Mindestzahl gezählter Abstimmungen haben und vor der betrachteten Session endeten (`scale.only_earlier`). Sondersessionen zählen mit (`scale.session_types` leer). So bleibt der Vergleich einer alten Session gleich, wenn spätere dazukommen.
-- Es braucht mindestens `scale.min_sessions` (3) solche Sessionen, sonst gilt die Vorlegislatur, sonst gibt es kein Band. In der 52. Legislatur haben die ersten drei Sessionen darum kein Band, solange die Daten der 51. Legislatur nicht gerechnet sind.
+- Es braucht mindestens `scale.min_sessions` (3) solche Sessionen, sonst gilt die Vorlegislatur, sonst gibt es kein Band. Ältere Legislaturen sind nicht aufgenommen (siehe «Daten»), es gibt also keine Vorlegislatur: Die ersten drei Sessionen jedes Rats haben kein Band, im Nationalrat Wintersession 2023, Frühjahrssession 2024 und Sondersession April 2024, im Ständerat Wintersession 2023, Frühjahrs- und Sommersession 2024 (zu den Sondersessionen hat der Ständerat keine Abstimmungen).
 - Wert und Band werden auf `scale.digits` Stellen gerundet (ganze Prozent, kaufmännisch aus dem exakten Bruch), genau wie die Seite sie zeigt. Darauf beruht die Einordnung: «im Rahmen», wenn der Wert zwischen kleinstem und grösstem liegt (Grenzen eingeschlossen), sonst «höher» oder «tiefer als in jeder früheren abgeschlossenen Session dieser Legislatur» (beim Band der Vorlegislatur: «… jeder abgeschlossenen Session der Vorlegislatur»). Bei der laufenden Session gilt sie als vorläufig («bisher»).
 - Unter der Mindestzahl gezählter Abstimmungen gibt es kein Band.
 - Der Legislaturexport zeigt die Spannweite aller abgeschlossenen Sessionen ohne Einordnung und den Verlauf pro Session (`perSession`).

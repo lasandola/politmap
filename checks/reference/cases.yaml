@@ -12,8 +12,11 @@
 #
 # Noch ohne echten Fall (Session 5216 hat keinen): Gleichstand im Rat, Stimmcode X,
 # Vakanz. Diese Regeln prüfen bis dahin synthetische Tests (tests/test_checks_units.py).
+#
+# 1.3.0: R12 und R13 zum qualifizierten Mehr ab Regeln 0.19.0 (Dringlichkeit in der Form des
+# Ständerats, «Dringliche …» im Titel eines Entwurfs ohne qualifiziertes Mehr).
 
-version: "1.2.0"
+version: "1.3.0"
 snapshots:
   NR: "nr/session_5216/20261206T184921Z"
   SR: "sr/session_5216/20261206T184923Z"
@@ -208,4 +211,44 @@ cases:
       outcome: rejected
       # Kein Muster passt; Schritt 2 gilt nicht, weil die Abstimmung Entwurf 1 gilt
       vote_type: detail
+    checked_by: null
+
+  - id: R12
+    what: Ständerat, «Abstimmung über die Dringlichkeit» am Anfang verlangt das qualifizierte Mehr
+    # Sommersession 2025 (Snapshot sr/session_5209); ab Regeln 0.19.0 erkannt, vorher nicht
+    council: SR
+    vote: "10530"
+    business: "25.062"
+    time: "2025-06-12 12:52"
+    subject: "Abstimmung über die Dringlichkeit (Art. 4)"
+    business_type: "BRG"
+    draft_number: 1
+    result: {"+": 34, "-": 0, "=": 0, "0": 11, "E": 0, "P": 0}
+    groups: {}
+    expect:
+      outcome: accepted
+      qualified: true
+      required: 24
+      filter: near_unanimous
+    checked_by: null
+
+  - id: R13
+    what: «Dringliche …» im Titel eines Entwurfs ist keine Abstimmung über die Dringlichkeit
+    # Wintersession 2024 (Snapshot nr/session_5206); Gegenstand unverändert mit dem Tippfehler
+    # der Rohdaten («Bundegesetz»)
+    council: NR
+    vote: "33667"
+    business: "24.033"
+    time: "2024-12-10 11:58"
+    subject: "Entwurf 2 Bundegesetz über die Stromversorgung (Dringliche Überbrückungshilfen für Eisen-, Stahl-, und Leichtmetallgiessereien von strategischer Bedeutung) Gesamtabstimmung"
+    business_type: "BRG"
+    draft_number: 1
+    result: {"+": 108, "-": 84, "=": 3, "0": 0, "E": 4, "P": 1}
+    groups: {}
+    expect:
+      outcome: accepted
+      qualified: false
+      required: null
+      vote_type: detail
+      filter: null
     checked_by: null

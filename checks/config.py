@@ -129,6 +129,13 @@ def text_finding_codes(path: Path = CONFIG / "checks.yaml") -> frozenset[str]:
     return frozenset(str(x) for x in data.get("text_findings") or [])
 
 
+def urgency_patterns(path: Path = CONFIG / "checks.yaml") -> list[str]:
+    """Muster der Dringlichkeit für den Hinweis über beide Räte (config/checks.yaml
+    urgency_hint.patterns, ab 1.4.0). Fehlt der Eintrag, ist die Liste leer (keine Prüfung)."""
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    return [str(x) for x in ((data.get("urgency_hint") or {}).get("patterns") or [])]
+
+
 def council_seats(council: str, path: Path = CONFIG / "councils.yaml") -> int:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     return int(data[council]["seats"])

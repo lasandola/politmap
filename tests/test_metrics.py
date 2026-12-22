@@ -155,6 +155,28 @@ def test_qualified_majority():
         ("Art. 2", "Ausgabenbremse beachten", False),
         ("Art. 4 - Vote sur le frein aux dépenses", None, True),
         ("Clausola d'urgenza", None, True),
+        # Ab Regeln 0.19.0 (Entscheid 22.12.2026, «eng ergänzen»): amtliche Gegenstände der
+        # Legislatur 52, die vorher nicht erkannt wurden (SR 10530, NR 35112, NR 35254,
+        # NR 35265, NR 35302).
+        ("Abstimmung über die Dringlichkeit (Art. 4)", None, True),
+        ("Art. 4, al. 3bis - Vote sur le frein au dépenses", None, True),
+        ("Art. 1 - Vote selon la règle sur le frein aux dépenes", None, True),
+        ("Vote sur le frain aux dépenses", None, True),
+        ("Art. 4 al. 3bis - Vote sur le fein aux dépenses", None, True),
+        # Fehlgriffe, die nicht erkannt werden dürfen (NR 33667, SR 9963).
+        (
+            "Entwurf 2 Bundegesetz über die Stromversorgung (Dringliche Überbrückungshilfen "
+            "für Eisen-, Stahl-, und Leichtmetallgiessereien von strategischer Bedeutung) "
+            "Gesamtabstimmung",
+            None,
+            False,
+        ),
+        (
+            "Ziff. römisch II Abs. 1 (Eventualbereinigung unter Vorbehalt des Beschlusses über "
+            "Dringlichkeit nach Abschluss der Differenzbereinigung)",
+            None,
+            False,
+        ),
     ],
 )
 def test_qualified_detection(subject, meaning, qualified):

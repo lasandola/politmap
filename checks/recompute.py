@@ -122,10 +122,17 @@ def vote_type(
     return "detail"
 
 
+def subject_matches(subject: str | None, patterns: list[str]) -> bool:
+    """Kommt eines der Muster im Gegenstand vor? Nach methode.md «Ergebnis einer Abstimmung»:
+    `subject` der deutschen Antwort unverändert (Leerzeichen am Rand bleiben, fehlt er, gilt der
+    leere Text), re.search mit re.IGNORECASE (gleichwertig zu re.search auf str.lower)."""
+    text = subject or ""
+    return any(re.search(p, text, re.IGNORECASE) for p in patterns)
+
+
 def classify(raw: RawVote, rules: Rules, council: str, groups: list[str]) -> Vote:
     yes, no = raw.tally.get("+", 0), raw.tally.get("-", 0)
-    subject = raw.subject or ""
-    qualified = any(re.search(p, subject, re.IGNORECASE) for p in rules.qualified_patterns)
+    qualified = subject_matches(raw.subject, rules.qualified_patterns)
     required = rules.qualified_yes(council) if qualified else None
     if qualified:
         outcome = "accepted" if yes >= required else "rejected"

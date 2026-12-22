@@ -115,7 +115,7 @@ const pages: PageMessages = {
       more: {
         share: 'Ce qui compte, c’est la part du camp minoritaire dans les oui et les non. Les abstentions ne comptent pas (`filter.min_minority_share`).',
         example: (a, aCounts, b, bCounts) =>
-          `Exemple\u202f: avec 170 oui et 15 non, le camp minoritaire obtient ${a}, le vote ${aCounts ? 'compte' : 'est écarté'}. Avec 150 oui et 30 non, il obtient ${b}, le vote ${bCounts ? 'compte' : 'est écarté'}.`,
+          `Exemple\u202f: avec 180 oui et 6 non, le camp minoritaire obtient ${a}, le vote ${aCounts ? 'compte' : 'est écarté'}. Avec 170 oui et 15 non, il obtient ${b}, le vote ${bCounts ? 'compte' : 'est écarté'}.`,
         minimum: (v) =>
           `Le minimum de ${v.minVotes} s’applique à chaque extrait séparément\u202f: session, législature, thème, chaque type de vote et chaque variante de la fourchette (\`filter.min_counted_votes\`). En dessous, le site n’indique que des nombres, pas de parts.`,
       },

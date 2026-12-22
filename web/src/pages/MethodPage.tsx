@@ -139,8 +139,8 @@ export function MethodPage({ sessions, failed }: { sessions: IndexedSession[] | 
   )
 
   // Filter-Beispiel mit der geltenden Schwelle
-  const shareA = 15 / 185
-  const shareB = 30 / 180
+  const shareA = 6 / 186
+  const shareB = 15 / 185
   const minMinority = rules.minMinority ?? 0
 
   // Achse: Abweichungen der gerechneten Reihenfolge von der festen Anzeigefolge

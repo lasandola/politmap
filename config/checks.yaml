@@ -15,8 +15,11 @@
 #       {business, kind: "vorlagen", code}); der zweite Export hat dann kein vorlagen, sondern
 #       vorlagenWithheldByChecks. vorlagen_scope und Schemabefunde bleiben hart. Toleranzen
 #       unverändert.
+# 1.4.0 Hinweis zur Dringlichkeit über beide Räte (urgency_hint, checks/urgency.py, Regeln
+#       0.19.0): Eine als qualifiziert erkannte Abstimmung zur Dringlichkeit nur in einem Rat
+#       ist eine Warnung, sperrt nichts. Toleranzen unverändert.
 
-version: "1.3.0"
+version: "1.4.0"
 
 tolerances:
   # Anteile: Der Export rundet manche Anteile auf 4 Stellen, die Abweichung daraus ist
@@ -63,3 +66,20 @@ text_findings:
   - vorlagen_numbers_differ
   - vorlagen_vote
   - vorlagen_vote_raw
+
+# Hinweis zur Dringlichkeit (1.4.0, checks/urgency.py, README «Dringlichkeit in beiden Räten»):
+# Hat ein Geschäft in einem Rat eine Abstimmung, die nach outcome.qualified_patterns aus
+# config/rules.yaml das qualifizierte Mehr verlangt und deren Gegenstand eines dieser Muster
+# trägt, und im anderen Rat in derselben Legislatur Abstimmungen, aber keine solche, meldet
+# checks eine Warnung (urgency_other_council). Zweck: ein nicht erkannter Wortlaut der
+# Dringlichkeitsklausel im anderen Rat fällt auf. Ändert keine Zahl und sperrt nichts. Die
+# Muster sind die Muster der Dringlichkeit aus outcome.qualified_patterns (ohne Ausgabenbremse),
+# gleich gesucht (re.search, Gross-/Kleinschreibung egal, Gegenstand der deutschen Antwort).
+# Leere Liste: keine Prüfung.
+urgency_hint:
+  patterns:
+    - "dringlichkeitsklausel"
+    - "dringlicherkl[äa]rung"
+    - "^\\s*abstimmung über die dringlichkeit"
+    - "clause d['’]urgence"
+    - "clausola d['’]urgenza"
