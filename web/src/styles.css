@@ -1289,7 +1289,6 @@ main.page.home { gap: 0; padding-block: 0 96px; }
    Bewegung nur mit CSS, einmal beim Öffnen, unter drei Sekunden; Grundzustand = Endbild, die Keyframes
    setzen nur den Anfang (fill-mode both). Bei «Bewegung reduzieren» keine Animation, sofort das Endbild. */
 .nug { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; container: nug / inline-size; }
-.home .module > .nug { margin-top: -12px; }
 .nug-pill {
   display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-height: 44px; padding: 6px 18px 6px 8px;
   border: 0; border-radius: 999px; background: var(--accent-bg); color: var(--accent);
@@ -1309,6 +1308,8 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 .nug-title { grid-area: title; margin: 0; font: var(--fw-title) 28px/1.12 var(--serif); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
 .nug-fig { grid-area: fig; display: flex; flex-direction: column; gap: 10px; min-width: 0; padding-block: 6px; }
 .nug-fig:empty { display: none; }
+/* Platz, bis die Sitze des anderen Rats da sind (erst beim Öffnen geladen) */
+.nug-wait { min-height: 240px; }
 .nug-text { grid-area: text; margin: 0; font: 400 15.5px/1.55 var(--sans); color: var(--ink); text-wrap: pretty; }
 .nug-source { grid-area: source; margin: 0; font: 400 13px/1.45 var(--sans); color: var(--sec); }
 .nug-actions { grid-area: actions; margin: 0 0 -8px; display: flex; flex-wrap: wrap; gap: 0 18px; }
@@ -1375,22 +1376,35 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 .nug-trip-head span:last-child { text-align: right; }
 .nug-trip-stage { position: relative; margin-inline: 14px; }
 .nug-trip-svg { position: absolute; inset: 0; display: block; overflow: visible; }
+.nug-trip-head.is-halves { display: grid; grid-template-columns: 1fr 1fr; margin-inline: 14px; gap: 0; }
+.nug-trip-head.is-halves span { text-align: center; }
 .nug-trip-rail { stroke: var(--one); stroke-width: 4; stroke-linecap: round; }
 .nug-trip-route { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.nug-trip-route.is-muted { stroke: var(--sec); }
 .nug-trip-dash { stroke: var(--sec); stroke-width: 2; stroke-dasharray: 4 4; }
 .nug-trip-vote { fill: var(--sec); stroke: var(--surface); stroke-width: 1.5; }
 .nug-trip-whole { stroke-width: 2.5; }
 .nug-trip-out { fill: var(--surface); stroke: var(--sec); stroke-width: 1.5; stroke-dasharray: 3 2.4; }
 .nug-trip-ok rect { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
 .nug-trip-ok path { fill: none; stroke: var(--accent-on); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.nug-trip-no rect { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.nug-trip-no path { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
 .nug-trip-l { position: absolute; display: flex; flex-direction: column; gap: 0; max-width: calc(100% - 36px); transform: translateY(-50%); font: 500 13px/1.2 var(--sans); color: var(--ink); }
 .nug-trip-left { left: 18px; text-align: left; }
 .nug-trip-right { right: 18px; text-align: right; }
 .nug-trip-mid { left: 50%; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; }
+/* Beschriftung mitten auf der Linie, auf Kartengrund (Differenzen, Schlussabstimmung, Motion oder Postulat) */
+.nug-trip-cut { max-width: none; padding-inline: 8px; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; background: var(--surface); }
+.nug-trip-cut.is-half { width: max-content; max-width: 49%; padding-inline: 2px; white-space: normal; text-wrap: balance; }
+/* Name unter einem Haken: bricht um, statt den Nachbarn zu berühren (fr und it, 320 px) */
+.nug-trip-under { position: absolute; width: max-content; max-width: 29%; padding-inline: 2px; transform: translateX(-50%); text-align: center; text-wrap: balance; background: var(--surface); font: 400 12px/1.2 var(--sans); color: var(--sec); }
+.nug-trip-under.is-one { max-width: 40%; }
 .nug-trip-strong { font-weight: 600; }
 .nug-trip-sub { font: 400 12px/1.2 var(--sans); color: var(--sec); }
 .nug-trip-pill { position: absolute; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; border-radius: 999px; }
 .nug-trip-law { padding: 7px 20px; background: var(--accent); color: var(--accent-on); font: 600 15px/1.2 var(--sans); }
+.nug-trip-law.is-small { padding: 7px 14px; font-size: 13.5px; }
+@container nug (max-width: 300px) { .nug-trip-law.is-small { padding-inline: 9px; font-size: 12.5px; } }
 .nug-trip-ref { padding: 5px 14px; border: 1.5px dashed var(--sec); background: var(--surface); color: var(--sec); font: 500 13px/1.2 var(--sans); }
 .nug-trip-marker {
   position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; opacity: 0;
@@ -1900,6 +1914,9 @@ main.page.bilanz { gap: 72px; padding-block: 40px 96px; }
 .biz-cta { font-weight: 600; color: var(--ink); white-space: nowrap; }
 .biz .show-more { margin-top: 20px; }
 .biz-not-counted { margin-top: 16px; }
+.biz-not-counted summary { width: fit-content; max-width: 100%; padding-block: 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.biz-not-counted p { margin: 0 0 8px; }
+.biz-not-counted ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
 
 /* Ablauf */
 .flow { position: relative; display: flex; flex-direction: column; }
@@ -2794,7 +2811,7 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .vote-sec { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; margin: 0 0 40px; }
 .vote-sec > * { max-width: 760px; }
 .vote-sec > h2 { margin: 0; font: var(--fw-title) 26px/1.2 var(--serif); letter-spacing: -0.01em; }
-.vote-sec > .vote-usual, .vote-sec > .ai-card, .vote-sec > .why, .vote-sec > .nug { width: 100%; }
+.vote-sec > .vote-usual, .vote-sec > .ai-card, .vote-sec > .why { width: 100%; }
 .vote-sec .topic-pills { margin: 0; }
 .ai-card { margin: 0; gap: 12px; }
 .ai-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }

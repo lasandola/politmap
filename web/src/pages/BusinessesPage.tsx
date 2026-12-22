@@ -20,6 +20,7 @@ import { useTopicParam } from '../lib/topics'
 import { type Load, useReport } from '../lib/useReport'
 import { PeriodPicker } from '../layout/PeriodPicker'
 import { Segments } from '../layout/Pop'
+import { Nugget, SchlussFigure } from '../viz/Nugget'
 import { TopicPick } from '../viz/Topics'
 import { ErrorState, EmptyState } from '../layout/States'
 import { useKept } from '../lib/keep'
@@ -174,6 +175,8 @@ function BusinessesBody({ session, reports, sessions }: { session: SessionBoth; 
             {provisional && ` ${m.rd.list.lastDay(formatDay(session.end, m, true))}`}
           </p>
         )}
+        {/* Jeder Eintrag hier hat die Schlussabstimmung in beiden Räten (finalBoth) */}
+        {done.length > 0 && <Nugget id="schluss" figure={() => <SchlussFigure />} />}
       </PageSection>
 
       <PageSection id="in-beratung" title={`${m.rd.list.openTitle} · ${open.length}`} sub={m.rd.list.openSub(order === 'most')}>

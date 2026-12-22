@@ -24,7 +24,7 @@ import { sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { useReportHead } from '../lib/useReport'
 import { CouncilPatternCard } from '../viz/CouncilPatternCard'
-import { LegislaturNugget } from '../viz/NuggetPlaces'
+import { LegislaturBothNugget } from '../viz/NuggetPlaces'
 import { PatternGlyph } from '../viz/PatternGlyph'
 import type { IndexedSession } from '../lib/sessions'
 
@@ -100,7 +100,7 @@ export function LegislatureBothPage({ data, sessions }: { data: LegislatureBoth;
           />
         ))}
       </div>
-      {councils.length > 0 && <LegislaturNugget council={COUNCIL[councils[0]]} legislature={data.legislature} />}
+      <LegislaturBothNugget legislature={data.legislature} />
     </PageSection>
   )
   if (embed)

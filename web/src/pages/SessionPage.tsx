@@ -25,6 +25,7 @@ import { zurichDay } from '../lib/schedule'
 import { useNewVotes } from '../lib/seenVotes'
 import { sessionTitle } from '../lib/sessions'
 import { useReportHead, useStories } from '../lib/useReport'
+import { Nugget, SchlussFigure } from '../viz/Nugget'
 import { RaeteNugget, SessionNugget } from '../viz/NuggetPlaces'
 import { TopicIcon } from '../viz/Topics'
 import type { IndexedSession } from '../lib/sessions'
@@ -94,7 +95,7 @@ function OutcomeChip({ f }: { f: SessionBothFinal }) {
 
 // Session beider Räte (/de/5215/, Tafel DSSession, 15.12.2026): Ziel von «Bilanz» im Kopf und von
 // a.home-cta. Roter Kopf mit Pillen Session/Legislatur, drei Aussagen mit Häppchen «Session»,
-// Beschlüsse aus den Schlussabstimmungen, häufigste Themen, die Räte mit Häppchen «Zwei Räte»,
+// Beschlüsse aus den Schlussabstimmungen mit Häppchen «Schlussabstimmung», häufigste Themen, die Räte mit Häppchen «Zwei Räte»,
 // zuletzt die Stories. Alle Zahlen aus session-<id>.json; sortiert wird nur für die Anzeige
 // (lib/sessionView.ts).
 export function SessionPage({ session, sessions = [] }: { session: SessionBoth; sessions?: IndexedSession[] }) {
@@ -107,7 +108,6 @@ export function SessionPage({ session, sessions = [] }: { session: SessionBoth; 
   const sr = session.councils.sr
   const lead = nr && sr ? m.sessionPage.lead(total, nr.businesses, sr.businesses, session.businesses.both) : m.sessionPage.leadOne(m.council[COUNCIL[councils[0]]], total)
   const [leadA, ...leadB] = lead.split(total)
-  const nuggetReport = councils.length ? { id: session.reports[councils[0]] ?? '', council: COUNCIL[councils[0]] } : null
   const provisional = session.status === 'provisional'
   const sameYear = session.start.slice(0, 4) === session.end.slice(0, 4)
 
@@ -204,7 +204,7 @@ export function SessionPage({ session, sessions = [] }: { session: SessionBoth; 
           <MostStat session={session} councils={councils} />
           <MajorityStat session={session} councils={councils} />
         </div>
-        {nuggetReport?.id && <SessionNugget report={nuggetReport} />}
+        <SessionNugget sessionId={session.sessionId} />
         <EmbedFoot />
       </div>
     </section>
@@ -267,8 +267,8 @@ export function SessionPage({ session, sessions = [] }: { session: SessionBoth; 
               <p className="tg-sub">{m.sessionPage.councilsSub}</p>
             </div>
           </div>
-          <RaeteNugget nr={session.reports.nr} sr={session.reports.sr} />
           <CouncilCards session={session} councils={councils} title={title} />
+          <RaeteNugget nr={session.reports.nr} sr={session.reports.sr} />
         </div>
       </section>
 
@@ -590,6 +590,7 @@ function Finals({ session, councils, fresh, share }: Part & { fresh: Fresh; shar
           <p className="tg-empty">{m.sessionPage.finalsEmpty}</p>
         )}
         <EmbedFoot />
+        {finals.length > 0 && <Nugget id="schluss" figure={() => <SchlussFigure />} />}
       </div>
     </section>
   )

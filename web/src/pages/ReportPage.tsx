@@ -24,7 +24,8 @@ import { TopicPick } from '../viz/Topics'
 import { filterSearch } from '../lib/voteFilter'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { BusinessCards } from '../viz/BusinessCards'
-import { MajorityFigure, Nugget, ReiseFigure } from '../viz/Nugget'
+import { Nugget, ReiseFigure } from '../viz/Nugget'
+import { FraktionNugget } from '../viz/NuggetPlaces'
 import { MajorityShare } from '../viz/MajorityShare'
 import { seatsSourceOf } from '../lib/seatsSource'
 import { PatternRows } from '../viz/PatternRows'
@@ -39,7 +40,7 @@ const MOVED = ['by-type', 'calculator', 'axis', 'axis-experts', 'cohesion', 'flo
 // Muster (Klasse kpis: Überwachung und Rauchtest), Entscheide nach Geschäft mit dem Themenfeld, die
 // Fraktionen, Weiter. Ablauf, geführter Einstieg und alle
 // Detailgrafiken stehen in der Werkstatt. Häppchen nie im Kopf, höchstens eines je Abschnitt:
-// «Mehrheit» bei den Mustern, «Reise» bei den Geschäften.
+// «Fraktion» unter den Mustern, «Reise» bei den Geschäften.
 // title: Titel der Seite aus App.tsx (wie document.title)
 export function ReportPage({ report, sessions, title: pageTitle }: { report: SessionReport; sessions: IndexedSession[]; title: string }) {
   const { lang, m } = useI18n()
@@ -120,7 +121,7 @@ export function ReportPage({ report, sessions, title: pageTitle }: { report: Ses
         {m.patterns.other(patterns.other.count, patterns.other.combinations)}
         {!below && patterns.items.some((it) => it.scale) && ` ${m.patterns.bandNote(patterns.items.some((it) => it.scale?.basis === 'previous_legislature'))}`}
       </p>
-      {report.councilSeats.total > 0 && <Nugget id="mehrheit" figure={() => <MajorityFigure total={report.councilSeats.total} council={report.council} />} />}
+      <FraktionNugget report={report} at={report} seatsTitle={sessionTitle(seatsSession ?? report, lang, m)} />
     </PageSection>
   )
   if (embed) return patternsSection ? <EmbedFrame ctx={share} anchor={embed}>{patternsSection}</EmbedFrame> : <EmbedMissing />
