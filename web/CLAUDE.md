@@ -41,7 +41,8 @@ Zuständig: Agent `frontend` (Umsetzung), `designer` (Gestaltung, Specs), `cms` 
 
 ## Bauen und prüfen
 
-- `npm run fetch-data` lädt die neusten Exporte nach `public/data/sessions/` (nicht im Git).
+- `npm run fetch-data` lädt die neusten Exporte ohne Sachbereichsberichte nach `public/data/sessions/`
+  (nicht im Git); danach `uv run monitor combine --export web/public/data/sessions` im Wurzelordner.
 - `npm run lint && npm test && npm run build`, dann bei UI-Änderungen der Agent `reviewer`.
 - Der Upload lädt jede Datei einzeln: Dateizahl im Build klein halten.
 - `src/fonts.css` lädt nur lateinische Schriftschnitte: bei Updates von fontsource abgleichen.
