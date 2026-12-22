@@ -1,10 +1,11 @@
 """Schema des Exports (P4): erlaubte Schlüssel, Pflichtfelder und Typen jeder Exportdatei.
 
 Das Schema steht in checks/schema/export.json (eigene Version, Syntax dort beschrieben). Es
-gilt für Session-, Legislatur- und Sachbereichsberichte, Kopfdateien <id>.head.json und den
-Index pro Rat index-<rat>.json. Ein Schlüssel, der nicht im Schema steht, ist neu und muss
-zuerst begründet ins Schema (Allowlist der Exportschlüssel). Schlüssel, die auf Einzelpersonen
-deuten, sind an jeder Stelle verboten, auch in Zuordnungen und in source.rules.
+gilt für Session-, Legislatur- und Sachbereichsberichte, Kopfdateien <id>.head.json, den Index
+pro Rat index-<rat>.json, die Sessionsliste index.json und die Dateien beider Räte. Ein
+Schlüssel, der nicht im Schema steht, ist neu und muss zuerst begründet ins Schema (Allowlist
+der Exportschlüssel). Schlüssel, die auf Einzelpersonen deuten, sind an jeder Stelle verboten,
+auch in Zuordnungen und in source.rules.
 
 Bei Exporten mit dem Regelstand von config/rules.yaml sind Abweichungen Fehler, bei älteren
 Regelständen Hinweise (wie missing_field): Ältere Releases dürfen Felder noch nicht haben.
@@ -33,7 +34,7 @@ COMBINED_KINDS = (
     "stand",
     "openBusinesses",  # Eingabe von combine, kein Bericht
 )
-OTHER_KINDS = ("index", *COMBINED_KINDS)
+OTHER_KINDS = ("index", "sessionIndex", *COMBINED_KINDS)
 # Felder, ohne die keine Rechen- oder Invariantenprüfung einer Datei laufen kann. Fehlt eines
 # oder hat es den falschen Typ, wird die Datei übersprungen, auch bei älterem Regelstand
 # (dort sind die Schemabefunde nur Hinweise, der Hinweis auf das Überspringen ist dann ein
@@ -381,10 +382,12 @@ def check_export_schema(
     schema: ExportSchema | None = None,
     combined: list[tuple[str, object, bool]] | None = None,
     blocks: SchemaBlocks | None = None,
+    session_indexes: list[tuple[str, object, bool]] | None = None,
 ) -> str:
     """Alle geprüften Dateien gegen das Schema. Gibt die Version des Schemas zurück.
 
     combined: abgeleitete Dateien beider Räte (Name, Inhalt, streng).
+    session_indexes: index.json je Ordner (Name, Inhalt, streng); die Datei trägt keine Art.
     blocks: erhält die Berichte und Indexe, deren Rechenprüfungen nicht laufen können."""
     schema = schema or ExportSchema()
     blocks = blocks if blocks is not None else SchemaBlocks()
@@ -431,4 +434,8 @@ def check_export_schema(
                          expected=list(COMBINED_KINDS), actual=kind)  # fmt: skip
             continue
         check_file(name, doc, schema.objects[schema.files[kind]], schema, strict, findings)
+    for name, doc, strict in session_indexes or []:
+        check_file(
+            name, doc, schema.objects[schema.files["sessionIndex"]], schema, strict, findings
+        )
     return schema.version

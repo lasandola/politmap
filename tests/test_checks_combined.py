@@ -185,7 +185,8 @@ def _reports() -> dict[str, dict]:
 
 def _materialize(value):
     """SKIP (von der Methode offen) für die Testdatei durch einen festen Wert ersetzen."""
-    open_values = {"type": LABEL, "stand": [], "source": {"name": "Quelle", "report": "offen"}}
+    open_values = {"type": {"code": "offen", "label": LABEL}, "stand": [],
+                   "source": {"name": "Quelle", "report": "offen"}}  # fmt: skip
     if isinstance(value, dict):
         return {k: (open_values.get(k, "offen") if v is SKIP else _materialize(v))
                 for k, v in value.items()}  # fmt: skip
