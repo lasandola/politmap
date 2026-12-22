@@ -510,6 +510,9 @@ main.page.report { gap: 72px; padding-block: 64px 96px; }
 .site-footer p { margin: 0; font: 400 12px/1.6 var(--sans); color: var(--sec); max-width: 820px; }
 .footer-pilot a { color: inherit; }
 
+/* Ganze Seite lädt (layout/PageWait.tsx): roter Seitenkopf bleibt stehen */
+.page-wait { min-height: 320px; }
+.page-wait .state { margin-block: 0; color: var(--on-brand); }
 .state { padding-block: 48px; font: 400 16px var(--sans); color: var(--sec); }
 
 /* Mehrheitsmuster (V1) */
@@ -2067,13 +2070,15 @@ a, button, input, .vote-row, .key-row, .pr-row, .biz-card, .topic-chip, .chip, .
   -webkit-mask-image: linear-gradient(transparent var(--vt-edge), #000 calc(var(--vt-edge) + 24px));
   mask-image: linear-gradient(transparent var(--vt-edge), #000 calc(var(--vt-edge) + 24px));
 }
-/* Kopf, Kapsel Datenstand und Tab-Leiste bleiben durchgehend stehen: nur das neue Bild, es ist lebendig
-   und zeigt das Gleiten der Auswahl. Ihren Namen tragen sie nur, wenn sie am selben Ort bleiben
-   (lib/motion.ts); fällt eines weg (nur altes Bild), blendet es aus. */
-::view-transition-group(site-header), ::view-transition-group(stand-cap), ::view-transition-group(site-tabbar) { animation: none; }
-::view-transition-new(site-header), ::view-transition-new(stand-cap), ::view-transition-new(site-tabbar) { animation: none; opacity: 1; mix-blend-mode: normal; }
-::view-transition-old(site-header), ::view-transition-old(stand-cap), ::view-transition-old(site-tabbar) { display: none; }
-::view-transition-old(site-header):only-child, ::view-transition-old(stand-cap):only-child, ::view-transition-old(site-tabbar):only-child {
+/* Kopf, Kapsel Datenstand und Tab-Leiste bleiben durchgehend stehen und zeigen das Gleiten der Auswahl.
+   Kopf und Kapsel liegen im ausgesparten Streifen, also sofort im neuen, lebendigen Bild der Seite. Einen
+   eigenen Namen tragen sie nie: Safari zeichnet klebende Elemente danach nicht mehr (lib/route.ts). Die
+   Tab-Leiste liegt über dem Inhalt und trägt einen, wenn sie am selben Ort bleibt (lib/motion.ts); fällt
+   sie weg (nur altes Bild), blendet sie aus. */
+::view-transition-group(site-tabbar) { animation: none; }
+::view-transition-new(site-tabbar) { animation: none; opacity: 1; mix-blend-mode: normal; }
+::view-transition-old(site-tabbar) { display: none; }
+::view-transition-old(site-tabbar):only-child {
   display: block; mix-blend-mode: normal; animation: vt-out var(--motion-feedback) var(--ease-out) both;
 }
 /* Das Bild der Tab-Leiste verliert ihre Unschärfe: Der Rahmen trägt sie (Werte wie .tabbar) */

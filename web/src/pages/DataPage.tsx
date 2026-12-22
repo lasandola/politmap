@@ -16,6 +16,7 @@ import { jumpTo } from './doc/scroll'
 import { Rich } from './doc/Rich'
 import { type CouncilKey, useExamples } from './doc/useExamples'
 import { shortCommit } from './doc/vals'
+import { PageWait } from '../layout/PageWait'
 import { ErrorState } from '../layout/States'
 import { StatusIcon } from '../layout/StatusIcon'
 
@@ -105,7 +106,7 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
       : null
   const live = useCheckLive(schedule)
 
-  if (ex.state === 'loading') return <p className="state wrap" aria-busy="true">{m.state.loading}</p>
+  if (ex.state === 'loading') return <PageWait text={m.state.loading} stand={false} />
   const base = base0
   if (!base) return <ErrorState wrap />
 

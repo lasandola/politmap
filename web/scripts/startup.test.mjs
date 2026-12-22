@@ -31,11 +31,12 @@ test('Hauptinhalt nur Platzhalter: nach der Höchstzeit weiter warten, bis berei
   assert.equal(startOutcome(s({ ...late, mainBusy: false })), 'ready')
 })
 
-test('Suchmuster für den Hauptinhalt passen zu App.tsx und HomePage.tsx', () => {
+test('Suchmuster für den Hauptinhalt passen zu App.tsx, PageWait.tsx und HomePage.tsx', () => {
   const src = (f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf-8')
   assert.match(MAIN_BUSY, /^\.app-body > \S+, \.home-kpis > /)
   assert.match(MAIN_ERROR, /^\.app-body > \S+, \.home-kpis > /)
-  assert.match(src('App.tsx'), /<div className="app-body">\s*<ErrorBoundary[^>]*>\s*<Suspense fallback=\{<p [^>]*aria-busy="true">/)
+  assert.match(src('App.tsx'), /<div className="app-body">\s*<ErrorBoundary[^>]*>\s*<Suspense fallback=\{<PageWait /)
+  assert.match(src('layout/PageWait.tsx'), /<div className="page-wait on-brand" aria-busy="true">/)
   assert.match(src('pages/HomePage.tsx'), /className="kpis home-kpis"/)
   assert.match(src('pages/HomePage.tsx'), /className="home-hero-wait" aria-busy="true"/)
   assert.match(src('layout/States.tsx'), /`state state-error\$/)

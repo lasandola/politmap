@@ -509,11 +509,14 @@ Tokens:
   Bewegung erlaubt ist und sich der Seitentyp ändert. Bleibt er gleich (anderer Rat, andere Session,
   anderer Zeitraum, andere Sprache), wechselt die Seite ohne Übergang. Die neue Seite steht
   sofort da, die alte blendet darüber in `--motion-switch` aus, ohne Verschieben und ohne den Streifen des Kopfs.
-  Kopf, Tab-Leiste und Kapsel Datenstand blenden nie über: Sie behalten ihren Namen, wenn sie vorher
-  sichtbar sind und danach am selben Ort stehen, und zeigen nur ihr neues, lebendiges Bild. Den Zustand des Kopfs
+  Kopf, Tab-Leiste und Kapsel Datenstand blenden nie über. Kopf und Kapsel liegen im ausgesparten Streifen und
+  tragen keinen `view-transition-name`: Safari zeichnet klebende Elemente mit Namen nach dem Übergang nicht mehr.
+  Nur die Tab-Leiste trägt einen, wenn sie vorher und nachher am selben Ort steht. Den Zustand des Kopfs
   (Glas) setzt der Wechsel im selben Schritt ohne Farbübergang (`settleHead` in `lib/useBrandBox.ts`). Solange das
   alte Bild steht, ist das Milchglas deckend, weil der Browser darin die Unschärfe weglässt (`data-vt-hold`).
   Das alte Bild bleibt höchstens 400 ms stehen, bis die neue Seite keinen Lade-Platzhalter mehr hat.
+  Lädt sie länger, bleiben der rote Seitenkopf und die Kapsel mit dem zuletzt gezeigten Stand stehen
+  (`layout/PageWait.tsx`), ausser in Einbettungen. Nach einem Fehler steht kein alter Stand.
   Zurück und Vor im Browser ohne Übergang. `navigate(href, { from })` gibt ein angetipptes Element als
   geteiltes Element mit (Name `vt-shared`). Ohne «types».
 - Reduzierte Bewegung: ein Sammelblock am Ende von `styles.css` setzt alle `--motion-*` auf 0ms; keine
