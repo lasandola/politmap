@@ -3,7 +3,7 @@
 //   1. check-content: redaktionelle Inhalte gegen das Schema
 //   2. check-texts: keine festen Zahlen aus Regeln oder Daten in den Oberflächentexten
 //   3. checks verify: alle Berichte, Köpfe und Indexe aus public/data/sessions/ ohne Rohdaten
-//      (Schema, Summen, Legislatur, Index, Massstab; rund 8 s für beide Räte).
+//      (Schema, Summen, Legislatur, Index, Massstab; in der Cloud rund 50 s für beide Räte).
 //      Liegen dort keine Exporte, laufen stattdessen die schnellen Schema-Tests von checks/.
 //      Tragen die Exporte eine andere Regelversion als config/rules.yaml (Regeländerung im
 //      Commit), ist der Hook kein Nachweis: Er meldet das, prüft nur das Schema und verweist auf

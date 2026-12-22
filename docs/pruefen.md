@@ -17,11 +17,14 @@ Commit die Tests aus `CLAUDE.md`.
 
 ## Testdaten
 
-- Website: `cd web && npm run fetch-data` (braucht `gh auth login` oder `GITHUB_TOKEN`). In der Cloud
-  geht `gh release download` nicht (GraphQL); stattdessen die Assets der neusten Releases
-  `daten-<rat>-leg52-*` mit `gh api -H "Accept: application/octet-stream"
-  repos/<owner>/<repo>/releases/assets/<id>` laden und `berichte.tar.gz` nach
-  `web/public/data/sessions/` entpacken, wie `deploy.yml`.
+- Website: `cd web && npm run fetch-data`, danach im Wurzelordner
+  `uv run monitor combine --export web/public/data/sessions`. Das Skript nimmt pro Rat und Legislatur den
+  neusten Release `daten-<rat>-leg<n>-*` (Regel wie `deploy/site.py`, `select_releases`, aber ohne Filter
+  auf `main`) und legt die Berichte aus `berichte.tar.gz` ab, ohne die Sachbereichsberichte
+  `<rat>-leg<n>-t….json`: Keine Seite lädt sie, `check:data` braucht sie nicht. Der alte Stand wird
+  ersetzt; von Hand entpackte Sachbereichsberichte bleiben, mit Hinweis. Zugang über `GITHUB_TOKEN` oder
+  `gh auth login`; wird der Token abgelehnt, wie in der Cloud, über `gh api` (`gh release download` geht
+  dort nicht, GraphQL).
 - Export offline neu bauen (ohne API-Schlüssel): `rohdaten.tar.gz` nach `data/raw/parl_ws/` entpacken,
   dann `uv run python tools/testdaten/offline-build.py build --council nr --legislature 52`.
 - Gebaute Seite ansehen: `npm run build && npx vite preview --port 4173` (nicht `python -m http.server`,
@@ -72,7 +75,7 @@ erreichbar.
 
 `.githooks/pre-commit` startet `npm run --prefix web check:data`, wenn der Commit Daten, Regeln oder
 Texte berührt: Inhaltsprüfung, Ziffernprüfung der Oberflächentexte (`web/scripts/check-texts.mjs`),
-dann `checks verify` ohne Rohdaten über alle Exporte in `web/public/data/sessions/` (rund 8 s; ohne
+dann `checks verify` ohne Rohdaten über alle Exporte in `web/public/data/sessions/` (in der Cloud rund 50 s; ohne
 Exporte nur die Schema-Tests). Den Hook richtet `.claude/settings.json` beim Start jeder Session ein; von Hand:
 `git config core.hooksPath .githooks`.
 
