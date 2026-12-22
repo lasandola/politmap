@@ -999,6 +999,55 @@ def _meeting_date(r: dict) -> str:
     return f"{d[:4]}-{d[4:6]}-{d[6:8]}" if re.fullmatch(r"\d{8}", d) else d[:10]
 
 
+def _rows_by_subject(
+    rows: list[dict], sessions: int | Iterable[int] | None
+) -> dict[int, list[dict]]:
+    """Zeilen pro IdSubject, nur mit IdSession und nur aus den Sessionen (None alle)."""
+    wanted = _sessions(sessions)
+    out: dict[int, list[dict]] = {}
+    for r in rows:
+        if not str(r.get("IdSession") or "").isdigit():
+            continue
+        if wanted is not None and int(r["IdSession"]) not in wanted:
+            continue
+        out.setdefault(int(r["IdSubject"]), []).append(r)
+    return out
+
+
+def valid_meeting(council: Any, day: Any) -> bool:
+    """Rat nr oder sr und Sitzungstag als gültiges JJJJ-MM-TT."""
+    if council not in ("nr", "sr") or not isinstance(day, str):
+        return False
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day):
+        return False
+    try:
+        datetime.strptime(day, "%Y-%m-%d")
+    except ValueError:
+        return False
+    return True
+
+
+def subject_meetings(
+    rows: list[dict], sessions: int | Iterable[int] | None, cfg: dict
+) -> dict[int, dict[str, str]]:
+    """council und date pro IdSubject, nur wenn alle seine Zeilen aus den Sessionen denselben
+    Rat (MeetingCouncilAbbreviation, bulletin.councils) und denselben Tag (MeetingDate) haben.
+    Sonst fehlt das IdSubject, es wird nichts geraten."""
+    councils = {str(k): str(v) for k, v in cfg["bulletin"]["councils"].items()}
+    out: dict[int, dict[str, str]] = {}
+    for sid, own in _rows_by_subject(rows, sessions).items():
+        found = {
+            (councils.get(str(r.get("MeetingCouncilAbbreviation") or "")), _meeting_date(r))
+            for r in own
+        }
+        if len(found) != 1:
+            continue
+        council, day = found.pop()
+        if council is not None and valid_meeting(council, day):
+            out[sid] = {"council": council, "date": day}
+    return out
+
+
 def build_segments(
     rows: list[dict],
     sessions: int | Iterable[int] | None,
@@ -1017,14 +1066,7 @@ def build_segments(
     speech, vote_type = {int(x) for x in b["speech_types"]}, int(b["vote_type"])
     councils = {str(k): str(v) for k, v in b["councils"].items()}
     names = {str(k): str(v) for k, v in (b.get("council_names") or {}).items()}
-    wanted = _sessions(sessions)
-    by_subject: dict[int, list[dict]] = {}
-    for r in rows:
-        if not str(r.get("IdSession") or "").isdigit():
-            continue
-        if wanted is not None and int(r["IdSession"]) not in wanted:
-            continue
-        by_subject.setdefault(int(r["IdSubject"]), []).append(r)
+    by_subject = _rows_by_subject(rows, sessions)
     segments: list[Segment] = []
     assigned: dict[VoteKey, int] = {}
     unmatched = 0
@@ -2054,6 +2096,7 @@ def prepare_business(
     record["unmatched"] = unmatched
     public = cfg["bulletin"]["public_url"]
     used = sorted({seg.subject for seg in segments})
+    meetings = subject_meetings(rows, session_ids, cfg)
     record["sources"]["bulletinSubjects"] = [
         {
             "subject": sid,
@@ -2062,6 +2105,7 @@ def prepare_business(
                 (str(x.get("downloaded_at") or "") for x in pages if x.get("subject") == sid),
                 default=None,
             ),
+            **meetings.get(sid, {}),
         }
         for sid in used
     ]
@@ -2824,7 +2868,12 @@ def content_record(
                 for x in src["votes"]
             ],
             "bulletin": [
-                {"subjectId": x["subject"], "url": x["url"], "downloadedAt": x["downloaded_at"]}
+                {
+                    "subjectId": x["subject"],
+                    "url": x["url"],
+                    "downloadedAt": x["downloaded_at"],
+                    **{k: x[k] for k in ("council", "date") if k in x},
+                }
                 for x in src.get("bulletinSubjects") or []
             ],
             "botschaft": _fedlex(rec.get("botschaft")),

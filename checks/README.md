@@ -212,6 +212,10 @@ ihn aus dem jüngsten Bericht und sind über `business_shard_mismatch` (combined
   (`numbers_differ_between_languages` nach «Zahlen lesen», Schritte 1 bis 4), Typografie in fr.
 - Abstimmungen: jede Referenz eines Artikels ist eine Abstimmung des Geschäfts im Bericht ihres
   Rats und ihrer Session; mit `--raw` zudem im Snapshot, mit `vote.number` = `voteNumber`.
+- Debatten (`source.bulletin[]`): `council` und `date` stehen nur zusammen und nur gültig (`nr`
+  oder `sr`, `JJJJ-MM-TT`); ohne beide (ältere Exporte) kein Befund. Plausibilität: `date` liegt
+  zwischen `start` und `end` eines Berichts dieses Rats mit Abstimmungen zum Geschäft. Nur eine
+  Warnung, und nur, wenn alle diese Sessionen im Lauf sind.
 - Datei (einmal pro Datei, wenn ein Sessionsbericht das Geschäft führt): Form und Status nach
   «Ablage».
 - **Nicht prüfbar:** ob ein Belegzitat wörtlich im Amtlichen Bulletin, im Entwurf oder in der
@@ -225,7 +229,8 @@ ihn aus dem jüngsten Bericht und sind über `business_shard_mismatch` (combined
 | `vorlagen_file_hash` | `fileHash` fehlt oder nicht 12 Zeichen 0-9a-f |
 | `vorlagen_file_not_compared` | Hinweis: Datei fehlt oder ist neuer als der Export |
 | `vorlagen_missing` | Warnung: Datei mit erscheinenden Sätzen, Bericht ohne Feld (Datei neuer als der Export?) |
-| `vorlagen_label`, `vorlagen_review`, `vorlagen_source`, `vorlagen_form` | Kennzeichnung, Review-Status oder Sprachen, spätestes Downloaddatum, Form im Export |
+| `vorlagen_label`, `vorlagen_review`, `vorlagen_source`, `vorlagen_form` | Kennzeichnung, Review-Status oder Sprachen, spätestes Downloaddatum, Rat und Tag einer Debatte einzeln oder ungültig, Form im Export |
+| `vorlagen_debate_day` | Warnung: Tag einer Debatte in keiner Session, in der dieser Rat zum Geschäft abstimmte |
 | `vorlagen_sentence`, `vorlagen_name_mask` | Satz leer, mit Leerraum am Rand oder anderem Status als ok/warn; Marke im Satz oder Zitat |
 | `vorlagen_numbers_differ` | Zahlen der Übersetzung anders als im deutschen Satz |
 | `vorlagen_typography` | Warnung: U+202F in fr fehlt oder steht falsch |
