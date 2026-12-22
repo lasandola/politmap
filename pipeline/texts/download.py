@@ -26,6 +26,7 @@ REPO = os.environ.get("MONITOR_REPO", "lasandola/politmap")
 API = "https://api.github.com"
 TAG = re.compile(r"^daten-(nr|sr)-(leg)?(\d+)-(\d{8}T\d{6}Z)$")
 STAMP = re.compile(r"\d{8}T\d{6}Z")
+OPEN_FOLDER = re.compile(r"businesses_leg\d+")  # offene Geschäfte (pipeline/open_businesses.py)
 ASSET = "rohdaten.tar.gz"
 
 
@@ -112,13 +113,16 @@ def extract_all(
     Neueres Archiv: <rat>/session_<id>/<Abruf>/ (eine oder mehrere Sessionen) und QUELLE.txt.
     Älteres Archiv: <Abruf>/ zuoberst; Rat und Session kommen dann aus dem Tag (session).
     only_session: nur diese Session entpacken. Snapshots eines anderen Rats als im Tag
-    bleiben draussen. Vorhandene Ordner werden nicht überschrieben (Rohdaten nie ändern).
+    bleiben draussen, ebenso der Snapshot offener Geschäfte (<rat>/businesses_leg<n>/): KI-Texte
+    lesen nur die Snapshots der Sessionen. Vorhandene Ordner werden nicht überschrieben
+    (Rohdaten nie ändern).
     """
     out = []
     with tempfile.TemporaryDirectory() as tmp:
         with tarfile.open(fileobj=io.BytesIO(archive), mode="r:gz") as tar:
             tar.extractall(tmp, filter="data")
         stamps = sorted(p for p in Path(tmp).rglob("*") if p.is_dir() and STAMP.fullmatch(p.name))
+        stamps = [p for p in stamps if not OPEN_FOLDER.fullmatch(p.parent.name)]
         top = [p for p in stamps if p.parent == Path(tmp)]
         if top and (len(stamps) != 1 or session is None):
             raise RuntimeError("Archiv enthält keinen eindeutigen Snapshot-Ordner")

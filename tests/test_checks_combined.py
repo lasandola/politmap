@@ -185,7 +185,7 @@ def _reports() -> dict[str, dict]:
 
 def _materialize(value):
     """SKIP (von der Methode offen) für die Testdatei durch einen festen Wert ersetzen."""
-    open_values = {"type": LABEL, "source": {"name": "Quelle", "report": "offen"}}
+    open_values = {"type": LABEL, "stand": [], "source": {"name": "Quelle", "report": "offen"}}
     if isinstance(value, dict):
         return {k: (open_values.get(k, "offen") if v is SKIP else _materialize(v))
                 for k, v in value.items()}  # fmt: skip
@@ -196,7 +196,7 @@ def _materialize(value):
 
 def _write(path: Path, doc: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    if path.name.startswith("search-"):  # Suchindex ohne Einrückung (methode.md)
+    if path.name.startswith(("search-", "stand-")):  # ohne Einrückung (methode.md)
         path.write_text(compact(doc), encoding="utf-8")
     else:
         path.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")

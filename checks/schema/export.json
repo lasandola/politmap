@@ -18,9 +18,10 @@
     "TextsWithheldByChecks (texts.yaml 0.20.0, docs/texte.md «Zurückgehalten von checks»): Form der Codes, Folge, Teaser und Bezug zu checks.withheld prüft checks/texts.py (text_withheld_by_checks).",
     "BusinessVorlagen (texts.yaml 0.23.0, docs/texte.md «Kurzbeschriebe zu Vorlagen», Export): nur in Bilanzen der Sessionen und in businesses/<k>.json; Freigabe der Sätze gegen content/vorlagen/<id>.yaml prüft checks (eigener Auftrag).",
     "vorlagenWithheldByChecks (Schema 1.15.0, docs/texte.md «Zurückgehalten von checks»): Codes, sortiert, ohne Doppel, nie zusammen mit vorlagen; Deckung durch die Liste prüft checks.",
+    "stand (stand-<id>.json) und openBusinesses (<rat>-leg<n>-open.json), Schema 1.16.0, Regeln 0.18.0: docs/methode.md «Stand heute je Vorlage und Vorstoss»; state decided, agreed, open, mandate, closed, failed, recommendation; next NR, SR, conciliation, finalVote, committee oder null; Zustände und Fassungen prüft checks (eigener Auftrag).",
     "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
   ],
-  "version": "1.15.0",
+  "version": "1.16.0",
   "files": {
     "session": "SessionReport",
     "legislature": "LegislatureReport",
@@ -30,7 +31,9 @@
     "legislatureBoth": "LegislatureBoth",
     "businessShard": "BusinessShard",
     "search": "SearchIndex",
-    "stories": "Stories"
+    "stories": "Stories",
+    "stand": "Stand",
+    "openBusinesses": "OpenBusinesses"
   },
   "heads": {
     "without": ["votes", "businesses"]
@@ -820,11 +823,33 @@
         "businessId": "number",
         "source": "#ShardSource",
         "business": "#ShardBusinessEntry",
+        "stand": "[]#StandEntry",
+        "standAsOf": "string",
         "topicFields": "[]#TopicFieldLabel",
         "groups": "{}[]#ShardGroup",
         "totals": "{}#ShardTotals",
         "stations": "[]#Station"
       }
+    },
+    "StandEntry": {
+      "required": {"number": "number|null", "state": "string", "reason": "string", "next": "string|null", "date": "string|null"},
+      "optional": {"rejectedBy": "[]string", "acceptedBy": "[]string"}
+    },
+    "Stand": {
+      "required": {"id": "string", "kind": "string", "sessionId": "number", "rulesVersion": "string", "businesses": "{}#StandBusiness"}
+    },
+    "StandBusiness": {
+      "required": {"stand": "[]#StandEntry", "standAsOf": "string"}
+    },
+    "OpenBusinesses": {
+      "required": {"id": "string", "kind": "string", "council": "string", "legislature": "number", "source": "#OpenSource", "businesses": "{}#OpenBusiness"}
+    },
+    "OpenSource": {
+      "required": {"name": "string", "downloadedAt": "string|null", "snapshot": "string|null"}
+    },
+    "OpenBusiness": {
+      "required": {"downloadedAt": "string", "drafts": "[]#BusinessDraft"},
+      "optional": {"status": "#LocalizedText"}
     },
     "ShardSource": {
       "required": {"name": "string", "report": "string"}

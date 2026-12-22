@@ -757,3 +757,142 @@ def test_search_topic_versions_conflict(folder):
     _write(folder, old)
     with pytest.raises(CombineError, match="Suchindex"):
         combine(folder)
+
+
+# Stand heute (Regeln 0.18.0) --------------------------------------------------------------------
+
+
+def _drafts(*keys):
+    return [
+        {
+            "number": 1,
+            "title": {"de": "Bundesbeschluss über den Kredit", "fr": None, "it": None},
+            "firstCouncil": "NR",
+            "decisions": [
+                {"date": f"2026-09-{15 + i}", "council": c, "key": k, "name": {}}
+                for i, (c, k) in enumerate(keys)
+            ],
+        }
+    ]
+
+
+OPEN = _drafts(("NR", "1101029"))
+AGREED = _drafts(("NR", "1101029"), ("SR", "1101065"))
+
+
+@pytest.fixture
+def stand_folder(folder):
+    """20260001 in beiden Räten, der SR-Bericht ist jünger."""
+    for name in ("nr-5215.json", "sr-5215.json"):
+        r = json.loads((folder / name).read_text(encoding="utf-8"))
+        for b in r["businesses"].values():
+            b["type"]["code"] = "GESCHAEFTDESBUNDESRA"
+            b["status"] = {"de": "In Kommission"}
+            b["drafts"] = OPEN
+        (folder / name).write_text(json.dumps(r), encoding="utf-8")
+    return folder
+
+
+def _open_file(folder, council, bid, at, drafts=AGREED, status="Erledigt"):
+    data = {
+        "id": f"{council}-leg52-open",
+        "kind": "openBusinesses",
+        "council": council.upper(),
+        "legislature": 52,
+        "source": {"name": "Parlamentsdienste", "downloadedAt": at, "snapshot": "x"},
+        "businesses": {str(bid): {"downloadedAt": at, "status": {"de": status}, "drafts": drafts}},
+    }
+    (folder / f"{council}-leg52-open.json").write_text(json.dumps(data), encoding="utf-8")
+
+
+def _shard_entry(files, bid):
+    return files[f"businesses/{shard_of(bid)}.json"]["businesses"][str(bid)]
+
+
+def test_stand_without_open_files(stand_folder):
+    """Ältere Releases ohne <rat>-leg<n>-open.json: Stand aus dem jüngsten Bericht."""
+    files = combine(stand_folder)
+    e = _shard_entry(files, 20260001)
+    assert e["stand"] == [
+        {"number": 1, "state": "open", "reason": "acceptedOnce", "next": "SR",
+         "date": "2026-09-15"}
+    ]  # fmt: skip
+    assert e["standAsOf"] == "2026-10-06T08:00:00+00:00"
+    s = files["stand-5215.json"]
+    assert (s["id"], s["kind"], s["sessionId"]) == ("stand-5215", "stand", 5215)
+    assert list(s["businesses"]) == ["20260001", "20260002", "20260003", "20260004"]
+    assert s["businesses"]["20260001"] == {k: e[k] for k in ("stand", "standAsOf")}
+
+
+def test_stand_without_drafts(folder):
+    """Berichte vor Regeln 0.15.0 führen keine Entwürfe: leere Liste, kein Abbruch."""
+    assert _shard_entry(combine(folder), 20260001)["stand"] == []
+
+
+def test_stand_uses_newest_state(stand_folder):
+    before = combine(stand_folder)
+    _open_file(stand_folder, "nr", 20260001, "2026-12-21T06:05:00+00:00")
+    _open_file(stand_folder, "sr", 20260001, "2026-12-20T06:05:00+00:00", OPEN, "Im Rat")
+    files = combine(stand_folder)
+    e = _shard_entry(files, 20260001)
+    assert [x["state"] for x in e["stand"]] == ["decided"]
+    assert e["standAsOf"] == "2026-12-21T06:05:00+00:00"
+    assert e["business"]["status"] == {"de": "Erledigt"} and e["business"]["drafts"] == AGREED
+    # nur Status und Entwürfe: übrige Angaben, Sessionsdateien und Stories bleiben gleich
+    old = _shard_entry(before, 20260001)
+    assert {k: v for k, v in e["business"].items() if k not in ("status", "drafts")} == {
+        k: v for k, v in old["business"].items() if k not in ("status", "drafts")
+    }
+    assert list(e["business"]) == list(old["business"])
+    assert e["source"] == old["source"]
+    changed = {k for k in files if files[k] != before[k]}
+    assert changed == {f"businesses/{shard_of(20260001)}.json", "stand-5215.json"}
+
+
+def test_stand_closed_after_newer_state(stand_folder):
+    """Überwiesenes Postulat, seither abgeschrieben: closed in Schale und stand-<id>.json."""
+    for name in ("nr-5215.json", "sr-5215.json"):
+        r = json.loads((stand_folder / name).read_text(encoding="utf-8"))
+        for b in r["businesses"].values():
+            b["type"]["code"] = "POSTULAT"
+        (stand_folder / name).write_text(json.dumps(r), encoding="utf-8")
+    accepted = _drafts(("NR", "1101015"))
+    _open_file(stand_folder, "nr", 20260001, "2026-12-20T06:05:00+00:00", accepted, "Überwiesen")
+    assert _shard_entry(combine(stand_folder), 20260001)["stand"][0]["state"] == "mandate"
+    written_off = _drafts(("NR", "1101015"), ("NR", "1101010"))
+    _open_file(stand_folder, "nr", 20260001, "2026-12-21T06:05:00+00:00", written_off)
+    files = combine(stand_folder)
+    expected = [{"number": 1, "state": "closed", "reason": "writtenOff", "next": None,
+                 "date": "2026-09-16"}]  # fmt: skip
+    assert _shard_entry(files, 20260001)["stand"] == expected
+    assert files["stand-5215.json"]["businesses"]["20260001"]["stand"] == expected
+
+
+def test_stand_ignores_older_state(stand_folder):
+    _open_file(stand_folder, "nr", 20260001, "2026-10-05T09:00:00+00:00")  # älter als SR-Bericht
+    e = _shard_entry(combine(stand_folder), 20260001)
+    assert e["stand"][0]["state"] == "open"
+    assert e["standAsOf"] == "2026-10-06T08:00:00+00:00"
+
+
+def test_stand_contradiction_is_logged(stand_folder, capsys):
+    _open_file(stand_folder, "nr", 20260001, "2026-12-21T06:05:00+00:00", OPEN)
+    assert _shard_entry(combine(stand_folder), 20260001)["stand"] == []
+    assert "1 Geschäfte nach den Beschlüssen offen" in capsys.readouterr().out
+
+
+def test_stand_files_are_replaced_and_stable(stand_folder):
+    (stand_folder / "stand-4999.json").write_text("{}", encoding="utf-8")
+    write_combined(stand_folder)
+    assert not (stand_folder / "stand-4999.json").exists()
+    first = (stand_folder / "stand-5215.json").read_bytes()
+    assert b"\n" not in first
+    write_combined(stand_folder)
+    assert (stand_folder / "stand-5215.json").read_bytes() == first
+
+
+def test_open_file_must_match_its_name(stand_folder):
+    _open_file(stand_folder, "nr", 20260001, "2026-12-21T06:05:00+00:00")
+    (stand_folder / "nr-leg52-open.json").rename(stand_folder / "sr-leg52-open.json")
+    with pytest.raises(CombineError, match="passt nicht"):
+        combine(stand_folder)

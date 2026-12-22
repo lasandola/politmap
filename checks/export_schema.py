@@ -24,8 +24,16 @@ SCHEMA_PATH = Path(__file__).resolve().parent / "schema" / "export.json"
 BASIC = ("string", "number", "boolean", "null", "object", "array", "any")
 SAMPLES = 3  # konkrete Fundstellen pro Meldung
 # Arten, die keine Berichte sind: eigener Weg durch check_export_schema
-OTHER_KINDS = ("index", "sessionBoth", "legislatureBoth", "businessShard", "search", "stories")
-COMBINED_KINDS = ("sessionBoth", "legislatureBoth", "businessShard", "search", "stories")
+COMBINED_KINDS = (
+    "sessionBoth",
+    "legislatureBoth",
+    "businessShard",
+    "search",
+    "stories",
+    "stand",
+    "openBusinesses",  # Eingabe von combine, kein Bericht
+)
+OTHER_KINDS = ("index", *COMBINED_KINDS)
 # Felder, ohne die keine Rechen- oder Invariantenprüfung einer Datei laufen kann. Fehlt eines
 # oder hat es den falschen Typ, wird die Datei übersprungen, auch bei älterem Regelstand
 # (dort sind die Schemabefunde nur Hinweise, der Hinweis auf das Überspringen ist dann ein

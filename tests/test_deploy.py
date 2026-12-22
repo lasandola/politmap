@@ -1218,7 +1218,7 @@ def test_recheck_ignores_business_changes():
 
     schedule = yaml.safe_load((ROOT / "config" / "schedule.yaml").read_text("utf-8"))
     assert "businesses" not in schedule["recheck"]["exit_on"]
-    assert schedule["version"] == "1.4.0"
+    assert schedule["version"] == "1.5.0"
 
 
 # --- Befunde des Reviews (R2, R4, R9, R10) --------------------------------------------------------

@@ -58,6 +58,13 @@ def test_extract_legislature_archive(tmp_path):
         extract_all(_archive(LEG_ARCHIVE), "nr", None, tmp_path, only_session=5201)
 
 
+def test_extract_skips_open_businesses(tmp_path):
+    """Snapshot offener Geschäfte im Release: gehört zu keiner Session, KI-Texte lesen ihn nicht."""
+    extra = "nr/businesses_leg52/20261221T060500Z/businesses/20260009_de.json"
+    paths = extract_all(_archive([*LEG_ARCHIVE, extra]), "nr", None, tmp_path)
+    assert {p.parent.name for p in paths} == {"session_5215", "session_5216"}
+
+
 def _release(tag: str, asset_id: int) -> dict:
     return {"tag_name": tag, "assets": [{"name": "rohdaten.tar.gz", "id": asset_id}]}
 

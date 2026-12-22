@@ -188,6 +188,27 @@ def _localized_drafts(per_lang: dict[str, list[dict]]) -> list[dict]:
     return out
 
 
+def business_state(folder: Path, bid: int) -> dict:
+    """Status und Entwürfe eines Geschäfts wie im Sessionsbericht (`status`, `drafts`), dazu der
+    Abruf der deutschen Datei. Für offene Geschäfte früherer Sessionen (open_businesses)."""
+    raw = {}
+    for lang in LANGS:
+        envelope = json.loads((folder / "businesses" / f"{bid}_{lang}.json").read_text("utf-8"))
+        raw[lang] = envelope["payload"]
+        if raw[lang].get("id") != bid:
+            raise ValidationError(f"Geschäft {bid} in {lang}: andere ID {raw[lang].get('id')}")
+        if lang == "de":
+            downloaded = envelope["downloaded_at"]
+    names = {lang: (raw[lang].get("currentStatus") or {}).get("name") for lang in LANGS}
+    # wie export.session: fehlt eine Sprache, gilt die deutsche; ohne jeden Namen kein Status
+    status = {lang: names[lang] or names["de"] or "" for lang in LANGS}
+    return {
+        "downloadedAt": downloaded,
+        "status": status if any(names.values()) else None,
+        "drafts": _localized_drafts({lang: list(raw[lang].get("drafts") or []) for lang in LANGS}),
+    }
+
+
 def load_businesses(folder: Path, business_ids: set[int]) -> dict[str, pl.DataFrame]:
     """Liest die Geschäfte eines Snapshots. Jedes Geschäft muss in de, fr und it vorliegen.
 

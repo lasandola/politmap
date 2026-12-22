@@ -142,7 +142,7 @@ def built(tmp_path, monkeypatch):
     reports = {
         f.stem: json.loads(f.read_text(encoding="utf-8"))
         for f in out.glob("nr-*.json")
-        if not f.name.endswith(".head.json")
+        if not f.name.endswith((".head.json", "-open.json"))
     }
     return meta, reports, out, tables
 
@@ -164,6 +164,50 @@ def test_build_writes_all_scopes(built):
         "nr-5215": "20261205T160000Z",
         "nr-5216": "20261206T160000Z",
     }
+
+
+def test_build_exports_open_businesses(built, tmp_path):
+    """Datei pro Rat für combine, auch ohne Snapshot, im Release (reports) und im Vergleich.
+    Mit Snapshot stammt die Kennung des Release aus dem neusten Abruf, und er wird gepackt."""
+    meta, _, out, _ = built
+    assert "nr-leg52-open.json" in meta["reports"]
+    assert json.loads((out / "nr-leg52-open.json").read_text("utf-8"))["businesses"] == {}
+
+    snap = tmp_path / "raw" / "parl_ws" / "nr" / "businesses_leg52" / "20261207T060500Z"
+    (snap / "businesses").mkdir(parents=True)
+    for lang in ("de", "fr", "it"):
+        env = {
+            "downloaded_at": "2026-12-07T06:05:00+00:00",
+            "payload": {"id": 1, "currentStatus": {"name": "Erledigt"}, "drafts": []},
+        }
+        (snap / "businesses" / f"1_{lang}.json").write_text(json.dumps(env), encoding="utf-8")
+    again = build.build_legislature(NR, 52, RULES, out)
+    assert again["snapshots"] == [*meta["snapshots"], f"nr/businesses_leg52/{snap.name}"]
+    assert again["snapshot"] == snap.name
+    leg = json.loads((out / "nr-leg52.json").read_text("utf-8"))
+    assert leg["source"]["snapshot"] == snap.name
+    assert set(leg["source"]["snapshots"]) == {"nr-5215", "nr-5216"}
+    data = json.loads((out / "nr-leg52-open.json").read_text("utf-8"))
+    assert data["businesses"]["1"]["status"]["de"] == "Erledigt"
+    # Sessionsberichte bleiben, wie sie sind
+    report = json.loads((out / "nr-5215.json").read_text("utf-8"))
+    assert report["businesses"]["1"]["status"]["de"] == "Im Rat"
+
+
+def test_open_businesses_loaded_only_with_refresh(tmp_path, monkeypatch):
+    """Geladen wird nur, wenn der Lauf Sessionen neu lädt; schon neu Geladenes zählt als frisch."""
+    calls = []
+    monkeypatch.setattr(
+        build.open_businesses, "update", lambda *a: calls.append((a[3], a[5])) or (None, {})
+    )
+    reports = [{"businesses": {"1": {}}}, {"businesses": {"2": {}}}]
+    folders = [tmp_path / "20261205T060000Z", tmp_path / "20261221T060001Z"]
+    for fetch in (False, True):
+        build._open_businesses(
+            NR, 52, RULES, reports, folders, "20261221T060000Z", fetch=fetch, reuse=None
+        )
+    assert [c[0] for c in calls] == [{2}, {2}]
+    assert calls[0][1] is None and calls[1][1]["enabled"] is True
 
 
 def test_build_adds_patterns_from_legislature(built):

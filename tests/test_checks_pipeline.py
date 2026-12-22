@@ -262,8 +262,9 @@ def test_legislature_build_passes(built_legislature, tmp_path):
     assert {"nr-9998", "nr-9999", "nr-leg52", "nr-leg52-t1", "nr-leg52-t2"} <= set(reports)
     findings, meta = _verify_all(tmp_path, raw, reports)
     assert findings.ok, [f for f in findings.errors()][:5]
-    # Jeder Ausschnitt wurde nachgerechnet, nicht nur auf Invarianten geprüft.
-    assert {r["id"] for r in meta["reports"]} == set(reports)
+    # Jeder Ausschnitt wurde nachgerechnet, nicht nur auf Invarianten geprüft. Die neueren
+    # Fassungen offener Geschäfte sind kein Bericht (eigene Prüfung, checks/open_businesses.py).
+    assert {r["id"] for r in meta["reports"]} == set(reports) - {"nr-leg52-open"}
 
 
 def test_successor_within_last_session(tmp_path):
