@@ -21,6 +21,7 @@ import { jumpTo } from './doc/scroll'
 import { Rich } from './doc/Rich'
 import { valsOf } from './doc/vals'
 import { type CouncilKey, useExamples } from './doc/useExamples'
+import { PageWait } from '../layout/PageWait'
 import { ErrorState } from '../layout/States'
 
 // Anker der Abschnitte. Sie sind Teil der Adresse und werden von Bilanz und Werkstatt verlinkt
@@ -79,7 +80,7 @@ export function MethodPage({ sessions, failed }: { sessions: IndexedSession[] | 
   const { open, toggle } = useReveal(SECTIONS)
   const [chosen, setChosen] = useState<CouncilKey>('NR')
 
-  if (ex.state === 'loading') return <p className="state wrap" aria-busy="true">{m.state.loading}</p>
+  if (ex.state === 'loading') return <PageWait text={m.state.loading} stand={false} />
   const base = ex.NR ?? ex.SR
   if (!base) return <ErrorState wrap />
 

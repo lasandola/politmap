@@ -8,6 +8,7 @@ import { FilterNote, useFilterParts } from '../layout/FilterNote'
 import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { PeriodPicker } from '../layout/PeriodPicker'
 import { InStandBar, type StandHead, StandCapsule } from '../layout/StandCapsule'
+import { lastStand } from '../layout/standSlot'
 import { orderedGroups } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
 import { type CouncilSlug, legislaturePagePath, reportPath, splitSessionId, useSearchParam } from '../lib/route'
@@ -233,6 +234,8 @@ export function VotesLegPage({ council, scope, sessions, title }: { council: Cou
     newestHead && fetched
       ? [{ council: newestHead.council, status, source: { downloadedAt: fetched }, end: newestHead.end, sittingDays: newestHead.sittingDays, lastSittingDay: newestHead.lastSittingDay, lastVoteAt: newestHead.lastVoteAt, id: newestHead.id }]
       : []
+  // Beim Laden bleibt die Kapsel der vorigen Seite stehen (layout/PageWait.tsx)
+  const capHeads = standHeads.length || headData ? standHeads : lastStand()
   const counts = structural && headData ? visible.map((s) => filterCount(s.id)) : []
   const filterTotal = counts.length && counts.every((n) => n != null) ? counts.reduce<number>((a, n) => a + (n ?? 0), 0) : null
 
@@ -264,7 +267,7 @@ export function VotesLegPage({ council, scope, sessions, title }: { council: Cou
           tags={
             <>
               {meta && <span className="tag tag-outline">{meta}</span>}
-              {standHeads.length > 0 ? <StandCapsule heads={standHeads} /> : <InStandBar><span className="stand-cap ls-cap-wait" aria-busy="true" /></InStandBar>}
+              {capHeads.length > 0 ? <StandCapsule heads={capHeads} /> : <InStandBar><span className="stand-cap ls-cap-wait" aria-busy="true" /></InStandBar>}
             </>
           }
           title={

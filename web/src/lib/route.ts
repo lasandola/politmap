@@ -193,13 +193,12 @@ export interface NavigateOptions {
   press?: HTMLElement | null // angetippter Link der Navigation: bis zur neuen Seite gedrückt (data-pending)
 }
 
-// Was beim Seitenwechsel stehen bleibt (docs/ui.md, Bewegung): Kopf, Tab-Leiste am Handy und die
-// Kapsel Datenstand, jeweils nur, wenn sie vorher und nachher am selben Ort stehen
-const KEEP = [
-  ['.site-header', 'site-header'],
-  ['.tabbar', 'site-tabbar'],
-  ['.stand-bar .stand-cap', 'stand-cap'],
-] as const
+// Was beim Seitenwechsel als eigenes Bild stehen bleibt (docs/ui.md, Bewegung): nur die Tab-Leiste am Handy,
+// wenn sie vorher und nachher am selben Ort steht. Kopf und Kapsel Datenstand bekommen keinen Namen: Safari
+// zeichnet ein klebendes Element (und Teile darin, ausser der fest stehenden Tab-Leiste) nach dem Übergang
+// nicht mehr, wenn es einen trug. Sie stehen trotzdem durchgehend, weil das alte Bild den Streifen des Kopfs
+// ausspart (styles.css).
+export const KEEP = [['.tabbar', 'site-tabbar']] as const
 
 // Neue Seite fertig: kein Lade-Platzhalter mehr im Inhalt
 function bodyReady(): boolean {
@@ -227,7 +226,7 @@ function afterPaint(run: () => void): () => void {
 }
 
 export function navigate(href: string, opts: boolean | NavigateOptions = false) {
-  const { replace = false, from = null, press = null } = typeof opts === 'boolean' ? { replace: opts } : opts
+  const { replace = false, from: tapped = null, press = null } = typeof opts === 'boolean' ? { replace: opts } : opts
   const url = new URL(href, location.href)
   if (!url.search && location.search) url.search = carriedSearch(location.pathname, location.search, url.pathname)
   // Ein neuer Klick ersetzt einen Wechsel, der noch auf sein Bild wartet: kein Verlaufseintrag dafür
@@ -242,6 +241,9 @@ export function navigate(href: string, opts: boolean | NavigateOptions = false) 
   // Überblenden nur beim Wechsel des Seitentyps; bleibt er gleich (anderer Rat, andere Session, anderer
   // Zeitraum), wechselt die Seite ohne Übergang (dort gleiten später die Marken)
   if (replace || pageKind(location.pathname) === pageKind(url.pathname)) return change()
+  // Liegt das angetippte Element unter dem Kopf, wandert es nicht: Sein Bild läge über der Navigation
+  const headBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0
+  const from = tapped && tapped.getBoundingClientRect().top >= headBottom ? tapped : null
   const release = () => press?.removeAttribute('data-pending')
   const start = () =>
     withViewTransition(

@@ -3,6 +3,7 @@ import { PageSection } from '../components/PageSection'
 import { useMemo } from 'react'
 import type { CouncilKey, GroupCode, SessionBoth, SessionReport } from '../data/types'
 import { formatDay, formatDayRange, formatDayShort, listJoin, pick, useI18n } from '../i18n'
+import { PageWait } from '../layout/PageWait'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
 import { CouncilSwitch } from '../layout/CouncilSwitch'
@@ -39,11 +40,7 @@ export function BusinessesPage({ session, sessions }: { session: SessionBoth; se
   const loads = [nr, sr].filter((x): x is Load<SessionReport> => x !== null)
   if (loads.some((x) => x.state === 'error')) return <ErrorState wrap />
   if (loads.some((x) => x.state === 'loading'))
-    return (
-      <p className="state wrap" aria-busy="true">
-        {m.rd.list.loading}
-      </p>
-    )
+    return <PageWait text={m.rd.list.loading} />
   const reports = loads.flatMap((x) => (x.state === 'ready' ? [x.data] : []))
   return <BusinessesBody session={session} reports={reports} sessions={sessions} />
 }

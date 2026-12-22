@@ -144,8 +144,8 @@ let names = new Set<HTMLElement>()
 // Abstand der Bilder zum Fenster: Mit eingeblendeter Adresszeile (Handy) beginnen sie weiter oben als die
 // Seite. Die Lage eines Elements im Bild gegenüber seiner Lage im Fenster ist dieser Abstand (Maske in styles.css).
 function markTop(kept: Snapshot | undefined) {
-  if (!kept) return
   const root = document.documentElement
+  if (!kept) return void root.style.removeProperty('--vt-top')
   const t = getComputedStyle(root, `::view-transition-group(${kept.name})`).transform
   const y = t && t !== 'none' ? new DOMMatrixReadOnly(t).m42 - kept.y : 0
   if (y > 1) root.style.setProperty('--vt-top', `${y}px`)

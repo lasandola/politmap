@@ -11,7 +11,7 @@ import { useStandUpdate } from '../lib/useStandUpdate'
 import { Sep } from './DataStatus'
 import { Link } from './Link'
 import { StatusIcon, UpdateIcon } from './StatusIcon'
-import { StandSlotContext } from './standSlot'
+import { StandSlotContext, rememberStand } from './standSlot'
 
 export type { StandHead }
 
@@ -101,6 +101,9 @@ export function StandCapsule({ heads, className }: { heads: StandHead[]; classNa
   const today = useBrowserToday()
   const update = useStandUpdate(heads)
   const [open, setOpen, hold] = useFold()
+  useEffect(() => {
+    if (heads.length) rememberStand(heads)
+  }, [heads])
   useEffect(() => {
     if (!update || updateAnnounced) return
     updateAnnounced = true

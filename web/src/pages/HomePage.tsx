@@ -9,6 +9,7 @@ import { EmbedFoot, EmbedFrame, EmbedTop } from '../layout/Embed'
 import { type ShareContext, useEmbed } from '../layout/embedSlot'
 import { ShareMenu } from '../layout/ShareMenu'
 import { StandCapsule } from '../layout/StandCapsule'
+import { lastStand } from '../layout/standSlot'
 import { majoritySideOf } from '../lib/compat'
 import { type DecidedItem, finalsDecided, sessionDecided } from '../lib/decided'
 import { abbrs, displayOrderOf, orderedGroups } from '../lib/groups'
@@ -272,6 +273,8 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
       <section className="home-hero on-brand" aria-labelledby="home-h">
         <div className={`wrap home-hero-grid${slides.length || loading ? '' : ' no-visual'}`}>
           <div className="home-hero-text">
+            {/* Beim Laden bleibt die Kapsel der vorigen Seite stehen (layout/PageWait.tsx) */}
+            {loading && !nrReport && !srReport && <StandCapsule heads={lastStand()} />}
             {(nrReport || srReport) && (
               <StandCapsule
                 heads={[nrReport, srReport].flatMap((h) => (h ? [{ council: h.council, status: h.status, source: h.source, sittingDays: h.sittingDays, lastSittingDay: h.lastSittingDay, lastVoteAt: h.lastVoteAt, end: h.end, id: h.id }] : []))}

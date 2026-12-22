@@ -8,8 +8,9 @@ import { ErrorBoundary } from './layout/ErrorBoundary'
 import { Footer } from './layout/Footer'
 import { Header } from './layout/Header'
 import { LiveRegion } from './layout/LiveRegion'
+import { PageWait } from './layout/PageWait'
 import { StandCapsule } from './layout/StandCapsule'
-import { StandSlotContext } from './layout/standSlot'
+import { StandSlotContext, lastStand } from './layout/standSlot'
 import { useBrandBox } from './lib/useBrandBox'
 import { trackPage } from './lib/analytics'
 import { embedAnchor, embedFlag, embedSupported } from './lib/embed'
@@ -107,6 +108,8 @@ export default function App() {
   const srHead = useReportHead(!reportId && (docSection || isHome || route.page === 'business') ? (latestSr?.id ?? null) : null)
   // Datenstand der neusten Sessionen beider Räte: Begleitseiten und Geschäftsseite
   const newestHeads = [nrHead, srHead].flatMap((h) => (h?.state === 'ready' && h.data ? [h.data] : []))
+  // Bis dahin steht auf den Begleitseiten der zuletzt gezeigte Stand, nach einem Fehler keiner
+  const headsLoading = index.state === 'loading' || nrHead?.state === 'loading' || srHead?.state === 'loading'
   // Statusleiste im Kopf (layout/Header.tsx): Ziel der Kapsel Datenstand (layout/StandCapsule.tsx)
   const [standSlot, setStandSlot] = useState<HTMLElement | null>(null)
   useBrandBox()
@@ -321,11 +324,11 @@ export default function App() {
         latest={{ nr: latestNr ? splitSessionId(latestNr.id) : null, sr: latestSr ? splitSessionId(latestSr.id) : null }}
       />
     )
-  else if (route.page === 'home') body = <p className="state wrap" aria-busy="true">{m.state.loading}</p>
+  else if (route.page === 'home') body = <PageWait text={m.state.loading} />
   else if (route.page === 'session')
     body =
       !both || both.state === 'loading' ? (
-        <p className="state wrap" aria-busy="true">{m.sessionPage.loading}</p>
+        <PageWait text={m.sessionPage.loading} />
       ) : both.state === 'error' ? (
         <ErrorState wrap />
       ) : both.data ? (
@@ -340,7 +343,7 @@ export default function App() {
   else if (route.page === 'businesses')
     body =
       !both || both.state === 'loading' ? (
-        <p className="state wrap" aria-busy="true">{m.rd.list.loading}</p>
+        <PageWait text={m.rd.list.loading} />
       ) : both.state === 'error' ? (
         <ErrorState wrap />
       ) : both.data ? (
@@ -351,7 +354,7 @@ export default function App() {
   else if (route.page === 'stories')
     body =
       !storiesLoad || storiesLoad.state === 'loading' ? (
-        <p className="state wrap" aria-busy="true">{m.stories.page.loading}</p>
+        <PageWait text={m.stories.page.loading} />
       ) : storiesLoad.state === 'error' ? (
         <ErrorState wrap />
       ) : storiesLoad.data ? (
@@ -363,7 +366,7 @@ export default function App() {
   else if (route.page === 'legislatureBoth')
     body =
       !legBoth || legBoth.state === 'loading' ? (
-        <p className="state wrap" aria-busy="true">{m.legBoth.loading}</p>
+        <PageWait text={m.legBoth.loading} />
       ) : legBoth.state === 'error' ? (
         <ErrorState wrap />
       ) : legBoth.data ? (
@@ -378,7 +381,7 @@ export default function App() {
   else if (route.page === 'legBusinesses')
     body =
       !legBoth || legBoth.state === 'loading' ? (
-        <p className="state wrap" aria-busy="true">{m.rd.legList.loading}</p>
+        <PageWait text={m.rd.legList.loading} />
       ) : legBoth.state === 'error' ? (
         <ErrorState wrap />
       ) : legBoth.data ? (
@@ -389,7 +392,7 @@ export default function App() {
   else if (route.page === 'business')
     body =
       !business || business.state === 'loading' ? (
-        <p className="state wrap" aria-busy="true">{m.businessPage.loading}</p>
+        <PageWait text={m.businessPage.loading} />
       ) : business.state === 'error' ? (
         <ErrorState wrap />
       ) : business.data ? (
@@ -404,7 +407,7 @@ export default function App() {
       ) : aggregate?.state === 'error' ? (
         <ErrorState wrap />
       ) : (
-        <p className="state wrap" aria-busy="true">{m.legislature.loading}</p>
+        <PageWait text={m.legislature.loading} />
       )
   else if (route.page === 'workshop' && legScope)
     // Werkstatt der Legislatur (Teaser der Legislaturseite, Tafel IALegislatur)
@@ -414,7 +417,7 @@ export default function App() {
       ) : aggregate?.state === 'error' ? (
         <ErrorState wrap />
       ) : (
-        <p className="state wrap" aria-busy="true">{m.legislature.loading}</p>
+        <PageWait text={m.legislature.loading} />
       )
   else if (route.page === 'group' && (legScope || reportId))
     body =
@@ -431,7 +434,7 @@ export default function App() {
           title={pageTitle}
         />
       ) : (
-        <p className="state wrap" aria-busy="true">{m.legislature.loading}</p>
+        <PageWait text={m.legislature.loading} />
       )
   else if (route.page === 'votes' && legScope)
     // Alle Abstimmungen der Legislatur, nach Session gegliedert (12.12.2026)
@@ -441,10 +444,10 @@ export default function App() {
       ) : index.state === 'error' ? (
         <ErrorState wrap />
       ) : (
-        <p className="state wrap" aria-busy="true">{m.state.loading}</p>
+        <PageWait text={m.state.loading} />
       )
   else if (!reportId) body = <p className="state wrap">{m.state.later}</p>
-  else if (!report || report.state === 'loading' || standLoad?.state === 'loading' || voteBusiness?.state === 'loading') body = <p className="state wrap" aria-busy="true">{m.state.loading}</p>
+  else if (!report || report.state === 'loading' || standLoad?.state === 'loading' || voteBusiness?.state === 'loading') body = <PageWait text={m.state.loading} />
   else if (report.state === 'error') body = <ErrorState wrap />
   else if (route.page === 'votes') body = (
       <VotesPage key={report.data.id} report={report.data} stand={standLoad?.state === 'ready' ? standLoad.data : null} council={route.council} scope={route.scope} sessions={index.state === 'ready' ? index.data : []} title={pageTitle} />
@@ -462,12 +465,12 @@ export default function App() {
         {!embed && <Header path={path} homeHref={`${import.meta.env.BASE_URL}${lang}/`} reportHref={reportHref} votesHref={votesHref} businessesHref={businessesHref} active={active} standSlot={setStandSlot} />}
         {/* Begleitseiten: Datenstand der neusten Sessionen beider Räte */}
         {docSection && !embed && (
-          <StandCapsule heads={newestHeads} />
+          <StandCapsule heads={newestHeads.length || !headsLoading ? newestHeads : lastStand()} />
         )}
         {/* Mindestens so hoch wie das Fenster: Die Fusszeile steht beim Laden unter dem Rand und springt nicht (CLS) */}
         <div className="app-body">
           <ErrorBoundary path={path}>
-            <Suspense fallback={<p className="state wrap" aria-busy="true">{m.state.loading}</p>}>{body}</Suspense>
+            <Suspense fallback={<PageWait text={m.state.loading} stand={!docSection} />}>{body}</Suspense>
           </ErrorBoundary>
         </div>
         <LiveRegion />
