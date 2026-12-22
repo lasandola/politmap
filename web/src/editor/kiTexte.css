@@ -479,6 +479,10 @@ button.ki-stext:hover .ki-pen, button.ki-stext:focus-visible .ki-pen { opacity: 
 .ki-draft-warn p { margin: 0; }
 .ki-draft-warn ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 0; padding: 0; }
 .ki-draft-warn .ki-linkbtn { font-size: 14px; }
+/* Gesendete, nicht übernommene Entwürfe: gleicher Kasten, Texte als Liste wie «Im Entwurf» */
+.ki-kept-item + .ki-kept-item { margin-top: 10px; padding-top: 10px; border-top: var(--hairline); }
+.ki-kept a { color: inherit; }
+.ki-kept .ki-draft-list, .ki-kept .ki-draft-list ul, .ki-kept .ki-draft-list ul li { display: block; }
 
 /* Fortschritt nach dem Speichern: vier Schritte, nur was die Daten hergeben */
 .ki-prog { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 10px; }

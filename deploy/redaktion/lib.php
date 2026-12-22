@@ -741,11 +741,32 @@ function run_state(array $run): string
     };
 }
 
-// Ein Lauf für das Dashboard: nur Bezeichnung, Status, Zeit und Link auf GitHub
+// ID des Laufs aus der Antwort auf den Start (return_run_details), oder null
+function dispatched_run(string $body): ?int
+{
+    $json = json_decode($body, true);
+    $id = is_array($json) ? ($json['workflow_run_id'] ?? null) : null;
+    return is_int($id) && $id > 0 ? $id : null;
+}
+
+// Lauf-IDs aus der Anfrage (?inhalte=1,2): höchstens 20, nur Ziffern; null bei allem anderen
+function asked_runs(mixed $text): ?array
+{
+    if ($text === '') {
+        return [];
+    }
+    if (!is_string($text) || !preg_match('/^[1-9][0-9]{0,17}(,[1-9][0-9]{0,17}){0,19}$/D', $text)) {
+        return null;
+    }
+    return array_values(array_unique(array_map('intval', explode(',', $text))));
+}
+
+// Ein Lauf für das Dashboard: nur ID, Bezeichnung, Status, Zeit und Link auf GitHub
 function run_summary(array $run, string $workflow, string $label): array
 {
     $url = (string) ($run['html_url'] ?? '');
     return [
+        'id' => is_int($run['id'] ?? null) ? $run['id'] : null,
         'workflow' => $workflow,
         'label' => $label,
         'state' => run_state($run),

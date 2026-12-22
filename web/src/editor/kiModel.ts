@@ -1511,10 +1511,11 @@ export function runLabel(req: RunRequest): string {
   return req.type === 'veroeffentlichen' ? 'Datenlauf' : 'KI-Texte'
 }
 const DONE = new Set(['erfolgreich', 'fehlgeschlagen', 'abgebrochen', 'übersprungen'])
+export const runDone = (r: RunInfo) => DONE.has(r.state)
 export function runFinished(runs: RunInfo[], label: string, since: string): boolean {
   const from = Date.parse(since) - 60_000
   const mine = runs.filter((r) => r.label === label && r.created != null && Date.parse(r.created) >= from)
-  return mine.length > 0 && mine.every((r) => DONE.has(r.state))
+  return mine.length > 0 && mine.every(runDone)
 }
 
 export function runRequest(b: Business, kind: Exclude<RunKind, 'publish'>, kinds: Kind[] = []): RunRequest {
@@ -1531,12 +1532,15 @@ export interface RunInfo {
   state: string
   created: string | null
   url?: string | null
+  id?: number | null // ID des Laufs auf GitHub
 }
 
-// Nach «Speichern»: die Übernahme im Workflow «Inhalte» (GET api/laeufe), der erste Lauf
-// «Inhalte» seit dem Speichern (eine Minute Spielraum für die Uhr); null: noch nicht in der Liste.
+// Nach «Speichern»: die Übernahme im Workflow «Inhalte» (GET api/laeufe): der Lauf mit der ID aus
+// der Antwort des Zugangs, ohne ID der erste seit dem Speichern (eine Minute Spielraum für die Uhr;
+// nur für die Anzeige, es kann der Lauf eines anderen Entwurfs sein); null: noch nicht in der Liste.
 // Der Website-Lauf danach steht nicht in der Liste; den neuen Stand zeigt erst «Neuen Stand laden».
-export function adoptRun(runs: RunInfo[], since: string): RunInfo | null {
+export function adoptRun(runs: RunInfo[], since: string, id: number | null = null): RunInfo | null {
+  if (id !== null) return runs.find((r) => r.label === 'Inhalte' && r.id === id) ?? null
   const from = Date.parse(since) - 60_000
   const mine = runs.filter((r) => r.label === 'Inhalte' && r.created != null && Date.parse(r.created) >= from)
   return mine.sort((a, b) => Date.parse(a.created ?? '') - Date.parse(b.created ?? ''))[0] ?? null

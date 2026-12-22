@@ -105,6 +105,7 @@ class FakeGitHub(BaseHTTPRequestHandler):
     stoerungen = ""  # Inhalt von config/stoerungen.yaml
     timelines: dict[int, list[dict]] = {}  # Verlauf pro Issue
     broken: set[str] = set()  # Teile, die mit 500 antworten («issues», «artifacts» …)
+    run_id: int | None = None  # ID des gestarteten Laufs (return_run_details); None: Antwort 204
     reruns: list[int] = []
     gets: list[str] = []  # alle GET-Pfade (Zwischenspeicher)
     # Artefakte als Zip (Seite Status, Metanet): Kennung -> Bytes; die API leitet auf /blob/ um
@@ -207,6 +208,9 @@ class FakeGitHub(BaseHTTPRequestHandler):
             self.end_headers()
             return
         FakeGitHub.dispatches.append({"workflow": workflow, **body})
+        if FakeGitHub.run_id and body.get("return_run_details"):
+            self._send(200, json.dumps({"workflow_run_id": FakeGitHub.run_id}).encode())
+            return
         self.send_response(204)
         self.end_headers()
 
@@ -246,7 +250,7 @@ def start_php(web: Path, env: dict) -> tuple[subprocess.Popen, int]:
 def site(tmp_path):
     github = ThreadingHTTPServer(("127.0.0.1", 0), FakeGitHub)
     threading.Thread(target=github.serve_forever, daemon=True).start()
-    FakeGitHub.dispatches = []
+    FakeGitHub.dispatches, FakeGitHub.run_id = [], None
     FakeGitHub.runs = {}
     FakeGitHub.all_runs, FakeGitHub.jobs, FakeGitHub.issues, FakeGitHub.artifacts = [], {}, [], []
     FakeGitHub.cases, FakeGitHub.broken, FakeGitHub.reruns, FakeGitHub.gets = "", set(), [], []
@@ -395,6 +399,14 @@ def test_full_flow(site):
     assert dispatch["ref"] == "main"
     draft_id = dispatch["inputs"]["entwurf"]
     assert re.fullmatch(r"[0-9a-f]{32}", draft_id)
+    # GitHub nennt den Lauf nicht (204): ohne ID; mit 200 kommt sie zum Editor
+    assert json.loads(body)["run"] is None
+    FakeGitHub.run_id = 4711
+    status, _, body = c.request(
+        "/redaktion/api/publish", payload, jh | {"X-CSRF-Token": session["csrf"]}
+    )
+    assert status == 200 and json.loads(body)["run"] == 4711
+    FakeGitHub.run_id = None
 
     # Abruf durch den Workflow: ohne Anmeldung, nur mit der Nummer
     status, _, body = Client(base).request(f"/redaktion/api/entwurf/{draft_id}")
@@ -680,6 +692,7 @@ def test_ki_dashboard(site):
         ],
         "inhalte.yml": [
             {
+                "id": 3,
                 "status": "completed",
                 "conclusion": "success",
                 "created_at": "2026-12-16T09:30:00Z",
@@ -699,7 +712,32 @@ def test_ki_dashboard(site):
         ("Inhalte", "erfolgreich"),
         ("KI-Texte", "läuft"),
     ]
+    assert [r["id"] for r in body["runs"]] == [None, 3, None]
+    assert body["asked"] == [] and body["absent"] == []
     assert Client(base).request("/redaktion/api/laeufe")[0] == 401
+
+    # Läufe gesendeter Entwürfe, die nicht unter den letzten sind: einzeln, nur von «Inhalte»
+    FakeGitHub.all_runs = [
+        gh_run(41, "inhalte.yml", conclusion="failure"),
+        gh_run(42, "texte.yml"),
+    ]
+    FakeGitHub.gets = []
+    status, body = api(c, session, "/redaktion/api/laeufe?inhalte=3,41,42,43")
+    assert status == 200 and body["errors"] == []
+    assert [(r["id"], r["label"], r["state"]) for r in body["asked"]] == [
+        (41, "Inhalte", "fehlgeschlagen")
+    ]
+    assert body["absent"] == [42, 43]
+    assert not any(p.endswith("/runs/3") for p in FakeGitHub.gets)
+    # Ein Fehler bei GitHub heisst nie «gibt es nicht»
+    FakeGitHub.broken = {"runs/41"}
+    status, body = api(c, session, "/redaktion/api/laeufe?inhalte=41")
+    assert status == 200 and body["asked"] == [] and body["absent"] == []
+    assert len(body["errors"]) == 1
+    FakeGitHub.broken, FakeGitHub.all_runs = set(), []
+    for bad in ("0", "1,", "..%2F1", "1%0A", "1/jobs"):
+        assert api(c, session, f"/redaktion/api/laeufe?inhalte={bad}")[0] == 400
+    assert Client(base).request("/redaktion/api/laeufe?inhalte=41")[0] == 401
 
 
 def gh_run(run_id, workflow, conclusion="success", created="2026-12-17T07:00:00Z", **extra):

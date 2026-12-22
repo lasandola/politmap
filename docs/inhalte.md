@@ -426,10 +426,9 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   alten Stand; ein übermitteltes Geschäft lässt sich bis dahin nicht weiter ändern (der Workflow
   lehnte ab, weil sich die Datei inzwischen geändert hat).
 - **Nach dem Speichern** zeigt die Leiste vier Schritte, nur so weit die Daten es hergeben:
-  «Übermittelt» (Zeit, Anzahl Geschäfte); «Übernommen» aus `GET api/laeufe` (der erste Lauf
-  «Inhalte» seit dem Speichern, `adoptRun`; alle 20 s nachgesehen, höchstens 30 Minuten;
-  fehlgeschlagen mit Link auf GitHub; mit Übersetzung nennt der Schritt sie, und «fehlgeschlagen»
-  kann dann auch heissen: übernommen, aber eine Übersetzung nicht gestartet); «Neuer Stand»: den Website-Lauf nach «Inhalte» nennt
+  «Übermittelt» (Zeit, Anzahl Geschäfte); «Übernommen» aus `GET api/laeufe` (der Lauf mit der ID aus
+  der Antwort von `api/publish`, ohne ID der erste «Inhalte» seit dem Speichern, `adoptRun`; alle 20 s nachgesehen, höchstens 30 Minuten;
+  fehlgeschlagen mit Link auf GitHub; mit Übersetzung nennt der Schritt sie); «Neuer Stand»: den Website-Lauf nach «Inhalte» nennt
   `api/laeufe` nicht, darum setzt ihn erst «Neuen Stand laden» (lädt `api/ki-texte` neu und meldet,
   wenn `generatedAt` und Commit noch gleich sind; der Entwurf bleibt für Geschäfte, deren Datei
   gleich blieb); «Auf der Website» ist nie von selbst erledigt: «mit dem nächsten Datenlauf
@@ -437,6 +436,34 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   um …». Lokal entfällt «Übernommen» (Trockenlauf). «Speichern» ist gesperrt, solange die Übernahme
   wartet oder noch nicht in der Liste steht (höchstens 3 Minuten), weil ein neuer Start sie
   verdrängte; ein Datenlauf startet mit «Speichern» nie.
+- **Gesendeter Entwurf** (`sentStore.ts`, Probe `web/scripts/sent-store.test.mjs`): Beim Speichern nimmt
+  der Editor das Gesendete aus dem Entwurf (was seit dem Klick dazukam, bleibt) und bewahrt es im
+  Browser auf (`localStorage`, ein Schlüssel `monitor.ki.gesendet.v1.…` pro Entwurf, darum ohne Konflikt
+  zwischen Tabs), bis der Lauf «Inhalte» grün war. Der Zugang startet «Inhalte» mit
+  `return_run_details` und gibt die ID des Laufs weiter (`run`). Gelöscht wird von selbst nur, wenn genau
+  dieser Lauf erfolgreich ist, sonst nach den Grenzen unten.
+  - **Lauf finden:** `api/laeufe` nennt die letzten fünf Läufe pro Workflow mit `id`. Nach älteren fragt der
+    Editor mit `?inhalte=<id>,<id>` (höchstens 20, nur Ziffern): `asked` nennt sie, `absent` die IDs, zu denen
+    GitHub sicher keinen Lauf «Inhalte» hat. Scheitert der Abruf, fehlt die ID in beiden, und der
+    letzte bekannte Stand bleibt (`mergeRuns`).
+  - **Rot:** Statt der vier Schritte steht in der Leiste «Lauf fehlgeschlagen: Entwurf vom …», auch nach
+    dem Neuladen, mit Link auf GitHub, «Zurückholen», «Ansehen», «Neuen Stand laden» und «Löschen»
+    (Rückfrage, Fokus auf «Abbrechen», Esc bricht ab). Der Lauf kann auch nach dem Commit rot
+    enden, darum zuerst auf GitHub nachsehen. **Unbekannt** («Übernahme unbekannt»): ohne ID, sobald nach
+    der Zeit ein Lauf fertig ist oder nach 30 Minuten; mit ID, wenn es den Lauf nach 30 Minuten sicher nicht
+    gibt. Die Kopie bleibt.
+  - **Zurückholen** liest zuerst den Stand auf der Website neu. In den Entwurf kommen nur Geschäfte,
+    deren Datei noch dem `base` entspricht, die nicht schon im Entwurf oder in einem anderen gesendeten,
+    nicht roten Entwurf stehen und für die kein KI-Lauf gestartet ist; die Meldung nennt die übrigen. Ihr
+    Text bleibt unter «Ansehen» zum Kopieren. Die Kopie fällt erst weg, wenn das Zurückgeholte neu
+    gespeichert und die neue Kopie abgelegt ist. Fällt ein Geschäft vorher aus dem Entwurf («Rückgängig»,
+    «Verwerfen», «Neuen Stand laden»), bleibt die Kopie, auch wenn es später neu bearbeitet wird.
+  - **Grenzen:** höchstens 10 Entwürfe, je höchstens 30 Tage. Sind es 10, nennt die Leiste, welcher beim
+    nächsten Speichern wegfällt (älteste zuerst, rote und unbekannte zuletzt). Zu Altes löscht der
+    Editor beim Öffnen der KI-Texte. Nur im selben Browser; Abmelden löscht nichts. Kann der Browser nicht
+    speichern, steht «Nicht aufbewahrt» in der Leiste, ältere Kopien bleiben, und das Verlassen der Seite
+    warnt in jeder Ansicht. Ist main weiter als die Website, merkt erst der nächste Lauf, dass die Datei
+    anders ist. Lokal (Trockenlauf) wird nichts aufbewahrt.
 - **Im Workflow «Inhalte»:** Mit `businesses` lädt der Job «pruefen» die Rohdaten der Legislaturen der Geschäfte im Entwurf (aus `source.snapshot` ihrer Datei) und
   führt `python -m pipeline.texts apply-draft` aus: Der Hash muss zur Datei auf main passen (sonst
   Abbruch, Dashboard neu laden), geändert werden nur `review.kinds`, `review.history` und die Sätze,

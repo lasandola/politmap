@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { type Session, loadSession } from './api'
 import { Editor } from './Editor'
 import { KiTexte, type Sent, type Translating } from './KiTexte'
 import { Status } from './Status'
 import type { Draft, UndoStep } from './kiModel'
+import { sentStore } from './sentStore'
 import { type View, viewOf, viewPath } from './view'
 
 // Drei Ansichten in einem Editor: Seitentexte (die echte Website zum Anklicken), KI-Texte
@@ -31,6 +32,15 @@ export function EditorRoot() {
     addEventListener('popstate', onPop)
     return () => removeEventListener('popstate', onPop)
   }, [])
+
+  // Gesendeter Entwurf, den der Browser nicht speichern konnte: in jeder Ansicht vor dem Verlassen warnen
+  const unsaved = useSyncExternalStore(sentStore.subscribe, sentStore.unsaved)
+  useEffect(() => {
+    if (!unsaved) return
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault()
+    addEventListener('beforeunload', warn)
+    return () => removeEventListener('beforeunload', warn)
+  }, [unsaved])
 
   const onSwitch = (v: View) => {
     history.pushState(null, '', viewPath(v))
