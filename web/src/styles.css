@@ -5794,7 +5794,8 @@ a.zr-chip:hover { border-color: var(--primary); }
 .vl-draft-t { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 /* Einzige Vorlage ohne Satz: nur der verborgene Titel, kein Abstand */
 .vl-draft-t:has(> .visually-hidden:only-child) { margin-bottom: -14px; }
-.vl-kicker { margin: 0; font: 700 14px/1.4 var(--font); }
+.vl-kicker { margin: 0; font: 700 14px/1.4 var(--font); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.vl-now { margin: 0; font: 400 16px/1.4 var(--font); }
 .vl-draft h3 { margin: 0; font: 700 18px/1.3 var(--font); overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 14 6 6; }
 .vl-meta { margin: 0; font: 400 14px/1.4 var(--font); color: var(--sec); }
 /* Reise der Vorlage (viz/Reise.tsx): Schritte im Raster mit Linie von Zeichen zu Zeichen, schmal untereinander */
@@ -5816,6 +5817,7 @@ a.zr-chip:hover { border-color: var(--primary); }
 .vl-step-c { grid-row: 1; grid-column: 2; font: 700 15px/22px var(--font); }
 .vl-step-d, .vl-step-r { grid-column: 2 / -1; font: 400 13px/1.35 var(--font); overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 16 6 6; }
 .vl-step-d { color: var(--sec); font-variant-numeric: tabular-nums; }
+.vl-step-here { grid-column: 2 / -1; justify-self: start; margin-top: 4px; padding: 2px 8px; border-radius: 6px; font: 700 13px/1.3 var(--font); color: var(--done); background: var(--done-bg); }
 @container (max-width: 520px) {
   .vl-steps { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .vl-step { grid-template-columns: 22px auto minmax(0, 1fr); }
@@ -6111,6 +6113,38 @@ a.zr-chip:hover { border-color: var(--primary); }
   .vl-yn { grid-area: yn; max-width: 220px; }
   .vl-row > .rd-chev-r { grid-area: chev; }
 }
+
+/* Stand heute je Vorlage und Vorstoss (viz/StandNow.tsx, lib/stand.ts): Zeichen mit Wort, erledigt gefüllt, offen
+   gestrichelt, gescheitert mit Kontur, abgeschlossen neutral */
+.sh { display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; max-width: 100%; border-radius: var(--r-pill); padding: 7px 14px 7px 11px; font: 700 15px/1.2 var(--font); color: var(--done); }
+.sh-i { flex: none; width: 16px; height: 16px; }
+.sh-ok { background: var(--done-bg); box-shadow: inset 0 0 0 1px var(--open-line); }
+.sh-open { background: var(--open-bg); color: var(--open); border: 1.5px dashed var(--open-line); padding: 5.5px 12.5px 5.5px 9.5px; }
+.sh-no { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--sec); }
+.sh-end { background: var(--panel); color: var(--ink); }
+.sh-s { font-size: 14px; padding: 4px 12px 4px 9px; }
+.sh-s.sh-open { padding: 2.5px 10.5px 2.5px 7.5px; }
+.sh-card { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 36px; padding: 24px 28px; align-items: start; }
+.sh-card:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.sh-card-t { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.sh-card p { margin: 0; font: 400 17px/1.4 var(--font); }
+.sh-now { display: flex; align-items: flex-start; gap: 7px; margin-top: 2px; font: 400 14px/1.4 var(--font); color: var(--done); }
+.sh-now .sh-i { margin-top: 2px; }
+.vl-what .sh-now strong { font: inherit; font-weight: 700; }
+.sh-hero .rd-biz-status-t { width: 100%; }
+.sh-bar { display: flex; gap: 4px; margin: 6px 0; }
+.sh-bar i { flex: 1; min-width: 0; height: 10px; border-radius: 3px; box-sizing: border-box; border: 1.5px solid var(--sec); }
+.sh-bar .is-decided { background: var(--primary); border-color: var(--primary); }
+.sh-bar .is-agreed, .sh-bar .is-recommendation, .sh-bar .is-mandate { background: var(--done-bg); border-color: var(--open-line); }
+.sh-bar .is-open { border-style: dashed; border-color: var(--open-line); }
+.sh-bar .is-none, .sh-bar .is-unclear, .sh-bar .is-closed { background: var(--panel); border-color: var(--muted-line); }
+.rd-biz-status-ico .sh-i { width: 20px; height: 20px; }
+.sh-ok-card .rd-biz-status-ico { border: 0; background: var(--primary); color: var(--on-primary); }
+.sh-no-card .rd-biz-status-ico { border: 1.5px solid var(--sec); color: var(--ink); }
+.sh-end-card .rd-biz-status-ico { border: 0; background: var(--panel); color: var(--ink); }
+.sh-wait { visibility: hidden; }
+.rd-biz-status-t > .sh-official { margin-top: 4px; font-size: 14px; }
+@media (max-width: 760px) { .sh-card { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 18px; } }
 
 /* Teilen-Menü (M2.2, Entwurf «Teilen und Einbetten», layout/ShareMenu.tsx): ab 641 px Popover rechts unter dem
    Knopf, am Handy Blatt von unten mit Abdunklung. Farben nur über Tokens, hell und dunkel. */

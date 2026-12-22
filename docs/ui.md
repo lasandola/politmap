@@ -201,6 +201,25 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
     steht «Mehrheit: ‹Name›» (Namensregel oben).
   - Knopf: entfällt nur, wenn die Vorlage keine Sätze zu Artikeln hat und die Zeilen der Karte schon alle Abstimmungen
     zeigen (höchstens drei oder lauter entscheidende).
+- Stand heute je Vorlage und Vorstoss (22.12.2026, `lib/stand.ts`, `viz/StandNow.tsx`, Probe `scripts/stand.test.mjs`;
+  Zustände in `docs/methode.md`): Wort, Zeichen und Satz kommen nur aus diesem Modul. Nicht zu verwechseln mit der
+  Kapsel «Stand» (Daten). Ohne Einträge (ältere Exporte) bleibt jede Seite wie ohne Stand.
+  - Immer Wort plus Zeichen: beschlossen, Räte einig, Auftrag und Empfehlung mit Haken auf `--done-bg`; offen weiss,
+    gestrichelt, Uhr; gescheitert weiss mit Kontur, Kreuz; abgeschlossen neutral mit Strich. Kein Grün, kein Orange.
+  - «Beschlossen» meint das Parlament, nie Inkrafttreten oder Volksabstimmung. «Empfehlung ans Volk» nennt keine
+    Richtung. Sagt der Satz, wer dagegen war, nennt er auch den Rat, der dafür war.
+    Grenze: Entschied der andere Rat nur mit einem Freitextbeschluss, steht nur, wer ablehnte.
+  - Auftrag an den Bundesrat immer in der Vergangenheit («hat beauftragt»). Sagt der amtliche Status mehr als «Überwiesen an
+    den Bundesrat», steht er unverändert als kleine Zeile in der Kopfkarte.
+  - «Geht zurück an» nur, wenn der Rat am Zug laut den Beschlüssen schon entschieden hat; sonst «Als Nächstes stimmt … ab».
+  - Geschäft: Bei mehreren Vorlagen zählt die Kopfkarte alle («1 von 4 Vorlagen beschlossen», Balken als Schmuck, Satz mit
+    den übrigen Anzahlen, auch jenen ohne Eintrag), und jede Karte trägt immer das Zeichen neben
+    «Vorlage n» und den Satz, auch wenn die Kopfkarte bei einer Volksinitiative nur die Empfehlung nennt. Bei einer Vorlage oder einem Vorstoss steht beides nur in der Kopfkarte.
+  - Abstimmung: Abschnitt «Stand heute» vor «Wer mit wem?», nur bei Gesamt- und Schlussabstimmungen und Vorstössen, mit dem
+    Weg der Vorlage und «Diese Abstimmung» (`aria-current="step"`). Datum: «abgerufen am …» aus `standAsOf`.
+  - Abstimmungsliste: Zeile «Heute: …» unter der Mehrheit, bei denselben Typen. Die Seite wartet auf `stand-<id>.json`
+    (die Abstimmung auf die Schale), damit nichts nachträglich wächst, aber höchstens 2 s; danach bleibt sie ohne Stand
+    (`lib/inTime.ts`); auf der Geschäftsseite fehlt die Zeile, weil die Karte es sagt.
 - Quellen auf der Geschäftsseite (21.12.2026): Der Entwurf steht in der Karte seiner Vorlage, Curia Vista und Botschaft unter
   «Angaben zum Geschäft»; unten steht nur, was oben fehlt. «Debatten nachlesen» ordnet das Amtliche Bulletin nach Rat und
   Session, je Tag eine Pille («28. Sept.»), mehrere Debatten am selben Tag nummeriert («30. Sept. 1 2 3»), vorgelesen

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { loadSearchIndex, loadSession, loadSessionHead } from '../data/load'
-import type { SearchIndex, SessionHead, SessionReport } from '../data/types'
+import { loadSearchIndex, loadSession, loadSessionHead, loadStand } from '../data/load'
+import type { SearchIndex, SessionHead, SessionReport, StandFile } from '../data/types'
 import { formatMonthYear, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
@@ -20,6 +20,7 @@ import { businessPositions, chronological } from '../lib/votes'
 import type { IndexedSession } from '../lib/sessions'
 import { VoteDays } from './VoteDays'
 import { ErrorState } from '../layout/States'
+import { inTime } from '../lib/inTime'
 import { useKept, useKeptFilter } from '../lib/keep'
 
 // Alle Abstimmungen einer Legislatur in einem Rat (12.12.2026, Tafeln ListeLegislatur,
@@ -46,6 +47,15 @@ function loadReport(id: string): Promise<SessionReport> {
     reports.set(id, p)
   }
   return p
+}
+
+// Samt Stand heute (stand-<id>.json), damit die Zeilen nicht nachträglich wachsen; nach dem Bericht wartet der
+// Abschnitt höchstens die Frist darauf (lib/inTime.ts) und erscheint sonst ohne
+type Part = { report: SessionReport; stand: StandFile | null }
+async function loadPart(id: string): Promise<Part> {
+  const stand = loadStand(splitSessionId(id).scope)
+  const report = await loadReport(id)
+  return { report, stand: await inTime(stand) }
 }
 
 type Res<T> = { state: 'loading' } | { state: 'error' } | { state: 'ready'; data: T }
@@ -159,13 +169,13 @@ export function VotesLegPage({ council, scope, sessions, title }: { council: Cou
   const isOpen = (id: string) => openSec[id] ?? defaultOpen.has(id)
 
   // Berichte der offenen Abschnitte laden
-  const [loaded, setLoaded] = useState<Record<string, Res<SessionReport>>>({})
+  const [loaded, setLoaded] = useState<Record<string, Res<Part>>>({})
   const openIds = visible.filter((s) => isOpen(s.id) && (!q || searchIndex)).map((s) => s.id)
   const openKey = openIds.join(',')
   useEffect(() => {
     let alive = true
     for (const id of openKey ? openKey.split(',') : []) {
-      loadReport(id)
+      loadPart(id)
         .then((data) => alive && setLoaded((x) => (x[id]?.state === 'ready' ? x : { ...x, [id]: { state: 'ready', data } })))
         .catch(() => alive && setLoaded((x) => ({ ...x, [id]: { state: 'error' } })))
     }
@@ -337,7 +347,7 @@ export function VotesLegPage({ council, scope, sessions, title }: { council: Cou
               } else if (res.state === 'error') {
                 body = <ErrorState />
               } else {
-                const report = res.data
+                const { report, stand } = res.data
                 const all = chronological(report.votes)
                 const byQuery = filtering ? all.filter((v) => v.businessId != null && found.has(v.businessId)) : all
                 const votes = structural ? byQuery.filter((v) => matchesVoteFilter(v, vf)) : byQuery
@@ -347,6 +357,7 @@ export function VotesLegPage({ council, scope, sessions, title }: { council: Cou
                   <>
                     <VoteDays
                       report={report}
+                      stand={stand}
                       council={council}
                       scope={sessionScope}
                       votes={part}
@@ -381,7 +392,7 @@ export function VotesLegPage({ council, scope, sessions, title }: { council: Cou
                       <span className="ls-meta">
                         {(() => {
                           const c = filterCount(s.id)
-                          const shownN = c ?? (res?.state === 'ready' ? res.data.votes.filter((v) => matchesVoteFilter(v, vf)).length : null)
+                          const shownN = c ?? (res?.state === 'ready' ? res.data.report.votes.filter((v) => matchesVoteFilter(v, vf)).length : null)
                           return shownN != null ? (
                             <>
                               <span className="ls-hit">{m.rd.filter.sessionCount(shownN)}</span> <span className="ls-n">{m.votesLeg.of(n)}</span>

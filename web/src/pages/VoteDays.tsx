@@ -1,5 +1,5 @@
 import { type Dispatch, type ReactNode, type SetStateAction } from 'react'
-import type { Group, Lang, SessionReport, VoteSummary } from '../data/types'
+import type { Group, Lang, SessionReport, StandFile, VoteSummary } from '../data/types'
 import { pick, useI18n } from '../i18n'
 import type { Messages } from '../i18n/de'
 import { Link } from '../layout/Link'
@@ -9,6 +9,9 @@ import { isBusinessKey } from '../lib/keyVote'
 import { type CouncilSlug, votePath } from '../lib/route'
 import { markParts, markRanges } from '../lib/search'
 import { businessRef, patternOfVote } from '../lib/votes'
+import { standEntries } from '../lib/compat'
+import { sidesOfDraft, standClasses, standOf } from '../lib/stand'
+import { StandToday } from '../viz/StandNow'
 import { MajorityPattern } from '../viz/MajorityPattern'
 import { usePatternText } from '../lib/usePatternText'
 import { localSubject } from '../i18n/subjects'
@@ -25,6 +28,7 @@ interface Props {
   report: SessionReport
   council: CouncilSlug
   scope: string // Session der Abstimmungen (Ziel der Zeilen)
+  stand: StandFile | null // Stand heute der Geschäfte dieser Session; null in älteren Exporten
   votes: VoteSummary[] // gefiltert, in Zeitfolge
   newestFirst?: boolean // Tage und Abstimmungen absteigend
   // Frühere Darstellung (Gruppen nach Geschäft zum Aufklappen): von der Legislaturliste noch übergeben, hier ohne Wirkung
@@ -62,7 +66,7 @@ function dayBlocks(votes: VoteSummary[]): Block[] {
 // Abstimmungen nach Sitzungstag: ein Aufklapper pro Tag, der erste offen. Im Kopf Datum, Anzahl und die
 // häufigsten Mehrheiten des Tages; darin die Blöcke. Gemeinsam für die Liste einer Session und die
 // Abschnitte der Legislaturliste.
-export function VoteDays({ report, council, scope, votes, runsOpen = false, mark, level = 2, newestFirst = false }: Props) {
+export function VoteDays({ report, council, scope, stand, votes, runsOpen = false, mark, level = 2, newestFirst = false }: Props) {
   const { lang, m } = useI18n()
   // Pro Verlaufseintrag gemerkt (lib/keep.ts), je Bericht (die Legislaturliste zeigt mehrere)
   const [open, setOpen] = useKept<Record<string, boolean>>(`days:${report.id}:open`, {})
@@ -135,7 +139,7 @@ export function VoteDays({ report, council, scope, votes, runsOpen = false, mark
                       {cut && keyItems.length > 0 && <p className="vl-key-h">{m.rd.votes.keyHead}</p>}
                       <ul className="vl-rows">
                         {shown.map((v) => (
-                          <VoteRow key={v.id} v={v} report={report} council={council} scope={scope} head={subjectOf(v, report, lang, m)} sub={many ? draftOf(v, lang, m) : ''} />
+                          <VoteRow key={v.id} v={v} stand={stand} report={report} council={council} scope={scope} head={subjectOf(v, report, lang, m)} sub={many ? draftOf(v, lang, m) : ''} />
                         ))}
                       </ul>
                       {cut && (
@@ -171,7 +175,7 @@ export function VoteDays({ report, council, scope, votes, runsOpen = false, mark
                         const draft = (per.get(v.businessId) ?? 0) > 1 ? draftOf(v, lang, m) : ''
                         const what = b.kind === 'other' ? subjectOf(v, report, lang, m) : pick(v.business.type ?? undefined, lang)
                         const sub = [ref, draft || what].filter(Boolean).join(' · ')
-                        return <VoteRow key={v.id} v={v} report={report} council={council} scope={scope} head={title(pick(v.business.title, lang).trim())} sub={sub} />
+                        return <VoteRow key={v.id} v={v} stand={stand} report={report} council={council} scope={scope} head={title(pick(v.business.title, lang).trim())} sub={sub} />
                       })}
                     </ul>
                     {hushed.length > 0 && (
@@ -317,13 +321,17 @@ function outcomeOf(v: VoteSummary, report: SessionReport, lang: Lang, m: Message
   return { word: side(), tone: 'side', yesMeant: text ? r.yesMeant(text) : '' }
 }
 
-function VoteRow({ v, report, council, scope, head, sub }: { v: VoteSummary; report: SessionReport; council: CouncilSlug; scope: string; head: ReactNode; sub: string }) {
+function VoteRow({ v, stand, report, council, scope, head, sub }: { v: VoteSummary; stand: StandFile | null; report: SessionReport; council: CouncilSlug; scope: string; head: ReactNode; sub: string }) {
   const { lang, m } = useI18n()
   const patternText = usePatternText()
   const entries = patternOfVote(report.groups, v)
   const out = outcomeOf(v, report, lang, m)
   const note = v.filtered ? (v.filterReason === 'tie' ? m.rd.votes.noteTie : m.rd.votes.noteNear) : voteName(report.groups, v, lang, m)
   const total = v.result.yes + v.result.no
+  // Stand heute nur bei Gesamt- und Schlussabstimmungen und Vorstössen
+  const today = isBusinessKey(v) && v.businessId != null ? standOf(standEntries(stand?.businesses[String(v.businessId)]?.stand), v.draft?.number) : null
+  // Beschlüsse nach dem Abruf dieses Berichts fehlen hier: Dann steht «geht an» statt «geht zurück an»
+  const draft = today && report.businesses[String(v.businessId)]?.drafts?.find((d) => d.number === today.number)
   const share = total ? (v.result.yes / total) * 100 : 0
   return (
     <li>
@@ -343,6 +351,7 @@ function VoteRow({ v, report, council, scope, head, sub }: { v: VoteSummary; rep
             {!v.filtered && entries.length > 0 && <span className="visually-hidden">{patternText(entries, report.groups)}</span>}
             <span className="vl-time"> · {v.start.slice(11, 16)}</span>
           </span>
+          {today && <StandToday entry={today} sides={sidesOfDraft(today, draft, standClasses(report.source.rules))} />}
         </span>
         <span className="vl-pat">{entries.length > 0 && <MajorityPattern entries={entries} groups={report.groups} size="row" decorative />}</span>
         <span className="vl-yn">

@@ -1,7 +1,7 @@
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { useMemo } from 'react'
-import type { SessionReport } from '../data/types'
+import type { SessionReport, StandFile } from '../data/types'
 import { pick, useI18n } from '../i18n'
 import { StandCapsule } from '../layout/StandCapsule'
 import { BoldCount } from '../layout/RdParts'
@@ -38,7 +38,7 @@ import { EmptyState } from '../layout/States'
 // ?order=), damit sie beim Sprachwechsel bleiben; gefilterte Ansichten ohne Index. Dazu die Filter, mit denen eine Zahl auf
 // ihre Abstimmungen führt (?mehrheit=, ?geschaeft=, ?gezaehlt=, ?geschlossen=, lib/voteFilter.ts).
 // title: Titel der Seite aus App.tsx (wie document.title)
-export function VotesPage({ report, council, scope, sessions, title }: { report: SessionReport; council: CouncilSlug; scope: string; sessions: IndexedSession[]; title: string }) {
+export function VotesPage({ report, stand, council, scope, sessions, title }: { report: SessionReport; stand: StandFile | null; council: CouncilSlug; scope: string; sessions: IndexedSession[]; title: string }) {
   const { lang, m } = useI18n()
   const [query, setQuery] = useSearchParam('q')
   const [order, setOrder] = useSearchParam('order')
@@ -165,7 +165,7 @@ export function VotesPage({ report, council, scope, sessions, title }: { report:
 
       <PageSection id="nach-tag" title={m.rd.votes.byDay} share={false}>
         {shown.length === 0 && <EmptyState>{m.votes.none}</EmptyState>}
-        <VoteDays report={report} council={council} scope={scope} votes={shown} runsOpen={q !== '' || vf.business != null} newestFirst={newestFirst} level={3} />
+        <VoteDays stand={stand} report={report} council={council} scope={scope} votes={shown} runsOpen={q !== '' || vf.business != null} newestFirst={newestFirst} level={3} />
       </PageSection>
     </main>
   )

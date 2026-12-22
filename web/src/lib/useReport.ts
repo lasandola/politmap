@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { loadAggregate, loadBusiness, loadLegislatureBoth, loadSession, loadSessionBoth, loadSessionHead, loadStories } from '../data/load'
-import type { AggregateHead, BusinessAcross, LegislatureBoth, SessionBoth, SessionHead, SessionReport, Stories } from '../data/types'
+import { loadAggregate, loadBusiness, loadLegislatureBoth, loadSession, loadSessionBoth, loadSessionHead, loadStand, loadStories } from '../data/load'
+import type { AggregateHead, BusinessAcross, LegislatureBoth, SessionBoth, SessionHead, SessionReport, StandFile, Stories } from '../data/types'
+import { inTime } from './inTime'
 
 export type Load<T> = { state: 'loading' } | { state: 'error' } | { state: 'ready'; data: T }
 
@@ -92,6 +93,23 @@ export function useBusiness(businessId: string | null): Load<BusinessAcross | nu
 // Session-Stories (Startseite, Session-Seite, Seite eines Stapels); data = null ohne Datei
 export function useStories(sessionId: string | null): Load<Stories | null> | null {
   return useLoad(sessionId, loadStories)
+}
+
+const loadStandInTime = (id: string) => inTime(loadStand(id))
+const loadBusinessInTime = (id: string) => inTime(loadBusinessById(id))
+
+// Stand heute für die Abstimmungsliste einer Session; data = null ohne Datei. Geladen wird sofort, die Frist
+// (lib/inTime.ts) läuft erst, wenn der Rest der Seite bereit ist (ready)
+export function useStand(sessionId: string | null, ready: boolean): Load<StandFile | null> | null {
+  useEffect(() => {
+    if (sessionId) void loadStand(sessionId)
+  }, [sessionId])
+  return useLoad(ready ? sessionId : null, loadStandInTime)
+}
+
+// Schale des Geschäfts für «Stand heute» der Abstimmung; data = null auch, wenn sie nicht innert Frist da ist
+export function useVoteBusiness(businessId: string | null): Load<BusinessAcross | null> | null {
+  return useLoad(businessId, loadBusinessInTime)
 }
 
 // Schalen mehrerer Geschäfte (Einordnung und «bisher» der Stories: Anzahl Entwürfe). Bis alle geladen sind,

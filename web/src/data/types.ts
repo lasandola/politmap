@@ -769,6 +769,30 @@ export interface BusinessShard {
 }
 
 // Ein Geschäft über Räte und Sessionen
+// Stand heute je Vorlage und Vorstoss (docs/methode.md, ab Regeln 0.18.0): was bis zum jüngsten Abruf aus einem
+// Entwurf wurde. Wort, Zeichen und Satz in lib/stand.ts
+export interface StandEntry {
+  number: number | null // Nummer des Entwurfs
+  state: 'decided' | 'agreed' | 'open' | 'mandate' | 'closed' | 'failed' | 'recommendation'
+  reason:
+    | 'finalAccepted' | 'oneCouncil' | 'agreed' | 'acceptedOnce' | 'amended' | 'rejectedOnce' | 'difference' | 'conciliation' | 'awaitingFinalVote'
+    | 'finalVoteOnce' | 'followUp' | 'followUpDisputed' | 'noFollowUpOnce' | 'accepted' | 'writtenOff' | 'settled' | 'finalRejected' | 'rejected'
+    | 'conciliationRejected' | 'noFollowUp'
+  next: 'NR' | 'SR' | 'finalVote' | 'conciliation' | 'committee' | null // nur bei open
+  date: string | null // Tag des massgebenden Beschlusses
+  rejectedBy?: ('NR' | 'SR')[] // nur bei finalRejected, NR vor SR
+  acceptedBy?: ('NR' | 'SR')[]
+}
+
+// stand-<sessionId>.json: Stand der Geschäfte einer Session, für die Abstimmungsliste
+export interface StandFile {
+  id: string
+  kind: 'stand'
+  sessionId: number
+  rulesVersion: string
+  businesses: Record<string, { stand: StandEntry[]; standAsOf: string }>
+}
+
 export interface BusinessAcross {
   businessId: number
   source: { name: string; report: string } // jüngster Bericht mit Abstimmungen zum Geschäft
@@ -779,6 +803,8 @@ export interface BusinessAcross {
     officialTopics?: string[]
     urls?: Business['urls']
   }
+  stand?: StandEntry[] // fehlt in Exporten vor Regeln 0.18.0; leer, wenn sich nichts Sicheres sagen lässt
+  standAsOf?: string // Abruf, auf dem der Stand beruht
   topicFields: { id: string; label: LocalizedText }[]
   groups: Partial<Record<CouncilKey, { code: GroupCode; abbr: LocalizedText }[]>> // Folge nach displayOrder
   totals: Partial<Record<CouncilKey, { votes: number; counted: number }>>

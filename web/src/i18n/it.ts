@@ -6,6 +6,10 @@ import type { Messages } from './de'
 // Übersetzung: Entwurf, vor Veröffentlichung durch Muttersprachige prüfen.
 // «nel 27 %», aber «nell’81 %», «nell’8 %», «nell’11 %», «nell’1 %» (Zahl beginnt gesprochen mit Vokal)
 const nel = (share: string, cap = false) => `${cap ? 'N' : 'n'}${/^(8|11?(?!\d))/.test(share) ? 'ell’' : 'el '}`
+// «meno del 5%», aber «meno dell’8%»: gleiche Regel wie nel
+const del = (share: string) => `d${nel(share).slice(1)}`
+// Mit dem Datum: «del 18 dicembre», «dell’8 dicembre», «dell’11 dicembre», «del 1° dicembre»
+const delDay = (day: string) => `${/^(8|11)(?!\d)/.test(day) ? 'dell’' : 'del '}${day.replace(/^1(?![\d°º])/, '1°')}`
 // «fino al 18 dicembre», aber «fino all’8 dicembre», «fino all’11 dicembre»; der Monatserste
 // bleibt «al 1» (gesprochen «primo»), anders als bei nel
 const al = (day: string) => (/^(8|11)(?!\d)/.test(day) ? 'all’' : 'al ')
@@ -599,7 +603,7 @@ const it: Messages = {
       cross: (a, b) => `Trasversale: alla maggioranza appartenevano gruppi di entrambi gli schieramenti, ${a} da una parte, ${b} dall'altra.`,
       one: 'Maggioranza di un solo schieramento: alla maggioranza non appartenevano gruppi di entrambi gli schieramenti.',
       undetermined: "Non attribuibile: non c'è una maggioranza.",
-      nearUnanimous: (share) => `Non contata perché quasi unanime: la parte minoritaria aveva meno del ${share} dei voti sì e no.`,
+      nearUnanimous: (share) => `Non contata perché quasi unanime: la parte minoritaria aveva meno ${del(share)}${share} dei voti sì e no.`,
       tie: 'Non contata: parità di voti senza voto decisivo.',
     },
     qualified: (required) => `Maggioranza qualificata: accolto solo con almeno ${required} voti sì, la maggioranza dei membri.`,
@@ -1873,6 +1877,92 @@ const it: Messages = {
     placeDraft: 'Progetto',
     placeArticle: 'Articolo',
     toDraft: 'Al progetto sulla pagina dell’oggetto',
+  },
+  standNow: {
+    title: 'Situazione attuale',
+    sub: (subject, date) => `Che cosa ne è stato di ${{ draft: 'questo progetto', proposal: 'questo intervento', business: 'questo oggetto' }[subject]}, dati ${delDay(date)}.`,
+    thisVote: 'Questa votazione',
+    today: 'Oggi',
+    word: {
+      decided: 'Approvato',
+      agreed: 'Camere d’accordo',
+      open: 'Ancora in sospeso',
+      mandate: 'Mandato al Consiglio federale',
+      closed: 'Concluso',
+      failed: 'Fallito',
+      recommendation: 'Raccomandazione al popolo',
+    },
+    decidedLong: 'Approvato dal Parlamento',
+    finalAccepted: 'Entrambe le Camere hanno detto sì nella votazione finale.',
+    agreed: 'Entrambe le Camere hanno approvato lo stesso testo.',
+    oneCouncil: 'Qui basta la decisione di una sola Camera.',
+    mandate: {
+      motion: 'Il Parlamento ha incaricato il Consiglio federale di attuare la mozione.',
+      motionPartly: 'Il Parlamento ha incaricato il Consiglio federale di attuare le parti accolte della mozione.',
+      postulate: 'Il Consiglio federale è stato incaricato di esaminare la richiesta e di presentare un rapporto.',
+      other: 'Il Consiglio federale ha ricevuto il mandato.',
+    },
+    mandateWrittenOff: 'Il mandato al Consiglio federale è stato stralciato.',
+    mandateSettled: 'Il mandato al Consiglio federale è liquidato.',
+    recommendation: 'Il Parlamento ha deciso che cosa raccomanda a popolo e Cantoni.',
+    rejected: {
+      both: 'Entrambe le Camere hanno respinto.',
+      one: (against, inFavour) => (inFavour ? `Il ${against} ha respinto, il ${inFavour} era a favore.` : `Il ${against} ha respinto.`),
+      unknown: 'Respinto.',
+    },
+    finalRejected: {
+      both: 'Entrambe le Camere hanno respinto nella votazione finale.',
+      one: (against, inFavour) => (inFavour ? `Il ${against} ha respinto nella votazione finale, il ${inFavour} era a favore.` : `Il ${against} ha respinto nella votazione finale.`),
+      unknown: 'Respinto nella votazione finale.',
+    },
+    noFollowUp: {
+      both: 'Nessuna delle due Camere ha dato seguito.',
+      one: (against, inFavour) => (inFavour ? `Il ${against} non ha dato seguito, il ${inFavour} era a favore.` : `Il ${against} non ha dato seguito.`),
+      unknown: 'Nessun seguito dato.',
+    },
+    conciliationRejected: {
+      both: 'Entrambe le Camere hanno respinto la proposta della Conferenza di conciliazione.',
+      one: (against, inFavour) =>
+        inFavour ? `Il ${against} ha respinto la proposta della Conferenza di conciliazione, il ${inFavour} era a favore.` : `Il ${against} ha respinto la proposta della Conferenza di conciliazione.`,
+      unknown: 'La proposta della Conferenza di conciliazione è stata respinta.',
+    },
+    writtenOff: 'Stralciato, il Parlamento non ci lavora più.',
+    followUpDisputed: 'Le Camere non sono d’accordo se dare seguito.',
+    nextVotes: (council) => `Ora vota il ${council}.`,
+    nextBack: (council) => `Torna al ${council}.`,
+    nextFinalVote: 'La votazione finale non ha ancora avuto luogo.',
+    nextConciliation: 'Ora la Conferenza di conciliazione cerca una soluzione.',
+    nextCommittee: 'Ora tocca a una commissione.',
+    line: {
+      word: {
+        decided: 'approvato dal Parlamento',
+        agreed: 'Camere d’accordo',
+        mandate: 'mandato al Consiglio federale',
+        closed: 'concluso',
+        failed: 'fallito',
+        recommendation: 'raccomandazione al popolo approvata',
+      },
+      oneCouncil: 'approvato',
+      noFollowUp: 'fallito, nessun seguito dato',
+      failedBoth: 'fallito, entrambe le Camere contrarie',
+      failedSplit: (against, inFavour) => `fallito, ${against} contro, ${inFavour} a favore`,
+      to: (council) => `ancora in sospeso, passa al ${council}`,
+      back: (council) => `ancora in sospeso, torna al ${council}`,
+      finalVote: 'ancora in sospeso, manca la votazione finale',
+      conciliation: 'ancora in sospeso, passa alla Conferenza di conciliazione',
+      committee: 'ancora in sospeso, ora tocca a una commissione',
+    },
+    count: (n, total, pending) => (n ? `${n} ${n === 1 ? 'progetto' : 'progetti'} su ${total} ${n === 1 ? 'approvato' : 'approvati'}` : `${pending ? 'Ancora nessun' : 'Nessun'} progetto su ${total} approvato`),
+    rest: {
+      agreed: (n) => `le Camere sono d’accordo su ${n}`,
+      open: (n) => `${n} ${n === 1 ? 'è' : 'sono'} ancora in sospeso`,
+      recommendation: (n) => `per ${n} c’è una raccomandazione al popolo`,
+      mandate: (n) => `${n} ${n === 1 ? 'è un mandato' : 'sono mandati'} al Consiglio federale`,
+      closed: (n) => `${n} ${n === 1 ? 'è concluso' : 'sono conclusi'}`,
+      failed: (n) => `${n} ${n === 1 ? 'è fallito' : 'sono falliti'}`,
+      none: (n) => `su ${n} non c’è una decisione delle Camere`,
+      unclear: (n) => `per ${n} la situazione non è chiara`,
+    },
   },
   state: {
     loading: 'Caricamento dei dati …',

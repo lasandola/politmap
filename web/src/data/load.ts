@@ -1,6 +1,6 @@
-import { inDisplayOrder, legislatureBothOf, searchIndexOf, sessionBothOf, storiesOf } from '../lib/compat'
+import { inDisplayOrder, legislatureBothOf, searchIndexOf, sessionBothOf, standFileOf, storiesOf } from '../lib/compat'
 import { loadBusinessAcross } from '../lib/combined'
-import type { AggregateHead, BusinessAcross, Lang, LegislatureBoth, ScopeIndex, SearchIndex, SessionBoth, SessionHead, SessionIndex, SessionReport, Stories } from './types'
+import type { AggregateHead, BusinessAcross, Lang, LegislatureBoth, ScopeIndex, SearchIndex, SessionBoth, SessionHead, SessionIndex, SessionReport, StandFile, Stories } from './types'
 
 const base = `${import.meta.env.BASE_URL}data/sessions`
 
@@ -136,6 +136,24 @@ export function loadStories(sessionId: string): Promise<Stories | null> {
     p = optionalJson(`${base}/stories-${sessionId}.json`).then(storiesOf)
     p.catch(() => storyFiles.delete(sessionId))
     storyFiles.set(sessionId, p)
+  }
+  return p
+}
+
+// Stand heute der Geschäfte einer Session (stand-<sessionId>.json), nur für die Abstimmungslisten. Eine Zugabe: ohne
+// Datei (Exporte vor Regeln 0.18.0) und bei Fehlern null, die Liste erscheint dann ohne die Zeile. Einmal pro Session.
+const standFiles = new Map<string, Promise<StandFile | null>>()
+
+export function loadStand(sessionId: string): Promise<StandFile | null> {
+  let p = standFiles.get(sessionId)
+  if (!p) {
+    p = optionalJson(`${base}/stand-${sessionId}.json`)
+      .then(standFileOf)
+      .catch(() => {
+        standFiles.delete(sessionId)
+        return null
+      })
+    standFiles.set(sessionId, p)
   }
   return p
 }

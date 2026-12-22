@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef } from 'react'
-import type { BusinessAcross, BusinessVorlagen, CouncilKey, GroupCode, VorlagenFedlex, VorlageSentence } from '../data/types'
+import type { BusinessAcross, BusinessVorlagen, CouncilKey, GroupCode, StandEntry, VorlagenFedlex, VorlageSentence } from '../data/types'
 import { formatDay, formatDayMonth, useI18n } from '../i18n'
 import { plainNumeral } from '../i18n/subjects'
 import { AiIcon } from '../icons/ui'
@@ -10,10 +10,12 @@ import { isBusinessKey } from '../lib/keyVote'
 import { type DecisionClass, type DraftJourney, draftsOf, inCouncils, stepsOf } from '../lib/reise'
 import { businessPath, sectionPath } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
+import { sidesOfDraft, standClasses, standOf, standSentence } from '../lib/stand'
 import { localizedUrl } from '../lib/votes'
 import { type Debate, type PlacedVote, type VlChapter, type VlDraft, type VlEntry, chaptersOf, debateId, debateRows, debatesOf, draftAnchor, isReviewed, parseVoteAnchor, voteAnchor, navUseful, sentenceIn, shortTitles } from '../lib/vorlagen'
 import { chapterName } from '../lib/vorlagenText'
 import { DraftSteps } from './Reise'
+import { StandChip } from './StandNow'
 import { StationRow } from './StationRow'
 import { type VlNavDraft, VorlagenNav } from './VorlagenNav'
 
@@ -305,8 +307,9 @@ function scrollToTarget(id: string, smooth: boolean): HTMLElement | null {
 
 // Abschnitt der Geschäftsseite: jede Vorlage eine Karte mit Satz, Reise und entscheidenden Abstimmungen, alle
 // Abstimmungen zugeklappt (bei einer einzigen Vorlage offen); ein Anker (#vorlage-1, auch eines Kapitels oder Artikels) öffnet seine
-// Vorlage. Offen und zu merkt lib/keep.ts pro Verlaufseintrag.
-export function VorlagenVotes({ item, vorlagen, classes, patterns }: { item: BusinessAcross; vorlagen: BusinessVorlagen | null; classes: Map<string, DecisionClass> | null; patterns: Patterns[] }) {
+// Vorlage. Offen und zu merkt lib/keep.ts pro Verlaufseintrag. stand: Einträge für die Karten, leer bei einer
+// einzigen Vorlage (standOnCards), deren Stand die Kopfkarte nennt.
+export function VorlagenVotes({ item, vorlagen, classes, patterns, stand, rules }: { item: BusinessAcross; vorlagen: BusinessVorlagen | null; classes: Map<string, DecisionClass> | null; patterns: Patterns[]; stand: StandEntry[]; rules: unknown }) {
   const { lang, m } = useI18n()
   const views = useMemo<DraftView[]>(
     () =>
@@ -336,6 +339,7 @@ export function VorlagenVotes({ item, vorlagen, classes, patterns }: { item: Bus
   const reviewed = !!vorlagen && isReviewed(vorlagen, lang)
   const running = inCouncils(item.business)
   const debates = useMemo(() => debatesOf(vorlagen?.source.bulletin ?? []), [vorlagen])
+  const keys = useMemo(() => standClasses(rules), [rules])
   const isOpen = (v: DraftView) => v.flat || (open[v.id] ?? (sole || first?.draft === v.id))
   const isEntryOpen = (v: DraftView, id: string) => entriesOpen[id] ?? (sole || v.few || first?.entry === id)
 
@@ -413,6 +417,8 @@ export function VorlagenVotes({ item, vorlagen, classes, patterns }: { item: Bus
             <VlDraftCard
               key={v.id}
               view={v}
+              stand={v.d.number ? standOf(stand, v.d.number) : null}
+              keys={keys}
               sole={sole}
               running={running}
               item={item}
@@ -454,22 +460,29 @@ interface EntryProps {
 
 // Karte einer Vorlage: Titel, Satz, Entwurf, Schritte, entscheidende Abstimmungen, dann der Knopf für alle. Sind alle offen,
 // weichen die entscheidenden Zeilen, damit keine Abstimmung zweimal dasteht.
-function VlDraftCard({ view, sole, running, open, onToggle, ...rest }: { view: DraftView; sole: boolean; running: boolean; open: boolean; onToggle: () => void } & EntryProps) {
+function VlDraftCard({ view, stand, keys, sole, running, open, onToggle, ...rest }: { view: DraftView; stand: StandEntry | null; keys: Map<string, string> | null; sole: boolean; running: boolean; open: boolean; onToggle: () => void } & EntryProps) {
   const { d, journey, id, chapters, flat, sources, title, titleLang } = view
   const { item, patterns, reviewed, m } = rest
   const hId = useId()
   const bodyId = useId()
   const kicker = d.number && !sole ? m.rd.biz.draft(String(d.number)) : ''
   const steps = useMemo(() => stepsOf(journey, running), [journey, running])
+  const now = stand ? standSentence(stand, m, sidesOfDraft(stand, item.business.drafts?.find((x) => x.number === d.number), keys), item.business.type?.code) : ''
   const rows = flat ? d.votes : open ? [] : d.votes.filter((p) => isBusinessKey(p.vote))
   return (
     <article className={`card vl-draft${open && !flat ? ' is-open' : ''}`} id={id} data-vl="draft" aria-labelledby={hId}>
       <div className="vl-draft-t">
-        {kicker && <p className="vl-kicker">{kicker}</p>}
+        {(kicker || stand) && (
+          <p className="vl-kicker">
+            {kicker && <span>{kicker}</span>}
+            {stand && <StandChip entry={stand} small />}
+          </p>
+        )}
         {/* Einzige Vorlage: der Titel steht schon im Kopf der Seite */}
         <h3 id={hId} className={sole ? 'visually-hidden' : undefined} lang={titleLang} tabIndex={-1}>
           {title}
         </h3>
+        {now && <p className="vl-now">{now}</p>}
         {d.draft?.sentence && <VlSentence s={d.draft.sentence} reviewed={reviewed} keptId={id} plain />}
         {sources.map((f) => (
           <DraftSource key={f.url} f={f} />
