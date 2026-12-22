@@ -13,13 +13,15 @@ import { COUNCILS } from '../lib/combined'
 import { abbrOf } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
 import { patternsOf } from '../lib/patterns'
-import { decisionClasses, draftsOf } from '../lib/reise'
+import { isMotionOrPostulate } from '../lib/nuggets'
+import { decisionClasses, draftsOf, hasDifference } from '../lib/reise'
 import { sessionBusinessesPath, sessionPagePath, storiesPath, useSearchParam } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
 import { useReportHead } from '../lib/useReport'
 import { committeeNames, localizedUrl } from '../lib/votes'
 import { AiSummary } from '../viz/AiText'
-import { Nugget, ReiseFigure } from '../viz/Nugget'
+import { DifferenzenFigure, Nugget, VorstossFigure } from '../viz/Nugget'
+import { KommissionNugget } from '../viz/NuggetPlaces'
 import { vorlagenOf } from '../lib/compat'
 import { VorlagenFoot, VorlagenVotes } from '../viz/Vorlagen'
 
@@ -28,7 +30,8 @@ const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 // Geschäft über Räte und Sessionen (/de/business/<id>/, Tafeln IAGeschaeft und IAGeschaeftMobil,
 // 11.12.2026): Kopf mit amtlichem Titel, Status und Datenstand, «Worum es geht» (KI-Karte wie auf der
 // Abstimmung), der Weg durch die Räte mit einem Punkt pro Abstimmung, die amtlichen Angaben und Links
-// weiter. Alles aus der Schale businesses/<k>.json; die Tafel zeigt kein Häppchen.
+// weiter. Alles aus der Schale businesses/<k>.json. Häppchen: unter «Worum es geht» «Motion oder
+// Postulat» (nur diese Typen) oder «Kommission», beim Weg «Differenzen», wenn es welche gab.
 // Datenstand (standHeads) aus den neusten Sessionen beider Räte, nicht aus der letzten Station: Bis dahin
 // ist das Geschäft ausgewertet, auch wenn seit Sessionen nicht mehr darüber abgestimmt wurde.
 export function BusinessPage({ item, standHeads }: { item: BusinessAcross; standHeads: StandHead[] }) {
@@ -146,12 +149,17 @@ export function BusinessPage({ item, standHeads }: { item: BusinessAcross; stand
           <AiSummary key={item.businessId} business={asBusiness} page noted />
           <Facts item={item} />
         </div>
+        {isMotionOrPostulate(b.type) ? (
+          <Nugget id="vorstoss" figure={() => <VorstossFigure />} />
+        ) : (
+          committeeNames(asBusiness, lang).length > 0 && <KommissionNugget stations={item.stations} />
+        )}
       </PageSection>
 
       {item.stations.length > 0 && (
         <PageSection id="reise" title={m.businessPage.journeyTitle} sub={reiseLead(item, vorlagen, lang, m)} tone="grey">
           <VorlagenVotes item={item} vorlagen={vorlagen} classes={classes} patterns={patterns} />
-          <Nugget id="differenzen" figure={() => <ReiseFigure />} />
+          {hasDifference(b.drafts, classes) && <Nugget id="differenzen" figure={() => <DifferenzenFigure />} />}
           {vorlagen && <VorlagenFoot vorlagen={vorlagen} item={item} />}
         </PageSection>
       )}

@@ -27,6 +27,14 @@ export interface BrandBox {
 export const brandArea: { bottom: number; boxes: BrandBox[] } = { bottom: 0, boxes: [] }
 export const BRAND_AREA_EVENT = 'brandarea'
 
+// Rote Fläche sofort messen, statt erst im nächsten Bild: nach einem Seitenwechsel, bevor er gezeichnet
+// wird (layout/Header.tsx, lib/route.ts), und nach dem Setzen der gemerkten Höhe (lib/keep.ts). Der Kopf
+// zieht über BRAND_AREA_EVENT im selben Schritt nach.
+let measureNow: (() => void) | null = null
+export function settleHead() {
+  measureNow?.()
+}
+
 const visible = (css: string) => {
   if (!css || css === 'transparent') return false
   const n = css.match(/[\d.]+/g)?.map(Number) ?? []
@@ -49,6 +57,7 @@ export function useBrandBox() {
     let marked: HTMLElement[] = []
     let host: HTMLElement | null = null
     const measure = () => {
+      if (frame) cancelAnimationFrame(frame)
       frame = 0
       const header = document.querySelector<HTMLElement>('.site-header')
       if (!header) return
@@ -104,6 +113,7 @@ export function useBrandBox() {
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(measure)
     }
+    measureNow = measure
     measure()
     const ro = new ResizeObserver(schedule)
     // Änderungen im Kopf (Eingabe in der Suche, Trefferliste, Kapsel) ändern die roten Blöcke nicht; seine
@@ -121,6 +131,7 @@ export function useBrandBox() {
     if (box) mo.observe(box, { childList: true, subtree: true })
     window.addEventListener('resize', schedule)
     return () => {
+      if (measureNow === measure) measureNow = null
       if (frame) cancelAnimationFrame(frame)
       ro.disconnect()
       mo.disconnect()

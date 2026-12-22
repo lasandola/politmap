@@ -80,6 +80,8 @@ export interface ViewTransitionOptions {
   // höchstens waitMs lang.
   ready?: () => boolean
   waitMs?: number
+  // Läuft, wenn die neue Ansicht steht, noch vor ihrem ersten Bild (z. B. Zustand des Kopfs)
+  settle?: () => void
 }
 
 type Snapshot = { el: HTMLElement; name: string; x: number; y: number }
@@ -98,6 +100,27 @@ function clearName(el: Element) {
   if (!h.style.length) h.removeAttribute('style')
 }
 
+// Formen in einem SVG (z. B. ein Kästchen der Reise) kann der Browser nicht einzeln als geteiltes
+// Element abbilden: dann trägt ein Stellvertreter in Lage und Füllfarbe der Form den Namen, nur bis
+// das alte Bild steht
+function shareable(el: Element): { el: Element; remove?: () => void } {
+  if (!(el instanceof SVGElement) || el instanceof SVGSVGElement) return { el }
+  const r = el.getBoundingClientRect()
+  const d = document.createElement('div')
+  const set = (k: string, v: string) => d.style.setProperty(k, v)
+  set('position', 'fixed')
+  set('left', `${r.left}px`)
+  set('top', `${r.top}px`)
+  set('width', `${r.width}px`)
+  set('height', `${r.height}px`)
+  set('background', getComputedStyle(el).fill)
+  set('border-radius', '2px')
+  set('pointer-events', 'none')
+  d.setAttribute('aria-hidden', 'true')
+  document.body.append(d)
+  return { el: d, remove: () => d.remove() }
+}
+
 function waitUntil(ready: () => boolean, ms: number): Promise<void> {
   return new Promise((resolve) => {
     const start = performance.now()
@@ -109,48 +132,80 @@ function waitUntil(ready: () => boolean, ms: number): Promise<void> {
   })
 }
 
+// Kann ein Wechsel als View Transition laufen?
+export function canTransition(): boolean {
+  return typeof document !== 'undefined' && typeof document.startViewTransition === 'function' && motionAllowed()
+}
+
+// Elemente mit Namen des laufenden Wechsels. Ein neuer Wechsel (rasches Klicken) übernimmt sie; das Ende
+// des abgebrochenen darf ihm die Namen nicht wegnehmen.
+let names = new Set<HTMLElement>()
+
+// Abstand der Bilder zum Fenster: Mit eingeblendeter Adresszeile (Handy) beginnen sie weiter oben als die
+// Seite. Die Lage eines Elements im Bild gegenüber seiner Lage im Fenster ist dieser Abstand (Maske in styles.css).
+function markTop(kept: Snapshot | undefined) {
+  if (!kept) return
+  const root = document.documentElement
+  const t = getComputedStyle(root, `::view-transition-group(${kept.name})`).transform
+  const y = t && t !== 'none' ? new DOMMatrixReadOnly(t).m42 - kept.y : 0
+  if (y > 1) root.style.setProperty('--vt-top', `${y}px`)
+  else root.style.removeProperty('--vt-top')
+}
+
 // Zustandswechsel als View Transition, wenn der Browser sie kennt und Bewegung erlaubt ist; sonst
 // sofort. update() muss den neuen Zustand synchron in den DOM schreiben (React: flushSync).
 export function withViewTransition(update: () => void, opts: ViewTransitionOptions = {}): void {
-  if (typeof document === 'undefined' || typeof document.startViewTransition !== 'function' || !motionAllowed()) {
+  if (!canTransition()) {
     update()
+    opts.settle?.()
     return
   }
-  const named: HTMLElement[] = []
+  for (const el of names) clearName(el)
+  const named = new Set<HTMLElement>()
+  names = named
   const before: Snapshot[] = []
-  // Ein Name darf nur einmal vorkommen, sonst bricht der Wechsel ab: Reste eines unterbrochenen
-  // Wechsels zuerst lösen
-  if (opts.from) for (const el of document.querySelectorAll<HTMLElement>('[style*="view-transition-name"]')) if (el.style.getPropertyValue('view-transition-name') === SHARED_NAME) clearName(el)
   for (const [selector, name] of opts.keep ?? []) {
     const el = document.querySelector<HTMLElement>(selector)
     if (!el) continue
     const r = el.getBoundingClientRect()
     if (!visible(r)) continue
     setName(el, name)
-    named.push(el)
+    named.add(el)
     before.push({ el, name, x: r.left, y: r.top })
   }
-  const from = opts.from ?? null
+  const from = opts.from ? shareable(opts.from) : null
   if (from) {
-    setName(from, SHARED_NAME)
-    named.push(from as HTMLElement)
+    setName(from.el, SHARED_NAME)
+    named.add(from.el as HTMLElement)
   }
   const cleanup = () => {
-    for (const el of named) clearName(el)
+    if (names === named) for (const el of named) clearName(el)
+    from?.remove?.()
   }
+  // Bis die neue Seite steht, friert der Browser das Bild ein und lässt dabei die Unschärfe benannter
+  // Elemente weg: Milchglas bis dahin deckend (styles.css, data-vt-hold)
+  const root = document.documentElement
+  root.setAttribute('data-vt-hold', '')
   let transition: ViewTransition
   try {
     transition = document.startViewTransition(async () => {
+      if (names === named) root.removeAttribute('data-vt-hold')
       // Das geteilte Element gehört nur zum alten Bild
-      if (from) clearName(from)
+      if (from) {
+        if (names === named) clearName(from.el)
+        from.remove?.()
+      }
       update()
       if (opts.ready) await waitUntil(opts.ready, opts.waitMs ?? 400)
+      opts.settle?.()
+      // Inzwischen hat ein neuer Wechsel begonnen: Die Namen gehören ihm
+      if (names !== named) return
       // Gegenseite des geteilten Elements: nur sichtbar, sonst blendet das alte Element aus
       if (from) {
         const target = document.querySelector<HTMLElement>(`[${SHARED_TARGET}]`)
         if (target && visible(target.getBoundingClientRect())) {
           setName(target, SHARED_NAME)
-          named.push(target)
+          named.add(target)
         }
       }
       // Stehen bleibt nur, was am selben Ort steht; ein anderes Element mit demselben Selektor
@@ -163,14 +218,17 @@ export function withViewTransition(update: () => void, opts: ViewTransitionOptio
         const r = now.getBoundingClientRect()
         if (Math.abs(r.left - b.x) < 1 && Math.abs(r.top - b.y) < 1) {
           setName(now, b.name)
-          named.push(now)
+          named.add(now)
         } else clearName(now)
       }
     })
   } catch {
+    root.removeAttribute('data-vt-hold')
     cleanup()
     update()
+    opts.settle?.()
     return
   }
+  transition.ready.then(() => markTop(before[0])).catch(() => {})
   transition.finished.finally(cleanup).catch(() => {})
 }

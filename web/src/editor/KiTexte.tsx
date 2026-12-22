@@ -78,6 +78,7 @@ import {
   langDraft,
   langNote,
   langOn,
+  langOverridden,
   legislatureText,
   looseEdits,
   markRefs,
@@ -323,8 +324,6 @@ export function KiTexte(props: KiTexteProps) {
   const [confirmSave, setConfirmSave] = useState(false)
   // Offene Bearbeitungsfelder pro Satz (openKey); sie bleiben beim Wechsel des Geschäfts stehen
   const [editing, setEditing] = useState<Record<string, OpenEdit>>({})
-  // Offene Rückfrage «Übersteuern und freigeben» («Id:Textart:Sprache»)
-  const [overOpen, setOverOpen] = useState<string | null>(null)
   const [showFacts, setShowFacts] = useState<Record<string, boolean>>({})
   // Entwurf eines Geschäfts vor «Ganzes Geschäft ablehnen», für «Rückgängig» am Band; fällt mit
   // jeder anderen Änderung am Geschäft weg (dann nimmt das Band nur die Ablehnungen zurück)
@@ -417,17 +416,13 @@ export function KiTexte(props: KiTexteProps) {
   const openEdits = Object.values(editing)
   const looseList = data ? looseEdits(data, draft, openEdits) : []
   const byId = (id: string | number) => data?.businesses.find((b) => String(b.id) === String(id)) ?? null
-  // Nicht übernommen: offene, geänderte Bearbeitungen und eine offene Rückfrage zum Übersteuern
-  const loose: LooseItem[] = [
-    ...looseList.flatMap((e) => {
-      const b = byId(e.id)
-      const what = e.n === ADD_SENTENCE ? 'neuer Satz nicht übernommen' : `Satz ${e.n}: Bearbeitung nicht übernommen`
-      return b ? [{ key: openKey(e), b, kind: e.kind, text: `${KIND_LABEL[e.kind]} ${e.lang}, ${what}`, target: `ki-ta-${openKey(e)}` }] : []
-    }),
-    ...(overOpen && byId(overOpen.split(':')[0])
-      ? [{ key: overOpen, b: byId(overOpen.split(':')[0]) as Business, kind: overOpen.split(':')[1] as Kind, text: `${KIND_LABEL[overOpen.split(':')[1] as Kind]} ${overOpen.split(':')[2]}: Übersteuern nicht bestätigt`, target: `ki-oy-${overOpen}` }]
-      : []),
-  ]
+  // Nicht übernommen: offene, geänderte Bearbeitungen (das Häkchen «harte Regel übersteuern»
+  // wirkt sofort im Entwurf)
+  const loose: LooseItem[] = looseList.flatMap((e) => {
+    const b = byId(e.id)
+    const what = e.n === ADD_SENTENCE ? 'neuer Satz nicht übernommen' : `Satz ${e.n}: Bearbeitung nicht übernommen`
+    return b ? [{ key: openKey(e), b, kind: e.kind, text: `${KIND_LABEL[e.kind]} ${e.lang}, ${what}`, target: `ki-ta-${openKey(e)}` }] : []
+  })
   // Ungespeicherter Entwurf oder offene Bearbeitungen: vor dem Verlassen der Seite warnen
   const dirty = size.changes > 0 || loose.length > 0
   useEffect(() => {
@@ -463,7 +458,6 @@ export function KiTexte(props: KiTexteProps) {
   }
 
   const open = (b: Business | null, focus = false) => {
-    setOverOpen(null)
     if (b) {
       afterOpen.current = focus ? 'focus' : 'scroll'
       history.replaceState(null, '', `#g${b.id}`)
@@ -544,7 +538,6 @@ export function KiTexte(props: KiTexteProps) {
       const back = last.closed
       setEditing((x) => ({ ...Object.fromEntries(back.map((e) => [openKey(e), e])), ...x }))
     }
-    setOverOpen(null)
     setConfirmSave(false)
     say(`Rückgängig: ${last.text}`, false)
     // Der Knopf in der Meldung fällt weg: Fokus auf «Rückgängig» in der Leiste
@@ -618,7 +611,6 @@ export function KiTexte(props: KiTexteProps) {
       setSubmitted((s) => ({ ...s, ...Object.fromEntries(ids.map((id) => [id, clock.format(at)])) }))
       if (trIds.length) setTranslating((t) => ({ ...t, ...Object.fromEntries(trIds.map((id) => [id, { at: at.toISOString(), kinds: body.businesses[id].translate?.kinds ?? [], local }])) }))
       setEditing((e) => Object.fromEntries(Object.entries(e).filter(([, x]) => !ids.includes(String(x.id)))))
-      setOverOpen(null)
       setDraft(() => ({}))
       setUndo(() => [])
       setWholeBefore({})
@@ -731,7 +723,6 @@ export function KiTexte(props: KiTexteProps) {
       setUndo((u) => dropFromUndo(u, draftRef.current, id))
       setWholeBefore((w) => without(w, id))
       setEditing((x) => Object.fromEntries(Object.entries(x).filter(([, e]) => e.id !== b.id)))
-      setOverOpen((o) => (o?.startsWith(`${id}:`) ? null : o))
     }
   }
   const lock: RunLock = { started, runs: runs?.runs ?? [], onStarted }
@@ -752,7 +743,6 @@ export function KiTexte(props: KiTexteProps) {
     draft,
     labels,
     editing,
-    overOpen,
     showFacts,
     lock,
     session,
@@ -760,20 +750,13 @@ export function KiTexte(props: KiTexteProps) {
     translating,
     onRun: refreshRuns,
     setLang: (b, k, l, on) => change(`${KIND_LABEL[k]} · ${l} ${on ? 'freigegeben (im Entwurf)' : 'aus dem Entwurf genommen'}`, (d) => setLang(d, b, k, l, on, false, hard)),
-    askOverride: (b, k, l) => {
-      const key = `${b.id}:${k}:${l}`
-      setOverOpen(key)
-      focusLater(`ki-oy-${key}`)
-    },
-    cancelOverride: (b, k, l) => {
-      setOverOpen(null)
-      focusLater(`ki-oo-${b.id}:${k}:${l}`, `ki-sw-${b.id}:${k}:${l}`)
-    },
-    confirmOverride: (b, k, l, checks) => {
-      setOverOpen(null)
-      change(`${KIND_LABEL[k]} · ${l} freigegeben, harte Regel übersteuert: ${ruleNames(checks)} (im Entwurf)`, (d) => setLang(d, b, k, l, true, true, hard))
-      focusLater(`ki-sw-${b.id}:${k}:${l}`)
-    },
+    // Häkchen «harte Regel übersteuern» einer nicht bearbeiteten Sprache (Entscheid vom
+    // 21.12.2026): an gibt die Sprache mit dem Übersteuern frei, aus nimmt beides zurück
+    overrideLang: (b, k, l, checks, on) =>
+      change(
+        on ? `${KIND_LABEL[k]} · ${l} von Hand freigegeben, harte Regel übersteuert: ${ruleNames(checks)} (im Entwurf)` : `${KIND_LABEL[k]} · ${l}: Übersteuern und Freigabe zurückgenommen (im Entwurf)`,
+        (d) => setLang(d, b, k, l, on, on, hard),
+      ),
     approveAll: (b, k) => {
       const langs = approveAllLangs(draft, b, k, hard)
       change(`${KIND_LABEL[k]} freigegeben: ${langList(langs)} (im Entwurf)`, (d) => approveAll(d, b, k, hard))
@@ -782,13 +765,13 @@ export function KiTexte(props: KiTexteProps) {
     reject: (b, k) => {
       const mine = (e: OpenEdit) => e.id === b.id && e.kind === k
       const lost = lostText(draftEdits(draft, b, k).length, looseIn(mine))
-      if (change(`${KIND_LABEL[k]} abgelehnt (im Entwurf)${lost}`, (d) => setAction(d, b, { kind: k, action: 'reject' }), { close: mine })) setOverOpen((o) => (o?.startsWith(`${b.id}:${k}:`) ? null : o))
+      change(`${KIND_LABEL[k]} abgelehnt (im Entwurf)${lost}`, (d) => setAction(d, b, { kind: k, action: 'reject' }), { close: mine })
       focusLater(`ki-ck-${k}`)
     },
     reset: (b, k) => {
       const mine = (e: OpenEdit) => e.id === b.id && e.kind === k
       const lost = lostText(draftEdits(draft, b, k).length, looseIn(mine))
-      if (change(`${KIND_LABEL[k]}: Eingriff aufgehoben (im Entwurf)${lost}`, (d) => setAction(d, b, { kind: k, action: 'reset' }), { close: mine })) setOverOpen((o) => (o?.startsWith(`${b.id}:${k}:`) ? null : o))
+      change(`${KIND_LABEL[k]}: Eingriff aufgehoben (im Entwurf)${lost}`, (d) => setAction(d, b, { kind: k, action: 'reset' }), { close: mine })
       focusLater(`ki-ck-${k}`)
     },
     clearKind: (b, k) => {
@@ -875,7 +858,6 @@ export function KiTexte(props: KiTexteProps) {
     const mine = (e: OpenEdit) => e.id === b.id
     const n = looseIn(mine)
     setAskWhole(false)
-    setOverOpen(null)
     change(`${b.number ?? b.id} ganz abgelehnt: ${ALL_KINDS} (im Entwurf)${lostText(0, n)}`, (d) => rejectWhole(d, b), { whole: String(b.id), close: mine })
     focusLater('ki-whole-undo')
   }
@@ -1184,7 +1166,6 @@ interface Ctl {
   draft: Draft
   labels: Record<string, string>
   editing: Record<string, OpenEdit>
-  overOpen: string | null
   showFacts: Record<string, boolean>
   lock: RunLock
   session: Session | null
@@ -1192,9 +1173,7 @@ interface Ctl {
   translating: Record<string, Translating>
   onRun: () => void
   setLang: (b: Business, k: Kind, l: Lang, on: boolean) => void
-  askOverride: (b: Business, k: Kind, l: Lang) => void
-  cancelOverride: (b: Business, k: Kind, l: Lang) => void
-  confirmOverride: (b: Business, k: Kind, l: Lang, checks: string[]) => void
+  overrideLang: (b: Business, k: Kind, l: Lang, checks: string[], on: boolean) => void
   approveAll: (b: Business, k: Kind) => void
   reject: (b: Business, k: Kind) => void
   reset: (b: Business, k: Kind) => void
@@ -2131,7 +2110,6 @@ function LangHead({
   const dr = langDraft(draft, b, kind, lang)
   const key = `${b.id}:${kind}:${lang}`
   const on = langOn(draft, b, kind, lang)
-  const asking = ctl.overOpen === key
   // «Text fehlt» zeigt hier schon der Zustand; mit einem neuen Satz gilt der Befund nicht mehr
   const stillMissing = (f: Finding) => !(f.check === 'missing_text' && writing && (noText || addedEdits(draft, b, kind, lang).length > 0))
   const own = b.findings.filter((f) => f.sentence == null && f.kind === kind && (f.lang == null || f.lang === lang) && stillMissing(f))
@@ -2195,39 +2173,37 @@ function LangHead({
     ctl0 = <p className="ki-hint">gilt schon (von Hand){keptOver.length ? ` · übersteuert: ${ruleNames(keptOver)}` : ''}. Aufheben nur mit «Eingriff aufheben».</p>
   } else if (!o.allowed) {
     ctl0 = <p className="ki-hint is-hard">{bizQuote && o.blocked.length ? 'gesperrt durch den Befund am ganzen Geschäft (oben)' : o.reason}</p>
-  } else if (o.needsOverride && !on) {
+  } else if (o.needsOverride) {
+    // Häkchen statt Rückfrage (Entscheid vom 21.12.2026): wirkt sofort im Entwurf
+    const overOn = langOverridden(draft, b, kind, lang, o)
+    const left = o.checks.filter((c) => !rules.includes(c))
     ctl0 = (
       <>
-        <button type="button" id={`ki-sw-${key}`} className="ki-lsw" aria-disabled="true" aria-describedby={hintId} onClick={() => ctl.askOverride(b, kind, lang)}>
-          <span className="ki-box" aria-hidden="true">
-            <Icon name="check" />
+        <label className="ki-check">
+          <input type="checkbox" id={`ki-sw-${key}`} checked={overOn} aria-describedby={hintId} onChange={(e) => ctl.overrideLang(b, kind, lang, o.checks, e.target.checked)} />
+          <span>
+            harte Regel übersteuern<span className="ki-sr"> ({lang})</span>
+            {/* aria-hidden: die Regeln liest der Hinweis (aria-describedby) schon vor */}
+            <small aria-hidden="true">gilt für: {ruleNames(o.checks)}; gibt {lang} von Hand frei, steht sofort im Entwurf</small>
           </span>
-          <span className="ki-sr">{lang} </span>freigeben
-        </button>
-        <p className="ki-hint is-hard" id={hintId}>
-          hart: {ruleNames(o.checks)}
+        </label>
+        <p className={overOn ? 'ki-hint' : 'ki-hint is-hard'} id={hintId}>
+          {overOn ? (
+            `von Hand freigegeben · übersteuert: ${ruleNames(o.checks)} (im Entwurf)`
+          ) : on && left.length ? (
+            // Übersteuern von früher im Entwurf, seither ein neuer harter Befund: die Freigabe
+            // steht noch im Entwurf, gilt aber nicht; neu ankreuzen übersteuert alle aktuellen Regeln
+            <>
+              neuer harter Befund: {ruleNames(left)}; {lang} steht noch im Entwurf, wird so nicht erscheinen. Neu ankreuzen übersteuert alle: {ruleNames(o.checks)} ·{' '}
+              <button type="button" className="ki-linkbtn ki-small" onClick={() => ctl.overrideLang(b, kind, lang, o.checks, false)}>
+                zurücknehmen<span className="ki-sr"> ({lang})</span>
+              </button>
+            </>
+          ) : (
+            `hart: ${ruleNames(o.checks)}. Irrt die Regel nicht, den Satz bearbeiten${rewriteOption(b, kind, labels)?.allowed ? ' oder neu schreiben lassen' : ''}.`
+          )}
+          {looseHard ? ' Ein harter Befund ohne Textart (etwa in einem Beleg) gilt erst als übersteuert, wenn die Textart in allen Sprachen von Hand freigegeben ist und ihn in jeder übersteuert.' : ''}
         </p>
-        {asking ? (
-          <div className="ki-overbox" role="group" aria-labelledby={`ki-oq-${key}`} onKeyDown={(e) => e.key === 'Escape' && (e.preventDefault(), ctl.cancelOverride(b, kind, lang))}>
-            <p id={`ki-oq-${key}`}>
-              <b>Regel irrt hier?</b> «{o.checks.map((c) => labels[c] || c).join('», «')}» in {lang} übersteuern und {lang} freigeben. Sonst den Satz bearbeiten
-              {rewriteOption(b, kind, labels)?.allowed ? ' oder neu schreiben lassen' : ''}.
-              {looseHard ? ' Ein harter Befund ohne Textart (etwa in einem Beleg) gilt erst als übersteuert, wenn die Textart in allen Sprachen von Hand freigegeben ist und ihn in jeder übersteuert.' : ''}
-            </p>
-            <div className="ki-row">
-              <button type="button" id={`ki-oy-${key}`} className="ki-btn ki-primary ki-small" onClick={() => ctl.confirmOverride(b, kind, lang, o.checks)}>
-                Übersteuern und freigeben
-              </button>
-              <button type="button" className="ki-btn ki-small" onClick={() => ctl.cancelOverride(b, kind, lang)}>
-                Abbrechen
-              </button>
-            </div>
-          </div>
-        ) : (
-          <button type="button" id={`ki-oo-${key}`} className="ki-linkbtn ki-small" onClick={() => ctl.askOverride(b, kind, lang)}>
-            Übersteuern …<span className="ki-sr"> ({lang})</span>
-          </button>
-        )}
       </>
     )
   } else {
@@ -2241,6 +2217,7 @@ function LangHead({
           {fileSt === 'freigegeben' ? 'von Hand freigeben' : 'freigeben'}
         </button>
         {!on && fileSt === 'freigegeben' && <p className="ki-hint">gilt schon (automatisch); von Hand schützt vor späteren Befunden</p>}
+        {/* nur noch bei veralteten Daten: Übersteuern im Entwurf, der harte Befund ist seither weg */}
         {on && dr && dr.over.length > 0 && (
           <p className="ki-hint">
             übersteuert: {ruleNames(dr.over)} ·{' '}
@@ -3107,7 +3084,7 @@ function DraftBar({
   onOpen: (b: Business, kind?: Kind, target?: string) => void
   onSave: (force?: boolean) => void
   saveWait: boolean
-  loose: LooseItem[] // nach «Speichern»: offene Bearbeitungen und Rückfragen
+  loose: LooseItem[] // nach «Speichern»: offene, geänderte Bearbeitungen
   onKeep: () => void
   running: (b: Business) => boolean // KI-Lauf für das Geschäft gestartet: nicht zu speichern
   progress: ReactNode

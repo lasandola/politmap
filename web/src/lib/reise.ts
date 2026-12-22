@@ -25,6 +25,12 @@ export function decisionClasses(rules: unknown): Map<string, DecisionClass> | nu
   return map.size ? map : null
 }
 
+// Hat eine Vorlage mindestens einen Beschluss der Klasse «Differenz»? (Häppchen «Differenzen» auf der
+// Geschäftsseite); ohne Klassen im Export oder ohne Entwürfe nein
+export function hasDifference(drafts: readonly BusinessDraft[] | undefined, classes: Map<string, DecisionClass> | null): boolean {
+  return !!classes && !!drafts?.some((d) => d.decisions.some((x) => !!x.key && classes.get(x.key) === 'difference'))
+}
+
 // Eine Runde: ein Rat an einem Tag (Beschluss oder Abstimmungen)
 export interface Round {
   date: string // JJJJ-MM-TT

@@ -849,7 +849,8 @@ const fr: Messages = {
     introOrder: 'Les objets avec le plus de votes comptés d’abord. La barre montre combien de fois chaque schéma a formé la majorité.',
     showAllCounted: (n) => `Les ${n} objets avec des votes comptés`,
     showFewer: 'Afficher moins',
-    notCounted: (items) => `Sans vote compté, car presque unanime ou à égalité : ${items}`,
+    notCounted: (n) => (n === 1 ? '1 autre objet sans vote compté' : `${n} autres objets sans vote compté`),
+    notCountedWhy: 'Votes presque unanimes ou à égalité, donc non comptés.',
     countedOf: (n, all) => `${n} comptés sur ${all}`,
     legendLabel: 'Couleurs des schémas',
     legendOther: 'autres',
@@ -1037,9 +1038,40 @@ const fr: Messages = {
       referendum: 'Référendum possible',
       keyVote: 'vote',
       keyOutside: 'pas dans les données de vote',
-      note: 'Schéma pour une loi, souvent sur plusieurs sessions ; d’autres objets ont un parcours plus court. Ici, le Conseil national examine en premier, mais ce peut aussi être le Conseil des États.',
+      note: 'Schéma pour une loi, souvent sur plusieurs sessions ; d’autres objets suivent un autre parcours. Ici, le Conseil national examine en premier, mais ce peut aussi être le Conseil des États.',
       figure:
         'Schéma du parcours d’un projet à travers les deux conseils, pas de vraies données. Deux voies de même poids, à gauche le Conseil national, à droite le Conseil des États. Dans le premier conseil, une commission procède d’abord à l’examen préalable, puis le conseil décide de l’entrée en matière, vote sur de nombreux articles et propositions et enfin sur le tout, lors du vote sur l’ensemble. Ensuite, l’autre conseil fait de même. En cas de divergences, le projet fait la navette jusqu’à ce que les conseils s’accordent. Au vote final, les deux conseils approuvent, et la loi voit le jour. Ensuite, un référendum est possible.',
+    },
+    differenzen: {
+      round: (n) => `${n}${n === 1 ? 'er' : 'e'} examen`,
+      openOnly: 'points en suspens',
+      conference: 'Conférence de conciliation',
+      both: 'les deux disent oui',
+      note: 'Schéma. Les conseils peuvent s’accorder plus tôt. Ici, le Conseil national examine en premier, mais ce peut aussi être le Conseil des États.',
+      figure:
+        'Schéma\u202f: un projet fait la navette entre le Conseil national et le Conseil des États jusqu’à trois fois, dès le deuxième examen uniquement avec les points en suspens. Ensuite, une conférence de conciliation des deux conseils cherche une solution, que les deux conseils doivent approuver.',
+    },
+    schluss: {
+      twice: 'deux fois oui',
+      once: 'un non',
+      passed: 'adopté',
+      failed: 'pas adopté',
+      note: 'Schéma, pas de vote réel. Le non peut venir de l’un ou de l’autre conseil.',
+      figurePassed: 'Conseil national oui, Conseil des États oui\u202f: adopté',
+      figureFailed: 'Conseil national non, Conseil des États oui\u202f: pas adopté',
+    },
+    vorstoss: {
+      motion: 'Motion',
+      postulat: 'Postulat',
+      one: 'un conseil suffit',
+      mandate: 'Mandat',
+      study: 'Mandat d’examen',
+      government: 'Conseil fédéral',
+      acts: 'agit',
+      reports: 'fait rapport',
+      note: 'Schéma.',
+      figure:
+        'Schéma\u202f: une motion nécessite en règle générale le oui des deux conseils et donne un mandat au Conseil fédéral. Un postulat nécessite le oui d’un seul conseil et lui donne un mandat d’examen.',
     },
     kommission: {
       commission: 'Commission',
@@ -1053,13 +1085,15 @@ const fr: Messages = {
     session: {
       ordinary: 'session ordinaire',
       special: 'session spéciale',
+      specialOnly: { NR: 'session spéciale, Conseil national seul', SR: 'session spéciale, Conseil des États seul' },
       prepare: 'Travail des commissions',
       note: {
         NR: (range) => `Sessions du Conseil national, ${range}`,
         SR: (range) => `Sessions du Conseil des États, ${range}`,
+        both: (range) => `Sessions des deux conseils, ${range}`,
       },
-      figure: (list, shown, special) =>
-        `Frise, une barre par session selon sa durée réelle${special ? ', les sessions spéciales moins hautes' : ''} : ${list}. En évidence : ${shown}. Entre les sessions, des semaines sans séance du conseil, pendant lesquelles les commissions préparent les objets.`,
+      figure: (list, shown, special, both, only) =>
+        `Frise${both ? ' des deux conseils' : ''}, une barre par session selon sa durée réelle${special ? `, les sessions spéciales${only ? ` (${only} seul)` : ''} moins hautes` : ''} : ${list}. En évidence : ${shown}. Entre les sessions, des semaines sans séance du conseil, pendant lesquelles les commissions préparent les objets.`,
     },
     geschlossen: {
       head: 'Un groupe, trois votes',
@@ -1072,13 +1106,14 @@ const fr: Messages = {
       nextElection: 'prochaine élection',
       latest: 'analysée en dernier',
       open: 'à venir',
+      both: 'Les deux conseils',
       note: (council, final) => `${council} : sessions analysées de cette législature${final ? '' : ', sans les futures'}.`,
-      figure: (num, y0, y1, n, special, latest) =>
-        `Axe du temps de la ${num}e législature, de l’élection ${y0} à la prochaine élection ${y1}. Analysées jusqu’ici : ${n === 1 ? 'une session' : `${n} sessions`}${special ? `, dont ${special === 1 ? 'une session spéciale' : `${special} sessions spéciales`}` : ''}, chacune comme case à sa date. Analysée en dernier : ${latest}. Le temps jusqu’à la prochaine élection est en pointillé, sans sessions futures.`,
-      figureFinal: (num, y0, y1, n, special) =>
-        `Axe du temps de la ${num}e législature, terminée, de l’élection ${y0} à la prochaine élection ${y1}, en trait plein jusqu’au bout. ${n ? `Analysées : ${n === 1 ? 'une session' : `${n} sessions`}${special ? `, dont ${special === 1 ? 'une session spéciale' : `${special} sessions spéciales`}` : ''}, chacune comme case à sa date.` : 'Aucune session analysée.'}`,
-      figureEmpty: (num, y0, y1) =>
-        `Axe du temps de la ${num}e législature, de l’élection ${y0} à la prochaine élection ${y1}. Aucune session analysée pour l’instant ; tout le temps jusqu’à la prochaine élection est en pointillé.`,
+      figure: (num, y0, y1, n, special, latest, both) =>
+        `Axe du temps de la ${num}e législature${both ? ' des deux conseils' : ''}, de l’élection ${y0} à la prochaine élection ${y1}. Analysées jusqu’ici : ${n === 1 ? 'une session' : `${n} sessions`}${special ? `, dont ${special === 1 ? 'une session spéciale' : `${special} sessions spéciales`}` : ''}, chacune comme case à sa date. Analysée en dernier : ${latest}. Le temps jusqu’à la prochaine élection est en pointillé, sans sessions futures.`,
+      figureFinal: (num, y0, y1, n, special, both) =>
+        `Axe du temps de la ${num}e législature${both ? ' des deux conseils' : ''}, terminée, de l’élection ${y0} à la prochaine élection ${y1}, en trait plein jusqu’au bout. ${n ? `Analysées : ${n === 1 ? 'une session' : `${n} sessions`}${special ? `, dont ${special === 1 ? 'une session spéciale' : `${special} sessions spéciales`}` : ''}, chacune comme case à sa date.` : 'Aucune session analysée.'}`,
+      figureEmpty: (num, y0, y1, both) =>
+        `Axe du temps de la ${num}e législature${both ? ' des deux conseils' : ''}, de l’élection ${y0} à la prochaine élection ${y1}. Aucune session analysée pour l’instant ; tout le temps jusqu’à la prochaine élection est en pointillé.`,
     },
   },
   get nuggets() {

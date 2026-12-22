@@ -65,12 +65,15 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   klares Glas Weiss hell 5.5:1, dunkel 7.2:1 (Sprachen 4.9:1 und 6.3:1); Milchglas `--ink` hell 11.0:1 über Rot, 10.1:1
   über Schwarz, dunkel 6.3:1 über Weiss; Zweitschrift im Milchglas (`--nav-glass-sec`, Sprachen) hell #474747 4.6:1 über
   Schwarz, dunkel #d0d0d0 4.7:1 über Weiss (gerechnet, Glas als deckende Mischung, abgerundet); aktive Pille hell 7.0:1,
-  dunkel 4.2:1 zum Glas. Am Handy trägt die aktuelle Seite die Farbe in der Tab-Leiste. Unter der Navigation, im Kopf, die Statusleiste mit dem Datenstand als kleine
+  dunkel 4.2:1 zum Glas. Am Handy trägt die aktuelle Seite in der Tab-Leiste die Farbe `--primary` auf einer getönten Fläche. Unter der Navigation, im Kopf, die Statusleiste mit dem Datenstand als kleine
   Glas-Kapsel (`.stand-bar` in `layout/Header.tsx`, die Seiten geben `StandCapsule` ab, ein Portal setzt sie dorthin).
   Sie klebt mit (Entscheid 17.12.2026), damit der Datenstand immer sichtbar ist: ganz oben Weiss 10 % auf Rot,
   gescrollt im selben Glas wie die Pille. Seiten ohne Kapsel: Leiste ohne Höhe. `--header-h` misst Kopf samt Leiste
   (Sprungziele, Inhaltsverzeichnisse). Sonst klebt nichts oben. Am Handy die Tab-Leiste als schwebendes Glas (12 px vom
-  Rand, Ecken 26 px, Weiss 72 %). Ihre Zeichen zeigen den Begriff, nicht die Bildmarke: Übersicht vier
+  Rand, Ecken 26 px, Weiss 72 %). Hinter dem aktuellen Tab liegt eine Fläche aus 10 % `--primary` (Ecken 20 px; Schrift
+  darauf gerechnet hell mindestens 5.9:1, dunkel mindestens 4.9:1, auch über Weiss; Glas dunkel darum
+  `rgb(28 28 28 / 85%)`). Die Tabs sind so breit wie ihre fette Beschriftung plus gleich viel Luft
+  (`data-label`), mindestens 44 px. Ihre Zeichen zeigen den Begriff, nicht die Bildmarke: Übersicht vier
   Kacheln, Bilanz eine Waage, die zur Mehrheit kippt, Geschäfte ein Dossier, Abstimmungen eine Urne mit
   Stimmzettel, Suche die Lupe (`web/src/icons/nav.tsx`). Ohne `backdrop-filter` gibt es kein klares Glas: gescrollt das Milchglas fast deckend
   (95 %); bei `prefers-reduced-transparency` deckend (`--surface`). Pilot-Plakette im Kopf erst ab 1201 px. Daten
@@ -455,13 +458,23 @@ Tokens:
   (`pathLength` und `stroke-dashoffset`), Verblassen (nicht gewählte Marken 25 % Deckkraft),
   Vorher-Marke, Seitenwechsel. Nur `transform` und `opacity` animieren, nie Breite, Höhe oder Layout.
   Zustandswechsel als CSS-Übergang, Staffeln und FLIP mit der Web Animations API, keine Bibliothek und
-  keine d3-transition. `will-change` nur während einer Bewegung. Bedienelemente bewegen sich nie; einzige
-  Ausnahme ist das Auf- und Zuklappen der Kapsel Datenstand (Breite über `grid-template-columns`, Entscheid 17.12.2026).
+  keine d3-transition. `will-change` nur während einer Bewegung. Bedienelemente bewegen sich nie; Ausnahmen:
+  das Auf- und Zuklappen der Kapsel Datenstand (Breite über `grid-template-columns`, Entscheid 17.12.2026) und
+  die Auswahl der Navigation.
+- Auswahl der Navigation (`lib/navGlide.ts`): Pille im Kopf und Fläche in der Tab-Leiste sind das `::before` des
+  aktuellen Links und gleiten in `--motion-switch` mit `--ease-move` zum neuen, auch bei Zurück und Vor. Die Schrift jedes
+  Links wechselt so weit, wie die Fläche unter ihm liegt (`--nav-on`). Ohne Vorgänger einblenden, ohne
+  Nachfolger ausblenden, unterbrochen vom aktuellen Stand weiter. Der angetippte Link zeigt sich sofort
+  gedrückt (`data-pending`: Ring im Kopf, Fläche in der Tab-Leiste), bis die neue Seite steht; dafür beginnt der
+  Übergang ein Bild später, höchstens 32 ms.
 - Seitenwechsel (`navigate` in `lib/route.ts`): View Transition nur, wenn der Browser sie kennt,
   Bewegung erlaubt ist und sich der Seitentyp ändert. Bleibt er gleich (anderer Rat, andere Session,
-  anderer Zeitraum, andere Sprache), wechselt die Seite ohne Übergang. Die Seite überblendet in
-  `--motion-switch` ohne Verschieben; Kopf, Tab-Leiste und Kapsel Datenstand behalten ihren Namen nur,
-  wenn sie vorher sichtbar sind und danach am selben Ort stehen (sonst gehören sie zur Überblendung).
+  anderer Zeitraum, andere Sprache), wechselt die Seite ohne Übergang. Die neue Seite steht
+  sofort da, die alte blendet darüber in `--motion-switch` aus, ohne Verschieben und ohne den Streifen des Kopfs.
+  Kopf, Tab-Leiste und Kapsel Datenstand blenden nie über: Sie behalten ihren Namen, wenn sie vorher
+  sichtbar sind und danach am selben Ort stehen, und zeigen nur ihr neues, lebendiges Bild. Den Zustand des Kopfs
+  (Glas) setzt der Wechsel im selben Schritt ohne Farbübergang (`settleHead` in `lib/useBrandBox.ts`). Solange das
+  alte Bild steht, ist das Milchglas deckend, weil der Browser darin die Unschärfe weglässt (`data-vt-hold`).
   Das alte Bild bleibt höchstens 400 ms stehen, bis die neue Seite keinen Lade-Platzhalter mehr hat.
   Zurück und Vor im Browser ohne Übergang. `navigate(href, { from })` gibt ein angetipptes Element als
   geteiltes Element mit (Name `vt-shared`). Ohne «types».
@@ -608,13 +621,27 @@ Entwurf «Teilen und Einbetten» (M2.2, 21.12.2026).
   Bild links, Text rechts, sobald die Karte selbst mindestens 680 px breit ist (Container Query auf
   `.nug`, nicht nach Fensterbreite), in halben Spalten bleibt sie gestapelt. Kein Overlay, kein Tooltip,
   höchstens ein Häppchen pro Abschnitt.
-- Nie im Kopf oder Hero einer Seite, erst unten bei den Inhalten, und nie zwei Häppchen direkt
-  untereinander (A55). Orte: «Fraktion» auf der Startseite (unter dem Untertitel von «Welche Seite war öfter bei der Mehrheit?»), «Session» unter den drei Aussagen und
-  «Zwei Räte» bei «Zu den Räten» auf der Session-Seite, «Reise» auf der Ratsseite bei «Entscheide nach
-  Geschäft», «Differenzen» auf der Geschäftsseite unter den Karten je Vorlage (Bild wie «Reise»), «Kommission» unter «Das Geschäft» und «Mehrheit» unter «Wer mit wem?» auf der
-  Abstimmung, «Legislatur» im Musterabschnitt der Legislatur, «Geschlossenheit» auf
-  der Fraktionsseite. Legislatur beider Räte: «Legislatur» unter den drei Aussagen, «Fraktion» am Ende der häufigsten
-  Mehrheiten, «Zwei Räte» bei «Zu den Räten» (wie die Session-Seite).
+- Ort (21.12.2026): Ein Häppchen steht direkt unter der Grafik oder Liste, in der sein Begriff zu sehen
+  ist, nie zwischen Titel und Inhalt, nie im Kopf oder Hero, nie zwei direkt untereinander (A55), und nur,
+  wenn der Fall auf der Seite vorkommt. Keine Häppchen auf Abstimmungsliste, Stories und Werkstatt.
+  - Startseite: «Fraktion» unter den Karten von «Welche Seite war öfter bei der Mehrheit?», vor dem Knopf.
+  - Session beider Räte: «Session» unter den drei Aussagen, «Schlussabstimmung» am Ende der Beschlüsse (nur
+    mit Schlussabstimmungen), «Zwei Räte» unter den Karten der Räte.
+  - Ratsseite: «Fraktion» unter den Mustern, «Reise» unter «Entscheide nach Geschäft».
+  - Legislatur eines Rats: «Legislatur» unter den Mustern, «Geschlossenheit» unter den Balken der
+    Geschlossenheit. Legislatur beider Räte: «Legislatur» unter den Mustern.
+  - Fraktionsseite: «Fraktion» unter der Übereinstimmung, «Geschlossenheit» im gleichnamigen Abschnitt.
+  - Abstimmung: «Mehrheit» unter der Tabelle der Stimmen, «Reise» unter «Das Geschäft» (nur wenn das Geschäft
+    im Bericht mehrere Abstimmungen hat und ein Geschäft des Bundesrats oder eine parlamentarische Initiative ist).
+  - Geschäftsseite: unter «Worum es geht» genau eines, «Motion oder Postulat» bei diesen Typen (amtlicher
+    `type.code`), sonst «Kommission» mit federführender Kommission; «Differenzen» beim Weg durch die Räte,
+    nur mit einem Beschluss der Klasse `difference` (`hasDifference` in `lib/reise.ts`).
+  - Geschäfte der Session: «Schlussabstimmung» unter den abgeschlossenen Geschäften.
+- Beide Räte sind gleichwertig: Auf Seiten beider Räte zeigen «Session» und «Legislatur» die Sessionen beider
+  Rats-Indexe vereint (`mergeSessions`), eine Sondersession nur eines Rats mit «nur Nationalrat» bzw.
+  «nur Ständerat» im Schlüssel; «Fraktion» zeigt überall beide Halbrunde. Fehlt ein Rat in den Daten, der andere allein.
+- Laden: Die Pille steht sofort und fällt erst weg, wenn die Daten sicher fehlen; Dateien nur für das Bild
+  laden beim Öffnen (`viz/NuggetPlaces.tsx`).
 - Bildsprache des Intros: Punkt = Sitz, Fraktionsfarben nur bei echten Daten mit Schlüsselzeile,
   Schemata neutral und als Schema beschriftet. Bewegung einmal beim Öffnen, unter 3 s, bei
   reduzierter Bewegung sofort das Endbild.
@@ -622,15 +649,19 @@ Entwurf «Teilen und Einbetten» (M2.2, 21.12.2026).
   gleich starke graue Spuren für die Räte, Lila nur für die gefahrene Route, Haken und «Gesetz»;
   Kästchen = Abstimmung, gestrichelt = nicht in den Abstimmungsdaten. Bühne ohne viewBox, damit die
   Beschriftungen bei jeder Breite 12 bis 13 px bleiben.
-- Kommissionen (Häppchen «Kommission», Abstimmung im Abschnitt «Das Geschäft»): zwei getrennte, gleich starke
+- In derselben Bildsprache (`diffSchema`, `finalSchema`, `motionSchema`): «Differenzen» bis zu drei Beratungen
+  im Zickzack, dann Pille «Einigungskonferenz» und beide Haken; «Schlussabstimmung» zwei Fälle untereinander,
+  zweimal Ja lila, ein Nein mit umrandetem Kreuz, grauen Wegen und gestrichelter Pille; «Motion oder Postulat»
+  zwei Haken zum Auftrag, einer zum Prüfauftrag, Namen unter den Haken brechen um (fr, it, 320 px).
+- Kommissionen (Häppchen «Kommission», Geschäftsseite unter «Worum es geht»): zwei getrennte, gleich starke
   Spalten, aus jedem Halbrund setzen sich neutrale Punkte an einen eigenen Tisch mit Schloss, die
   kleinere Gruppe wird hohl, zwei Antrags-Pillen (● Mehrheit, ○ Minderheit) führen lila nur in den
   eigenen Rat zurück; Ratsgrössen aus den Daten, Kommissionsgrössen als Schema-Konstanten.
 - Zeit als Streifen (Welle 3): «Session» auf der Session-Seite unter den drei Aussagen (nie in
   `.kpis`), zwölf Monate bis zum Monat, in dem die gezeigte Session endet (bei wenig Daten ab der
   frühesten, nie über die jüngste hinaus); «Legislatur» im Musterabschnitt der Legislaturseite, Achse
-  vom Beginn der Legislatur bis zur nächsten Wahl (`TERM_YEARS`, BV Art. 145). Beide nur aus dem
-  Rats-Index, ohne Index kein Häppchen. Balken und Kästchen in echter Dauer (mindestens 5 px; auf der
+  vom Beginn der Legislatur bis zur nächsten Wahl (`TERM_YEARS`, BV Art. 145). Beide nur aus den
+  Rats-Indexen, ohne Index kein Häppchen. Balken und Kästchen in echter Dauer (mindestens 5 px; auf der
   Legislaturachse bleiben bis zum nächsten Kästchen immer 3 px frei, das geht vor, `LEG_BOX`),
   Sondersession niedriger (Form, nicht nur Farbe), Lila nur für die gezeigte bzw. zuletzt ausgewertete
   Session mit Namen (vorläufige mit «, vorläufig» wie auf der Fraktionsseite); künftige Zeit
@@ -644,7 +675,7 @@ Entwurf «Teilen und Einbetten» (M2.2, 21.12.2026).
   aus der Geschlossenheit darüber; unter 340 px Bildbreite Felder untereinander (Container Query).
 - Beschriftungen, die an einem x hängen, mit `left: var(--p); transform: translateX(calc(-1 * var(--p)))`:
   am Rand bündig, in der Mitte zentriert, nie ausserhalb der Bühne. Lage und Zeiten als reine
-  Funktionen in `lib/nuggets.ts` (`sessionStrip`, `legislatureAxis`, `uniSchema`), geprüft in
+  Funktionen in `lib/nuggets.ts` (`sessionStrip`, `legislatureAxis`, `uniSchema` und die Schemata oben), geprüft in
   `scripts/nuggets.test.mjs`; Keyframes statisch in `styles.css`, Werte nur als CSS-Variablen (CSP).
 - Frage und Text stehen immer im HTML (Vorrendern), das Bild entsteht erst beim Öffnen. Escape
   schliesst. Texte in `web/src/content/seiten/nuggets.json` (Editor), Baustein `viz/Nugget.tsx`.

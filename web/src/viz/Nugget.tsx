@@ -4,15 +4,20 @@ import type { GroupCode, ScopeIndex } from '../data/types'
 import { listJoin, useI18n } from '../i18n'
 import type { IntroHall } from '../lib/intro'
 import {
+  diffSchema,
+  finalSchema,
   hallsLayout,
   KOM_SIZE,
   kommissionSchema,
   LEG_T,
   legislatureAxis,
   majoritySchema,
+  type MergedSession,
+  motionSchema,
+  onlyCouncil,
+  type SchemaLine,
   sessionStrip,
   type TripLabel,
-  type TripSide,
   tripSchema,
   uniSchema,
 } from '../lib/nuggets'
@@ -377,14 +382,52 @@ function arrow(from: { x: number; y: number }, to: { x: number; y: number }): st
 const TRIP = tripSchema()
 const pc = (x: number) => `${x}%`
 
+// Zeichen an einer Stelle der Bühne: x in Prozent, der Inhalt in px um diese Stelle
+const tripAt = (x: number, children: ReactNode, key: string) => (
+  <svg key={key} x={pc(x)} y={0} overflow="visible">
+    {children}
+  </svg>
+)
+
+// Gefahrene Wege; grau, wenn sie nicht zum Beschluss führen
+function TripLines({ lines }: { lines: readonly SchemaLine[] }) {
+  return lines.map((l, i) => (
+    <line
+      key={i}
+      className={`nug-trip-route${l.muted ? ' is-muted' : ''} nug-trip-draw`}
+      x1={pc(l.x1)}
+      y1={l.y1}
+      x2={pc(l.x2)}
+      y2={l.y2}
+      pathLength={1}
+      style={{ '--d': s(l.d), '--dur': s(l.dur) } as Vars}
+    />
+  ))
+}
+
+// Ja als lila Haken, Nein als umrandetes Kreuz (Form, nicht nur Farbe)
+function TripMark({ y, d, no = false }: { y: number; d: number; no?: boolean }) {
+  return (
+    <g className={`${no ? 'nug-trip-no' : 'nug-trip-ok'} nug-trip-pop`} style={{ '--d': s(d) } as Vars}>
+      {no ? <rect x={-12} y={y - 12} width={24} height={24} rx={7} /> : <rect x={-13} y={y - 13} width={26} height={26} rx={7} />}
+      <path d={no ? `M-5 ${y - 5}l10 10M5 ${y - 5}l-10 10` : `M-6 ${y + 0.5}l4 4 8-8.5`} />
+    </g>
+  )
+}
+
+// Beschriftung auf der Bühne, auf Kartengrund, damit eine Linie dahinter die Schrift nicht stört
+function TripText({ x, y, d, sub, half, children }: { x: number; y: number; d: number; sub?: string; half?: boolean; children: ReactNode }) {
+  return (
+    <span className={`nug-trip-l nug-trip-cut${half ? ' is-half' : ''} nug-trip-fade`} style={{ left: pc(x), top: `${y}px`, '--d': s(d) } as Vars}>
+      <span>{children}</span>
+      {sub && <span className="nug-trip-sub">{sub}</span>}
+    </span>
+  )
+}
+
 export function ReiseFigure() {
   const { m } = useI18n()
   const t = m.nugget.reise
-  const side = (x: TripSide, children: ReactNode, key: string) => (
-    <svg key={key} x={pc(x)} y={0} overflow="visible">
-      {children}
-    </svg>
-  )
   const label = (l: TripLabel, i: number) => {
     const sub = l.sub ? (l.key === 'commission' ? t.commissionSub : l.key === 'articles' ? t.articlesSub : l.key === 'final' ? t.finalSub : null) : null
     const pos = l.side === 0 ? 'nug-trip-left' : l.side === 100 ? 'nug-trip-right' : 'nug-trip-mid'
@@ -399,33 +442,19 @@ export function ReiseFigure() {
   return (
     <>
       <div className="nug-art nug-trip" role="img" aria-label={t.figure}>
-        <div className="nug-trip-head" aria-hidden="true">
-          <span>{m.council.NR}</span>
-          <span>{m.council.SR}</span>
-        </div>
+        <CouncilHead />
         <div className="nug-trip-stage" style={{ height: `${TRIP.H}px` }} aria-hidden="true">
           <svg className="nug-trip-svg" width="100%" height={TRIP.H} aria-hidden="true">
             {([0, 100] as const).map((x) => (
               <line key={`r${x}`} className="nug-trip-rail" x1={pc(x)} y1={0} x2={pc(x)} y2={Y.final} />
             ))}
-            {TRIP.lines.map((l, i) => (
-              <line
-                key={`l${i}`}
-                className="nug-trip-route nug-trip-draw"
-                x1={pc(l.x1)}
-                y1={l.y1}
-                x2={pc(l.x2)}
-                y2={l.y2}
-                pathLength={1}
-                style={{ '--d': s(l.d), '--dur': s(l.dur) } as Vars}
-              />
-            ))}
+            <TripLines lines={TRIP.lines} />
             <line className="nug-trip-dash nug-trip-fade" x1="50%" y1={Y.law + 16} x2="50%" y2={Y.ref - 15} style={{ '--d': s(TRIP.ref) } as Vars} />
             {TRIP.commissions.map((c) =>
-              side(c.side, <rect className="nug-trip-out nug-trip-pop" x={-8} y={c.y - 8} width={16} height={16} rx={4} style={{ '--d': s(c.d) } as Vars} />, `k${c.side}`),
+              tripAt(c.side, <rect className="nug-trip-out nug-trip-pop" x={-8} y={c.y - 8} width={16} height={16} rx={4} style={{ '--d': s(c.d) } as Vars} />, `k${c.side}`),
             )}
             {TRIP.boxes.map((b, i) =>
-              side(
+              tripAt(
                 b.side,
                 <rect
                   className={b.whole ? 'nug-trip-vote nug-trip-whole nug-trip-pop' : 'nug-trip-vote nug-trip-pop'}
@@ -440,14 +469,7 @@ export function ReiseFigure() {
               ),
             )}
             {([0, 100] as const).map((x) =>
-              side(
-                x,
-                <g className="nug-trip-ok nug-trip-pop" style={{ '--d': s(TRIP.final) } as Vars}>
-                  <rect x={-13} y={Y.final - 13} width={26} height={26} rx={7} />
-                  <path d={`M-6 ${Y.final + 0.5}l4 4 8-8.5`} />
-                </g>,
-                `ok${x}`,
-              ),
+              tripAt(x, <TripMark y={Y.final} d={TRIP.final} />, `ok${x}`),
             )}
           </svg>
           {TRIP.labels.map(label)}
@@ -474,6 +496,129 @@ export function ReiseFigure() {
           {t.keyOutside}
         </li>
       </ul>
+      <p className="nug-note">{t.note}</p>
+    </>
+  )
+}
+
+// --- Was heisst Differenzen? Hin und her, dann die Einigungskonferenz (Schema) -------------------
+
+const DIFF = diffSchema()
+
+function CouncilHead() {
+  const { m } = useI18n()
+  return (
+    <div className="nug-trip-head" aria-hidden="true">
+      <span>{m.council.NR}</span>
+      <span>{m.council.SR}</span>
+    </div>
+  )
+}
+
+export function DifferenzenFigure() {
+  const { m } = useI18n()
+  const t = m.nugget.differenzen
+  return (
+    <>
+      <div className="nug-art nug-trip" role="img" aria-label={t.figure}>
+        <CouncilHead />
+        <div className="nug-trip-stage" style={{ height: `${DIFF.H}px` }} aria-hidden="true">
+          <svg className="nug-trip-svg" width="100%" height={DIFF.H} aria-hidden="true">
+            {([0, 100] as const).map((x) => (
+              <line key={x} className="nug-trip-rail" x1={pc(x)} y1={0} x2={pc(x)} y2={DIFF.final} />
+            ))}
+            <TripLines lines={DIFF.lines} />
+            {DIFF.boxes.map((b, i) =>
+              tripAt(b.x, <rect className="nug-trip-vote nug-trip-pop" x={-7} y={b.y - 7} width={14} height={14} rx={2.5} style={{ '--d': s(b.d) } as Vars} />, `b${i}`),
+            )}
+            {([0, 100] as const).map((x) => tripAt(x, <TripMark y={DIFF.final} d={DIFF.ok} />, `ok${x}`))}
+          </svg>
+          {DIFF.labels.map((l) => (
+            <TripText key={l.y} x={50} y={l.y} d={l.d} sub={l.round === 2 ? t.openOnly : undefined}>
+              {l.round ? t.round(l.round) : t.both}
+            </TripText>
+          ))}
+          <span className="nug-trip-pill nug-trip-law nug-trip-pop" style={{ top: `${DIFF.pill.y}px`, '--d': s(DIFF.pill.d) } as Vars}>
+            {t.conference}
+          </span>
+        </div>
+      </div>
+      <p className="nug-note">{t.note}</p>
+    </>
+  )
+}
+
+// --- Was ist eine Schlussabstimmung? Zweimal Ja oder ein Nein (Schema) ----------------------------
+
+const FINAL = finalSchema()
+
+export function SchlussFigure() {
+  const { m } = useI18n()
+  const t = m.nugget.schluss
+  return (
+    <>
+      {FINAL.cases.map((c) => {
+        const failed = c.key === 'failed'
+        return (
+          <div key={c.key} className="nug-art nug-trip" role="img" aria-label={failed ? t.figureFailed : t.figurePassed}>
+            <CouncilHead />
+            <div className="nug-trip-stage" style={{ height: `${FINAL.H}px` }} aria-hidden="true">
+              <svg className="nug-trip-svg" width="100%" height={FINAL.H} aria-hidden="true">
+                <TripLines lines={c.lines} />
+                {c.marks.map((k) => tripAt(k.x, <TripMark y={k.y} d={k.d} no={!k.yes} />, k.council))}
+              </svg>
+              <TripText x={c.label.x} y={c.label.y} d={c.label.d}>
+                {failed ? t.once : t.twice}
+              </TripText>
+              <span className={`nug-trip-pill ${failed ? 'nug-trip-ref nug-trip-fade' : 'nug-trip-law nug-trip-pop'}`} style={{ top: `${c.pill.y}px`, '--d': s(c.pill.d) } as Vars}>
+                {t[c.key]}
+              </span>
+            </div>
+          </div>
+        )
+      })}
+      <p className="nug-note">{t.note}</p>
+    </>
+  )
+}
+
+// --- Motion oder Postulat? Zwei Haken oder einer, Auftrag oder Prüfauftrag (Schema) ---------------
+
+const MOTION = motionSchema()
+
+export function VorstossFigure() {
+  const { m } = useI18n()
+  const t = m.nugget.vorstoss
+  const under = { NR: m.council.NR, SR: m.council.SR, one: t.one }
+  return (
+    <>
+      <div className="nug-art nug-trip" role="img" aria-label={t.figure}>
+        <div className="nug-trip-head is-halves" aria-hidden="true">
+          <span>{t.motion}</span>
+          <span>{t.postulat}</span>
+        </div>
+        <div className="nug-trip-stage" style={{ height: `${MOTION.H}px` }} aria-hidden="true">
+          <svg className="nug-trip-svg" width="100%" height={MOTION.H} aria-hidden="true">
+            <TripLines lines={MOTION.lines} />
+            {MOTION.marks.map((k) => tripAt(k.x, <TripMark y={k.y} d={k.d} />, k.key))}
+          </svg>
+          {MOTION.marks.map((k) => (
+            <span key={k.key} className={`nug-trip-under${k.key === 'one' ? ' is-one' : ''} nug-trip-fade`} style={{ left: pc(k.x), top: `${MOTION.subY}px`, '--d': s(k.d) } as Vars}>
+              {under[k.key]}
+            </span>
+          ))}
+          {MOTION.pills.map((p) => (
+            <span key={p.key} className="nug-trip-pill nug-trip-law is-small nug-trip-pop" style={{ left: pc(p.x), top: `${p.y}px`, '--d': s(p.d) } as Vars}>
+              {p.key === 'motion' ? t.mandate : t.study}
+            </span>
+          ))}
+          {MOTION.results.map((r) => (
+            <TripText key={r.key} half x={r.x} y={r.y} d={r.d} sub={r.key === 'motion' ? t.acts : t.reports}>
+              {t.government}
+            </TripText>
+          ))}
+        </div>
+      </div>
       <p className="nug-note">{t.note}</p>
     </>
   )
@@ -629,13 +774,16 @@ export function KommissionFigure({ nr, sr, seatsNote }: KommissionProps) {
 // 5 px), Sondersession niedriger, die gezeigte lila mit Stift und Namen, die längste Pause einmal mit
 // Klammer. Monatsinitialen und Zeitraum mit Intl in UTC. Keine Fraktionsfarben.
 
-export type IndexSession = ScopeIndex['legislatures'][number]['sessions'][number]
+type IndexSession = ScopeIndex['legislatures'][number]['sessions'][number]
+// Sessionen eines Rats oder beider Räte vereint (mergeSessions); councils nur im zweiten Fall
+type StripSession = IndexSession | MergedSession<IndexSession>
+export type NuggetScope = 'NR' | 'SR' | 'both'
 const share = (v: number) => `${(v * 100).toFixed(3)}%`
 
 interface SessionProps {
-  sessions: readonly IndexSession[] // alle Sessionen des Rats-Index, über alle Legislaturen
-  shownId: string // Session der Bilanz
-  council: 'NR' | 'SR'
+  sessions: readonly StripSession[] // alle Sessionen, über alle Legislaturen
+  shownId: string // gezeigte Session
+  council: NuggetScope
 }
 
 export function SessionFigure({ sessions, shownId, council }: SessionProps) {
@@ -650,9 +798,10 @@ export function SessionFigure({ sessions, shownId, council }: SessionProps) {
   const shown = strip.shown
   const box = (b: { x0: number; x1: number }) => ({ '--x': share(b.x0), '--w': share(b.x1 - b.x0) })
   const anySpecial = strip.bars.some((b) => b.special)
+  const only = council === 'both' ? onlyCouncil(strip.bars.map((b) => b.session)) : null
   return (
     <>
-      <div className="nug-art nug-ses" role="img" aria-label={t.figure(listJoin(strip.bars.map((b) => title(b.session)), m), title(shown.session), anySpecial)}>
+      <div className="nug-art nug-ses" role="img" aria-label={t.figure(listJoin(strip.bars.map((b) => title(b.session)), m), title(shown.session), anySpecial, council === 'both', only && m.council[only])}>
         <div className="nug-ses-stage" aria-hidden="true">
           <span className="nug-ses-band" />
           {strip.months.slice(1).map((mo) => (
@@ -684,7 +833,7 @@ export function SessionFigure({ sessions, shownId, council }: SessionProps) {
           )}
         </div>
       </div>
-      <SessionKey ordinary={t.ordinary} special={anySpecial ? t.special : null} />
+      <SessionKey ordinary={t.ordinary} special={anySpecial ? (only ? t.specialOnly[only] : t.special) : null} />
       <p className="nug-note">{t.note[council](range)}</p>
     </>
   )
@@ -785,8 +934,8 @@ export function GeschlossenFigure() {
 interface LegislaturProps {
   number: number
   from: string // Beginn der Legislatur (Index)
-  sessions: readonly IndexSession[] // ausgewertete Sessionen dieser Legislatur
-  council: 'NR' | 'SR'
+  sessions: readonly StripSession[] // ausgewertete Sessionen dieser Legislatur
+  council: NuggetScope
   final: boolean // Legislatur abgeschlossen (status des Index)
 }
 
@@ -818,14 +967,16 @@ export function LegislaturFigure({ number, from, sessions, council, final }: Leg
   const ax = useMemo(() => legislatureAxis(from, sessions, final), [from, sessions, final])
   if (!ax) return null
   const t = m.nugget.legislatur
+  const both = council === 'both'
+  const only = both ? onlyCouncil(ax.boxes.map((b) => b.session)) : null
   const latest = ax.latest
   const latestName = latest ? m.group.sessionLabel(sessionTitle(latest.session, lang, m), latest.session.status === 'provisional') : ''
   const nSpecial = ax.boxes.filter((b) => b.special).length
   const alt = ax.final
-    ? t.figureFinal(number, ax.electionYear, ax.nextElectionYear, ax.boxes.length, nSpecial)
+    ? t.figureFinal(number, ax.electionYear, ax.nextElectionYear, ax.boxes.length, nSpecial, both)
     : latest
-      ? t.figure(number, ax.electionYear, ax.nextElectionYear, ax.boxes.length, nSpecial, latestName)
-      : t.figureEmpty(number, ax.electionYear, ax.nextElectionYear)
+      ? t.figure(number, ax.electionYear, ax.nextElectionYear, ax.boxes.length, nSpecial, latestName, both)
+      : t.figureEmpty(number, ax.electionYear, ax.nextElectionYear, both)
   return (
     <>
       <div className="nug-art nug-leg" role="img" aria-label={alt}>
@@ -868,10 +1019,10 @@ export function LegislaturFigure({ number, from, sessions, council, final }: Leg
       </div>
       <SessionKey
         ordinary={ax.boxes.length ? m.nugget.session.ordinary : null}
-        special={nSpecial ? m.nugget.session.special : null}
+        special={nSpecial ? (only ? m.nugget.session.specialOnly[only] : m.nugget.session.special) : null}
         open={ax.final ? null : t.open}
       />
-      <p className="nug-note">{t.note(m.council[council], ax.final)}</p>
+      <p className="nug-note">{t.note(both ? t.both : m.council[council], ax.final)}</p>
     </>
   )
 }
