@@ -41,17 +41,18 @@ const fail = (msg) => {
 
 // --- KI-Texte zuerst prüfen (vor dem Schreiben der Seiten): Form wie deploy/redaktion/lib.php,
 // Stand wie die Datei auf main
-const KINDS = { teaser: 'Kurztext', summary: 'Zusammenfassung', summaryEasy: 'Einfache Sprache' }
-const LANGS = ['de', 'fr', 'it']
+// Textarten, Sprachen und Grenzen aus der Vertragsdatei (erzeugt aus config/texts.yaml mit
+// `monitor texts vertrag`), wie Zugang und Dashboard; ohne sie bricht der Schritt ab
+const vertrag = JSON.parse(readFileSync(join(import.meta.dirname, '..', '..', 'deploy', 'redaktion', 'ki-vertrag.json'), 'utf-8'))
+const KIND_LABEL = { teaser: 'Kurztext', summary: 'Zusammenfassung', summaryEasy: 'Einfache Sprache' }
+const KINDS = Object.fromEntries(vertrag.kinds.map((k) => [k, KIND_LABEL[k] ?? k]))
+const LANGS = vertrag.languages
 const ACTIONS = { approve: 'freigegeben', reject: 'abgelehnt', reset: 'Eingriff aufgehoben' }
-// Nie übersteuerbar (review.not_overridable in config/texts.yaml, wie NO_OVERRIDE im Dashboard
-// und NOT_OVERRIDABLE im Zugang; Probe scripts/apply-draft.test.mjs)
-const NO_OVERRIDE = ['missing_text', 'quote_not_found']
-// Neue Belege wie im Zugang (MAX_NEW_FACTS, MAX_QUOTE_CHARS, SOURCE_FIELDS in
-// deploy/redaktion/lib.php; Probe scripts/apply-draft.test.mjs gegen das Dashboard)
-const MAX_NEW_FACTS = 30
-const MAX_QUOTE_CHARS = 400
-const SOURCE_FIELDS = ['title', 'initialSituation', 'submittedText', 'statementOfReasons', 'responseProposal', 'response']
+const NO_OVERRIDE = vertrag.notOverridable // nie übersteuerbar (review.not_overridable)
+// Neue Belege wie im Zugang
+const MAX_NEW_FACTS = vertrag.maxNewFacts
+const MAX_QUOTE_CHARS = vertrag.quoteMaxChars
+const SOURCE_FIELDS = Object.keys(vertrag.sourceFields)
 const FACT_ID = /^[A-Za-z0-9_-]{1,16}$/
 const NEW_REF = /^n[0-9]+$/
 // Verweis eines neuen Belegs: n1 bis n<MAX_NEW_FACTS>, ohne führende Null
@@ -64,6 +65,8 @@ const isNewRef = (ref) => typeof ref === 'string' && /^n[1-9][0-9]*$/.test(ref) 
 // alles 0 Sätze, wie in review.py. Ohne YAML-Parser (der Schritt läuft nur mit node); eine
 // andere Form gibt null, damit nichts falsch gezählt wird. Probe mit Ausgaben von store.dump:
 // scripts/fixtures/store/ (tests/test_texts_hand_facts.py hält sie gleich).
+const LANG_LINE = new RegExp(`^  (${LANGS.join('|')}):( \\{\\}| null)?$`)
+const KIND_LINE = new RegExp(`^    (${Object.keys(KINDS).join('|')}):( \\[\\]| null)?$`)
 function sentenceCounts(yaml) {
   const counts = new Map()
   let inTexts = false
@@ -77,8 +80,8 @@ function sentenceCounts(yaml) {
       continue
     }
     if (!inTexts) continue
-    const l = /^  (de|fr|it):( \{\}| null)?$/.exec(line)
-    const k = /^    (teaser|summary|summaryEasy):( \[\]| null)?$/.exec(line)
+    const l = LANG_LINE.exec(line)
+    const k = KIND_LINE.exec(line)
     if (l) [lang, key] = [l[2] ? null : l[1], null]
     else if (k && lang) {
       counts.set(`${lang}/${k[1]}`, 0)

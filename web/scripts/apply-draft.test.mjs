@@ -22,6 +22,7 @@ function run(draft, yaml = YAML) {
   const w = join(root, 'web')
   cpSync(join(web, 'src', 'content'), join(w, 'src', 'content'), { recursive: true })
   cpSync(join(web, 'scripts', 'apply-draft.mjs'), join(w, 'scripts', 'apply-draft.mjs'))
+  cpSync(join(web, '..', 'deploy', 'redaktion', 'ki-vertrag.json'), join(root, 'deploy', 'redaktion', 'ki-vertrag.json'))
   mkdirSync(join(root, 'content', 'businesses'), { recursive: true })
   writeFileSync(join(root, 'content', 'businesses', '20264901.yaml'), yaml)
   const file = join(root, 'entwurf.json')

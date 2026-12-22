@@ -362,17 +362,33 @@ check(str_contains($both, 'Seitentexte (data); KI-Texte von 1 Geschäft') && str
 $withTr = publish_message(['files' => [], 'base' => [], 'businesses' => ['1' => ['translate' => ['session' => 5216, 'kinds' => ['summary']]], '2' => []]], false);
 check(str_contains($withTr, 'Danach übersetzt die KI fr und it von 1 Geschäft neu') && !str_contains($onlyKi, 'übersetzt'), 'Rückmeldung nennt die Übersetzung');
 check(array_keys(run_sources()) === ['texte.yml', 'inhalte.yml', PUBLISH_RUN['workflow']], 'Liste der Läufe');
-// Textarten und Sprachen wie config/texts.yaml und das Dashboard (web/src/editor/kiModel.ts)
-$model = (string) file_get_contents(__DIR__ . '/../web/src/editor/kiModel.ts');
-check(str_contains($model, "KINDS = ['teaser', 'summary', 'summaryEasy'] as const") && str_contains($model, "LANGS = ['de', 'fr', 'it'] as const"), 'Textarten wie im Dashboard');
-$never = "NO_OVERRIDE: readonly string[] = ['" . implode("', '", NOT_OVERRIDABLE) . "']";
-check(str_contains($model, $never), 'Nie übersteuerbare Regeln wie im Dashboard');
-check(str_contains($model, 'export const MAX_TRANSLATE = ' . MAX_TRANSLATE . "\n"), 'Grenze der Übersetzungen wie im Dashboard');
-check(str_contains($model, 'export const QUOTE_MAX = ' . MAX_QUOTE_CHARS . "\n")
-    && str_contains($model, 'export const MAX_NEW_FACTS = ' . MAX_NEW_FACTS . "\n"), 'Grenzen neuer Belege wie im Dashboard');
-foreach (SOURCE_FIELDS as $field) {
-    check(preg_match("/^  $field: '/m", $model) === 1, "Feld $field wie im Dashboard");
+// Vertragsdatei (ki-vertrag.json): gültig gelesen, sonst eine Ausnahme statt fehlender Grenzen
+$contractFile = __DIR__ . '/../deploy/redaktion/ki-vertrag.json';
+$contract = ki_contract($contractFile);
+check(KINDS === $contract['kinds'] && LANGS === $contract['languages'] && MAX_TRANSLATE === $contract['maxTranslate']
+    && MAX_NEW_FACTS === $contract['maxNewFacts'] && MAX_QUOTE_CHARS === $contract['quoteMaxChars']
+    && MAX_SENTENCE_CHARS === $contract['maxSentenceChars'], 'Grenzen aus der Vertragsdatei');
+$badFile = (string) tempnam(sys_get_temp_dir(), 'vertrag');
+$bad = ['leer' => '', 'kein JSON' => '{', 'kein Objekt' => '20'];
+foreach (array_diff(array_keys($contract), ['note', 'quoteMinChars']) as $key) {
+    $bad["ohne $key"] = json_encode(array_diff_key($contract, [$key => 1]));
+    $bad["$key falsch"] = json_encode([$key => is_int($contract[$key]) ? '20' : []] + $contract);
 }
+$bad['Grenze 0'] = json_encode(['maxTranslate' => 0] + $contract);
+$rejects = function (string $file): bool {
+    try {
+        ki_contract($file);
+        return false;
+    } catch (RuntimeException $e) {
+        return str_contains($e->getMessage(), 'ki-vertrag.json') && !str_contains($e->getMessage(), '/');
+    }
+};
+foreach ($bad as $name => $content) {
+    file_put_contents($badFile, $content);
+    check($rejects($badFile), "Vertragsdatei $name abgelehnt");
+}
+unlink($badFile);
+check($rejects($badFile), 'Vertragsdatei fehlt: abgelehnt');
 // Harte Regeln wie die Testdaten des Dashboards (gegen config/texts.yaml prüft tests/test_redaktion.py):
 // dort alle harten Regeln (review.hard_checks), hier die übersteuerbaren und die nie übersteuerbaren
 $fixture = json_decode((string) file_get_contents(__DIR__ . '/../web/scripts/fixtures/ki-texte.json'), true);

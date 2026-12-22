@@ -30,6 +30,7 @@ REDAKTION_FILES = (
     ".htaccess",
     "index.php",
     "lib.php",
+    "ki-vertrag.json",
     "zugang.css",
     "passkey.js",
     "passkeys/WebAuthn.php",

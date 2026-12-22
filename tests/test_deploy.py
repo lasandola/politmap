@@ -308,6 +308,7 @@ def test_add_redaktion_copies_access_and_new_assets_only(tmp_path):
         ".htaccess",
         "index.php",
         "lib.php",
+        "ki-vertrag.json",
         "zugang.css",
         "passkey.js",
         "passkeys/WebAuthn.php",
@@ -328,9 +329,9 @@ def test_add_redaktion_copies_access_and_new_assets_only(tmp_path):
     for name in ("passkeys/README.md", "passkeys/NOTICE.md"):
         assert not (dist / "redaktion" / name).exists()
     # Deploy: wenige Dateien wegen FTP (je rund 1 s). Der Build hier entspricht dem echten
-    # (Schriften aus /assets/, dazu ein JS und ein CSS): 15 Dateien, mit ki-texte.json 16
+    # (Schriften aus /assets/, dazu ein JS und ein CSS): 16 Dateien, mit ki-texte.json 17
     # (docs/betrieb.md, Redaktion). Mehr nur nach Absprache mit Betrieb.
-    assert len(files) <= 15
+    assert len(files) <= 16
 
 
 def test_redaktion_files_cover_access_folder():
@@ -402,6 +403,7 @@ def test_redaktion_htaccess_sends_dashboard_through_index():
     # Die Bibliothek passkeys/ ebenso: Ihre PHP-Dateien führt der Server so nie direkt aus,
     # sie laufen nur per require aus index.php.
     hidden = ["ki-texte.json", "quellen/5216.json", "lib.php", "editor.html"]
+    hidden.append("ki-vertrag.json")
     hidden += [name for name in REDAKTION_FILES if name.startswith("passkeys/")]
     assert "passkeys/WebAuthn.php" in hidden
     for rule in rules:
@@ -462,7 +464,8 @@ def _smoke_site(tmp_path, exposed: str | None):
 
     exposed: «dashboard», «quellen», «quelle» bzw. «library» liefert ki-texte.json, die Datei
     unter quellen/ (direkt oder über api/quelle) bzw. den Quelltext der Passkey-Bibliothek ohne
-    Anmeldung aus (Server-Regeln greifen nicht).
+    Anmeldung aus (Server-Regeln greifen nicht). «gesperrt»: Die Redaktion kann ihre Vertragsdatei
+    nicht lesen.
     """
     import http.server
     import threading
@@ -474,6 +477,7 @@ def _smoke_site(tmp_path, exposed: str | None):
     (site / "data" / "status.json").write_text("{}", "utf-8")
     (site / "data" / "sessions" / "nr-1.json").write_text("{}", "utf-8")
     (site / "redaktion" / "ki-texte.json").write_text('{"businesses": []}', "utf-8")
+    (site / "redaktion" / "ki-vertrag.json").write_text("{}", "utf-8")
     (site / "redaktion" / "quellen").mkdir()
     (site / "redaktion" / "quellen" / "5216.json").write_text('{"businesses": {}}', "utf-8")
     (site / "redaktion" / "passkeys").mkdir()
@@ -504,6 +508,9 @@ def _smoke_site(tmp_path, exposed: str | None):
                 ("/redaktion/api/quelle/5216", "quelle"),
             ):
                 body = (site / "redaktion" / "quellen" / "5216.json").read_bytes()
+            elif path == "/redaktion/" and exposed == "gesperrt":
+                # Hosting: 503; hier 200, damit curl nicht eine Minute lang wiederholt
+                body = b"<title>Redaktion nicht bereit</title>"
             elif path == "/redaktion/passkey.js":
                 body = (site / "redaktion" / "passkey.js").read_bytes()
             elif path == "/redaktion/passkeys/WebAuthn.php":
@@ -526,7 +533,9 @@ def _smoke_site(tmp_path, exposed: str | None):
     return site, server
 
 
-@pytest.mark.parametrize("exposed", [None, "dashboard", "quellen", "quelle", "library", "rollback"])
+@pytest.mark.parametrize(
+    "exposed", [None, "dashboard", "quellen", "quelle", "library", "gesperrt", "rollback"]
+)
 def test_smoke_fails_when_dashboard_is_public(tmp_path, exposed):
     import shutil
 
@@ -534,8 +543,9 @@ def test_smoke_fails_when_dashboard_is_public(tmp_path, exposed):
         pytest.skip("curl oder bash fehlt")
     site, server = _smoke_site(tmp_path, exposed)
     if exposed == "rollback":
-        # Älterer Build ohne quellen/: kein Fehler
+        # Älterer Build ohne quellen/ und Vertragsdatei: kein Fehler
         shutil.rmtree(site / "redaktion" / "quellen")
+        (site / "redaktion" / "ki-vertrag.json").unlink()
     url = f"http://127.0.0.1:{server.server_address[1]}"
     try:
         run = subprocess.run(
@@ -556,6 +566,9 @@ def test_smoke_fails_when_dashboard_is_public(tmp_path, exposed):
     elif exposed == "library":
         assert run.returncode == 1
         assert "PHP-Quelltext der Passkey-Bibliothek" in run.stderr
+    elif exposed == "gesperrt":
+        assert run.returncode == 1
+        assert "ki-vertrag.json fehlt oder ist ungültig" in run.stderr
     else:
         assert run.returncode == 0, run.stderr
         if exposed is None:

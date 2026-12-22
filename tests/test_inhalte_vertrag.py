@@ -190,6 +190,7 @@ def checkout(tmp_path, stored):  # noqa: F811
     # deploy/ ohne den Redaktionszugang: textbefunde (M1) läuft mit python3 ohne uv
     shutil.copytree(ROOT / "deploy", tree / "deploy", ignore=shutil.ignore_patterns(*skip_names))
     for f in (
+        "deploy/redaktion/ki-vertrag.json",  # liest apply-draft.mjs
         "pyproject.toml",
         ".gitignore",
         "tests/test_texts_content.py",

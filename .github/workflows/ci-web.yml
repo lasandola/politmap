@@ -1,7 +1,8 @@
 name: CI Web
 
 # Website: Tests, Build und oxlint. Python prüft ci.yml.
-# Läuft nur, wenn sich web/ oder Dateien ändern, die der Build liest (config/, content/).
+# Läuft nur, wenn sich web/ oder Dateien ändern, die der Build liest (config/, content/, die
+# Vertragsdatei der KI-Texte für den Editor).
 # content/businesses/ liest der Build nicht (KI-Texte kommen aus den Releases): Pull Requests
 # texte/… aus texte.yml starten so keine Läufe ohne Jobs, die beim Schliessen rot werden (M5).
 on:
@@ -9,6 +10,7 @@ on:
     paths:
       - "web/**"
       - "config/**"
+      - "deploy/redaktion/ki-vertrag.json"
       - "content/**"
       - "!content/businesses/**"
       - "!content/vorlagen/**"
@@ -19,6 +21,7 @@ on:
     paths:  # gleich wie oben
       - "web/**"
       - "config/**"
+      - "deploy/redaktion/ki-vertrag.json"
       - "content/**"
       - "!content/businesses/**"
       - "!content/vorlagen/**"

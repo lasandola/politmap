@@ -105,6 +105,19 @@ if [ -f "$library" ]; then
   echo "Passkeys: passkey.js wie gebaut, Bibliothek nicht abrufbar"
 fi
 
+# Vertragsdatei der KI-Texte (docs/inhalte.md): Fehlt sie auf dem Server oder ist sie kaputt, sperrt
+# sich die ganze Redaktion. Am Titel der Seite erkannt, nicht am Status 503, den auch das Hosting
+# liefert. Ältere Builds (Rollback) haben die Datei nicht.
+if [ -f "$src/redaktion/ki-vertrag.json" ]; then
+  rm -f "$online/redaktion"
+  curl -sS --connect-timeout 15 --max-time 60 --retry 6 --retry-delay 10 --retry-connrefused \
+    -o "$online/redaktion" "$url/redaktion/" || fail "$url/redaktion/ nicht erreichbar"
+  if grep -qsF 'Redaktion nicht bereit' "$online/redaktion"; then
+    fail "$url/redaktion/ ist gesperrt: ki-vertrag.json fehlt oder ist ungültig"
+  fi
+  echo "Redaktion: Vertragsdatei der KI-Texte gelesen"
+fi
+
 # Lizenzhinweise für Drittcode (Supervision AZ3), sobald der Build sie enthält
 if [ -f "$src/third-party-licenses.txt" ]; then
   get "$url/third-party-licenses.txt" | cmp -s - "$src/third-party-licenses.txt" \

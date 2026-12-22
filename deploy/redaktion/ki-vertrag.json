@@ -1,0 +1,38 @@
+{
+  "note": "Erzeugt aus config/texts.yaml mit «uv run monitor texts vertrag». Nicht von Hand ändern (docs/inhalte.md, Vertragsdatei).",
+  "kinds": [
+    "teaser",
+    "summary",
+    "summaryEasy"
+  ],
+  "languages": [
+    "de",
+    "fr",
+    "it"
+  ],
+  "hardChecks": [
+    "sentence_without_fact",
+    "unknown_fact",
+    "fact_marker",
+    "quote_not_found",
+    "missing_text",
+    "wrong_language"
+  ],
+  "notOverridable": [
+    "missing_text",
+    "quote_not_found"
+  ],
+  "maxSentenceChars": 1000,
+  "maxNewFacts": 30,
+  "maxTranslate": 20,
+  "quoteMinChars": 15,
+  "quoteMaxChars": 400,
+  "sourceFields": {
+    "title": "amtlicher Titel",
+    "initialSituation": "Ausgangslage",
+    "submittedText": "eingereichter Text",
+    "statementOfReasons": "Begründung",
+    "responseProposal": "Antrag des Bundesrats",
+    "response": "Stellungnahme des Bundesrats"
+  }
+}

@@ -75,8 +75,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Höchstens so viele Übersetzungen pro Entwurf (wie MAX_TRANSLATE in deploy/redaktion/lib.php
-  # und web/src/editor/kiModel.ts)
+  # Höchstens so viele Übersetzungen pro Entwurf: review.max_translate in config/texts.yaml, von
+  # Hand gleich zu halten (tests/test_texts_vertrag.py vergleicht mit der Vertragsdatei)
   MAX_TRANSLATE: 20
   # Wovon die Prüfung der KI-Texte abhängt: gleiche Liste wie TEXTE_REGELN in texte.yml (dort
   # begründet und mit den Importen verglichen; tests/test_inhalte_workflow.py vergleicht beide).

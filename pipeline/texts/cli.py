@@ -12,7 +12,7 @@ from collections import Counter
 from pathlib import Path
 
 from ..paths import RAW
-from . import compare, reasons, store
+from . import compare, reasons, store, vertrag
 from . import run as runner
 from .budget import Budget
 from .checks import apply_rule_checks
@@ -142,6 +142,12 @@ def register(sub: argparse._SubParsersAction) -> None:
     )
 
     actions.add_parser("status", help="Übersicht über content/businesses/")
+
+    actions.add_parser(
+        "vertrag",
+        help="Vertragsdatei für Zugang und Editor aus config/texts.yaml erzeugen "
+        "(deploy/redaktion/ki-vertrag.json, docs/inhalte.md)",
+    )
 
     dash = actions.add_parser(
         "dashboard", help="Daten für das Dashboard KI-Texte (JSON, nur hinter dem Login)"
@@ -716,6 +722,9 @@ def run(args: argparse.Namespace) -> None:
                 print(m)
         finally:
             client.close()
+    elif command == "vertrag":
+        changed = vertrag.write(settings)
+        print(f"{vertrag.CONTRACT.name}: {'geändert' if changed else 'unverändert'}")
     elif command == "generate":
         _generate(args, settings)
     elif command == "check-ai":

@@ -688,7 +688,7 @@ def test_offline_without_raw_fails(raw, tmp_path):
 
 
 def test_config_and_prompts():
-    assert SETTINGS.version == "0.24.0" and SETTINGS.prompt_version == "15"
+    assert SETTINGS.version == "0.24.1" and SETTINGS.prompt_version == "15"
     assert CFG["prompt_version"] == "4"
     writer, checker = V.probe_models(SETTINGS, CFG)
     assert writer.key == "gemma-4-31b" and checker.key == "kimi-k2.6"

@@ -41,7 +41,13 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/lib.php';
+// Ohne gültige Vertragsdatei (ki-vertrag.json) keine Grenzen: unten 503 für jede Anfrage
+$contractError = null;
+try {
+    require __DIR__ . '/lib.php';
+} catch (RuntimeException $e) {
+    $contractError = $e->getMessage();
+}
 
 const REPO = 'lasandola/politmap';
 const WORKFLOW = 'inhalte.yml';
@@ -70,6 +76,14 @@ $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
 // Testserver (php -S): Dateien der Editor-Oberfläche direkt ausliefern
 if ($TEST && PHP_SAPI === 'cli-server' && preg_match('#^(assets/[\w.-]+|zugang\.css|passkey\.js)$#', $route)) {
     return false;
+}
+
+if ($contractError !== null) {
+    $contractError .= ' Die Redaktion ist gesperrt, nichts wurde gespeichert. Bitte den Workflow «Website» neu starten (Upload).';
+    if (str_starts_with($route, 'api/')) {
+        json_out(503, ['error' => $contractError]);
+    }
+    page('Redaktion nicht bereit', '<p class="error">' . h($contractError) . '</p>', 503);
 }
 
 // ---------------------------------------------------------------- Hilfen

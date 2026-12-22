@@ -279,22 +279,12 @@ def test_empty_or_null_facts_like_missing():
 
 
 def test_max_new_facts_everywhere():
-    """Höchstzahl neuer Belege pro Geschäft (review.max_new_facts) und Länge eines Zitats
-    (facts.quote_max_chars) gleich im Zugang (lib.php), im Schritt von inhalte.yml
-    (apply-draft.mjs) und im Dashboard (kiModel.ts); die Verweise n1 bis n<Zahl> folgen dort aus
-    der Konstante."""
+    """Die Verweise n1 bis n<Zahl> folgen im Zugang (lib.php) und im Schritt von inhalte.yml
+    (apply-draft.mjs) aus der Grenze review.max_new_facts (Werte: tests/test_texts_vertrag.py)."""
     config = yaml.safe_load((ROOT / "config" / "texts.yaml").read_text("utf-8"))
-    most, longest = config["review"]["max_new_facts"], config["facts"]["quote_max_chars"]
-    assert SETTINGS.max_new_facts == most
+    assert SETTINGS.max_new_facts == config["review"]["max_new_facts"]
     lib = (ROOT / "deploy" / "redaktion" / "lib.php").read_text("utf-8")
     mjs = (ROOT / "web" / "scripts" / "apply-draft.mjs").read_text("utf-8")
-    model = (ROOT / "web" / "src" / "editor" / "kiModel.ts").read_text("utf-8")
-    assert re.search(rf"^const MAX_NEW_FACTS = {most};", lib, re.M)
-    assert re.search(rf"^const MAX_QUOTE_CHARS = {longest};", lib, re.M)
-    assert f"\nconst MAX_NEW_FACTS = {most}\n" in mjs
-    assert f"\nconst MAX_QUOTE_CHARS = {longest}\n" in mjs
-    assert f"\nexport const MAX_NEW_FACTS = {most}\n" in model
-    assert f"\nexport const QUOTE_MAX = {longest}\n" in model
     # Keine feste Obergrenze im Muster der Verweise (früher n([1-9]|[12][0-9]|30))
     for code in (lib, mjs):
         assert not re.search(r"\^n\(\[1-9\]\|", code)
