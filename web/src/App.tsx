@@ -4,6 +4,7 @@ import type { ScopeIndex } from './data/types'
 import { I18nContext, catalogs, pick } from './i18n'
 import { EmbedMissing } from './layout/Embed'
 import { EmbedContext } from './layout/embedSlot'
+import { ErrorBoundary } from './layout/ErrorBoundary'
 import { Footer } from './layout/Footer'
 import { Header } from './layout/Header'
 import { LiveRegion } from './layout/LiveRegion'
@@ -465,7 +466,9 @@ export default function App() {
         )}
         {/* Mindestens so hoch wie das Fenster: Die Fusszeile steht beim Laden unter dem Rand und springt nicht (CLS) */}
         <div className="app-body">
-          <Suspense fallback={<p className="state wrap" aria-busy="true">{m.state.loading}</p>}>{body}</Suspense>
+          <ErrorBoundary path={path}>
+            <Suspense fallback={<p className="state wrap" aria-busy="true">{m.state.loading}</p>}>{body}</Suspense>
+          </ErrorBoundary>
         </div>
         <LiveRegion />
         {!embed && <Footer source={legScope ? agg?.source : (data?.source ?? bothSource ?? storiesSource ?? legBothSource ?? businessSource ?? (nrHead?.state === 'ready' ? nrHead.data.source : undefined))} />}

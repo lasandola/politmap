@@ -19,7 +19,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'no
 import { createServer } from 'node:http'
 import { extname, join, normalize, resolve, sep } from 'node:path'
 import { chromium } from 'playwright'
-import { LANGS, bilanzDescription, clip, newestSession, pageGraph, pageHtml } from './prerender-head.mjs'
+import { LANGS, NOT_READY, bilanzDescription, clip, contentProblems, newestSession, pageGraph, pageHtml } from './prerender-head.mjs'
 
 const args = process.argv.slice(2)
 const opt = (name) => {
@@ -136,7 +136,7 @@ for (const lang of LANGS) {
     } catch {
       errors.push('App wurde nicht bereit (30 s)')
     }
-    const r = await page.evaluate(() => {
+    const r = await page.evaluate((notReady) => {
       const root = document.getElementById('root')
       const clean = (s) => (s ?? '').replace(/\s+/g, ' ').trim()
       const text = (sel) => clean(root?.querySelector(sel)?.textContent)
@@ -148,7 +148,7 @@ for (const lang of LANGS) {
         title: document.title,
         htmlLang: document.documentElement.lang,
         kpis: text('.kpis'),
-        busy: !!root?.querySelector('[aria-busy="true"], .state'),
+        busy: !!root?.querySelector(notReady),
         stateText: text('.state'),
         // Satz für die Beschreibung: Startseite, Session beider Räte, Sessionsbilanz (erste Folie, PLAN M3.10), Legislatur
         lead: text('.home-slide:not(.is-ghost)') || text('.home-lead') || text('.sx-lead') || text('.bk-lead') || text('.b-headline h1'),
@@ -161,11 +161,9 @@ for (const lang of LANGS) {
         pageLd: document.head.querySelector('script[type="application/ld+json"][data-page-head]')?.textContent ?? '',
         inner: root?.innerHTML ?? '',
       }
-    })
+    }, NOT_READY)
     await page.close()
-    if ((p.kind === 'home' || p.kind === 'session' || p.kind === 'sessionBoth' || p.kind === 'legislatureBoth') && !/\d/.test(r.kpis)) errors.push('Kennzahlen ohne Ziffer')
-    if (!r.inner || r.busy) errors.push(`kein fertiger Inhalt${r.stateText ? ` («${r.stateText}»)` : ''}`)
-    if (p.provisional && !(r.badge && r.asOf)) errors.push('Datenstand (Kapsel «Daten vorläufig · Stand …») nicht gefunden')
+    errors.push(...contentProblems(p, r))
     if (errors.length) {
       report(label, errors.join('; '))
       continue

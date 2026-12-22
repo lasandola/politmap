@@ -3,7 +3,7 @@ import type { Stories, StoryOverview, StoryStack } from '../../data/types'
 import { formatDay, pick, useI18n } from '../../i18n'
 import { ArrowIcon } from '../../icons/nav'
 import { zurichDay } from '../../lib/schedule'
-import { storiesPath } from '../../lib/route'
+import { navigate, storiesPath } from '../../lib/route'
 import { sessionTitle } from '../../lib/sessions'
 import { entryStacks, headlineCards, isRunning, shortName } from '../../lib/stories'
 import { dayShort } from './helpers'
@@ -102,6 +102,11 @@ export function StoriesEntry({ stories, id }: { stories: Stories; id?: string })
           onClose={() => {
             setOpen(null)
             setTick((t) => t + 1)
+          }}
+          // Ohne Betrachter wie der Link der Kachel: zur Seite mit allen Karten des Stapels
+          onFail={() => {
+            setOpen(null)
+            navigate(storiesPath(lang, stories.sessionId, open.id))
           }}
         />
       )}

@@ -1,4 +1,4 @@
-import { type ComponentProps, Suspense, lazy } from 'react'
+import { Component, type ComponentProps, type ReactNode, Suspense, lazy } from 'react'
 import { orReload } from '../../lib/reload'
 import type { Bundeshaus as BundeshausType } from './Bundeshaus'
 import type { StoryViewer as StoryViewerType } from './StoryViewer'
@@ -14,18 +14,42 @@ const House = lazy(() => load().then((x) => ({ default: x.Bundeshaus })))
 
 const wait = <span className="st-lazy-wait" aria-busy="true" />
 
-export function LazyViewer(props: ComponentProps<typeof StoryViewerType>) {
+// Fehlt der Teil auch nach dem Neuladen, fehlt nur er, nicht die ganze Seite (layout/ErrorBoundary.tsx):
+// keine Zeichnung, statt des Betrachters onFail. Erst nach dem Zeichnen, weil onFail die Seite wechseln darf.
+class PartBoundary extends Component<{ children: ReactNode; onFail?: () => void }, { failed: boolean }> {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  componentDidCatch() {
+    const { onFail } = this.props
+    if (onFail) setTimeout(onFail)
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
+
+// onFail: Der Betrachter lässt sich nicht zeigen (schliessen oder zur Seite des Stapels)
+export function LazyViewer({ onFail, ...props }: ComponentProps<typeof StoryViewerType> & { onFail: () => void }) {
   return (
-    <Suspense fallback={wait}>
-      <Viewer {...props} />
-    </Suspense>
+    <PartBoundary onFail={onFail}>
+      <Suspense fallback={wait}>
+        <Viewer {...props} />
+      </Suspense>
+    </PartBoundary>
   )
 }
 
 export function LazyBundeshaus(props: ComponentProps<typeof BundeshausType>) {
   return (
-    <Suspense fallback={wait}>
-      <House {...props} />
-    </Suspense>
+    <PartBoundary>
+      <Suspense fallback={wait}>
+        <House {...props} />
+      </Suspense>
+    </PartBoundary>
   )
 }

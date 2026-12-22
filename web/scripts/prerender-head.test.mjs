@@ -2,8 +2,10 @@
 // Schwerpunkt Maskierung (Supervision CF1): Titel und Beschreibungen kommen aus Inhaltsdateien,
 // die der Texte-Editor ohne Review veröffentlicht.
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { bilanzDescription, clip, esc, headFor, jsonLd, ldJson, newestSession, pageGraph, pageHtml, sentences } from './prerender-head.mjs'
+import { FAILED_ATTR } from '../src/lib/startup.ts'
+import { NOT_READY, bilanzDescription, clip, contentProblems, esc, headFor, jsonLd, ldJson, newestSession, pageGraph, pageHtml, sentences } from './prerender-head.mjs'
 
 const SITE = 'https://politmap.ch'
 const SHELL = `<!doctype html>
@@ -114,6 +116,18 @@ test('pageHtml ersetzt den Kopf und füllt #root', () => {
   assert.throws(() => pageHtml(SHELL.replace(/\s*<meta property="og:site_name"[^>]*>/, ''), meta(), ''), /og:site_name/)
   assert.throws(() => jsonLd({ kind: 'home', site: SITE }), /Markenname/)
   assert.throws(() => pageHtml(SHELL.replace('<div id="root"></div>', ''), meta(), ''), /fehlt/)
+})
+
+test('Seite im Fehlerzustand geht nie als vorgerendert durch', () => {
+  const ok = { inner: '<main></main>', busy: false, stateText: '', kpis: '', badge: 'Daten vorläufig', asOf: 'Stand 15. Dezember' }
+  assert.deepEqual(contentProblems({ kind: 'data' }, ok), [])
+  assert.deepEqual(contentProblems({ kind: 'data' }, { ...ok, busy: true, stateText: 'Fehler' }), ['kein fertiger Inhalt («Fehler»)'])
+  assert.equal(contentProblems({ kind: 'data' }, { ...ok, inner: '' }).length, 1)
+  assert.equal(contentProblems({ kind: 'home' }, ok).length, 1)
+  assert.equal(contentProblems({ kind: 'data', provisional: true }, { ...ok, asOf: '' }).length, 1)
+  // Das Merkmal der App steht im Suchmuster, und beide Fehlerzustände tragen es
+  assert.ok(NOT_READY.split(', ').includes(`[${FAILED_ATTR}]`))
+  for (const f of ['States', 'Embed']) assert.match(readFileSync(new URL(`../src/layout/${f}.tsx`, import.meta.url), 'utf-8'), /<main [^>]*\[FAILED_ATTR\]/)
 })
 
 test('clip kürzt an Wortgrenzen auf höchstens n Zeichen', () => {

@@ -115,7 +115,7 @@ export function StoriesPage({ stories, stackId, noindex = false }: { stories: St
         </nav>
       )}
       </div>
-      {open && <LazyViewer stories={stories} stack={stack} done={!running} onClose={() => setOpen(false)} />}
+      {open && <LazyViewer stories={stories} stack={stack} done={!running} onClose={() => setOpen(false)} onFail={() => setOpen(false)} />}
     </main>
   )
 }

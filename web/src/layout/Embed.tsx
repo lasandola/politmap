@@ -4,6 +4,7 @@ import { ExternalIcon } from '../icons/ui'
 import { standSummary } from '../lib/dataStatus'
 import { HEIGHT_MESSAGE } from '../lib/embed'
 import { LICENSE } from '../lib/shareSentence'
+import { FAILED_ATTR } from '../lib/startup'
 import { BrandMark } from './BrandMark'
 import type { ShareContext } from './embedSlot'
 
@@ -123,6 +124,33 @@ export function EmbedMissing() {
       <div className="wrap">
         <p>{m.shareMenu.embedMissing}</p>
         <p>
+          <a className="emb-open" href={href} target="_blank" rel="noopener">
+            {m.shareMenu.embedMissingLink(host())}
+            <ExternalIcon size={14} />
+            <span className="visually-hidden"> {m.shareMenu.newWindow}</span>
+          </a>
+        </p>
+      </div>
+    </main>
+  )
+}
+
+// Abschnitt liess sich nicht zeichnen (layout/ErrorBoundary.tsx): gleiche Form, dazu «Seite neu laden».
+// Kein Titel und kein Fokus, damit die Seite um den Rahmen nicht springt.
+export function EmbedCrash() {
+  const { m } = useI18n()
+  const ref = useRef<HTMLElement>(null)
+  useReportHeight(ref)
+  const href = `${location.origin}${location.pathname}`
+  return (
+    <main className="emb-main emb-missing" id="main" ref={ref} {...{ [FAILED_ATTR]: '' }}>
+      <div className="wrap">
+        <p>{m.state.crashTitle}</p>
+        <p>{m.state.crashText}</p>
+        <p className="state-actions">
+          <button type="button" className="btn btn-secondary" onClick={() => location.reload()}>
+            {m.state.reloadPage}
+          </button>
           <a className="emb-open" href={href} target="_blank" rel="noopener">
             {m.shareMenu.embedMissingLink(host())}
             <ExternalIcon size={14} />
