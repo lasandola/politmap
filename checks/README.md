@@ -179,8 +179,8 @@ Gemeldet werden Code und Stelle, nie Satztext oder Name; ein nicht gefundenes Zi
 keinen vollen Namen enthält (ohne Einzelstimmen unter `--raw` nie). Meldungen enden auf
 «(erwartet X, in der Datei Y)». Befunde zu Zitaten gelten auch für heute gesperrte Textarten
 (nie übersteuerbar), die Warnungen zu Namen ebenso. Exit 0 ohne Fehler (Warnungen zählen nicht),
-1 mit Fehlern, 2 ohne Snapshot unter `--raw` (bis `config/checks.yaml` 1.1.0 auch ohne
-Einzelstimmen). `--raw` nimmt
+1 mit Fehlern, 2 ohne Snapshot unter `--raw` oder mit unlesbarer Rohdatei (bis
+`config/checks.yaml` 1.1.0 auch ohne Einzelstimmen). `--raw` nimmt
 mehrere Ordner (Pipeline-Ablage `data/raw` nach `pipeline.texts download --legislature <n>` oder
 entpackte `rohdaten.tar.gz` der Releases `daten-<rat>-leg<n>-…` beider Räte). Laufzeit über die
 ganze Legislatur 52 beider Räte rund 55 s für alle Dateien, davon rund 20 s für die Namen.
@@ -576,6 +576,38 @@ das ein Fehler statt eines Tracebacks, und die übrigen Dateien werden weiter ge
 |---|---|
 | `checks_skipped` | Datei übersprungen, mit Pfad und Typ des ersten sperrenden Schemabefunds (`nr-5216: totals.counted`, erwartet `number`, im Export `string`) und der Liste, was nicht lief; auch pro Ordner, dessen Dateien beider Räte darum nicht nachgerechnet werden. Hinweis, wenn das Schema den Befund als Fehler meldet; Fehler, wenn er nur ein Hinweis ist (älterer oder nicht lesbarer Regelstand), damit das Überspringen den Bericht nie grün macht. Steht auch in der Konsole |
 | `check_aborted` | Prüfung an einer unerwarteten Struktur abgebrochen (TypeError, KeyError, AttributeError, ValueError, IndexError, ArithmeticError), mit Prüfcode und Zeile, z. B. `TypeError in invariants.py:238` |
+
+## Unlesbare Dateien (`files.py`)
+
+Eine abgeschnittene, leere oder sonst kaputte JSON-Datei beendet den Lauf nicht mehr mit einem
+Traceback. Alle Module lesen Export und Rohdaten über `files.py`. Die Datei wird zum harten
+Befund, der Rest wird weiter geprüft, Prüfbericht und Textbefunde werden geschrieben, Exit 1.
+Der Befund hat nie ein Ziel: `onlyTexts` ist falsch, ein zweiter Export mit `--withhold-texts`
+läuft nicht. Gemeldet werden Pfad und Grund (leere Datei, kein UTF-8, kein gültiges JSON mit Zeile
+und Spalte, Lesefehler), nie der Inhalt.
+
+- Bericht: fällt wie ein übersprungener Bericht aus allen Prüfungen, samt Kopfdatei und den
+  Dateien beider Räte des Ordners (`checks_skipped`).
+- Kopfdatei, Index, Datei beider Räte, Suchindex, Stories, Stand, Schale: Nur diese Datei fällt
+  weg, sie gilt nicht zusätzlich als fehlend.
+- `<rat>-leg<n>-open.json`: Die Dateien beider Räte des Ordners werden nicht nachgerechnet
+  (`checks_skipped`), weil `status`, `drafts` und `stand` daraus stammen.
+- Rohdaten: Ist eine Datei eines Snapshots nicht lesbar (auch eine, die keine Rechnung braucht),
+  wird der ganze Snapshot übersprungen und kein Bericht nachgerechnet, dessen Achsengrundlage ihn
+  enthält (`checks_skipped` je Bericht). Die Invarianten ohne Rohdaten laufen weiter.
+- Ausnahme nach `docs/methode.md`: Rohdateien offener Geschäfte (`businesses_leg<n>`). Ein Geschäft
+  mit unlesbarer Rohdatei fehlt im Export, das bleibt der Hinweis `open_unreadable`.
+- `checks texts`: unlesbare Rohdatei oder Rohdaten mit falscher Form ergeben Exit 2 (nicht prüfbar), nie einen Befund am Text.
+- `--latest-session` liest die übersprungenen Dateien nicht, sie stören dort nicht.
+- Eigene Dateien im Repo (`config/`, `schema/export.json`) brechen den Lauf weiter hart ab.
+
+| Kennung | Befund |
+|---|---|
+| `file_unreadable` | Datei nicht lesbar, nicht geprüft (Pfad; Grund als Ist). Pro Datei einmal, pro Snapshot höchstens 20 |
+| `snapshot_unreadable` | Rohdaten-Snapshot nicht prüfbar, übersprungen (Anzahl unlesbarer Dateien als Ist) |
+
+YAML der KI-Texte (`content/`) liest `files.parse_yaml` mit `yaml.CSafeLoader`, ohne libyaml mit
+`yaml.SafeLoader`.
 
 ## Achsengrundlage, Sitze und kleine Sessionen
 

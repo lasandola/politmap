@@ -8,10 +8,10 @@ keinen Snapshot; sie werden hier nicht gegen Rohdaten geprüft.
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 from .combined import _short
+from .files import read_json
 from .findings import Findings
 
 LANGS = ("de", "fr", "it")
@@ -23,7 +23,7 @@ LIMIT = 20
 def _payload(path: Path) -> dict | None:
     if not path.is_file():
         return None
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = read_json(path)
     payload = data.get("payload") if isinstance(data, dict) else None
     return payload if isinstance(payload, dict) else None
 

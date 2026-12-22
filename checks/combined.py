@@ -28,8 +28,9 @@ from pathlib import Path
 
 from .config import Rules, council_slugs, load_rules
 from .export_schema import json_type
+from .files import JsonFiles
 from .findings import Findings, TextTarget
-from .open_businesses import OpenFile, load_open, newer_version
+from .open_businesses import OpenFile, is_open, load_open, newer_version
 from .stand import StandRules, business_stand, compact, expected_stand_file
 
 SESSION_BOTH = re.compile(r"^session-(?P<session>\d+)\.json$")
@@ -98,6 +99,8 @@ class Derived:
     stands: dict[int, tuple[Path, object, str]] = field(default_factory=dict)
     # Neuere Fassungen <rat>-leg<n>-open.json: Eingabe von combine, keine abgeleitete Datei
     opens: list[OpenFile] = field(default_factory=list)
+    # Unlesbare Dateien (file_unreadable): fehlen oben, werden aber nicht als fehlend gemeldet
+    unreadable: set[Path] = field(default_factory=set)
 
     @property
     def empty(self) -> bool:
@@ -109,7 +112,11 @@ class Derived:
             or self.search
             or self.stories
             or self.stands
+            or any(not is_open(p) for p in self.unreadable)
         )
+
+    def unreadable_file(self, name: str) -> bool:
+        return self.folder / name in self.unreadable
 
     def documents(self) -> list[tuple[str, object]]:
         out = [(p.name, doc) for _, (p, doc) in sorted(self.sessions.items())]
@@ -130,12 +137,9 @@ def _shard_sort(name: str) -> tuple:
     return (0, int(m["k"])) if m else (1, name)
 
 
-def _read(path: Path) -> object:
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def load_derived(paths: list[Path]) -> list[Derived]:
+def load_derived(paths: list[Path], loader: JsonFiles | None = None) -> list[Derived]:
     """Abgeleitete Dateien aus jedem Ordner unter --export."""
+    loader = loader or JsonFiles()
     out = []
     for p in paths:
         if not p.is_dir():
@@ -143,35 +147,34 @@ def load_derived(paths: list[Path]) -> list[Derived]:
         d = Derived(p)
         for f in sorted(p.glob("session-*.json")):
             m = SESSION_BOTH.match(f.name)
-            if m:
-                d.sessions[int(m["session"])] = (f, _read(f))
+            if m and (got := loader.read(f)):
+                d.sessions[int(m["session"])] = (f, got[0])
         for f in sorted(p.glob("legislature-*.json")):
             m = LEGISLATURE_BOTH.match(f.name)
-            if m:
-                d.legislatures[int(m["leg"])] = (f, _read(f))
+            if m and (got := loader.read(f)):
+                d.legislatures[int(m["leg"])] = (f, got[0])
         for f in sorted(p.glob("search-*.json")):
             m = SEARCH_FILE.match(f.name)
-            if m:
-                text = f.read_text(encoding="utf-8")
-                d.search[m["lang"]] = (f, json.loads(text), text)
+            if m and (got := loader.read(f)):
+                d.search[m["lang"]] = (f, *got)
         for f in sorted(p.glob("stories-*.json")):
             m = STORIES_FILE.match(f.name)
-            if m:
-                text = f.read_text(encoding="utf-8")
-                d.stories[int(m["session"])] = (f, json.loads(text), text)
+            if m and (got := loader.read(f)):
+                d.stories[int(m["session"])] = (f, *got)
         for f in sorted(p.glob("stand-*.json")):
             m = STAND_FILE.match(f.name)
-            if m:
-                text = f.read_text(encoding="utf-8")
-                d.stands[int(m["session"])] = (f, json.loads(text), text)
-        d.opens = load_open(p)
+            if m and (got := loader.read(f)):
+                d.stands[int(m["session"])] = (f, *got)
+        d.opens = load_open(p, loader)
         sub = p / SHARD_DIR
         if sub.is_dir():
             for f in sorted(sub.iterdir()):
                 if f.is_file() and SHARD_FILE.match(f.name):
-                    d.shards[f.name] = (f, _read(f))
+                    if got := loader.read(f):
+                        d.shards[f.name] = (f, got[0])
                 else:
                     d.others.append(f)
+        d.unreadable = {f for f in loader.unreadable if f.parent in (p, sub)}
         out.append(d)
     return out
 
@@ -955,6 +958,8 @@ def _check_stands(
                       f"{len(unclear)} Geschäfte ohne Eintrag für einen Entwurf: nach den "
                       "Beschlüssen offen, amtlich erledigt", actual=unclear)  # fmt: skip
     for sid in sorted(set(by_session) - set(derived.stands)):
+        if derived.unreadable_file(f"stand-{sid}.json"):
+            continue
         findings.error("P4", "combined_missing", f"{folder}/stand-{sid}.json",
                        "Session mit Bericht ohne Datei zum Stand",
                        expected=sorted(r.id for r in by_session[sid]), actual="fehlt")  # fmt: skip
@@ -1046,6 +1051,8 @@ def _check_legislatures(
     derived: Derived, by_leg: dict, sessions: dict[int, dict], findings: Findings, councils: set
 ) -> None:
     for n in sorted(set(by_leg) - set(derived.legislatures)):
+        if derived.unreadable_file(f"legislature-{n}.json"):
+            continue
         findings.error("P4", "combined_missing", f"{derived.folder}/legislature-{n}.json",
                        "Legislatur mit Legislaturbericht ohne abgeleitete Datei",
                        expected=sorted(r.id for r in by_leg[n]), actual="fehlt")  # fmt: skip
@@ -1109,6 +1116,8 @@ def _check_sessions(
     derived: Derived, by_session: dict, sessions: dict, findings: Findings, councils: set
 ) -> None:
     for sid in sorted(set(by_session) - set(derived.sessions)):
+        if derived.unreadable_file(f"session-{sid}.json"):
+            continue
         findings.error("P4", "combined_missing", f"{derived.folder}/session-{sid}.json",
                        "Session mit Bericht ohne abgeleitete Datei",
                        expected=sorted(r.id for r in by_session[sid]), actual="fehlt")  # fmt: skip
@@ -1190,8 +1199,9 @@ def _check_shards(
     }
     shards = stated.pop() if len(stated) == 1 and not stated - {SHARDS} else SHARDS
     present = {int(SHARD_FILE.match(n)["k"]): n for n in derived.shards}
+    unreadable = {k for k in range(shards) if derived.unreadable_file(f"{SHARD_DIR}/{k}.json")}
     for k in range(shards):
-        if k not in present:
+        if k not in present and k not in unreadable:
             findings.error("P4", "combined_missing", f"{where}/{k}.json", "Schale fehlt",
                            expected=f"alle Schalen 0 bis {shards - 1}", actual="fehlt")  # fmt: skip
     for k, name in sorted(present.items()):
@@ -1253,7 +1263,7 @@ def _check_shards(
                       "Schlüssel nicht nach businessId aufsteigend",
                       expected=sorted(keys)[i], actual=keys[i])  # fmt: skip
         out.close()
-    missing = sorted(set(expected) - set(seen))
+    missing = sorted(b for b in set(expected) - set(seen) if b % shards not in unreadable)
     if missing:
         findings.error("P4", "business_shard_assignment", where,
                        f"{len(missing)} Geschäfte mit Abstimmung fehlen in allen Schalen",

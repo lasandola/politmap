@@ -8,6 +8,8 @@ from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from .files import Unreadable, report_unreadable
+
 # P1 Rohdaten, P2 zweite Nachrechnung, P4 Invarianten (Nummern wie im Prüfkonzept)
 CHECKS = {
     "P1": "Rohdaten",
@@ -71,9 +73,13 @@ class Findings:
     def guard(self, check: str, where: str, what: str, fn: Callable, *args, **kw) -> object:
         """fn(*args, **kw) ausführen. Bricht die Prüfung an einer unerwarteten Struktur ab,
         wird das ein Fehler (check_aborted) mit Ort im Prüfcode, nie ein Traceback: Der
-        Prüfbericht bleibt rot und die übrigen Dateien werden weiter geprüft."""
+        Prüfbericht bleibt rot und die übrigen Dateien werden weiter geprüft. Eine unlesbare
+        Datei (files.py) wird file_unreadable."""
         try:
             return fn(*args, **kw)
+        except Unreadable as e:
+            report_unreadable(e, check, self)
+            return None
         except STRUCTURE_ERRORS as e:
             frame = traceback.extract_tb(e.__traceback__)[-1]
             self.error(

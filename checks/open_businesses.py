@@ -17,6 +17,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .config import council_slugs
+from .files import JsonFiles, Unreadable, read_bytes, read_json
 from .findings import Findings
 
 LANGS = ("de", "fr", "it")
@@ -75,14 +76,15 @@ class OpenFile:
         }
 
 
-def load_open(folder: Path) -> list[OpenFile]:
+def load_open(folder: Path, loader: JsonFiles | None = None) -> list[OpenFile]:
+    loader = loader or JsonFiles()
     pattern, slugs = open_file_pattern(), council_slugs()
     out = []
     for f in sorted(folder.glob("*-open.json")):
-        if m := pattern.match(f.name):
-            text = f.read_text(encoding="utf-8")
+        if (m := pattern.match(f.name)) and (got := loader.read(f)):
+            doc, text = got
             rank = slugs.index(m["council"])
-            out.append(OpenFile(f, json.loads(text), text, m["council"], int(m["leg"]), rank))
+            out.append(OpenFile(f, doc, text, m["council"], int(m["leg"]), rank))
     return out
 
 
@@ -129,10 +131,11 @@ def newest_snapshot(root: Path, council: str, leg: int) -> str | None:
 
 
 def _raw(path: Path) -> dict | None:
-    """Rohdatei mit payload, None, wenn sie fehlt oder sich nicht lesen lässt."""
+    """Rohdatei mit payload, None, wenn sie fehlt oder sich nicht lesen lässt. Kein harter Befund:
+    Nach docs/methode.md fehlt ein solches Geschäft im Export (Hinweis open_unreadable)."""
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+        data = read_json(path)
+    except Unreadable:
         return None
     return data if isinstance(data, dict) and isinstance(data.get("payload"), dict) else None
 
@@ -337,6 +340,6 @@ def _check_raw(o: OpenFile, youngest: dict, root: Path, out: _Report) -> dict[st
         out.error("open_mismatch", path, message, exp, act, "P1")
     return {
         f"{o.council}/businesses_leg{o.leg}/{folder.name}/{f.relative_to(folder)}":
-        hashlib.sha256(f.read_bytes()).hexdigest()
+        hashlib.sha256(read_bytes(f)).hexdigest()
         for f in sorted(folder.rglob("*.json"))
     }  # fmt: skip

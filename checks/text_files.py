@@ -35,6 +35,7 @@ from pathlib import Path
 
 import yaml
 
+from .files import Unreadable, parse_yaml
 from .findings import STRUCTURE_ERRORS, Finding, Findings, console_line
 from .raw import member_names, snapshot_folders
 from .texts import (
@@ -328,7 +329,8 @@ def _merge(items: list[TextFinding]) -> list[TextFinding]:
 def run_texts(
     files: list[Path] | None, raw_roots: list[Path], cfg: dict | None = None
 ) -> tuple[Result, RawIndex]:
-    """Die Dateien gegen die Rohdaten prüfen (cfg: Inhalt von config/texts.yaml, für Tests)."""
+    """Die Dateien gegen die Rohdaten prüfen (cfg: Inhalt von config/texts.yaml, für Tests).
+    Unreadable, wenn eine benötigte Rohdatei nicht lesbar ist."""
     cfg = _text_config() if cfg is None else cfg
     fields = source_fields()
     raw = RawIndex(raw_roots)
@@ -337,7 +339,7 @@ def run_texts(
         result.files += 1
         stem = path.stem
         try:
-            stored = yaml.safe_load(path.read_text(encoding="utf-8"))
+            stored = parse_yaml(path.read_text(encoding="utf-8"))
         except (OSError, UnicodeDecodeError, yaml.YAMLError) as e:
             result.findings.append(
                 TextFinding(
@@ -373,6 +375,8 @@ def run_texts(
             result.unchecked.append(str(stored.get("number") or bid))
         try:
             result.findings += check_file(stored, raw, cfg, fields)
+        except Unreadable:
+            raise  # Rohdaten kaputt: kein Befund am Text, sondern nicht prüfbar (Exit 2)
         except STRUCTURE_ERRORS as e:
             result.findings.append(
                 TextFinding(

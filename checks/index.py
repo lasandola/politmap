@@ -11,12 +11,12 @@ Berichte, die nicht mitgeprüft werden (z. B. ein Session-Release mit nur bilanz
 
 from __future__ import annotations
 
-import json
 import re
 from collections import Counter
 from pathlib import Path
 
 from .config import Rules
+from .files import JsonFiles
 from .findings import Findings
 from .majority_side import check_index_majority_side
 
@@ -25,14 +25,15 @@ SESSION_KEYS = ("council", "title", "start", "end", "status", "legislature", "se
 LIMIT = 50
 
 
-def load_indexes(paths: list[Path]) -> dict[str, dict]:
+def load_indexes(paths: list[Path], loader: JsonFiles | None = None) -> dict[str, dict]:
     """index-<rat>.json aus Ordnern oder als Datei, nach Dateiname (gleicher Name einmal)."""
+    loader = loader or JsonFiles()
     out: dict[str, dict] = {}
     for p in paths:
         files = sorted(p.glob("index-*.json")) if p.is_dir() else [p]
         for f in files:
-            if NAME.match(f.name) and f.name not in out:
-                out[f.name] = json.loads(f.read_text(encoding="utf-8"))
+            if NAME.match(f.name) and f.name not in out and (got := loader.read(f)):
+                out[f.name] = got[0]
     return out
 
 

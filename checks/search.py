@@ -238,7 +238,7 @@ def check_search(derived: Derived, reps: list[Rep], findings: Findings) -> list[
         return []
     folder = derived.folder
     for lang in LANGS:
-        if lang not in derived.search:
+        if lang not in derived.search and not derived.unreadable_file(f"search-{lang}.json"):
             findings.error("P4", "search_missing", f"{folder}/search-{lang}.json",
                            "Suchindex fehlt (combine schreibt immer de, fr und it)",
                            expected=[f"search-{x}.json" for x in LANGS],

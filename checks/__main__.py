@@ -10,6 +10,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from .files import Unreadable
 from .findings import combined_line, console_line
 from .verify import run
 from .withhold import (
@@ -131,8 +132,10 @@ def main() -> int:
 
 
 def texts_main(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
-    """checks texts: Exit 0 ohne Fehler, 1 mit Fehlern, 2 ohne Snapshot. Warnungen (Namen von
-    Ratsmitgliedern, seit config/texts.yaml 0.22.0) ändern den Exit-Code nicht."""
+    """checks texts: Exit 0 ohne Fehler, 1 mit Fehlern, 2 ohne Snapshot oder mit
+    Rohdaten, die unlesbar sind oder eine falsche Form haben (nicht prüfbar). Warnungen
+    (Namen von Ratsmitgliedern, seit config/texts.yaml 0.22.0) ändern den Exit-Code nicht."""
+    from .findings import STRUCTURE_ERRORS
     from .text_files import run_texts, write_json
 
     for root in args.raw:
@@ -141,7 +144,13 @@ def texts_main(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int
     missing = [str(p) for p in args.files or [] if not p.exists()]
     if missing:
         parser.error(f"--files: nicht gefunden: {', '.join(missing)}")
-    result, raw = run_texts(args.files, args.raw)
+    try:
+        result, raw = run_texts(args.files, args.raw)
+    except Unreadable as e:
+        parser.error(f"--raw: Rohdatei nicht lesbar, nichts prüfbar: {e}")
+    except STRUCTURE_ERRORS as e:
+        # Sonst Exit 1 ohne JSON, und das gälte in den Workflows als «kein Befund»
+        parser.error(f"--raw: Rohdaten mit falscher Form, nichts prüfbar: {type(e).__name__}")
     if not raw.folders:
         parser.error("--raw: kein Snapshot (session.json) gefunden, nichts prüfbar")
     for f in result.findings:

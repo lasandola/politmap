@@ -42,6 +42,7 @@ import yaml
 
 from .combined import _Out, diff
 from .config import CONFIG, council_slugs
+from .files import parse_yaml
 from .findings import Findings, TextTarget
 from .texts import FILE_HASH, FINDING_CODE, business_id, file_hash
 
@@ -371,7 +372,7 @@ class _Stored:
             data = path.read_bytes()
             self.hash = file_hash(data)
             try:
-                self.doc = yaml.safe_load(data.decode("utf-8"))
+                self.doc = parse_yaml(data.decode("utf-8"))
             except (UnicodeDecodeError, yaml.YAMLError) as e:
                 self.problem = f"{type(e).__name__}"
 

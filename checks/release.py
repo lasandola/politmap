@@ -9,10 +9,10 @@ zusätzlich: Rat, Bericht und Snapshot im Tag gegen die Exporte und die Release-
 
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 
+from .files import JsonFiles
 from .findings import Findings
 
 TAG = re.compile(r"^daten-(?P<report>(?P<council>[a-z]+)-[a-z0-9]+)-(?P<snapshot>\d{8}T\d{6}Z)$")
@@ -43,7 +43,11 @@ def check_council_ids(reports: dict[str, dict], findings: Findings) -> None:
 
 
 def check_release_tag(
-    tag: str, reports: dict[str, dict], release_dir: Path | None, findings: Findings
+    tag: str,
+    reports: dict[str, dict],
+    release_dir: Path | None,
+    findings: Findings,
+    loader: JsonFiles | None = None,
 ) -> None:
     """Rat, Bericht und Snapshot aus dem Tag gegen Exporte, bilanz.json und index-<rat>.json."""
     m = TAG.match(tag)
@@ -88,15 +92,23 @@ def check_release_tag(
             actual=_get(_get(rep, "source"), "snapshot"),
         )
     if release_dir is not None:
-        _check_release_files(tag, m["report"], council, release_dir, findings)
+        _check_release_files(tag, m["report"], council, release_dir, findings, loader)
 
 
 def _check_release_files(
-    tag: str, report_id: str, council: str, folder: Path, findings: Findings
+    tag: str,
+    report_id: str,
+    council: str,
+    folder: Path,
+    findings: Findings,
+    loader: JsonFiles | None,
 ) -> None:
+    loader = loader or JsonFiles(findings)
     for f in sorted(folder.glob("index-*.json")):
         named = f.stem.split("-", 1)[1].upper()
-        data = json.loads(f.read_text(encoding="utf-8"))
+        if (got := loader.read(f)) is None:
+            continue
+        data = got[0]
         inside = _council(data.get("council")) if isinstance(data, dict) else ""
         if named != council or (inside and inside != council):
             findings.error(
@@ -108,8 +120,8 @@ def _check_release_files(
                 actual=inside or named,
             )
     bilanz = folder / "bilanz.json"
-    if bilanz.exists():
-        data = json.loads(bilanz.read_text(encoding="utf-8"))
+    if bilanz.exists() and (got := loader.read(bilanz)) is not None:
+        data = got[0]
         if _get(data, "id") != report_id or _council(_get(data, "council")) != council:
             findings.error(
                 "P4",
