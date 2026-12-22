@@ -147,6 +147,7 @@ SITE = {
     "redaktion/index.php": "<?php",
     "redaktion/ki-texte.json": '{"texte": 1}',
     "redaktion/quellen/5216.json": '{"quelle": 1}',
+    "redaktion/quellen/ki-texte/5216.json": '{"details": 1}',
 }
 
 
@@ -172,6 +173,7 @@ def test_probe_fetches_verifies_and_compares(tmp_path):
     assert (version / "index.html").read_text() == SITE["index.html"]
     assert (version / "redaktion" / "ki-texte.json").read_text() == SITE["redaktion/ki-texte.json"]
     assert (version / "redaktion" / "quellen" / "5216.json").is_file()
+    assert (version / "redaktion" / "quellen" / "ki-texte" / "5216.json").is_file()
     # Probemodus: Website unverändert, öffentliche Fassung ohne Fehlerzähler.
     assert (h.site / "data" / "status.json").read_text() == '{"commit": "alt"}'
     public = json.loads((h.site / "abholung.json").read_text())
@@ -240,7 +242,7 @@ def test_keeps_newest_three_versions(tmp_path):
     kept = [f"website-20261217T{h}0000Z" for h in (12, 13, 14)]
     assert names == sorted([*kept, *(f"{k}.manifest.json" for k in kept)])
     # Unveränderte Dateien sind harte Verknüpfungen auf den vorherigen Ordner.
-    assert state["linked"] == len(SITE) - 2  # ohne die Dateien der Redaktion aus dem Artefakt
+    assert state["linked"] == len(SITE) - 3  # ohne die Dateien der Redaktion aus dem Artefakt
     a, b = (versions / kept[1] / "index.html"), (versions / kept[2] / "index.html")
     assert a.stat().st_ino == b.stat().st_ino
 
@@ -256,7 +258,7 @@ def test_changed_file_is_written_not_linked(tmp_path):
         run=2,
     )
     code, state, _ = h.run()
-    assert code == 0 and state["linked"] == len(SITE) - 3
+    assert code == 0 and state["linked"] == len(SITE) - 4
     new = h.zeitplan / "versionen" / "website-20261217T110000Z" / "data" / "status.json"
     assert new.read_text() == '{"commit": "c"}' and new.stat().st_nlink == 1
 

@@ -240,6 +240,9 @@ html { --rs-spt: calc(var(--rn-clear) + var(--ki-bh, 64px) + 104px); scroll-padd
 .ki-whole-d { flex: none; display: inline-flex; }
 .ki-whole-d:empty, .ki-whole-m:empty { display: none; }
 .ki-whole-m { display: none; margin: 0 0 12px; }
+/* Solange die Sätze laden, so hoch wie das Fenster: Der Kopf kommt beim Öffnen gleich an seine Stelle,
+   nach dem Laden springt nichts */
+.ki-bizin.is-pending { min-height: 100vh; }
 .ki-bizintro { padding: 12px 0 4px; }
 .ki-biz-title { margin: 0 0 4px; font-size: 18px; font-weight: 600; overflow-wrap: anywhere; hyphens: auto; }
 .ki-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 12px; font-size: 14px; color: var(--sec); }

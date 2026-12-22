@@ -279,6 +279,45 @@ def test_cli_dashboard(stored, export, tmp_path, capsys):  # noqa: F811
         main(["dashboard", "--export", str(tmp_path / "fehlt"), "--out", str(out)])
 
 
+def test_split_keeps_every_entry_once(stored, export):  # noqa: F811
+    data = _build(stored, export)
+    overview, files = dashboard.split(data)
+    assert set(overview) == (TOP - {"businesses"}) | {"overview"}
+    assert [b["id"] for b in overview["overview"]] == [b["id"] for b in data["businesses"]]
+    full = {b["id"]: b for b in data["businesses"]}
+    for b in overview["overview"]:
+        entry = full[b["id"]]
+        if entry["file"] is None:
+            assert b == entry  # nichts nachzuladen
+            continue
+        assert b["details"] == max(entry["sessions"])
+        assert not set(dashboard.DETAIL_FIELDS) & set(b)
+        rest = {k: v for k, v in entry.items() if k not in dashboard.DETAIL_FIELDS}
+        assert {k: v for k, v in b.items() if k != "details"} == rest
+        assert entry in files[b["details"]]["businesses"]
+    # Jedes Geschäft mit Datei genau einmal, ganz
+    listed = [b["id"] for f in files.values() for b in f["businesses"]]
+    assert sorted(listed) == sorted(i for i, b in full.items() if b["file"])
+    assert {f["generatedAt"] for f in files.values()} == {data["generatedAt"]}
+
+
+def test_cli_dashboard_details(stored, export, tmp_path, capsys):  # noqa: F811
+    out, folder = tmp_path / "dash" / "ki-texte.json", tmp_path / "dash" / "quellen" / "ki-texte"
+    root = stored["raw"][0].parents[3]
+    args = ["dashboard", "--export", str(export), "--out", str(out), "--raw", str(root)]
+    args += ["--content", str(stored["content"]), "--commit", "x"]
+    main([*args, "--sources", str(folder.parent), "--details", str(folder)])
+    data = json.loads(out.read_text(encoding="utf-8"))
+    assert "businesses" not in data and len(data["overview"]) == 4
+    assert "Dashboard KI-Texte: 4 Geschäfte" in capsys.readouterr().out
+    sessions = {b["details"] for b in data["overview"] if "details" in b}
+    assert {p.name for p in folder.iterdir()} == {f"{s}.json" for s in sessions}
+    text = "".join(p.read_text(encoding="utf-8") for p in folder.iterdir())
+    assert '"texts":' in text and '"texts":{"de"' not in out.read_text(encoding="utf-8")
+    # Der amtliche Text liegt daneben, unberührt
+    assert "fieldLabels" in json.loads((folder.parent / "5216.json").read_text(encoding="utf-8"))
+
+
 @pytest.fixture
 def legs(tmp_path):
     """Exporte zweier Legislaturen: NR 5216 (Geschäfte 1 und 2) und NR 5301 (2 weiter, dazu ein

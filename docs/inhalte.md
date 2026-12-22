@@ -151,9 +151,24 @@ Zweite Ansicht des Editors für die KI-Texte pro Geschäft (`content/businesses/
 Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
 
 - **Daten:** `GET api/ki-texte` liefert die Datei, die `monitor texts dashboard` beim Website-Lauf
-  schreibt (`redaktion/ki-texte.json`, nur angemeldet; ohne Datei 404). Sie nennt alle Geschäfte der
-  Legislatur mit Abstimmung, auch solche ohne Text, mit Sätzen, Belegen, Befunden (hart oder
-  übersteuert markiert), Verlauf und dem Hash der Datei auf main. Das Dashboard zeigt also den Stand von main beim letzten
+  schreibt (`redaktion/ki-texte.json`, nur angemeldet; ohne Datei 404). Sie ist die Übersicht:
+  alle Geschäfte der Legislatur mit Abstimmung, auch solche ohne Text, mit Zustand, Gründen,
+  Eingriffen und dem Hash der Datei auf main, also alles für Liste, Filter und Balken. Sätze,
+  Belege, Befunde (hart oder übersteuert markiert) und Verlauf liegen pro Session in
+  `redaktion/quellen/ki-texte/<session>.json`, jedes Geschäft in der Datei seiner neusten Session.
+  Das Dashboard lädt sie über `GET api/ki-texte/<session>` (nur angemeldet, genau vier Ziffern),
+  wenn ein Geschäft dieser Session offen ist, danach bleiben sie im Speicher (`loadKiDetails`,
+  `mergeDetails`). Nummer, Titel und Links stehen sofort da (Fokus auf der Überschrift), darunter
+  «KI-Texte werden geladen …», bei einem Fehler die Meldung mit «Noch einmal laden»; der Entwurf
+  bleibt. Laden und Geladen meldet eine feste Statusregion. Beim Suchen wartet das Laden kurz, damit
+  nicht jeder Buchstabe eine Datei holt. Jede Session-Datei trägt die ganzen Einträge mit Hash: Ist
+  sie neuer als die Übersicht, passen Sätze und Hash trotzdem zusammen. Ist sie älter (der Upload
+  läuft Datei für Datei), lehnt das Dashboard sie ab: «Übersicht und Texte passen nicht zusammen;
+  bitte in einigen Minuten noch einmal laden.» «Neuen Stand laden»
+  holt Geschäfte im Entwurf und mit offenem Feld gleich ganz; scheitert das, bleibt der alte Stand.
+  Grund der Teilung (M9.15): eine Datei mit allem hatte im Dezember 2026 17 MB (3,2 MB gepackt), die
+  Übersicht hat 2 MB (0,2 MB gepackt). Eine Datei mit allem unter `businesses` liest der Editor
+  weiter (Rollback, Testdaten). Das Dashboard zeigt also den Stand von main beim letzten
   Website-Lauf, nicht den der Website; der Vermerk «auf der Website» im Geschäft sagt, was im Export
   steht.
 - **Aufbau** (Bedienung nach dem Entwurf vom 16.12.2026): Die Seite ist die Scrollfläche für die
@@ -503,9 +518,10 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
 - **Lokal:** `npm run editor`, dann <http://localhost:5174/de/ki-texte/>. Daten aus der Datei in der
   Umgebungsvariable `KI_TEXTE` (z. B. `KI_TEXTE=/pfad/ki-texte.json npm run editor`), sonst
   `web/.ki-texte.json` (nicht im Git), sonst die erfundenen Testdaten `web/scripts/fixtures/ki-texte.json`.
-  Den amtlichen Text (`api/quelle/<session>`) liest der lokale Server aus dem Ordner in `QUELLEN`,
+  Den amtlichen Text (`api/quelle/<session>`) und, wenn die Datei
+  nur die Übersicht ist, die KI-Texte pro Session (`ki-texte/<session>.json`) liest der lokale Server aus dem Ordner in `QUELLEN`,
   sonst `web/.quellen/` (nicht im Git, etwa aus `python -m pipeline.texts dashboard … --sources
-  web/.quellen`), sonst `web/scripts/fixtures/quellen/` (erfunden, zu den Testdaten).
+  web/.quellen --details web/.quellen/ki-texte`), sonst `web/scripts/fixtures/quellen/` (erfunden, zu den Testdaten).
   Speichern und Laufknöpfe sind lokal nur ein Trockenlauf: nichts an GitHub, keine Kosten; der Entwurf
   liegt danach zum Nachprüfen im temporären Ordner (`politmap-ki-entwurf.json`).
 - **Sicherheit:** wie bei den Seitentexten. Das Token des Zugangs konnte schon vorher jeden Workflow

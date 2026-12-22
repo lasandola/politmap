@@ -171,6 +171,12 @@ def register(sub: argparse._SubParsersAction) -> None:
         help="Ordner für den amtlichen Text zum Markieren von Belegen: <session>.json pro "
         "Session, nur Geschäfte mit Datei, nur de (braucht --raw, nur hinter dem Login)",
     )
+    dash.add_argument(
+        "--details",
+        type=Path,
+        help="Ordner für Sätze, Belege und Befunde: <session>.json pro Session; --out ist dann "
+        "nur die Übersicht (ohne Angabe alles in --out, nur hinter dem Login)",
+    )
 
     draft = actions.add_parser(
         "apply-draft", help="Entwurf aus dem Dashboard KI-Texte übernehmen (Freigabe von Hand)"
@@ -517,7 +523,13 @@ def _dashboard(args, settings) -> None:
     )
     if not data["businesses"]:
         raise SystemExit("Keine Geschäfte gefunden: Exporte oder Rohdaten prüfen")
-    dashboard.write(data, args.out)
+    if args.details is None:
+        dashboard.write(data, args.out)
+    else:
+        overview, details = dashboard.split(data)
+        dashboard.write(overview, args.out)
+        dashboard.write_sources(details, args.details)
+        print(f"Details: {len(details)} Dateien -> {args.details}")
     print(f"{dashboard.summary_line(data)} -> {args.out}")
     if args.sources is not None:
         paths = dashboard.write_sources(files, args.sources)

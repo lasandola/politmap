@@ -40,9 +40,28 @@ export async function publish(session: Session | null, body: PagesDraft): Promis
   return { message: res.message ?? 'Gespeichert.' }
 }
 
-// Dashboard KI-Texte: Daten (Bauplan Abschnitt 5), nur angemeldet
+// Dashboard KI-Texte: Daten (Bauplan Abschnitt 5), nur angemeldet: die Übersicht aller Geschäfte
 export async function loadKiTexte(): Promise<unknown> {
   return call<unknown>('ki-texte', null)
+}
+
+// Sätze, Belege und Befunde einer Session (`monitor texts dashboard --details`), einmal geladen und
+// im Speicher; ein Fehler bleibt nicht. forgetKiDetails: alle vor einem neuen Stand der Übersicht, eine
+// Session, wenn ihre Datei nicht zur Übersicht passt (mergeDetails).
+const details = new Map<number, Promise<unknown>>()
+export function loadKiDetails(session: number): Promise<unknown> {
+  const known = details.get(session)
+  if (known) return known
+  const p = call<unknown>(`ki-texte/${session}`, null)
+  p.catch(() => {
+    if (details.get(session) === p) details.delete(session)
+  })
+  details.set(session, p)
+  return p
+}
+export function forgetKiDetails(session?: number): void {
+  if (session === undefined) details.clear()
+  else details.delete(session)
 }
 
 // Amtlicher Text einer Session (`monitor texts dashboard --sources`, Spec Handtext 1): pro Geschäft

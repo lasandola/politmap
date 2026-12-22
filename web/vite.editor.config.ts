@@ -24,6 +24,8 @@ function kiTexteFile(): string {
   return existsSync(local) ? local : join(import.meta.dirname, 'scripts', 'fixtures', 'ki-texte.json')
 }
 
+// Ist diese Datei nur die Übersicht (`--details`), liegen Sätze und Befunde in ki-texte/<session>.json
+// im Ordner sourcesDir.
 // Amtlicher Text pro Session (Format wie `monitor texts dashboard --sources`): Ordner aus der
 // Umgebung QUELLEN, sonst web/.quellen/ (nicht im Git), sonst die erfundenen Testdaten.
 function sourcesDir(): string {
@@ -84,11 +86,13 @@ function localApi(): Plugin {
           }
           return
         }
-        const quelle = /^\/api\/quelle\/([0-9]{4})$/.exec(url)
-        if (quelle && req.method === 'GET') {
-          const file = join(sourcesDir(), `${quelle[1]}.json`)
+        const teil = /^\/api\/(quelle|ki-texte)\/([0-9]{4})$/.exec(url)
+        if (teil && req.method === 'GET') {
+          const file = join(sourcesDir(), teil[1] === 'quelle' ? '' : 'ki-texte', `${teil[2]}.json`)
           if (!existsSync(file)) {
-            sendJson(res, 404, { error: `Noch kein amtlicher Text für Session ${quelle[1]}: entsteht beim nächsten Website-Lauf.` })
+            sendJson(res, 404, {
+              error: teil[1] === 'quelle' ? `Noch kein amtlicher Text für Session ${teil[2]}: entsteht beim nächsten Website-Lauf.` : `Keine KI-Texte für Session ${teil[2]} (Ordner in QUELLEN).`,
+            })
             return
           }
           res.setHeader('Content-Type', 'application/json')
