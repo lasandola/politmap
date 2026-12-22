@@ -27,6 +27,7 @@ from deploy.site import (
     prune_releases,
     prune_shells,
     prune_tags,
+    prune_topics,
     read_reports,
     release_keep_hours,
     select_releases,
@@ -150,6 +151,87 @@ def test_prune_shells_keeps_root_data_and_different_pages(tmp_path):
         "it/method/index.html",
     ]
     assert not (tmp_path / "de").exists() and not (tmp_path / "fr").exists()
+
+
+def _topics_dist(tmp_path):
+    folder = tmp_path / "data/sessions"
+    (folder / "businesses").mkdir(parents=True)
+    reports = {
+        "nr-5216": "session",
+        "nr-leg52": "legislature",
+        "nr-leg52-t1231004": "topic",
+        "nr-leg52-t4": "topic",
+        "sr-leg52": "legislature",
+        "sr-leg52-t4": "topic",
+    }
+    for rid, kind in reports.items():
+        body = json.dumps({"id": rid, "kind": kind, "patterns": {"basis": rid.split("-t")[0]}})
+        (folder / f"{rid}.json").write_text(body)
+        (folder / f"{rid}.head.json").write_text(body)
+    index = {
+        "legislatures": [{"id": "nr-leg52"}],
+        "topics": [{"id": "4", "counts": {"nr-5216": 1}}],
+    }
+    for name in ("index-nr", "index-sr", "nr-leg52-open", "session-5216", "businesses/4"):
+        (folder / f"{name}.json").write_text(json.dumps(index))
+    return folder
+
+
+def _names(folder):
+    return {p.relative_to(folder).as_posix() for p in folder.rglob("*.json")}
+
+
+def test_prune_topics_removes_only_topic_reports(tmp_path):
+    folder = _topics_dist(tmp_path)
+    before = _names(folder)
+    size = sum(p.stat().st_size for p in folder.glob("*-t[0-9]*.json"))
+    assert prune_topics(tmp_path) == (6, size)
+    gone = {f"{r}{e}" for r in ("nr-leg52-t1231004", "nr-leg52-t4", "sr-leg52-t4")
+            for e in (".json", ".head.json")}  # fmt: skip
+    assert before - _names(folder) == gone
+    assert prune_topics(tmp_path) == (0, 0)  # zweiter Aufruf: nichts mehr da
+
+
+@pytest.mark.parametrize("name", ["index-nr", "nr-leg52", "nr-5216.head", "businesses/4"])
+def test_prune_topics_refuses_when_remaining_file_refers_to_one(tmp_path, name):
+    folder = _topics_dist(tmp_path)
+    (folder / f"{name}.json").write_text(json.dumps({"next": "nr-leg52-t4"}))
+    before = _names(folder)
+    with pytest.raises(ValueError, match="verweist auf nr-leg52-t4"):
+        prune_topics(tmp_path)
+    assert _names(folder) == before
+
+
+@pytest.mark.parametrize(
+    "report", [{"id": "nr-leg52", "kind": "legislature"}, {"id": "nr-leg52-t5", "kind": "topic"}]
+)
+def test_prune_topics_checks_content_not_only_name(tmp_path, report):
+    folder = _topics_dist(tmp_path)
+    (folder / "nr-leg52-t4.json").write_text(json.dumps(report))
+    before = _names(folder)
+    with pytest.raises(ValueError, match="kein Bericht des Sachbereichs"):
+        prune_topics(tmp_path)
+    assert _names(folder) == before
+
+
+def test_prune_topics_cli_fails_without_index(tmp_path):
+    folder = _topics_dist(tmp_path)
+    args = [sys.executable, "-m", "deploy", "topics", str(tmp_path)]
+    (folder / "index-sr.json").rename(tmp_path / "weg")
+    bad = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+    assert bad.returncode == 1 and "index-sr.json fehlt" in bad.stderr
+    assert (folder / "sr-leg52-t4.json").exists()
+    (tmp_path / "weg").rename(folder / "index-sr.json")
+    good = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+    assert good.returncode == 0 and "6 Dateien entfernt" in good.stdout
+
+
+def test_deploy_drops_topics_after_checks_and_before_prerender():
+    names = [
+        s.get("name") or s.get("run") for s in _workflow("deploy.yml")["jobs"]["build"]["steps"]
+    ]
+    order = ["Daten prüfen", "npm run build", "Sachbereiche weglassen", "Kernseiten vorrendern"]
+    assert [n for n in names if n in order] == order
 
 
 def _release(folder, files):
@@ -1075,6 +1157,26 @@ def test_issues_write_only_in_stoerung_jobs_and_actions_pinned():
                     if "checkout" in step["uses"]:
                         assert step["with"]["persist-credentials"] is False, name
         assert wf.get("permissions") == {"contents": "read"}, name
+
+
+def test_every_job_has_a_time_limit_and_steps_end_first():
+    """Ohne Limit hinge ein Job bis zu 6 Stunden. Limits von Schritten liegen unter dem des Jobs:
+    nur sie machen den Job rot, das Limit des Jobs meldet GitHub als cancelled."""
+    for name, wf, _ in _all_workflows():
+        for job_id, job in wf["jobs"].items():
+            if "runs-on" not in job:
+                continue
+            limit = job.get("timeout-minutes")
+            assert isinstance(limit, int) and 0 < limit <= 360, (name, job_id)
+            for step in job["steps"]:
+                assert step.get("timeout-minutes", 0) < limit, (name, job_id, step.get("name"))
+    for name, job_id, step in (
+        ("deploy.yml", "build", "Kernseiten vorrendern"),
+        ("pipeline.yml", "run", "Pipeline ausführen"),
+        ("ueberwachung.yml", "site", "Kennzahlen im Browser"),
+    ):
+        (found,) = [s for s in _workflow(name)["jobs"][job_id]["steps"] if s.get("name") == step]
+        assert "timeout-minutes" in found, (name, step)
 
 
 def test_every_operations_workflow_ends_with_stoerung():

@@ -248,6 +248,29 @@ def test_observe_zeitplan_jobs_and_withheld_texts():
     assert obs["ueberwachung"].state == "skip"  # Klasse C: übersprungen
 
 
+def test_job_time_limit_is_reported():
+    """GitHub meldet timeout-minutes eines Jobs als cancelled (Upload vom 22.12.2026)."""
+    late = {"name": "upload", "status": "completed", "conclusion": "cancelled",
+            "steps": [{"name": "Hochladen", "conclusion": "success"},
+                      {"name": "Rauchtest", "conclusion": "cancelled"}]}  # fmt: skip
+    (obs,) = st.observe(CFG, "deploy.yml", [late], [])
+    assert (obs.state, obs.reason, obs.label) == ("fail", "zeitlimit", "Schritt «Rauchtest»")
+    api = FakeGitHub()
+    st.report(CFG, api, [obs], run())
+    (issue,) = api.issues.values()
+    assert issue["title"] == "Störung: Website, Upload (Job am Zeitlimit abgebrochen)"
+    # Ausdrücklich timed_out ebenso; nie gestartet (kein Schritt) oder übersprungen: keine Meldung
+    (obs,) = st.observe(CFG, "deploy.yml", [job("build", "timed_out")], [])
+    assert (obs.state, obs.reason) == ("fail", "zeitlimit")
+    for conclusion in ("cancelled", "skipped"):
+        (obs,) = st.observe(CFG, "deploy.yml", [job("build", conclusion)], [])
+        assert obs.state == "skip"
+    # Ein roter Job desselben Bereichs geht vor
+    red = job("build", "failure", "Daten prüfen")
+    (obs,) = st.observe(CFG, "deploy.yml", [{**late, "name": "decide"}, red], [])
+    assert obs.reason == "pruefung"
+
+
 def test_observe_retry_only_without_red_job():
     befunde = [{"scope": "website-upload", "state": "retry", "reason": "hosting", "label": "",
                 "details": [], "retry_inputs": {}}]  # fmt: skip

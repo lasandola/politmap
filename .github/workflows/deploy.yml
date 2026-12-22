@@ -98,6 +98,7 @@ jobs:
           && contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event.workflow_run.event)
           && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
+    timeout-minutes: 10  # sonst unter 1 Minute
     permissions:
       contents: read
       actions: read  # Jobs des auslösenden Zeitplan-Laufs lesen
@@ -204,6 +205,10 @@ jobs:
     needs: decide
     if: needs.decide.outputs.mode == 'full'
     runs-on: ubuntu-latest
+    # Sonst 6 bis 10 Minuten. Ein hängender Bau (17.12.2026: 46 Minuten im Vorrendern) hält die
+    # Warteschlange «website» auf und verdrängt wartende Läufe. Das Limit des Schritts «Kernseiten
+    # vorrendern» greift vorher: Der Job wird dann rot, beim Limit des Jobs hiesse er «cancelled».
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -255,11 +260,19 @@ jobs:
           VITE_MATOMO_URL: https://analytics.sario.li/
           VITE_MATOMO_SITE_ID: "4"
           SITE_URL: ${{ vars.SITE_URL }}  # Sitemap, robots.txt, llms.txt (web/seo.ts)
+      # Berichte der Sachbereiche (<rat>-leg<n>-t<Schlüssel>.json, der grösste Teil der Daten) lädt
+      # keine Seite: nicht hochladen (Entscheid D33), sie bleiben im Release. Erst nach «Daten
+      # prüfen» und nur in dist/. Vor dem Vorrendern: Bräuchte eine Kernseite sie doch, bricht
+      # --strict dort ab.
+      - name: Sachbereiche weglassen
+        run: uv run python -m deploy topics web/dist | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash  # mit pipefail, sonst verschluckt tee den Abbruch
       # Kernseiten vorrendern (Audit Performance/SEO 7.12.2026): HTML-Dateien mit Inhalt (Kernseiten und Story-Stapel der neusten Session), Titel,
       # Beschreibung und strukturierten Daten für Suchmaschinen, KI-Dienste und Linkvorschauen. Die
       # App zeichnet die Seiten aus den oben geprüften Daten; streng: jeder Fehler bricht ab.
       # Playwright nur in einem eigenen Ordner, nicht in web/ (wie render-check).
       - name: Kernseiten vorrendern
+        timeout-minutes: 10  # sonst gut 1 Minute; hing am 17.12.2026 46 Minuten
         env:
           # Gleiche Adresse wie Sitemap (web/seo.ts), Überwachung und Rauchtest; leer = politmap.ch
           SITE_URL: ${{ vars.SITE_URL }}
@@ -684,10 +697,14 @@ jobs:
               # Das Hosting holt alle 5 Minuten ab: bis 20 Minuten warten, bis abholung.json
               # online genau dieses Paket als aktiv nennt.
               [ -n "$PAKET" ] || { echo "::error::Kein Paket in diesem Lauf (Job «paket» prüfen)"; exit 1; }
+              # Nach der Uhr, nicht nach Versuchen: Antwortet das Hosting nicht, dauert jeder Versuch
+              # bis 30 Sekunden länger, und das Zeitlimit des Jobs beendete ihn vor der Einordnung.
               live=""
-              for _ in $(seq 40); do
+              end=$((SECONDS + 1200))
+              while true; do
                 live=$(curl -fsS --max-time 30 "${SITE_URL%/}/abholung.json" | jq -r '.live // empty' || true)
                 [ "$live" = "$PAKET" ] && break
+                [ "$SECONDS" -lt "$end" ] || break
                 sleep 30
               done
               [ "$live" = "$PAKET" ] || { echo "::error::Paket $PAKET nach 20 Minuten nicht aktiv (aktiv: ${live:-unbekannt})"; exit 1; }

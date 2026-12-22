@@ -4,6 +4,7 @@
 uv run python -m deploy fingerprint <Tag> … --tree <Git-Baum> …
 uv run python -m deploy csp <dist>                  Hashes der Inline-Skripte in dist/.htaccess
 uv run python -m deploy shells <dist>               Kopien von index.html entfernen
+uv run python -m deploy topics <dist>               Berichte der Sachbereiche entfernen (D33)
 uv run python -m deploy redaktion <dist> <editor> <zugang>  Redaktionszugang nach dist/redaktion/
 uv run python -m deploy check-release <Tag> <Ordner> Inhalt passt zum Rat im Tag
 uv run python -m deploy status <Tag> … --out <Datei> --commit … --fingerprint … --trigger …
@@ -57,6 +58,7 @@ from .site import (
     prune_releases,
     prune_shells,
     prune_tags,
+    prune_topics,
     read_reports,
     release_keep_hours,
     select_releases,
@@ -78,6 +80,8 @@ def main() -> int:
     r.add_argument("folder", type=Path)
     h = sub.add_parser("shells", help="Byte-gleiche Kopien von index.html entfernen")
     h.add_argument("dist", type=Path)
+    tp = sub.add_parser("topics", help="Berichte der Sachbereiche entfernen, keine Seite lädt sie")
+    tp.add_argument("dist", type=Path)
     e = sub.add_parser("redaktion", help="Redaktionszugang nach dist/redaktion/ legen")
     e.add_argument("dist", type=Path)
     e.add_argument("editor", type=Path, help="Build von npm run build:editor")
@@ -214,6 +218,13 @@ def main() -> int:
     elif args.command == "shells":
         removed = prune_shells(args.dist)
         print(f"Adress-Hüllen: {removed} Kopien von index.html entfernt", file=sys.stderr)
+    elif args.command == "topics":
+        try:
+            count, size = prune_topics(args.dist)
+        except ValueError as error:
+            print(f"::error title=Sachbereiche::{error}; nichts entfernt", file=sys.stderr)
+            return 1
+        print(f"Sachbereiche: {count} Dateien entfernt, {size / 1e6:.0f} MB (bleiben im Release)")
     elif args.command == "redaktion":
         files = add_redaktion(args.dist, args.editor, args.access)
         print(f"Redaktion: {len(files)} Dateien ({', '.join(files)})", file=sys.stderr)

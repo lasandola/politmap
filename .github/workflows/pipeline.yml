@@ -72,6 +72,10 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
+    # Im Zeitplan 5 bis 11 Minuten; ohne Cache lädt build die ganze Legislatur neu (Nationalrat rund
+    # 40 Minuten). Das Limit des Schritts «Pipeline ausführen» greift vorher: Der Job wird dann rot.
+    # Beim Limit des Jobs hiesse der ganze Zeitplan «cancelled», und «Website» liefe nicht.
+    timeout-minutes: 150
     outputs:
       tag: ${{ steps.meta.outputs.tag }}
       status: ${{ steps.meta.outputs.status }}
@@ -131,6 +135,7 @@ jobs:
             || echo "Release $tag ohne abstimmungen.json"
           echo "Vergleichsbasis: $tag"
       - name: Pipeline ausführen
+        timeout-minutes: 90
         env:
           PARL_API_KEY: ${{ secrets.PARL_API_KEY }}
           COMMAND: ${{ inputs.command }}

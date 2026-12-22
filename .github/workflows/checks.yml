@@ -30,6 +30,7 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 30  # Nationalrat rund 5 Minuten
     strategy:
       fail-fast: false
       matrix:

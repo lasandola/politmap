@@ -1,19 +1,24 @@
 # Betrieb: Website, Sicherheit, Wartung
 
-Stand: 17. Dezember 2026. Gilt für das Hosting bei Metanet (Plesk, Apache, Upload per FTPS).
+Stand: 22. Dezember 2026. Gilt für das Hosting bei Metanet (Plesk, Apache, Upload per FTPS).
 
 ## Ablauf
 
 1. Der **Zeitplan** (`zeitplan.yml`) ruft die Daten ab, rechnet und prüft sie. Nur mit grünem Prüfbericht entsteht ein Release (E-P12). Er startet zu festen Terminen und an Sessionstagen zusätzlich, wenn der Workflow **Prüfen** neue Abstimmungen meldet (unten, «Prüfen alle 15 Minuten»). Der erste Lauf des Tages ab 07:00 lädt auch die offenen Geschäfte früherer Sessionen neu.
 2. Danach startet der Workflow **Website** (`deploy.yml`). Er nimmt pro Rat und Legislatur den neusten Release `daten-<rat>-leg<n>-*`, der mit Code aus `main` gerechnet wurde. Session-Releases aus `run` zählen nie (Achse der Legislatur, Entscheid 6.12.2026). Testläufe von anderen Branches gehen nie online.
 3. Er prüft genau diese Dateien noch einmal mit `checks/` gegen ihre Rohdaten. Bei einem Fehler bricht er ab, und online bleibt der letzte gute Stand.
-4. Er baut die Website, trägt die erlaubten Skripte in die Server-Regeln ein (`python -m deploy csp`) und schreibt `data/status.json`, `data/abruf.json` (für den Auslöser, siehe «Prüfen alle 15 Minuten») und die Dateien des Dashboards «KI-Texte» (`redaktion/ki-texte.json` und den amtlichen Text unter `redaktion/quellen/`, siehe Redaktion).
+4. Er baut die Website, lässt die Berichte der Sachbereiche weg (unten, «Berichte der Sachbereiche»), trägt die erlaubten Skripte in die Server-Regeln ein (`python -m deploy csp`) und schreibt `data/status.json`, `data/abruf.json` (für den Auslöser, siehe «Prüfen alle 15 Minuten») und die Dateien des Dashboards «KI-Texte» (`redaktion/ki-texte.json` und den amtlichen Text unter `redaktion/quellen/`, siehe Redaktion).
 5. Er lädt per FTPS (verschlüsseltes FTP) hoch: zuerst die Dateien mit Hash im Namen, dann Seiten und Daten, zuletzt löscht er, was nicht mehr dazugehört. Jede Datei kommt erst unter temporärem Namen an und wird dann umbenannt. Alte Dateien in `assets/` bleiben 7 Tage nach dem letzten Upload, zu dem sie gehörten (siehe unten, «Alte Dateien in assets/»).
 6. Ein **Rauchtest** prüft, dass die Website genau den gebauten Stand ausliefert: Programm, alle Daten Byte für Byte, Schutz-Header, Umleitung auf HTTPS.
 
 Ohne Änderung (gleiche Releases, gleicher Code) lädt ein Zeitplan-Lauf nur `data/status.json` neu, damit `checkedAt` den letzten erfolgreichen Prüflauf zeigt. Pushes auf `main` mit Änderungen in `web/`, `deploy/` oder `content/businesses/` bauen die Website ebenfalls neu. Commits aus Actions lösen keinen Push-Lauf aus; darum starten «KI-Texte» (`publish: direct`) und «Inhalte» den Workflow «Website» nach ihrem Commit selbst (ausser `DEPLOY_PAUSED` ist `true`).
 
 Die Kennung des Stands (`fingerprint`) umfasst die Releases und die Git-Bäume von `web/`, `deploy/` und `content/businesses/`. Ein Commit nur unter `content/businesses/` (KI-Texte, Freigaben der Redaktion) ergibt so einen vollen Bau mit Upload, damit das Dashboard «KI-Texte» den Stand von `main` zeigt. Die Texte auf der Website ändern sich dabei nicht: Sie kommen aus den Releases und erscheinen erst mit dem nächsten Datenlauf oder «Jetzt veröffentlichen» (Abschnitt KI-Texte).
+
+**Berichte der Sachbereiche** (Entscheid D33): `<rat>-leg<n>-t<Schlüssel>.json` (28 pro Rat) macht den grössten Teil der Daten aus, und keine Seite lädt diese Dateien. `python -m deploy topics web/dist` entfernt sie nach dem Prüfbericht und vor dem Vorrendern aus dem Build und nennt Zahl und Grösse in der Zusammenfassung (22.12.2026: 56 Dateien, 551 MB). Sie bleiben im Release `daten-…` und werden mit allen anderen geprüft. Der Befehl entfernt nur Dateien, die sich selbst als Sachbereich ausweisen, und bricht ohne Änderung ab, wenn eine verbleibende Datei unter `data/` eine davon nennt oder der Index des Rats fehlt. Braucht eine Seite sie später, den Schritt «Sachbereiche weglassen» in `deploy.yml` entfernen.
+
+- FTP und Abholskript löschen bzw. übernehmen nichts Zusätzliches: `mirror --delete` räumt die Dateien beim ersten Upload weg, ein neuer Versionsordner enthält nur, was `manifest.json` nennt.
+- Rauchtest und Pakete nur mit `status.json` richten sich nach dem gebauten bzw. letzten Stand. Ein Rollback auf einen älteren Build bringt die Dateien wieder mit; der nächste Bau entfernt sie.
 
 `data/status.json`:
 
@@ -189,7 +194,21 @@ Entscheid E3 vom 17.12.2026 (M6, M7): Ein Fehler wird nach Ursache eingeordnet, 
 | --- | --- | --- | --- |
 | A Datenfehler | Prüfbericht, Schema, Rechnung, Zugang, Zielordner, Inhalt des Rauchtests, Anzeigefehler in der Überwachung (CSP, Programmfehler, auch neben einem Ausfall), Stand eines Rollback-Laufs nicht ladbar, Frische pro Rat, Nachkontrolle mit Unterschied, zurückgehaltener KI-Text, KI-Texte nicht prüfbar (Rohdaten fehlen), und alles, was keine Regel kennt | sofort rot, Issue | – |
 | B Betrieb | Hosting beim Upload, Rauchtest oder in der Überwachung nicht erreichbar; technischer Fehler beim Anbieter der KI-Texte; Konflikt mit `main` beim Übernehmen der KI-Texte (dieselben Dateien, oder Regeln und Code der Befunde seit dem Rechnen geändert); Störung bei GitHub (Artefakt, API); Abruffehler der Nachkontrolle | grün mit Hinweis (`::warning::` und Zusammenfassung), zweiter Versuch nach rund 30 Minuten | rot, Issue |
-| C harmlos | abgebrochen oder abgelöst (Warteschlange), übersprungen, Läufe ohne Jobs (M5) | nie rot, keine Meldung | – |
+| C harmlos | ganzer Lauf abgebrochen oder abgelöst (Warteschlange), übersprungen, Läufe ohne Jobs (M5) | nie rot, keine Meldung | – |
+
+**Zeitlimits** (`timeout-minutes`, jeder Job hat eines): grosszügig über der gemessenen Dauer, damit nur hängende Läufe enden. Ohne Limit gälten 6 Stunden; am 17.12.2026 hielt ein Bau, der im Vorrendern hing, 46 Minuten lang die Warteschlange der Website auf.
+
+| Job | Limit (Minuten) | Üblich |
+| --- | --- | --- |
+| Website: decide, build | 10, 40 (Schritt «Kernseiten vorrendern» 10) | unter 1, 6 bis 10 (gut 1) |
+| Pipeline: run | 150 (Schritt «Pipeline ausführen» 90) | 5 bis 11, ohne Cache rund 40 und mehr |
+| Überwachung: site | 90 (Schritt «Kennzahlen im Browser» 20) | unter 1, bei gesperrtem Hosting rund 27, höchstens rund 71 |
+| Zeitplan: plan | 15 | unter 1 |
+| CI, CI Web, Prüfbericht, Sicherheit | 60, 15, 30, 15 | 18 bis 33 (parallel viel kürzer), 1, 5, unter 1 |
+
+- **Limit eines Schritts:** Der Job wird rot wie bei jedem Fehler, mit Mail und Issue (Klasse A, der Schritt steht im Issue). Darum haben die Schritte, die hängen können, ein eigenes, kürzeres Limit.
+- **Limit eines Jobs:** GitHub meldet den Job und den ganzen Lauf als «cancelled», nicht als rot, also ohne Mail zum Lauf. Der Job «Störungen» läuft trotzdem und öffnet das Issue mit der Ursache «Job am Zeitlimit abgebrochen» (Klasse A, kein Nachversuch). Nach einem so beendeten Zeitplan startet «Website» nicht; der nächste Termin holt es nach.
+- Ein von Hand abgebrochener oder abgelöster Lauf meldet weiter nichts. CI, Prüfbericht und Sicherheit haben keinen Job «Störungen»: dort zeigt nur der Lauf selbst das Zeitlimit.
 
 **Einordnen** (`python3 -m deploy klasse`): Schritte, die Klasse B haben können, laufen mit `continue-on-error` und schreiben ihre Ausgabe in eine Datei; der Schritt danach prüft sie gegen die Regeln seiner Prüfstelle (`areas`, z. B. `upload`, `rauchtest`, `ueberwachung-erreichbar`). Klasse B im ersten Versuch: Hinweis, Exit 0, Ausgabe `retry=true`, die folgenden Schritte (Rauchtest, Überwachung, Aufräumen) lassen aus. Sonst rot wie bisher. Bei Klasse A ändert sich am Verlauf nichts. Der Befund (Bereich, Ursache, Bezeichnung, nie die Logzeile) kommt als Artefakt `stoerung-<Bereich>` in den Lauf; jeder Job mit `deploy klasse` lädt ihn hoch (ein Test prüft das). Ist ein Job ohne Befund rot, bestimmt der Name des roten Schritts die Ursache (`steps`, pro Workflow übersteuerbar: «KI-Texte mit checks prüfen» scheitert in «KI-Texte» nur, wenn Rohdaten fehlen, und heisst dort «nicht prüfbar», in «Inhalte» «Entwurf mit neuem Befund»).
 
@@ -276,7 +295,7 @@ Das Hosting sperrt immer wieder Verbindungen einzelner GitHub-Rechner auf den FT
 6. Probemodus: mit dem Web-Ordner vergleichen (gleich, anders, fehlt, bis 5 Beispiele) und nichts umschalten. Die neusten drei Versionsordner bleiben liegen.
 7. Stand in `zeitplan/abholung.json` und öffentlich in `abholung.json` im Web-Ordner (ohne Fehlerzähler): `mode`, `checkedAt`, `tag`, `ok`, `result` (`neu`, `unverändert`, `verworfen`, `fehler`), `message` (nur eigene Meldungen, nie Pfade), `compare`, `redaktion`, `linked`, `lastOkAt`. FTP lässt die Datei stehen (`upload.sh` schliesst sie aus).
 
-**Platz:** Die Website ist entpackt rund 610 MB (fast alles `data/`), gepackt rund 80 MB. Von einem Paket zum nächsten ändern sich meist nur wenige MB, dank harter Verknüpfungen belegen drei Versionsordner darum etwa 0,7 GB, dazu während des Durchgangs das Archiv. Vor dem Download prüft das Skript den freien Platz (Archiv plus geänderte Dateien). Das Kontingent des Webspace zählt jede Datei nur einmal, auch wenn sie in mehreren Ordnern verknüpft ist.
+**Platz:** Die Website ist entpackt rund 160 MB (fast alles `data/`), gepackt rund 20 MB; bis zum Weglassen der Sachbereiche (D33) waren es rund 610 und 80 MB. Von einem Paket zum nächsten ändern sich meist nur wenige MB, dank harter Verknüpfungen belegen drei Versionsordner darum nur wenig mehr als einer (solange einer von vor D33 dabei ist, rund 0,7 GB), dazu während des Durchgangs das Archiv. Vor dem Download prüft das Skript den freien Platz (Archiv plus geänderte Dateien). Das Kontingent des Webspace zählt jede Datei nur einmal, auch wenn sie in mehreren Ordnern verknüpft ist.
 
 **Fehler und Mails:** Ein Paket mit falscher Signatur, Prüfsumme oder unlesbarem Archiv wird verworfen und nie noch einmal versucht (Exit 1, Mail von Plesk). Andere Fehler (Netz, GitHub, Platz, Abbruch durch PHP) zählen mit; Exit 1 erst beim 3. Fehler in Folge, danach bei jedem 12. (etwa stündlich), damit Plesk nicht alle 5 Minuten schreibt. Beim selben Paket lädt das Skript nach dem 3. Fehler auch nur noch jeden 12. Durchgang neu; ein neues Paket versucht es sofort. Ein fertig geholtes Paket wird nach einem Fehler nicht noch einmal geladen. Zwei Durchgänge gleichzeitig verhindert eine Sperrdatei; halbe Ordner eines abgebrochenen Durchgangs räumt der nächste weg. `php website-abholen.php --status` zeigt den gespeicherten Stand. Über den Webserver aufgerufen antwortet das Skript mit 404.
 
