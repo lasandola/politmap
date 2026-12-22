@@ -14,6 +14,10 @@ Commit die Tests aus `CLAUDE.md`.
   Export `test_export_texts.py::test_load_reads_every_committed_file`.
 - Datum: Erwartet ein Test das heutige Datum in einem KI-Text, nimmt er `TODAY` aus
   `tests/texts_fixtures.py` und die Fixture `fixed_today`, nie `date.today()` (sonst rot über Mitternacht).
+- Durchgehend: `tests/test_checks_end_to_end.py` baut beide Räte aus erfundenen Rohdaten, lässt `combine` laufen,
+  lässt `checks` mit Rohdaten darüber laufen und verfälscht Stichproben: einen Wert je Dateiart aus `combine`, Index,
+  Kopfdatei und vier Werte, die nur mit Rohdaten auffallen. Kein Nachweis für jedes Feld. Neue Dateiart aus
+  `combine`: dort eine Gegenprobe ergänzen.
 
 ## Testdaten
 

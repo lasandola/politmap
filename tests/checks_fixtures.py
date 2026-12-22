@@ -12,6 +12,8 @@ SESSION = {
 }  # fmt: skip
 # Fraktion -> Mitglieder. Fraktionslose: FRAKTIONSLOS. Summe 200 (Nationalrat).
 MEMBERS = {"S": 41, "G": 23, "GL": 10, "M-E": 32, "RL": 27, "V": 66, "FRAKTIONSLOS": 1}
+# Ständerat: Summe 46, GL unter der Mindestgrösse einer Fraktion.
+MEMBERS_SR = {"S": 9, "G": 3, "GL": 1, "M-E": 14, "RL": 12, "V": 7}
 ORDER = ["S", "G", "GL", "M-E", "RL", "V"]
 
 # Muster: Fraktionen, die Ja stimmen (übrige Nein). Ergibt eine klare Links-rechts-Achse.
@@ -42,7 +44,7 @@ def _page(content: list) -> dict:
     return {"content": content, "page": {"hasNext": False, "number": 0, "size": 1000}}
 
 
-def _ballot(i: int, vid: int, token: str, group: str) -> dict:
+def _ballot(i: int, vid: int, token: str, group: str, council: str = "NR") -> dict:
     texts = {"+": "Ja", "-": "Nein", "=": "Enthaltung", "0": "Hat nicht teilgenommen",
              "E": "Entschuldigt", "P": "Präsidium", "X": "Anwesend"}  # fmt: skip
     return {
@@ -52,17 +54,17 @@ def _ballot(i: int, vid: int, token: str, group: str) -> dict:
             "id": 100 + i, "lastName": f"Muster{i}", "firstName": "Test",
             "parliamentaryGroup": {"code": group, "name": f"Fraktion {group}"},
             "party": {"shortName": group}, "canton": {"abbreviation": "BE"},
-            "council": {"abbreviation": "NR"},
+            "council": {"abbreviation": council},
         },
         "vote": {"id": vid},
     }  # fmt: skip
 
 
-def decisions(vid: int) -> tuple[list[tuple[str, str]], str]:
+def decisions(vid: int, members: dict[str, int] = MEMBERS) -> tuple[list[tuple[str, str]], str]:
     """(Token, Fraktion) pro Mitglied und Gegenstand der Abstimmung vid."""
     yes_groups, subject = PATTERNS[vid % len(PATTERNS)]
     out = []
-    for group, n in MEMBERS.items():
+    for group, n in members.items():
         for k in range(n):
             if group == "M-E" and k == 0:
                 token = "P"  # Präsidium
@@ -165,6 +167,7 @@ def write_snapshot(
     vid_offset: int = 0,
     committees: bool = False,
     n_businesses: int = 2,
+    council: str = "nr",
 ) -> Path:
     """Snapshot einer Session. Weitere Sessionen mit eigener session und vid_offset (IDs).
 
@@ -173,18 +176,22 @@ def write_snapshot(
 
     committees: Geschäft 2 mit federführenden und mitberichtenden Kommissionen beider Räte
     und einer amtlichen Ausgangslage (für die Zitate der KI-Texte).
+
+    council: «sr» mit MEMBERS_SR, Abstimmungen ohne Session und mit Verzeichnis (index_p000),
+    wie die Schnittstelle sie für den Ständerat liefert.
     """
+    members = MEMBERS if council == "nr" else MEMBERS_SR
     session = session or SESSION
     start = date.fromisoformat(session["start"])
-    folder = root / "nr" / f"session_{session['id']}" / snapshot
+    folder = root / council / f"session_{session['id']}" / snapshot
     _write(folder, "session", session)
     for lang in ("fr", "it"):
         _write(folder, f"session_{lang}", {**session, "name": f"{session['name']} {lang}"})
     votes = []
     for vid in range(1, n_votes + 1):
-        out, subject = special(vid, *decisions(vid))
+        out, subject = special(vid, *decisions(vid, members))
         uid = vid + vid_offset
-        ballots = [_ballot(i, uid, t, g) for i, (t, g) in enumerate(out)]
+        ballots = [_ballot(i, uid, t, g, council.upper()) for i, (t, g) in enumerate(out)]
         result = {t: 0 for t in ("+", "-", "=", "0", "E", "P")}
         for t, _ in out:
             result[t] = result.get(t, 0) + 1
@@ -193,18 +200,22 @@ def write_snapshot(
         bid = 1 + vid % n_businesses
         votes.append({
             "id": uid, "number": vid, "subject": subject, "meaningYes": None, "meaningNo": None,
-            "session": session, "start": f"{day}T{clock}:00", "end": f"{day}T{clock}:20",
+            "session": session if council == "nr" else None,
+            "start": f"{day}T{clock}:00", "end": f"{day}T{clock}:20",
             "draft": {"number": 1, "title": "Entwurf"},
             "business": {"id": bid, "number": f"26.{bid:03d}",
                          "title": "Testgeschäft", "type": {"abbreviation": "BRG"}},
             "result": result,
         })  # fmt: skip
         _write(folder, f"votings/{uid}_p000", _page(ballots))
+    if council == "sr":
+        index = [{"id": v["id"], "start": v["start"]} for v in votes]
+        _write(folder, "index_p000", _page(index))
     for lang in ("de", "fr", "it"):
         _write(folder, f"votes_{lang}_p000", _page(votes))
         for bid in range(1, max(n_businesses, len(BUSINESS_TOPICS)) + 1):
             _write(folder, f"businesses/{bid}_{lang}", _business(bid, lang, committees))
-    groupnames = [_ballot(i, 1, "+", g) for i, g in enumerate(MEMBERS)]
+    groupnames = [_ballot(i, 1, "+", g, council.upper()) for i, g in enumerate(members)]
     for lang in ("fr", "it"):
         _write(folder, f"groupnames_{lang}_p000", _page(groupnames))
     return folder
