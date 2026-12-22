@@ -440,8 +440,9 @@ def test_website_rebuilds_for_business_texts():
             assert job["uses"] == "./.github/workflows/stoerung.yml"
             continue
         assert (rights.get("actions") == "write") == (name == "uebernehmen"), name
-    last = texte["jobs"]["uebernehmen"]["steps"][-1]
-    assert "gh workflow run deploy.yml" in last["run"] and "DEPLOY_PAUSED" in str(last["env"])
+    take = {s.get("name", ""): s for s in texte["jobs"]["uebernehmen"]["steps"]}
+    site = take["Website bauen (Dashboard KI-Texte)"]
+    assert "gh workflow run deploy.yml" in site["run"] and "DEPLOY_PAUSED" in str(site["env"])
 
 
 def test_schedule_publish_without_ai_texts():

@@ -392,6 +392,17 @@ def test_take_over_without_code_stops():
     assert pr.index("TEXTE_REGELN") < pr.index('git apply --index "$patch"')
 
 
+def test_ci_starts_only_after_a_push_to_main():
+    # Das Skript selbst prüft tests/test_inhalte_workflow.py
+    ci = job_step("uebernehmen", "CI auf main starten")
+    assert ci["if"] == "${{ !cancelled() && steps.take.outputs.pushed == 'true' }}"
+    assert "deploy/ci-start.sh ci.yml" in ci["run"] and "ci-web" not in ci["run"]
+    assert TEXTE["jobs"]["uebernehmen"]["permissions"]["actions"] == "write"
+    # «pushed» steht erst nach dem gelungenen Push
+    take = job_step("uebernehmen", "Nach main übernehmen")["run"]
+    assert take.index('[ "$pushed" = true ]') < take.index('echo "pushed=true"')
+
+
 # --- Review R5: checks texts sieht die endgültigen Dateien -----------------------------------
 
 

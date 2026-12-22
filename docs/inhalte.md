@@ -110,7 +110,8 @@ Unter `https://politmap.ch/redaktion/` läuft derselbe Editor mit Anmeldung. Ein
   `web/src/content/seiten/<seite>.json` (KI-Texte siehe «Dashboard KI-Texte»), prüft wie die CI
   (`check-content`, `npm test`, Build) und
   übernimmt die Änderung dann ohne Pull Request nach main (Entscheid 7.12.2026). Danach startet er
-  den Upload, ausser `DEPLOY_PAUSED` ist gesetzt. Online nach meist 5 bis 10 Minuten.
+  den Upload, ausser `DEPLOY_PAUSED` ist gesetzt, und die CI auf main ([betrieb.md](betrieb.md), «CI
+  nach Commits aus Actions»). Online nach meist 5 bis 10 Minuten.
 - **Was sich geändert hat** (Supervision CE3): Liste «Feld, vorher, neu» in der Zusammenfassung des
   Laufs und im Commit-Text; unter «Konto» im Zugang die letzten Läufe mit Link.
 - **Abgelehnt:** Findet eine Prüfung etwas, bleibt main unverändert und online der bisherige Text. Der
@@ -118,6 +119,11 @@ Unter `https://politmap.ch/redaktion/` läuft derselbe Editor mit Anmeldung. Ein
   gleichzeitig geändert hat). Jeder Entwurf nennt pro Seite den Hash der Datei, die der Editor geladen
   hatte; weicht main davon ab (z. B. neuer Name in allen Texten), lehnt der Workflow ab, statt das Neuere
   zu überschreiben. Dann Editor neu laden und die Änderung noch einmal machen.
+- **«Bitte noch einmal veröffentlichen»:** Haben sich auf main seit dem Start die Prüfregeln für die
+  Texte im Entwurf geändert (Seitentexte: `check-content.mjs`, `rules.ts`, `schema.json`; KI-Texte:
+  `TEXTE_REGELN` und `CHECKS_REGELN` in `inhalte.yml`), übernimmt der Workflow nichts, damit kein nach alten Regeln
+  geprüfter Text nach main kommt. Einfach noch einmal veröffentlichen; andere Änderungen auf main
+  stören nicht, ausser an den Dateien des Entwurfs (dann Editor neu laden, siehe oben).
 - **Sicherheit** (Vorschlag Deploy-Thread, 7.12.2026): Das Hosting hält nur ein Token mit
   «Actions: Read and write», kein Schreibrecht auf den Code. Den Commit macht GitHub selbst, im Job ohne
   fremde Pakete, und nur mit Dateien unter `web/src/content/seiten/`. Wer das Hosting übernimmt, kann
