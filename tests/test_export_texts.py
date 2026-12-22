@@ -1,8 +1,12 @@
 """KI-Texte im Export: Abbildung und Ausschlussgründe (pipeline/export/texts.py)."""
 
 import copy
+from types import SimpleNamespace
 
+from pipeline.export import texts as export_texts
 from pipeline.export.texts import BusinessTexts, export_record
+from pipeline.paths import ROOT
+from pipeline.texts import store
 from pipeline.texts.source import BusinessSource
 
 SOURCE = BusinessSource(
@@ -114,8 +118,6 @@ def test_export_names_the_file(tmp_path):
     """texts.fileHash: die ersten 12 Hex-Zeichen (klein) des SHA-256 über die Bytes der Datei,
     aus der exportiert wurde; auch in Legislatur und Sachbereich (compact)."""
     import hashlib
-
-    from pipeline.texts import store
 
     digest = "ABCDEF0123456789" + "0" * 48
     out, _ = export_record(_record(), SOURCE, file_hash=digest)
@@ -240,3 +242,33 @@ def test_export_needs_federal_council_position_in_easy_language():
     out, _ = export_record(record(True), SOURCE)
     assert out["checks"]["withheld"] == ["summary"]
     assert out["summaryEasy"]["it"][1]["facts"][0]["field"] == "responseProposal"
+
+
+def test_load_reads_every_committed_file(monkeypatch):
+    """Einmal die echten Ordner ganz (die übrigen Tests laden leere, tests/conftest.py): Jede
+    Datei lässt sich exportieren oder hat einen Grund. Ohne Rohdaten gilt die gespeicherte
+    Quelle als aktuell, damit die Abbildung über alle Texte läuft."""
+    content, vorlagen = ROOT / "content" / "businesses", ROOT / "content" / "vorlagen"
+    sources: dict = {}
+    read = store.all_records_hashed
+
+    def with_sources(folder):
+        records = read(folder)
+        if folder == content:
+            for record, _ in records:
+                digest = (record.get("source") or {}).get("hash")
+                sources[int(record["id"])] = SimpleNamespace(hash=lambda digest=digest: digest)
+        return records
+
+    monkeypatch.setattr(export_texts, "load_sources", lambda *a, **k: sources)
+    monkeypatch.setattr(store, "all_records_hashed", with_sources)
+    texts = BusinessTexts.load([], content, vorlagen=vorlagen)
+    for folder, exported, skipped in (
+        (content, texts.texts, texts.skipped),
+        (vorlagen, texts.vorlagen, texts.vorlagen_skipped),
+    ):
+        ids = {int(p.stem) for p in folder.glob("*.yaml")}
+        assert ids and set(exported) | set(skipped) == ids
+        assert not set(exported) & set(skipped)
+    assert texts.texts
+    assert not {"nicht in den Rohdaten", "Quelle geändert"} & set(texts.skipped.values())

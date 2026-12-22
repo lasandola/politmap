@@ -3,6 +3,9 @@
 import json
 from pathlib import Path
 
+# «Heute» in Tests mit der Fixture fixed_today (tests/conftest.py)
+TODAY = "2026-12-20"
+
 INITIAL = {
     "de": (
         "<h2><strong>Medienmitteilung des Bundesrates vom 05.06.2026</strong></h2>"

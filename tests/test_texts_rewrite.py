@@ -4,6 +4,7 @@ import copy
 import json
 
 import httpx
+import pytest
 
 from pipeline.texts import run as runner
 from pipeline.texts import store
@@ -19,7 +20,9 @@ from pipeline.texts.settings import TextSettings, load_text_settings
 from pipeline.texts.source import member_names
 from tests.test_texts_generate import TEXTS, answer, check_answer, fake_server, source, wire  # noqa: F401
 from tests.test_texts_run import _systems, api, raw  # noqa: F401
+from tests.texts_fixtures import TODAY
 
+pytestmark = pytest.mark.usefixtures("fixed_today")
 SETTINGS = load_text_settings()
 WRITER, CHECKER = SETTINGS.model("gemma-4-31b"), SETTINGS.model("mistral-small-4")
 FIXED = "Der Bundesrat will das Testgesetz anpassen."
@@ -351,14 +354,8 @@ def test_accepted_rewrite_dates_the_text(api, raw, tmp_path):  # noqa: F811
     store.write(earlier, content)
     _run(SETTINGS, raw, content)
     gen = store.load(20260001, content)["generated"]
-    assert gen["date"] == _today() and gen["firstDate"] == "2026-12-01"
+    assert gen["date"] == TODAY and gen["firstDate"] == "2026-12-01"
     assert gen["configVersion"] == SETTINGS.version
-
-
-def _today() -> str:
-    from datetime import date
-
-    return date.today().isoformat()
 
 
 def test_budget_before_rewrite_is_reported(api, raw, tmp_path, capsys):  # noqa: F811

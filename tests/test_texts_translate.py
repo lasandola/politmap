@@ -6,7 +6,6 @@ import copy
 import json
 import re
 import time
-from datetime import date
 
 import httpx
 import pytest
@@ -36,9 +35,10 @@ from tests.test_texts_generate import (
 )
 from tests.test_texts_rewrite import CHECKER, SETTINGS, WRITER, _settings
 from tests.test_texts_run import _systems, api, raw  # noqa: F401
+from tests.texts_fixtures import TODAY
 
 BID = 20260001
-TODAY = date.today().isoformat()
+pytestmark = pytest.mark.usefixtures("fixed_today")
 NEW_FR = "Le Conseil fédéral veut modifier la loi sur les tests sur un point."
 NEW_IT = "Il Consiglio federale vuole modificare la legge sui test su un punto."
 HAND_FR = "Les communes recevraient jusqu'à 1500 francs par année."

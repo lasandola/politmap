@@ -6,6 +6,7 @@ Belege, Prüfungen und Herkunft. Geprüfte Texte werden nie automatisch übersch
 
 import hashlib
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -26,6 +27,16 @@ ORDER = (
     "source",
     "generated",
 )
+
+
+# libyaml liest viel schneller als der reine Python-Loader und liefert dasselbe;
+# ohne libyaml (PyYAML aus den Quellen gebaut) geht es mit SafeLoader weiter.
+_Loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def load_yaml(text: str) -> Any:
+    """Wie yaml.safe_load, mit libyaml, wenn vorhanden."""
+    return yaml.load(text, Loader=_Loader)
 
 
 class _Dumper(yaml.SafeDumper):
@@ -74,7 +85,7 @@ def write(record: dict, folder: Path = CONTENT) -> Path:
 
 
 def read(path: Path) -> dict:
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+    return load_yaml(path.read_text(encoding="utf-8"))
 
 
 def load(business_id: int, folder: Path = CONTENT) -> dict | None:
@@ -97,7 +108,7 @@ def all_records_hashed(folder: Path = CONTENT) -> list[tuple[dict, str]]:
     out = []
     for path in sorted(folder.glob("*.yaml")):
         data = path.read_bytes()
-        out.append((yaml.safe_load(data.decode("utf-8")), hashlib.sha256(data).hexdigest()))
+        out.append((load_yaml(data.decode("utf-8")), hashlib.sha256(data).hexdigest()))
     return out
 
 

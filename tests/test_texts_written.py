@@ -47,6 +47,7 @@ from tests.test_texts_hand_facts import (
 from tests.test_texts_rewrite import CHECKER, SETTINGS, WRITER
 from tests.test_texts_run import _systems, api  # noqa: F401
 
+pytestmark = pytest.mark.usefixtures("fixed_today")
 KINDS = list(TEXT_KINDS)
 LANGS = list(SETTINGS.languages)
 LABELS = {k: m["label"] for k, m in SETTINGS.raw["models"].items() if m.get("label")}

@@ -125,9 +125,11 @@ TOPIC_MUTATIONS = [
     (_reverse_business, ("P4", "topic_field_stats_order")),
     (_drop_business, ("P2", "topic_field_stats")),
 ]
+# Feste Namen: Funktionsadressen im Namen wären in jedem Prozess anders (pytest -n)
+TOPIC_IDS = [fn.__name__.strip("_") for fn, _ in TOPIC_MUTATIONS]
 
 
-@pytest.mark.parametrize(("mutate", "expected"), TOPIC_MUTATIONS, ids=lambda x: str(x))
+@pytest.mark.parametrize(("mutate", "expected"), TOPIC_MUTATIONS, ids=TOPIC_IDS)
 def test_topic_mutations_detected(topic_config, tmp_path, mutate, expected):
     report = _build(write_snapshot(tmp_path / "raw"))
     bad = copy.deepcopy(report)

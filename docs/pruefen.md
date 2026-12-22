@@ -1,7 +1,19 @@
 # Prüfwege und Testdaten
 
-Stand: 9. Dezember 2026. Wer prüft: der Agent `reviewer` (nur prüfen und berichten) und vor jedem
+Stand: 22. Dezember 2026. Wer prüft: der Agent `reviewer` (nur prüfen und berichten) und vor jedem
 Commit die Tests aus `CLAUDE.md`.
+
+## Python-Tests
+
+- `uv run pytest -q` läuft in einem Prozess, `uv run pytest -q -n auto` parallel mit einem Prozess pro Kern
+  (pytest-xdist, so in `ci.yml`). Tests schreiben darum nur unter `tmp_path`, nehmen freie Ports und
+  haben in `parametrize` feste Namen (keine Adressen, keine ungeordneten Mengen).
+- KI-Texte: `tests/conftest.py` stellt `store.CONTENT` und `vorlagen.CONTENT` auf leere Ordner, weil
+  `BusinessTexts.load` sonst pro Aufruf rund 2000 Dateien liest. Die echten Dateien prüfen
+  `test_texts_content.py`, `test_vorlagen_content.py`, `test_texts_check_files.py` und einmal ganz über den
+  Export `test_export_texts.py::test_load_reads_every_committed_file`.
+- Datum: Erwartet ein Test das heutige Datum in einem KI-Text, nimmt er `TODAY` aus
+  `tests/texts_fixtures.py` und die Fixture `fixed_today`, nie `date.today()` (sonst rot über Mitternacht).
 
 ## Testdaten
 
