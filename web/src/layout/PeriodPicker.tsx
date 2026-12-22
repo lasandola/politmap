@@ -1,10 +1,12 @@
 import { type ReactNode, useId, useState } from 'react'
 import { useI18n } from '../i18n'
 import type { Messages } from '../i18n'
+import { groupInLegislature } from '../lib/councilTarget'
 import { type LegGrid, SEASONS, legSteps, legislatureGrid, periodSessions, sessionSteps } from '../lib/period'
 import {
   type CouncilSlug,
   carriedSearch,
+  groupPath,
   legBusinessesPath,
   legislaturePagePath,
   navigate,
@@ -22,14 +24,15 @@ import { CheckIcon, Chevron, PopCard } from './Pop'
 import { moveByKeys, usePop } from '../lib/usePop'
 
 // Art der Seite: ein Wechsel bleibt auf derselben Art Seite
-export type PeriodKind = 'session' | 'report' | 'businesses' | 'votes' | 'workshop'
+export type PeriodKind = 'session' | 'report' | 'businesses' | 'votes' | 'workshop' | 'group'
 
 interface Props {
   kind: PeriodKind
   sessions: IndexedSession[] // beide Räte, wie im Index
   scope: string // Session ('5216') oder Legislatur ('leg52')
-  // Seiten eines Rats (Ratsseite, Abstimmungen, Werkstatt): nur Sessionen dieses Rats
+  // Seiten eines Rats (Ratsseite, Fraktion, Abstimmungen, Werkstatt): nur Sessionen dieses Rats
   council?: CouncilSlug
+  group?: string // Fraktionscode klein, nur mit kind='group': Ziel ist dieselbe Fraktion
   // Name der gewählten Session, solange der Index lädt (sonst aus dem Index)
   name?: string
 }
@@ -41,8 +44,9 @@ interface Props {
 // Feld ist ein Link auf dieselbe Art Seite. Thema und Darstellung der Adresse bleiben beim Wechsel,
 // die Listenfilter nicht (carriedSearch).
 // Auch die Werkstatt hat Umschalter und «Ganze Legislatur»: die Legislaturseite eines Rats verlinkt
-// die Werkstatt der Legislatur, der Weg zurück zur Legislatur bleibt so im Wähler.
-export function PeriodPicker({ kind, sessions, scope, council, name: given }: Props) {
+// die Werkstatt der Legislatur, der Weg zurück zur Legislatur bleibt so im Wähler. Auf der Fraktionsseite
+// führt jeder Wechsel zur selben Fraktion.
+export function PeriodPicker({ kind, sessions, scope, council, group = '', name: given }: Props) {
   const { lang, m } = useI18n()
   const pop = usePop()
   const labelId = useId()
@@ -52,8 +56,10 @@ export function PeriodPicker({ kind, sessions, scope, council, name: given }: Pr
   const [today] = useState(() => zurichDay(new Date()))
   const nrIndex = useCouncilIndex('nr')
   const srIndex = useCouncilIndex('sr')
-  const perCouncil = kind === 'report' || kind === 'votes' || kind === 'workshop'
-  const own = periodSessions(sessions, perCouncil ? (council ?? 'nr') : null)
+  const perCouncil = kind === 'report' || kind === 'votes' || kind === 'workshop' || kind === 'group'
+  const all = periodSessions(sessions, perCouncil ? (council ?? 'nr') : null)
+  // Fraktionsseite: nur Legislaturen, in denen es die Fraktion gibt
+  const own = kind === 'group' ? all.filter((s) => groupInLegislature(council === 'sr' ? srIndex : nrIndex, s.legislature, group)) : all
   const isLeg = /^leg\d+$/.test(scope)
   const steps = sessionSteps(own, scope)
   const legNo = isLeg ? Number(scope.slice(3)) : (steps.current?.legislature ?? Math.floor(Number(scope) / 100))
@@ -78,6 +84,7 @@ export function PeriodPicker({ kind, sessions, scope, council, name: given }: Pr
     if (kind === 'businesses') return sessionBusinessesPath(lang, sc)
     if (kind === 'votes') return sectionPath(lang, 'votes', c, sc)
     if (kind === 'workshop') return workshopPath(lang, c, sc)
+    if (kind === 'group') return groupPath(lang, c, sc, group)
     return reportPath(lang, c, sc)
   }
   const legPath = (n: number) => {
@@ -86,6 +93,7 @@ export function PeriodPicker({ kind, sessions, scope, council, name: given }: Pr
     if (kind === 'businesses') return legBusinessesPath(lang, n)
     if (kind === 'votes') return sectionPath(lang, 'votes', c, `leg${n}`)
     if (kind === 'workshop') return workshopPath(lang, c, `leg${n}`)
+    if (kind === 'group') return groupPath(lang, c, `leg${n}`, group)
     return reportPath(lang, c, `leg${n}`)
   }
   const scopeOf = (s: IndexedSession) => splitSessionId(s.id).scope

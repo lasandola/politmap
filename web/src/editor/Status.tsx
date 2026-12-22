@@ -219,7 +219,7 @@ export function Status({ session, onSwitch }: { session: Session | null; onSwitc
               {data.errors.recent && <p className="sd-problem">Läufe teilweise nicht abrufbar: {data.errors.recent}</p>}
             </Section>
 
-            <Section id="sd-runs" title="Läufe heute" lead="Jeder Punkt ist ein Lauf auf GitHub, Zürcher Zeit. Die Liste darunter öffnet jeden Lauf.">
+            <Section id="sd-runs" title="Läufe heute" lead="Jeder Punkt ist ein Lauf auf GitHub, Schweizer Zeit. Die Liste darunter öffnet jeden Lauf.">
               <Timeline view={timeline(data, now)} problem={data.errors.runs} />
             </Section>
 

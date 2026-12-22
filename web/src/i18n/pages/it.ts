@@ -515,7 +515,7 @@ const pages: PageMessages = {
         unknown: 'Un codice sconosciuto interrompe l’elaborazione, invece di contare in modo sbagliato in silenzio.',
         sums: (nr, sr) =>
           `Per ogni votazione i voti individuali devono corrispondere, codice per codice, al risultato indicato dall’interfaccia stessa. Non ci sono mai più voti individuali che seggi${nr != null && sr != null ? ` (${nr} o ${sr})` : ''}. Altrimenti l’elaborazione si interrompe e nulla viene pubblicato.`,
-        final: 'Un bilancio è concluso solo se il download è avvenuto dopo l’ultimo giorno di sessione (ora di Zurigo). Prima è provvisorio.',
+        final: 'Un bilancio è concluso solo se il download è avvenuto dopo l’ultimo giorno di sessione (ora svizzera). Prima è provvisorio.',
         checks:
           'Il secondo programma non condivide codice con l’analisi. Ricalcola dai dati grezzi la cifra chiave, la classificazione di ogni votazione e le posizioni dei gruppi, e verifica regole come «nessuna quota sotto il minimo» e «ogni citazione di un testo IA figura alla lettera nella fonte». Un errore blocca una pubblicazione automatica.',
       },
@@ -527,11 +527,11 @@ const pages: PageMessages = {
       },
       lead: (times, weekday, weeklyTime, checks = null) =>
         times && checks
-          ? `Durante una sessione verifichiamo dalle ${checks.from} alle ${checks.until} (ora di Zurigo) ogni ${checks.interval} minuti se ci sono nuove votazioni, e scarichiamo i dati solo in quel caso. Se una seduta si prolunga, continuiamo finché arrivano nuove votazioni. Inoltre scarichiamo tutto ogni giorno alle ${times}, e un’ultima volta il giorno dopo la fine della sessione. Fuori sessione una volta alla settimana${
+          ? `Durante una sessione verifichiamo dalle ${checks.from} alle ${checks.until} (ora svizzera) ogni ${checks.interval} minuti se ci sono nuove votazioni, e scarichiamo i dati solo in quel caso. Se una seduta si prolunga, continuiamo finché arrivano nuove votazioni. Inoltre scarichiamo tutto ogni giorno alle ${times}, e un’ultima volta il giorno dopo la fine della sessione. Fuori sessione una volta alla settimana${
               weekday && weeklyTime ? `, il ${weekday} alle ${weeklyTime}` : ''
             }.`
           : times
-          ? `Durante una sessione scarichiamo i dati ogni giorno alle ${times} (ora di Zurigo), e un’ultima volta il giorno dopo la fine della sessione. Fuori sessione una volta alla settimana${
+          ? `Durante una sessione scarichiamo i dati ogni giorno alle ${times} (ora svizzera), e un’ultima volta il giorno dopo la fine della sessione. Fuori sessione una volta alla settimana${
               weekday && weeklyTime ? `, il ${weekday} alle ${weeklyTime}` : ''
             }.`
           : 'Durante una sessione scarichiamo i dati più volte al giorno, fuori sessione una volta alla settimana.',
@@ -634,18 +634,43 @@ const pages: PageMessages = {
       today: 'oggi',
       tomorrow: 'domani',
       yesterday: 'ieri',
+      date: (weekday, day) => `${weekday} ${day}`,
       wait: 'Lo stato attuale del controllo appare non appena la pagina è caricata nel browser.',
     },
     today: {
       title: 'Aggiornamenti oggi',
-      sub: 'Quando scarichiamo i dati e se il controllo è in corso. Orari di Zurigo.',
-      noSessionDay: 'Oggi non è un giorno di sessione. Ecco come si svolge un giorno di sessione.',
+      sub: 'Quando scarichiamo i dati e se il controllo è in corso. Ora svizzera.',
+      weekTitle: 'Aggiornamenti questa settimana',
+      hint: {
+        neutral: 'Ecco come si svolge un giorno di sessione.',
+        session: 'Oggi è un giorno di sessione: aggiornamenti completi a orari fissi e, nel frattempo, controllo di nuove votazioni.',
+        closing: 'La sessione è terminata ieri. Oggi ci sono solo gli aggiornamenti completi, senza controllo nel frattempo.',
+        closingGrace: (until) =>
+          `La sessione è terminata ieri, la proroga dura ancora${until ? ` fino alle ${until}` : ''}. Poi oggi ci saranno solo gli aggiornamenti completi.`,
+        closingDone: (next) => `La sessione è terminata ieri, gli aggiornamenti completi di oggi sono passati. Il prossimo è previsto ${next}.`,
+        night: (until) => `La proroga di ieri dura ancora${until ? ` fino alle ${until}` : ''}. Poi oggi comincia un nuovo giorno di sessione.`,
+        week: (next) => `Fino alla prossima sessione basta un aggiornamento completo alla settimana. Il prossimo è previsto ${next}.`,
+        sample: 'Oggi non è un giorno di sessione. Ecco come si svolge un giorno di sessione.',
+      },
+      at: {
+        today: (time) => `oggi alle ${time}`,
+        day: (weekday, day, time) => `${weekday} ${day} alle ${time}`,
+      },
       aria: (times, n, from, until) =>
         `Aggiornamenti in un giorno di sessione: aggiornamenti completi alle ${times}, nel frattempo controllo ogni ${n} minuti dalle ${from} alle ${until}, poi proroga finché si vota.`,
+      ariaClosing: (times) => `Giorno dopo la fine della sessione: aggiornamenti completi alle ${times}, senza controllo nel frattempo.`,
+      ariaWeek: (from, to) => `Aggiornamenti completi previsti da ${from} a ${to}.`,
+      ariaWeekly: (at) => `Aggiornamento settimanale ${at}.`,
+      ariaDays: (days, times) => `Giorni di sessione ${days}: aggiornamenti alle ${times}, controllo nel frattempo.`,
+      ariaAfter: (day, times) => `Giorno dopo la fine della sessione, ${day}: aggiornamenti alle ${times}.`,
+      ariaNext: (at) => `Prossimo aggiornamento completo ${at}.`,
       now: (t) => `ora ${t}`,
+      next: (t) => `prossimo ${t}`,
       legend: {
         full: 'Aggiornamento completo: scaricare, calcolare, verificare, pubblicare',
         check: 'Controllo: ci sono nuove votazioni?',
+        small: (times) => `Aggiornamento completo alle ${times}`,
+        sessionDay: 'Giorno di sessione',
         window: (from, until) => `Finestra di controllo ${from}–${until}`,
         grace: 'Proroga, finché la Camera vota ancora',
       },
