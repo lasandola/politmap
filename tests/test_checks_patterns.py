@@ -632,7 +632,10 @@ def test_majority_side_pipeline_output_passes(legislature, tmp_path):
     """Jeder Bericht und der Index tragen majoritySide; die Nachrechnung (P2 aus den
     Rohdaten, P4 aus dem Export) stimmt überein, Legislatur gleich Summe der Sessionen."""
     raw, reports, index = legislature
-    for rid, rep in reports.items():
+    # Neuere Fassungen offener Geschäfte (Regeln 0.18.0) sind kein Bericht, bleiben aber im Export
+    no_report = {rid for rid, rep in reports.items() if rep.get("kind") == "openBusinesses"}
+    assert no_report == {"nr-leg52-open"}
+    for rid, rep in ((r, x) for r, x in reports.items() if r not in no_report):
         ms = rep["majoritySide"]
         assert ms is not None and ms["counted"] == rep["totals"]["counted"], rid
     assert _leg(index)["majoritySide"] == reports["nr-leg52"]["majoritySide"]

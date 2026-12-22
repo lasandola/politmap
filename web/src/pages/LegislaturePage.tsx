@@ -9,6 +9,7 @@ import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { NumLink } from '../layout/NumLink'
 import { PeriodPicker } from '../layout/PeriodPicker'
+import { councilCrumbs } from '../lib/crumbs'
 import { withStand } from '../lib/dataStatus'
 import { deckLead } from '../lib/deckText'
 import { useSwitchAnnounce } from '../lib/glide'
@@ -22,6 +23,7 @@ import { filterSearch } from '../lib/voteFilter'
 import { AgreementLadder } from '../viz/AgreementLadder'
 import { CouncilPatternCard } from '../viz/CouncilPatternCard'
 import { CrossTrend } from '../viz/CrossTrend'
+import { GeschlossenFigure, Nugget } from '../viz/Nugget'
 import { LegislaturNugget } from '../viz/NuggetPlaces'
 import { SessionDeck } from '../viz/SessionDeck'
 import type { IndexedSession } from '../lib/sessions'
@@ -89,7 +91,7 @@ export function LegislaturePage({ report, council, scope, sessions, title }: Pro
     <main className="page rd-page legislature" id="main">
       <PageHero
         id="leg-h"
-        crumbs={[{ label: m.crumbs.report(council_, legLabel) }]}
+        crumbs={councilCrumbs(lang, m, report, council, scope)}
         tags={<StandCapsule heads={standHeads} />}
         title={m.bilanz.kicker(council_, legLabel)}
         titleAside={<CouncilSwitch council={council} scope={scope} />}
@@ -171,6 +173,7 @@ export function LegislaturePage({ report, council, scope, sessions, title }: Pro
         <div className="card card-l rd-pad">
           <UnityBars report={report} />
         </div>
+        <Nugget id="geschlossen" figure={() => <GeschlossenFigure />} />
       </PageSection>
 
       {(perSession.length > 0 || (report.topicFields?.fields.length ?? 0) > 0) && (

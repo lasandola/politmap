@@ -1,4 +1,4 @@
-"""Qualifiziertes Mehr (Regeln 0.18.0) und Hinweis zur Dringlichkeit über beide Räte.
+"""Qualifiziertes Mehr (Regeln 0.19.0) und Hinweis zur Dringlichkeit über beide Räte.
 
 Erwartete Werte von Hand nach docs/methode.md «Ergebnis einer Abstimmung» und
 config/checks.yaml urgency_hint, nicht aus dem Code. Jede Prüfung mit Mutationsprobe.
@@ -150,7 +150,7 @@ def test_urgency_mutation_rules_0170_warns_for_25062():
 
 
 def test_urgency_unknown_wording_warns():
-    """Anderer Wortlaut im SR (nicht erkannt) ergibt den Hinweis auch mit 0.18.0."""
+    """Anderer Wortlaut im SR (nicht erkannt) ergibt den Hinweis auch mit 0.19.0."""
     f = Findings()
     assert check_urgency(_reports("Art. 4 Dringlichkeit"), RULES, urgency_patterns(), f) == 1
 

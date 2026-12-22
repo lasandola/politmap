@@ -5,7 +5,7 @@ Hat ein Geschäft in einem Rat eine Abstimmung, die das qualifizierte Mehr verla
 auf Dringlichkeit hinweist (`urgency_hint.patterns`), und im anderen Rat in derselben Legislatur
 Abstimmungen, aber keine solche, ist das eine Warnung: Vermutlich hat die Dringlichkeitsklausel
 im anderen Rat einen Wortlaut, den die Muster nicht erkennen (so SR 10530 zu 25.062 vor Regeln
-0.18.0). Ändert keine Zahl und sperrt nichts.
+0.19.0). Ändert keine Zahl und sperrt nichts.
 
 Grundlage sind die Sessionsberichte (Art `session`) im Lauf: `council`, `legislature`, je
 Abstimmung `businessId` und `subject.de` (der Gegenstand der deutschen Antwort, unverändert; P2

@@ -89,7 +89,7 @@ export function addDays(day: string, n: number): string {
   d.setUTCDate(d.getUTCDate() + n)
   return d.toISOString().slice(0, 10)
 }
-const weekdayOf = (day: string) => ((new Date(`${day}T12:00:00Z`).getUTCDay() + 6) % 7) + 1
+export const weekdayOf = (day: string) => ((new Date(`${day}T12:00:00Z`).getUTCDay() + 6) % 7) + 1
 
 // Sessionstag: jeder Tag in einer Session, vom ersten bis zum letzten Tag (auch das Wochenende
 // dazwischen, wie deploy/zeitplan-ausloeser.php und monitor due)
@@ -115,18 +115,60 @@ function lastVoteOn(day: string, sessions: ScheduleSession[]): number | null {
   return ts.length ? Math.max(...ts) : null
 }
 
-// Nächster voller Lauf ab jetzt: an Sessionstagen und am Tag nach dem Sessionsende zu den
-// sessionTimes, sonst der wöchentliche Lauf. Höchstens drei Wochen voraus.
-function nextFullRun(input: ScheduleInput, today: string, minute: number): { day: string; time: string } | null {
-  const times = [...input.sessionTimes].sort()
-  const afterEnd = new Set(input.sessions.map((s) => addDays(s.end, 1)))
+// Geplanter voller Lauf eines Tags; kind sagt, aus welchem Teil des Zeitplans er stammt
+export interface PlannedRun {
+  time: string // «HH:MM», Zürich
+  kind: 'session' | 'closing' | 'weekly'
+}
+
+// Tag nach dem Ende einer Session, selbst kein Sessionstag
+export function isClosingDay(day: string, sessions: ScheduleSession[]): boolean {
+  return !isSessionDay(day, sessions) && sessions.some((s) => addDays(s.end, 1) === day)
+}
+
+type RunInput = Pick<ScheduleInput, 'sessionTimes' | 'weekly' | 'sessions'>
+
+// Volle Läufe eines Tags nach Zeitplan: an Sessionstagen und am Tag nach dem Sessionsende zu den
+// sessionTimes, sonst der wöchentliche Lauf an seinem Wochentag. Geplant heisst nicht erledigt.
+export function runsOn(day: string, input: RunInput): PlannedRun[] {
+  const kind = isSessionDay(day, input.sessions) ? 'session' : isClosingDay(day, input.sessions) ? 'closing' : null
+  if (kind) return [...input.sessionTimes].sort().map((time) => ({ time, kind }))
+  return input.weekly && weekdayOf(day) === input.weekly.isoWeekday ? [{ time: input.weekly.time, kind: 'weekly' }] : []
+}
+
+// Nächster voller Lauf ab jetzt, höchstens drei Wochen voraus
+function nextFullRun(input: RunInput, today: string, minute: number): { day: string; time: string } | null {
   for (let i = 0; i < 21; i++) {
     const day = addDays(today, i)
-    const list = isSessionDay(day, input.sessions) || afterEnd.has(day) ? times : input.weekly && weekdayOf(day) === input.weekly.isoWeekday ? [input.weekly.time] : []
-    const next = list.find((t) => i > 0 || toMinute(t) > minute)
-    if (next) return { day, time: next }
+    const next = runsOn(day, input).find((r) => i > 0 || toMinute(r.time) > minute)
+    if (next) return { day, time: next.time }
   }
   return null
+}
+
+// Ansicht der Grafik auf der Seite Daten nach Zürcher Tag: Sessionstag, Tag nach dem Sessionsende
+// oder Woche. Ohne wöchentlichen Lauf im Export bleibt der Ablauf eines Sessionstags als Beispiel.
+export type CheckView = 'session' | 'closing' | 'week' | 'sample'
+export function checkView(today: string, input: RunInput): CheckView {
+  if (isSessionDay(today, input.sessions)) return 'session'
+  if (isClosingDay(today, input.sessions)) return 'closing'
+  return input.weekly ? 'week' : 'sample'
+}
+
+export interface WeekDay {
+  day: string
+  sessionDay: boolean
+  runs: PlannedRun[]
+}
+
+// Acht Kalendertage vom letzten Wochentag des wöchentlichen Laufs (heute, falls heute) bis zum nächsten
+export function weekPlan(today: string, input: RunInput): WeekDay[] {
+  if (!input.weekly) return []
+  const start = addDays(today, -((weekdayOf(today) - input.weekly.isoWeekday + 7) % 7))
+  return Array.from({ length: 8 }, (_, i) => {
+    const day = addDays(start, i)
+    return { day, sessionDay: isSessionDay(day, input.sessions), runs: runsOn(day, input) }
+  })
 }
 
 export function checkStatus(now: Date, input: ScheduleInput, file: CheckFile | null): CheckStatus {

@@ -289,6 +289,12 @@ def _source_item(x: dict | None, **extra) -> dict | None:
     return {**extra, "url": x["url"], "downloadedAt": x.get("downloadedAt")}
 
 
+def _meeting(x: dict) -> dict:
+    """council und date einer Debatte, nur zusammen und nur gültig (sonst fehlen beide)."""
+    council, day = x.get("council"), _date_text(x.get("date"))
+    return {"council": council, "date": day} if vorl.valid_meeting(council, day) else {}
+
+
 def export_vorlagen(
     record: dict, cfg: dict, labels: dict[str, str] | None = None, file_hash: str | None = None
 ) -> tuple[dict | None, str]:
@@ -353,7 +359,7 @@ def export_vorlagen(
         if item := _source_item(d.get("fedlex"), kind="entwurf", draft=d.get("number")):
             fedlex.append(item | {"bbl": (d.get("fedlex") or {}).get("bbl")})
     bulletin = [
-        {"url": x["url"], "downloadedAt": x.get("downloadedAt")}
+        {"url": x["url"], "downloadedAt": x.get("downloadedAt"), **_meeting(x)}
         for x in src.get("bulletin") or []
         if isinstance(x, dict) and x.get("url")
     ]

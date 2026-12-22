@@ -4,7 +4,7 @@ Stand: 17. Dezember 2026. Gilt für das Hosting bei Metanet (Plesk, Apache, Uplo
 
 ## Ablauf
 
-1. Der **Zeitplan** (`zeitplan.yml`) ruft die Daten ab, rechnet und prüft sie. Nur mit grünem Prüfbericht entsteht ein Release (E-P12). Er startet zu festen Terminen und an Sessionstagen zusätzlich, wenn der Workflow **Prüfen** neue Abstimmungen meldet (unten, «Prüfen alle 15 Minuten»).
+1. Der **Zeitplan** (`zeitplan.yml`) ruft die Daten ab, rechnet und prüft sie. Nur mit grünem Prüfbericht entsteht ein Release (E-P12). Er startet zu festen Terminen und an Sessionstagen zusätzlich, wenn der Workflow **Prüfen** neue Abstimmungen meldet (unten, «Prüfen alle 15 Minuten»). Der erste Lauf des Tages ab 07:00 lädt auch die offenen Geschäfte früherer Sessionen neu.
 2. Danach startet der Workflow **Website** (`deploy.yml`). Er nimmt pro Rat und Legislatur den neusten Release `daten-<rat>-leg<n>-*`, der mit Code aus `main` gerechnet wurde. Session-Releases aus `run` zählen nie (Achse der Legislatur, Entscheid 6.12.2026). Testläufe von anderen Branches gehen nie online.
 3. Er prüft genau diese Dateien noch einmal mit `checks/` gegen ihre Rohdaten. Bei einem Fehler bricht er ab, und online bleibt der letzte gute Stand.
 4. Er baut die Website, trägt die erlaubten Skripte in die Server-Regeln ein (`python -m deploy csp`) und schreibt `data/status.json`, `data/abruf.json` (für den Auslöser, siehe «Prüfen alle 15 Minuten») und die Dateien des Dashboards «KI-Texte» (`redaktion/ki-texte.json` und den amtlichen Text unter `redaktion/quellen/`, siehe Redaktion).
@@ -124,6 +124,8 @@ Lokal geprüft mit Apache 2.4 (mod_rewrite, mod_headers, mod_ssl): Header, Umlei
 **Rauchtest rot «liefert den amtlichen Text der Redaktion ohne Anmeldung».** Eine Datei unter `redaktion/quellen/` ist öffentlich abrufbar (die Felder können Namen enthalten). Vorgehen wie oben: `DEPLOY_PAUSED` auf `true`, in Plesk den Ordner `redaktion/quellen/` im Ordner der Website löschen (das Dashboard zeigt dann «Amtlicher Text noch nicht da»), Ursache wie oben beheben, danach `DEPLOY_PAUSED` löschen.
 
 **Rauchtest rot «PHP-Quelltext der Passkey-Bibliothek» oder «passkey.js … weicht ab».** Die Server-Regeln von `/redaktion/` greifen nicht. Die Bibliothek ist öffentlicher Code ohne Geheimnisse, aber dieselbe Lücke kann andere Dateien unter `redaktion/` freigeben. Vorgehen wie beim Dashboard oben (Einrichtung, Schritt 2); Anmeldung mit Passwort und App-Code geht weiter.
+
+**Abruf offener Geschäfte scheitert oder dauert zu lange** (Log von «build»: «Warnung: Geschäft … nicht neu geladen» oder «Abruf offener Geschäfte abgebrochen, alter Stand bleibt»): Kein Eingriff nötig, der Lauf geht mit dem alten Stand weiter, `standAsOf` nennt dessen Abruf. Ohne ein einziges geladenes Geschäft versucht es der nächste Lauf des Tages wieder, sonst der Lauf vom nächsten Tag (ausserhalb der Session der nächste Wochenlauf). Abschalten: `open_businesses.enabled: false` in `config/schedule.yaml`, Version erhöhen, per PR; der letzte geladene Stand bleibt. Zeitlimit und Abbruch stehen im selben Block. Ablauf: [architektur.md](architektur.md), «Offene Geschäfte».
 
 **Zugang verloren oder verdächtig:** In Plesk das Passwort des FTP-Kontos neu generieren und das Secret `METANET_FTP_PASSWORD` ersetzen (bei SFTP: Zeile in `.ssh/authorized_keys` entfernen, neues Paar, Secret ersetzen). Bei Verdacht auch das Passwort des Hosting-Kontos und des GitHub-Kontos wechseln.
 

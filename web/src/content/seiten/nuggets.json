@@ -105,14 +105,14 @@
         "it": "Avanti e indietro finché i Consigli concordano."
       },
       "text": {
-        "de": "Beschliessen Nationalrat und Ständerat eine Vorlage unterschiedlich, geht sie mit den offenen Punkten an den anderen Rat zurück, bis beide übereinstimmen. Bleiben nach drei Beratungen in jedem Rat Differenzen, sucht eine Einigungskonferenz aus beiden Räten eine Lösung. Lehnt ein Rat ihren Antrag ab, wird das Geschäft abgeschrieben.",
-        "fr": "Si le Conseil national et le Conseil des États adoptent un projet dans des versions différentes, les points ouverts retournent à l’autre conseil jusqu’à ce que les deux concordent. S’il reste des divergences après trois examens dans chaque conseil, une conférence de conciliation des deux conseils cherche une solution. Si un conseil rejette sa proposition, l’objet est classé.",
-        "it": "Se il Consiglio nazionale e il Consiglio degli Stati adottano un progetto in versioni diverse, i punti aperti tornano all’altro Consiglio finché entrambi concordano. Se dopo tre deliberazioni in ciascun Consiglio restano divergenze, una conferenza di conciliazione dei due Consigli cerca una soluzione. Se un Consiglio respinge la sua proposta, l’oggetto è tolto dal ruolo."
+        "de": "Beschliessen Nationalrat und Ständerat eine Vorlage unterschiedlich, geht sie mit den offenen Punkten an den anderen Rat zurück. Bleiben nach drei Beratungen in jedem Rat Differenzen, sucht eine Einigungskonferenz aus beiden Räten eine Lösung. Lehnt ein Rat ihren Antrag ab, ist die Vorlage gescheitert; beim Budget gilt dann der tiefere Betrag.",
+        "fr": "Si les deux conseils adoptent des versions différentes d’un projet, il retourne à l’autre conseil avec les points en suspens. S’il reste des divergences après trois examens dans chaque conseil, une conférence de conciliation des deux conseils cherche une solution. Si un conseil rejette sa proposition, le projet échoue ; pour le budget, le montant le plus bas s’applique alors.",
+        "it": "Se i due Consigli adottano un progetto in versioni diverse, questo torna all’altro Consiglio con i punti in sospeso. Se dopo tre deliberazioni in ciascun Consiglio restano divergenze, una conferenza di conciliazione dei due Consigli cerca una soluzione. Se un Consiglio respinge la sua proposta, il progetto fallisce; per il preventivo vale allora l’importo più basso."
       },
       "source": {
-        "de": "Grundlage: Parlamentsgesetz, Art. 89 bis 93",
-        "fr": "Base : loi sur le Parlement, art. 89 à 93",
-        "it": "Base: legge sul Parlamento, art. da 89 a 93"
+        "de": "Grundlage: Parlamentsgesetz, Art. 89 bis 94",
+        "fr": "Base : loi sur le Parlement, art. 89 à 94",
+        "it": "Base: legge sul Parlamento, art. da 89 a 94"
       }
     },
     {
@@ -151,14 +151,14 @@
         "it": "Il Parlamento si riunisce a tappe."
       },
       "text": {
-        "de": "Die Räte tagen in der Regel viermal im Jahr während drei Wochen, der Nationalrat oft zusätzlich in einer Sondersession. Dazwischen bereiten die Kommissionen die Geschäfte vor. Politmap zieht nach jeder Session Bilanz.",
-        "fr": "En règle générale, les conseils siègent quatre fois par an pendant trois semaines, et le Conseil national souvent aussi en session spéciale. Entre-temps, les commissions préparent les objets. Politmap dresse le bilan après chaque session.",
-        "it": "Di regola i Consigli si riuniscono quattro volte all’anno per tre settimane, il Consiglio nazionale spesso anche in una sessione speciale. Nel frattempo le commissioni preparano gli oggetti. Politmap fa il bilancio dopo ogni sessione."
+        "de": "Die Räte tagen in der Regel viermal im Jahr während drei Wochen, der Nationalrat oft zusätzlich in einer Sondersession. Dazwischen bereiten die Kommissionen die Geschäfte vor. Politmap wertet laufend aus und zieht am Ende der Session Bilanz.",
+        "fr": "En règle générale, les conseils siègent quatre fois par an pendant trois semaines, et le Conseil national souvent aussi en session spéciale. Entre-temps, les commissions préparent les objets. Politmap analyse les votes en continu et dresse le bilan à la fin de la session.",
+        "it": "Di regola i Consigli si riuniscono quattro volte all’anno per tre settimane, il Consiglio nazionale spesso anche in una sessione speciale. Nel frattempo le commissioni preparano gli oggetti. Politmap analizza le votazioni in modo continuo e fa il bilancio alla fine della sessione."
       },
       "source": {
-        "de": "Grundlage: Bundesverfassung, Art. 151; Parlamentsgesetz, Art. 2",
-        "fr": "Base : Constitution fédérale, art. 151 ; loi sur le Parlement, art. 2",
-        "it": "Base: Costituzione federale, art. 151; legge sul Parlamento, art. 2"
+        "de": "Grundlage: Parlamentsgesetz, Art. 2; Faktenblatt «Sessionen» der Parlamentsdienste",
+        "fr": "Base : loi sur le Parlement, art. 2 ; fiche d’information « Sessions » des Services du Parlement",
+        "it": "Base: legge sul Parlamento, art. 2; scheda informativa «Sessioni» dei Servizi del Parlamento"
       }
     },
     {
@@ -205,6 +205,52 @@
         "de": "Grundlage: Bundesverfassung, Art. 145, 149 und 150",
         "fr": "Base : Constitution fédérale, art. 145, 149 et 150",
         "it": "Base: Costituzione federale, art. 145, 149 e 150"
+      }
+    },
+    {
+      "id": "schluss",
+      "question": {
+        "de": "Was ist eine Schlussabstimmung?",
+        "fr": "Qu’est-ce qu’un vote final ?",
+        "it": "Che cos’è una votazione finale?"
+      },
+      "title": {
+        "de": "Zweimal Ja, sonst gilt es nicht.",
+        "fr": "Deux fois oui, sinon rien n’est adopté.",
+        "it": "Due volte sì, altrimenti non vale."
+      },
+      "text": {
+        "de": "Sind sich beide Räte über den Text einig, stimmen sie am selben Tag ein letztes Mal über das Ganze ab. Sagt ein Rat Nein, kommt der Erlass nicht zustande, auch wenn der andere zustimmt. Nach zwei Ja ist bei Gesetzen in der Regel ein Referendum möglich.",
+        "fr": "Une fois d’accord sur le texte, les deux conseils votent le même jour une dernière fois sur l’ensemble. Si un conseil dit non, l’acte n’est pas adopté, même si l’autre l’approuve. Après deux oui, un référendum est en règle générale possible pour les lois.",
+        "it": "Quando i due Consigli concordano sul testo, votano lo stesso giorno un’ultima volta sul complesso. Se un Consiglio dice no, l’atto non è adottato, anche se l’altro lo approva. Dopo due sì, per le leggi è di regola possibile il referendum."
+      },
+      "source": {
+        "de": "Grundlage: Parlamentsgesetz, Art. 81; Bundesverfassung, Art. 141",
+        "fr": "Base : loi sur le Parlement, art. 81 ; Constitution fédérale, art. 141",
+        "it": "Base: legge sul Parlamento, art. 81; Costituzione federale, art. 141"
+      }
+    },
+    {
+      "id": "vorstoss",
+      "question": {
+        "de": "Motion oder Postulat: was ist der Unterschied?",
+        "fr": "Motion ou postulat : quelle est la différence ?",
+        "it": "Mozione o postulato: qual è la differenza?"
+      },
+      "title": {
+        "de": "Auftrag oder Prüfauftrag.",
+        "fr": "Mandat ou mandat d’examen.",
+        "it": "Mandato o mandato d’esame."
+      },
+      "text": {
+        "de": "Mit einer Motion beauftragt das Parlament den Bundesrat, ein Gesetz vorzulegen oder eine Massnahme zu treffen; in der Regel müssen beide Räte zustimmen. Bei einem Postulat genügt ein Rat: Der Bundesrat prüft das Anliegen und berichtet. Ein Ja ändert noch kein Gesetz.",
+        "fr": "Par une motion, le Parlement charge le Conseil fédéral de présenter une loi ou de prendre une mesure ; en règle générale, les deux conseils doivent l’approuver. Pour un postulat, un seul conseil suffit : le Conseil fédéral examine la demande et présente un rapport. Un oui ne modifie encore aucune loi.",
+        "it": "Con una mozione il Parlamento incarica il Consiglio federale di presentare una legge o di prendere una misura; di regola devono approvarla entrambi i Consigli. Per un postulato basta un Consiglio: il Consiglio federale esamina la richiesta e presenta un rapporto. Un sì non modifica ancora alcuna legge."
+      },
+      "source": {
+        "de": "Grundlage: Parlamentsgesetz, Art. 120, 121, 123 und 124",
+        "fr": "Base : loi sur le Parlement, art. 120, 121, 123 et 124",
+        "it": "Base: legge sul Parlamento, art. 120, 121, 123 e 124"
       }
     }
   ]

@@ -22,7 +22,7 @@ Die Schnittstelle liefert kein Feld «angenommen» oder «abgelehnt». Das Ergeb
 - **Einfaches Mehr:** mehr Ja als Nein.
 - **Qualifiziertes Mehr:** Ausgabenbremse und Dringlichkeit verlangen die Mehrheit aller Mitglieder des Rats, also mindestens 101 Ja im Nationalrat und 24 Ja im Ständerat (`outcome.qualified_majority_yes`). Erkannt wird es nur an Mustern im Gegenstand der Abstimmung (`outcome.qualified_patterns`): «Ausgabenbremse», «Dringlichkeitsklausel», «Dringlicherklärung», «Abstimmung über die Dringlichkeit» nur am Anfang des Gegenstands, und dieselben Begriffe auf Französisch und Italienisch. Bedeutungstexte zählen nicht, weil sie solche Wörter auch in anderen Zusammenhängen enthalten. Jede Erkennung wird protokolliert.
   - Regel zum Nachrechnen: Gegenstand = `subject` der Abstimmung aus der deutschen Antwort (`votes_de_p*.json`, auch wenn der Text französisch oder italienisch ist), unverändert (Leerzeichen am Rand bleiben), fehlt er, gilt der leere Text. Die Abstimmung verlangt das qualifizierte Mehr (`qualifiedMajority` = true, dazu `required` = Quorum des Rats), wenn mindestens ein Muster aus `outcome.qualified_patterns` als regulärer Ausdruck darin vorkommt (Python `re.search` auf dem Gegenstand in Kleinbuchstaben, `str.lower`; gleichwertig `re.search` mit `re.IGNORECASE`). Dann ist sie angenommen, wenn die Ja mindestens `outcome.qualified_majority_yes` des Rats erreichen, sonst abgelehnt, unabhängig von den Nein.
-  - Ab Regeln 0.18.0 (Entscheid 22.12.2026, «eng ergänzen»): zwei Muster dazu. `^\s*abstimmung über die dringlichkeit` fasst die Form des Ständerats («Abstimmung über die Dringlichkeit (Art. 4)»), nur am Anfang des Gegenstands: «Dringliche …» im Titel eines Entwurfs und Verweise wie «unter Vorbehalt des Beschlusses über Dringlichkeit» sind keine Abstimmung über die Dringlichkeit. `f(r?ei|rai)n aux? d[ée]pen` ersetzt `frein aux d[ée]penses` und fasst auch die Tippfehler der Rohdaten «frein au dépenses», «frein aux dépenes», «frain aux dépenses» und «fein aux dépenses». In der Legislatur 52 (Rohdaten bis 19.12.2026) erkennt 0.18.0 genau fünf Abstimmungen mehr als 0.17.0 (Ständerat 10530, Nationalrat 35112, 35254, 35265 und 35302), keine fällt weg. Ihr Ergebnis ändert sich nicht, weil die Ja das Quorum in beide Richtungen eindeutig erreichen bzw. verfehlen.
+  - Ab Regeln 0.19.0 (Entscheid 22.12.2026, «eng ergänzen»): zwei Muster dazu. `^\s*abstimmung über die dringlichkeit` fasst die Form des Ständerats («Abstimmung über die Dringlichkeit (Art. 4)»), nur am Anfang des Gegenstands: «Dringliche …» im Titel eines Entwurfs und Verweise wie «unter Vorbehalt des Beschlusses über Dringlichkeit» sind keine Abstimmung über die Dringlichkeit. `f(r?ei|rai)n aux? d[ée]pen` ersetzt `frein aux d[ée]penses` und fasst auch die Tippfehler der Rohdaten «frein au dépenses», «frein aux dépenes», «frain aux dépenses» und «fein aux dépenses». In der Legislatur 52 (Rohdaten bis 19.12.2026) erkennt 0.19.0 genau fünf Abstimmungen mehr als die Regeln davor (Ständerat 10530, Nationalrat 35112, 35254, 35265 und 35302), keine fällt weg. Ihr Ergebnis ändert sich nicht, weil die Ja das Quorum in beide Richtungen eindeutig erreichen bzw. verfehlen.
 - **Gleichstand** ohne Stichentscheid in den Daten: Das Ergebnis bleibt offen, und die Abstimmung wird ausgeschlossen (`filterReason: tie`).
 
 ## Position einer Fraktion
@@ -35,7 +35,7 @@ Die Geschlossenheit wird mit dem Agreement-Index nach Hix, Noury und Roland geme
 
 ## Filter
 
-Fast einstimmige Abstimmungen fallen weg. Massgeblich ist der Anteil der kleineren Seite an Ja + Nein, Enthaltungen zählen nicht mit. Die Schwelle steht in `filter.min_minority_share`. Entscheid vom 22.12.2026, ab Regeln 0.18.0: 5 % (vorher 10 %), damit Abstimmungen, in denen eine ganze kleine Fraktion allein dagegen stand, nicht wegfallen. Eine Abstimmung zählt, wenn min(Ja, Nein) / (Ja + Nein) mindestens diese Schwelle erreicht (Grenze eingeschlossen) und das Ergebnis bestimmt ist; ohne Ja und Nein ist der Anteil 0. Die Kernzahl wird zusätzlich für die Schwellen aus `filter.sensitivity_shares` gerechnet.
+Fast einstimmige Abstimmungen fallen weg. Massgeblich ist der Anteil der kleineren Seite an Ja + Nein, Enthaltungen zählen nicht mit. Die Schwelle steht in `filter.min_minority_share`. Entscheid vom 22.12.2026, ab Regeln 0.19.0: 5 % (vorher 10 %), damit Abstimmungen, in denen eine ganze kleine Fraktion allein dagegen stand, nicht wegfallen. Eine Abstimmung zählt, wenn min(Ja, Nein) / (Ja + Nein) mindestens diese Schwelle erreicht (Grenze eingeschlossen) und das Ergebnis bestimmt ist; ohne Ja und Nein ist der Anteil 0. Die Kernzahl wird zusätzlich für die Schwellen aus `filter.sensitivity_shares` gerechnet.
 
 ## Achse und Zentrum
 
@@ -132,9 +132,9 @@ Entscheide vom 11.12.2026 (neue Seitenstruktur). Jeder Rat wird weiterhin getren
 
 **Grundlage und Ablauf:**
 
-- Gelesen werden nur die Dateien `<rat>-<sessionId>.json` im Ordner (`<rat>` aus `config/councils.yaml`, klein: `nr`, `sr`; `<sessionId>` nur Ziffern) mit `kind` = `session` (fehlt `kind`, gilt `session`), und für `legislature-<n>.json` die Legislaturberichte `<rat>-leg<n>.json` (`<n>` nur Ziffern) mit `kind` = `legislature`. Kopfdateien (`.head.json`), Sachbereiche (`<rat>-leg<n>-t….json`) und Indexe nicht. Legislaturberichte zählen nie in `session-<id>.json`, `businesses/` oder `search-<lang>.json`.
+- Gelesen werden nur die Dateien `<rat>-<sessionId>.json` im Ordner (`<rat>` aus `config/councils.yaml`, klein: `nr`, `sr`; `<sessionId>` nur Ziffern) mit `kind` = `session` (fehlt `kind`, gilt `session`), und für `legislature-<n>.json` die Legislaturberichte `<rat>-leg<n>.json` (`<n>` nur Ziffern) mit `kind` = `legislature`. Dazu ab Regeln 0.18.0 die neueren Fassungen offener Geschäfte `<rat>-leg<n>-open.json` (nur für `status`, `drafts`, `stand` und `standAsOf` der Schalen und für `stand-<id>.json`, siehe «Stand heute je Vorlage und Vorstoss»). Kopfdateien (`.head.json`), Sachbereiche (`<rat>-leg<n>-t….json`) und Indexe nicht. Legislaturberichte zählen nie in `session-<id>.json`, `businesses/` oder `search-<lang>.json`.
 - Abbruch ohne neue Dateien (Exit ≠ 0), wenn ein Bericht doppelt vorkommt (zwei Dateien mit derselben `id`), der Dateiname nicht zu `id` und `council` passt, oder die Berichte einer Session bei `title`, `legislature`, `sessionType` oder `topicFields.version` voneinander abweichen (Vergleich des ganzen Werts, beim Titel alle Sprachen). Ebenso, wenn bei einem Legislaturbericht `id` nicht dem Dateinamen ohne `.json`, `council` (klein) nicht `<rat>` oder `legislature` nicht `<n>` entspricht, oder die Legislaturberichte einer Legislatur bei `title` oder `topicFields.version` voneinander abweichen.
-- Zuerst wird alles gerechnet, dann werden alte abgeleitete Dateien entfernt (`session-<Ziffern>.json`, `legislature-<Ziffern>.json`, `stories-<Ziffern>.json`, `search-<zwei Kleinbuchstaben>.json`, genau diese Muster, und der ganze Unterordner `businesses/`, auch Dateien früherer Formate wie `businesses/<businessId>.json` und `businesses/index.json`) und die neuen geschrieben. JSON wie die Berichte: UTF-8, Einrückung ein Leerzeichen, Umlaute unverändert, ohne Zeilenumbruch am Ende; nur der Suchindex ohne Einrückung (siehe unten). Gleiche Eingabe gibt Byte für Byte dieselbe Ausgabe.
+- Zuerst wird alles gerechnet, dann werden alte abgeleitete Dateien entfernt (`session-<Ziffern>.json`, `legislature-<Ziffern>.json`, `stories-<Ziffern>.json`, `stand-<Ziffern>.json`, `search-<zwei Kleinbuchstaben>.json`, genau diese Muster, und der ganze Unterordner `businesses/`, auch Dateien früherer Formate wie `businesses/<businessId>.json` und `businesses/index.json`) und die neuen geschrieben. JSON wie die Berichte: UTF-8, Einrückung ein Leerzeichen, Umlaute unverändert, ohne Zeilenumbruch am Ende; nur der Suchindex und `stand-<id>.json` ohne Einrückung (siehe unten). Gleiche Eingabe gibt Byte für Byte dieselbe Ausgabe.
 - Vollständigkeit: Jedes Geschäft mit Abstimmung und `topBusiness` haben einen Eintrag in `businesses` ihres Berichts (Sessions- und Legislaturberichte), jede Geschäftsnummer ist gesetzt, und jedes Themenfeld eines Geschäfts steht in `topicFields.fields`. Sonst bricht `monitor combine` ab, ohne Ersatzwerte.
 - Begriffe: «Geschäft mit Abstimmung» heisst mindestens eine Abstimmung im Bericht mit diesem `businessId`, gefiltert oder nicht. Abstimmungen mit `businessId` = null zählen nirgends, auch nicht bei den Schlussabstimmungen. «Gezählt» heisst `filtered` = false. Rat in den Dateien klein (`nr`, `sr`), Reihenfolge immer NR vor SR.
 - Abstimmungen eines Rats stehen nach `start` geordnet, bei gleichem Beginn nach `id` als Zahl. Die IDs sind nur innerhalb eines Rats eindeutig.
@@ -167,7 +167,7 @@ Entscheide vom 11.12.2026 (neue Seitenstruktur). Jeder Rat wird weiterhin getren
 
 - Eine Schale: `id` = `businesses-<k>`, `kind` = `businessShard`, `shard` = k, `shards` = Anzahl Schalen (64; die Prüfung rechnet k mit diesem Wert nach), `businesses` = Objekt `"<businessId>"` → Geschäft, ein Eintrag für jedes Geschäft mit mindestens einer Abstimmung in einem Sessionsbericht des Ordners und k = `businessId` mod `shards`, Schlüssel nach `businessId` als Zahl aufsteigend. Jedes Geschäft steht in genau einer Schale.
 - Ein Geschäft (Wert in `businesses`): `businessId` (Zahl) und die folgenden Felder, ohne eigenes `id` oder `kind`.
-- `business` = Eintrag `businesses[<id>]` aus dem jüngsten Bericht mit Abstimmungen zum Geschäft, unverändert (Titel, Status, Texte usw.). `source` = `{name, report}`: Quelle und ID dieses Berichts.
+- `business` = Eintrag `businesses[<id>]` aus dem jüngsten Bericht mit Abstimmungen zum Geschäft, unverändert (Titel, Texte usw.); nur `status` und `drafts` stammen ab Regeln 0.18.0 aus einer neueren Fassung, wenn es eine gibt. Darauf folgen `stand` und `standAsOf` (beides unten, «Stand heute je Vorlage und Vorstoss»). `source` = `{name, report}`: Quelle und ID dieses Berichts.
 - `topicFields`: pro Feld aus `business.topicFields` `{id, label}`, Bezeichnung aus `topicFields.fields` desselben Berichts.
 - Stationen (`stations`): ein Eintrag pro Bericht mit Abstimmungen zum Geschäft: `report`, `council`, `sessionId`, `title`, `start`, `end`, `status` der Session, `downloadedAt` aus `source` des Berichts (Abruf; Quelle und Regelversion stehen im Bericht `report`), `votes` = die Abstimmungen zum Geschäft, geordnet wie oben, je mit `id`, `start`, `voteType`, `subject`, `draft` (Kopie oder null), `result` (`yes`, `no`, `abstain`, `outcome`), `filtered`, `coalitionType`, `pattern`. Nur bei `voteType` = `final`, `overall` oder (ab Regeln 0.17.0) `proposal` zusätzlich `groups` (`group`, `position` in der Reihenfolge der Abstimmung im Bericht); bei allen anderen Typen fehlt `groups`. `filterReason` und `rulesVersion` stehen nicht in den Stationen (bis 11.12.2026 ja). Die Stationen sind geordnet nach `start` und dann `id` als Zahl der ersten Abstimmung der Station, bei Gleichstand NR vor SR, dann nach Session-ID.
 - `groups.<rat>`: Fraktionen (`code`, `abbr`) aus dem Bericht der letzten Station dieses Rats, geordnet nach `displayOrder` dieses Berichts; Codes ausserhalb von `displayOrder` dahinter in der Reihenfolge des Berichts. Rat ohne Station fehlt.
@@ -187,19 +187,121 @@ Entscheid vom 12.12.2026 (globale Suche). Die Website sucht im Browser, ohne Ser
 - `columns` = `["id", "number", "title", "type", "topicFields", "votes", "last"]`: Namen der Spalten einer Zeile in `businesses`.
 - `businesses` = Liste von Zeilen, eine pro Geschäft mit mindestens einer Abstimmung in einem Sessionsbericht des Ordners (dieselben Geschäfte wie in den Schalen `businesses/<k>.json`), nach `businessId` als Zahl aufsteigend. Jede Zeile ist eine Liste mit den Werten in der Reihenfolge von `columns`:
   - `id` = `businessId` (Zahl).
-  - `number`, `title`, `type`, `topicFields` aus dem Eintrag `businesses[<id>]` des jüngsten Berichts mit Abstimmungen zum Geschäft (über alle Sessionen und beide Räte, Regel «Jüngster Bericht»; derselbe Eintrag wie `business` in der Schale): `number` unverändert; `title` = `title.<lang>` unverändert (ohne Kürzen oder Trimmen), null, wenn die Sprache fehlt, kein Ersatz aus einer anderen Sprache; `type` = `type.label.<lang>`, null, wenn `type` oder die Sprache fehlt; `topicFields` = Liste der Feld-`id` des Eintrags in dessen Reihenfolge (leer ohne).
+  - `number`, `title`, `type`, `topicFields` aus dem Eintrag `businesses[<id>]` des jüngsten Berichts mit Abstimmungen zum Geschäft (über alle Sessionen und beide Räte, Regel «Jüngster Bericht»; derselbe Eintrag wie `business` in der Schale, die neuere Fassung offener Geschäfte ändert keines dieser Felder): `number` unverändert; `title` = `title.<lang>` unverändert (ohne Kürzen oder Trimmen), null, wenn die Sprache fehlt, kein Ersatz aus einer anderen Sprache; `type` = `type.label.<lang>`, null, wenn `type` oder die Sprache fehlt; `topicFields` = Liste der Feld-`id` des Eintrags in dessen Reihenfolge (leer ohne).
   - `votes` = Objekt Bericht-ID (`<rat>-<sessionId>`) → Anzahl Abstimmungen dieses Berichts mit diesem `businessId`, gefiltert oder nicht (wie `totals.<rat>.votes` der Schale und «Geschäft mit Abstimmung»). Nur Berichte mit mindestens einer solchen Abstimmung, also nie 0. Schlüssel nach Session-ID aufsteigend, bei gleicher Session NR vor SR. Die Summe aller Werte gleicht der Summe von `totals.<rat>.votes` des Geschäfts in seiner Schale.
   - `last` = grösste Session-ID unter den Schlüsseln von `votes` (die Session-IDs der Parlamentsdienste steigen mit der Zeit).
 - Nie im Index: Urheber (`author`), Behörde, Kommissionen, Zusammenfassungen, Texte, Status, URLs, Abstimmungen im Einzelnen und jede andere Angabe des Eintrags, die oben nicht genannt ist.
 
 ### Entwürfe und Ratsbeschlüsse im Sessionsbericht (`businesses[<id>].drafts`)
 
-Ab Regeln 0.15.0 (Entscheid vom 14.12.2026, Stories 2). Grundlage für die Entscheide der Session-Stories; keine Kennzahl. Jeder Eintrag `businesses[<id>]` eines Sessions- oder Legislaturberichts hat `drafts` (Liste, leer, wenn die Rohdaten keine Entwürfe haben; in Berichten vor 0.15.0 fehlt das Feld). Die Schalen `businesses/<k>.json` übernehmen es mit `business` unverändert.
+Ab Regeln 0.15.0 (Entscheid vom 14.12.2026, Stories 2). Grundlage für die Entscheide der Session-Stories; keine Kennzahl. Jeder Eintrag `businesses[<id>]` eines Sessions- oder Legislaturberichts hat `drafts` (Liste, leer, wenn die Rohdaten keine Entwürfe haben; in Berichten vor 0.15.0 fehlt das Feld). Die Schalen `businesses/<k>.json` übernehmen es mit `business`, ab Regeln 0.18.0 aus der jüngsten Fassung des Geschäfts (unten, «Stand heute je Vorlage und Vorstoss»).
 
 - Quelle: `drafts[]` in `/businesses/<id>_<lang>.json` des Snapshots (de, fr, it). Ein Eintrag pro Entwurf in der Folge der deutschen Rohdaten: `{number, title, firstCouncil, decisions}`.
 - `number` = `number` des Entwurfs unverändert (Zahl, z. B. 0 für ein Paket). `title` = `{de, fr, it}` mit `title` des Entwurfs je Sprache unverändert (kein Trimmen, kein Ersatz aus einer anderen Sprache); null, wenn alle drei fehlen oder leer sind (Text ""; ein leerer Titel ist kein Titel). Ein Text aus fr oder it zählt nur, wenn an derselben Stelle der Liste dieser Sprache ein Entwurf mit derselben `number` steht, sonst null.
 - `firstCouncil` aus `firstCouncil.name` der deutschen Rohdaten: `n` → `NR`, `s` → `SR`, `ns` → `both`, alles andere oder fehlend → null (fr liefert `é`, darum nur de).
 - `decisions`: nur Einträge mit `type` = `COUNCIL` (Beschlüsse der Kommissionen, `ORGAN`, fallen weg), je `{date, council, key, name}`: `date` unverändert (JJJJ-MM-TT), `council` = `NR` oder `SR` über `council.key` (1311000 bzw. 1311001; die Abkürzung heisst in fr CN und CE), sonst null, `key` = `decision.key` unverändert (Text), `name` = `{de, fr, it}` mit `decision.name` je Sprache unverändert, auch mit Leerzeichen am Ende. Ein Name aus fr oder it zählt nur, wenn an derselben Stelle der COUNCIL-Beschlüsse dieser Sprache ein Beschluss mit gleichem Datum, gleichem Rat und gleichem Schlüssel steht, sonst null. Ordnung: nach `date` aufsteigend (als Text), bei gleichem Datum in der Folge der Rohdaten. Keine weiteren Felder (keine Namen, keine Zusätze).
+
+### Stand heute je Vorlage und Vorstoss (`stand`, `stand-<sessionId>.json`)
+
+Entscheid vom 22.12.2026, ab Regeln 0.18.0. Der Stand sagt pro Entwurf eines Geschäfts, was bis zum jüngsten Abruf daraus wurde und welcher Schritt folgt. Keine Kennzahl, keine Prognose, kein Sprachmodell: Grundlage sind nur amtliche Ratsbeschlüsse (der Schlüssel, nie der Text des Beschlusses), der Geschäftstyp, wenige Muster im deutschen Titel und ob der amtliche Status «Erledigt» lautet. Alle Listen und Muster stehen in `config/rules.yaml`, Block `stand`. **Lieber kein Eintrag als ein falscher:** Lässt sich nichts Sicheres sagen, fehlt der Entwurf in `stand`.
+
+**Jüngste Fassung eines Geschäfts.** Eine abgeschlossene Session wird nicht neu geladen, ihre Geschäfte gehen aber weiter. Darum lädt die Pipeline offene Geschäfte früherer Sessionen eigens nach (Abruf: [architektur.md](architektur.md)). Pro Rat und Legislatur gibt es dafür einen Export `<rat>-leg<n>-open.json`:
+
+- Schlüssel in dieser Folge: `id` = `<rat>-leg<n>-open`, `kind` = `openBusinesses`, `council` (`NR` oder `SR`), `legislature` (Zahl), `source` = `{name, downloadedAt, snapshot}`, `businesses`. JSON mit Einrückung ein Leerzeichen. Die Datei wird bei jedem `monitor build` geschrieben, auch leer, und gehört ab Regeln 0.18.0 zu jedem Legislaturbericht. Ältere Releases haben sie nicht: Dann zählen nur die Berichte.
+- `source.snapshot` = Name des Rohdaten-Ordners `data/raw/parl_ws/<rat>/businesses_leg<n>/<Zeitstempel>/`, null ohne Ordner. Gibt es mehrere, gilt der neuste (Name als Zeitpunkt); ein Ordner, dessen Name mit einem Punkt beginnt, zählt nie. `source.downloadedAt` = grösstes `downloadedAt` der aufgeführten Geschäfte, null, wenn keines aufgeführt ist. `source.name` wie in den Berichten.
+- `businesses` = Objekt `"<businessId>"` → `{downloadedAt, status, drafts}`, aufsteigend als Zahl. Aufgeführt ist jedes Geschäft des Ordners (`businesses/<id>_<lang>.json`), dessen drei Dateien sich lesen lassen (sonst Warnung im Log, und es fehlt), das in `businesses` mindestens eines Sessionsberichts dieses Rats und dieser Legislatur steht und dessen `downloadedAt` später liegt als `source.downloadedAt` des jüngsten dieser Berichte (als Zeitpunkt verglichen, nicht als Text).
+- `downloadedAt` = `downloaded_at` der deutschen Datei, unverändert. `status` = `{de, fr, it}` aus `currentStatus.name` je Sprache; fehlt eine Sprache, gilt die deutsche; fehlen alle, fehlt der Schlüssel `status`. `drafts` genau nach «Entwürfe und Ratsbeschlüsse im Sessionsbericht» (oben), aus diesem Ordner.
+- `monitor combine` nimmt für ein Geschäft den Eintrag des jüngsten Berichts mit Abstimmungen (Regel «Jüngster Bericht»). Steht das Geschäft in einer oder mehreren `-open.json` des Ordners mit einem `downloadedAt`, das später liegt als `source.downloadedAt` dieses Berichts, gilt die Fassung mit dem spätesten Zeitpunkt, bei Gleichstand NR vor SR. Sie ersetzt in `business` nur `status` und `drafts` (ohne `status` in der Fassung fehlt er auch in `business`), alles andere bleibt aus dem Bericht. `standAsOf` = `downloadedAt` der Fassung, die gilt, sonst `source.downloadedAt` des Berichts, unverändert übernommen.
+- Sessionsberichte, `session-<id>.json`, Suchindex und Stories verwenden diese Fassungen nicht. Dateien mit dem Namen `<rat>-leg<n>-open.json`, deren `kind`, `id`, `council` oder `legislature` nicht zum Namen passen, brechen `monitor combine` ab.
+
+**Eintrag in `stand`:** `{number, state, reason, next, date}` in dieser Folge, Einträge in der Folge von `drafts`, höchstens einer pro Entwurf. `number` = `number` des Entwurfs. `date` = `date` des massgebenden Beschlusses (unten jeweils genannt). Nur beim Grund `finalRejected` folgen `rejectedBy` und `acceptedBy`: Listen der Räte (`NR` vor `SR`) mit Ablehnung bzw. Annahme in der Schlussabstimmung, auch leer.
+
+| `state` | Bedeutung | `reason` |
+| --- | --- | --- |
+| `decided` | beschlossen | `finalAccepted`, `oneCouncil`, `agreed` |
+| `agreed` | beide Räte einig, keine Schlussabstimmung bekannt | `agreed` |
+| `open` | offen, `next` nennt den nächsten Schritt | `acceptedOnce`, `amended`, `rejectedOnce`, `difference`, `conciliation`, `awaitingFinalVote`, `finalVoteOnce`, `followUp`, `followUpDisputed`, `noFollowUpOnce` |
+| `mandate` | Vorstoss überwiesen, Auftrag an den Bundesrat | `accepted` |
+| `closed` | überwiesener Vorstoss, danach abgeschrieben oder erledigt | `writtenOff`, `settled` |
+| `failed` | gescheitert | `finalRejected`, `rejected`, `conciliationRejected`, `writtenOff`, `noFollowUp` |
+| `recommendation` | Volksinitiative: Empfehlung der Räte beschlossen | `finalAccepted` |
+
+`next` ist nur bei `open` gesetzt, sonst null: `NR` oder `SR` (dieser Rat ist am Zug), `finalVote` (Schlussabstimmung), `conciliation` (Einigungskonferenz) oder `committee` (Kommission).
+
+**Vorbereitung pro Entwurf:**
+
+1. Beschlüsse = `drafts[].decisions[]` in ihrer Folge, nur mit `council` = `NR` oder `SR` und ohne Schlüssel aus `procedural_keys`.
+   Schlüssel aus `entry_keys` (Eintreten): Ist, in der Folge gelesen, die Klasse des letzten Beschlusses des anderen Rats davor `reject`, zählt der Beschluss mit der Klasse `difference`, sonst fällt er weg. Beispiel 22.025, Entwurf 1: Der SR trat nicht ein, der NR hielt am Eintreten fest; danach ist die Differenz offen und der SR am Zug.
+2. Klasse = der Name der Liste in `decision_classes`, in der `key` steht. Jeder andere Schlüssel hat die Klasse `unclear`, so wird ein neuer Schlüssel nie still übergangen.
+3. Ein Beschluss `kept` (keine Abschreibung) streicht alle `write_off` vor ihm (beider Räte) und fällt selbst weg.
+4. Bleibt kein Beschluss: kein Eintrag.
+
+Begriffe: «letzter» = letzter der verbleibenden Beschlüsse, L sein Rat, A der andere Rat. «Zuletzt A» = Klasse des letzten Beschlusses von A, oder keiner. «Erledigt» = `status.de` (Leerraumfolgen zu einem Leerzeichen, ohne Rand) steht in `settled_status`. Titel des Entwurfs = `title.de` des Entwurfs, gleich normalisiert, ersatzweise der des Geschäfts. Muster aus `title_patterns` sind reguläre Ausdrücke, gesucht irgendwo im Titel (ausser sie beginnen mit `^`), ohne Unterschied von Gross- und Kleinschreibung. Massgebend für `date` ist der letzte Beschluss, wo nichts anderes steht.
+
+Der Geschäftstyp (`type.code`) bestimmt den Block (`business_types`). Die Schritte gelten von oben nach unten, der erste passende entscheidet; ein anderer Typ (z. B. Interpellation) hat keinen Eintrag.
+
+**Motion** (`motion`):
+
+1. Mindestens ein `reject`: `failed`/`rejected`, `date` vom letzten `reject`.
+2. Mindestens ein `definitive` oder `agree`: «Überwiesen», massgebend ist der letzte davon.
+3. `accept` in beiden Räten, und der Schlüssel des letzten `accept` steht nicht in `amended_keys`: «Überwiesen», massgebend ist das letzte `accept`.
+4. Mindestens ein `unclear`, oder der letzte Beschluss ist weder `accept` noch `insist`: kein Eintrag.
+5. Letzter = `insist`: `open`/`difference`, `next` = A.
+6. Letzter = `accept`: `open`, `next` = A; `reason` = `amended`, wenn A ein `accept` hat (der andere Rat muss der Änderung noch zustimmen), sonst `acceptedOnce`.
+
+**Postulat** (`postulate`): `accept` ohne `reject`: «Überwiesen», massgebend ist das letzte `accept`. `reject` ohne `accept`: `failed`/`rejected` (letztes `reject`). Sonst kein Eintrag.
+
+**Überwiesen:** W = alle `write_off`, die in der Folge nach dem massgebenden Beschluss stehen (nach Schritt 3 der Vorbereitung, `kept` hebt also auf).
+
+1. W ist nicht leer, und das Geschäft ist Erledigt oder W genügt (Motion: `write_off` beider Räte; Postulat: eines Rats): `closed`/`writtenOff`, `date` vom letzten `write_off`.
+2. Erledigt: `closed`/`settled`, `date` vom massgebenden Beschluss.
+3. Sonst `mandate`/`accepted`, `date` vom massgebenden Beschluss. Das gilt auch, wenn bei einer Motion erst ein Rat abgeschrieben hat.
+
+**Vorprüfung** (Petition: jeder Entwurf; Initiative, `initiative`: nur Entwürfe mit `number` 0 oder null). Bei einer Initiative ohne Eintrag, sobald ein Entwurf mit `number` ab 1 nach der Vorbereitung einen Beschluss hat; dann zählen dessen Beschlüsse nach «Vorlage».
+
+1. Letzter = `write_off`: «Abschreibung» (unten).
+2. Letzter = `agree` und zuletzt A = `follow_up`: `open`/`followUp`, `next` = `committee`.
+3. Letzter = `follow_up`: zuletzt A = `no_follow_up`: `open`/`followUpDisputed`, `next` = A. A ohne Beschluss oder zuletzt `follow_up`: `open`/`followUp`, `next` = `committee`. Sonst kein Eintrag.
+4. Letzter = `no_follow_up`: Erledigt, oder Typ in `one_council_ends`, oder zuletzt A = `no_follow_up`: `failed`/`noFollowUp`. Zuletzt A = `follow_up`: `failed`/`noFollowUp`, wenn L mindestens zweimal `no_follow_up` beschloss, sonst kein Eintrag. Sonst `open`/`noFollowUpOnce`, `next` = A.
+5. Alles andere: kein Eintrag.
+
+**Abschreibung:** Typ in `one_council_ends`, oder Erledigt, oder zuletzt A = `write_off`: `failed`/`writtenOff`. Sonst kein Eintrag.
+
+**Geschäft eines Rats** (`single_council`, Erklärungen): Erledigt, Beschlüsse nur eines Rats und letzter = `accept`: `decided`/`oneCouncil`. Sonst kein Eintrag.
+
+**Vorlage** (`bill`: jeder Entwurf; `initiative`: Entwürfe mit `number` ab 1). Volksinitiative = Titel passt auf `popular_initiative` und weder auf `popular_initiative_except` noch auf `needs_final_vote` (ein Bundesgesetz zur Umsetzung einer Volksinitiative ist ein gewöhnlicher Erlass).
+
+Erlass eines einzigen Rats = Titel passt auf `single_council_decree` (Geschäftsreglement eines Rats). Der andere Rat ist dort nie am Zug: Ergäben die Schritte unten `next` = `NR` oder `SR`, gilt stattdessen `open`/`awaitingFinalVote`, `next` = `finalVote`, wenn der letzte Beschluss `accept` ist, sonst kein Eintrag. Beispiele 22.406 Entwurf 2, 24.441 und 24.442 Entwurf 1 nach der Annahme.
+
+1. Mindestens ein `final_no`: Volksinitiative kein Eintrag; sonst `failed`/`finalRejected`, `date` vom letzten `final_no`, `rejectedBy` = Räte mit `final_no`, `acceptedBy` = Räte mit `final_yes`.
+2. Mindestens ein `final_yes` (`date` vom letzten): in beiden Räten `decided`/`finalAccepted`, bei einer Volksinitiative `recommendation`/`finalAccepted`; nur in einem Rat, und der andere hat keinen Beschluss: `decided`/`oneCouncil` (z. B. Geschäftsreglement); sonst `open`/`finalVoteOnce`, `next` = `finalVote`.
+3. Letzter = `write_off`: «Abschreibung».
+4. Letzter = `conciliation_no`: Erledigt und `budget` passt weder auf den Titel des Entwurfs noch auf den des Geschäfts: `failed`/`conciliationRejected`; sonst kein Eintrag (beim Voranschlag gilt dann der tiefere Betrag).
+5. Letzter = `agree`:
+   a. Zuletzt A = `reject`: `failed`/`rejected` (Zustimmung zur Ablehnung), Volksinitiative kein Eintrag.
+   b. Es gibt ein `blocked`, und nach dem letzten `blocked` folgt weder `accept` noch `conciliation`: kein Eintrag (Zustimmung zur Rückweisung).
+   c. Zuletzt A = `accept`, `difference`, `insist` oder `conciliation`: «Einig». Sonst kein Eintrag.
+6. Letzter = `conciliation`: zuletzt A = `conciliation`: kein Eintrag, wenn der Entwurf irgendein `reject` hat (der Antrag der Einigungskonferenz kann auf Ablehnung lauten), sonst «Einig». Zuletzt A = `conciliation_no`: kein Eintrag. Sonst `open`/`conciliation`, `next` = A.
+7. Letzter = `difference` oder `insist`:
+   a. Letzter = `difference`, und A hat keinen Beschluss: `open`/`acceptedOnce`, `next` = A (der Rat wich vom Entwurf ab, eine Differenz zwischen den Räten gibt es noch nicht).
+   b. Beide Räte haben mindestens `conciliation_after_deliberations` Beratungen (unten): `open`/`difference`, `next` = `conciliation`.
+   c. Beide Räte erreichen diese Zahl nur, wenn auch `reject` als Beratung zählt: kein Eintrag.
+   d. Sonst `open`/`difference`, `next` = A.
+8. Letzter = `accept`: A hat irgendein `accept`, `difference`, `insist`, `conciliation` oder `agree`: kein Eintrag. Sonst `open`/`acceptedOnce`, `next` = A.
+9. Letzter = `reject`: Volksinitiative kein Eintrag. Erledigt oder zuletzt A = `reject`: `failed`/`rejected`. L hat mehr als ein `reject`: kein Eintrag. A ohne Beschluss, und der Titel passt auf `alternative` oder das Geschäft ist eine Initiative: kein Eintrag. Sonst `open`/`rejectedOnce`, `next` = A.
+10. Alles andere (`blocked`, `unclear`, …): kein Eintrag.
+
+**Beratungen eines Rats** (Parlamentsgesetz Art. 91: Einigungskonferenz nach drei Detailberatungen in jedem Rat): Die Beschlüsse des Entwurfs nach der Vorbereitung werden in Folgen zerlegt, in denen derselbe Rat ohne Unterbruch durch den anderen beschliesst. Jede Folge des Rats mit mindestens einem `accept`, `difference` oder `insist` ist eine Beratung (für 7c auch mit einem `reject`). Zwei Beschlüsse desselben Rats nacheinander zählen so einmal, und die erste Beratung zählt mit.
+
+**Einig:** Volksinitiative oder Titel passt auf `needs_final_vote`: Erledigt kein Eintrag, sonst `open`/`awaitingFinalVote`, `next` = `finalVote`. Sonst `decided`/`agreed`, wenn Erledigt, und `agreed`/`agreed`, wenn nicht.
+
+**Widerspruch:** Ergäbe eine Regel `open`, das Geschäft ist aber Erledigt, gibt es keinen Eintrag. `monitor combine` nennt Anzahl und Nummern dieser Geschäfte im Log.
+
+**Ausgabe:** In den Schalen stehen `stand` (Liste, auch leer) und `standAsOf` direkt nach `business`. Dazu pro Session mit mindestens einem Sessionsbericht `stand-<sessionId>.json`: `id` = `stand-<sessionId>`, `kind` = `stand`, `sessionId` (Zahl), `rulesVersion` (Version von `config/rules.yaml` der Rechnung), `businesses` = Objekt `"<businessId>"` → `{stand, standAsOf}`, Kopie aus der Schale, für jedes Geschäft mit mindestens einer Abstimmung (gefiltert oder nicht) in einem Bericht der Session, Schlüssel als Zahl aufsteigend. Der Stand ist der heutige, nicht der am Ende der Session. Format kompakt wie der Suchindex.
+
+**Beispiel 26.051:** Entwürfe 1 und 2 `failed`/`finalRejected` mit `rejectedBy` `["NR"]` und `acceptedBy` `["SR"]`, Entwurf 3 `decided`, Entwurf 4 `failed`.
+
+**Grenzen:** Der amtliche Status hinkt nach und dient nur als Hilfe. `decided` meint den Beschluss des Parlaments, nicht Referendum, Volksabstimmung oder Inkrafttreten. `recommendation` bleibt auch, wenn das Initiativkomitee die Initiative danach zurückzieht. Die Einigungskonferenz kann früher kommen als nach drei Beratungen, etwa bei der Legislaturplanung (23.082) oder einer Volksinitiative mit Gegenentwurf (24.092); bis zu ihrem ersten Beschluss steht dann noch der andere Rat in `next`. Nach dem Ende einer Legislatur werden deren offene Geschäfte nicht mehr neu geladen, `standAsOf` zeigt das Datum. Überwiesene Vorstösse lädt der tägliche Abruf nicht nach, eine spätere Abschreibung (`closed`) erscheint erst, wenn das Geschäft mit einer Session neu geladen wird. Bewusst ohne Eintrag bleiben etwa teilweise angenommene Vorstösse, deren Beschluss nur als Freitext vorliegt (1101014), Vorlagen nach einer Rückweisung oder Sistierung und Volksinitiativen, zu denen die Räte keine Empfehlung beschlossen haben. `standAsOf` ist der Abruf, auf dem der Stand beruht. Ein späterer Abruf ohne Änderung ergibt keinen Release und bewegt das Datum online darum nicht.
 
 ### Session-Stories (`stories-<sessionId>.json`)
 

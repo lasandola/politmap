@@ -1,7 +1,7 @@
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { useMemo } from 'react'
-import type { Lang, ScopeIndex, SessionReport } from '../data/types'
+import type { BusinessAcross, Lang, SessionReport } from '../data/types'
 import { type Messages, dec2, formatDayLong, listJoin, pct, pick, useI18n, voteSubline } from '../i18n'
 import { StandCapsule } from '../layout/StandCapsule'
 import { AiMarkIcon, AiMarkName, Arrow, TopicChips } from '../layout/RdParts'
@@ -22,14 +22,15 @@ import { excludedSeats } from '../lib/seats'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { aiMark, aiSentences, aiTextsOf, joinSentences } from '../lib/aiTexts'
 import { businessTopics, topicLabel } from '../lib/topics'
-import { useReportHead } from '../lib/useReport'
+import { isWithBill } from '../lib/nuggets'
 import { Hemicycle } from '../viz/Hemicycle'
 import { PatternGlyph } from '../viz/PatternGlyph'
 import { SHARED_TARGET } from '../lib/motion'
 import { VoteUsual } from '../viz/VoteUsual'
-import { KommissionFigure, MajorityFigure, Nugget } from '../viz/Nugget'
+import { MajorityFigure, Nugget, ReiseFigure } from '../viz/Nugget'
 import { vorlagenOf } from '../lib/compat'
 import { placeOfVote } from '../lib/vorlagen'
+import { StandSection } from '../viz/StandNow'
 import { VorlagePlace } from '../viz/Vorlagen'
 
 // Schwelle aus den mitgelieferten Regeln lesen, nie fest im Code
@@ -40,22 +41,12 @@ function ruleNumber(rules: Record<string, unknown>, section: string, key: string
   return typeof v === 'number' ? v : null
 }
 
-// Session des anderen Rats zur selben Zeit (gleiche Session-ID der Parlamentsdienste), sonst die
-// jüngste davor: Sitzzahl für das Häppchen «Kommission». Ohne Index oder Session null (dann kein Bild).
-function sessionAtSameTime(index: ScopeIndex | null | undefined, report: SessionReport): string | null {
-  if (!index) return null
-  const all = index.legislatures.flatMap((l) => l.sessions)
-  const scope = report.id.slice(report.id.indexOf('-') + 1)
-  const same = all.find((s) => s.id.slice(s.id.indexOf('-') + 1) === scope)
-  if (same) return same.id
-  return all.filter((s) => s.start <= report.start).sort((a, b) => a.start.localeCompare(b.start)).at(-1)?.id ?? null
-}
-
 interface Props {
   report: SessionReport
   council: CouncilSlug
   scope: string
   voteId: string
+  across: BusinessAcross | null // Geschäft aus seiner Schale, nur bei Gesamt- und Schlussabstimmungen und Vorstössen
   title: string // Titel der Seite aus App.tsx (wie document.title)
 }
 
@@ -72,11 +63,10 @@ function voteHeadline(vote: SessionReport['votes'][number], report: SessionRepor
 }
 
 // Abstimmung im Detail (A57, Tafeln StandAbstimmung und StandAbstimmungMobil): schlanker Kopf mit
-// Ergebnissatz und Sitzbild, darunter «Das Geschäft» (Themen, KI-Karte, Häppchen «Kommission») und
-// «Wer mit wem?» (Begründung, Vergleich mit den Mustern, Häppchen
-// «Mehrheit»), dann die Tabelle mit dem Datenstand, Abstimmungen zum selben Geschäft und die
-// amtlichen Angaben mit dem Link zur Geschäftsseite. Nie zwei Häppchen direkt untereinander.
-export function VotePage({ report, council, scope, voteId, title: pageTitle }: Props) {
+// Ergebnissatz und Sitzbild, darunter «Wer mit wem?» (Begründung, Vergleich mit den Mustern), die
+// Tabelle mit Häppchen «Mehrheit», «Das Geschäft» (Themen, KI-Satz, Häppchen «Reise») mit dem Link
+// zur Geschäftsseite und Weiter. Nie zwei Häppchen direkt untereinander.
+export function VotePage({ report, council, scope, voteId, across, title: pageTitle }: Props) {
   const { lang, m } = useI18n()
   const index = useCouncilIndex(council)
   const groups = useMemo(() => orderedGroups(report), [report])
@@ -84,13 +74,6 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
   const i = list.findIndex((v) => v.id === voteId)
   const vote = list[i]
   const listHref = sectionPath(lang, 'votes', council, scope)
-  // Häppchen «Was macht eine Kommission?» nur bei Geschäften mit federführender Kommission. Das Bild
-  // braucht die Sitze beider Räte: diesen aus dem Bericht, den anderen aus dessen Session zur selben Zeit.
-  const voteBusiness = vote?.businessId != null ? report.businesses?.[String(vote.businessId)] : undefined
-  const hasCommittee = committeeNames(voteBusiness, lang).length > 0
-  const otherIndex = useCouncilIndex(council === 'nr' ? 'sr' : 'nr')
-  const otherHead = useReportHead(hasCommittee ? sessionAtSameTime(otherIndex, report) : null)
-
   // Kopf zur Laufzeit (Abstimmungen werden nicht vorgerendert): Beschreibung ist der Ergebnissatz im
   // Kopf. Unbekannte Abstimmung ohne Index wie andere fehlende Seiten.
   const headline = vote ? voteHeadline(vote, report, lang, m) : null
@@ -159,18 +142,8 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
   // Häppchen «Mehrheit»: Sitze des Rats aus dem Bericht; ältere Exporte ohne Sitze zeigen es nicht
   const seatsTotal = (report as Partial<SessionReport>).councilSeats?.total ?? null
 
-  const otherReport = otherHead?.state === 'ready' ? otherHead.data : null
-  const kom = otherReport
-    ? {
-        nr: (report.council === 'NR' ? report : otherReport).councilSeats.total,
-        sr: (report.council === 'SR' ? report : otherReport).councilSeats.total,
-        seatsNote: m.intro.seatsAsOf(
-          sessionTitle(report, lang, m) === sessionTitle(otherReport, lang, m)
-            ? sessionTitle(report, lang, m)
-            : [report, otherReport].map((r) => `${m.council[r.council]} ${sessionTitle(r, lang, m)}`).join(', '),
-        ),
-      }
-    : null
+  // Häppchen «Reise»: nur, wenn dieses Geschäft im Bericht mehrere Abstimmungen hat und einen Erlass behandelt
+  const manyVotes = vote.businessId != null && isWithBill(business?.type) && list.filter((v) => v.businessId === vote.businessId).length > 1
 
   // Übrige nur als Anzahl Sitze, ohne Stimmen (keine Auswertung einzelner Ratsmitglieder)
   const restSeats = excludedSeats(vote)
@@ -203,7 +176,6 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
           </p>
         </div>
       </div>
-      {seatsTotal != null && <Nugget id="mehrheit" figure={() => <MajorityFigure total={seatsTotal} council={report.council} />} />}
     </PageSection>
   )
   if (embed)
@@ -266,7 +238,10 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
         </section>
       )}
 
-      {/* Wer mit wem: Begründung der Einordnung, Vergleich mit den Mustern, Häppchen «Mehrheit» */}
+      {/* Stand heute: was aus der Vorlage oder dem Vorstoss geworden ist */}
+      {across && <StandSection item={across} council={council} vote={vote} rules={report.source.rules} />}
+
+      {/* Wer mit wem: Begründung der Einordnung, Vergleich mit den Mustern */}
       {usualSection}
 
       <PageSection id="stimmen" title={m.detail.tableTitle} tone="grey" share={false}>
@@ -352,9 +327,10 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
           {m.detail.indexNote} {m.detail.absentNote}
           {vote.result.president > 0 && ` ${m.detail.presidentNote(vote.result.president)}`}
         </p>
+        {seatsTotal != null && <Nugget id="mehrheit" figure={() => <MajorityFigure total={seatsTotal} council={report.council} />} />}
       </PageSection>
 
-      {/* Das Geschäft: Themen, Titel, KI-Satz, Angaben, Link zur Geschäftsseite; Häppchen «Kommission» */}
+      {/* Das Geschäft: Themen, Titel, KI-Satz, Angaben, Link zur Geschäftsseite; Häppchen «Reise» */}
       {(hasTopics || hasAi || hasFacts) && vote.businessId != null && (
         <PageSection id="geschaeft" title={m.detail.businessTitle} share={false}>
           <div className="card rd-card rd-biz-card">
@@ -388,7 +364,7 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
               </Link>
             </p>
           </div>
-          {committees.length > 0 && <Nugget id="kommission" figure={() => (kom ? <KommissionFigure nr={kom.nr} sr={kom.sr} seatsNote={kom.seatsNote} /> : null)} />}
+          {manyVotes && <Nugget id="reise" figure={() => <ReiseFigure />} />}
         </PageSection>
       )}
 

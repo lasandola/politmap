@@ -212,6 +212,10 @@ ihn aus dem jüngsten Bericht und sind über `business_shard_mismatch` (combined
   (`numbers_differ_between_languages` nach «Zahlen lesen», Schritte 1 bis 4), Typografie in fr.
 - Abstimmungen: jede Referenz eines Artikels ist eine Abstimmung des Geschäfts im Bericht ihres
   Rats und ihrer Session; mit `--raw` zudem im Snapshot, mit `vote.number` = `voteNumber`.
+- Debatten (`source.bulletin[]`): `council` und `date` stehen nur zusammen und nur gültig (`nr`
+  oder `sr`, `JJJJ-MM-TT`); ohne beide (ältere Exporte) kein Befund. Plausibilität: `date` liegt
+  zwischen `start` und `end` eines Berichts dieses Rats mit Abstimmungen zum Geschäft. Nur eine
+  Warnung, und nur, wenn alle diese Sessionen im Lauf sind.
 - Datei (einmal pro Datei, wenn ein Sessionsbericht das Geschäft führt): Form und Status nach
   «Ablage».
 - **Nicht prüfbar:** ob ein Belegzitat wörtlich im Amtlichen Bulletin, im Entwurf oder in der
@@ -225,7 +229,8 @@ ihn aus dem jüngsten Bericht und sind über `business_shard_mismatch` (combined
 | `vorlagen_file_hash` | `fileHash` fehlt oder nicht 12 Zeichen 0-9a-f |
 | `vorlagen_file_not_compared` | Hinweis: Datei fehlt oder ist neuer als der Export |
 | `vorlagen_missing` | Warnung: Datei mit erscheinenden Sätzen, Bericht ohne Feld (Datei neuer als der Export?) |
-| `vorlagen_label`, `vorlagen_review`, `vorlagen_source`, `vorlagen_form` | Kennzeichnung, Review-Status oder Sprachen, spätestes Downloaddatum, Form im Export |
+| `vorlagen_label`, `vorlagen_review`, `vorlagen_source`, `vorlagen_form` | Kennzeichnung, Review-Status oder Sprachen, spätestes Downloaddatum, Rat und Tag einer Debatte einzeln oder ungültig, Form im Export |
+| `vorlagen_debate_day` | Warnung: Tag einer Debatte in keiner Session, in der dieser Rat zum Geschäft abstimmte |
 | `vorlagen_sentence`, `vorlagen_name_mask` | Satz leer, mit Leerraum am Rand oder anderem Status als ok/warn; Marke im Satz oder Zitat |
 | `vorlagen_numbers_differ` | Zahlen der Übersetzung anders als im deutschen Satz |
 | `vorlagen_typography` | Warnung: U+202F in fr fehlt oder steht falsch |
@@ -250,9 +255,9 @@ kein Fehler.
 
 | Kennung | Prüfung | Datei |
 |---|---|---|
-| P1 | Rohdaten: doppelte Abstimmungen oder Personen, Abstimmung ausserhalb der Session, unbekannte Stimmcodes, Einzelstimmen gegen die amtliche Zählung, mehr Stimmen als Sitze, jede Abstimmung in genau einer Session. Prüfsummen aller Rohdateien im Bericht. Zuständige Kommission jedes Geschäfts gegen die Rohdaten (federführend, eigener Rat, in allen Sprachen dieselbe). Jedes Zitat der KI-Texte steht wörtlich im genannten amtlichen Feld. Amtliche Sachbereiche (`officialTopics`) jedes Geschäfts gegen die Rohdaten. Entwürfe und Ratsbeschlüsse (`drafts`, ab Regeln 0.15.0) jedes Sessionsberichts gegen seinen Snapshot. | `raw.py`, `businesses.py`, `texts.py`, `topics.py`, `drafts.py` |
+| P1 | Rohdaten: doppelte Abstimmungen oder Personen, Abstimmung ausserhalb der Session, unbekannte Stimmcodes, Einzelstimmen gegen die amtliche Zählung, mehr Stimmen als Sitze, jede Abstimmung in genau einer Session. Prüfsummen aller Rohdateien im Bericht. Zuständige Kommission jedes Geschäfts gegen die Rohdaten (federführend, eigener Rat, in allen Sprachen dieselbe). Jedes Zitat der KI-Texte steht wörtlich im genannten amtlichen Feld. Amtliche Sachbereiche (`officialTopics`) jedes Geschäfts gegen die Rohdaten. Entwürfe und Ratsbeschlüsse (`drafts`, ab Regeln 0.15.0) jedes Sessionsberichts gegen seinen Snapshot. Neuere Fassungen offener Geschäfte (`<rat>-leg<n>-open.json`, ab Regeln 0.18.0) gegen `businesses_leg<n>`. | `raw.py`, `businesses.py`, `texts.py`, `topics.py`, `drafts.py`, `open_businesses.py` |
 | P2 | Zweite Nachrechnung aus den Rohdaten: Fraktionspositionen, Einordnung jeder Abstimmung (auch Abstimmungstyp, ab Regeln 0.17.0 über Gegenstand und Geschäftstyp), Achse und Zentrum (mit Bootstrap), alle Kennzahlen, Sensitivität, Beispielabstimmung, Kombinationen. Themenfelder jedes Geschäfts und Anzahlen pro Themenfeld (`topicFieldStats`). Für Session, Legislatur und Sachbereich. Muster, Abdeckung, Massstab (Band und Einordnung), Schlagzeile, Geschäft mit den meisten Abstimmungen, Verlauf pro Session (ab Regeln 0.11.0), Anteil der zwei Muster der Schlagzeile (`headline.coverage`, ab Regeln 0.12.0). Seite der Mehrheit (`majoritySide`, ab Regeln 0.13.0) aus Achse, Sitzen und Mehrheiten der eigenen Nachrechnung. Status «abgeschlossen» jeder Session aus dem Abruf der Rohdaten. Zeitpunkt der letzten Abstimmung (`lastVoteAt`, ab Regeln 0.16.0) aus dem Snapshot der Session. | `recompute.py`, `compare.py`, `verify.py`, `topics.py`, `patterns.py`, `majority_side.py`, `last_vote.py` |
-| P4 | Invarianten ohne Rohdaten: Summen, Anteile nur ab Mindestzahl, Seiten und Zentrum, Sitzzahlen, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern. Legislatur gleich Summe der Sessionen. Abstimmungstypen nur aus den Regeln, `byVoteType` gleich den gezählten Abstimmungen jedes Typs. Kennzeichnung der KI-Texte, Vermerke der von checks zurückgehaltenen Texte (`withheldByChecks`, `textsWithheldByChecks`) und mit `--withhold-texts` keine genannte Textart im Export, jeder Vermerk durch die Liste gedeckt. `headline.coverage` gleich Summe der Anzahlen der Muster `first` und `second` im Export (ab Regeln 0.12.0). Zeitplan der kurzen Prüfung `updates.checks` (optional, `config/schedule.yaml` Block `checks`): `intervalMinutes` und `nightGraceMinutes` ganze Zahlen > 0, `from` und `until` Uhrzeiten «HH:MM» (`updates_checks`; Schlüssel und Typen prüft das Schema). `majoritySide` aus Abstimmungen und Fraktionen des Exports, innere Summe und Legislatur gleich Summe der Sessionen (ab Regeln 0.13.0). Liste und Version der Themenfelder, innere Summen der Anzahlen pro Feld. Rat jedes Berichts passt zu seiner Kennung; mit `--tag` Rat, Bericht und Snapshot im Release-Tag gegen den Inhalt. Index pro Rat (`index-<rat>.json`) gegen die Berichte: Sessionen, Legislatur mit Mustern, Schlagzeile, Verlauf und Seite der Mehrheit, Zählung pro Sachbereich. Kopfdateien `<id>.head.json` gleich dem Bericht ohne `votes` und `businesses`. `lastVoteAt` jedes Sessionsberichts aus seinen `votes` und direkt nach `sittingDays` (ab Regeln 0.16.0). Dateien beider Räte (`session-<id>.json`, `legislature-<n>.json`, `businesses/<k>.json`, Suchindex `search-<lang>.json`) aus den Sessions- und Legislaturberichten nachgerechnet. Warnung, wenn die Dringlichkeit eines Geschäfts nur in einem Rat als qualifiziertes Mehr erkannt ist (`urgency_other_council`, unten). Schema des Exports: Pflichtfelder, erlaubte Schlüssel und Typen jeder Datei (Berichte, Kopfdateien, Index), keine Schlüssel mit Personenbezug (`schema_missing_key`, `schema_unknown_key`, `schema_type`, `schema_person_key`). | `invariants.py`, `majority_side.py`, `last_vote.py`, `texts.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `urgency.py`, `search.py`, `export_schema.py`, `schema/export.json`, `withhold.py` |
+| P4 | Invarianten ohne Rohdaten: Summen, Anteile nur ab Mindestzahl, Seiten und Zentrum, Sitzzahlen, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern. Legislatur gleich Summe der Sessionen. Abstimmungstypen nur aus den Regeln, `byVoteType` gleich den gezählten Abstimmungen jedes Typs. Kennzeichnung der KI-Texte, Vermerke der von checks zurückgehaltenen Texte (`withheldByChecks`, `textsWithheldByChecks`) und mit `--withhold-texts` keine genannte Textart im Export, jeder Vermerk durch die Liste gedeckt. `headline.coverage` gleich Summe der Anzahlen der Muster `first` und `second` im Export (ab Regeln 0.12.0). Zeitplan der kurzen Prüfung `updates.checks` (optional, `config/schedule.yaml` Block `checks`): `intervalMinutes` und `nightGraceMinutes` ganze Zahlen > 0, `from` und `until` Uhrzeiten «HH:MM» (`updates_checks`; Schlüssel und Typen prüft das Schema). `majoritySide` aus Abstimmungen und Fraktionen des Exports, innere Summe und Legislatur gleich Summe der Sessionen (ab Regeln 0.13.0). Liste und Version der Themenfelder, innere Summen der Anzahlen pro Feld. Rat jedes Berichts passt zu seiner Kennung; mit `--tag` Rat, Bericht und Snapshot im Release-Tag gegen den Inhalt. Index pro Rat (`index-<rat>.json`) gegen die Berichte: Sessionen, Legislatur mit Mustern, Schlagzeile, Verlauf und Seite der Mehrheit, Zählung pro Sachbereich. Kopfdateien `<id>.head.json` gleich dem Bericht ohne `votes` und `businesses`. `lastVoteAt` jedes Sessionsberichts aus seinen `votes` und direkt nach `sittingDays` (ab Regeln 0.16.0). Dateien beider Räte (`session-<id>.json`, `legislature-<n>.json`, `businesses/<k>.json`, Suchindex `search-<lang>.json`, Stand heute `stand-<id>.json`) aus den Sessions- und Legislaturberichten nachgerechnet. Warnung, wenn die Dringlichkeit eines Geschäfts nur in einem Rat als qualifiziertes Mehr erkannt ist (`urgency_other_council`, unten). Schema des Exports: Pflichtfelder, erlaubte Schlüssel und Typen jeder Datei (Berichte, Kopfdateien, Index), keine Schlüssel mit Personenbezug (`schema_missing_key`, `schema_unknown_key`, `schema_type`, `schema_person_key`). | `invariants.py`, `majority_side.py`, `last_vote.py`, `texts.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `urgency.py`, `stand.py`, `open_businesses.py`, `search.py`, `export_schema.py`, `schema/export.json`, `withhold.py` |
 | REF | Referenzfälle: echte Grenzfälle der Regeln, von Hand gegen das amtliche Protokoll zu bestätigen. | `reference.py`, `reference/cases.yaml` |
 
 Schweregrade: **Fehler** (Zahl falsch oder Regel verletzt), **Warnung** (von Hand ansehen),
@@ -681,10 +686,50 @@ nicht in `businesses` führt), wird er nicht verglichen.
 | `legislature_both_sessions` | Sessionen in `legislature-<n>.json` fehlen, sind zu viele oder nicht aufsteigend |
 | `session_both_finals` | Paarung (Geschäft, Erlass) oder Reihenfolge der Schlussabstimmungen weicht ab |
 | `business_shard_assignment` | Geschäft in falscher Schale, doppelt, fehlt, ohne Abstimmung, Schlüssel nicht aufsteigend |
-| `business_shard_mismatch` | Angabe zu einem Geschäft oder Kopf der Schale weicht ab (mit Pfad) |
+| `business_shard_mismatch` | Angabe zu einem Geschäft oder Kopf der Schale weicht ab (mit Pfad); ab Regeln 0.18.0 `business.status` und `business.drafts` aus der jüngsten Fassung |
 | `business_shard_stations` | Stationen eines Geschäfts fehlen, zu viele oder in anderer Reihenfolge |
 | `combined_absent` | Hinweis: Berichte beider Räte, aber keine Dateien beider Räte |
 | `combined_not_checked` | Hinweis: Datei beider Räte oder Suchindex einzeln angegeben, nur mit ihrem Ordner prüfbar |
+
+Stand heute (`stand.py`, `combined.py`, methode.md «Stand heute je Vorlage und Vorstoss», ab
+Regeln 0.18.0): Regel aus Block `stand` von `config/rules.yaml` je Entwurf nachgerechnet, aus dem
+Eintrag des jüngsten Berichts mit `status` und `drafts` der jüngsten Fassung. Verglichen werden
+`stand` und `standAsOf` jeder Schale und jede `stand-<sessionId>.json` (Inhalt, Vollständigkeit,
+Folge, Format), beide gegen die Nachrechnung, nicht gegeneinander. Pflicht, sobald ein
+Sessionsbericht des Ordners den aktuellen Regelstand hat oder eine Datei den Stand schon führt;
+sonst (combine vor 0.18.0) ein Hinweis `missing_field`. Eigens nachgerechnet sind auch die
+Beratungen pro Rat (`conciliation_after_deliberations`, dann `next` = `conciliation`), das Eintreten
+nach einer Ablehnung des anderen Rats (`entry_keys`), überwiesene und danach abgeschriebene oder
+erledigte Vorstösse (`closed`) und Erlasse eines einzigen Rats (`single_council_decree`).
+
+| Kennung | Befund |
+|---|---|
+| `stand_mismatch` | Eintrag in `stand`, `standAsOf` oder Kopf der Datei weicht ab, Geschäft der Session fehlt oder ist zu viel, Feld nicht in der Methode |
+| `stand_order` | Schlüssel in anderer Folge, `stand` und `standAsOf` nicht direkt nach `business`, Geschäfte nicht aufsteigend |
+| `stand_format` | `stand-<id>.json` nicht im kompakten Format des Suchindex |
+| `stand_rules` | Block `stand`: Schlüssel in mehr als einer Klasse oder zugleich unter `procedural_keys` oder `entry_keys` |
+| `stand_contradiction` | Hinweis: Geschäfte, bei denen ein Entwurf nach den Beschlüssen offen, amtlich aber erledigt ist (kein Eintrag) |
+| `missing_field` | auch: `stand` oder `standAsOf` fehlt |
+| `combined_missing` / `combined_orphan` | auch: Session mit Bericht ohne `stand-<id>.json`, Datei ohne Bericht |
+
+Neuere Fassungen offener Geschäfte (`open_businesses.py`, gleicher Abschnitt):
+`<rat>-leg<n>-open.json` ist kein Bericht und wird nur als Ordner unter `--export` geprüft, auch
+ohne Dateien beider Räte. Immer: Kopf passt zum Dateinamen, Format und Folge, jedes Geschäft steht
+in einem Sessionsbericht des Rats und der Legislatur und ist jünger als der jüngste davon,
+`source.downloadedAt` ist der späteste Abruf. Mit `--raw`: Auswahl, Abruf, `status` und `drafts`
+gegen `<rat>/businesses_leg<n>/<Zeitstempel>/businesses/<id>_<lang>.json` des neusten Ordners (Name
+als Zeitpunkt, nie mit Punkt am Anfang); die Prüfsummen dieser Dateien stehen im Prüfbericht. Lässt
+sich eine der drei Dateien nicht lesen, muss das Geschäft im Export fehlen.
+
+| Kennung | Befund |
+|---|---|
+| `open_input` | `id`, `kind`, `council` oder `legislature` passt nicht zum Dateinamen (combine bricht ab) |
+| `open_mismatch` | Geschäft fehlt, ist zu viel oder nicht jünger als sein Bericht, Angabe weicht von den Rohdaten ab, `source.downloadedAt` falsch |
+| `open_order` | Schlüssel in anderer Folge, Geschäfte nicht aufsteigend |
+| `open_format` | Warnung: nicht mit Einrückung ein Leerzeichen geschrieben (Eingabe von `combine`, ändert keine Angabe) |
+| `open_snapshot` | Mit Rohdaten: genannter Ordner fehlt, oder `snapshot` ist nicht der neuste (auch null, obwohl es einen gibt) |
+| `open_unreadable` | Hinweis: Geschäfte mit fehlender oder nicht lesbarer Rohdatei, im Export ohne neuere Fassung |
+| `open_missing` | Legislaturbericht mit aktuellem Regelstand ohne Datei |
 
 Suchindex (`search.py`, methode.md «Suchindex»): Pro Sprache de, fr, it eine Datei
 `search-<lang>.json`, nachgerechnet aus denselben Sessionsberichten über alle Sessionen des
@@ -776,14 +821,14 @@ Anzahl. Laufzeit über den Release leg52 beider Räte ohne Rohdaten: rund 1 s zu
 ## Dringlichkeit in beiden Räten
 
 Hinweis über beide Räte (`urgency.py`, `config/checks.yaml` 1.4.0 `urgency_hint`, Regeln ab
-0.18.0). Eine Dringlichkeitsklausel stimmen beide Räte ab. Hat ein Geschäft in einem Rat eine
+0.19.0). Eine Dringlichkeitsklausel stimmen beide Räte ab. Hat ein Geschäft in einem Rat eine
 Abstimmung, die nach `outcome.qualified_patterns` das qualifizierte Mehr verlangt (methode.md
 «Ergebnis einer Abstimmung», selbst gerechnet, nicht `qualifiedMajority` des Exports) und deren
 Gegenstand ein Muster aus `urgency_hint.patterns` trägt (die Muster der Dringlichkeit, ohne
 Ausgabenbremse; gleich gesucht), und im anderen Rat in derselben Legislatur Abstimmungen, aber
 keine solche, ist das eine **Warnung**: Vermutlich hat die Klausel dort einen Wortlaut, den die
 Muster nicht erkennen, und ihr Ergebnis wäre mit einfachem Mehr gerechnet (so SR 10530
-«Abstimmung über die Dringlichkeit (Art. 4)» zu 25.062 vor Regeln 0.18.0). Die Warnung sperrt
+«Abstimmung über die Dringlichkeit (Art. 4)» zu 25.062 vor Regeln 0.19.0). Die Warnung sperrt
 nichts und ändert keine Zahl; von Hand ansehen und, wenn nötig, die Muster in `config/rules.yaml`
 ergänzen (Regeländerung). Grundlage sind alle Sessionsberichte des Laufs (Art `session`,
 `council`, `legislature`, je Abstimmung `businessId` und `subject.de` als Gegenstand der

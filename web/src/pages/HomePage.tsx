@@ -619,7 +619,6 @@ function HomeSides({
           )}
         />
       </div>
-      {halls.length > 0 && <Nugget id="fraktion" figure={() => <FraktionFigure halls={halls} order={order} seatsNote={seatsNote} />} />}
       <div className="home-sides">
         {cards.map(({ council, leg, side }) => (
           <SideCard
@@ -632,6 +631,7 @@ function HomeSides({
           />
         ))}
       </div>
+      {halls.length > 0 && <Nugget id="fraktion" figure={() => <FraktionFigure halls={halls} order={order} seatsNote={seatsNote} />} />}
       {legHref && (
         <p>
           <Link className="btn home-btn-grey" href={legHref}>

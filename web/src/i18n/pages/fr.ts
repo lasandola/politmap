@@ -516,7 +516,7 @@ const pages: PageMessages = {
         unknown: 'Un code inconnu interrompt le traitement, plutôt que de compter faux en silence.',
         sums: (nr, sr) =>
           `Pour chaque vote, les voix individuelles doivent correspondre, code par code, au résultat que l’interface indique elle-même. Il n’y a jamais plus de voix individuelles que de sièges${nr != null && sr != null ? ` (${nr} ou ${sr})` : ''}. Sinon, le traitement s’interrompt et rien n’est publié.`,
-        final: 'Un bilan n’est terminé que si le téléchargement a eu lieu après le dernier jour de session (heure de Zurich). Avant, il est provisoire.',
+        final: 'Un bilan n’est terminé que si le téléchargement a eu lieu après le dernier jour de session (heure suisse). Avant, il est provisoire.',
         checks:
           'Le deuxième programme ne partage aucun code avec l’analyse. Il recalcule à partir des données brutes le chiffre clé, le classement de chaque vote et les positions des groupes, et vérifie des règles comme «\u202fpas de parts sous le minimum\u202f» et «\u202fchaque citation d’un texte IA figure mot pour mot dans la source\u202f». Une erreur bloque une publication automatique.',
       },
@@ -528,11 +528,11 @@ const pages: PageMessages = {
       },
       lead: (times, weekday, weeklyTime, checks = null) =>
         times && checks
-          ? `Pendant une session, nous vérifions de ${checks.from} à ${checks.until} (heure de Zurich) toutes les ${checks.interval} minutes s’il y a de nouveaux votes, et ne téléchargeons les données que dans ce cas. Si une séance se prolonge, nous continuons tant que de nouveaux votes arrivent. En outre, nous téléchargeons tout chaque jour à ${times}, et une dernière fois le lendemain de la fin de la session. En dehors des sessions, une fois par semaine${
+          ? `Pendant une session, nous vérifions de ${checks.from} à ${checks.until} (heure suisse) toutes les ${checks.interval} minutes s’il y a de nouveaux votes, et ne téléchargeons les données que dans ce cas. Si une séance se prolonge, nous continuons tant que de nouveaux votes arrivent. En outre, nous téléchargeons tout chaque jour à ${times}, et une dernière fois le lendemain de la fin de la session. En dehors des sessions, une fois par semaine${
               weekday && weeklyTime ? `, le ${weekday} à ${weeklyTime}` : ''
             }.`
           : times
-          ? `Pendant une session, nous téléchargeons les données chaque jour à ${times} (heure de Zurich), et une dernière fois le lendemain de la fin de la session. En dehors des sessions, une fois par semaine${
+          ? `Pendant une session, nous téléchargeons les données chaque jour à ${times} (heure suisse), et une dernière fois le lendemain de la fin de la session. En dehors des sessions, une fois par semaine${
               weekday && weeklyTime ? `, le ${weekday} à ${weeklyTime}` : ''
             }.`
           : 'Pendant une session, nous téléchargeons les données plusieurs fois par jour, en dehors des sessions une fois par semaine.',
@@ -635,18 +635,43 @@ const pages: PageMessages = {
       today: 'aujourd’hui',
       tomorrow: 'demain',
       yesterday: 'hier',
+      date: (weekday, day) => `${weekday} ${day}`,
       wait: 'L’état actuel du contrôle s’affiche dès que la page est chargée dans le navigateur.',
     },
     today: {
       title: 'Récupération aujourd’hui',
-      sub: 'Quand nous récupérons les données et si le contrôle est en cours. Heures de Zurich.',
-      noSessionDay: 'Aujourd’hui n’est pas un jour de session. Voici le déroulement d’un jour de session.',
+      sub: 'Quand nous récupérons les données et si le contrôle est en cours. Heure suisse.',
+      weekTitle: 'Récupération cette semaine',
+      hint: {
+        neutral: 'Voici le déroulement d’un jour de session.',
+        session: 'Aujourd’hui est un jour de session\u202f: mises à jour complètes à heures fixes et, entre-temps, contrôle des nouveaux votes.',
+        closing: 'La session s’est terminée hier. Aujourd’hui, il n’y a plus que les mises à jour complètes, sans contrôle entre-temps.',
+        closingGrace: (until) =>
+          `La session s’est terminée hier, la prolongation dure encore${until ? ` jusqu’à ${until}` : ''}. Ensuite, il n’y aura plus aujourd’hui que les mises à jour complètes.`,
+        closingDone: (next) => `La session s’est terminée hier, les mises à jour complètes d’aujourd’hui sont passées. La prochaine est prévue ${next}.`,
+        night: (until) => `La prolongation d’hier dure encore${until ? ` jusqu’à ${until}` : ''}. Ensuite commence aujourd’hui un nouveau jour de session.`,
+        week: (next) => `Jusqu’à la prochaine session, une mise à jour complète par semaine suffit. La prochaine est prévue ${next}.`,
+        sample: 'Aujourd’hui n’est pas un jour de session. Voici le déroulement d’un jour de session.',
+      },
+      at: {
+        today: (time) => `aujourd’hui à ${time}`,
+        day: (weekday, day, time) => `le ${weekday} ${day} à ${time}`,
+      },
       aria: (times, n, from, until) =>
         `Récupérations un jour de session\u202f: mises à jour complètes à ${times}, entre-temps contrôle toutes les ${n} minutes de ${from} à ${until}, puis prolongation tant que l’on vote.`,
+      ariaClosing: (times) => `Lendemain de la fin de la session\u202f: mises à jour complètes à ${times}, sans contrôle entre-temps.`,
+      ariaWeek: (from, to) => `Mises à jour complètes prévues du ${from} au ${to}.`,
+      ariaWeekly: (at) => `Mise à jour hebdomadaire ${at}.`,
+      ariaDays: (days, times) => `Jours de session ${days}\u202f: mises à jour à ${times}, contrôle entre-temps.`,
+      ariaAfter: (day, times) => `Lendemain de la fin de la session, ${day}\u202f: mises à jour à ${times}.`,
+      ariaNext: (at) => `Prochaine mise à jour complète ${at}.`,
       now: (t) => `maintenant ${t}`,
+      next: (t) => `prochaine ${t}`,
       legend: {
         full: 'Mise à jour complète\u202f: récupérer, calculer, contrôler, publier',
         check: 'Contrôle\u202f: y a-t-il de nouveaux votes\u202f?',
+        small: (times) => `Mise à jour complète à ${times}`,
+        sessionDay: 'Jour de session',
         window: (from, until) => `Plage de contrôle ${from}–${until}`,
         grace: 'Prolongation, tant que le conseil vote encore',
       },

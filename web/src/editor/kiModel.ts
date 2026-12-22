@@ -1042,7 +1042,7 @@ export interface ApproveOption {
   open: boolean // offen für eine neue Freigabe: mit Text, nicht gültig freigegeben oder bearbeitet
   rules: string[] // harte Regeln mit Befund, die sich übersteuern lassen (ohne NO_OVERRIDE)
   checks: string[] // Regeln, die «harte Regel übersteuern» nennt (Folge wie `hard` der Daten)
-  needsOverride: boolean // Freigabe nur mit Übersteuern (Rückfrage in der Spalte)
+  needsOverride: boolean // Freigabe nur mit Übersteuern (Häkchen «harte Regel übersteuern»)
   viaEdit: boolean
   emptied: boolean // alle Sätze im Entwurf gelöscht: nichts freizugeben, nichts zu übersteuern
   approved: boolean
@@ -1114,13 +1114,13 @@ export function langNote(o: ApproveOption, over: readonly string[], labels: Reco
     left.length ? `harte Regel: ${ruleNames(o.hard, left, labels)}` : '',
     done.length ? `übersteuert: ${ruleNames(o.hard, done, labels)}` : '',
     o.blocked.length && o.allowed ? `harte Regel, nie übersteuerbar: ${ruleNames(o.hard, o.blocked, labels)}` : '',
-    o.needsOverride && !done.length ? 'lässt sich erst mit «Übersteuern» freigeben' : '',
+    o.needsOverride && !done.length ? 'lässt sich erst mit «harte Regel übersteuern» freigeben' : '',
   ].filter(Boolean)
   return parts.length ? parts.join(' · ') : null
 }
 
-// Übersteuern für diese Sprache anbieten (Rückfrage bzw. bei einer bearbeiteten Sprache das
-// Häkchen «harte Regel übersteuern»)
+// Häkchen «harte Regel übersteuern» für diese Sprache anbieten (bearbeitet: setEditOverride,
+// sonst setLang mit over)
 export function canOverride(o: ApproveOption): boolean {
   return o.allowed && o.checks.length > 0
 }
@@ -1134,8 +1134,10 @@ export function selectable(o: ApproveOption, overridden: boolean): boolean {
 
 // Schalter einer Sprache: wirkt sofort im Entwurf, ohne zweiten Knopf. An legt die Sprache in die
 // Freigabe der Textart, aus nimmt sie mit ihrem Übersteuern heraus. Eine Sprache mit hartem Befund
-// lässt sich nur mit over freigeben (Rückfrage «Übersteuern und freigeben» in der Spalte); dann
-// übersteuert die Freigabe genau die Regeln mit aktuellem hartem Befund (approveOptions, checks).
+// lässt sich nur mit over freigeben (Häkchen «harte Regel übersteuern» in der Spalte, Entscheid
+// vom 21.12.2026: gibt die Sprache von Hand frei, abgewählt nimmt es Übersteuern und Freigabe
+// zurück); dann übersteuert die Freigabe genau die Regeln mit aktuellem hartem Befund
+// (approveOptions, checks).
 // Nicht für bearbeitete Sprachen (die Bearbeitung gibt sie frei, ihr Übersteuern schreibt
 // setEditOverride) und nicht bei Ablehnen oder Aufheben der Textart im Entwurf.
 export function setLang(draft: Draft, b: Business, kind: Kind, lang: Lang, on: boolean, over = false, hardList: readonly string[] = []): Draft {
@@ -1158,6 +1160,15 @@ export function setLang(draft: Draft, b: Business, kind: Kind, lang: Lang, on: b
   })
 }
 
+// Häkchen «harte Regel übersteuern» einer nicht bearbeiteten Sprache: an, wenn die Sprache im
+// Entwurf freigegeben ist und jede Regel mit aktuellem hartem Befund übersteuert. Kommt ein neuer
+// harter Befund dazu, ist es wieder aus (die Sprache bleibt gesperrt, bis es neu gesetzt ist).
+export function langOverridden(draft: Draft, b: Business, kind: Kind, lang: Lang, o: ApproveOption): boolean {
+  if (!o.needsOverride || !langOn(draft, b, kind, lang)) return false
+  const over = draftOverride(draft, b, kind, lang)
+  return o.checks.every((c) => over.includes(c))
+}
+
 // Sprache im Entwurf freigegeben (Schalter an), ohne die bearbeiteten
 export function langOn(draft: Draft, b: Business, kind: Kind, lang: Lang): boolean {
   const a = draftAction(draft, b, kind)
@@ -1166,7 +1177,7 @@ export function langOn(draft: Draft, b: Business, kind: Kind, lang: Lang): boole
 
 // «Alle freigeben»: die Sprachen, die noch nicht freigegeben sind und sich ohne Übersteuern
 // freigeben lassen. Automatisch freigegebene bleiben unberührt (Entscheid der Redaktion vom
-// 16.12.2026; einzeln mit «von Hand freigeben»), Sprachen mit hartem Befund brauchen die Rückfrage.
+// 16.12.2026; einzeln mit «von Hand freigeben»), Sprachen mit hartem Befund brauchen das Häkchen «harte Regel übersteuern».
 export function approveAllLangs(draft: Draft, b: Business, kind: Kind, hardList: readonly string[] = []): Lang[] {
   const cur = draftAction(draft, b, kind)
   if (cur && cur.action !== 'approve') return []

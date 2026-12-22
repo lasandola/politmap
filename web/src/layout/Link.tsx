@@ -8,11 +8,13 @@ type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
   // Element, das beim Seitenwechsel als geteiltes Element mitwandert (z. B. das Kästchen einer
   // Abstimmung): aus dem angetippten Link, beim Antippen gelesen
   share?: (a: HTMLAnchorElement) => Element | null
+  // Beim Seitenwechsel sofort gedrückt zeigen (data-pending), bis die neue Seite steht: Navigation
+  press?: boolean
 }
 
 // Interner Link: lädt die Seite nicht neu, Adresse bleibt teilbar. In einer Einbettung (?embed=<Anker>,
 // layout/Embed.tsx) öffnet jeder Link die volle Seite in einem neuen Fenster, für Vorleser mit «(neues Fenster)».
-export function Link({ href, onClick, share, children, ...rest }: Props) {
+export function Link({ href, onClick, share, press, children, ...rest }: Props) {
   const { m } = useI18n()
   const embedded = useContext(EmbedContext) !== null
   if (embedded)
@@ -26,7 +28,7 @@ export function Link({ href, onClick, share, children, ...rest }: Props) {
     onClick?.(e)
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     e.preventDefault()
-    navigate(href, { from: share?.(e.currentTarget) ?? null })
+    navigate(href, { from: share?.(e.currentTarget) ?? null, press: press ? e.currentTarget : null })
   }
   return (
     <a href={href} onClick={handle} {...rest}>

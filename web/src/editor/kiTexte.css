@@ -315,14 +315,8 @@ html { --rs-spt: calc(var(--rn-clear) + var(--ki-bh, 64px) + 104px); scroll-padd
 .ki-lhead.is-draft .ki-lsw[aria-pressed='true'] { background: var(--surface); }
 .ki-lsw[aria-pressed='true'] .ki-box { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .ki-lsw[aria-pressed='true'] .ki-box .ki-i { visibility: visible; }
-.ki-lsw[aria-disabled='true'] { color: var(--sec); border-style: dotted; cursor: not-allowed; }
-.ki-lsw[aria-disabled='true'] .ki-box { opacity: 0.5; }
-.ki-lsw[aria-disabled='true']:hover { border-color: var(--muted-line); }
 .ki-hint { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--sec); }
 .ki-hint.is-hard { color: var(--note); }
-.ki-overbox { margin: 8px 0 0; padding: 10px 12px; border-radius: var(--r-s); background: var(--panel); font-size: 14px; }
-.ki-overbox p { margin: 0; }
-.ki-overbox .ki-btn { white-space: normal; text-align: left; }
 .ki-check { display: flex; gap: 8px; align-items: flex-start; min-height: 44px; margin-top: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
 .ki-check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--primary); }
 .ki-check small { display: block; font-size: 13px; font-weight: 400; color: var(--sec); }

@@ -1,8 +1,8 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import type { SessionReport } from '../data/types'
-import { formatDateTime, formatDay, listJoin, useI18n } from '../i18n'
+import { formatDateTime, formatDay, formatDayShort, listJoin, useI18n } from '../i18n'
 import { usePages } from '../i18n/pages'
-import { type CheckFile, type CheckStatus, type ScheduleInput, addDays, checkStatus, parseCheckFile, toMinute } from '../lib/checkState'
+import { type CheckFile, type CheckStatus, type ScheduleInput, addDays, checkStatus, checkView, parseCheckFile, toMinute, weekPlan, weekdayOf } from '../lib/checkState'
 import { ruleValues } from '../lib/rulesView'
 import { zurichDay } from '../lib/schedule'
 import { legislatureCalendar, sessionTitle, slotOf } from '../lib/sessions'
@@ -99,7 +99,7 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
       ? {
           checks: u0.checks,
           sessionTimes: u0.duringSession,
-          weekly: u0.outsideSession,
+          weekly: u0.outsideSession ?? null,
           sessions: reports0.map(({ r }) => ({ start: r.start, end: r.end, lastVoteAt: r.lastVoteAt ?? null })),
         }
       : null
@@ -134,7 +134,7 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
   // Zeitplan aus dem Export (config/schedule.yaml), fehlt in älteren Exporten
   const u = base.updates
   const times = u?.duringSession.length ? listJoin(u.duringSession, m) : null
-  const weekday = u ? (t.updates.weekdays[u.outsideSession.isoWeekday - 1] ?? null) : null
+  const weekday = u?.outsideSession ? (t.updates.weekdays[u.outsideSession.isoWeekday - 1] ?? null) : null
   const checks = u?.checks ? { interval: u.checks.intervalMinutes, from: u.checks.from, until: u.checks.until } : null
 
   const tv = textsVersions(reports.map(({ r }) => r))
@@ -163,8 +163,12 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
 
   // --- Tafel: Zustand der Prüfung ---------------------------------------------------------------
   const weekdays = t.updates.weekdays
-  const dayLabel = (day: string, from: string) =>
-    day === from ? b.live.today : day === addDays(from, 1) ? b.live.tomorrow : (weekdays[((new Date(`${day}T12:00:00Z`).getUTCDay() + 6) % 7)] ?? formatDay(day, m))
+  const weekdayName = (day: string) => weekdays[weekdayOf(day) - 1]
+  // Tag und Monat bleiben auf einer Zeile
+  const dayMonth = (day: string) => formatDay(day, m).replace(' ', '\u00a0')
+  const fullDay = (day: string) => b.live.date(weekdayName(day), dayMonth(day))
+  // Ab übermorgen mit Datum: «Montag» allein wäre an einem Montag mehrdeutig
+  const dayLabel = (day: string, from: string) => (day === from ? b.live.today : day === addDays(from, 1) ? b.live.tomorrow : fullDay(day))
   const whenText = (x: { day: string; time: string } | null, from: string) => (x ? `${dayLabel(x.day, from)}, ${x.time}` : null)
   const timeOf = (iso: string | null, from: string) => {
     if (!iso) return null
@@ -223,7 +227,8 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
 
   const nowMin = live ? live.minute : null
   const graceEndMin = (() => {
-    if (!live?.graceUntil || !u?.checks) return null
+    // Vor dem Fenster gehört der Nachlauf zum Vortag, nicht auf die Achse von heute
+    if (!live?.graceUntil || !u?.checks || live.minute < toMinute(u.checks.from)) return null
     const g = toMinute(live.graceUntil)
     return g < toMinute(u.checks.until) ? g + 1440 : g
   })()
@@ -235,7 +240,7 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
       k === 'active'
         ? c.active.line(u?.checks?.intervalMinutes ?? 0)
         : k === 'grace'
-          ? c.grace.line(live?.graceUntil ?? null)
+          ? c.grace.line(live?.scheduled === 'grace' ? live.graceUntil : null)
           : k === 'paused'
             ? c.paused.line(live ? whenText(live.nextFull, live.today) : null)
             : c.delayed.line(live?.state === 'delayed' && ago != null ? b.today.ago(ago) : null)
@@ -258,43 +263,94 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
     )
   }
 
-  const abruf = u?.checks ? (
-    <FootSection id="today" title={b.today.title} sub={b.today.sub} tone="grey">
-      <div className="card ct-card">
-        {live && !live.sessionDay && <p className="note">{b.today.noSessionDay}</p>}
-        <CheckTimeline
-          checks={u.checks}
-          sessionTimes={u.duringSession}
-          now={nowMin}
-          sessionDay={!!live?.sessionDay}
-          graceEnd={graceEndMin}
-          label={b.today.aria(listJoin(u.duringSession, m), u.checks.intervalMinutes, u.checks.from, u.checks.until)}
-          nowLabel={b.today.now}
-        />
-        <ul className="ct-legend">
-          <li>
-            <span className="ct-key ct-key-full" aria-hidden="true" />
-            {b.today.legend.full}
-          </li>
-          <li>
-            <span className="ct-key ct-key-dot" aria-hidden="true" />
-            {b.today.legend.check}
-          </li>
-          <li>
-            <span className="ct-key ct-key-window" aria-hidden="true" />
-            {b.today.legend.window(u.checks.from, u.checks.until)}
-          </li>
-          <li>
-            <span className="ct-key ct-key-grace" aria-hidden="true" />
-            {b.today.legend.grace}
-          </li>
-        </ul>
-      </div>
-      <ul className="pc-cards">{STATES.map(stateCard)}</ul>
-      <p className="note foot-note">{b.today.why(u.checks.intervalMinutes)}</p>
-      {weekday && <p className="note foot-note">{t.tiles.weekly(weekday, u.outsideSession.time)}</p>}
-    </FootSection>
-  ) : null
+  // Ansicht nach Zustand (lib/checkState.ts): Sessionstag, Tag nach dem Ende, Woche. Vor dem Laden im
+  // Browser und ohne wöchentlichen Lauf im Export der Ablauf eines Sessionstags ohne «jetzt».
+  const view = live && schedule ? checkView(live.today, schedule) : 'sample'
+  const atText = (x: { day: string; time: string }) =>
+    x.day === live?.today ? b.today.at.today(x.time) : b.today.at.day(weekdayName(x.day), dayMonth(x.day), x.time)
+  const nextAt = live?.nextFull ? atText(live.nextFull) : null
+  const week = live && schedule && view === 'week' ? weekPlan(live.today, schedule) : []
+  const weekRuns = week.flatMap((d) => d.runs.map((r) => ({ ...r, day: d.day })))
+  const closingDay = weekRuns.find((r) => r.kind === 'closing')?.day
+  const hint =
+    !live
+      ? b.today.hint.neutral
+      : view === 'closing' && live.scheduled === 'grace'
+        ? b.today.hint.closingGrace(live.graceUntil)
+        : view === 'closing' && nextAt && live.nextFull?.day !== live.today
+          ? b.today.hint.closingDone(nextAt)
+          : view === 'session' && live.scheduled === 'grace' && live.minute < toMinute(u0?.checks?.from ?? '00:00')
+            ? b.today.hint.night(live.graceUntil)
+            : view === 'week'
+              ? b.today.hint.week(nextAt ?? '')
+              : b.today.hint[view]
+
+  const abruf = u?.checks ? (() => {
+    const { checks: c, duringSession } = u
+    const allTimes = listJoin(duringSession, m)
+    const aria = [
+      ...(view === 'week'
+        ? [
+            b.today.ariaWeek(fullDay(week[0].day), fullDay(week[week.length - 1].day)),
+            week.some((d) => d.sessionDay)
+              ? b.today.ariaDays(listJoin(week.filter((d) => d.sessionDay).map((d) => fullDay(d.day)), m), allTimes)
+              : null,
+            closingDay ? b.today.ariaAfter(fullDay(closingDay), allTimes) : null,
+            ...weekRuns.filter((r) => r.kind === 'weekly').map((r) => b.today.ariaWeekly(atText(r))),
+          ]
+        : [view === 'closing' ? b.today.ariaClosing(allTimes) : b.today.aria(allTimes, c.intervalMinutes, c.from, c.until)]),
+      nextAt ? b.today.ariaNext(nextAt) : null,
+    ]
+    // Legende: nur Zeichen, die in der Ansicht vorkommen
+    const daily = view === 'session' || view === 'sample'
+    const legend: [string, string][] = [
+      ...(view !== 'week' || weekRuns.some((r) => r.kind === 'weekly') ? [['full', b.today.legend.full] as [string, string]] : []),
+      ...(weekRuns.some((r) => r.kind !== 'weekly') ? [['small', b.today.legend.small(allTimes)] as [string, string]] : []),
+      ...(week.some((d) => d.sessionDay) ? [['window', b.today.legend.sessionDay] as [string, string]] : []),
+      ...(daily
+        ? ([
+            ['dot', b.today.legend.check],
+            ['window', b.today.legend.window(c.from, c.until)],
+            ['grace', b.today.legend.grace],
+          ] as [string, string][])
+        : []),
+    ]
+    return (
+      <FootSection id="today" title={view === 'week' ? b.today.weekTitle : b.today.title} sub={b.today.sub} tone="grey">
+        <div className="card ct-card">
+          <p className="note">{hint}</p>
+          <CheckTimeline
+            plan={
+              view === 'week'
+                ? {
+                    kind: 'week',
+                    days: week.map((d) => ({ ...d, ...formatDayShort(d.day, m) })),
+                    today: live?.today ?? '',
+                    next: live?.nextFull ?? null,
+                    nextLabel: b.today.next,
+                  }
+                : { kind: 'day', checks: daily ? c : null, sessionTimes: duringSession, sessionDay: view === 'session', graceEnd: view === 'session' ? graceEndMin : null }
+            }
+            now={view === 'sample' ? null : nowMin}
+            label={aria.filter(Boolean).join(' ')}
+            nowLabel={b.today.now}
+          />
+          <ul className="ct-legend">
+            {legend.map(([key, text]) => (
+              <li key={key}>
+                <span className={`ct-key ct-key-${key}`} aria-hidden="true" />
+                {text}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <ul className="pc-cards">{STATES.map(stateCard)}</ul>
+        <p className="note foot-note">{b.today.why(c.intervalMinutes)}</p>
+        {/* In der Wochenansicht steht der wöchentliche Lauf schon im Satz über der Grafik */}
+        {weekday && view !== 'week' && <p className="note foot-note">{t.tiles.weekly(weekday, u.outsideSession.time)}</p>}
+      </FootSection>
+    )
+  })() : null
 
   // --- Tafel: Was ausgewertet ist -------------------------------------------------------------
   const provisional = reports.some(({ r }) => r.status === 'provisional')
@@ -564,7 +620,7 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
         }
       />
 
-      <DocSection {...sec('updates')} lead={t.updates.lead(times, weekday, u?.outsideSession.time ?? null, checks)}>
+      <DocSection {...sec('updates')} lead={t.updates.lead(times, weekday, u?.outsideSession?.time ?? null, checks)}>
         <RichP text={t.updates.gate} />
         <p className="note">{t.updates.why}</p>
       </DocSection>

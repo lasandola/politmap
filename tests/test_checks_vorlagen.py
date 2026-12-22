@@ -383,6 +383,94 @@ def test_file_hash_missing(tmp_path):
     assert "vorlagen_file_hash" in codes(run(tmp_path, vorlagen=exp))
 
 
+# Rat und Tag einer Debatte (Export, Regel 7) ---------------------------------------------------
+
+
+def debate_case(in_file: dict, in_export: dict) -> tuple[dict, dict]:
+    """Datei und Export mit diesen Feldern in der einen Debatte, sonst wie der Grundfall."""
+    doc = stored()
+    doc["sources"]["bulletin"][0].update(in_file)
+    exp = expected_export(doc_hash(doc))
+    exp["source"]["bulletin"][0].update(in_export)
+    return doc, exp
+
+
+DEBATE = {"council": "nr", "date": "2026-12-10"}
+
+
+def test_debate_fields_match(tmp_path):
+    doc, exp = debate_case(DEBATE, DEBATE)
+    f = run(tmp_path, doc, vorlagen=exp)
+    assert codes(f) == set(), [x.message for x in f.errors()]
+    assert codes(f, "warning") == set()
+
+
+@pytest.mark.parametrize(
+    "in_export",
+    [{}, {**DEBATE, "council": "sr"}, {**DEBATE, "date": "2026-12-11"}],
+)
+def test_debate_fields_differ(tmp_path, in_export):
+    doc, exp = debate_case(DEBATE, in_export)
+    f = run(tmp_path, doc, vorlagen=exp)
+    assert codes(f) == {"vorlagen_file_mismatch"}
+    assert all("source.bulletin[0]" in x.where and x.target == T for x in f.errors())
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"council": "nr"},
+        {"date": "2026-12-10"},
+        {"council": "nr", "date": None},
+        {"council": "NR", "date": "2026-12-10"},
+        {"council": "nr", "date": "2026-02-30"},
+        {"council": "nr", "date": "20261210"},
+        {"council": "nr", "date": "2026-12-10T08:00:00"},
+    ],
+)
+def test_debate_fields_only_together_and_valid(tmp_path, fields):
+    """Unvollständig oder ungültig in der Datei: im Export fehlen beide. Stehen sie dort
+    trotzdem, ist das ein Fehler, auch wenn die Datei neuer ist als der Export."""
+    doc, exp = debate_case(fields, {})
+    assert codes(run(tmp_path, doc, vorlagen=exp)) == set()
+    doc, exp = debate_case(fields, fields)
+    f = run(tmp_path, doc, vorlagen=exp)
+    assert codes(f) == {"vorlagen_file_mismatch", "vorlagen_source"}
+    assert all(x.target == T for x in f.errors())
+    exp["fileHash"] = "0123456789ab"
+    assert codes(run(tmp_path, doc, vorlagen=exp)) == {"vorlagen_source"}
+
+
+def test_old_export_without_debate_fields(tmp_path):
+    """Export von vor der Ergänzung, Datei inzwischen mit council und date: nur der Hinweis."""
+    exp = expected_export(doc_hash(stored()))
+    doc, _ = debate_case(DEBATE, {})
+    f = run(tmp_path, doc, vorlagen=exp)
+    assert codes(f) == codes(f, "warning") == set()
+    assert codes(f, "info") == {"vorlagen_file_not_compared"}
+
+
+def test_debate_day_outside_sessions_is_warning(tmp_path):
+    def result(fields, sr=True):
+        doc, exp = debate_case(fields, fields)
+        reps = reports(exp)
+        reps["nr-5216"].update(start="2026-11-30", end="2026-12-18")
+        reps["sr-5215"].update(start="2026-09-07", end="2026-09-25")
+        if not sr:
+            del reps["sr-5215"]
+        f = run(tmp_path, doc, reps=reps)
+        assert codes(f) == set(), [x.message for x in f.errors()]
+        return codes(f, "warning")
+
+    assert result(DEBATE) == set()
+    assert result({"council": "sr", "date": "2026-09-25"}) == set()
+    assert result({"council": "nr", "date": "2026-12-19"}) == {"vorlagen_debate_day"}
+    # Tag liegt nur in der Session des anderen Rats
+    assert result({"council": "sr", "date": "2026-12-10"}) == {"vorlagen_debate_day"}
+    # Session des Rats nicht im Lauf: nicht entscheidbar
+    assert result({"council": "sr", "date": "2026-12-10"}, sr=False) == set()
+
+
 # Abstimmungen --------------------------------------------------------------------------------
 
 

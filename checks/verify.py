@@ -17,9 +17,12 @@ from .combined import (
     check_combined,
     is_combined,
     is_search,
+    is_stand,
     is_stories,
+    legislature_file_pattern,
     load_derived,
     report_file_pattern,
+    session_reports,
 )
 from .compare import compare_report
 from .config import (
@@ -47,6 +50,7 @@ from .majority_side import (
     check_majority_side_recomputed,
     check_majority_side_scopes,
 )
+from .open_businesses import check_open, is_open
 from .patterns import (
     PatternBasis,
     PatternChecker,
@@ -88,7 +92,14 @@ def load_exports(paths: list[Path], by_path: dict[Path, dict] | None = None) -> 
     report_name = re.compile(rf"^({'|'.join(re.escape(c) for c in council_slugs())})-.+\.json$")
     reports = {}
     for f in files:
-        if is_head(f) or is_combined(f) or is_search(f) or is_stories(f):
+        if (
+            is_head(f)
+            or is_combined(f)
+            or is_search(f)
+            or is_stories(f)
+            or is_stand(f)
+            or is_open(f)
+        ):
             continue  # Kopfdateien und abgeleitete Dateien beider Räte prüfen eigene Module
         data = json.loads(f.read_text(encoding="utf-8"))
         is_report = isinstance(data, dict) and "votes" in data and "totals" in data
@@ -131,6 +142,8 @@ def latest_session_files(paths: list[Path], findings: Findings) -> list[Path]:
         legs = [f for f in derived if LEGISLATURE_BOTH.match(f.name)]
         search = [f for f in skipped if is_search(f)]
         stories = [f for f in skipped if is_stories(f)]
+        stands = [f for f in skipped if is_stand(f)]
+        opens = [f for f in skipped if is_open(f)]
         reports = [
             f
             for f in skipped
@@ -139,6 +152,8 @@ def latest_session_files(paths: list[Path], findings: Findings) -> list[Path]:
             and not is_combined(f)
             and not is_search(f)
             and not is_stories(f)
+            and not is_stand(f)
+            and not is_open(f)
         ]
         sessions = [f for f in reports if session_file.match(f.name)]
         findings.info(
@@ -148,7 +163,7 @@ def latest_session_files(paths: list[Path], findings: Findings) -> list[Path]:
             f"Schneller Modus: geprüft {', '.join(f.name for f in chosen) or 'nichts'}; "
             f"übersprungen {len(sessions)} ältere Sessionen, {len(reports) - len(sessions)} "
             f"weitere Berichte (Legislatur, Sachbereiche) und "
-            f"{len(skipped) - len(reports) - len(derived) - len(search) - len(stories)} "
+            f"{sum(is_head(f) or bool(INDEX_NAME.match(f.name)) for f in skipped)} "
             "Kopf- und Indexdateien"
             + (
                 f", dazu {len(derived) - len(legs)} Sessionen beider Räte"
@@ -159,6 +174,8 @@ def latest_session_files(paths: list[Path], findings: Findings) -> list[Path]:
             )
             + (f", {len(search)} Dateien des Suchindex" if search else "")
             + (f", {len(stories)} Session-Stories" if stories else "")
+            + (f", {len(stands)} Dateien zum Stand heute" if stands else "")
+            + (f", {len(opens)} Dateien offener Geschäfte" if opens else "")
             + ". Legislatur gleich Summe, Index gegen die übrigen Berichte, Dateien beider "
             "Räte und Massstab der Vorsessionen nur im vollen Lauf",
         )
@@ -176,8 +193,8 @@ def _combined_documents(derived: list, by_path: dict[Path, dict], current: str) 
             for p, doc in by_path.items()
         )
         for name, doc in d.documents():
-            # Stories tragen den Regelstand von combine selbst (rulesVersion)
-            own = isinstance(doc, dict) and doc.get("kind") == "stories"
+            # Stories und Stand tragen den Regelstand von combine selbst (rulesVersion)
+            own = isinstance(doc, dict) and doc.get("kind") in ("stories", "stand")
             out.append((name, doc, doc.get("rulesVersion") == current if own else strict))
     return out
 
@@ -552,7 +569,9 @@ def run(
     # schnellen Modus sind die Exporte einzelne Dateien und sie fallen weg
     derived = load_derived(list(exports))
     for p in exports:
-        if not p.is_dir() and (is_combined(p) or is_search(p) or is_stories(p)):
+        if not p.is_dir() and (
+            is_combined(p) or is_search(p) or is_stories(p) or is_stand(p) or is_open(p)
+        ):
             findings.info("P4", "combined_not_checked", str(p),
                           "Datei beider Räte nur mit ihrem Ordner prüfbar")  # fmt: skip
     if not reports:
@@ -594,6 +613,7 @@ def run(
         findings.guard("P4", tag, "Prüfung des Release-Tags", check_release_tag, tag,
                        all_reports, release_dir, findings)  # fmt: skip
     combined_checked = []
+    open_files: dict[str, str] = {}  # Prüfsummen der Rohdaten offener Geschäfte
     for d in derived:
         missing = sorted(p.name for p in skipped_paths if p.parent == d.folder)
         if missing and not d.empty:
@@ -607,6 +627,21 @@ def run(
                 actual=missing[:5],
             )
             continue
+        if not missing:
+            # Neuere Fassungen offener Geschäfte (ab Regeln 0.18.0), auch ohne combine
+            strict_legs = [
+                p.stem
+                for p, doc in by_path.items()
+                if p.parent == d.folder
+                and legislature_file_pattern().match(p.name)
+                and _source(doc).get("rulesVersion") == current
+            ]
+            open_files |= (
+                findings.guard("P1", str(d.folder), "Prüfung offener Geschäfte", check_open,
+                               d.opens, session_reports(d.folder, by_path), strict_legs,
+                               raw_root, findings)
+                or {}
+            )  # fmt: skip
         reps = findings.guard("P4", str(d.folder), "Prüfung der Dateien beider Räte",
                               check_combined, d, by_path, findings)  # fmt: skip
         if reps is None:
@@ -623,6 +658,8 @@ def run(
                     "shards": len(d.shards),
                     "search": search,
                     "stories": stories,
+                    "stands": len(d.stands),
+                    "open": len(d.opens),
                 }
             )
     # Dringlichkeit nur in einem Rat erkannt (Warnung, config/checks.yaml urgency_hint): über
@@ -702,7 +739,8 @@ def run(
             f"{s.path.name}/{name}": digest
             for s in verifier.snapshots.values()
             for name, digest in s.files.items()
-        },
+        }
+        | open_files,
     }
     if out_dir is not None:
         from .findings import write_report

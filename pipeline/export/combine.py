@@ -10,7 +10,9 @@ Ausgabe im selben Ordner: `session-<sessionId>.json` pro Session, `legislature-<
 Legislatur mit Legislaturbericht, die Geschäfte in `SHARDS` Schalen `businesses/<k>.json`
 (k = businessId mod SHARDS), damit die Website wenige Dateien hochlädt, und pro Sprache den
 Suchindex `search-<lang>.json` (Geschäfte mit Anzahl Abstimmungen je Sessionsbericht) für die
-Suche im Browser, und pro Session die Kartenstapel `stories-<sessionId>.json` (export/stories.py).
+Suche im Browser, pro Session die Kartenstapel `stories-<sessionId>.json` (export/stories.py) und
+der Stand heute jedes Geschäfts der Session `stand-<sessionId>.json` (export/stand.py). Status und
+Entwürfe in den Schalen stammen aus der jüngsten Fassung, auch aus `<rat>-leg<n>-open.json`.
 Gleiche Eingabe gibt Byte für Byte dieselbe Ausgabe.
 """
 
@@ -20,7 +22,9 @@ import shutil
 from datetime import datetime
 from pathlib import Path
 
+from ..config import Rules, load_rules
 from ..councils import councils
+from .stand import StandRules, business_stand
 
 SESSION_PREFIX = "session-"
 SESSION_OUT = re.compile(r"^session-\d+\.json$")
@@ -36,6 +40,10 @@ PATTERN_ITEM_KEYS = ("index", "majority", "others", "type", "count", "share")
 GROUP_KEYS = ("code", "abbr", "name", "seats")
 # Schlussabstimmungen im Einzelnen in legislature-<n>.json (sessions[].finalVotes)
 FINAL_VOTE_KEYS = ("id", "pattern", "filtered")
+# Neuere Fassungen offener Geschäfte pro Rat (pipeline/open_businesses.py)
+OPEN_KIND = "openBusinesses"
+STAND_PREFIX = "stand-"
+STAND_OUT = re.compile(r"^stand-\d+\.json$")
 STORIES_OUT = re.compile(r"^stories-\d+\.json$")
 SEARCH_PREFIX = "search-"
 SEARCH_OUT = re.compile(r"^search-[a-z]{2}\.json$")
@@ -142,6 +150,29 @@ def load_legislature_reports(folder: Path) -> list[dict]:
             )
         reports.append(report)
     return sorted(reports, key=lambda r: (int(r["legislature"]), order.index(_council(r))))
+
+
+def load_open_businesses(folder: Path) -> list[dict]:
+    """Neuere Fassungen offener Geschäfte `<rat>-leg<n>-open.json`, nach Rat und Legislatur.
+    Ältere Releases haben die Datei nicht: leere Liste."""
+    order = _council_order()
+    name = re.compile(rf"^({'|'.join(map(re.escape, order))})-leg(\d+)-open\.json$")
+    out = []
+    for path in sorted(folder.glob("*.json")):
+        m = name.match(path.name)
+        if not m:
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if (
+            not isinstance(data, dict)
+            or data.get("kind") != OPEN_KIND
+            or data.get("id") != path.stem
+            or str(data.get("council", "")).lower() != m[1]
+            or str(data.get("legislature")) != str(int(m[2]))
+        ):
+            raise CombineError(f"{path.name}: Inhalt passt nicht zum Namen")
+        out.append(data)
+    return sorted(out, key=lambda d: (order.index(_council(d)), int(d["legislature"])))
 
 
 def _council(report: dict) -> str:
@@ -536,8 +567,33 @@ def _display_groups(report: dict) -> list[dict]:
     return [{"code": groups[i]["code"], "abbr": groups[i].get("abbr")} for i in ranked]
 
 
-def combine_business(bid: int, stations_in: list[tuple[str, dict, list[dict]]]) -> dict:
-    """Ein Geschäft über Räte und Sessionen. stations_in: (Rat, Bericht, Abstimmungen).
+def _newest_state(chosen: dict, bid: int, open_files: list[dict]) -> tuple[dict, str]:
+    """Eintrag des Geschäfts mit `status` und `drafts` der jüngsten Fassung und deren Abruf.
+
+    chosen: jüngster Bericht. Eine Fassung aus open_files gilt nur, wenn sie jünger ist als
+    dieser Bericht; bei gleichem Abruf in beiden Räten NR vor SR."""
+    business = chosen["businesses"][str(bid)]
+    at = chosen["source"]["downloadedAt"]
+    newest = None
+    for data in open_files:
+        state = data["businesses"].get(str(bid))
+        if state and datetime.fromisoformat(state["downloadedAt"]) > datetime.fromisoformat(at):
+            newest, at = state, state["downloadedAt"]
+    if newest is None:
+        return business, at
+    out = {k: v for k, v in business.items() if k != "status" or newest.get("status")}
+    return out | {k: newest[k] for k in ("status", "drafts") if k in newest}, at
+
+
+def combine_business(
+    bid: int,
+    stations_in: list[tuple[str, dict, list[dict]]],
+    open_files: list[dict] | None = None,
+    stand_rules: StandRules | None = None,
+) -> tuple[dict, int]:
+    """Ein Geschäft über Räte und Sessionen. stations_in: (Rat, Bericht, Abstimmungen),
+    open_files: neuere Fassungen offener Geschäfte. Zweiter Wert: Entwürfe mit Widerspruch
+    zwischen «offen» und amtlich erledigt (stand.business_stand).
 
     Ergebnis ohne `id` und `kind`: Es steht unter seiner ID in der Schale (`shard`)."""
     order = _council_order()
@@ -552,6 +608,8 @@ def combine_business(bid: int, stations_in: list[tuple[str, dict, list[dict]]]) 
         )
         business = _business_entry(chosen, bid, min(votes, key=_vote_key))
     labels = {f["id"]: f.get("label") for f in (chosen.get("topicFields") or {}).get("fields", [])}
+    business, as_of = _newest_state(chosen, bid, open_files or [])
+    stand, conflicts = business_stand(business, stand_rules or StandRules.load(load_rules()))
 
     stations = []
     for c, r, votes in stations_in:
@@ -579,10 +637,12 @@ def combine_business(bid: int, stations_in: list[tuple[str, dict, list[dict]]]) 
         own = [v for s in stations if s["council"] == c for v in s["votes"]]
         if own:
             totals[c] = {"votes": len(own), "counted": sum(1 for v in own if not v["filtered"])}
-    return {
+    result = {
         "businessId": bid,
         "source": {"name": chosen["source"].get("name"), "report": chosen["id"]},
         "business": business,
+        "stand": stand,
+        "standAsOf": as_of,
         "topicFields": [
             {"id": f, "label": labels.get(f)} for f in business.get("topicFields") or []
         ],
@@ -591,6 +651,21 @@ def combine_business(bid: int, stations_in: list[tuple[str, dict, list[dict]]]) 
         },
         "totals": totals,
         "stations": stations,
+    }
+    return result, conflicts
+
+
+def combine_stand(sid: int, bids: list[int], entries: dict[int, dict], rules: Rules) -> dict:
+    """Stand heute aller Geschäfte mit Abstimmung in der Session (beide Räte), Kopie aus den
+    Schalen, damit die Abstimmungsliste nicht alle Schalen laden muss."""
+    return {
+        "id": f"{STAND_PREFIX}{sid}",
+        "kind": "stand",
+        "sessionId": sid,
+        "rulesVersion": rules.version,
+        "businesses": {
+            str(bid): {k: entries[bid][k] for k in ("stand", "standAsOf")} for bid in bids
+        },
     }
 
 
@@ -697,8 +772,24 @@ def combine(folder: Path) -> dict[str, dict]:
         for bid, votes in _votes_by_business(r).items():
             per_business.setdefault(bid, []).append((_council(r), r, votes))
     shards: list[dict[str, dict]] = [{} for _ in range(SHARDS)]
+    open_files = load_open_businesses(folder)
+    rules = load_rules()
+    stand_rules = StandRules.load(rules)
+    entries: dict[int, dict] = {}
+    conflicts: list[str] = []
     for bid in sorted(per_business):
-        shards[shard_of(bid)][str(bid)] = combine_business(bid, per_business[bid])
+        entry, n = combine_business(bid, per_business[bid], open_files, stand_rules)
+        entries[bid] = shards[shard_of(bid)][str(bid)] = entry
+        if n:
+            conflicts.append(str(entry["business"].get("number")))
+    if conflicts:
+        print(
+            f"Stand: {len(conflicts)} Geschäfte nach den Beschlüssen offen, amtlich erledigt, "
+            f"ohne Eintrag: {', '.join(conflicts)}"
+        )
+    for sid in sorted(by_session):
+        bids = sorted({b for r in by_session[sid].values() for b in _votes_by_business(r)})
+        out[f"{STAND_PREFIX}{sid}.json"] = combine_stand(sid, bids, entries, rules)
     # alle Schalen, auch leere: feste Dateizahl
     for k, businesses in enumerate(shards):
         out[f"{BUSINESS_DIR}/{k}.json"] = {
@@ -729,6 +820,9 @@ def write_combined(folder: Path) -> dict[str, dict]:
     for old in sorted(folder.glob("stories-*.json")):
         if STORIES_OUT.match(old.name):
             old.unlink()
+    for old in sorted(folder.glob(f"{STAND_PREFIX}*.json")):
+        if STAND_OUT.match(old.name):
+            old.unlink()
     for old in sorted(folder.glob(f"{SEARCH_PREFIX}*.json")):
         if SEARCH_OUT.match(old.name):
             old.unlink()
@@ -737,6 +831,6 @@ def write_combined(folder: Path) -> dict[str, dict]:
     for rel, data in files.items():
         path = folder / rel
         path.parent.mkdir(parents=True, exist_ok=True)
-        dump = _dump_compact if SEARCH_OUT.match(rel) else _dump
+        dump = _dump_compact if SEARCH_OUT.match(rel) or STAND_OUT.match(rel) else _dump
         path.write_text(dump(data), encoding="utf-8")
     return files

@@ -158,7 +158,6 @@ const de = {
   crumbs: {
     label: 'Pfad',
     home: 'Startseite',
-    report: (council: string, period: string) => `${council}, ${period}`,
     group: (abbr: string) => `Fraktion ${abbr}`,
     business: (number: string) => `Geschäft ${number}`,
   },
@@ -913,7 +912,8 @@ const de = {
     introOrder: 'Geschäfte mit den meisten gezählten Abstimmungen zuerst. Der Balken zeigt, welches Muster wie oft die Mehrheit bildete.',
     showAllCounted: (n: number) => `Alle ${n} Geschäfte mit gezählten Abstimmungen`,
     showFewer: 'Weniger zeigen',
-    notCounted: (items: string) => `Ohne gezählte Abstimmung, weil fast einstimmig oder mit Stimmengleichheit: ${items}`,
+    notCounted: (n: number) => (n === 1 ? '1 weiteres Geschäft ohne gezählte Abstimmung' : `${n} weitere Geschäfte ohne gezählte Abstimmung`),
+    notCountedWhy: 'Fast einstimmig oder mit Stimmengleichheit, darum nicht gezählt.',
     countedOf: (n: number, all: number) => `${n} gezählte von ${all}`,
     legendLabel: 'Farben der Muster',
     legendOther: 'übrige',
@@ -1111,9 +1111,40 @@ const de = {
       referendum: 'Referendum möglich',
       keyVote: 'Abstimmung',
       keyOutside: 'nicht in den Abstimmungsdaten',
-      note: 'Schema für ein Gesetz, oft über mehrere Sessionen; andere Geschäfte haben kürzere Wege. Hier beginnt der Nationalrat, es kann auch der Ständerat sein.',
+      note: 'Schema für ein Gesetz, oft über mehrere Sessionen; andere Geschäfte haben einen anderen Weg. Hier beginnt der Nationalrat, es kann auch der Ständerat sein.',
       figure:
         'Schema der Reise einer Vorlage durch beide Räte, keine echten Daten. Zwei gleich starke Spuren, links der Nationalrat, rechts der Ständerat. Im ersten Rat berät zuerst eine Kommission vor, dann entscheidet der Rat über das Eintreten, stimmt über viele Artikel und Anträge ab und am Ende in der Gesamtabstimmung über das Ganze. Danach macht der andere Rat dasselbe. Bei Differenzen geht die Vorlage hin und her, bis sich die Räte einigen. In der Schlussabstimmung stimmen beide Räte zu, dann entsteht das Gesetz. Danach ist ein Referendum möglich.',
+    },
+    differenzen: {
+      round: (n: number) => `${n}. Beratung`,
+      openOnly: 'nur offene Punkte',
+      conference: 'Einigungskonferenz',
+      both: 'beide sagen Ja',
+      note: 'Schema. Einig werden können die Räte schon früher. Hier beginnt der Nationalrat, es kann auch der Ständerat sein.',
+      figure:
+        'Schema: Eine Vorlage geht zwischen Nationalrat und Ständerat bis zu dreimal hin und her, ab der zweiten Beratung nur mit den offenen Punkten. Danach sucht eine Einigungskonferenz aus beiden Räten eine Lösung, der beide Räte zustimmen müssen.',
+    },
+    schluss: {
+      twice: 'zweimal Ja',
+      once: 'ein Nein',
+      passed: 'beschlossen',
+      failed: 'nicht zustande gekommen',
+      note: 'Schema, keine echte Abstimmung. Das Nein kann aus jedem der beiden Räte kommen.',
+      figurePassed: 'Nationalrat Ja, Ständerat Ja: beschlossen',
+      figureFailed: 'Nationalrat Nein, Ständerat Ja: nicht zustande gekommen',
+    },
+    vorstoss: {
+      motion: 'Motion',
+      postulat: 'Postulat',
+      one: 'ein Rat genügt',
+      mandate: 'Auftrag',
+      study: 'Prüfauftrag',
+      government: 'Bundesrat',
+      acts: 'handelt',
+      reports: 'berichtet',
+      note: 'Schema.',
+      figure:
+        'Schema: Eine Motion braucht in der Regel das Ja beider Räte und gibt dem Bundesrat einen Auftrag. Ein Postulat braucht das Ja eines Rats und gibt ihm einen Prüfauftrag.',
     },
     kommission: {
       commission: 'Kommission',
@@ -1127,14 +1158,18 @@ const de = {
     session: {
       ordinary: 'ordentliche Session',
       special: 'Sondersession',
+      // alle gezeigten Sondersessionen betreffen nur einen Rat (Streifen beider Räte)
+      specialOnly: { NR: 'Sondersession, nur Nationalrat', SR: 'Sondersession, nur Ständerat' },
       prepare: 'Kommissionen bereiten vor',
       note: {
         NR: (range: string) => `Sessionen des Nationalrats, ${range}`,
         SR: (range: string) => `Sessionen des Ständerats, ${range}`,
+        both: (range: string) => `Sessionen beider Räte, ${range}`,
       },
       // Zeitraum steht in der Notiz direkt darunter (note), darum nicht in der Bildbeschreibung
-      figure: (list: string, shown: string, special: boolean) =>
-        `Zeitstreifen, ein Balken pro Session in ihrer echten Dauer${special ? ', Sondersessionen niedriger gezeichnet' : ''}: ${list}. Hervorgehoben: ${shown}. Dazwischen liegen Wochen ohne Session, in denen die Kommissionen die Geschäfte vorbereiten.`,
+      // only: Rat, den alle gezeigten Sondersessionen allein betreffen
+      figure: (list: string, shown: string, special: boolean, both: boolean, only: string | null) =>
+        `Zeitstreifen${both ? ' beider Räte' : ''}, ein Balken pro Session in ihrer echten Dauer${special ? `, Sondersessionen${only ? ` (nur ${only})` : ''} niedriger gezeichnet` : ''}: ${list}. Hervorgehoben: ${shown}. Dazwischen liegen Wochen ohne Session, in denen die Kommissionen die Geschäfte vorbereiten.`,
     },
     geschlossen: {
       head: 'Eine Fraktion, drei Abstimmungen',
@@ -1148,13 +1183,14 @@ const de = {
       nextElection: 'nächste Wahl',
       latest: 'zuletzt ausgewertet',
       open: 'noch offen',
+      both: 'Beide Räte',
       note: (council: string, final: boolean) => `${council}: ausgewertete Sessionen dieser Legislatur${final ? '' : ', ohne künftige'}.`,
-      figure: (num: number, y0: number, y1: number, n: number, special: number, latest: string) =>
-        `Zeitachse der ${num}. Legislatur von der Wahl ${y0} bis zur nächsten Wahl ${y1}. Bisher ausgewertet: ${n === 1 ? 'eine Session' : `${n} Sessionen`}${special ? `, davon ${special === 1 ? 'eine Sondersession' : `${special} Sondersessionen`}` : ''}, je als Kästchen an ihrem Datum. Zuletzt ausgewertet: ${latest}. Die Zeit bis zur nächsten Wahl ist gestrichelt, ohne künftige Sessionen.`,
-      figureFinal: (num: number, y0: number, y1: number, n: number, special: number) =>
-        `Zeitachse der abgeschlossenen ${num}. Legislatur von der Wahl ${y0} bis zur nächsten Wahl ${y1}, durchgezogen bis zum Ende. ${n ? `Ausgewertet: ${n === 1 ? 'eine Session' : `${n} Sessionen`}${special ? `, davon ${special === 1 ? 'eine Sondersession' : `${special} Sondersessionen`}` : ''}, je als Kästchen an ihrem Datum.` : 'Keine Session ausgewertet.'}`,
-      figureEmpty: (num: number, y0: number, y1: number) =>
-        `Zeitachse der ${num}. Legislatur von der Wahl ${y0} bis zur nächsten Wahl ${y1}. Noch keine Session ausgewertet; die ganze Zeit bis zur nächsten Wahl ist gestrichelt.`,
+      figure: (num: number, y0: number, y1: number, n: number, special: number, latest: string, both: boolean) =>
+        `Zeitachse der ${num}. Legislatur${both ? ' beider Räte' : ''} von der Wahl ${y0} bis zur nächsten Wahl ${y1}. Bisher ausgewertet: ${n === 1 ? 'eine Session' : `${n} Sessionen`}${special ? `, davon ${special === 1 ? 'eine Sondersession' : `${special} Sondersessionen`}` : ''}, je als Kästchen an ihrem Datum. Zuletzt ausgewertet: ${latest}. Die Zeit bis zur nächsten Wahl ist gestrichelt, ohne künftige Sessionen.`,
+      figureFinal: (num: number, y0: number, y1: number, n: number, special: number, both: boolean) =>
+        `Zeitachse der abgeschlossenen ${num}. Legislatur${both ? ' beider Räte' : ''} von der Wahl ${y0} bis zur nächsten Wahl ${y1}, durchgezogen bis zum Ende. ${n ? `Ausgewertet: ${n === 1 ? 'eine Session' : `${n} Sessionen`}${special ? `, davon ${special === 1 ? 'eine Sondersession' : `${special} Sondersessionen`}` : ''}, je als Kästchen an ihrem Datum.` : 'Keine Session ausgewertet.'}`,
+      figureEmpty: (num: number, y0: number, y1: number, both: boolean) =>
+        `Zeitachse der ${num}. Legislatur${both ? ' beider Räte' : ''} von der Wahl ${y0} bis zur nächsten Wahl ${y1}. Noch keine Session ausgewertet; die ganze Zeit bis zur nächsten Wahl ist gestrichelt.`,
     },
   },
   // Häppchen neben Grafiken (content/seiten/nuggets.json), nach id: m.nuggets.fraktion.question
@@ -1495,57 +1531,23 @@ const de = {
     aiOfficial: 'Massgebend ist der amtliche Text.',
     biz: {
       finalStep: 'Schlussabstimmung',
-      finalStepBreak: 'Schluss\u00adabstimmung',
-      finalBoth: 'beide Räte',
-      finalOpen: 'beide Räte, noch offen',
-      reiseSubShort: 'Wo und wann über dieses Geschäft abgestimmt wurde.',
-      detailShow: 'Weg je Vorlage zeigen',
-      detailHide: 'Weg je Vorlage ausblenden',
+      // Schritte der Reise (viz/Reise.tsx)
+      steps: 'Weg durch die Räte',
+      bothCouncils: 'Beide Räte',
+      cls: { agreed: 'Räte einig', difference: 'Räte uneins' },
+      stepFinalOpen: 'Schlussabstimmung noch offen',
+      stepAgain: 'Ist wieder am Zug',
+      stepDifferences: (n: number) => `Räte uneins, ${n} Beratungen`,
+      noDecision: 'Noch kein amtlicher Beschluss',
       crumb: 'Geschäfte',
       type: 'Typ',
       topics: 'Themen',
       curia: 'Curia Vista',
-      reiseSub:
-        'Jede Vorlage pendelt zwischen den Räten, bis sie sich einig sind. Jedes Kästchen ist eine Abstimmung.',
-      reiseSubNoDrafts: 'Wo und wann über dieses Geschäft abgestimmt wurde. Jedes Kästchen ist eine Abstimmung.',
       rowMajority: (names: string) => `Mehrheit: ${names}`,
       rowRest: 'übrige Mehrheit',
-      pickHint: 'Einen Tag antippen, um seine Abstimmungen und ihre Mehrheit zu sehen.',
-      tipOpen: 'Klicken öffnet die Abstimmung',
-      tipFiltered: 'Nicht gezählt: fast einstimmig oder Gleichstand',
-      tipRest: 'Übrige Mehrheit, keines der häufigsten Muster',
-      dayCard: 'Abstimmungen des gewählten Tages',
-      dayPrev: 'Vorheriger Tag',
-      dayNext: 'Nächster Tag',
-      dayNone: 'An diesem Tag keine Abstimmung zu dieser Vorlage.',
-      noDrafts: 'Die amtlichen Beschlüsse zu den Vorlagen fehlen in diesem Export; die Grafik zeigt nur die Abstimmungen.',
       draft: (n: string) => `Vorlage ${n}`,
       loose: 'Abstimmungen ohne Angabe der Vorlage',
       allVotesRow: 'Abstimmungen',
-      end: 'Schluss',
-      scroll: 'Reise durch beide Räte, waagrecht verschiebbar',
-      cls: {
-        adopted: 'Beschluss eines Rats',
-        difference: 'Differenz: Räte uneins, Vorlage geht zurück',
-        agreed: 'Zustimmung: Räte einig',
-        rejected: 'Ablehnung oder Nichteintreten',
-        other: 'anderer amtlicher Beschluss',
-      },
-      open: 'noch offen',
-      squares: 'Kästchen: eine Abstimmung',
-      // bill: Gesamt- oder Schlussabstimmung kommt vor, proposal: Abstimmung über einen Vorstoss
-      squareKey: (bill: boolean, proposal: boolean) =>
-        `umrandet: ${bill && proposal ? 'Gesamt-, Schlussabstimmung oder Abstimmung über einen Vorstoss' : proposal ? 'Abstimmung über einen Vorstoss' : 'Gesamt- oder Schlussabstimmung'}`,
-      tailAgreed: 'Räte einig, Schlussabstimmung noch offen.',
-      tailAgreedOnly: 'Räte einig.',
-      tailDifference: (n: number, to: string) => `${n === 1 ? 'Eine Runde' : `${n} Runden`} mit Differenzen. ${to}`,
-      backTo: { NR: 'Zurück an den Nationalrat.', SR: 'Zurück an den Ständerat.' },
-      goesTo: { NR: 'Geht an den Nationalrat.', SR: 'Geht an den Ständerat.' },
-      stillOpen: { NR: 'Nationalrat noch ohne Beschluss.', SR: 'Ständerat noch ohne Beschluss.' },
-      decisions: 'Amtliche Beschlüsse',
-      noDecision: 'noch kein amtlicher Beschluss',
-      allVotes: 'Alle Abstimmungen',
-      stationTitle: (council: string, session: string) => `${council} · ${session}`,
       voteLink: (what: string) => `Zur Abstimmung: ${what}`,
       toVotes: (n: number, number: string) => (n === 1 ? `Die Abstimmung zu ${number}` : `Alle ${n} Abstimmungen zu ${number}`),
       moreTopic: (topic: string) => `Weitere Geschäfte zu ${topic}`,
@@ -1685,12 +1687,8 @@ const de = {
     toHome: 'Zur Startseite',
     status: 'Status laut Parlamentsdiensten',
     votes: (n: number) => (n === 1 ? `${n} Abstimmung` : `${n} Abstimmungen`),
-    journeyTitle: 'Reise durch beide Räte',
-    journeySub: 'Wo und wann über dieses Geschäft abgestimmt wurde. Die lila Linie ist der bisherige Weg. Jeder Punkt ist eine Abstimmung und führt zu ihr.',
-    journeyLabel: 'Stationen des Geschäfts in zeitlicher Folge',
-    lane: { NR: 'NR', SR: 'SR' },
+    journeyTitle: 'Weg und Abstimmungen',
     keyCounted: 'Abstimmung, gezählt',
-    keyFiltered: 'Abstimmung, nicht gezählt (fast einstimmig oder Stimmengleichheit)',
     dot: (date: string, subject: string, outcome: string, result: string, filtered: boolean) =>
       `${date}: ${subject}, ${outcome}, ${result}${filtered ? ', nicht gezählt' : ''}`,
     finalsLabel: 'Schlussabstimmungen',
@@ -1965,11 +1963,15 @@ const de = {
   },
   // Kurzbeschriebe zu Vorlagen (docs/texte.md, Tafeln DSVorlagenGeschaeft, DSVorlagenAbstimmung)
   vorlagen: {
-    title: 'Abstimmungen nach Vorlage',
-    lead: (votes: number, drafts: number, sessions: string) =>
-      `${votes === 1 ? '1 Abstimmung' : `${votes} Abstimmungen`} in ${drafts === 1 ? '1 Vorlage' : `${drafts} Vorlagen`}, ${sessions}. In jeder Vorlage geordnet nach Kapitel und Artikel, darin nach Zeit. Gegenstand und Titel amtlich.`,
+    lead: (votes: number, drafts: number, sessions: string) => {
+      const n = votes === 1 ? '1 Abstimmung' : `${votes} Abstimmungen`
+      return drafts > 1
+        ? `${n} zu ${drafts} Vorlagen in der ${sessions}. Jede Vorlage mit ihrem Weg und den entscheidenden Abstimmungen.`
+        : `${n} in der ${sessions}.`
+    },
     perCouncil: (council: string, n: number) => `${council} ${n}`,
-    show: (n: number) => (n === 1 ? 'Abstimmung zeigen' : `${n} Abstimmungen zeigen`),
+    show: (n: number) => (n === 0 ? 'Artikel zeigen' : n === 1 ? 'Abstimmung zeigen' : `Alle ${n} Abstimmungen zeigen`),
+    keyVotes: 'Entscheidende Abstimmungen',
     hide: 'Abstimmungen ausblenden',
     articleShow: 'Abstimmungen zum Artikel zeigen',
     whole: 'Zur ganzen Vorlage',
@@ -1998,17 +2000,113 @@ const de = {
     quoteSource: { antrag: 'Antrag', beratung: 'Beratung im Rat', entwurf: 'Entwurf', botschaft: 'Botschaft', abstimmung: 'Angaben zur Abstimmung' } as Record<string, string>,
     bulletin: 'Amtliches Bulletin',
     bulletinN: (n: number) => `Amtliches Bulletin, Teil ${n}`,
+    draftLink: 'Entwurf im Bundesblatt',
+    debates: 'Debatten nachlesen',
+    debatesNote: 'Wortlaut im Amtlichen Bulletin, nach Tag.',
+    debatesParts: 'Mehrere Teile an einem Tag sind nummeriert.',
+    debate: (council: string, date: string, part: number | null) => `Debatte im ${council}, ${date}${part == null ? '' : `, Teil ${part}`}`,
     sources: 'Quellen',
     sourceBusiness: 'Geschäft in Curia Vista',
     botschaft: (bbl: string) => `Botschaft (${bbl})`,
     entwurf: (draft: string, bbl: string) => `Entwurf ${draft} (${bbl})`,
     downloaded: (date: string) => `Abgerufen am ${date}.`,
-    sourceLine: 'Parlamentsdienste der Bundesversammlung, Bern, und Fedlex.',
+    sourceLine: 'Quelle: Parlamentsdienste der Bundesversammlung, Bern, und Fedlex.',
     // Abstimmungsseite
     placeLabel: 'Einordnung in der Vorlage',
     placeDraft: 'Vorlage',
     placeArticle: 'Artikel',
     toDraft: 'Zur Vorlage auf der Geschäftsseite',
+  },
+  // Stand heute je Vorlage und Vorstoss (lib/stand.ts, 22.12.2026). «Beschlossen» meint den Beschluss des Parlaments,
+  // nie Inkrafttreten oder Volksabstimmung; bei Volksinitiativen nie die Richtung der Empfehlung.
+  standNow: {
+    title: 'Stand heute',
+    sub: (subject: 'draft' | 'proposal' | 'business', date: string) => `Was aus ${{ draft: 'dieser Vorlage', proposal: 'diesem Vorstoss', business: 'diesem Geschäft' }[subject]} geworden ist, abgerufen am ${date}.`,
+    thisVote: 'Diese Abstimmung',
+    today: 'Heute',
+    word: {
+      decided: 'Beschlossen',
+      agreed: 'Räte einig',
+      open: 'Noch offen',
+      mandate: 'Auftrag an den Bundesrat',
+      closed: 'Abgeschlossen',
+      failed: 'Gescheitert',
+      recommendation: 'Empfehlung ans Volk',
+    },
+    decidedLong: 'Vom Parlament beschlossen',
+    finalAccepted: 'Beide Räte haben in der Schlussabstimmung zugestimmt.',
+    agreed: 'Beide Räte haben demselben Text zugestimmt.',
+    oneCouncil: 'Hier genügt der Beschluss eines Rats.',
+    mandate: {
+      motion: 'Das Parlament hat den Bundesrat beauftragt, die Motion umzusetzen.',
+      motionPartly: 'Das Parlament hat den Bundesrat beauftragt, die angenommenen Teile der Motion umzusetzen.',
+      postulate: 'Der Bundesrat erhielt den Auftrag, das Anliegen zu prüfen und Bericht zu erstatten.',
+      other: 'Der Bundesrat hat den Auftrag erhalten.',
+    },
+    mandateWrittenOff: 'Der Auftrag an den Bundesrat ist abgeschrieben.',
+    mandateSettled: 'Der Auftrag an den Bundesrat ist erledigt.',
+    recommendation: 'Das Parlament hat beschlossen, was es Volk und Ständen empfiehlt.',
+    rejected: {
+      both: 'Beide Räte lehnten ab.',
+      one: (against: string, inFavour: string) => (inFavour ? `Der ${against} lehnte ab, der ${inFavour} war dafür.` : `Der ${against} lehnte ab.`),
+      unknown: 'Abgelehnt.',
+    },
+    finalRejected: {
+      both: 'Beide Räte lehnten in der Schlussabstimmung ab.',
+      one: (against: string, inFavour: string) =>
+        inFavour ? `Der ${against} lehnte in der Schlussabstimmung ab, der ${inFavour} war dafür.` : `Der ${against} lehnte in der Schlussabstimmung ab.`,
+      unknown: 'In der Schlussabstimmung abgelehnt.',
+    },
+    noFollowUp: {
+      both: 'Beide Räte gaben keine Folge.',
+      one: (against: string, inFavour: string) => (inFavour ? `Der ${against} gab keine Folge, der ${inFavour} war dafür.` : `Der ${against} gab keine Folge.`),
+      unknown: 'Keine Folge gegeben.',
+    },
+    conciliationRejected: {
+      both: 'Beide Räte lehnten den Antrag der Einigungskonferenz ab.',
+      one: (against: string, inFavour: string) =>
+        inFavour ? `Der ${against} lehnte den Antrag der Einigungskonferenz ab, der ${inFavour} war dafür.` : `Der ${against} lehnte den Antrag der Einigungskonferenz ab.`,
+      unknown: 'Der Antrag der Einigungskonferenz wurde abgelehnt.',
+    },
+    writtenOff: 'Abgeschrieben, das Parlament arbeitet nicht weiter daran.',
+    followUpDisputed: 'Die Räte sind uneins, ob sie Folge geben.',
+    nextVotes: (council: string) => `Als Nächstes stimmt der ${council} ab.`,
+    nextBack: (council: string) => `Geht zurück an den ${council}.`,
+    nextFinalVote: 'Die Schlussabstimmung steht noch aus.',
+    nextConciliation: 'Als Nächstes sucht die Einigungskonferenz eine Lösung.',
+    nextCommittee: 'Als Nächstes ist eine Kommission am Zug.',
+    // Abstimmungsliste, nach «Heute:»
+    line: {
+      word: {
+        decided: 'vom Parlament beschlossen',
+        agreed: 'Räte einig',
+        mandate: 'Auftrag an den Bundesrat',
+        closed: 'abgeschlossen',
+        failed: 'gescheitert',
+        recommendation: 'Empfehlung ans Volk beschlossen',
+      },
+      oneCouncil: 'beschlossen',
+      noFollowUp: 'gescheitert, keine Folge gegeben',
+      failedBoth: 'gescheitert, beide Räte dagegen',
+      failedSplit: (against: string, inFavour: string) => `gescheitert, ${against} dagegen, ${inFavour} dafür`,
+      to: (council: string) => `noch offen, geht an den ${council}`,
+      back: (council: string) => `noch offen, geht zurück an den ${council}`,
+      finalVote: 'noch offen, die Schlussabstimmung steht aus',
+      conciliation: 'noch offen, geht an die Einigungskonferenz',
+      committee: 'noch offen, eine Kommission ist am Zug',
+    },
+    // Kopfkarte bei mehreren Vorlagen
+    count: (n: number, total: number, pending: boolean) => (n ? `${n} von ${total} Vorlagen beschlossen` : `${pending ? 'Noch keine' : 'Keine'} von ${total} Vorlagen beschlossen`),
+    rest: {
+      agreed: (n: number) => `bei ${n} sind sich die Räte einig`,
+      open: (n: number) => `${n} ${n === 1 ? 'ist' : 'sind'} noch offen`,
+      recommendation: (n: number) => `zu ${n} gibt es eine Empfehlung ans Volk`,
+      mandate: (n: number) => `${n} ${n === 1 ? 'ist' : 'sind'} als Auftrag beim Bundesrat`,
+      closed: (n: number) => `${n} ${n === 1 ? 'ist' : 'sind'} abgeschlossen`,
+      failed: (n: number) => `${n} ${n === 1 ? 'ist' : 'sind'} gescheitert`,
+      none: (n: number) => `zu ${n} gibt es keinen Beschluss der Räte`,
+      unclear: (n: number) => `bei ${n} ist die Lage nicht eindeutig`,
+    },
   },
   state: {
     loading: 'Lade Daten …',

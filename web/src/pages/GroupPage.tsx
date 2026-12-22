@@ -2,6 +2,8 @@ import type { AggregateHead, GroupCode, ReportHead, SessionReport } from '../dat
 import { pct, pick, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
+import { CouncilSwitch } from '../layout/CouncilSwitch'
+import { PeriodPicker } from '../layout/PeriodPicker'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { councilCrumbs } from '../lib/crumbs'
@@ -15,8 +17,8 @@ import { filterSearch } from '../lib/voteFilter'
 import { NumLink } from '../layout/NumLink'
 import { sessionTitle } from '../lib/sessions'
 import { useStandHeads } from '../lib/standHeads'
-import { FraktionFigure, GeschlossenFigure, Nugget } from '../viz/Nugget'
-import { introHall } from '../lib/intro'
+import { GeschlossenFigure, Nugget } from '../viz/Nugget'
+import { FraktionNugget } from '../viz/NuggetPlaces'
 import { PatternGlyph } from '../viz/PatternGlyph'
 import { SeatHall } from '../viz/SeatHall'
 import type { IndexedSession } from '../lib/sessions'
@@ -76,7 +78,6 @@ export function GroupPage({ report, session, council, scope, code, sessions, tit
   const sessionBelow = !session || session.belowMinimum
 
   const abbr = pick(g.abbr, lang)
-  const hall = introHall({ council: report.council, groups, councilSeats: report.councilSeats }, lang)
   const legPath = reportPath(lang, council, `leg${report.legislature}`)
   return (
     <main className="page rd-page group-page" id="main">
@@ -85,11 +86,14 @@ export function GroupPage({ report, session, council, scope, code, sessions, tit
         crumbs={[...councilCrumbs(lang, m, session ?? { council: report.council, title: report.title, start: report.start }, council, scope), { label: m.crumbs.group(abbr) }]}
         tags={
           <>
-            <span className="tag tag-outline">{kicker}</span>
+            {/* Rat und Zeitraum stehen im Umschalter und im Wähler. Bei einer Session bleibt die Kapsel: Nur sie
+                sagt, dass die Seite Legislatur und Session zugleich zeigt */}
+            {sessionName && <span className="tag tag-outline">{m.group.periodBoth(legLabel, sessionName)}</span>}
             <StandCapsule heads={session ? [session] : legStand} />
           </>
         }
         title={m.crumbs.group(abbr)}
+        titleAside={<CouncilSwitch council={council} scope={scope} page="group" group={code} />}
         lead={<p className="rd-lead">{pick(g.name, lang)}</p>}
         aside={
           total > 0 ? (
@@ -102,7 +106,9 @@ export function GroupPage({ report, session, council, scope, code, sessions, tit
             </figure>
           ) : undefined
         }
-      />
+      >
+        <PeriodPicker kind="group" sessions={sessions} scope={scope} council={council} group={code} name={sessionName ?? undefined} />
+      </PageHero>
 
       <PageSection id="agree" title={m.group.agreeTitleWith(abbr)} sub={m.group.agreeSub(sessionBelow ? null : sessionName)}>
         <div className="card card-l rd-agree">
@@ -139,7 +145,7 @@ export function GroupPage({ report, session, council, scope, code, sessions, tit
           </ul>
         </div>
         {/* Häppchen «Fraktion» im ersten Inhaltsabschnitt (nie im Kopf, nie direkt vor «Geschlossenheit») */}
-        {hall && <Nugget id="fraktion" figure={() => <FraktionFigure halls={[hall]} order={groups.map((x) => x.code)} seatsNote={m.intro.seatsAsOf(seatsAsOf ?? legLabel)} />} />}
+        <FraktionNugget report={report} at={latest ?? null} seatsTitle={seatsAsOf ?? legLabel} />
       </PageSection>
 
       <PageSection id="unity" title={m.group.unityTitle} sub={m.group.unitySub} tone="grey">

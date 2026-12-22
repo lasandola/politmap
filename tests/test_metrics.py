@@ -155,7 +155,7 @@ def test_qualified_majority():
         ("Art. 2", "Ausgabenbremse beachten", False),
         ("Art. 4 - Vote sur le frein aux dépenses", None, True),
         ("Clausola d'urgenza", None, True),
-        # Ab Regeln 0.18.0 (Entscheid 22.12.2026, «eng ergänzen»): amtliche Gegenstände der
+        # Ab Regeln 0.19.0 (Entscheid 22.12.2026, «eng ergänzen»): amtliche Gegenstände der
         # Legislatur 52, die vorher nicht erkannt wurden (SR 10530, NR 35112, NR 35254,
         # NR 35265, NR 35302).
         ("Abstimmung über die Dringlichkeit (Art. 4)", None, True),

@@ -13,12 +13,13 @@ import { useBrandBox } from './lib/useBrandBox'
 import { trackPage } from './lib/analytics'
 import { embedAnchor, embedFlag, embedSupported } from './lib/embed'
 import { latestDownload } from './lib/combined'
+import { isBusinessKey } from './lib/keyVote'
 import { orReload } from './lib/reload'
 import { type CouncilSlug, navigate, parseRoute, preferredLang, reportPath, sectionPath, sessionBusinessesPath, sessionId, sessionPagePath, splitSessionId, useLocationPath } from './lib/route'
 import { zurichDay } from './lib/schedule'
 import { sessionTitle } from './lib/sessions'
 import { isRunning } from './lib/stories'
-import { type Load, useAggregate, useBusiness, useLegislatureBoth, useReport, useReportHead, useSessionBoth, useStories } from './lib/useReport'
+import { type Load, useAggregate, useBusiness, useLegislatureBoth, useReport, useReportHead, useSessionBoth, useStand, useStories, useVoteBusiness } from './lib/useReport'
 import { voteLabel } from './lib/votes'
 import { BusinessMissing, BusinessPage } from './pages/BusinessPage'
 import { BusinessesMissing, BusinessesPage } from './pages/BusinessesPage'
@@ -131,6 +132,12 @@ export default function App() {
 
   const data = report?.state === 'ready' ? report.data : null
   const voteId = route.page === 'vote' ? route.voteId : null
+  // Stand heute (lib/stand.ts): Datei der Session für die Abstimmungsliste, Schale des Geschäfts für die Seite einer
+  // Gesamt- oder Schlussabstimmung oder eines Vorstosses. Die Seite wartet darauf, damit nichts nachträglich
+  // hineinspringt; fehlt es, scheitert das Laden oder dauert es zu lange (lib/inTime.ts), erscheint sie ohne.
+  const standLoad = useStand(route.page === 'votes' && reportId ? route.scope : null, !!data)
+  const voteShown = data && voteId ? data.votes.find((x) => x.id === voteId) : undefined
+  const voteBusiness = useVoteBusiness(!embed && voteShown?.businessId != null && isBusinessKey(voteShown) ? String(voteShown.businessId) : null)
   // Titel der Seite, einmal gebildet: document.title und, als Prop, og:title der Seiten ohne eigene
   // Titelbildung (Ratsseite, Legislatur, Abstimmungen, Abstimmung, Werkstatt, Fraktion; usePageHead)
 
@@ -436,13 +443,13 @@ export default function App() {
         <p className="state wrap" aria-busy="true">{m.state.loading}</p>
       )
   else if (!reportId) body = <p className="state wrap">{m.state.later}</p>
-  else if (!report || report.state === 'loading') body = <p className="state wrap" aria-busy="true">{m.state.loading}</p>
+  else if (!report || report.state === 'loading' || standLoad?.state === 'loading' || voteBusiness?.state === 'loading') body = <p className="state wrap" aria-busy="true">{m.state.loading}</p>
   else if (report.state === 'error') body = <ErrorState wrap />
   else if (route.page === 'votes') body = (
-      <VotesPage key={report.data.id} report={report.data} council={route.council} scope={route.scope} sessions={index.state === 'ready' ? index.data : []} title={pageTitle} />
+      <VotesPage key={report.data.id} report={report.data} stand={standLoad?.state === 'ready' ? standLoad.data : null} council={route.council} scope={route.scope} sessions={index.state === 'ready' ? index.data : []} title={pageTitle} />
     )
   else if (route.page === 'vote')
-    body = <VotePage key={`${report.data.id}-${route.voteId}`} report={report.data} council={route.council} scope={route.scope} voteId={route.voteId} title={pageTitle} />
+    body = <VotePage key={`${report.data.id}-${route.voteId}`} report={report.data} council={route.council} scope={route.scope} voteId={route.voteId} across={voteBusiness?.state === 'ready' ? voteBusiness.data : null} title={pageTitle} />
   else if (route.page === 'workshop') body = <WorkshopPage key={report.data.id} report={report.data} title={pageTitle} sessions={index.state === 'ready' ? index.data : []} />
   else body = <ReportPage key={report.data.id} report={report.data} sessions={index.state === 'ready' ? index.data : []} title={pageTitle} />
 

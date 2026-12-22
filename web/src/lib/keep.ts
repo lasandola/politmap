@@ -1,5 +1,6 @@
 import { type SetStateAction, useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import { KeepStore, filterId, keyOf, newKey, withKey } from './keepStore.ts'
+import { settleHead } from './useBrandBox.ts'
 
 // Verlauf merken (docs/ui.md, Navigation): Zurück und Vorwärts landen an derselben Stelle, mit denselben
 // offenen Abschnitten wie beim Absprung, auch nach Neuladen. Jeder Verlaufseintrag trägt einen Schlüssel
@@ -164,6 +165,7 @@ function restore(y: number) {
       const limit = placeholder() ? PLACEHOLDER_MS : WAIT_MS
       if ((stable >= STABLE_FRAMES && settled(y)) || now - start >= limit) {
         apply(y)
+        settleHead()
         guard(token, y)
         refocus()
         return

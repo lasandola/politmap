@@ -3,7 +3,7 @@
 # (deploy/zeitplan-ausloeser.php, SLOTS müssen gleich sein, ein Test prüft das). Die Website zeigt
 # damit die nächste Aktualisierung an (Export: updates). Jede Änderung erhöht die Version.
 
-version: "1.4.0"
+version: "1.5.0"
 timezone: Europe/Zurich
 # Während einer Session und am Tag nach ihrem Ende (Schlusslauf). Ratsschluss meist 13, 19
 # oder 20 Uhr; abends vor Redaktionsschluss.
@@ -23,6 +23,20 @@ checks:
   from: "08:00"
   until: "23:00"
   night_grace_minutes: 90
+# Offene Geschäfte früherer Sessionen (Entscheid 22.12.2026, docs/architektur.md): Der erste Lauf
+# des Tages ab dieser Uhrzeit (Zürich), der Sessionen neu lädt, lädt auch die Geschäfte der
+# Legislatur neu, die noch nicht entschieden sind. Gleich der ersten Uhrzeit aus session_times und
+# der des Wochenlaufs. Betrieb, nicht im Export, ändert keine Kennzahl.
+open_businesses:
+  enabled: true
+  time: "07:00"
+  # Zeitlimit pro Anfrage. Nach so vielen Störungen hintereinander (nicht: gelöschtes
+  # Geschäft oder unerwarteter Inhalt) hört der Abruf auf, und der alte Stand bleibt (eine gestörte Schnittstelle hält den Lauf nicht auf).
+  timeout_seconds: 30
+  max_failures: 5
+  # Zeitlimit für den ganzen Abruf in Minuten. Der Rest behält den alten Stand und kommt am
+  # nächsten Tag zuerst (ältester Stand zuerst).
+  max_minutes: 15
 # Zwischenstände (Releases daten-<rat>-leg<n>-…) bleiben so viele Stunden ganz erhalten, danach
 # nur der letzte pro Zürcher Tag (Job «Releases aufräumen», deploy/site.py). Betrieb, nicht im
 # Export; deploy/ liest den Wert ohne YAML-Bibliothek: Blockschreibweise beibehalten.

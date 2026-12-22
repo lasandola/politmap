@@ -21,12 +21,14 @@
 # (vote_types_by_business_type), Eintreten und Rückweisung auch in den Formen des Ständerats
 # («Abstimmung über das Eintreten») und «Entrer en matière» (vote_types.entry). Ändert nur die
 # Aufschlüsselung byVoteType, keine Schwelle, nicht die Kernzahl und nicht die Muster.
-# 0.18.0: Entscheide 22.12.2026. Filter fast einstimmiger Abstimmungen bei 5 % statt 10 %
+# 0.18.0: Stand heute je Entwurf (stand, Exportfelder stand und standAsOf in businesses/<k>.json,
+# Datei stand-<sessionId>.json), keine Schwelle und keine bestehende Kennzahl geändert.
+# 0.19.0: Entscheide 22.12.2026. Filter fast einstimmiger Abstimmungen bei 5 % statt 10 %
 # (filter.min_minority_share), ändert Kernzahl, Muster und Band. Qualifiziertes Mehr eng
 # ergänzt: «Abstimmung über die Dringlichkeit» am Anfang des Gegenstands (Ständerat) und
 # «frein au(x) dépen…» mit den Tippfehlern der Rohdaten (outcome.qualified_patterns); in der
 # Legislatur 52 fünf Abstimmungen mehr erkannt, kein Ergebnis geändert.
-version: "0.18.0"
+version: "0.19.0"
 
 outcome:
   # Das Ergebnis wird aus den Stimmen bestimmt, weil die Schnittstelle kein Feld dafür hat.
@@ -39,7 +41,7 @@ outcome:
   # schreibung egal). Treffer werden im Log und im Export ausgewiesen.
   # Muster in de, fr und it: Der deutsche Gegenstand kommt auch auf Französisch oder
   # Italienisch vor (z. B. «Vote sur l'ensemble» im Feld der deutschen Antwort).
-  # Ab 0.18.0 (Entscheid 22.12.2026, «eng ergänzen»): «Abstimmung über die Dringlichkeit» nur am
+  # Ab 0.19.0 (Entscheid 22.12.2026, «eng ergänzen»): «Abstimmung über die Dringlichkeit» nur am
   # Anfang des Gegenstands (Ständerat, z. B. «Abstimmung über die Dringlichkeit (Art. 4)»), nicht
   # «Dringliche …» in Titeln von Entwürfen oder Verweise auf einen späteren Dringlichkeitsbeschluss.
   # «f(r?ei|rai)n aux? d[ée]pen» fasst auch die Tippfehler der Rohdaten («frein au dépenses»,
@@ -319,3 +321,103 @@ stories:
   max_also: 8
   # Stapel «bisher»: höchstens so viele Hauptentscheide der Session
   max_session_decisions: 8
+
+stand:
+  # Entscheid 22.12.2026: Was aus jeder Vorlage und jedem Vorstoss wurde (docs/methode.md, «Stand
+  # heute je Vorlage und Vorstoss»). Nur amtliche Ratsbeschlüsse, nur der Schlüssel, nie der Text.
+  # Amtlicher Status (de), der ein Geschäft als erledigt ausweist. Der Status hinkt nach und
+  # dient nur als Hilfe.
+  settled_status: ["Erledigt"]
+  # Klasse jedes Schlüssels (Stammdaten 110). Ein Schlüssel steht in höchstens einer Klasse.
+  decision_classes:
+    final_yes: ["1101019"]        # Annahme in der Schlussabstimmung
+    final_no: ["1101009"]         # Ablehnung in der Schlussabstimmung
+    accept:
+      - "1101015"                 # Annahme
+      - "1101016"                 # Annahme (teilweise)
+      - "1101018"                 # Annahme im Erstrat, der andere Rat hat die gleiche Motion abgelehnt
+      - "1101020"                 # Annahme mit Änderung
+      - "1101027"                 # Beschluss abweichend vom Entwurf
+      - "1101029"                 # Beschluss gemäss Entwurf
+    agree: ["1101065"]            # Zustimmung (zum Beschluss des anderen Rats)
+    difference: ["1101013"]       # Abweichung
+    insist: ["1101043"]           # Festhalten
+    conciliation: ["1101028"]     # Beschluss gemäss Antrag der Einigungskonferenz
+    conciliation_no: ["1101006"]  # Ablehnung des Antrags der Einigungskonferenz
+    reject:
+      - "1101002"                 # Ablehnung
+      - "1101007"                 # Ablehnung in der Gesamtabstimmung
+      - "1101008"                 # Ablehnung in der Gesamtabstimmung (= Nichteintreten)
+      - "1101056"                 # Nichteintreten
+    follow_up: ["1101044"]        # Folge gegeben
+    no_follow_up:
+      - "1101051"                 # Keine Folge gegeben
+      - "1101052"                 # Keine Zustimmung zum Folgegeben
+    write_off:
+      - "1101010"                 # Abschreibung
+      - "1101011"                 # Abschreibung im Rahmen eines anderen Geschäfts
+    definitive: ["1101032"]       # Definitive Annahme, der andere Rat hat die gleiche Motion angenommen
+    # Zuletzt Rückweisung, Sistierung oder Rückzug: kein Eintrag
+    blocked:
+      - "1101058"                 # Rückweisung an den Bundesrat
+      - "1101059"                 # Rückweisung an die Kommission
+      - "1101061"                 # Sistierung
+      - "1101064"                 # Zurückgezogen
+      - "1101067"                 # Zustimmung zur Rückweisung an den Bundesrat
+      - "1101068"                 # Zustimmung zur Sistierung
+    # Nur Freitext (von «Fristverlängerung …» bis «Punkt 1 angenommen, Punkt 2 abgelehnt»)
+    unclear: ["1101014"]
+    # Keine Abschreibung: hebt nur eine Abschreibung davor auf
+    kept: ["1101048"]
+  # Verfahren, wird übergangen. Schlüssel, die weder hier noch oben stehen, gelten als unclear.
+  procedural_keys:
+    - "1101005"                   # Ablehnung der Rückweisung an den Bundesrat
+    - "1101012"                   # Absetzung von der Tagesordnung
+    - "1101017"                   # Annahme der Dringlichkeitsklausel
+    - "1101022"                   # Beginn der Debatte
+    - "1101024"                   # Bekämpft, Diskussion verschoben
+    - "1101025"                   # Bekämpfung zurückgezogen
+    - "1101026"                   # Beratung vorgesehen
+    - "1101038"                   # Diskussion verschoben
+    - "1101042"                   # Erledigt (Interpellation)
+    - "1101045"                   # Fortsetzung
+    - "1101046"                   # Fristverlängerung
+    - "1101054"                   # Kenntnisnahme
+    - "1101063"                   # Wird übernommen
+    - "1101069"                   # Zuweisung an die Kommission zur Vorberatung
+  # Eintreten: nach einer Ablehnung (Nichteintreten) des anderen Rats eine Differenz, sonst
+  # Verfahren und übergangen.
+  entry_keys: ["1101041"]
+  # Annahme mit Änderung: Der andere Rat muss der geänderten Motion noch zustimmen.
+  amended_keys: ["1101020"]
+  # Parlamentsgesetz Art. 91: Bestehen nach so vielen Detailberatungen in jedem Rat Differenzen,
+  # folgt die Einigungskonferenz. Die erste Beratung zählt mit.
+  conciliation_after_deliberations: 3
+  # type.code der Geschäfte wie in den Rohdaten (auf 20 Zeichen gekürzt). Andere Typen
+  # (Interpellation) haben keinen Stand.
+  business_types:
+    bill: [GESCHAEFTDESBUNDESRA]
+    # Geschäfte des Parlaments: in den Daten nur Erklärungen eines Rats, nie beide Räte
+    single_council: [GESCHAEFTDESPARLAMEN]
+    initiative: [PARLAMENTARISCHEINIT, STANDESINITIATIVE]
+    # Hier beendet das Nein (keine Folge, Abschreibung) eines einzigen Rats das Geschäft
+    one_council_ends: [PARLAMENTARISCHEINIT]
+    motion: [MOTION]
+    postulate: [POSTULAT]
+    petition: [PETITION]
+  # Muster im deutschen Titel des Entwurfs (reguläre Ausdrücke, Gross/klein egal)
+  title_patterns:
+    # Bundesbeschluss über eine Volksinitiative, ohne Gegenentwürfe und ohne Erlasse nach
+    # needs_final_vote (z. B. Bundesgesetz zur Umsetzung einer Volksinitiative)
+    popular_initiative: "volksinitiative"
+    popular_initiative_except: "gegenentwurf|gegenvorschlag"
+    # Erlasse, die immer eine Schlussabstimmung brauchen. Bundesbeschlüsse nur zum Teil:
+    # dort heisst es ohne Schlussabstimmung «einig».
+    needs_final_vote: >-
+      ^(BRG\. )?(schweizerisches )?[a-zäöü]*(gesetz|gesetzbuch)\b|^regierungs- und verwaltungsorganisationsgesetz|^obligationenrecht|^verordnung der bundesversammlung|^geschäftsreglement des
+    # Erlass eines einzigen Rats: Der andere Rat ist nie am Zug
+    single_council_decree: "^geschäftsreglement des"
+    budget: "voranschlag"
+    # Entwurf einer Kommission oder Minderheit, Gegenentwurf: Lehnt ihn der erste Rat ab, geht
+    # er meist nicht an den anderen Rat.
+    alternative: "\\(entwurf der |gegenentwurf"

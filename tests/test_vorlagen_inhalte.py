@@ -5,6 +5,7 @@ Ohne Netz und ohne Modell; erfundene Namen und Geschäfte."""
 
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 import httpx
@@ -343,6 +344,10 @@ def test_content_written_released_and_exported(snaps, tmp_path):
     assert src["botschaft"]["bbl"] == "BBl 2026 1233" and src["botschaft"]["found"]
     assert {x["subjectId"] for x in src["bulletin"]} == {800, 900}
     assert all(x["url"].startswith("https://www.parlament.ch/") for x in src["bulletin"])
+    # 800: alle Zeilen im Ständerat am selben Tag; 900: eine Zeile ohne Rat, darum keine Felder
+    debates = {x["subjectId"]: x for x in src["bulletin"]}
+    assert (debates[800]["council"], debates[800]["date"]) == ("sr", "2026-09-15")
+    assert set(debates[900]) == {"subjectId", "url", "downloadedAt"}
     assert src["business"]["url"].startswith("https://www.parlament.ch/")
     (draft,) = record["drafts"]
     assert draft["title"]["fr"] == TITLES["fr"][1]
@@ -404,6 +409,75 @@ def test_content_written_released_and_exported(snaps, tmp_path):
     marked = json.loads(json.dumps(record))
     marked["drafts"][0]["sentence"]["texts"]["it"] = "Testo [Name]."
     assert V.sentence_release(marked["drafts"][0]["sentence"], CFG) is None
+
+
+def _debate_row(council="N", day="20261202", session=SESSION, kind=1) -> dict:
+    return {
+        "IdSubject": "900",
+        "IdSession": str(session),
+        "Type": kind,
+        "MeetingCouncilAbbreviation": council,
+        "MeetingDate": day,
+    }
+
+
+@pytest.mark.parametrize(
+    ("other", "sessions", "expected"),
+    [
+        (_debate_row(kind=2), None, {900: {"council": "nr", "date": "2026-12-02"}}),
+        (_debate_row(council="S"), None, {}),
+        (_debate_row(day="20261203"), None, {}),
+        (_debate_row(kind=9, day="20261203"), None, {}),  # jeder Type zählt
+        (_debate_row(council=""), None, {}),
+        (_debate_row(council="V"), None, {}),
+        (_debate_row(day=""), None, {}),
+        # Zeilen aus einer Session ausserhalb des Laufs zählen nicht
+        (
+            _debate_row("S", "20260915", SR_SESSION),
+            [SESSION],
+            {900: {"council": "nr", "date": "2026-12-02"}},
+        ),
+        (_debate_row("S", "20260915", SR_SESSION), [SR_SESSION, SESSION], {}),
+    ],
+)
+def test_subject_meetings(other, sessions, expected):
+    assert V.subject_meetings([_debate_row(), other], sessions, CFG) == expected
+
+
+def test_subject_meetings_invalid_everywhere():
+    for bad in (_debate_row(council="V"), _debate_row(day="20261399"), _debate_row(day="")):
+        assert V.subject_meetings([bad, bad], None, CFG) == {}
+
+
+def _export_debate(**extra) -> dict:
+    sentence = {"status": "ok", "texts": {"de": "a", "fr": "b", "it": "c"}, "findings": []}
+    record = {
+        "review": V.new_review(),
+        "drafts": [{"number": 1, "sentence": sentence, "articles": []}],
+        "sources": {"bulletin": [{"subjectId": 900, "url": "u", "downloadedAt": "t", **extra}]},
+    }
+    exported, reason = export_texts.export_vorlagen(record, CFG)
+    assert reason == ""
+    (debate,) = exported["source"]["bulletin"]
+    return debate
+
+
+def test_export_debate_council_and_date():
+    old = {"url": "u", "downloadedAt": "t"}
+    assert _export_debate() == old  # ältere Datei: Schlüssel fehlen, nicht null
+    both = {"council": "nr", "date": "2026-12-02"}
+    assert _export_debate(**both) == old | both
+    # YAML liest ein Datum ohne Anführungszeichen als date
+    assert _export_debate(council="nr", date=date(2026, 12, 2)) == old | both
+    for bad in (
+        {"council": "nr"},
+        {"date": "2026-12-02"},
+        {"council": None, "date": None},
+        {"council": "vbv", "date": "2026-12-02"},
+        {"council": "nr", "date": "2026-02-30"},
+        {"council": "nr", "date": "20261202"},
+    ):
+        assert _export_debate(**bad) == old, bad
 
 
 def test_content_with_hand_review_is_kept(snaps, tmp_path):

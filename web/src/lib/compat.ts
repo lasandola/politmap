@@ -68,3 +68,8 @@ export { withheldKinds } from './aiTexts.ts'
 // Prüfung in lib/vorlagen.ts. Ältere Exporte ohne Feld oder mit anderer Form ergeben null; die
 // Geschäftsseite zeigt dann die Abstimmungen pro Station wie bisher, die Abstimmung keine Einordnung.
 export { vorlagenOf } from './vorlagen.ts'
+
+// Stand heute je Vorlage (stand in businesses/<k>.json, stand-<id>.json, Regeln 0.18.0): Prüfung in lib/stand.ts.
+// Fehlen Feld oder Datei, sind es keine Einträge bzw. null; die Seiten bleiben dann wie ohne Stand. Unbekannte
+// Zustände und Gründe fallen weg.
+export { standEntries, standFileOf } from './stand.ts'

@@ -528,7 +528,7 @@ const pages = {
         // Sitze laut Gesetz aus councilSeats.total der Berichte; ohne beide Räte ohne Klammer
         sums: (nr: number | null, sr: number | null) =>
           `Die Einzelstimmen jeder Abstimmung müssen pro Code dem Resultat entsprechen, das die Schnittstelle selbst angibt. Es sind nie mehr Einzelstimmen als Sitze${nr != null && sr != null ? ` (${nr} bzw. ${sr})` : ''}. Sonst bricht der Lauf ab, und nichts wird veröffentlicht.`,
-        final: 'Eine Bilanz gilt erst als abgeschlossen, wenn der Abruf nach dem letzten Sessionstag lag (Zürcher Zeit). Vorher ist sie vorläufig.',
+        final: 'Eine Bilanz gilt erst als abgeschlossen, wenn der Abruf nach dem letzten Sessionstag lag (Schweizer Zeit). Vorher ist sie vorläufig.',
         checks:
           'Das zweite Programm teilt keinen Code mit der Auswertung. Es rechnet aus den Rohdaten die Kernzahl, die Einordnung jeder Abstimmung und die Positionen der Fraktionen neu und prüft Regeln wie «keine Anteile unter der Mindestzahl» und «jedes Zitat in einem KI-Text steht wörtlich in der Quelle». Ein Fehler hält eine automatische Veröffentlichung auf.',
       },
@@ -546,11 +546,11 @@ const pages = {
         checks: { interval: number; from: string; until: string } | null = null,
       ) =>
         times && checks
-          ? `Während einer Session prüfen wir von ${checks.from} bis ${checks.until} Uhr (Zürcher Zeit) alle ${checks.interval} Minuten, ob es neue Abstimmungen gibt, und laden die Daten nur dann. Dauert eine Sitzung länger, prüfen wir weiter, solange neue Abstimmungen kommen. Dazu rufen wir täglich um ${times} Uhr alles ab, am Tag nach dem Sessionsende ein letztes Mal. Ausserhalb der Sessionen einmal pro Woche${
+          ? `Während einer Session prüfen wir von ${checks.from} bis ${checks.until} Uhr (Schweizer Zeit) alle ${checks.interval} Minuten, ob es neue Abstimmungen gibt, und laden die Daten nur dann. Dauert eine Sitzung länger, prüfen wir weiter, solange neue Abstimmungen kommen. Dazu rufen wir täglich um ${times} Uhr alles ab, am Tag nach dem Sessionsende ein letztes Mal. Ausserhalb der Sessionen einmal pro Woche${
               weekday && weeklyTime ? `, am ${weekday} um ${weeklyTime} Uhr` : ''
             }.`
           : times
-          ? `Während einer Session rufen wir die Daten täglich um ${times} Uhr ab (Zürcher Zeit), am Tag nach dem Sessionsende ein letztes Mal. Ausserhalb der Sessionen einmal pro Woche${
+          ? `Während einer Session rufen wir die Daten täglich um ${times} Uhr ab (Schweizer Zeit), am Tag nach dem Sessionsende ein letztes Mal. Ausserhalb der Sessionen einmal pro Woche${
               weekday && weeklyTime ? `, am ${weekday} um ${weeklyTime} Uhr` : ''
             }.`
           : 'Während einer Session rufen wir die Daten mehrmals täglich ab, ausserhalb der Sessionen einmal pro Woche.',
@@ -655,19 +655,47 @@ const pages = {
       today: 'heute',
       tomorrow: 'morgen',
       yesterday: 'gestern',
+      date: (weekday: string, day: string) => `${weekday}, ${day}`,
       // vor dem Laden im Browser und ohne JavaScript: kein Zustand, nur der Hinweis
       wait: 'Der aktuelle Stand der Prüfung erscheint, sobald die Seite im Browser geladen ist.',
     },
     today: {
       title: 'Abruf heute',
-      sub: 'Wann wir abrufen und ob die Prüfung gerade läuft. Zeiten in Zürcher Zeit.',
-      noSessionDay: 'Heute ist kein Sessionstag. So läuft ein Sessionstag ab.',
+      sub: 'Wann wir abrufen und ob die Prüfung gerade läuft. Zeiten in Schweizer Zeit.',
+      weekTitle: 'Abruf diese Woche',
+      // Satz über der Grafik je Ansicht (lib/checkState.ts, checkView); immer einer, gegen Sprünge
+      hint: {
+        neutral: 'So läuft ein Sessionstag ab.',
+        session: 'Heute ist ein Sessionstag: volle Läufe zu festen Zeiten, dazwischen die Prüfung auf neue Abstimmungen.',
+        closing: 'Die Session ist gestern zu Ende gegangen. Heute laufen nur noch die vollen Abrufe, ohne Prüfung dazwischen.',
+        closingGrace: (until: string | null) =>
+          `Die Session ist gestern zu Ende gegangen, der Nachlauf dauert noch${until ? ` bis ${until} Uhr` : ' an'}. Danach laufen heute nur noch die vollen Abrufe.`,
+        closingDone: (next: string) => `Die Session ist gestern zu Ende gegangen, die vollen Läufe von heute sind vorbei. Der nächste ist ${next} geplant.`,
+        night: (until: string | null) => `Der Nachlauf von gestern dauert noch${until ? ` bis ${until} Uhr` : ' an'}. Danach läuft heute ein neuer Sessionstag ab.`,
+        // Ohne «zurzeit keine Session»: die Website kennt eine Session erst mit ihrem ersten Export
+        week: (next: string) => `Bis zur nächsten Session genügt ein voller Lauf pro Woche, der nächste ist ${next} geplant.`,
+        sample: 'Heute ist kein Sessionstag. So läuft ein Sessionstag ab.',
+      },
+      // Zeitpunkt im Satz: heute oder mit Wochentag und Datum
+      at: {
+        today: (time: string) => `heute um ${time} Uhr`,
+        day: (weekday: string, day: string, time: string) => `am ${weekday}, ${day}, um ${time} Uhr`,
+      },
       aria: (times: string, n: number, from: string, until: string) =>
         `Abrufe an einem Sessionstag: volle Läufe um ${times} Uhr, dazwischen Prüfung alle ${n} Minuten von ${from} bis ${until} Uhr, danach Nachlauf, solange abgestimmt wird.`,
+      ariaClosing: (times: string) => `Tag nach dem Sessionsende: volle Läufe um ${times} Uhr, ohne Prüfung dazwischen.`,
+      ariaWeek: (from: string, to: string) => `Geplante volle Läufe von ${from}, bis ${to}.`,
+      ariaWeekly: (at: string) => `Wöchentlicher Lauf ${at}.`,
+      ariaDays: (days: string, times: string) => `Sessionstage ${days}: Läufe um ${times} Uhr, dazwischen Prüfung.`,
+      ariaAfter: (day: string, times: string) => `Tag nach dem Sessionsende, ${day}: Läufe um ${times} Uhr.`,
+      ariaNext: (at: string) => `Nächster voller Lauf ${at}.`,
       now: (t: string) => `jetzt ${t}`,
+      next: (t: string) => `nächster ${t}`,
       legend: {
         full: 'Voller Lauf: abrufen, rechnen, prüfen, online',
         check: 'Prüfung: gibt es neue Abstimmungen?',
+        small: (times: string) => `Voller Lauf um ${times} Uhr`,
+        sessionDay: 'Sessionstag',
         window: (from: string, until: string) => `Prüffenster ${from}–${until}`,
         grace: 'Nachlauf, solange der Rat noch abstimmt',
       },

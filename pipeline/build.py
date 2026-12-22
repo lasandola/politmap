@@ -5,7 +5,8 @@ und jeden Sachbereich übernommen (axisBasis). So ist dieselbe Abstimmung in jed
 Ausschnitt gleich eingeordnet, und die Zahlen der Ausschnitte passen zusammen.
 
 Geschlossene Sessionen werden nur einmal geladen: Liegt ein Snapshot vor, der nach dem
-letzten Sessionstag abgerufen wurde, wird er wiederverwendet.
+letzten Sessionstag abgerufen wurde, wird er wiederverwendet. Ihre noch offenen Geschäfte lädt der
+erste Lauf des Tages neu, der Sessionen neu lädt (open_businesses, Export <rat>-leg<n>-open.json).
 
 Export wiederholen (--snapshots-from, zusammen mit --withhold-texts im Zeitplan): genau die
 Eingaben eines früheren Laufs (data/last_run.json: Snapshots, Sessionsliste, Stichtag), nichts
@@ -21,6 +22,7 @@ from zoneinfo import ZoneInfo
 
 import polars as pl
 
+from . import open_businesses
 from .config import Rules
 from .councils import Council
 from .export.patterns import (
@@ -43,6 +45,7 @@ from .export.session import (
 from .export.texts import BusinessTexts
 from .metrics.coalitions import SessionAnalysis, analyze
 from .paths import CLEAN, DB, RAW
+from .schedule import load_schedule
 from .sources import parl_ws
 from .transform import parl_ws as transform
 
@@ -97,12 +100,14 @@ class ReusedRun:
     snapshots: dict[int, Path]  # Session-ID -> Snapshot-Ordner
     sessions: list[dict]  # Sessionsliste, wie list_sessions sie dem früheren Lauf lieferte
     as_of: date  # Stichtag des früheren Laufs (Zürcher Datum)
+    open_snapshot: Path | None = None  # Snapshot offener Geschäfte, None = keiner
 
 
 def reused_run(last_run: Path, council: Council) -> ReusedRun:
     """Eingaben eines früheren Laufs aus data/last_run.json.
 
-    snapshots: Pfade unter data/raw/parl_ws wie «nr/session_5216/20261217T060000Z».
+    snapshots: Pfade unter data/raw/parl_ws wie «nr/session_5216/20261217T060000Z», dazu
+    höchstens einer mit offenen Geschäften («nr/businesses_leg52/20261217T060000Z»).
     session_list: Sessionsliste des früheren Laufs, as_of: dessen Stichtag (JJJJ-MM-TT).
     Bricht ab, wenn die Datei fehlt, einen anderen Rat nennt, eine Session doppelt führt, ein
     Ordner fehlt oder Sessionsliste bzw. Stichtag fehlen (ältere Datei): Ein Export mit anderen
@@ -138,8 +143,16 @@ def reused_run(last_run: Path, council: Council) -> ReusedRun:
     except ValueError:
         raise RuntimeError(f"--snapshots-from {last_run}: Stichtag ungültig") from None
     out: dict[int, Path] = {}
+    open_snapshot: Path | None = None
     for entry in entries:
         parts = Path(str(entry)).parts
+        if len(parts) == 3 and parts[0] == council.slug:
+            if m := open_businesses.FOLDER.match(parts[1]):
+                folder = parl_ws.raw_folder(council, 0).parent / m[0] / parts[2]
+                if open_snapshot is not None or not (folder / "businesses").is_dir():
+                    raise RuntimeError(f"--snapshots-from: {entry} doppelt oder nicht vorhanden")
+                open_snapshot = folder
+                continue
         sid = parts[1].removeprefix("session_") if len(parts) == 3 else ""
         if parts[0] != council.slug or not sid.isdigit():
             raise RuntimeError(f"--snapshots-from: {entry} gehört nicht zu {council.code}")
@@ -147,7 +160,9 @@ def reused_run(last_run: Path, council: Council) -> ReusedRun:
         if int(sid) in out or not (folder / "session.json").is_file():
             raise RuntimeError(f"--snapshots-from: {entry} doppelt oder nicht vorhanden")
         out[int(sid)] = folder
-    return ReusedRun(out, sessions, as_of)
+    if not out:
+        raise RuntimeError(f"--snapshots-from {last_run}: keine Session")
+    return ReusedRun(out, sessions, as_of, open_snapshot)
 
 
 def combine(parts: list[dict[str, pl.DataFrame]]) -> dict[str, pl.DataFrame]:
@@ -333,6 +348,10 @@ def build_legislature(
             f"{cross['count']} ({cross['share']}), Zentrum {report['axis']['centerGroup']}"
         )
 
+    open_folder, open_states = _open_businesses(
+        council, legislature, rules, session_reports, [f for _, f, _ in parts], started,
+        fetch=bool(refresh), reuse=reuse,
+    )  # fmt: skip
     snapshots = {session_slug(council.code, s["id"]): f.name for s, f, _ in parts}
     base_scope = {
         "council": council.code,
@@ -340,7 +359,8 @@ def build_legislature(
         "start": str(parts[0][0]["start"])[:10],
         "end": str(parts[-1][0]["end"])[:10],
         "status": "final" if closed and all(x == "final" for x in statuses) else "provisional",
-        "snapshot": max(snapshots.values()),
+        # Kennung des Release: neuster Abruf, auch wenn nur offene Geschäfte neu geladen wurden
+        "snapshot": max([*snapshots.values(), *([open_folder.name] if open_folder else [])]),
         "snapshots": snapshots,
         "sessions": list(snapshots),
         "axisBasis": leg_id,
@@ -394,13 +414,19 @@ def build_legislature(
         add_patterns(topic_report, patterns, leg_id, rules, types=types)
         written.append(write_report(topic_report, out_dir))
 
+    written.append(
+        open_businesses.write_export(council, legislature, open_folder, open_states, out_dir)
+    )
     write_council_index(out_dir, council.code, rules)
     _log_summary(leg, leg_report)
     return {
         "report_id": leg_id,
         "snapshot": base_scope["snapshot"],
         "status": base_scope["status"],
-        "snapshots": [str(f.relative_to(RAW / parl_ws.SOURCE)) for _, f, _ in parts],
+        "snapshots": [
+            str(f.relative_to(RAW / parl_ws.SOURCE))
+            for f in [*(f for _, f, _ in parts), *([open_folder] if open_folder else [])]
+        ],
         "reports": [p.name for p in written],
         "heads": [p.name for p in heads],
         "changes": changes if previous_dir is not None else None,
@@ -410,6 +436,37 @@ def build_legislature(
         "session_list": sessions_all,
         "as_of": as_of.isoformat(),
     }
+
+
+def _open_businesses(
+    council: Council,
+    legislature: int,
+    rules: Rules,
+    reports: list[dict],
+    folders: list[Path],
+    started: str,
+    fetch: bool,
+    reuse: ReusedRun | None,
+) -> tuple[Path | None, dict[int, dict]]:
+    """Neuere Fassungen offener Geschäfte: beim wiederholten Export genau die des früheren
+    Laufs, sonst der neuste Snapshot; laden nur, wenn dieser Lauf Sessionen neu lädt (refresh)."""
+    if reuse is not None:
+        folder = reuse.open_snapshot
+        if folder is not None and folder.parent.name != open_businesses.folder_name(legislature):
+            raise RuntimeError(f"--snapshots-from: {folder.parent.name} gehört nicht dazu")
+        entries = open_businesses.newest_entries(reports)
+        return folder, open_businesses.relevant(open_businesses.load(folder), entries)
+    # Geschäfte, die dieser Lauf mit ihrer Session schon neu geladen hat
+    fresh = {
+        int(bid)
+        for r, f in zip(reports, folders, strict=True)
+        if f.name >= started
+        for bid in r["businesses"]
+    }
+    settings = load_schedule()["open_businesses"] if fetch else None
+    return open_businesses.update(
+        council, legislature, reports, fresh, rules, settings, RAW, datetime.now(UTC)
+    )
 
 
 def _log_present(tables: dict[str, pl.DataFrame]) -> None:

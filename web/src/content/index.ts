@@ -47,6 +47,8 @@ export type NuggetId =
   | 'session'
   | 'geschlossen'
   | 'legislatur'
+  | 'schluss'
+  | 'vorstoss'
 export interface Nugget {
   id: string
   question: string

@@ -65,24 +65,29 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   klares Glas Weiss hell 5.5:1, dunkel 7.2:1 (Sprachen 4.9:1 und 6.3:1); Milchglas `--ink` hell 11.0:1 über Rot, 10.1:1
   über Schwarz, dunkel 6.3:1 über Weiss; Zweitschrift im Milchglas (`--nav-glass-sec`, Sprachen) hell #474747 4.6:1 über
   Schwarz, dunkel #d0d0d0 4.7:1 über Weiss (gerechnet, Glas als deckende Mischung, abgerundet); aktive Pille hell 7.0:1,
-  dunkel 4.2:1 zum Glas. Am Handy trägt die aktuelle Seite die Farbe in der Tab-Leiste. Unter der Navigation, im Kopf, die Statusleiste mit dem Datenstand als kleine
+  dunkel 4.2:1 zum Glas. Am Handy trägt die aktuelle Seite in der Tab-Leiste die Farbe `--primary` auf einer getönten Fläche. Unter der Navigation, im Kopf, die Statusleiste mit dem Datenstand als kleine
   Glas-Kapsel (`.stand-bar` in `layout/Header.tsx`, die Seiten geben `StandCapsule` ab, ein Portal setzt sie dorthin).
   Sie klebt mit (Entscheid 17.12.2026), damit der Datenstand immer sichtbar ist: ganz oben Weiss 10 % auf Rot,
   gescrollt im selben Glas wie die Pille. Seiten ohne Kapsel: Leiste ohne Höhe. `--header-h` misst Kopf samt Leiste
   (Sprungziele, Inhaltsverzeichnisse). Sonst klebt nichts oben. Am Handy die Tab-Leiste als schwebendes Glas (12 px vom
-  Rand, Ecken 26 px, Weiss 72 %). Ihre Zeichen zeigen den Begriff, nicht die Bildmarke: Übersicht vier
+  Rand, Ecken 26 px, Weiss 72 %). Hinter dem aktuellen Tab liegt eine Fläche aus 10 % `--primary` (Ecken 20 px; Schrift
+  darauf gerechnet hell mindestens 5.9:1, dunkel mindestens 4.9:1, auch über Weiss; Glas dunkel darum
+  `rgb(28 28 28 / 85%)`). Die Tabs sind so breit wie ihre fette Beschriftung plus gleich viel Luft
+  (`data-label`), mindestens 44 px. Ihre Zeichen zeigen den Begriff, nicht die Bildmarke: Übersicht vier
   Kacheln, Bilanz eine Waage, die zur Mehrheit kippt, Geschäfte ein Dossier, Abstimmungen eine Urne mit
   Stimmzettel, Suche die Lupe (`web/src/icons/nav.tsx`). Ohne `backdrop-filter` gibt es kein klares Glas: gescrollt das Milchglas fast deckend
   (95 %); bei `prefers-reduced-transparency` deckend (`--surface`). Pilot-Plakette im Kopf erst ab 1201 px. Daten
   bleiben auf Weiss.
 - Kopf jeder Unterseite gleich (`components/PageHero.tsx`): rot, oben die Brotkrume, darunter Kapseln
   (Zeitraum, Datenstand), Titel, Unterzeile; die Aussage rechts als weisse Karte (ab 1000 px, sonst
-  darunter). Abschnitte mit `components/PageSection.tsx` (Titel, Unterzeile, «Teilen» nur als Link, bei sechs
-  Abschnitten als Teilen-Menü, siehe «Teilen und Einbetten»).
+  darunter). Neben der Karte beginnt der Titelblock oben, damit der Rats-Umschalter beim Wechsel möglichst am
+  Ort bleibt; ist er höher als die Karte, steht die Karte unten bündig. Abschnitte mit
+  `components/PageSection.tsx` (Titel, Unterzeile, «Teilen» nur als Link, bei sechs Abschnitten als
+  Teilen-Menü, siehe «Teilen und Einbetten»).
   Startseite und Stories behalten eigene Inhalte, aber dieselben Abstände und dieselbe Lage der Kapsel.
   Zeitraum im roten Kopf als Zeitraum-Wähler (`layout/PeriodPicker.tsx`, Entwurf ZeitraumWahl,
-  20.12.2026) auf Session, Legislatur beider Räte, Rat, Legislatur eines Rats, Geschäfte und
-  Abstimmungen (je Session und Legislatur) sowie in der Werkstatt (auch dort mit Umschalter, weil die
+  20.12.2026) auf Session, Legislatur beider Räte, Rat, Legislatur eines Rats, Fraktion (führt zur selben
+  Fraktion, nur in Legislaturen, in denen es sie gibt), Geschäfte und Abstimmungen (je Session und Legislatur) sowie in der Werkstatt (auch dort mit Umschalter, weil die
   Legislatur eines Rats ihre Werkstatt verlinkt). Aufbau: Beschriftung «Zeitraum», Segment «Session | Legislatur» (gewählt weiss mit
   Cornflower; fehlt die Legislatur, ist die Hälfte gesperrt, mit Schloss und Hinweis «Folgt, sobald …»),
   daneben der Wähler als weisse Pille mit Kalenderzeichen, Namen und ‹ › zur vorherigen und nächsten
@@ -95,7 +100,8 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   der Adresse wandern mit, Listenfilter und Mehrheitsmuster nicht (`carriedSearch`, `lib/route.ts`).
   Pfeiltasten im Raster, Esc schliesst mit Fokus zurück, Klick daneben schliesst. Handy (bis 640 px): Beschriftung,
   Segment und Wähler untereinander in voller Breite, Segment und Felder 44 bis 46 px, Raster enger;
-  unter 400 px weicht das Kalenderzeichen, damit lange Namen (fr, it) ganz stehen. Tablet und Desktop:
+  unter 400 px und in der schmalen Spalte neben der Karte (1000 bis 1120 px) weicht das Kalenderzeichen, damit lange Namen (fr, it) ganz stehen; reicht der Platz nicht, bricht der
+  Name um, er wird nie gekürzt. Tablet und Desktop:
   eine Zeile, Karte höchstens 620 px. Hell und dunkel nur über Tokens (`--surface`, `--primary`,
   `--bg`, `--panel`). Kein Auswahlband mehr über dem Kopf.
 - Hell/Dunkel: Schalter im Kopf, sonst gespeicherte Wahl, sonst System. `?theme=` für Einbettungen.
@@ -110,9 +116,14 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Segment-Umschalter (`Segments`), ohne Karte. Optionen als `listbox`, Pfeiltasten, Esc und Klick
   daneben schliessen. Der Rat gehört nicht in die Filterleiste (Sar, 20.12.2026: Rats-Umschalter überall
   gleich): ein Bauteil `layout/CouncilSwitch.tsx`, im roten Kopf in eigener Zeile direkt unter dem Titel
-  (Werkstatt: heller Kopf ohne Rot, neben dem Titel), am Handy volle Breite, 44 px bei `pointer: coarse`. Auf Seiten eines Rats (Bilanz, Werkstatt,
-  Abstimmungen, je Session und Legislatur) Links «Nationalrat | Ständerat» mit `aria-current`, Wechsel zur
-  gleichen Session oder Legislatur, sonst zur neusten des anderen Rats, Adresse nur über `carriedSearch`.
+  (Werkstatt: heller Kopf ohne Rot, neben dem Titel), am Handy volle Breite, 44 px bei `pointer: coarse`. Immer eine
+  Zeile: in schmalen Spalten knappere Ränder, dann umbrechen die Namen im Feld. Als Navigation Links mit
+  `aria-current`, je Session und Legislatur, Adresse nur über `carriedSearch`: auf den vier Seiten der Bilanz
+  (Session und Legislatur, beide Räte und je Rat) «Beide Räte | Nationalrat | Ständerat»; auf Fraktion, Werkstatt
+  und Abstimmungen «Nationalrat | Ständerat», denn sie haben keine Seite beider Räte. Der Wechsel führt zur gleichen
+  Session oder Legislatur. Gibt es sie dort nicht (Sondersession nur in einem Rat, Fraktion nur in einem Rat),
+  ist der Eintrag auf Bilanz und Fraktion inaktiv, nie still eine andere Session; Werkstatt und
+  Abstimmungen führen dann zur neusten des anderen Rats (`lib/councilTarget.ts`).
   Auf den Geschäften beider Räte «Beide Räte | Nationalrat | Ständerat» als Knöpfe mit `aria-pressed`
   für `?rat=` (bleibt `noindex`); «Auswahl zurücksetzen» lässt den Rat stehen, der Zähler zählt im
   gewählten Rat.
@@ -162,17 +173,59 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   «Intervention»), it «Intervento parlamentare» (kurz «Intervento»). Ältere Exporte kennen ihn nicht.
 - Hervorhebung pro Geschäft (16.12.2026): Entscheidend ist die Schlussabstimmung, sonst die
   Gesamtabstimmung, sonst die Abstimmung über einen Vorstoss, jeweils die späteste (`lib/keyVote.ts`).
-  Gilt für Geschäftsliste, Abstimmungszeilen (`is-key`), Reise und Gegenseite der Geschäftsseite; die
-  Legende der Reise nennt nur vorkommende Typen. In der Abstimmungsliste der Session bleibt eine
+  Gilt für Geschäftsliste, Abstimmungszeilen (`is-key`) und die entscheidenden Zeilen der Karte je Vorlage. In der Abstimmungsliste der Session bleibt eine
   Vorstoss-Abstimmung, die allein in ihrer Gruppe steht, ohne Rahmen. Die wichtigen Entscheide der Session (KeyVotes,
   Markierung im Teppich, `isKeyVote`) bleiben bei Schluss- und Gesamtabstimmungen, sonst gingen die
   Gesetze unter den vielen Vorstössen unter.
-- Reise der Geschäftsseite ohne Musterfarben (19.12.2026, Tafel ReiseEinfach): Kästchen einfarbig, die
-  entscheidende Abstimmung hohl mit Rand; Legende nur Beschlüsse und «umrandet». Das Muster steht in der
-  Vorschau: mit Maus beim Darüberfahren über ein Kästchen (bleibt beim Überfahren offen, Esc schliesst; hat
-  der Artikel einen KI-Kurzbeschrieb und nur diese eine Abstimmung, steht der Satz mit Chip unter dem Gegenstand), auf
-  Touch (`hover: none` oder grober Zeiger) ist ein Tag die Tippfläche und öffnet direkt unter der Vorlage
-  eine Tageskarte mit ‹ › und Schliessen. «Alle Abstimmungen» nennt «Mehrheit: ‹Name›» statt «Muster 1» (Namensregel oben).
+- Geschäftsseite, Abschnitt «Weg und Abstimmungen» (21.12.2026, Anker `#reise`, `viz/Vorlagen.tsx`, `viz/Reise.tsx`,
+  `lib/reise.ts`, Probe `scripts/reise.test.mjs`): je Vorlage eine Karte mit Titel, KI-Satz, Link «Entwurf im Bundesblatt»,
+  Schritten, entscheidenden Abstimmungen und dem Knopf «Alle n Abstimmungen zeigen». Keine Grafik mit einzelnen
+  Abstimmungen: Der Weg erklärt den Ablauf, die Zeilen führen zu den Abstimmungen, keine steht zweimal da.
+  - Schritte: Zeichen, Rat, Zeitraum und amtlicher Beschluss in Worten, das Zeichen sagt nie allein etwas aus. Mehrere Tage
+    desselben Rats in derselben Session sind ein Schritt, eine andere Session ist ein neuer. Im Schritt steht der Beschluss mit
+    Klasse (`decision_classes`); Verfahren wie Fristverlängerung oder Dringlichkeitsklausel verdrängt ihn nie. Am selben Tag
+    gilt die Folge der Beschlüsse im Export, nicht Nationalrat vor Ständerat. Schlussabstimmungen, Beschlüsse zur
+    Einigungskonferenz und gleich lautende Beschlüsse ohne Klasse beider Räte am selben Tag sind einer («Beide Räte»).
+    Ab drei Differenzen hintereinander ein Schritt «Räte uneins, n Beratungen», n aus den Daten; eine oder zwei bleiben
+    einzeln. Offene Schritte gestrichelt, nur solange die Räte beraten. Waagrecht mit Linie, in
+    schmalen Karten senkrecht (Container Query).
+  - «Räte uneins» erst, wenn der andere Rat schon beschlossen hat; davor steht der amtliche Name («Abweichung») mit dem
+    Kreis, und der andere Rat ist offen («Noch kein amtlicher Beschluss»). «Räte einig» nur, wenn der andere Rat zuvor
+    etwas beschlossen hat; sonst der amtliche Name (Zustimmung zu einer Rückweisung). Fehlt die Schlussabstimmung eines Rats
+    in den Daten, kommt das Zeichen aus dem amtlichen Beschluss «Annahme in der Schlussabstimmung».
+  - Abstimmungen ohne Angabe der Vorlage: bei Vorstössen (nur eine Vorlagenzeile ohne Nummer oder mit Nummer 0) im
+    selben Weg, sonst eine eigene Karte ohne Weg. Kein Schritt steht ohne Worte da.
+  - Anker: `#reise`, `#all-votes` und der ältere `#vorlagen` führen zum Abschnitt.
+  - Entscheidende Abstimmungen: immer sichtbar, mit der Gegenseite («Dagegen: …») und ohne «Mehrheit: …», weil beides
+    dasselbe sagt; «nicht gezählt» bleibt. Sind alle Abstimmungen aufgeklappt, weichen sie der ganzen Liste, dort
+    steht «Mehrheit: ‹Name›» (Namensregel oben).
+  - Knopf: entfällt nur, wenn die Vorlage keine Sätze zu Artikeln hat und die Zeilen der Karte schon alle Abstimmungen
+    zeigen (höchstens drei oder lauter entscheidende).
+- Stand heute je Vorlage und Vorstoss (22.12.2026, `lib/stand.ts`, `viz/StandNow.tsx`, Probe `scripts/stand.test.mjs`;
+  Zustände in `docs/methode.md`): Wort, Zeichen und Satz kommen nur aus diesem Modul. Nicht zu verwechseln mit der
+  Kapsel «Stand» (Daten). Ohne Einträge (ältere Exporte) bleibt jede Seite wie ohne Stand.
+  - Immer Wort plus Zeichen: beschlossen, Räte einig, Auftrag und Empfehlung mit Haken auf `--done-bg`; offen weiss,
+    gestrichelt, Uhr; gescheitert weiss mit Kontur, Kreuz; abgeschlossen neutral mit Strich. Kein Grün, kein Orange.
+  - «Beschlossen» meint das Parlament, nie Inkrafttreten oder Volksabstimmung. «Empfehlung ans Volk» nennt keine
+    Richtung. Sagt der Satz, wer dagegen war, nennt er auch den Rat, der dafür war.
+    Grenze: Entschied der andere Rat nur mit einem Freitextbeschluss, steht nur, wer ablehnte.
+  - Auftrag an den Bundesrat immer in der Vergangenheit («hat beauftragt»). Sagt der amtliche Status mehr als «Überwiesen an
+    den Bundesrat», steht er unverändert als kleine Zeile in der Kopfkarte.
+  - «Geht zurück an» nur, wenn der Rat am Zug laut den Beschlüssen schon entschieden hat; sonst «Als Nächstes stimmt … ab».
+  - Geschäft: Bei mehreren Vorlagen zählt die Kopfkarte alle («1 von 4 Vorlagen beschlossen», Balken als Schmuck, Satz mit
+    den übrigen Anzahlen, auch jenen ohne Eintrag), und jede Karte trägt immer das Zeichen neben
+    «Vorlage n» und den Satz, auch wenn die Kopfkarte bei einer Volksinitiative nur die Empfehlung nennt. Bei einer Vorlage oder einem Vorstoss steht beides nur in der Kopfkarte.
+  - Abstimmung: Abschnitt «Stand heute» vor «Wer mit wem?», nur bei Gesamt- und Schlussabstimmungen und Vorstössen, mit dem
+    Weg der Vorlage und «Diese Abstimmung» (`aria-current="step"`). Datum: «abgerufen am …» aus `standAsOf`.
+  - Abstimmungsliste: Zeile «Heute: …» unter der Mehrheit, bei denselben Typen. Die Seite wartet auf `stand-<id>.json`
+    (die Abstimmung auf die Schale), damit nichts nachträglich wächst, aber höchstens 2 s; danach bleibt sie ohne Stand
+    (`lib/inTime.ts`); auf der Geschäftsseite fehlt die Zeile, weil die Karte es sagt.
+- Quellen auf der Geschäftsseite (21.12.2026): Der Entwurf steht in der Karte seiner Vorlage, Curia Vista und Botschaft unter
+  «Angaben zum Geschäft»; unten steht nur, was oben fehlt. «Debatten nachlesen» ordnet das Amtliche Bulletin nach Rat und
+  Session, je Tag eine Pille («28. Sept.»), mehrere Debatten am selben Tag nummeriert («30. Sept. 1 2 3»), vorgelesen
+  «Debatte im Ständerat, 30. September 2026, Teil 2». Belege der Artikel und die Seite der Abstimmung nennen Rat und Tag gleich
+  («Debatte im Nationalrat, 10. Dezember 2026»). Rat und Tag kommen aus den optionalen Feldern `council` und `date` von
+  `vorlagen.source.bulletin`; ohne sie steht «Amtliches Bulletin, Teil n».
 - Liste der Abstimmungen ohne Musterlegende (19.12.2026): Jede Zeile zeigt das Mehrheitsmuster der
   Abstimmung (Kacheln in Fraktionsfarben, oben Mehrheit, unten Minderheit, auf der Linie gespalten) und
   darunter die Notiz «Mehrheit: ‹Name›» (Namensregel oben), bei nicht gezählten «Nicht gezählt: …». Vorgelesen
@@ -213,12 +266,20 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   kein Hinweis. Fehler bleiben still. Die geplanten
   Abrufe und der Zustand der Prüfung (aktiv, Nachlauf, pausiert, verzögert, `lib/checkState.ts`, Probe
   `scripts/checkState.test.mjs`) stehen nur auf der Seite Daten: Glas-Tafel im roten Kopf und Abschnitt «Abruf heute»
-  (Zeitleiste 06–24 Uhr, Zustände als Karten). Gerechnet im Browser nach dem Laden aus `updates.checks`, den Sessionen,
-  `lastVoteAt` und `/pruefung.json` des Auslösers; vorgerendert nur ein neutraler Hinweis. Fehlt die Datei, gilt der
+  (Grafik und Zustände als Karten). Die Grafik folgt dem Zürcher Tag (`checkView`, 21.12.2026): am Sessionstag die
+  Tagesachse 06–24 Uhr mit Prüffenster, Prüfungen und Nachlauf; am Tag nach dem Sessionsende nur die vollen Läufe; sonst
+  «Abruf diese Woche» über acht Tage vom letzten bis zum nächsten wöchentlichen Lauf (`weekPlan`), der nächste mit Ring
+  (und Wort, wenn es in die Spalte passt), Sessionstage als Band mit kleinen Quadraten. Die Legende zeigt nur Zeichen, die vorkommen; der Satz darüber nennt den Zustand.
+  «jetzt» steht in einer eigenen Zeile über dem Band, die Uhrzeiten darunter. Geplante volle Läufe heissen nie «erledigt».
+  Der nächste Lauf trägt ab übermorgen das Datum («Montag, 28. Dezember, 07:00»). Gerechnet im Browser nach dem Laden aus `updates.checks`, den Sessionen,
+  `lastVoteAt` und `/pruefung.json` des Auslösers; vorgerendert nur ein neutraler Hinweis
+  und der Ablauf eines Sessionstags ohne «jetzt» (auch der Rückfall ohne `updates.outsideSession`). Fehlt die Datei, gilt der
   Zeitplan allein, «noch keine Meldung», nie ein Fehler. Sessionstag heisst jeder Tag vom ersten bis zum letzten Tag der Session, auch das Wochenende dazwischen (wie Auslöser und Pipeline).
+  Zeitangaben heissen in der Oberfläche «Schweizer Zeit», «heure suisse», «ora svizzera», nie nach Zürich (22.12.2026).
   «Bilanz» heissen nur Seiten beider Räte; Ratsseiten tragen den Rat im Titel («Nationalrat · ‹Session›»).
-  Darunter steht immer der wöchentliche Abruf «Ausserhalb der Session: jeden ‹Wochentag›, ‹Zeit› Uhr»,
-  Tag und Zeit aus `updates.outsideSession` des Exports; ohne `updates` keine Zeile (10.12.2026).
+  Unter den Karten steht der wöchentliche Abruf «Ausserhalb der Session: jeden ‹Wochentag› um ‹Zeit› Uhr»,
+  ausser in der Wochenansicht (dort nennt ihn der Satz über der Grafik); Tag und Zeit aus
+  `updates.outsideSession` des Exports, ohne `updates` keine Zeile (10.12.2026, 21.12.2026).
 - Hero der Startseite: Unter dem Halbrund «Nationalrat · Sitze in der Wintersession …», während einer
   laufenden Session «Nationalrat · Wintersession …, bis ‹letzter Sitzungstag›»; der Rat kommt aus dem
   gezeigten Export (10.12.2026, 12.12.2026).
@@ -302,8 +363,9 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   Abstimmung, Fraktion und Werkstatt; Geschäftsseite `/{lang}/business/{id}/`; Geschäfte der Legislatur
   `/{lang}/leg{n}/businesses/` (16.12.2026). «Bilanz» im Kopf und `a.home-cta` führen zur Session-Seite
   der neusten Session («Los geht’s» im Intro schliesst nur das Intro, die Startseite bleibt); fehlt deren `session-<id>.json`, die Ratsseite der neusten Session (NR vor SR).
-- Brotkrumen auf jeder Seite unter dem Kopf: Startseite › Session › Rat › Seite (`layout/Breadcrumbs.tsx`).
-- Rat steht am Seitentitel (Schalter NR/SR, `layout/CouncilSwitch.tsx`); der Zeitraum steht als Zeitraum-Wähler im
+- Brotkrumen auf jeder Seite unter dem Kopf: Startseite › Session › Rat › Seite, bei einer Legislatur
+  Startseite › Legislatur › Rat › Seite (`layout/Breadcrumbs.tsx`, `lib/crumbs.ts`).
+- Rat steht am Seitentitel (Rats-Umschalter, auf der Bilanz mit «Beide Räte», `layout/CouncilSwitch.tsx`); der Zeitraum steht als Zeitraum-Wähler im
   Kopf, das Thema als Filterpille mit Kacheln im Abschnitt «Entscheide nach Geschäft» (hebt nur hervor, `?thema=`), das
   Muster gehört nicht in die Auswahl (die Liste zeigt den Rat weiter im Band). Ablauf und «Wie eine Mehrheit
   entsteht» stehen in der Werkstatt, nicht auf der Ratsseite (DSRat, 16.12.2026).
@@ -314,8 +376,10 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   (`explainedVariance`, Bootstrap). `majorityShare` je Fraktion steht hier nicht; es steht über den Musterlisten (Ausnahme zu A37 oben).
 - Seiten beider Räte: Zeitraum-Wähler ohne Thema (A63): «Session» führt zur neusten Session der
   Legislatur, das Raster zu den Session-Seiten, «Legislatur» direkt auf die Legislatur beider Räte
-  `/{lang}/leg{n}/` (dort gewählt; ohne ausgewertete Legislatur gesperrt). Die Legislatur je Rat erreicht man über «Zu den Räten»
-  (12.12.2026).
+  `/{lang}/leg{n}/` (dort gewählt; ohne ausgewertete Legislatur gesperrt). Die Legislatur je Rat erreicht man über den
+  Rats-Umschalter im Kopf und über «Zu den Räten» am Seitenende.
+- Fraktionsseite: im Kopf Rats-Umschalter und Zeitraum-Wähler, beide mit Ziel derselben Fraktion. Kapsel über dem Titel
+  nur bei gewählter Session («‹Legislatur› und ‹Session›»), weil die Seite dann beide Zeiträume zeigt.
 - Oben: Bilanz, Abstimmungen, Angebot. Methode, Daten, Über uns, Datenschutz (`/{lang}/privacy/`, eigene Seite seit
   16.12.2026, `#privacy` auf Über uns leitet dorthin) im Fuss. Fussseiten im Aufbau der Tafeln DSDaten, DSMethode,
   DSAngebot, DSUeberUns, DSDatenschutz: roter Kopf, Abschnitte der Tafel, darunter alle Einzelheiten (nichts fällt weg). Name im Kopf führt zur
@@ -354,11 +418,11 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   Trefferfläche reicht in den Rand. Leere Segmente in `--intro-seg`, mindestens 3:1 zur Fläche
   (WCAG 1.4.11), nicht `--hero-line` (10.12.2026).
 - Lange Geschäfte (21.12.2026, Tafel GeschaeftNavigation, `viz/Vorlagen.tsx`, `viz/VorlagenNav.tsx`, Logik
-  `lib/vorlagen.ts`, Probe `scripts/vorlagen.test.mjs`): «Abstimmungen nach Vorlage» gliedert jede Vorlage in Kapitel
+  `lib/vorlagen.ts`, Probe `scripts/vorlagen.test.mjs`): Die ganze Liste einer Vorlage gliedert sich in Kapitel
   aus dem amtlichen Gegenstand: ganze Vorlage, Thema (gleiches erstes Wort), Artikel der Vorlage, Gesetze nach
   Alphabet, Anhänge, Weitere; darin die Artikel. Jede Abstimmung steht genau einmal, die amtliche Bezeichnung bleibt in
   der Zeile. Kurzformen eines Rats führt `LAW_ALIAS` zusammen. Anträge und Verfahren stehen unter «Weitere», nie ein
-  Name eines Ratsmitglieds als Kapitel oder Pille. Alle Vorlagen starten zugeklappt; jede Vorlage, jedes Kapitel und jeder
+  Name eines Ratsmitglieds als Kapitel oder Pille. Ab zwei Vorlagen starten alle Listen zugeklappt; jede Vorlage, jedes Kapitel und jeder
   Artikel hat einen Anker (`#vorlage-1-entsendegesetz-art-2`), der beim Öffnen des Links aufklappt und hinspringt.
   Der Link von der Abstimmungsseite führt zum Artikel der Abstimmung (`#vorlage-1-abstimmung-nr-…`).
   Das Verzeichnis «Inhalt» zeigt dieselben Kapitel (ab zwei Vorlagen oder drei Kapiteln): ab 1100 px als Spalte links unter
@@ -402,7 +466,6 @@ Tokens:
 | `--motion-feedback` | 140ms | Zeigen, Fokus, Antippen, Klappe, Farbe und Rahmen |
 | `--motion-switch` | 240ms | Ansicht umschalten, Hervorheben und Verblassen, Seitenwechsel |
 | `--motion-data` | 600ms | Marken gleiten zu neuen Werten |
-| `--motion-build` | 1200ms | Aufbau in Folge, gesamte Dauer |
 | `--motion-stagger` | 30ms | je Schritt einer Staffel, gesamt höchstens 400ms |
 | `--ease-out` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Erscheinen, Rückmeldung |
 | `--ease-move` | `cubic-bezier(0.5, 0, 0.2, 1)` | Gleiten zwischen zwei Werten |
@@ -414,18 +477,28 @@ Tokens:
   (`pathLength` und `stroke-dashoffset`), Verblassen (nicht gewählte Marken 25 % Deckkraft),
   Vorher-Marke, Seitenwechsel. Nur `transform` und `opacity` animieren, nie Breite, Höhe oder Layout.
   Zustandswechsel als CSS-Übergang, Staffeln und FLIP mit der Web Animations API, keine Bibliothek und
-  keine d3-transition. `will-change` nur während einer Bewegung. Bedienelemente bewegen sich nie; einzige
-  Ausnahme ist das Auf- und Zuklappen der Kapsel Datenstand (Breite über `grid-template-columns`, Entscheid 17.12.2026).
+  keine d3-transition. `will-change` nur während einer Bewegung. Bedienelemente bewegen sich nie; Ausnahmen:
+  das Auf- und Zuklappen der Kapsel Datenstand (Breite über `grid-template-columns`, Entscheid 17.12.2026) und
+  die Auswahl der Navigation.
+- Auswahl der Navigation (`lib/navGlide.ts`): Pille im Kopf und Fläche in der Tab-Leiste sind das `::before` des
+  aktuellen Links und gleiten in `--motion-switch` mit `--ease-move` zum neuen, auch bei Zurück und Vor. Die Schrift jedes
+  Links wechselt so weit, wie die Fläche unter ihm liegt (`--nav-on`). Ohne Vorgänger einblenden, ohne
+  Nachfolger ausblenden, unterbrochen vom aktuellen Stand weiter. Der angetippte Link zeigt sich sofort
+  gedrückt (`data-pending`: Ring im Kopf, Fläche in der Tab-Leiste), bis die neue Seite steht; dafür beginnt der
+  Übergang ein Bild später, höchstens 32 ms.
 - Seitenwechsel (`navigate` in `lib/route.ts`): View Transition nur, wenn der Browser sie kennt,
   Bewegung erlaubt ist und sich der Seitentyp ändert. Bleibt er gleich (anderer Rat, andere Session,
-  anderer Zeitraum, andere Sprache), wechselt die Seite ohne Übergang. Die Seite überblendet in
-  `--motion-switch` ohne Verschieben; Kopf, Tab-Leiste und Kapsel Datenstand behalten ihren Namen nur,
-  wenn sie vorher sichtbar sind und danach am selben Ort stehen (sonst gehören sie zur Überblendung).
+  anderer Zeitraum, andere Sprache), wechselt die Seite ohne Übergang. Die neue Seite steht
+  sofort da, die alte blendet darüber in `--motion-switch` aus, ohne Verschieben und ohne den Streifen des Kopfs.
+  Kopf, Tab-Leiste und Kapsel Datenstand blenden nie über: Sie behalten ihren Namen, wenn sie vorher
+  sichtbar sind und danach am selben Ort stehen, und zeigen nur ihr neues, lebendiges Bild. Den Zustand des Kopfs
+  (Glas) setzt der Wechsel im selben Schritt ohne Farbübergang (`settleHead` in `lib/useBrandBox.ts`). Solange das
+  alte Bild steht, ist das Milchglas deckend, weil der Browser darin die Unschärfe weglässt (`data-vt-hold`).
   Das alte Bild bleibt höchstens 400 ms stehen, bis die neue Seite keinen Lade-Platzhalter mehr hat.
   Zurück und Vor im Browser ohne Übergang. `navigate(href, { from })` gibt ein angetipptes Element als
   geteiltes Element mit (Name `vt-shared`). Ohne «types».
 - Reduzierte Bewegung: ein Sammelblock am Ende von `styles.css` setzt alle `--motion-*` auf 0ms; keine
-  View Transition, kein Aufbau, sofort das Endbild. Vorher-Marke, Hervorheben und Verblassen bleiben,
+  View Transition, sofort das Endbild. Vorher-Marke, Hervorheben und Verblassen bleiben,
   nur ohne Übergang. Blöcke, die ein Endbild erzwingen (`transform: none`), stehen bei ihrem Baustein.
   Skripte fragen nur `lib/motion.ts` (`prefersReducedMotion()`, `useMotion()`), nie selbst; Dauern
   und Kurven der Tokens lesen sie ebenso nur dort (`motionMs()`, `motionEase()`).
@@ -447,8 +520,6 @@ Tokens:
   - Muster antippen: auf der Rat-Seite verblassen übrige Abstimmungen, passende leuchten in Zeitfolge
     auf (`lib/highlight.ts`); in der Legislatur-Karte rutscht der Anteil an die Grundlinie; in der
     Nähe-Leiter wird die gewählte Fraktion in allen Zeilen markiert.
-  - Reise durch beide Räte: einmaliger Aufbau Runde für Runde beim ersten Sichtbarwerden, nur wenn die
-    Grafik beim Laden ausserhalb des Bildschirms lag; Antippen oder eine Taste springt ans Ende.
   - Herkunft: ein angetipptes Abstimmungskästchen wächst beim Wechsel zur Karte «So stimmte der Rat»
     (`data-vt-target`). Der Zeitraum-Wähler wechselt die Seite ohne Gleiten; die Zeitleiste steht nur
     noch auf der Seite Daten, ohne Bewegung.
@@ -569,13 +640,27 @@ Entwurf «Teilen und Einbetten» (M2.2, 21.12.2026).
   Bild links, Text rechts, sobald die Karte selbst mindestens 680 px breit ist (Container Query auf
   `.nug`, nicht nach Fensterbreite), in halben Spalten bleibt sie gestapelt. Kein Overlay, kein Tooltip,
   höchstens ein Häppchen pro Abschnitt.
-- Nie im Kopf oder Hero einer Seite, erst unten bei den Inhalten, und nie zwei Häppchen direkt
-  untereinander (A55). Orte: «Fraktion» auf der Startseite (unter dem Untertitel von «Welche Seite war öfter bei der Mehrheit?»), «Session» unter den drei Aussagen und
-  «Zwei Räte» bei «Zu den Räten» auf der Session-Seite, «Reise» auf der Ratsseite bei «Entscheide nach
-  Geschäft», «Differenzen» auf der Geschäftsseite bei der Reise (Bild wie «Reise»), «Kommission» unter «Das Geschäft» und «Mehrheit» unter «Wer mit wem?» auf der
-  Abstimmung, «Legislatur» im Musterabschnitt der Legislatur, «Geschlossenheit» auf
-  der Fraktionsseite. Legislatur beider Räte: «Legislatur» unter den drei Aussagen, «Fraktion» am Ende der häufigsten
-  Mehrheiten, «Zwei Räte» bei «Zu den Räten» (wie die Session-Seite).
+- Ort (21.12.2026): Ein Häppchen steht direkt unter der Grafik oder Liste, in der sein Begriff zu sehen
+  ist, nie zwischen Titel und Inhalt, nie im Kopf oder Hero, nie zwei direkt untereinander (A55), und nur,
+  wenn der Fall auf der Seite vorkommt. Keine Häppchen auf Abstimmungsliste, Stories und Werkstatt.
+  - Startseite: «Fraktion» unter den Karten von «Welche Seite war öfter bei der Mehrheit?», vor dem Knopf.
+  - Session beider Räte: «Session» unter den drei Aussagen, «Schlussabstimmung» am Ende der Beschlüsse (nur
+    mit Schlussabstimmungen), «Zwei Räte» unter den Karten der Räte.
+  - Ratsseite: «Fraktion» unter den Mustern, «Reise» unter «Entscheide nach Geschäft».
+  - Legislatur eines Rats: «Legislatur» unter den Mustern, «Geschlossenheit» unter den Balken der
+    Geschlossenheit. Legislatur beider Räte: «Legislatur» unter den Mustern.
+  - Fraktionsseite: «Fraktion» unter der Übereinstimmung, «Geschlossenheit» im gleichnamigen Abschnitt.
+  - Abstimmung: «Mehrheit» unter der Tabelle der Stimmen, «Reise» unter «Das Geschäft» (nur wenn das Geschäft
+    im Bericht mehrere Abstimmungen hat und ein Geschäft des Bundesrats oder eine parlamentarische Initiative ist).
+  - Geschäftsseite: unter «Worum es geht» genau eines, «Motion oder Postulat» bei diesen Typen (amtlicher
+    `type.code`), sonst «Kommission» mit federführender Kommission; «Differenzen» beim Weg durch die Räte,
+    nur mit einem Beschluss der Klasse `difference` (`hasDifference` in `lib/reise.ts`).
+  - Geschäfte der Session: «Schlussabstimmung» unter den abgeschlossenen Geschäften.
+- Beide Räte sind gleichwertig: Auf Seiten beider Räte zeigen «Session» und «Legislatur» die Sessionen beider
+  Rats-Indexe vereint (`mergeSessions`), eine Sondersession nur eines Rats mit «nur Nationalrat» bzw.
+  «nur Ständerat» im Schlüssel; «Fraktion» zeigt überall beide Halbrunde. Fehlt ein Rat in den Daten, der andere allein.
+- Laden: Die Pille steht sofort und fällt erst weg, wenn die Daten sicher fehlen; Dateien nur für das Bild
+  laden beim Öffnen (`viz/NuggetPlaces.tsx`).
 - Bildsprache des Intros: Punkt = Sitz, Fraktionsfarben nur bei echten Daten mit Schlüsselzeile,
   Schemata neutral und als Schema beschriftet. Bewegung einmal beim Öffnen, unter 3 s, bei
   reduzierter Bewegung sofort das Endbild.
@@ -583,15 +668,19 @@ Entwurf «Teilen und Einbetten» (M2.2, 21.12.2026).
   gleich starke graue Spuren für die Räte, Lila nur für die gefahrene Route, Haken und «Gesetz»;
   Kästchen = Abstimmung, gestrichelt = nicht in den Abstimmungsdaten. Bühne ohne viewBox, damit die
   Beschriftungen bei jeder Breite 12 bis 13 px bleiben.
-- Kommissionen (Häppchen «Kommission», Abstimmung im Abschnitt «Das Geschäft»): zwei getrennte, gleich starke
+- In derselben Bildsprache (`diffSchema`, `finalSchema`, `motionSchema`): «Differenzen» bis zu drei Beratungen
+  im Zickzack, dann Pille «Einigungskonferenz» und beide Haken; «Schlussabstimmung» zwei Fälle untereinander,
+  zweimal Ja lila, ein Nein mit umrandetem Kreuz, grauen Wegen und gestrichelter Pille; «Motion oder Postulat»
+  zwei Haken zum Auftrag, einer zum Prüfauftrag, Namen unter den Haken brechen um (fr, it, 320 px).
+- Kommissionen (Häppchen «Kommission», Geschäftsseite unter «Worum es geht»): zwei getrennte, gleich starke
   Spalten, aus jedem Halbrund setzen sich neutrale Punkte an einen eigenen Tisch mit Schloss, die
   kleinere Gruppe wird hohl, zwei Antrags-Pillen (● Mehrheit, ○ Minderheit) führen lila nur in den
   eigenen Rat zurück; Ratsgrössen aus den Daten, Kommissionsgrössen als Schema-Konstanten.
 - Zeit als Streifen (Welle 3): «Session» auf der Session-Seite unter den drei Aussagen (nie in
   `.kpis`), zwölf Monate bis zum Monat, in dem die gezeigte Session endet (bei wenig Daten ab der
   frühesten, nie über die jüngste hinaus); «Legislatur» im Musterabschnitt der Legislaturseite, Achse
-  vom Beginn der Legislatur bis zur nächsten Wahl (`TERM_YEARS`, BV Art. 145). Beide nur aus dem
-  Rats-Index, ohne Index kein Häppchen. Balken und Kästchen in echter Dauer (mindestens 5 px; auf der
+  vom Beginn der Legislatur bis zur nächsten Wahl (`TERM_YEARS`, BV Art. 145). Beide nur aus den
+  Rats-Indexen, ohne Index kein Häppchen. Balken und Kästchen in echter Dauer (mindestens 5 px; auf der
   Legislaturachse bleiben bis zum nächsten Kästchen immer 3 px frei, das geht vor, `LEG_BOX`),
   Sondersession niedriger (Form, nicht nur Farbe), Lila nur für die gezeigte bzw. zuletzt ausgewertete
   Session mit Namen (vorläufige mit «, vorläufig» wie auf der Fraktionsseite); künftige Zeit
@@ -605,7 +694,7 @@ Entwurf «Teilen und Einbetten» (M2.2, 21.12.2026).
   aus der Geschlossenheit darüber; unter 340 px Bildbreite Felder untereinander (Container Query).
 - Beschriftungen, die an einem x hängen, mit `left: var(--p); transform: translateX(calc(-1 * var(--p)))`:
   am Rand bündig, in der Mitte zentriert, nie ausserhalb der Bühne. Lage und Zeiten als reine
-  Funktionen in `lib/nuggets.ts` (`sessionStrip`, `legislatureAxis`, `uniSchema`), geprüft in
+  Funktionen in `lib/nuggets.ts` (`sessionStrip`, `legislatureAxis`, `uniSchema` und die Schemata oben), geprüft in
   `scripts/nuggets.test.mjs`; Keyframes statisch in `styles.css`, Werte nur als CSS-Variablen (CSP).
 - Frage und Text stehen immer im HTML (Vorrendern), das Bild entsteht erst beim Öffnen. Escape
   schliesst. Texte in `web/src/content/seiten/nuggets.json` (Editor), Baustein `viz/Nugget.tsx`.

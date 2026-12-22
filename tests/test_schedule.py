@@ -282,3 +282,29 @@ def test_export_info():
     assert info["timezone"] == "Europe/Zurich"
     assert info["duringSession"] == ["07:00", "13:30", "20:30"]
     assert info["outsideSession"] == {"isoWeekday": 1, "time": "07:00"}
+
+
+def test_changed_open_businesses(tmp_path):
+    """Datei offener Geschäfte: neuer Status oder Beschluss zählt, nur neuer Abruf nicht."""
+    import json
+
+    def write(folder, downloaded, status, key):
+        folder.mkdir(exist_ok=True)
+        entry = {
+            "downloadedAt": downloaded,
+            "status": {"de": status},
+            "drafts": [{"number": 1, "decisions": [{"key": key}]}],
+        }
+        data = {"source": {"downloadedAt": downloaded, "snapshot": downloaded}}
+        text = json.dumps(data | {"businesses": {"1": entry}})
+        (folder / "nr-leg52-open.json").write_text(text)
+
+    names = ["nr-leg52-open.json"]
+    old, new = tmp_path / "old", tmp_path / "new"
+    write(old, "a", "In Kommission", "1101015")
+    write(new, "b", "In Kommission", "1101015")
+    assert changed_reports(old, new, names)[0] is False
+    write(new, "b", "In Kommission", "1101002")
+    assert changed_reports(old, new, names)[0] is True
+    write(new, "b", "Erledigt", "1101015")
+    assert changed_reports(old, new, names)[0] is True
