@@ -56,6 +56,7 @@ import {
   langDraft,
   langNote,
   langOn,
+  langOverridden,
   legislatureText,
   legislatures,
   looseEdits,
@@ -175,7 +176,7 @@ test('Harte Befunde: Freigeben in dieser Sprache nur mit «harte Regel übersteu
   assert.equal(hard.fr.allowed, true)
   assert.equal(hard.fr.reason, null)
   // Der Hinweis sagt, dass die Sprache erst mit dem Übersteuern freigegeben werden kann
-  assert.equal(hard.fr.note, 'harte Regel: Satz ohne Beleg · lässt sich erst mit «Übersteuern» freigeben')
+  assert.equal(hard.fr.note, 'harte Regel: Satz ohne Beleg · lässt sich erst mit «harte Regel übersteuern» freigeben')
   assert.deepEqual(hard.fr.checks, ['sentence_without_fact'])
   assert.deepEqual(hard.fr.blocked, [])
   assert.ok(hard.fr.needsOverride && canOverride(hard.fr))
@@ -190,7 +191,7 @@ test('Harte Befunde: Freigeben in dieser Sprache nur mit «harte Regel übersteu
   ])
   // Übersteuern ohne harten Befund zählt nicht (de ist automatisch freigegeben: «von Hand freigeben»)
   assert.deepEqual(actionsOf(setLang({}, b, 'summaryEasy', 'de', true, true, data.hard), b), [{ kind: 'summaryEasy', action: 'approve', languages: ['de'] }])
-  // «Alle freigeben»: de und it gelten schon (automatisch), fr braucht die Rückfrage
+  // «Alle freigeben»: de und it gelten schon (automatisch), fr braucht «harte Regel übersteuern»
   assert.deepEqual(approveAllLangs({}, b, 'summaryEasy', data.hard), [])
   // Harter Befund im deutschen Kurztext: erst mit Übersteuern
   const unknown = approveOptions({}, biz('26.4903'), 'teaser', data.labels, data.hard)
@@ -202,6 +203,59 @@ test('Harte Befunde: Freigeben in dieser Sprache nur mit «harte Regel übersteu
   assert.equal(missing.de.reason, 'kein Text in dieser Sprache')
   assert.ok(!missing.de.allowed && !canOverride(missing.de) && !selectable(missing.de, true))
   assert.deepEqual(missing.de.checks, [])
+})
+
+test('Häkchen «harte Regel übersteuern» ohne Bearbeitung: gibt frei und nimmt zurück (21.12.2026)', () => {
+  const b = biz('26.4901')
+  const opts = approveOptions({}, b, 'summaryEasy', data.labels, data.hard)
+  assert.equal(langOverridden({}, b, 'summaryEasy', 'fr', opts.fr), false)
+  // An: fr von Hand freigegeben, mit den Regeln mit aktuellem hartem Befund
+  const on = setLang({}, b, 'summaryEasy', 'fr', true, true, data.hard)
+  assert.deepEqual(actionsOf(on, b), [{ kind: 'summaryEasy', action: 'approve', languages: ['fr'], override: { fr: ['sentence_without_fact'] } }])
+  assert.equal(langOverridden(on, b, 'summaryEasy', 'fr', opts.fr), true)
+  // Sprachen ohne harten Befund haben kein Häkchen
+  assert.equal(langOverridden(on, b, 'summaryEasy', 'de', opts.de), false)
+  // Aus: Übersteuern und die Freigabe, die es gesetzt hat, fallen weg; andere Sprachen bleiben
+  assert.deepEqual(setLang(on, b, 'summaryEasy', 'fr', false, false, data.hard), {})
+  const both = setLang(on, b, 'summaryEasy', 'de', true, false, data.hard)
+  assert.deepEqual(actionsOf(setLang(both, b, 'summaryEasy', 'fr', false, false, data.hard), b), [{ kind: 'summaryEasy', action: 'approve', languages: ['de'] }])
+  // Neuer harter Befund: das Häkchen ist wieder aus, bis es neu gesetzt ist
+  const more = { ...opts.fr, checks: [...opts.fr.checks, 'fact_marker'] }
+  assert.equal(langOverridden(on, b, 'summaryEasy', 'fr', more), false)
+  // Nie übersteuerbar (missing_text): kein Häkchen, keine Freigabe
+  const missing = approveOptions({}, biz('25.4908'), 'summaryEasy', data.labels, data.hard)
+  assert.ok(!missing.de.needsOverride && !canOverride(missing.de))
+  assert.equal(langOverridden({}, biz('25.4908'), 'summaryEasy', 'de', missing.de), false)
+  assert.deepEqual(setLang({}, biz('25.4908'), 'summaryEasy', 'de', true, true, data.hard), {})
+  // Nie übersteuerbar (quote_not_found am ganzen Geschäft): kein Häkchen, keine Freigabe
+  const quote = biz('26.4911')
+  const q = approveOptions({}, quote, 'summary', data.labels, data.hard)
+  for (const l of LANGS) {
+    assert.ok(!q[l].needsOverride && !canOverride(q[l]), l)
+    assert.equal(langOverridden({}, quote, 'summary', l, q[l]), false)
+    assert.deepEqual(setLang({}, quote, 'summary', l, true, true, data.hard), {})
+  }
+})
+
+test('Häkchen «harte Regel übersteuern»: neuer harter Befund nach dem Übersteuern im Entwurf', () => {
+  // Entwurf von vorher: fr übersteuert «Satz ohne Beleg»; neue Daten bringen einen zweiten harten Befund
+  const b = biz('26.4901')
+  const draft = setLang({}, b, 'summaryEasy', 'fr', true, true, data.hard)
+  const later = structuredClone(b)
+  const old = later.findings.find((f) => f.check === 'sentence_without_fact')
+  later.findings.push({ ...old, check: 'fact_marker', label: 'Belegmarke', sentence: 1 })
+  const o = approveOptions(draft, later, 'summaryEasy', data.labels, data.hard).fr
+  assert.deepEqual(o.checks, ['sentence_without_fact', 'fact_marker'])
+  // Häkchen aus, die Sprache steht aber noch mit dem alten Übersteuern im Entwurf
+  assert.equal(langOverridden(draft, later, 'summaryEasy', 'fr', o), false)
+  assert.equal(langOn(draft, later, 'summaryEasy', 'fr'), true)
+  assert.deepEqual(actionsOf(draft, later), [{ kind: 'summaryEasy', action: 'approve', languages: ['fr'], override: { fr: ['sentence_without_fact'] } }])
+  // «zurücknehmen»: Sprache und Übersteuern fallen aus dem Entwurf
+  assert.deepEqual(setLang(draft, later, 'summaryEasy', 'fr', false, false, data.hard), {})
+  // Neu ankreuzen: übersteuert alle aktuellen Regeln, das Häkchen ist wieder an
+  const again = setLang(draft, later, 'summaryEasy', 'fr', true, true, data.hard)
+  assert.deepEqual(actionsOf(again, later), [{ kind: 'summaryEasy', action: 'approve', languages: ['fr'], override: { fr: ['sentence_without_fact', 'fact_marker'] } }])
+  assert.equal(langOverridden(again, later, 'summaryEasy', 'fr', approveOptions(again, later, 'summaryEasy', data.labels, data.hard).fr), true)
 })
 
 test('Schalter: sofort im Entwurf, Übersteuern hängt an der Sprache, keine fällt still weg', () => {
@@ -225,7 +279,7 @@ test('Schalter: sofort im Entwurf, Übersteuern hängt an der Sprache, keine fä
   // Wieder an ohne Übersteuern: geht nicht (harter Befund)
   assert.equal(setLang(off, b, 'summaryEasy', 'fr', true, false, data.hard), off)
   // Der Hinweis bei der Sprache zeigt das Übersteuern, nicht mehr «lässt sich erst mit …»
-  assert.equal(langNote(opts.fr, [], data.labels), 'harte Regel: Satz ohne Beleg · lässt sich erst mit «Übersteuern» freigeben')
+  assert.equal(langNote(opts.fr, [], data.labels), 'harte Regel: Satz ohne Beleg · lässt sich erst mit «harte Regel übersteuern» freigeben')
   assert.equal(langNote(opts.fr, opts.fr.checks, data.labels), 'übersteuert: Satz ohne Beleg')
   assert.equal(langNote(opts.de, [], data.labels), null)
   // Abgelehnt oder aufgehoben im Entwurf: kein Schalter
