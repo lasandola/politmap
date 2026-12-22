@@ -349,6 +349,14 @@ check(run_state(['status' => 'queued']) === 'wartet' && run_state(['status' => '
     && run_state(['status' => 'completed', 'conclusion' => 'failure']) === 'fehlgeschlagen'
     && run_state(['status' => 'completed', 'conclusion' => 'cancelled']) === 'abgebrochen', 'Status der Läufe');
 check(run_summary(['html_url' => 'javascript:alert(1)', 'status' => 'completed'], 'texte.yml', 'KI-Texte')['url'] === null, 'nur Links auf GitHub');
+check(run_summary(['id' => 12, 'status' => 'completed'], 'inhalte.yml', 'Inhalte')['id'] === 12
+    && run_summary(['id' => '12'], 'inhalte.yml', 'Inhalte')['id'] === null, 'ID des Laufs nur als Zahl');
+check(dispatched_run('{"workflow_run_id": 12}') === 12 && dispatched_run('') === null
+    && dispatched_run('{"workflow_run_id": "12"}') === null, 'ID aus der Antwort auf den Start');
+check(asked_runs('') === [] && asked_runs('12,7,12') === [12, 7] && asked_runs(implode(',', range(1, 20))) !== null, 'Lauf-IDs der Anfrage');
+foreach (['0', '1,', ',1', '1 ', "1\n", '../1', '-1', '1/jobs', str_repeat('9', 19), implode(',', range(1, 21)), ['1'], null] as $bad) {
+    check(asked_runs($bad) === null, 'ungültige Lauf-ID abgelehnt');
+}
 // Rückmeldung nach dem Speichern je nach Teil: Seitentexte online, KI-Texte erst mit dem Datenlauf
 $onlyPages = publish_message(['files' => ['about' => [], 'home' => []], 'base' => []], false);
 check(str_contains($onlyPages, 'Seitentexte (about, home)') && str_contains($onlyPages, 'Danach sind sie online')

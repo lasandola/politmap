@@ -95,10 +95,11 @@ export function loadSource(session: number): Promise<SourceResult> {
   return p
 }
 
-// Freigaben, Ablehnungen und Bearbeitungen: Entwurf aus businessesDraft (draft.ts), Basis = fileHash
-export async function publishBusinesses(session: Session | null, body: BusinessesDraft): Promise<{ message: string }> {
-  const res = await call<{ message?: string }>('publish', session, body)
-  return { message: res.message ?? 'Übermittelt.' }
+// Freigaben, Ablehnungen und Bearbeitungen: Entwurf aus businessesDraft (draft.ts), Basis = fileHash.
+// run: ID des gestarteten Laufs «Inhalte»; null, wenn GitHub oder der Zugang sie nicht nennt
+export async function publishBusinesses(session: Session | null, body: BusinessesDraft): Promise<{ message: string; run: number | null }> {
+  const res = await call<{ message?: string; run?: unknown }>('publish', session, body)
+  return { message: res.message ?? 'Übermittelt.', run: typeof res.run === 'number' ? res.run : null }
 }
 
 // Laufknöpfe: KI-Texte schreiben oder neu schreiben, Datenlauf starten
@@ -111,11 +112,15 @@ export interface RunsResponse {
   runs: RunInfo[]
   errors?: string[]
   local?: boolean
+  // Läufe «Inhalte» der gesendeten Entwürfe, die nicht unter den letzten sind; absent: gibt es nicht
+  asked?: RunInfo[]
+  absent?: number[]
 }
 
-export async function loadRuns(): Promise<RunsResponse> {
-  const res = await call<RunsResponse>('laeufe', null)
-  return { runs: Array.isArray(res.runs) ? res.runs : [], errors: res.errors ?? [], local: res.local }
+// ids: Läufe «Inhalte», nach denen der Zugang einzeln fragt, wenn sie nicht unter den letzten sind
+export async function loadRuns(ids: number[] = []): Promise<RunsResponse> {
+  const res = await call<RunsResponse>(`laeufe${ids.length ? `?inhalte=${ids.join(',')}` : ''}`, null)
+  return { runs: Array.isArray(res.runs) ? res.runs : [], errors: res.errors ?? [], local: res.local, asked: res.asked ?? [], absent: res.absent ?? [] }
 }
 
 // Seite Status (M18): alles in einer Antwort, höchstens eine Minute alt (deploy/redaktion/index.php)

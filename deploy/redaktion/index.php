@@ -723,12 +723,15 @@ if ($route === 'api/publish') {
     [$code, $body] = github('POST', '/actions/workflows/' . WORKFLOW . '/dispatches', $token, [
         'ref' => 'main',
         'inputs' => ['entwurf' => $id],
+        // Antwort 200 mit der ID des Laufs statt 204 ohne Inhalt: Der Editor ordnet den gesendeten
+        // Entwurf damit genau seinem Lauf zu
+        'return_run_details' => true,
     ]);
-    if ($code !== 204) {
+    if ($code !== 200 && $code !== 204) {
         @unlink("$DRAFTS/$id.json");
         json_out(502, ['error' => "GitHub hat den Auftrag nicht angenommen ($code)." . token_hint($code)]);
     }
-    json_out(200, ['message' => publish_message($draft, $busy)]);
+    json_out(200, ['message' => publish_message($draft, $busy), 'run' => dispatched_run($body)]);
 }
 
 // Lauf eines Workflows auf main starten (Laufknöpfe des Dashboards, Aktionen der Statusseite).
@@ -801,12 +804,19 @@ if ($route === 'api/lauf') {
         . ' Stand unter «Letzte Läufe».']);
 }
 
-// Letzte Läufe von KI-Texte, Inhalte und Datenlauf (lesen genügt)
+// Letzte Läufe von KI-Texte, Inhalte und Datenlauf (lesen genügt). ?inhalte=<id>,<id>: Läufe der
+// gesendeten Entwürfe; was nicht unter den letzten ist, einzeln fragen (asked). absent nur, wenn GitHub
+// sicher keinen Lauf «Inhalte» mit dieser ID hat; bei einem Fehler fehlt die ID in beiden Listen.
 if ($route === 'api/laeufe') {
     if ($method !== 'GET') {
         json_out(405, ['error' => 'nur GET']);
     }
+    $ids = asked_runs($_GET['inhalte'] ?? '');
+    if ($ids === null) {
+        json_out(400, ['error' => 'Ungültige Lauf-ID']);
+    }
     $token = read_token();
+    session_write_close();  // Sperre der Sitzung lösen: Die Abfragen bei GitHub können dauern
     $list = [];
     $errors = [];
     foreach (run_sources() as $workflow => $label) {
@@ -823,7 +833,21 @@ if ($route === 'api/laeufe') {
         }
     }
     usort($list, fn ($a, $b) => strcmp((string) $b['created'], (string) $a['created']));
-    json_out(200, ['runs' => $list, 'errors' => $errors]);
+    $asked = [];
+    $absent = [];
+    foreach (array_diff($ids, array_column($list, 'id')) as $id) {
+        [$code, $body] = github('GET', "/actions/runs/$id", $token, null, 5);
+        $run = $code === 200 ? json_decode($body, true) : null;
+        if (($code === 404 && $errors === []) || (is_array($run) && run_workflow($run) !== WORKFLOW)) {
+            $absent[] = $id;
+        } elseif (is_array($run) && ($run['id'] ?? null) === $id) {
+            $asked[] = run_summary($run, WORKFLOW, run_sources()[WORKFLOW]);
+        } else {
+            $errors[] = "Inhalte: Lauf eines gesendeten Entwurfs nicht lesbar ($code)." . token_hint($code);
+            break;  // GitHub antwortet nicht richtig: nicht für jeden Lauf bis zum Zeitlimit warten
+        }
+    }
+    json_out(200, ['runs' => $list, 'errors' => $errors, 'asked' => $asked, 'absent' => $absent]);
 }
 
 // ---------------------------------------------------------------- Angemeldet: Statusseite (M18)
