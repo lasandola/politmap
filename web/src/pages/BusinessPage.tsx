@@ -7,15 +7,14 @@ import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { StatusIcon } from '../layout/StatusIcon'
 import { Link } from '../layout/Link'
 import { type StandHead, StandCapsule } from '../layout/StandCapsule'
-import { Arrow, RdAccordion, TopicChips } from '../layout/RdParts'
+import { Arrow, TopicChips } from '../layout/RdParts'
 import { aiTeaserText } from '../lib/aiTexts'
-import { journeyOf } from '../lib/businessView'
 import { COUNCILS } from '../lib/combined'
 import { abbrOf } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
 import { patternsOf } from '../lib/patterns'
 import { isMotionOrPostulate } from '../lib/nuggets'
-import { type DecisionClass, decisionClasses, hasDifference, reiseOf } from '../lib/reise'
+import { decisionClasses, draftsOf, hasDifference } from '../lib/reise'
 import { sessionBusinessesPath, sessionPagePath, storiesPath, useSearchParam } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
 import { useReportHead } from '../lib/useReport'
@@ -23,12 +22,8 @@ import { committeeNames, localizedUrl } from '../lib/votes'
 import { AiSummary } from '../viz/AiText'
 import { DifferenzenFigure, Nugget, VorstossFigure } from '../viz/Nugget'
 import { KommissionNugget } from '../viz/NuggetPlaces'
-import { Reise, ReiseLegend, type ReisePatterns } from '../viz/Reise'
-import { useKept } from '../lib/keep'
 import { vorlagenOf } from '../lib/compat'
-import { StationRow } from '../viz/StationRow'
-import { VorlagenVotes } from '../viz/Vorlagen'
-import { vorlagenView } from '../lib/vorlagen'
+import { VorlagenFoot, VorlagenVotes } from '../viz/Vorlagen'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 
@@ -50,7 +45,6 @@ export function BusinessPage({ item, standHeads }: { item: BusinessAcross; stand
   const status = pick(b.status, lang)
   // Amtlicher Status «Erledigt» (deutscher Wortlaut der Parlamentsdienste, in allen Sprachen gleich gemeint)
   const done = b.status?.de?.trim() === 'Erledigt'
-  const [detailOpen, setDetailOpen] = useKept('biz:detail', false)
   // Von einer Story-Karte gekommen (?story=5216.2026-12-10.3): Rückweg zu genau dieser Karte
   const [storyParam] = useSearchParam('story')
   const sm = /^(\d{4})\.(\d{4}-\d{2}-\d{2}|sofar)\.([1-9]\d?)$/.exec(storyParam)
@@ -163,41 +157,10 @@ export function BusinessPage({ item, standHeads }: { item: BusinessAcross; stand
       </PageSection>
 
       {item.stations.length > 0 && (
-        <PageSection
-          id="reise"
-          title={m.businessPage.journeyTitle}
-          sub={
-            <>
-              <span className="rd-reise-sub-long">{b.drafts ? m.rd.biz.reiseSub : m.rd.biz.reiseSubNoDrafts}</span>
-              <span className="rd-reise-sub-short">{m.rd.biz.reiseSubShort}</span>
-            </>
-          }
-          tone="grey"
-        >
-          {/* Handy (Tafel DSGeschaeftMobil): Stationen als Schritte, der Weg je Vorlage auf Wunsch */}
-          <ReiseSteps item={item} classes={classes} />
-          <p className="rd-reise-more">
-            <button type="button" className="btn btn-secondary" aria-expanded={detailOpen} aria-controls="reise-detail" onClick={() => setDetailOpen((o) => !o)}>
-              {detailOpen ? m.rd.biz.detailHide : m.rd.biz.detailShow}
-            </button>
-          </p>
-          <div id="reise-detail" className={`rd-reise-detail${detailOpen ? ' is-open' : ''}`}>
-            <div className="card rd-reise-card">
-              <Reise item={item} classes={classes} laneLabel="auto" patterns={patterns} vorlagen={vorlagen} />
-            </div>
-            <ReiseLegend item={item} classes={classes} />
-          </div>
+        <PageSection id="reise" title={m.businessPage.journeyTitle} sub={reiseLead(item, vorlagen, lang, m)} tone="grey">
+          <VorlagenVotes item={item} vorlagen={vorlagen} classes={classes} patterns={patterns} />
           {hasDifference(b.drafts, classes) && <Nugget id="differenzen" figure={() => <DifferenzenFigure />} />}
-          {/* Mit Kurzbeschrieben stehen die Abstimmungen nach Vorlage im eigenen Abschnitt darunter */}
-          {!vorlagen && <StationList item={item} patterns={patterns} />}
-        </PageSection>
-      )}
-
-      {item.stations.length > 0 && vorlagen && (
-        // Abstimmungen nach Vorlage und Artikel mit KI-Kurzbeschrieben (Tafeln DSVorlagenGeschaeft und
-        // DSVorlagenGeschaeftMobil, 20.12.2026); ältere Exporte ohne Feld zeigen «Alle Abstimmungen» oben
-        <PageSection id="vorlagen" title={m.vorlagen.title} sub={vorlagenLead(item, vorlagen, lang, m)}>
-          <VorlagenVotes item={item} vorlagen={vorlagen} patterns={patterns} />
+          {vorlagen && <VorlagenFoot vorlagen={vorlagen} item={item} />}
         </PageSection>
       )}
 
@@ -221,43 +184,6 @@ export function BusinessMissing({ businessId }: { businessId: string }) {
         </p>
       </section>
     </main>
-  )
-}
-
-// «Alle Abstimmungen» pro Station (Rat, Session), zugeklappt; die jüngste offen. Ersetzt für
-// Tastatur und Screenreader die Kästchen der Grafik.
-function StationList({ item, patterns }: { item: BusinessAcross; patterns: ReisePatterns[] }) {
-  const { lang, m } = useI18n()
-  const stations = journeyOf(item)
-  const [open, setOpen] = useKept<Record<string, boolean>>('biz:stations', {})
-  const lastKey = stations.at(-1)?.station.report
-  return (
-    <div className="rd-stations" id="all-votes">
-      <h3 className="rd-h3">{m.rd.biz.allVotes}</h3>
-      {stations.map((s) => {
-        const st = s.station
-        const key = st.report
-        const isOpen = open[key] ?? key === lastKey
-        const groups = item.groups[s.lane] ?? []
-        return (
-          <RdAccordion
-            key={key}
-            id={`st-${key}`}
-            level={4}
-            count={m.businessPage.votes(st.votes.length)}
-            title={m.rd.biz.stationTitle(m.council[COUNCIL[s.lane]], sessionTitle(st, lang, m))}
-            open={isOpen}
-            onToggle={() => setOpen((o) => ({ ...o, [key]: !isOpen }))}
-          >
-            <ul className="rd-rows">
-              {s.votes.map((v) => (
-                <StationRow key={v.id} v={v} lane={s.lane} scope={String(st.sessionId)} groups={groups} majorities={patterns.find((p) => p.council === s.lane)?.majority ?? []} />
-              ))}
-            </ul>
-          </RdAccordion>
-        )
-      })}
-    </div>
   )
 }
 
@@ -353,49 +279,11 @@ function NextLinks({ item, total }: { item: BusinessAcross; total: number }) {
   )
 }
 
-// Stationen als Schritte (Tafel DSGeschaeftMobil, nur am Handy sichtbar): je Station Rat, Session und
-// Anzahl Abstimmungen mit einem Kästchen je Abstimmung; danach die Schlussabstimmung beider Räte, wenn
-// eine aussteht (Räte einig) oder schon stattfand. Nur Anzeige, gezählt wird aus der Schale.
-function ReiseSteps({ item, classes }: { item: BusinessAcross; classes: Map<string, DecisionClass> | null }) {
-  const { lang, m } = useI18n()
-  const stations = journeyOf(item)
-  const reise = useMemo(() => reiseOf(item, classes), [item, classes])
-  if (!stations.length) return null
-  const finalCouncils = new Set(stations.filter((s) => s.finals.length > 0).map((s) => s.lane))
-  const finalDone = finalCouncils.size === 2
-  const finalPending = reise.rows.some((r) => r.tail?.kind === 'agreed' && r.tail.finalPending)
-  const showFinal = finalDone || finalPending
-  return (
-    <ol className="rd-steps" aria-label={m.businessPage.journeyLabel} style={{ ['--rd-steps' as string]: String(stations.length + (showFinal ? 1 : 0)) }}>
-      {stations.map((s) => (
-        <li key={s.station.report} className="rd-step is-done">
-          <span className="rd-step-track" aria-hidden="true" />
-          <strong className="rd-step-c">{m.council[COUNCIL[s.lane]]}</strong>
-          <span className="rd-step-s">{sessionTitle(s.station, lang, m)}</span>
-          <span className="rd-step-n">{m.businessPage.votes(s.votes.length)}</span>
-          <span className="rd-step-sq" aria-hidden="true">
-            {s.votes.map((v) => (
-              <i key={v.id} />
-            ))}
-          </span>
-        </li>
-      ))}
-      {showFinal && (
-        <li className={`rd-step${finalDone ? ' is-done' : ''}`}>
-          <span className="rd-step-track" aria-hidden="true" />
-          <strong className="rd-step-c">{m.rd.biz.finalStepBreak}</strong>
-          <span className="rd-step-s">{finalDone ? m.rd.biz.finalBoth : m.rd.biz.finalOpen}</span>
-        </li>
-      )}
-    </ol>
-  )
-}
-
-// Einleitung des Abschnitts: Anzahlen und Sessionen, nur aus den Stationen
-function vorlagenLead(item: BusinessAcross, vorlagen: BusinessVorlagen, lang: Lang, m: ReturnType<typeof useI18n>['m']): string {
-  const list = vorlagenView(item.stations, vorlagen, item.business.drafts)
-  const votes = list.reduce((n, d) => n + d.votes.length, 0)
-  const drafts = list.filter((d) => d.number != null).length
+// Einleitung des Abschnitts: Anzahlen und Sessionen, nur aus den Stationen. Das Paket (Nummer 0) ist keine Vorlage
+function reiseLead(item: BusinessAcross, vorlagen: BusinessVorlagen | null, lang: Lang, m: ReturnType<typeof useI18n>['m']): string {
+  const list = draftsOf(item, vorlagen, null)
+  const votes = list.reduce((n, x) => n + x.d.votes.length, 0)
+  const drafts = list.filter((x) => x.d.number).length
   const sessions: string[] = []
   for (const st of item.stations) {
     if (!st.votes.length) continue
