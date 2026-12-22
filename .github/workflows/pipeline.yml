@@ -109,16 +109,7 @@ jobs:
           LEGISLATURE: ${{ inputs.legislature }}
         run: |
           prefix="daten-$COUNCIL-leg$LEGISLATURE-"
-          # Alle Seiten (wie deploy.yml): die Liste ist nach created_at (Datum des Commits)
-          # sortiert, der zuletzt veröffentlichte Release steht nicht immer auf der ersten.
-          : > releases.jsonl
-          for page in 1 2 3 4 5 6 7 8 9 10; do
-            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" > page.json
-            [ "$(jq length page.json)" -gt 0 ] || break
-            jq -c '.[] | {tag: .tag_name, at: (.published_at // .created_at)}' page.json >> releases.jsonl
-          done
-          tag=$(jq -rs --arg p "$prefix" \
-            '[.[] | select(.tag | startswith($p))] | sort_by(.at) | last | .tag // empty' releases.jsonl)
+          tag=$(python3 -m deploy releases neuster --prefix "$prefix")
           if [ -z "$tag" ]; then
             echo "Kein Release $prefix*: kein Vergleich möglich"
             exit 0
@@ -275,15 +266,7 @@ jobs:
             exit 0
           fi
           id=$(python3 -c "import json;print(json.load(open('data/last_run.json'))['report_id'])")
-          # Alle Seiten, wie beim Befehl build oben.
-          : > releases.jsonl
-          for page in 1 2 3 4 5 6 7 8 9 10; do
-            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" > page.json
-            [ "$(jq length page.json)" -gt 0 ] || break
-            jq -c '.[] | {tag: .tag_name, at: (.published_at // .created_at)}' page.json >> releases.jsonl
-          done
-          tag=$(jq -rs --arg p "daten-$id-" \
-            '[.[] | select(.tag | startswith($p))] | sort_by(.at) | last | .tag // empty' releases.jsonl)
+          tag=$(python3 -m deploy releases neuster --prefix "daten-$id-")
           previous=""
           votes=""
           if [ -n "$tag" ]; then

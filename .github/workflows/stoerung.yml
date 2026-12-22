@@ -67,6 +67,7 @@ jobs:
           WORKFLOW: ${{ inputs.workflow }}
           ATTEMPT: ${{ inputs.attempt }}
           RETRY_INPUTS: ${{ inputs.retry_inputs }}
+          DEPLOY_PAUSED: ${{ vars.DEPLOY_PAUSED }}  # verdrängter fester Termin: dann keine Meldung
         run: >
           python3 -m deploy stoerung --workflow "$WORKFLOW" --attempt "$ATTEMPT"
           --befunde stoerung-befunde --retry-inputs "$RETRY_INPUTS"

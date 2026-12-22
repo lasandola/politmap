@@ -114,7 +114,8 @@ Lokal geprüft mit Apache 2.4 (mod_rewrite, mod_headers, mod_ssl): Header, Umlei
 1. Variable `DEPLOY_PAUSED` auf `true` setzen, damit der nächste Zeitplan-Lauf den Fehler nicht wieder hochlädt.
 2. Unter Actions → Website einen früheren erfolgreichen Lauf öffnen; die Zahl am Ende der Adresse ist die Run-ID.
 3. Run workflow mit `rollback_run` = diese Run-ID. Der Stand von damals wird unverändert hochgeladen und geprüft. Es zählen nur erfolgreiche Website-Läufe auf `main`; es bleiben nur der aktuelle und die zwei vorherigen Builds von `main`, höchstens 3 Tage (Speicher). Ist der gute Stand älter: Daten mit `releases` (unten) wählen oder den Code auf `main` zurücksetzen (Revert, danach baut ein Push die Website neu).
-4. Ursache beheben, dann `DEPLOY_PAUSED` löschen.
+4. Endet der Lauf als «cancelled», bevor er begann, hat ihn ein neuerer in der Warteschlange ersetzt: noch einmal starten (unten, «Verdrängte Läufe der Website»).
+5. Ursache beheben, dann `DEPLOY_PAUSED` löschen.
 
 **Älterer Datenstand mit aktuellem Code:** Run workflow mit `releases` = gewünschte Tags (mit Leerschlag getrennt). Auch sie werden vorher geprüft. Von Ständen älter als 48 Stunden gibt es nur noch den letzten pro Tag (unten, «Zwischenstände aufräumen»).
 
@@ -194,7 +195,7 @@ Entscheid E3 vom 17.12.2026 (M6, M7): Ein Fehler wird nach Ursache eingeordnet, 
 | --- | --- | --- | --- |
 | A Datenfehler | Prüfbericht, Schema, Rechnung, Zugang, Zielordner, Inhalt des Rauchtests, Anzeigefehler in der Überwachung (CSP, Programmfehler, auch neben einem Ausfall), Stand eines Rollback-Laufs nicht ladbar, Frische pro Rat, Nachkontrolle mit Unterschied, zurückgehaltener KI-Text, KI-Texte nicht prüfbar (Rohdaten fehlen), und alles, was keine Regel kennt | sofort rot, Issue | – |
 | B Betrieb | Hosting beim Upload, Rauchtest oder in der Überwachung nicht erreichbar; technischer Fehler beim Anbieter der KI-Texte; Konflikt mit `main` beim Übernehmen der KI-Texte (dieselben Dateien, oder Regeln und Code der Befunde seit dem Rechnen geändert); Störung bei GitHub (Artefakt, API); Abruffehler der Nachkontrolle | grün mit Hinweis (`::warning::` und Zusammenfassung), zweiter Versuch nach rund 30 Minuten | rot, Issue |
-| C harmlos | ganzer Lauf abgebrochen oder abgelöst (Warteschlange), übersprungen, Läufe ohne Jobs (M5) | nie rot, keine Meldung | – |
+| C harmlos | ganzer Lauf abgebrochen oder abgelöst (Warteschlange; Ausnahmen unten, «Verdrängte Läufe»), übersprungen, Läufe ohne Jobs (M5) | nie rot, keine Meldung | – |
 
 **Zeitlimits** (`timeout-minutes`, jeder Job hat eines): grosszügig über der gemessenen Dauer, damit nur hängende Läufe enden. Ohne Limit gälten 6 Stunden; am 17.12.2026 hielt ein Bau, der im Vorrendern hing, 46 Minuten lang die Warteschlange der Website auf.
 
@@ -208,7 +209,7 @@ Entscheid E3 vom 17.12.2026 (M6, M7): Ein Fehler wird nach Ursache eingeordnet, 
 
 - **Limit eines Schritts:** Der Job wird rot wie bei jedem Fehler, mit Mail und Issue (Klasse A, der Schritt steht im Issue). Darum haben die Schritte, die hängen können, ein eigenes, kürzeres Limit.
 - **Limit eines Jobs:** GitHub meldet den Job und den ganzen Lauf als «cancelled», nicht als rot, also ohne Mail zum Lauf. Der Job «Störungen» läuft trotzdem und öffnet das Issue mit der Ursache «Job am Zeitlimit abgebrochen» (Klasse A, kein Nachversuch). Nach einem so beendeten Zeitplan startet «Website» nicht; der nächste Termin holt es nach.
-- Ein von Hand abgebrochener oder abgelöster Lauf meldet weiter nichts. CI, Prüfbericht und Sicherheit haben keinen Job «Störungen»: dort zeigt nur der Lauf selbst das Zeitlimit.
+- Ein von Hand abgebrochener oder abgelöster Lauf meldet weiter nichts (Ausnahmen unten, «Verdrängte Läufe»). CI, Prüfbericht und Sicherheit haben keinen Job «Störungen»: dort zeigt nur der Lauf selbst das Zeitlimit.
 
 **Einordnen** (`python3 -m deploy klasse`): Schritte, die Klasse B haben können, laufen mit `continue-on-error` und schreiben ihre Ausgabe in eine Datei; der Schritt danach prüft sie gegen die Regeln seiner Prüfstelle (`areas`, z. B. `upload`, `rauchtest`, `ueberwachung-erreichbar`). Klasse B im ersten Versuch: Hinweis, Exit 0, Ausgabe `retry=true`, die folgenden Schritte (Rauchtest, Überwachung, Aufräumen) lassen aus. Sonst rot wie bisher. Bei Klasse A ändert sich am Verlauf nichts. Der Befund (Bereich, Ursache, Bezeichnung, nie die Logzeile) kommt als Artefakt `stoerung-<Bereich>` in den Lauf; jeder Job mit `deploy klasse` lädt ihn hoch (ein Test prüft das). Ist ein Job ohne Befund rot, bestimmt der Name des roten Schritts die Ursache (`steps`, pro Workflow übersteuerbar: «KI-Texte mit checks prüfen» scheitert in «KI-Texte» nur, wenn Rohdaten fehlen, und heisst dort «nicht prüfbar», in «Inhalte» «Entwurf mit neuem Befund»).
 
@@ -229,6 +230,13 @@ Ein Lauf mit `attempt: 2` plant nie einen weiteren: höchstens ein Nachversuch p
 - Laufen zwei Läufe gleichzeitig, gilt das ältere Issue; das neuere schliesst der Job als doppelt.
 - Der Job hat `continue-on-error`: Eine Störung bei GitHub beim Melden färbt keinen Lauf rot (die Redaktion zeigt «übernommen» am Ergebnis von «Inhalte», die Website nimmt `checkedAt` nur aus grünen Zeitplan-Läufen). Er hat als einziger Job `issues: write`; `actions: write` für die Jobs des Laufs und den Start von «Nachversuch».
 - Ein Issue lässt sich jederzeit von Hand schliessen; tritt die Ursache wieder auf, öffnet der nächste Lauf ein neues.
+
+**Verdrängte Läufe der Website** (M9.14): In der Warteschlange «website» wartet höchstens ein Lauf. Ein neuerer ersetzt ihn, und er endet still als «cancelled» ohne einen Job. Bei einem Push ist das harmlos, der neuere Lauf enthält den Stand. Der Job «Störungen» des nächsten Laufs sieht nach und öffnet ein Issue (Klasse B, ohne Nachversuch), wenn darunter war:
+
+- ein Rollback oder ein von Hand gewählter Datenstand (`rollback_run`, `releases`): «Störung: Website, Rollback». Neu starten; der erste erfolgreiche schliesst die Meldung. Auch ein Push bei `DEPLOY_PAUSED` kann einen wartenden Rollback verdrängen, darum läuft «Störungen» auch dann.
+- der Upload nach einem festen Termin, dessen Zeitplan Daten abgerufen hat: «Störung: Website, fester Termin». Nur, wenn der neuere Lauf die neusten Releases nicht selbst hochgeladen hat (Rollback, Datenstand von Hand, Upload gescheitert oder ausgelassen), und nie bei `DEPLOY_PAUSED`. Der nächste erfolgreiche Upload mit den neusten Releases schliesst sie.
+
+Die Meldung kommt erst am Ende des nächsten Laufs. Scheitert dort der Job «Störungen», holt es der übernächste nach; gesucht wird höchstens 10 Läufe zurück. Erkannt wird ein Lauf am Titel (`run-name` in `deploy.yml`, Regeln `displaced` in `config/stoerungen.yaml`), weil die API die Eingaben nicht nennt. Ein von Hand abgebrochener Lauf, der noch wartete, sieht gleich aus und wird auch gemeldet; dann das Issue schliessen.
 
 **KI-Texte vor `main` mit checks** (M1): «KI-Texte» (vor «uebernehmen» bzw. vor dem Push des Branches) und «Inhalte» (vor dem Commit) prüfen die im Lauf geänderten Dateien unter `content/businesses/` mit `checks texts` gegen die Rohdaten (Zitate im amtlichen Text, volle Namen, Form). Neu ist ein Befund, den die Datei auf `main` für Geschäft, Textart, Sprache und Code nicht schon hatte (`python3 -m deploy textbefunde neu`, `deploy/textbefunde.py`); nur neue Befunde zählen, damit ein Lauf oder ein Mensch nicht wegen eines alten Befunds gesperrt wird.
 

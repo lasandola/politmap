@@ -86,7 +86,6 @@ jobs:
           SLOT: ${{ inputs.slot }}
           TRIGGER: ${{ inputs.trigger }}
           GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
         run: |
           # Start durch «Prüfen»: laufende Sessionen wie ein Sessionstermin, ohne planned= (BM2
@@ -102,17 +101,11 @@ jobs:
           # Hat ein anderer Lauf seit dem Termin schon einen Abruf erfolgreich gerechnet
           # (Job «… / run» grün), überspringt dieser Lauf ihn (Supervision BM2, Kosten).
           if [ -n "$planned" ] && [ "$jobs" != "[]" ]; then
-            runs=$(gh api "repos/$REPO/actions/workflows/zeitplan.yml/runs?created=>=$planned&status=success&per_page=20" \
-              --jq ".workflow_runs[] | select(.id != $RUN_ID) | .id")
-            for id in $runs; do
-              done_jobs=$(gh api "repos/$REPO/actions/runs/$id/jobs?per_page=100" \
-                --jq '[.jobs[] | select((.name | endswith(" / run")) and .conclusion == "success")] | length')
-              if [ "$done_jobs" -gt 0 ]; then
-                echo "Termin $planned schon von Lauf $id abgerufen, nichts zu tun."
-                jobs='[]'
-                break
-              fi
-            done
+            other=$(python3 -m deploy entscheid termin --planned "$planned" --run "$RUN_ID")
+            if [ -n "$other" ]; then
+              echo "Termin $planned schon von Lauf $other abgerufen, nichts zu tun."
+              jobs='[]'
+            fi
           fi
           echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
           echo "Termin: ${planned:-von Hand}, fällig: $jobs"
@@ -170,6 +163,10 @@ jobs:
       actions: write       # Workflow «KI-Texte» starten (Lauf lesen, gh workflow run)
       pull-requests: read  # TEXTE_PUBLISH=pr: offener Pull Request texte/…
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: deploy  # nur deploy/releases.py
       - name: Neue Daten, KI-Texte starten
         env:
           GH_TOKEN: ${{ github.token }}
@@ -186,24 +183,10 @@ jobs:
           fi
           case "$PUBLISH" in direct|pr) ;; *) say "TEXTE_PUBLISH=$PUBLISH ist nicht direct, pr oder aus: nicht gestartet."; exit 0 ;; esac
           [[ "$MAX_NEW" =~ ^[1-9][0-9]{0,3}$ ]] || { say "TEXTE_MAX_NEW=$MAX_NEW ist keine Zahl von 1 bis 9999: nicht gestartet."; exit 0; }
-          # Neue Daten: ein Release dieses Laufs (Code dieses Laufs, veröffentlicht nach seinem
-          # Start). published_at, nicht created_at: created_at ist bei GitHub das Datum des
-          # Commits, auf den das Tag zeigt, und liegt darum meist vor dem Start dieses Laufs.
-          started=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq .run_started_at)
-          [[ "$started" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]] \
-            || { say "Startzeit dieses Laufs unlesbar ($started): nicht gestartet."; exit 0; }
-          # Über alle Seiten: Die Liste ist nach created_at sortiert (Datum des Commits), und an
-          # Sessionstagen gibt es viele Releases (15-Minuten-Prüfung).
-          : > releases.txt
-          for page in 1 2 3 4 5 6 7 8 9 10; do
-            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" \
-              --jq '.[] | "\(.tag_name) \(.target_commitish) \(.published_at // "-")"' > page.txt \
-              || { say "Releases nicht lesbar: nicht gestartet."; exit 0; }
-            [ -s page.txt ] || break
-            cat page.txt >> releases.txt
-          done
-          new=$(awk -v sha="$GITHUB_SHA" -v t="$started" \
-            '$1 ~ /^daten-/ && $2 == sha && $3 >= t { print $1 }' releases.txt | xargs)
+          # Neue Daten: ein Release dieses Laufs (sein Commit, veröffentlicht nach seinem Start).
+          # Exit 3: nicht lesbar, Grund in $new; alles andere macht den Schritt rot.
+          new=$(python3 -m deploy releases dieser-lauf --run "$RUN_ID" --commit "$GITHUB_SHA") \
+            || { code=$?; [ "$code" = 3 ] || exit "$code"; say "$new: nicht gestartet."; exit 0; }
           if [ -z "$new" ]; then say "keine neuen Daten in diesem Lauf, nicht gestartet."; exit 0; fi
           if [ "$PUBLISH" = pr ]; then
             open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
@@ -238,27 +221,20 @@ jobs:
       contents: read  # Releases dieses Laufs lesen
       actions: write  # Workflow «Website» starten
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: deploy  # nur deploy/releases.py
       - name: Neuer Release, Website starten
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.run_id }}
         run: |
           say() { echo "Website: $1" | tee -a "$GITHUB_STEP_SUMMARY"; }
-          started=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq .run_started_at)
-          [[ "$started" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]] \
-            || { say "Startzeit dieses Laufs unlesbar ($started): nicht gestartet."; exit 0; }
-          # Release dieses Laufs: Code dieses Laufs, veröffentlicht nach seinem Start (wie «texte»),
-          # über alle Seiten (Liste nach created_at = Datum des Commits, nicht der Veröffentlichung).
-          : > releases.txt
-          for page in 1 2 3 4 5 6 7 8 9 10; do
-            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" \
-              --jq '.[] | "\(.tag_name) \(.target_commitish) \(.published_at // "-")"' > page.txt \
-              || { say "Releases nicht lesbar: nicht gestartet."; exit 0; }
-            [ -s page.txt ] || break
-            cat page.txt >> releases.txt
-          done
-          new=$(awk -v sha="$GITHUB_SHA" -v t="$started" \
-            '$1 ~ /^daten-/ && $2 == sha && $3 >= t { print $1 }' releases.txt | xargs)
+          # Neue Daten: ein Release dieses Laufs (sein Commit, veröffentlicht nach seinem Start).
+          # Exit 3: nicht lesbar, Grund in $new; alles andere macht den Schritt rot.
+          new=$(python3 -m deploy releases dieser-lauf --run "$RUN_ID" --commit "$GITHUB_SHA") \
+            || { code=$?; [ "$code" = 3 ] || exit "$code"; say "$new: nicht gestartet."; exit 0; }
           if [ -z "$new" ]; then say "kein neuer Release in diesem Lauf, nicht gestartet."; exit 0; fi
           if gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main -f upload=true; then
             say "gestartet (neue Daten: $new)."

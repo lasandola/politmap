@@ -47,48 +47,18 @@ jobs:
       contents: read  # Releases lesen
       actions: write  # Läufe des Zeitplans lesen, Zeitplan starten
     steps:
+      # Zuerst und nur einmal: Der Checkout leert den Ordner, auch prev/ aus «Letzten Stand laden».
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Regeln (1) und (2) in deploy/entscheid.py: kein Zeitplan läuft oder wartet, und der letzte
+      # aus «Prüfen» war nicht rot oder ohne neuen Release.
       - name: Zeitplan frei?
         id: gate
         env:
           GH_TOKEN: ${{ github.token }}
           SLOT: ${{ inputs.slot }}
-        run: |
-          say() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
-          stop() { say "$1"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; }
-          say "Prüftermin ${SLOT:-von Hand}"
-          runs="repos/$GITHUB_REPOSITORY/actions/workflows/zeitplan.yml/runs"
-          # (1) Läuft oder wartet ein Zeitplan, holt der ohnehin alles.
-          active=$(gh api "$runs?per_page=20" \
-            --jq '[.workflow_runs[] | select(.status != "completed")] | length') \
-            || stop "Läufe des Zeitplans nicht lesbar: nichts geprüft."
-          [ "$active" -eq 0 ] || stop "Zeitplan läuft oder wartet: nichts zu tun."
-          # (2) Letzter Zeitplan von «Prüfen» gestartet und rot, oder grün ohne neuen Release
-          # (Vorabfrage und Abruf sind sich uneinig): nicht wieder starten, bis ein fester
-          # Termin gelaufen ist. Begrenzt Fehler-Mails und Leerläufe.
-          last=$(gh api "$runs?status=completed&per_page=1" \
-            --jq '.workflow_runs[0] // {} | [.conclusion // "-", .run_started_at // "-", .display_title // ""] | join("|")') \
-            || stop "Läufe des Zeitplans nicht lesbar: nichts geprüft."
-          IFS='|' read -r conclusion started title <<<"$last"
-          if [ "$title" = "Zeitplan (Prüfen)" ]; then
-            [ "$conclusion" != failure ] \
-              || stop "Letzter Zeitplan aus «Prüfen» war rot: nichts gestartet, der nächste feste Termin versucht es wieder."
-            if [ "$conclusion" = success ]; then
-              # Alle Seiten: die Liste ist nach created_at (Datum des Commits) sortiert.
-              fresh=0
-              for page in 1 2 3 4 5 6 7 8 9 10; do
-                gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" > page.json \
-                  || stop "Releases nicht lesbar: nichts geprüft."
-                [ "$(jq length page.json)" -gt 0 ] || break
-                hits=$(jq --arg t "$started" '[.[] | select((.tag_name | startswith("daten-"))
-                  and (.published_at // "") >= $t)] | length' page.json)
-                fresh=$((fresh + hits))
-                [ "$fresh" -eq 0 ] || break
-              done
-              [ "$fresh" -gt 0 ] \
-                || stop "Letzter Zeitplan aus «Prüfen» brachte keinen neuen Release: nichts gestartet bis zum nächsten festen Termin."
-            fi
-          fi
-          echo "go=true" >> "$GITHUB_OUTPUT"
+        run: python3 -m deploy entscheid pruefen
       # (3) Pro Rat abstimmungen.json aus dem neusten Legislatur-Release (neuste Legislatur,
       # dann published_at), über alle Seiten der Liste. Hat der Release die Datei nicht, gilt
       # alles als neu; scheitert der Download, wird nichts gestartet (grün, Hinweis).
@@ -100,39 +70,23 @@ jobs:
         run: |
           say() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
           mkdir -p prev
-          : > releases.jsonl
-          for page in 1 2 3 4 5 6 7 8 9 10; do
-            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" > page.json \
-              || { say "Releases nicht lesbar: nichts geprüft."; exit 0; }
-            [ "$(jq length page.json)" -gt 0 ] || break
-            jq -c '.[] | select((.draft | not)
-              and (.tag_name | test("^daten-(nr|sr)-leg[0-9]+-[0-9]{8}T[0-9]{6}Z$")))
-              | {tag: .tag_name, at: (.published_at // .created_at), assets: [.assets[].name]}' \
-              page.json >> releases.jsonl
-          done
-          for council in nr sr; do
-            IFS="|" read -r tag has < <(jq -rs --arg c "$council" '[.[] | select(.tag | startswith("daten-\($c)-leg"))
-              | .leg = (.tag | capture("-leg(?<n>[0-9]+)-").n | tonumber)]
-              | sort_by(.leg, .at) | last // {} | "\(.tag // "")|\(.assets // [] | index("abstimmungen.json") != null)"' \
-              releases.jsonl) || { say "Liste der Releases unlesbar: nichts geprüft."; exit 0; }
+          stand=$(python3 -m deploy releases vorabfrage) \
+            || { code=$?; [ "$code" = 3 ] || exit "$code"; say "Releases nicht lesbar: nichts geprüft."; exit 0; }
+          while IFS="|" read -r council tag has; do
             if [ -z "$tag" ]; then say "${council^^}: kein Release, alles gilt als neu."; continue; fi
             if [ "$has" != true ]; then
               say "${council^^}: $tag ohne abstimmungen.json, alles gilt als neu."
               continue
             fi
             if ! gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir "rel-$council" \
-                --pattern abstimmungen.json; then
+                --pattern abstimmungen.json </dev/null; then
               say "${council^^}: abstimmungen.json aus $tag nicht ladbar: nichts geprüft, der nächste Termin versucht es wieder."
               exit 0
             fi
             mv "rel-$council/abstimmungen.json" "prev/abstimmungen-$council.json"
             say "${council^^}: Vergleich mit $tag."
-          done
+          done <<<"$stand"
           echo "ok=true" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: steps.prev.outputs.ok == 'true'
-        with:
-          persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         if: steps.prev.outputs.ok == 'true'
       - name: Abhängigkeiten
@@ -168,18 +122,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           say() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
-          if [ "$GITHUB_REF" != refs/heads/main ]; then
-            say "Neue Abstimmungen, aber nicht auf main: Zeitplan nicht gestartet."
-            exit 0
-          fi
-          # Seit Schritt (1) kann ein fester Termin begonnen haben: dann holt der alles.
-          active=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/zeitplan.yml/runs?per_page=20" \
-            --jq '[.workflow_runs[] | select(.status != "completed")] | length') \
-            || { say "Neue Abstimmungen, aber Läufe des Zeitplans nicht lesbar: nicht gestartet."; exit 0; }
-          if [ "$active" -ne 0 ]; then
-            say "Neue Abstimmungen, aber ein Zeitplan läuft oder wartet schon: nicht gestartet."
-            exit 0
-          fi
+          # Nur auf main und nur, wenn inzwischen kein Zeitplan läuft (deploy/entscheid.py). Exit 3:
+          # nicht starten; alles andere ist ein Programmfehler und macht den Schritt rot.
+          python3 -m deploy entscheid zeitplan-start \
+            || { code=$?; [ "$code" = 3 ] || exit "$code"; exit 0; }
           if gh workflow run zeitplan.yml --repo "$GITHUB_REPOSITORY" --ref main \
               -f publish=true -f trigger=pruefen; then
             say "Neue Abstimmungen: Zeitplan gestartet (publish, trigger pruefen)."

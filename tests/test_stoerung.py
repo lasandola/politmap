@@ -645,3 +645,226 @@ def test_wait_seconds_rejects_impossible_date():
         CFG, api, "deploy.yml", "{}", False, sleep=slept.append, until="2026-02-30T10:00:00Z"
     )
     assert code == 1 and "warten_bis" in message and slept == [] and api.dispatches == []
+
+
+# --- Verdrängte Läufe (M9.14) ------------------------------------------------------------------
+
+DISPATCH, SCHEDULE_RUN = "workflow_dispatch", "workflow_run"
+ROLLBACK = "Website Rollback auf Lauf 9"
+SLOT = "Website nach Zeitplan 07:00, Lauf 500"
+DATA_JOB = {"name": "nr Legislatur 52 / run", "status": "completed", "conclusion": "success"}
+REPORTED = {"name": st.REPORT_JOB, "status": "completed", "conclusion": "success"}
+
+
+def web_run(run_id, conclusion="success", title="Web: etwas", event="push", minute=None, **kw):
+    when = f"2026-12-22T11:{run_id if minute is None else minute:02d}:00Z"
+    return {
+        "id": run_id,
+        "display_title": title,
+        "event": event,
+        "conclusion": conclusion,
+        "created_at": when,
+        "run_started_at": when,
+        "run_attempt": 1,
+        **kw,
+    }
+
+
+class QueueApi(FakeGitHub):
+    def __init__(self, runs, jobs=None):
+        super().__init__()
+        self.runs, self.by_run, self.reads = runs, jobs or {}, 0
+
+    def workflow_runs(self, workflow):
+        return self.runs
+
+    def run_jobs(self, run_id, attempt=None):
+        """Ohne Angabe hat jeder nicht abgebrochene Lauf (auch ein früherer Versuch) berichtet."""
+        self.reads += 1
+        ended = {r["id"] for r in self.runs if r["conclusion"] != "cancelled"}
+        jobs = self.by_run.get((run_id, attempt) if attempt else run_id,
+                               [REPORTED] if run_id in ended else [])  # fmt: skip
+        if jobs is None:
+            raise st.ApiError("HTTP 502", 502)
+        return jobs
+
+
+def lost(runs, own=20, jobs=None, states=None, paused=False):
+    states = states or {"website-bau": "ok"}
+    seen = [st.Observation(k, v) for k, v in states.items()]
+    found = st.displaced(CFG, QueueApi(runs, jobs), run(run_id=own), seen, paused)
+    return {o.scope: o for o in found}
+
+
+def test_displaced_push_is_silent_and_rollback_reported_once():
+    """Wie am 22.12.2026: 10 läuft, 11 und 12 warten nacheinander und werden verdrängt."""
+    runs = [
+        web_run(20, None),
+        web_run(12, "cancelled", ROLLBACK, DISPATCH),
+        web_run(11, "cancelled"),
+        web_run(10),
+        web_run(8, "cancelled", ROLLBACK, DISPATCH),  # davor: hat Lauf 10 gemeldet
+    ]
+    found = lost(runs)
+    assert set(found) == {"website-rollback"}
+    assert found["website-rollback"].state == "fail"
+    assert found["website-rollback"].details == [f"{ROLLBACK}: Lauf 12 vom 22.12.2026 12:12"]
+    assert lost([web_run(20, None), web_run(12, "cancelled"), web_run(10)]) == {}
+    # Der nächste Lauf meldet nicht noch einmal
+    assert lost([web_run(21, None), *runs[1:], web_run(20)], own=21) == {}
+    # Commit mit gleichem Titel ist kein Rollback; älterer Datenstand von Hand schon
+    assert lost([web_run(20, None), web_run(12, "cancelled", ROLLBACK)]) == {}
+    chosen = web_run(12, "cancelled", "Website Datenstand von Hand", DISPATCH)
+    assert set(lost([web_run(20, None), chosen])) == {"website-rollback"}
+
+
+def test_displaced_slot_only_with_data():
+    runs = [web_run(20, None), web_run(12, "cancelled", SLOT, SCHEDULE_RUN), web_run(10)]
+    assert set(lost(runs, jobs={500: [DATA_JOB]})) == {"website-termin"}
+    assert lost(runs, jobs={500: [{**DATA_JOB, "name": "plan"}]}) == {}  # keine Session fällig
+    assert set(lost(runs, jobs={500: None})) == {"website-termin"}  # unlesbar: melden
+    check = web_run(12, "cancelled", "Website nach Zeitplan (Prüfen), Lauf 500", SCHEDULE_RUN)
+    assert lost([runs[0], check], jobs={500: [DATA_JOB]}) == {}
+
+
+def test_displaced_walks_past_runs_cancelled_before_reporting():
+    runs = [
+        web_run(20, None),
+        web_run(13, "cancelled"),
+        web_run(12, "cancelled", ROLLBACK, DISPATCH),
+        web_run(10),
+    ]
+    by_hand = {13: [{"name": "build", "conclusion": "cancelled"}]}
+    assert set(lost(runs, jobs=by_hand)) == {"website-rollback"}
+    # Zeitlimit: GitHub nennt den Lauf cancelled, sein Job «Störungen» hat aber nachgesehen
+    assert lost(runs, jobs={13: [*by_hand[13], REPORTED]}) == {}
+
+
+def test_displaced_rerun_reports_only_since_first_attempt():
+    own = web_run(11, None, run_attempt=2, run_started_at="2026-12-22T11:40:00Z")
+    before = web_run(10, "cancelled", ROLLBACK, DISPATCH)
+    assert lost([own, before], own=11) == {}
+    after = web_run(12, "cancelled", ROLLBACK, DISPATCH)
+    assert set(lost([own, after, before], own=11)) == {"website-rollback"}
+    # Neu gestarteter Rollback, der wieder verdrängt wird: zählt nach seinem neuen Start
+    again = {**before, "run_started_at": "2026-12-22T11:15:00Z"}
+    assert set(lost([web_run(20, None), web_run(16), again])) == set()
+    assert set(lost([web_run(20, None), again, web_run(14)])) == {"website-rollback"}
+
+
+def test_displaced_walks_past_failed_report_only():
+    """continue-on-error: Der Lauf ist success, sein Job «Störungen / melden» failure."""
+    runs = [web_run(20, None), web_run(13), web_run(12, "cancelled", ROLLBACK, DISPATCH)]
+    failed = [{**DATA_JOB, "name": "build"}, {**REPORTED, "conclusion": "failure"}]
+    assert set(lost(runs, jobs={13: failed})) == {"website-rollback"}
+    assert lost(runs) == {}
+    # anderer Branch: nur der übersprungene Aufruf
+    skipped = [{"name": "Störungen", "conclusion": "skipped"}]
+    assert set(lost(runs, jobs={13: skipped})) == {"website-rollback"}
+    # Lauf von vor der Einführung: keine alten Meldungen
+    assert lost(runs, jobs={13: [{**DATA_JOB, "name": "build"}]}) == {}
+
+
+def test_displaced_search_is_limited():
+    old = web_run(2, "cancelled", ROLLBACK, DISPATCH)
+    api = QueueApi([web_run(40, None), *(web_run(i, "cancelled") for i in range(39, 2, -1)), old])
+    assert st.displaced(CFG, api, run(run_id=40), []) == []
+    assert api.reads == st.MAX_LOOKBACK == 10
+
+
+def test_displaced_rerun_after_failed_report_looks_further_back():
+    own = web_run(11, None, run_attempt=3, run_started_at="2026-12-22T11:40:00Z")
+    before = web_run(10, "cancelled", ROLLBACK, DISPATCH)
+    failed = [{**REPORTED, "conclusion": "failure"}]
+    jobs = {(11, 1): failed, (11, 2): failed}
+    assert set(lost([own, before], own=11, jobs=jobs)) == {"website-rollback"}
+    assert lost([own, before], own=11, jobs={(11, 2): failed}) == {}
+
+
+def test_displaced_slot_silent_while_paused_but_rollback_reported():
+    runs = [
+        web_run(20, None),
+        web_run(13, "cancelled", SLOT, SCHEDULE_RUN),
+        web_run(12, "cancelled", ROLLBACK, DISPATCH),
+    ]
+    jobs = {500: [DATA_JOB]}
+    assert set(lost(runs, jobs=jobs)) == {"website-termin", "website-rollback"}
+    assert set(lost(runs, jobs=jobs, paused=True)) == {"website-rollback"}
+
+
+def test_displaced_slot_covered_by_upload_of_newest_releases():
+    slot = web_run(12, "cancelled", SLOT, SCHEDULE_RUN)
+    jobs, up = {500: [DATA_JOB]}, {"website-bau": "ok", "website-upload": "ok"}
+    found = lost([web_run(20, None), slot], jobs=jobs, states=up)
+    assert found["website-termin"].state == "ok"  # schliesst auch eine offene Meldung
+    for state in ("fail", "retry", "pause", "skip"):
+        found = lost([web_run(20, None), slot], jobs=jobs, states={**up, "website-upload": state})
+        assert found["website-termin"].state == "fail", state
+    # Rollback und gewählter Datenstand zeigen nicht die neusten Releases
+    for title in (ROLLBACK, "Website Datenstand von Hand"):
+        found = lost([web_run(20, None, title, DISPATCH), slot], jobs=jobs, states=up)
+        assert found["website-termin"].state == "fail", title
+    # Re-run mit den Releases des ersten Versuchs: später Verdrängtes fehlt noch
+    own = web_run(11, None, run_attempt=2, run_started_at="2026-12-22T11:40:00Z")
+    assert lost([own, slot], own=11, jobs=jobs, states=up)["website-termin"].state == "fail"
+    # Ein Rollback bleibt verloren, auch wenn der neuere Lauf hochlädt
+    gone = web_run(12, "cancelled", ROLLBACK, DISPATCH)
+    assert lost([web_run(20, None), gone], states=up)["website-rollback"].state == "fail"
+
+
+def test_run_jobs_of_an_earlier_attempt(monkeypatch):
+    api, paths = st.GitHub("o/r", "t", "https://api.github.com"), []
+    monkeypatch.setattr(api, "_request", lambda method, path, *a, **k: paths.append(path) or {})
+    api.run_jobs(7)
+    api.run_jobs(7, 2)
+    assert paths == ["actions/runs/7/jobs", "actions/runs/7/attempts/2/jobs"]
+
+
+def test_displaced_closed_by_success_and_not_by_failure():
+    own = web_run(20, None, ROLLBACK, DISPATCH)
+    lost_one = web_run(12, "cancelled", ROLLBACK, DISPATCH)
+    found = lost([own, lost_one, web_run(10)], states={"website-upload": "ok"})
+    assert found["website-rollback"].state == "ok"  # neuerer Rollback ersetzt den alten
+    for state in ("fail", "retry", "pause", "skip"):
+        found = lost([own, lost_one], states={"website-upload": state})
+        assert found["website-rollback"].state == "fail", state
+    own = web_run(20, None, SLOT, SCHEDULE_RUN)
+    assert lost([own], jobs={500: [DATA_JOB]})["website-termin"].state == "ok"
+    assert lost([own], jobs={500: []}) == {}
+
+
+def test_displaced_issue_opens_and_closes():
+    api = QueueApi([web_run(20, None), web_run(12, "cancelled", ROLLBACK, DISPATCH), web_run(10)])
+    st.report(CFG, api, st.displaced(CFG, api, run(run_id=20), []), run(run_id=20))
+    (issue,) = api.issues.values()
+    assert issue["title"].startswith("Störung: Website, Rollback (Lauf nicht ausgeführt")
+    assert "Lauf 12 vom" in issue["body"] and "**Nachversuch:** keiner" in issue["body"]
+    assert "Klasse B" in issue["body"]
+    api.runs = [web_run(21, None, ROLLBACK, DISPATCH), web_run(20)]
+    ok = [st.Observation("website-upload", "ok")]
+    st.report(CFG, api, st.displaced(CFG, api, run(run_id=21), ok), run(run_id=21))
+    assert issue["state"] == "closed"
+
+
+def test_displaced_only_for_website_and_unknown_own_run_is_an_error():
+    assert st.displaced(CFG, QueueApi([]), run("zeitplan.yml"), []) == []
+    with pytest.raises(st.ApiError):
+        st.displaced(CFG, QueueApi([web_run(3)]), run(run_id=20), [])
+
+
+def test_displaced_titles_match_run_name_and_report_job():
+    """Titel (run-name in deploy.yml), Jobname und Bedingung, an denen die Meldung hängt."""
+    wf = yaml.safe_load((ROOT / ".github/workflows/deploy.yml").read_text("utf-8"))
+    name = wf["run-name"]
+    for text in ("'Website Rollback auf Lauf {0}'", "'Website Datenstand von Hand'",
+                 "'Website nach {0}, Lauf {1}'", "|| '' }}"):  # fmt: skip
+        assert text in name
+    zeitplan = yaml.safe_load((ROOT / ".github/workflows/zeitplan.yml").read_text("utf-8"))
+    assert "format('Zeitplan {0}', inputs.slot)" in zeitplan["run-name"]
+    # auch bei übersprungenem decide (DEPLOY_PAUSED): sonst bliebe ein Rollback unbemerkt
+    assert wf["jobs"]["stoerung"]["if"] == "${{ !cancelled() && github.ref == 'refs/heads/main' }}"
+    inner = yaml.safe_load((ROOT / ".github/workflows/stoerung.yml").read_text("utf-8"))
+    assert (
+        inner["jobs"]["melden"]["steps"][-1]["env"]["DEPLOY_PAUSED"] == "${{ vars.DEPLOY_PAUSED }}"
+    )
+    assert f"{wf['jobs']['stoerung']['name']} / {next(iter(inner['jobs']))}" == st.REPORT_JOB

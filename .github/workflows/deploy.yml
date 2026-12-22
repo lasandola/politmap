@@ -41,7 +41,21 @@ name: Website
 #   Metanet eine Störung meldet, ist das Klasse B «Störung bei Metanet». Secrets
 #   METANET_STATUS_URL, METANET_SERVER nur in diesen Schritten.
 
+# - Warteschlange (concurrency): Es wartet höchstens ein Lauf, ein neuerer ersetzt ihn still
+#   («cancelled», ohne Jobs). Bei einem Push ist das harmlos, der neuere Lauf enthält den Stand.
+#   Einen verdrängten Rollback oder festen Termin meldet der Job «Störungen» des nächsten Laufs
+#   (M9.14, displaced in config/stoerungen.yaml). Er erkennt sie am Titel (run-name); die API nennt
+#   die Eingaben eines Laufs nicht.
+
 # Actions sind auf Commits gepinnt (Kommentar = Version); Dependabot hält sie aktuell.
+
+# Titel nur, wo «Störungen» ihn braucht (displaced); leer = Titel von GitHub (Commit, «Website»).
+run-name: >-
+  ${{ inputs.rollback_run && format('Website Rollback auf Lauf {0}', inputs.rollback_run)
+  || inputs.releases && inputs.upload && 'Website Datenstand von Hand'
+  || github.event.workflow_run.name == 'Zeitplan'
+  && format('Website nach {0}, Lauf {1}', github.event.workflow_run.display_title, github.event.workflow_run.id)
+  || '' }}
 
 on:
   # Sicher hier: Zeitplan und Pipeline laufen nur geplant oder von Hand, nie aus fremden Pull
@@ -119,26 +133,10 @@ jobs:
           ONLY: ${{ inputs.releases }}
         run: |
           # Nur Releases, deren Code in main liegt: Testläufe von Feature-Branches gehen nie online.
-          : > candidates.txt
-          for page in 1 2 3 4 5 6 7 8 9 10; do
-            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" \
-              --jq '.[] | select(.draft | not) | "\(.tag_name) \(.target_commitish)"' > page.txt
-            [ -s page.txt ] || break
-            cat page.txt >> candidates.txt
-          done
-          # Regel in deploy/site.py (from_main), dieselbe nutzt «Releases aufräumen» im Zeitplan.
-          python3 -m deploy from-main < candidates.txt > from-main.txt
-          if [ -n "$ONLY" ]; then
-            # Von Hand gewählter Stand: jeder Tag muss existieren und aus main stammen.
-            for tag in $ONLY; do
-              grep -qx "$tag" from-main.txt || { echo "::error::$tag fehlt oder stammt nicht aus main"; exit 1; }
-            done
-            tr ' ' '\n' <<<"$ONLY" | python3 -m deploy select > tags.txt
-          else
-            python3 -m deploy select < from-main.txt > tags.txt
-          fi
-          echo "tags=$(tr '\n' ' ' < tags.txt | sed 's/ *$//')" >> "$GITHUB_OUTPUT"
-          echo "Releases für die Website:"; cat tags.txt
+          # Regel in deploy/releases.py; von Hand gewählte Tags (ONLY) müssen auch aus main stammen.
+          tags=$(python3 -m deploy releases website --only="$ONLY")
+          echo "tags=$(xargs <<<"$tags")" >> "$GITHUB_OUTPUT"
+          echo "Releases für die Website:"; echo "$tags"
       - name: Entscheiden, was zu tun ist
         id: mode
         env:
@@ -146,54 +144,16 @@ jobs:
           EVENT: ${{ github.event_name }}
           FORCE: ${{ inputs.force }}
           SITE_URL: ${{ vars.SITE_URL }}
-          HOST: ${{ secrets.METANET_HOST }}
+          HAS_HOST: ${{ secrets.METANET_HOST != '' }}
           SOURCE: ${{ github.event.workflow_run.name }}
           SOURCE_RUN: ${{ github.event.workflow_run.id }}
           SOURCE_STARTED: ${{ github.event.workflow_run.run_started_at }}
           SOURCE_RESULT: ${{ github.event.workflow_run.conclusion }}
           TAGS: ${{ steps.select.outputs.tags }}
         run: |
-          say() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; echo "mode=$2" >> "$GITHUB_OUTPUT"; exit 0; }
-          [ -n "$TAGS" ] || say "Noch kein Legislatur-Release aus main: nichts zu tun." skip
-          [ -n "$HOST" ] || [ "$EVENT" = workflow_dispatch ] \
-            || say "Hosting noch nicht eingerichtet (Secret METANET_HOST): nichts zu tun." skip
-          # Zeitplan: zählt nur, wenn ein Datenlauf stattfand (sonst war keine Session fällig).
-          # Scheitert ein Rat, kann der andere trotzdem neue Releases haben: darum weiter, aber
-          # checkedAt nur, wenn der ganze Lauf grün war.
-          checked=""
-          fresh=""
-          if [ "$SOURCE" = Zeitplan ]; then
-            ran=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/jobs?per_page=100" \
-              --jq '[.jobs[] | select(.name | endswith("/ run")) | select(.conclusion == "success")] | length')
-            [ "$ran" -gt 0 ] || say "Zeitplan-Lauf ohne erfolgreichen Datenlauf: nichts zu tun." skip
-            if [ "$SOURCE_RESULT" = success ]; then checked=$SOURCE_STARTED; fresh=1; fi
-          fi
-          # Stand = Releases und Code (web/, deploy/), dazu content/businesses/ für das
-          # Dashboard KI-Texte: Ein Commit nur dort (KI-Texte, Redaktion) ergibt einen Upload,
-          # ändert aber nicht die Texte der Website (die kommen aus den Releases).
+          # skip, status (nur data/status.json) oder full: Regeln in deploy/entscheid.py
           # shellcheck disable=SC2086  # Tags bewusst als einzelne Argumente
-          fp=$(python3 -m deploy fingerprint $TAGS --tree "$(git rev-parse HEAD:web)" \
-            --tree "$(git rev-parse HEAD:deploy)" --tree "$(git rev-parse HEAD:content/businesses)")
-          echo "fingerprint=$fp" >> "$GITHUB_OUTPUT"
-          # Ohne neuen Zeitplan-Lauf bleibt checkedAt, wie es online steht.
-          live=""
-          if [ -n "$SITE_URL" ]; then
-            live=$(curl -fsS --max-time 30 "${SITE_URL%/}/data/status.json" || true)
-          fi
-          if [ -z "$checked" ] && [ -n "$live" ]; then
-            checked=$(jq -r '.checkedAt // empty' <<<"$live" 2>/dev/null || true)
-          fi
-          echo "checked_at=$checked" >> "$GITHUB_OUTPUT"
-          online=$(jq -r '.fingerprint // empty' <<<"$live" 2>/dev/null || true)
-          if [ "$FORCE" != true ] && [ "$online" = "$fp" ]; then
-            if [ -n "$fresh" ]; then
-              mkdir -p status/data
-              jq --arg t "$checked" '.checkedAt = $t' <<<"$live" > status/data/status.json
-              say "Keine Änderung, nur checkedAt erneuert ($checked)." status
-            fi
-            say "Keine Änderung gegenüber dem Stand online ($fp)." skip
-          fi
-          say "Neuer Stand $fp: bauen und prüfen." full
+          python3 -m deploy entscheid website $TAGS --status-out status/data/status.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.mode.outputs.mode == 'status'
         with:
@@ -227,7 +187,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAGS: ${{ needs.decide.outputs.tags }}
         run: |
-          # In der Reihenfolge von `deploy select`: zuletzt der Index der neusten Legislatur.
+          # In der Reihenfolge von `deploy releases website`: zuletzt der Index der neusten Legislatur.
           mkdir -p rel/raw web/public/data/sessions
           for tag in $TAGS; do
             gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir "rel/$tag" \
@@ -400,15 +360,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ inputs.rollback_run }}
-        run: |
-          [[ "$RUN" =~ ^[0-9]+$ ]] || { echo "::error::Run-ID ist keine Zahl: $RUN"; exit 1; }
-          read -r path branch result < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" \
-            --jq '"\(.path) \(.head_branch) \(.conclusion)"')
-          case "$path" in .github/workflows/deploy.yml*) ;; *) path="" ;; esac
-          if [ -z "$path" ] || [ "$branch" != main ] || [ "$result" != success ]; then
-            echo "::error::Lauf $RUN ist kein erfolgreicher Website-Lauf auf main"
-            exit 1
-          fi
+        run: python3 -m deploy entscheid rollback --run="$RUN"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: env.MODE == 'rollback'
         with:
@@ -430,15 +382,9 @@ jobs:
           FP: ${{ needs.decide.outputs.fingerprint }}
         run: |
           set -o pipefail
-          : > website-tags.txt
-          for page in 1 2 3 4 5 6 7 8 9 10; do
-            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" > page.json
-            [ "$(jq length page.json)" -gt 0 ] || break
-            jq -r '.[] | select(.tag_name | test("^website-[0-9]{8}T[0-9]{6}Z$")) | .tag_name' \
-              page.json >> website-tags.txt
-          done
+          candidates=$(python3 -m deploy releases pakete --limit 5)
           tag=""
-          for candidate in $(sort -r website-tags.txt | head -n 5); do
+          for candidate in $candidates; do
             rm -rf base
             gh release download "$candidate" --repo "$GITHUB_REPOSITORY" --dir base --pattern manifest.json
             if jq -e --arg fp "$FP" '.fingerprint == $fp' base/manifest.json >/dev/null; then
@@ -600,15 +546,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ inputs.rollback_run }}
-        run: |
-          [[ "$RUN" =~ ^[0-9]+$ ]] || { echo "::error::Run-ID ist keine Zahl: $RUN"; exit 1; }
-          read -r path branch result < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" \
-            --jq '"\(.path) \(.head_branch) \(.conclusion)"')
-          case "$path" in .github/workflows/deploy.yml*) ;; *) path="" ;; esac
-          if [ -z "$path" ] || [ "$branch" != main ] || [ "$result" != success ]; then
-            echo "::error::Lauf $RUN ist kein erfolgreicher Website-Lauf auf main ($path $branch $result)"
-            exit 1
-          fi
+        run: python3 -m deploy entscheid rollback --run="$RUN"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         id: artefakt_rollback
         if: ${{ inputs.rollback_run }}
@@ -808,12 +746,12 @@ jobs:
   # Störungen pro Ursache (M7) und Nachversuch (M6), nur auf main; abgebrochene Läufe (abgelöst,
   # Klasse C) melden nichts. Bereiche: website-bau (decide, build), website-upload, ueberwachung
   # (Job check). Ein Nachversuch übernimmt releases und rollback_run (config/stoerungen.yaml).
+  # Läuft auch, wenn decide übersprungen ist (z. B. DEPLOY_PAUSED): Auch ein solcher Lauf kann
+  # einen wartenden Rollback verdrängt haben, und das meldet nur dieser Job (M9.14).
   stoerung:
     name: Störungen
     needs: [decide, build, upload, check]
-    if: >-
-      !cancelled() && github.ref == 'refs/heads/main'
-      && (needs.decide.result != 'skipped' || inputs.rollback_run)
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     permissions:
       contents: read
       issues: write
