@@ -70,16 +70,8 @@ jobs:
         run: |
           set -o pipefail
           {
-            : > candidates.txt
-            for page in 1 2 3 4 5 6 7 8 9 10; do
-              gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" \
-                --jq '.[] | select(.draft | not) | "\(.tag_name) \(.target_commitish)"' > page.txt
-              [ -s page.txt ] || break
-              cat page.txt >> candidates.txt
-            done
             # Wie «Website»: nur aus main, neuster pro Rat und Legislatur, davon die neuste.
-            tag=$(python3 -m deploy from-main < candidates.txt | python3 -m deploy select \
-              | grep "^daten-$COUNCIL-leg" | tail -n 1 || true)
+            tag=$(python3 -m deploy releases website --council "$COUNCIL")
             [ -n "$tag" ] || { echo "::error::Kein Release daten-$COUNCIL-leg<n>-* aus main"; exit 1; }
             legislature=$(sed -E 's/^daten-[a-z]+-leg([0-9]+)-.*/\1/' <<<"$tag")
             gh release download "$tag" --repo "$GITHUB_REPOSITORY" -p rohdaten.tar.gz -D baseline-release

@@ -28,6 +28,13 @@
 #   oder ausschliesst (never_if). merge: Melden mehrere Bereiche desselben Ziels im selben Lauf
 #   Klasse B mit verschiedenen Werten einer Eingabe, startet ein Nachversuch mit diesem Wert
 #   (z. B. rat nr und sr: beide); ohne merge startet je einer pro Eingabesatz.
+#   displaced: wartende Läufe, die ein neuerer in der Warteschlange (concurrency) ersetzt hat und
+#   die ohne Meldung fehlen würden. rules: event und title (regulärer Ausdruck gegen den Titel,
+#   run-name) -> Bereich und Ursache; Gruppe source: Zeitplan-Lauf, zählt nur mit erfolgreichem
+#   Datenlauf. done: Ist ein Lauf mit passendem Titel in diesen Bereichen grün, ist die Sache
+#   nachgeholt, und die Meldung schliesst sich. unless_paused: bei DEPLOY_PAUSED nicht melden.
+#   covered_by: Sind diese Bereiche im verdrängenden Lauf grün und zeigt er die neusten Releases
+#   (keine Regel ohne covered_by passt auf ihn), sind die Daten online: keine Meldung.
 #
 # - metanet (M17, deploy/metanet.py): Statusseite des Hostings. mode: verschieben (Entscheid E6
 #   vom 17.12.2026: warten bis zum gemeldeten Ende) oder anzeigen (nur Dashboard und Einordnung,
@@ -66,8 +73,10 @@
 # 1.3.2 (17.12.2026): KI-Texte, Regeln oder Code der Befunde auf main während des Laufs geändert
 # (texte.yml, TEXTE_REGELN) ist main_bewegt (B) mit eigener Bezeichnung; kein Nachversuch nach
 # force recheck (er liefe ohne force als normaler Lauf und schriebe Texte).
+# 1.5.0 (22.12.2026, M9.14): verdrängte Läufe der Website (workflows.deploy.yml.displaced, Ursachen
+# rollback_verdraengt und termin_verdraengt mit eigenen Bereichen).
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "retry_minutes": 30,
   "comment_min_hours": 6,
   "label": {
@@ -171,6 +180,16 @@
       "text": "Betroffene feste Termine",
       "action": "Meist nichts: Upload und Überwachung warten bis nach der Wartung, bei langen Wartungen bis zum nächsten festen Termin. Soll der Stand früher online sein, den Termin nach der Wartung von Hand nachholen (Actions → Website). Die Meldung schliesst sich nach der Wartung."
     },
+    "rollback_verdraengt": {
+      "class": "B",
+      "text": "Lauf nicht ausgeführt: ein neuerer hat ihn in der Warteschlange ersetzt",
+      "action": "Online ist nicht der gewählte Stand. Variable DEPLOY_PAUSED auf true setzen und den Rollback neu starten (docs/betrieb.md, Notfall, Rollback); der erste erfolgreiche schliesst die Meldung. Braucht es ihn nicht mehr, die Meldung von Hand schliessen."
+    },
+    "termin_verdraengt": {
+      "class": "B",
+      "text": "Upload nicht ausgeführt: ein neuerer Lauf hat ihn in der Warteschlange ersetzt",
+      "action": "Der neuere Lauf hat die neusten Daten nicht hochgeladen. «Website» von Hand starten, ausser ein Nachversuch ist geplant oder der neuere Lauf war ein gewollter Rollback (dann DEPLOY_PAUSED setzen). Der nächste erfolgreiche Upload mit den neusten Daten schliesst die Meldung."
+    },
     "zeitlimit": {
       "class": "A",
       "text": "Job am Zeitlimit abgebrochen",
@@ -251,6 +270,8 @@
     "texte-zurueckgehalten-sr": {"title": "KI-Text zurückgehalten, Ständerat"},
     "website-bau": {"title": "Website, Bau und Prüfung"},
     "website-upload": {"title": "Website, Upload", "retry": "deploy.yml"},
+    "website-rollback": {"title": "Website, Rollback"},
+    "website-termin": {"title": "Website, fester Termin"},
     "ueberwachung": {"title": "Überwachung der Website", "retry": "ueberwachung.yml"},
     "ki-texte": {"title": "KI-Texte", "retry": "texte.yml"},
     "inhalte": {"title": "Inhalte aus der Redaktion"},
@@ -289,7 +310,14 @@
         {"match": "^upload$", "scope": "website-upload"},
         {"match": "^check / site$", "scope": "ueberwachung"}
       ],
-      "retry": {"keep": ["releases", "rollback_run"], "set": {"upload": "true", "force": "true"}, "never_if": {"ziel_leeren": "true"}}
+      "retry": {"keep": ["releases", "rollback_run"], "set": {"upload": "true", "force": "true"}, "never_if": {"ziel_leeren": "true"}},
+      "displaced": {
+        "done": ["website-bau", "website-upload"],
+        "rules": [
+          {"event": "workflow_dispatch", "title": "^Website (Rollback auf Lauf|Datenstand von Hand)", "scope": "website-rollback", "reason": "rollback_verdraengt"},
+          {"event": "workflow_run", "title": "^Website nach Zeitplan \\d\\d:\\d\\d, Lauf (?P<source>\\d+)$", "scope": "website-termin", "reason": "termin_verdraengt", "unless_paused": true, "covered_by": ["website-upload"]}
+        ]
+      }
     },
     "ueberwachung.yml": {
       "jobs": [{"match": "^site$", "scope": "ueberwachung"}],

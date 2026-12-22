@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pytest
 
+from deploy.entscheid import FROM_CHECK, TREES
 from deploy.site import (
     ASSET_KEEP_DAYS,
     CSP_PLACEHOLDER,
@@ -422,10 +423,8 @@ def test_website_rebuilds_for_business_texts():
     wf = yaml.safe_load((ROOT / ".github" / "workflows" / "deploy.yml").read_text("utf-8"))
     assert "content/businesses/**" in wf[True]["push"]["paths"]  # «on» liest YAML als True
     steps = {s.get("name", ""): s for s in wf["jobs"]["decide"]["steps"]}
-    assert (
-        '--tree "$(git rev-parse HEAD:content/businesses)"'
-        in steps["Entscheiden, was zu tun ist"]["run"]
-    )
+    assert "deploy entscheid website $TAGS" in steps["Entscheiden, was zu tun ist"]["run"]
+    assert TREES == ("web", "deploy", "content/businesses")
     build = {s.get("name", ""): s for s in wf["jobs"]["build"]["steps"]}
     run = build["Redaktion"]["run"]
     assert run.index("python -m deploy redaktion") < run.index("pipeline.texts dashboard")
@@ -937,18 +936,6 @@ def test_prune_releases_cli_main_only_live_and_orphans(tmp_path):
     assert (run.returncode, run.stdout) == (1, "")
 
 
-def test_from_main_cli(tmp_path):
-    run = subprocess.run(
-        [sys.executable, "-S", "-m", "deploy", "from-main"],
-        cwd=ROOT,
-        input=f"a main\nb {'0' * 40}\nc\nd --help\n",
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    assert run.stdout == "a\n"
-
-
 def _workflow(name):
     import yaml
 
@@ -987,7 +974,7 @@ def test_pruefen_workflow_minimal_and_quiet():
     start = next(s for s in job["steps"] if s.get("name") == "Zeitplan starten")["run"]
     assert "-f trigger=pruefen" in start and "-f publish=true" in start
     assert "monitor check --previous-dir prev" in text
-    assert "display_title" in text and "Zeitplan (Prüfen)" in text
+    assert FROM_CHECK in _workflow("zeitplan.yml")["run-name"]  # daran erkennt es eigene Starts
 
 
 def test_zeitplan_trigger_and_cleanup_job():
@@ -1019,30 +1006,43 @@ def test_zeitplan_trigger_and_cleanup_job():
     assert site["permissions"] == {"contents": "read", "actions": "write"}
     step = site["steps"][-1]["run"]
     assert "gh workflow run deploy.yml" in step and "--ref main -f upload=true" in step
-    assert "target_commitish" in step and "published_at" in step and "page=$page" in step
+    for job in (site, wf["jobs"]["texte"]):  # gleiche Erkennung, deploy/ ist ausgecheckt
+        assert job["steps"][0]["with"]["sparse-checkout"] == "deploy"
+        assert 'deploy releases dieser-lauf --run "$RUN_ID"' in job["steps"][-1]["run"]
 
 
-def test_release_lookups_read_all_pages():
-    """Befund Review: Suche nach dem letzten Release über alle Seiten (page=N wie deploy.yml)."""
-    for name in ("pruefen.yml", "pipeline.yml", "deploy.yml"):
+def test_release_lookups_only_in_deploy():
+    """M9.12: Den richtigen Release sucht nur `deploy releases` (alle Seiten, ohne Entwürfe). Die
+    Liste selbst lesen nur noch die beiden Jobs, die löschen."""
+    lists = {}
+    for path in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+        text = path.read_text("utf-8")
+        assert 'releases?per_page=100"' not in text and "--paginate" not in text, path.name
+        count = len(re.findall(r"/releases\?|pages releases ", text))
+        if count:
+            lists[path.name] = count
+    assert lists == {"deploy.yml": 1, "zeitplan.yml": 1}
+    for name, mode in (("deploy.yml", "website"), ("nachkontrolle.yml", "website"),
+                       ("deploy.yml", "pakete"), ("pipeline.yml", "neuster"),
+                       ("checks.yml", "neuster"), ("pruefen.yml", "vorabfrage")):  # fmt: skip
         text = (ROOT / ".github" / "workflows" / name).read_text("utf-8")
-        assert 'releases?per_page=100"' not in text, name
-        assert "--paginate" not in text, name
-    deploy_wf = (ROOT / ".github" / "workflows" / "deploy.yml").read_text("utf-8")
-    assert "python3 -m deploy from-main" in deploy_wf
+        assert f"python3 -m deploy releases {mode}" in text, name
 
 
 def test_pruefen_gate_and_start():
     wf = _workflow("pruefen.yml")
     job = wf["jobs"]["pruefen"]
     steps = {s.get("name"): s for s in job["steps"]}
-    assert "deploy.yml" not in steps["Zeitplan frei?"]["run"]  # kein Ersatz-Start mehr
+    assert steps["Zeitplan frei?"]["run"] == "python3 -m deploy entscheid pruefen"
+    # Der Checkout leert den Ordner: genau einer, vor «Letzten Stand laden» (sonst fehlt prev/)
+    uses = [str(s.get("uses")).split("@")[0] for s in job["steps"]]
+    assert uses.count("actions/checkout") == 1 and uses[0] == "actions/checkout"
     prev = steps["Letzten Stand laden"]["run"]
-    assert "assets" in prev and "nicht ladbar" in prev and "2>/dev/null" not in prev
+    assert "nicht ladbar" in prev and "2>/dev/null" not in prev
     check = steps["Vorabfrage"]["run"]
     assert "timeout 150 uv run monitor check --previous-dir prev --timeout 20" in check
     start = steps["Zeitplan starten"]["run"]
-    assert start.index('select(.status != "completed")') < start.index("gh workflow run")
+    assert start.index("entscheid zeitplan-start") < start.index("gh workflow run")
 
 
 def test_deploy_writes_abruf_next_to_status():
@@ -1323,7 +1323,7 @@ def test_nachkontrolle_monthly_per_council_without_cache():
     steps = {s.get("id"): s for s in job["steps"] if s.get("id")}
     assert "monitor recheck" in steps["recheck"]["run"] and "--baseline baseline" in steps[
         "recheck"]["run"]  # fmt: skip
-    assert "deploy from-main" in steps["baseline"]["run"]
+    assert 'deploy releases website --council "$COUNCIL"' in steps["baseline"]["run"]
     artifacts = [s["with"]["name"] for s in job["steps"] if "upload-artifact" in s.get("uses", "")]
     assert artifacts == ["nachkontrolle-${{ matrix.council }}",
                          "stoerung-nachkontrolle-${{ matrix.council }}"]  # fmt: skip

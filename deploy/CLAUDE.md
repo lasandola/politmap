@@ -7,6 +7,9 @@ Zuständig: Agent `betrieb`. Runbook: `docs/betrieb.md`.
 - Datenstand der Website: pro Rat und Legislatur genau der neuste Release `daten-<rat>-leg<n>-*`.
   Vor jedem Upload prüft `checks verify` genau diese Dateien mit den Rohdaten. Ohne grünen
   Prüfbericht kein Upload, online bleibt der letzte gute Stand (DECISIONS P12).
+- Den richtigen Release sucht nur `deploy releases` (`deploy/releases.py`: website, neuster,
+  vorabfrage, dieser-lauf, pakete; Unterschiede dort begründet), nie jq im Workflow. Entscheide mit
+  mehr als einer einfachen Bedingung stehen in `deploy/entscheid.py` (M9.12).
 - Den Zeitplan startet nur der Auslöser auf dem Hosting (`workflow_dispatch` mit `slot`), keine
   GitHub-Crons. Die Überwachung läuft im Zeitplan jeden Tag nach 07:00 und nach jedem Upload
   (Job check in deploy.yml). Dort prüft sie nach einem Zeitplan-Lauf die Frische pro Rat für
@@ -28,6 +31,10 @@ Zuständig: Agent `betrieb`. Runbook: `docs/betrieb.md`.
   main, färbt nie rot). Ein Issue «Störung: …» pro Ursache (Markierung `<!-- stoerung … -->`),
   Kommentare höchstens alle `comment_min_hours`, der erste grüne Lauf schliesst. `issues: write`
   nur in diesem Job. Sein Name endet nicht auf «/ run» und zählt darum nicht für deploy.
+- Verdrängte Läufe der Website (M9.14): Ein in der Warteschlange ersetzter Rollback oder fester
+  Termin wird am Titel (`run-name` in deploy.yml) erkannt und vom nächsten Lauf gemeldet
+  (`displaced` in stoerungen.yaml), der feste Termin nur, wenn seine Daten nicht online sind, und nie
+  bei `DEPLOY_PAUSED`. Titel und Regeln zusammen ändern.
 - Nachkontrolle (M10, `nachkontrolle.yml`): monatlich pro Rat neu abrufen und vergleichen;
   Unterschied Klasse A, Abruffehler Klasse B.
 - Statusseite von Metanet (M17, `deploy/metanet.py`): vor Upload und Überwachung höchstens 10 s,
@@ -58,6 +65,7 @@ Zuständig: Agent `betrieb`. Runbook: `docs/betrieb.md`.
   von `index.html` entfernt `deploy shells`. Neue vorgerenderte Seiten vorher hier abstimmen.
 - Berichte der Sachbereiche (`<rat>-leg<n>-t….json`) entfernt `deploy topics` nach dem Prüfbericht aus
   `web/dist` (D33). Lädt eine Seite sie künftig, zuerst diesen Schritt in deploy.yml entfernen.
+- `actions/checkout` leert den Ordner: immer vor allen Schritten, die Dateien anlegen.
 - Jeder Job hat `timeout-minutes`. GitHub meldet das Limit eines Jobs als cancelled (nicht rot), das
   eines Schritts als Fehler: Was hängen kann, bekommt ein kürzeres Limit am Schritt.
 - `assets/` löscht nie `mirror`, sondern `prune_assets` in `upload.sh` nach `ASSET_KEEP_DAYS`

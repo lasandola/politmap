@@ -31,6 +31,10 @@ dahin wartet (gemeldetes Ende), sonst holt es der nächste feste Termin nach. Ei
 ok schliesst es. `klasse` ordnet einen Fehler des Hostings als Ursache metanet (B) ein, wenn die
 Statusseite zur selben Zeit eine Störung oder Wartung meldet.
 
+Verdrängte Läufe (M9.14, displaced): In einer Warteschlange (concurrency) wartet höchstens ein
+Lauf; ein neuerer ersetzt ihn, und er endet still als cancelled ohne Jobs. Der Job «Störungen» des
+nächsten Laufs sieht nach und meldet, was sonst fehlen würde (Website: Rollback, fester Termin).
+
 Issues sind öffentlich: Sie enthalten nur feste Texte aus der Konfiguration, Schrittnamen,
 Nummern von Geschäften und Sessionen, Zeiten und den Link zum Lauf; nie Logzeilen, Adressen,
 Hostnamen oder Namen. Der Schlüssel steht als unsichtbarer Marker im Text des Issues.
@@ -52,6 +56,8 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+from .entscheid import data_jobs
 
 CONFIG = Path(__file__).resolve().parent.parent / "config" / "stoerungen.yaml"
 ZONE = ZoneInfo("Europe/Zurich")
@@ -104,6 +110,15 @@ def load_config(path: Path = CONFIG) -> dict:
         retry = spec.get("retry") or {}
         if not set(retry.get("merge") or {}) <= set(retry.get("keep") or []):
             raise ValueError(f"{path.name}: workflows.{name}.retry.merge nur für keep")
+        lost = spec.get("displaced") or {"rules": [], "done": []}
+        for rule in lost["rules"]:
+            re.compile(rule["title"])
+            if rule["scope"] not in cfg["scopes"] or rule["reason"] not in cfg["reasons"]:
+                raise ValueError(f"{path.name}: workflows.{name}.displaced: Bereich oder Ursache")
+            if not set(rule.get("covered_by") or []) <= set(cfg["scopes"]):
+                raise ValueError(f"{path.name}: workflows.{name}.displaced.covered_by: Bereich")
+        if not set(lost["done"]) <= set(cfg["scopes"]):
+            raise ValueError(f"{path.name}: workflows.{name}.displaced.done: unbekannter Bereich")
     from .metanet import validate
 
     validate(cfg, path.name)
@@ -439,6 +454,131 @@ def observe(cfg: dict, workflow: str, jobs: list[dict], befunde: list[dict]) -> 
             out.append(Observation(scope, "ok"))
         else:
             out.append(Observation(scope, "skip"))
+    return out
+
+
+# Job des Bausteins stoerung.yml, der verdrängte Läufe meldet; in Läufen von anderen Branches steht
+# nur der aufrufende Job da (übersprungen).
+REPORT_JOB = "Störungen / melden"
+REPORT_CALLER = REPORT_JOB.split(" / ")[0]
+# So viele Joblisten liest die Suche höchstens (längste Reihe bis 22.12.2026: 5 verdrängte Läufe)
+MAX_LOOKBACK = 10
+
+
+def _begin(r: dict) -> tuple[str, int]:
+    return str(r.get("run_started_at") or r.get("created_at") or ""), int(r["id"])
+
+
+def _reported(jobs: list[dict]) -> bool:
+    """Hat der Job «Störungen» nachgesehen? Ein gescheiterter Job mit continue-on-error heisst in
+    der API failure, auch wenn der Lauf success ist (gemessen am 22.12.2026)."""
+    return any(j.get("name") == REPORT_JOB and j.get("conclusion") == "success" for j in jobs)
+
+
+def _displaced_before(api, own: dict, runs: list[dict]) -> list[dict]:
+    """Läufe, die seit dem letzten berichtenden Lauf verdrängt wurden, neuste zuerst.
+
+    Verdrängt: cancelled ohne einen einzigen Job (gemessen am 22.12.2026). Von Hand abgebrochen,
+    solange er wartete, sieht gleich aus und zählt mit. Rückwärts bis zum ersten Lauf, der selbst
+    nachgesehen hat (_reported), höchstens MAX_LOOKBACK Läufe. Ein zu Ende gelaufener Lauf ganz ohne
+    Job «Störungen» ist älter als dieser: Auch dort ist Schluss.
+    """
+    # Neu gestartet (Re-run): Was vor dem ersten Versuch lag, ist gemeldet, wenn einer der früheren
+    # Versuche nachgesehen hat.
+    first = ""
+    for attempt in range(int(own.get("run_attempt") or 1) - 1, 0, -1)[:MAX_LOOKBACK]:
+        if _reported(api.run_jobs(own["id"], attempt)):
+            first = str(own.get("created_at") or "")
+            break
+    before = [r for r in runs if (first, 0) <= _begin(r) < _begin(own)]
+    out = []
+    for r in sorted(before, key=_begin, reverse=True)[:MAX_LOOKBACK]:
+        jobs = api.run_jobs(r["id"])
+        cancelled = r.get("conclusion") == "cancelled"
+        if cancelled and not jobs:
+            out.append(r)
+        elif _reported(jobs):
+            break
+        elif not cancelled and not any(
+            str(j.get("name")).split(" / ")[0] == REPORT_CALLER for j in jobs
+        ):
+            break
+    return out
+
+
+def displaced(
+    cfg: dict, api, run: Run, observations: list[Observation], paused: bool = False
+) -> list[Observation]:
+    """Verdrängte Läufe als Beobachtungen: fail pro Bereich mit einem verlorenen Lauf, ok, wenn
+    dieser Lauf das Verlorene nachgeholt hat. ApiError, wenn die Läufe nicht lesbar sind.
+
+    paused (DEPLOY_PAUSED): Regeln mit unless_paused melden nichts, der Lauf hätte nichts getan.
+    covered_by: Sind diese Bereiche grün, hat dieser Lauf die neusten Releases hochgeladen und damit
+    auch die Daten des verdrängten; nicht, wenn er selbst einen gewählten Stand zeigt (Regel ohne
+    covered_by: Rollback, Datenstand von Hand).
+    """
+    spec = (cfg["workflows"].get(run.workflow) or {}).get("displaced")
+    if not spec:
+        return []
+    runs = api.workflow_runs(run.workflow)
+    own = next((r for r in runs if r.get("id") == run.run_id), None)
+    if own is None:
+        raise ApiError("dieser Lauf fehlt in der Liste der Läufe")
+
+    def titled(rule: dict, r: dict) -> re.Match | None:
+        m = re.search(rule["title"], str(r.get("display_title") or ""))
+        return m if r.get("event") == rule["event"] else None
+
+    def fits(rule: dict, r: dict, unknown: bool) -> bool:
+        """Passt die Regel? Zeitplan ohne Datenlauf (keine Session fällig): nein. Dessen Jobs nicht
+        lesbar: unknown."""
+        m = titled(rule, r)
+        if not m:
+            return False
+        source = m.groupdict().get("source")
+        if not source:
+            return True
+        try:
+            return data_jobs(api.run_jobs(int(source))) > 0
+        except ApiError:
+            return unknown
+
+    lost = _displaced_before(api, own, runs)
+    states = {o.state for o in observations if o.scope in spec["done"]}
+    done = "ok" in states and states <= {"ok", "skip"}
+    green = {o.scope for o in observations if o.state == "ok"}
+    chosen = any(titled(rule, own) for rule in spec["rules"] if not rule.get("covered_by"))
+    out = []
+    for rule in spec["rules"]:
+        if done and fits(rule, own, unknown=False):
+            out.append(Observation(rule["scope"], "ok"))
+            continue
+        missing = lost
+        covers = rule.get("covered_by") and set(rule["covered_by"]) <= green and not chosen
+        if covers:
+            # Nur was vor diesem Lauf lag: Ein Re-run wählt die Releases womöglich nicht neu.
+            missing = [r for r in lost if _begin(r)[0] > str(own.get("created_at") or "")]
+        if paused and rule.get("unless_paused"):
+            missing = []
+        details = [
+            f"{r['display_title']}: Lauf {r['id']} vom {_zurich(when) if when else 'unbekannt'}"
+            for r in missing
+            if fits(rule, r, unknown=True)
+            for when in [_time(r.get("created_at"))]
+        ]
+        if details:
+            why = "ein verdrängter Lauf startet nicht von selbst neu"
+            out.append(
+                Observation(
+                    rule["scope"],
+                    "fail",
+                    rule["reason"],
+                    details=clean_lines(details),
+                    no_retry=why,
+                )
+            )
+        elif covers:
+            out.append(Observation(rule["scope"], "ok"))
     return out
 
 
@@ -974,12 +1114,14 @@ class GitHub:
     def update_issue(self, number: int, **fields) -> None:
         self._request("PATCH", f"issues/{int(number)}", body=fields)
 
-    def run_jobs(self, run_id: int) -> list[dict]:
+    def run_jobs(self, run_id: int, attempt: int | None = None) -> list[dict]:
+        """Jobs des letzten Versuchs eines Laufs, mit attempt die eines früheren."""
+        path = f"actions/runs/{int(run_id)}" + (f"/attempts/{int(attempt)}" if attempt else "")
         out: list[dict] = []
         for page in range(1, MAX_PAGES + 1):
             data = self._request(
                 "GET",
-                f"actions/runs/{int(run_id)}/jobs",
+                f"{path}/jobs",
                 {"filter": "latest", "per_page": 100, "page": page},
             )
             jobs = data.get("jobs") if isinstance(data, dict) else None
@@ -987,6 +1129,15 @@ class GitHub:
                 return out
             out += jobs
         return out
+
+    def workflow_runs(self, workflow: str) -> list[dict]:
+        """Die neusten 100 Läufe auf main."""
+        data = self._request(
+            "GET",
+            f"actions/workflows/{urllib.parse.quote(workflow)}/runs",
+            {"branch": "main", "per_page": 100},
+        )
+        return list(data.get("workflow_runs") or []) if isinstance(data, dict) else []
 
     def dispatch(self, workflow: str, ref: str, inputs: dict[str, str]) -> None:
         self._request(

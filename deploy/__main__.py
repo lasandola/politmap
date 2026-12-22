@@ -1,6 +1,9 @@
 """Aufruf im Workflow «Website» (.github/workflows/deploy.yml), siehe docs/betrieb.md:
 
-… | uv run python -m deploy select                 Releases für die Website (stdin: alle Tags)
+python3 -m deploy releases website|neuster|vorabfrage|dieser-lauf|pakete …
+                                                    Release suchen (deploy/releases.py)
+python3 -m deploy entscheid website|rollback|termin|pruefen|zeitplan-start …
+                                                    Entscheide der Workflows (deploy/entscheid.py)
 uv run python -m deploy fingerprint <Tag> … --tree <Git-Baum> …
 uv run python -m deploy csp <dist>                  Hashes der Inline-Skripte in dist/.htaccess
 uv run python -m deploy shells <dist>               Kopien von index.html entfernen
@@ -9,7 +12,6 @@ uv run python -m deploy redaktion <dist> <editor> <zugang>  Redaktionszugang nac
 uv run python -m deploy check-release <Tag> <Ordner> Inhalt passt zum Rat im Tag
 uv run python -m deploy status <Tag> … --out <Datei> --commit … --fingerprint … --trigger …
 uv run python -m deploy abruf <Ordner> … --out <Datei>  data/abruf.json (laufende Sessionen)
-… | python3 -m deploy from-main                     Tags aus main (stdin: «Tag Ziel»)
 python3 -m deploy prune-releases --releases <Datei> --tags <Datei> --live <status.json>
                                                     Releases und Tags zum Löschen (zeitplan.yml)
 python3 -m deploy assets <Liste> <Verzeichnis> <assets> --out <Datei>
@@ -31,9 +33,9 @@ python3 -m deploy paket signieren <Ordner>          (Secret in WEBSITE_SIGN_KEY)
 python3 -m deploy paket aufraeumen --releases <Datei>  Releases website-… zum Löschen
                                                     Upload ohne FTP (deploy/paket.py)
 
-Die Unterbefehle assets (Job «upload»), freshness (Überwachung), klasse, stoerung, nachversuch,
-textbefunde, metanet und paket laufen nur mit deploy/ (dazu config/) und python3 ohne uv:
-deploy/ braucht darum nur die Standardbibliothek.
+Die Unterbefehle releases, entscheid, assets (Job «upload»), freshness (Überwachung), klasse,
+stoerung, nachversuch, textbefunde, metanet und paket laufen nur mit deploy/ (dazu config/) und
+python3 ohne uv: deploy/ braucht darum nur die Standardbibliothek.
 """
 
 import argparse
@@ -45,6 +47,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
+from . import entscheid, releases
 from .site import (
     SCHEDULE,
     abruf,
@@ -61,7 +64,6 @@ from .site import (
     prune_topics,
     read_reports,
     release_keep_hours,
-    select_releases,
     status,
 )
 
@@ -69,7 +71,8 @@ from .site import (
 def main() -> int:
     parser = argparse.ArgumentParser(prog="deploy", description="Website für das Hosting")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("select", help="Releases für die Website wählen (Tags über stdin)")
+    releases.add_parser(sub)
+    entscheid.add_parser(sub)
     f = sub.add_parser("fingerprint", help="Kennung des Stands ausgeben")
     f.add_argument("tags", nargs="+")
     f.add_argument("--tree", action="append", default=[], help="Git-Baum (git rev-parse)")
@@ -96,7 +99,6 @@ def main() -> int:
     b = sub.add_parser("abruf", help="data/abruf.json für den Auslöser schreiben")
     b.add_argument("folders", nargs="+", type=Path, help="ausgepackte berichte.tar.gz")
     b.add_argument("--out", type=Path, required=True)
-    sub.add_parser("from-main", help="Tags aus main ausgeben (stdin: «Tag Ziel» pro Zeile)")
     p = sub.add_parser("prune-releases", help="Alte Zwischenstände und verwaiste Tags bestimmen")
     p.add_argument("--releases", type=Path, required=True, help="«ID Tag Ziel Entwurf» pro Zeile")
     p.add_argument("--tags", type=Path, required=True, help="alle Tags des Repos, einer pro Zeile")
@@ -202,10 +204,11 @@ def main() -> int:
     tz.add_argument("--befund", type=Path, default=None, help="Ordner der Befunde")
     args = parser.parse_args()
 
-    if args.command == "select":
-        chosen = select_releases(sys.stdin.read().split())
-        print("\n".join(chosen))
-    elif args.command == "fingerprint":
+    if args.command == "releases":
+        return releases.main(args)
+    if args.command == "entscheid":
+        return entscheid.main(args, _append)
+    if args.command == "fingerprint":
         print(fingerprint(args.tags, args.tree))
     elif args.command == "csp":
         hashes = apply_csp(args.dist)
@@ -238,12 +241,6 @@ def main() -> int:
         data = abruf(read_reports(args.folders))
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", "utf-8")
-    elif args.command == "from-main":
-        # Gleiche Regel für Website (deploy.yml) und Aufräumen (zeitplan.yml).
-        for line in sys.stdin.read().splitlines():
-            row = line.split()
-            if len(row) >= 2 and from_main(row[1]):
-                print(row[0])
     elif args.command == "prune-releases":
         # Ausgabe: «release <ID> <Tag>» und «tag <Tag>». Zählen und gelöscht werden nur
         # veröffentlichte Releases aus main; andere Branches und Entwürfe nie. Ist der Stand
@@ -380,6 +377,7 @@ def _stoerung(args) -> int:
     from .stoerung import (
         ApiError,
         Run,
+        displaced,
         github_from_env,
         load_config,
         observe,
@@ -419,6 +417,13 @@ def _stoerung(args) -> int:
         jobs, rc = [], 1
     observations = observe(cfg, args.workflow, jobs, read_befunde(args.befunde, cfg))
     lines += schedule_retries(cfg, api, observations, run, caller)
+    try:
+        observations += displaced(
+            cfg, api, run, observations, paused=os.environ.get("DEPLOY_PAUSED") == "true"
+        )
+    except ApiError as error:
+        print(f"::warning title=Störungen::Verdrängte Läufe nicht geprüft ({error})")
+        rc = 1
     try:
         lines += report(cfg, api, observations, run)
     except ApiError as error:
