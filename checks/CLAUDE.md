@@ -1,6 +1,7 @@
 # checks/: unabhängige Nachrechnung
 
-Zuständig: Agent `checks`. Aufruf, Prüfungen und Kennungen: `checks/README.md`.
+Zuständig: Agent `checks`. Aufruf und Prüfungen: `checks/README.md`. Kennungen: `checks/codes.py`
+(`uv run python -m checks codes`).
 
 ## Die eine Regel
 
@@ -15,6 +16,8 @@ Methode unklar, wird sie zuerst in `docs/methode.md` präzisiert (Hauptthread en
   AVX2.
 - Neues Exportfeld: im selben PR in `checks/schema/export.json` eintragen, sonst sperrt
   `schema_unknown_key` den Zeitplan.
+- Neue Kennung: in `checks/codes.py` eintragen, mit Schweregrad und Bedeutung. Der Test vergleicht
+  Register und Code; zur Laufzeit sperrt ein fehlender Eintrag nichts.
 - Toleranzen nur in `config/checks.yaml` (eigene Version, ändert keine Kennzahl).
 - Fehlt einem Export mit dem aktuellen Regelstand ein Feld, ist das ein Fehler (`missing_field`);
   bei älteren Regelständen nur ein Hinweis.

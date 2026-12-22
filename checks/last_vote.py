@@ -1,6 +1,6 @@
 """Zeitpunkt der letzten Abstimmung (lastVoteAt, Regeln ab 0.16.0) unabhängig nachrechnen.
 
-Grundlage ist allein docs/methode.md, Abschnitt «Grundsätze», Punkt «Zeitpunkt der letzten
+Grundlage ist allein docs/methode.md, Abschnitt «Daten», Punkt «Zeitpunkt der letzten
 Abstimmung»: Beginn der Abstimmung mit dem grössten `start` (als Text verglichen), bei gleichem
 `start` mit der grössten `id` als Zahl, gefiltert oder nicht, mit oder ohne Geschäft. Wert = die
 ersten 19 Zeichen von `start` plus der Offset von Europe/Zurich zu dieser Ortszeit. Bei einer

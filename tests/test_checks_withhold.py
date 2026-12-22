@@ -353,7 +353,7 @@ def test_collect_only_texts():
     _error(f, "text_quote_not_found", TextTarget(BID, "summary", "de"), "nr-leg52: x")
     _error(f, "text_quote_field", TextTarget(BID, "teaser", "fr"))
     _error(f, "text_withheld", TextTarget(BID - 1, "summaryEasy", None))
-    f.warning("P4", "mismatch", "nr-5216: totals", "nur Warnung")
+    f.warning("P4", "open_format", "nr-5216: totals", "nur Warnung")
     result = collect_text_findings(f, CODES)
     assert result.only_texts and result.hard == 0 and result.businesses == 2
     assert result.items == [

@@ -386,7 +386,7 @@ def check_vorlagen(
     listed: set[int] | None = None,
 ) -> None:
     """Alle Berichte des Laufs. snapshots: geladene Rohdaten (Verifier.snapshots, Schlüssel
-    (Session, Name)), für die Nummer jeder Abstimmung. listed: Geschäfte mit kind vorlagen in
+    (Rat, Session, Name)), für die Nummer jeder Abstimmung. listed: Geschäfte mit kind vorlagen in
     der Liste --withhold-texts (zweiter Lauf). content, cfg nur für Tests."""
     cfg = _text_config() if cfg is None else cfg
     folder = content_folder(cfg) if content is None else content
@@ -722,7 +722,7 @@ def _raw_votes(reports: dict[str, dict], snapshots: dict) -> dict[tuple[str, int
             if sid.isdigit():
                 named[(council.lower(), int(sid))] = (rep.get("source") or {}).get("snapshot")
     by_key: dict[tuple[str, int], list] = {}
-    for (sid, name), snap in sorted(snapshots.items(), key=lambda x: (x[0][0], str(x[0][1]))):
+    for (_, sid, name), snap in sorted(snapshots.items(), key=lambda x: (x[0][1], str(x[0][2]))):
         key = (str(snap.council).lower(), int(sid))
         if named.get(key) in (None, name) or key not in by_key:
             by_key[key] = snap.votes

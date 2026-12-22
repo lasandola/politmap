@@ -296,9 +296,10 @@ class Verifier:
         self.tol = tol
         self.f = findings
         self.allow_old_rules = allow_old_rules
-        self.snapshots: dict[tuple[int, str], Snapshot] = {}
+        # (Rat, Session, Name): Beide Räte können denselben Zeitstempel haben
+        self.snapshots: dict[tuple[str, int, str], Snapshot] = {}
         # Snapshots mit unlesbarer Datei: gemeldet und nie zum Rechnen verwendet
-        self.unreadable: set[tuple[int, str]] = set()
+        self.unreadable: set[tuple[str, int, str]] = set()
         self.bases: dict[str, tuple[Basis, dict]] = {}
         self.summaries: list[dict] = []
         self.topic_cfg = topic_fields()
@@ -312,13 +313,17 @@ class Verifier:
         return self.fixed_rules or rules_from_export(rep)
 
     def snapshot(self, council: str, session_id: int, name: str) -> Snapshot | None:
-        key = (session_id, name)
+        key = (council, session_id, name)
         if key in self.unreadable:
             return None
         if key not in self.snapshots:
             where = f"{council} Session {session_id} ({name})"
             try:
-                folder = find_snapshot(self.raw_root, name, session_id) if self.raw_root else None
+                folder = (
+                    find_snapshot(self.raw_root, name, session_id, council)
+                    if self.raw_root
+                    else None
+                )
             except Unreadable as e:
                 self.unreadable.add(key)
                 report_unreadable_snapshot(e, e.path.parent, where, self.f)
@@ -402,7 +407,7 @@ class Verifier:
                 return set()
             snap = self.snapshot(council, sid, snaps[sid])
             if snap is None:
-                if (sid, snaps[sid]) in self.unreadable:
+                if (council, sid, snaps[sid]) in self.unreadable:
                     self.f.info(
                         "P2",
                         "checks_skipped",

@@ -467,11 +467,11 @@ def test_console_line_shows_expected_and_actual():
     assert console_line(f) == (
         "error   P2 mismatch: nr-5201: groups[RL].seats: Wert weicht ab (erwartet 27, im Export 28)"
     )
-    plain = Finding("P4", "warning", "x", "nr-5201", "Hinweis")
-    assert console_line(plain) == "warning P4 x: nr-5201: Hinweis"
+    plain = Finding("P4", "warning", "open_format", "nr-5201", "Hinweis")
+    assert console_line(plain) == "warning P4 open_format: nr-5201: Hinweis"
     zero = Finding("P2", "error", "mismatch", "a", "Wert weicht ab", 0, None)
     assert console_line(zero).endswith("(erwartet 0, im Export None)")
-    long = Finding("P2", "error", "m", "a", "b", list(range(100)), "x")
+    long = Finding("P2", "error", "mismatch", "a", "b", list(range(100)), "x")
     shown = console_line(long).split("(erwartet ")[1].split(", im Export")[0]
     assert len(shown) == CONSOLE_VALUE_CHARS and shown.endswith("…")
 
@@ -504,6 +504,34 @@ def test_raw_vote_reads_draft_number(tmp_path):
         page.write_text(json.dumps(env), encoding="utf-8")
     snap = load_snapshot(folder, "NR", 200, Findings())
     assert [v.draft_number for v in snap.votes] == [None] * 3
+
+
+def test_snapshot_of_the_own_council(tmp_path):
+    """Beide Räte mit derselben Session und demselben Zeitstempel: jeder liest seine Rohdaten.
+    Fehlt der eigene Ordner, gilt der Snapshot als nicht gefunden."""
+    import shutil
+
+    from checks_fixtures import SESSION, write_snapshot
+
+    from checks.raw import find_snapshot
+    from checks.verify import Verifier
+
+    sid = SESSION["id"]
+    nr = write_snapshot(tmp_path / "vorlage", n_votes=1)
+    name, raw = nr.name, tmp_path / "raw"
+    want = {c: raw / c.lower() / f"session_{sid}" / name for c in ("NR", "SR")}
+    shutil.copytree(nr, want["NR"])
+    shutil.copytree(write_snapshot(tmp_path / "vorlage2", n_votes=3), want["SR"])
+    for council, folder in want.items():
+        for root in (raw, tmp_path / "raw" / council.lower(), folder.parent):
+            assert find_snapshot(root, name, sid, council) == folder
+    verifier = Verifier(raw, RULES, load_tolerances(), Findings())
+    got = {c: verifier.snapshot(c, sid, name) for c in want}
+    assert {c: len(s.votes) for c, s in got.items()} == {"NR": 1, "SR": 3}
+    shutil.rmtree(raw / "sr")
+    verifier = Verifier(raw, RULES, load_tolerances(), Findings())
+    assert verifier.snapshot("SR", sid, name) is None
+    assert verifier.f.codes("error") == {"snapshot_missing"}
 
 
 def test_reference_case_draft_number_against_raw():
