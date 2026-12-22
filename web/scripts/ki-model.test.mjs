@@ -9,6 +9,8 @@ import { test } from 'node:test'
 import {
   ADD_SENTENCE,
   FIELD_LABELS,
+  KINDS,
+  KIND_LABEL,
   MAX_NEW_FACTS,
   QUOTE_MAX,
   QUOTE_MIN,
@@ -903,8 +905,7 @@ test('fr und it danach neu übersetzen: Häkchen pro Textart mit Bearbeitung in 
   // Neuste Session mehrerer
   const two = biz('25.4902')
   assert.equal(payload(setEdit({}, two, { kind: 'teaser', lang: 'de', sentence: 1, text: 'Neuer Satz.', facts: ['f1'] }))[two.id].translate.session, 5216)
-  // Grenze wie im Zugang und in inhalte.yml
-  assert.equal(MAX_TRANSLATE, 20)
+  // Grenze wie in inhalte.yml (Zugang: gleiche Vertragsdatei)
   const wf = readFileSync(join(import.meta.dirname, '..', '..', '.github', 'workflows', 'inhalte.yml'), 'utf-8')
   assert.match(wf, new RegExp(`MAX_TRANSLATE: ${MAX_TRANSLATE}\\b`))
 })
@@ -1000,6 +1001,12 @@ test('Vergleichsform der Zitate wie normalize in pipeline/texts/source.py', () =
   assert.deepEqual(at, [5, 21])
   assert.equal(text.slice(...at), 'Satz\n«zitiert» –')
   assert.equal(findQuote(text, 'nicht da'), null)
+})
+
+test('Vertragsdatei: jede Textart hat eine Bezeichnung, Typen und Werte passen zusammen', () => {
+  // Kind und Lang in kiModel.ts sind feste Typen; kommt in config/texts.yaml etwas dazu, hier rot
+  assert.deepEqual([...KINDS], Object.keys(KIND_LABEL))
+  assert.deepEqual([...LANGS], ['de', 'fr', 'it'])
 })
 
 test('Grenzen und Feldnamen wie config/texts.yaml (facts, source.field_labels)', () => {

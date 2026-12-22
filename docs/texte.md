@@ -26,7 +26,7 @@ Einfache Sprache (seit Prompts 6): gebräuchliche Wörter statt Fachwörter; ein
 
 Der Zielwert (`max_chars`, `max_words_per_sentence`) steht im Schreib- und Korrekturauftrag. Über der Grenze (`limit_chars`, `limit_words_per_sentence`, Entscheid 12.12.2026) gilt `too_long` bzw. `sentence_too_long`, seit 0.14.0 nur als Hinweis (warn, Entscheid 13.12.2026: «nur markieren bei Überlänge, nicht sperren»), ebenso `sentence_count`. Darunter, über dem Zielwert, gilt `over_target` bzw. `sentence_over_target`. Längenbefunde lösen seit 0.14.0 keine Korrektur mehr aus.
 
-Sprachen: Deutsch, Französisch und Italienisch. Kein Rätoromanisch, weil das Parlament nicht in dieser Sprache liefert (Entscheid 7.12.2026). Alle Grenzen stehen in `config/texts.yaml`.
+Sprachen: Deutsch, Französisch und Italienisch. Kein Rätoromanisch, weil das Parlament nicht in dieser Sprache liefert (Entscheid 7.12.2026). Alle Grenzen stehen in `config/texts.yaml`; Zugang und Editor lesen sie aus der daraus erzeugten Vertragsdatei ([inhalte.md](inhalte.md), «Vertragsdatei»).
 
 ### Quellen
 

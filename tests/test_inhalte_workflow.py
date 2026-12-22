@@ -53,12 +53,7 @@ def check_list(value) -> bool:
     return result.returncode == 0
 
 
-def test_limits_match_redaktion():
-    lib = (ROOT / "deploy" / "redaktion" / "lib.php").read_text("utf-8")
-    model = (ROOT / "web" / "src" / "editor" / "kiModel.ts").read_text("utf-8")
-    n = WORKFLOW["env"]["MAX_TRANSLATE"]
-    assert f"const MAX_TRANSLATE = {n};" in lib
-    assert f"export const MAX_TRANSLATE = {n}\n" in model
+def test_only_uebernehmen_may_write():
     job = WORKFLOW["jobs"]["uebernehmen"]
     # actions: write nur im Job «uebernehmen», der Workflow sonst nur lesend
     assert WORKFLOW["permissions"] == {"contents": "read"}

@@ -1,6 +1,6 @@
 <?php
 // Bausteine des Redaktionszugangs (index.php): Einmalcodes nach RFC 6238, Passkeys, Zustand, Entwürfe.
-// Ohne Ausgabe und ohne Seiteneffekte beim Einbinden; tests/redaktion_test.php prüft sie.
+// Ohne Ausgabe beim Einbinden, liest nur ki-vertrag.json; tests/redaktion_test.php prüft sie.
 
 declare(strict_types=1);
 
@@ -19,37 +19,60 @@ const PASSKEY_NAME_MAX = 40;     // Zeichen im Namen
 const CHALLENGE_TTL = 300;       // Challenge einmal gültig, 5 Minuten
 const FRESH_SECONDS = 300;       // Passkey hinzufügen oder löschen nur so lange nach einer Bestätigung
 
-// KI-Texte im Entwurf (Dashboard, docs/inhalte.md): Textarten und Sprachen wie config/texts.yaml.
-// Die Grenzen sind nur Form und Grösse; die Textregeln prüft inhalte.yml (pipeline.texts apply-draft).
-const KINDS = ['teaser', 'summary', 'summaryEasy'];
-const LANGS = ['de', 'fr', 'it'];
-// Übersteuerbare harte Regeln: review.hard_checks ohne review.not_overridable aus
-// config/texts.yaml (Probe tests/test_redaktion.py). Nur sie darf eine Freigabe übersteuern
-// (override, seit 0.19.0); NOT_OVERRIDABLE nie (ohne Satz gibt es nichts freizugeben, und die
-// Website zeigt das Zitat eines Belegs als amtlichen Wortlaut). Fest hier statt aus ki-texte.json,
-// damit die Prüfung nicht von einer fehlenden oder veralteten Dashboard-Datei abhängt.
-// person_name ist seit config/texts.yaml 0.22.0 ein Hinweis (warn) und keine harte Regel mehr.
-const HARD_CHECKS = ['sentence_without_fact', 'unknown_fact', 'fact_marker', 'wrong_language'];
-const NOT_OVERRIDABLE = ['missing_text', 'quote_not_found'];
+// KI-Texte im Entwurf (Dashboard, docs/inhalte.md): Textarten, Sprachen, harte Regeln und Grenzen
+// aus der Vertragsdatei ki-vertrag.json neben dieser Datei, erzeugt aus config/texts.yaml
+// (`monitor texts vertrag`). Fehlt sie oder ist sie ungültig, wirft das Einbinden eine
+// RuntimeException, und index.php antwortet auf alles mit 503: nie ohne Grenzen speichern.
+// Nicht aus ki-texte.json, damit die Prüfung nicht von einer fehlenden oder veralteten
+// Dashboard-Datei abhängt. Hier zählen nur Form und Grösse; die Textregeln prüft inhalte.yml
+// (pipeline.texts apply-draft).
+function ki_contract(string $file): array
+{
+    $raw = is_file($file) ? file_get_contents($file) : false;
+    $c = $raw === false ? null : json_decode($raw, true);
+    if (!is_array($c)) {
+        throw new RuntimeException('Die Vertragsdatei ki-vertrag.json fehlt oder ist nicht lesbar.');
+    }
+    $texts = fn ($v) => is_array($v) && $v !== [] && array_filter($v, fn ($x) => !is_string($x) || $x === '') === [];
+    foreach (['kinds', 'languages', 'hardChecks', 'notOverridable'] as $key) {
+        if (!$texts($c[$key] ?? null) || !array_is_list($c[$key])) {
+            throw new RuntimeException("Die Vertragsdatei ki-vertrag.json ist ungültig ($key).");
+        }
+    }
+    if (!$texts($c['sourceFields'] ?? null) || array_is_list($c['sourceFields'])) {
+        throw new RuntimeException('Die Vertragsdatei ki-vertrag.json ist ungültig (sourceFields).');
+    }
+    foreach (['maxSentenceChars', 'maxNewFacts', 'maxTranslate', 'quoteMaxChars'] as $key) {
+        if (!is_int($c[$key] ?? null) || $c[$key] < 1) {
+            throw new RuntimeException("Die Vertragsdatei ki-vertrag.json ist ungültig ($key).");
+        }
+    }
+    return $c;
+}
+
+(function (): void {
+    $c = ki_contract(__DIR__ . '/ki-vertrag.json');
+    define('KINDS', $c['kinds']);
+    define('LANGS', $c['languages']);
+    // Nie übersteuerbar: Ohne Satz gibt es nichts freizugeben, und die Website zeigt das Zitat eines
+    // Belegs als amtlichen Wortlaut. HARD_CHECKS: die übrigen harten Regeln, nur sie darf eine
+    // Freigabe übersteuern (override, seit config/texts.yaml 0.19.0).
+    define('NOT_OVERRIDABLE', $c['notOverridable']);
+    define('HARD_CHECKS', array_values(array_diff($c['hardChecks'], $c['notOverridable'])));
+    define('MAX_SENTENCE_CHARS', $c['maxSentenceChars']);   // technische Obergrenze pro Satz
+    // Neue Belege, im amtlichen Text markiert (facts im Entwurf): ref n1 bis n<MAX_NEW_FACTS>,
+    // Feld aus SOURCE_FIELDS. Ob das Zitat im Feld steht und die Mindestlänge hat, prüft review.py.
+    define('MAX_NEW_FACTS', $c['maxNewFacts']);             // neue Belege pro Geschäft
+    define('MAX_QUOTE_CHARS', $c['quoteMaxChars']);         // Zeichen pro Zitat
+    define('SOURCE_FIELDS', array_keys($c['sourceFields']));
+    // So viele Geschäfte mit Übersetzung (translate) höchstens pro Entwurf, wie in inhalte.yml
+    define('MAX_TRANSLATE', $c['maxTranslate']);
+})();
+// Grösse eines Entwurfs, nur hier geprüft
 const MAX_BUSINESSES = 50;          // Geschäfte pro Entwurf
 const MAX_EDITS = 60;               // bearbeitete Sätze pro Geschäft
 const MAX_SENTENCE_NO = 50;         // höchste Satznummer (ab 1, wie in den Befunden)
-const MAX_SENTENCE_CHARS = 1000;    // technische Obergrenze pro Satz
 const MAX_FACTS = 30;               // Belege pro Satz
-// Neue Belege, im amtlichen Text markiert (facts im Entwurf, seit config/texts.yaml 0.20.1):
-// ref n1 bis n<MAX_NEW_FACTS> (review.max_new_facts), Feld aus source.fields oder title, Zitat
-// höchstens facts.quote_max_chars Zeichen (Probe tests/test_redaktion.py und
-// tests/test_texts_hand_facts.py, wie QUOTE_MAX und MAX_NEW_FACTS in web/src/editor/kiModel.ts).
-// Ob das Zitat im Feld steht und mindestens quote_min_chars hat, prüft review.py.
-const MAX_NEW_FACTS = 30;           // neue Belege pro Geschäft
-const MAX_QUOTE_CHARS = 400;        // Zeichen pro Zitat
-const SOURCE_FIELDS = ['title', 'initialSituation', 'submittedText', 'statementOfReasons',
-    'responseProposal', 'response'];
-// fr und it nach einer Bearbeitung in de neu übersetzen (translate im Entwurf, seit
-// config/texts.yaml 0.19.4): so viele Läufe «KI-Texte» startet inhalte.yml höchstens pro
-// Entwurf (wie MAX_TRANSLATE dort und in web/src/editor/kiModel.ts, Probe
-// tests/test_inhalte_workflow.py)
-const MAX_TRANSLATE = 20;
 
 // Läufe aus dem Dashboard (POST api/lauf). KI-Texte: texte.yml, immer run und direct.
 const TEXTS_WORKFLOW = 'texte.yml';

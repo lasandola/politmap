@@ -4,10 +4,15 @@
 // Ohne React und ohne DOM, damit scripts/ki-model.test.mjs es prüfen kann. Die Regeln selbst
 // (welche Textart erscheint) rechnet die Pipeline; hier steht nur, was die Oberfläche anbietet.
 
-export const KINDS = ['teaser', 'summary', 'summaryEasy'] as const
-export type Kind = (typeof KINDS)[number]
-export const LANGS = ['de', 'fr', 'it'] as const
-export type Lang = (typeof LANGS)[number]
+// Textarten, Sprachen, nie übersteuerbare Regeln, Grenzen und Felder kommen aus der Vertragsdatei,
+// erzeugt aus config/texts.yaml (`monitor texts vertrag`, docs/inhalte.md); dieselbe Datei liest der
+// Zugang (deploy/redaktion/lib.php). Nur die Typen stehen hier (Probe scripts/ki-model.test.mjs).
+import vertrag from '../../../deploy/redaktion/ki-vertrag.json' with { type: 'json' }
+
+export type Kind = 'teaser' | 'summary' | 'summaryEasy'
+export const KINDS = vertrag.kinds as readonly Kind[]
+export type Lang = 'de' | 'fr' | 'it'
+export const LANGS = vertrag.languages as readonly Lang[]
 
 export const KIND_LABEL: Record<Kind, string> = { teaser: 'Kurztext', summary: 'Zusammenfassung', summaryEasy: 'Einfache Sprache' }
 
@@ -523,7 +528,7 @@ const isSession = (s: number) => Number.isInteger(s) && s >= 1000 && s <= 9999
 // Höchstens so viele Geschäfte mit «fr und it danach neu übersetzen» pro Entwurf: so viele
 // Läufe «KI-Texte» startet «Inhalte» nach der Übernahme (wie MAX_TRANSLATE im Zugang,
 // deploy/redaktion/lib.php, und die Grenze in .github/workflows/inhalte.yml)
-export const MAX_TRANSLATE = 20
+export const MAX_TRANSLATE = vertrag.maxTranslate
 
 // Textarten, deren deutsche Fassung im Entwurf bearbeitet ist (Text oder Löschen), ohne die, in
 // denen alle Sätze in de gelöscht sind (ohne deutschen Satz gibt es nichts zu übersetzen)
@@ -601,23 +606,15 @@ function putAdded(d: BizDraft, b: Business, e: Edit): BizDraft {
 
 // --- Neue Belege (Spec Handtext 2 und 4) --------------------------------------------------------
 
-// Grenzen wie config/texts.yaml (facts.quote_min_chars, facts.quote_max_chars) und wie im Zugang
-// (MAX_NEW_FACTS, MAX_QUOTE_CHARS in deploy/redaktion/lib.php): Ein kürzeres Zitat nur, wenn es das
+// facts.quote_min_chars, facts.quote_max_chars und review.max_new_facts: Ein kürzeres Zitat nur, wenn es das
 // ganze Feld ist (etwa der Antrag des Bundesrats «Ablehnung»). Die Pipeline prüft es noch einmal.
-export const QUOTE_MIN = 15
-export const QUOTE_MAX = 400
-export const MAX_NEW_FACTS = 30
+export const QUOTE_MIN = vertrag.quoteMinChars
+export const QUOTE_MAX = vertrag.quoteMaxChars
+export const MAX_NEW_FACTS = vertrag.maxNewFacts
 
-// Deutsche Bezeichnung der Felder des amtlichen Texts, wie source.field_labels in config/texts.yaml
+// Deutsche Bezeichnung der Felder des amtlichen Texts (source.field_labels in config/texts.yaml)
 // (Folge wie source.fields, davor der Titel); so zeigt sie das Dashboard, der Entwurf trägt den Schlüssel
-export const FIELD_LABELS: Record<string, string> = {
-  title: 'amtlicher Titel',
-  initialSituation: 'Ausgangslage',
-  submittedText: 'eingereichter Text',
-  statementOfReasons: 'Begründung',
-  responseProposal: 'Antrag des Bundesrats',
-  response: 'Stellungnahme des Bundesrats',
-}
+export const FIELD_LABELS: Record<string, string> = vertrag.sourceFields
 // «Steht so nicht …»: Feld im Dativ
 const FIELD_IN: Record<string, string> = {
   title: 'im amtlichen Titel',
@@ -1026,11 +1023,10 @@ export function keptSentences(draft: Draft, b: Business, kind: Kind, lang: Lang)
 // freigegeben (langs = hand); eine neue Freigabe fügt Sprachen hinzu, die alten bleiben mit ihrem
 // Übersteuern. Namen von Ratsmitgliedern sperren seit config/texts.yaml 0.22.0 nicht mehr
 // (Entscheid vom 19.12.2026): person_name ist ein Hinweis (warn), keine harte Regel.
-// Nie übersteuerbar, wie review.not_overridable in config/texts.yaml (Proben: scripts/ki-model.test.mjs
-// gegen die Konfiguration, tests/redaktion_test.php gegen NOT_OVERRIDABLE im Zugang): Ohne Satz gibt
+// Nie übersteuerbar (review.not_overridable in config/texts.yaml): Ohne Satz gibt
 // es nichts freizugeben, und die Website zeigt das Zitat eines Belegs als amtlichen Wortlaut (die
 // Nachrechnung sperrt es ohnehin)
-export const NO_OVERRIDE: readonly string[] = ['missing_text', 'quote_not_found']
+export const NO_OVERRIDE: readonly string[] = vertrag.notOverridable
 const QUOTE_CHECK = 'quote_not_found'
 const MISSING_CHECK = 'missing_text'
 export interface ApproveOption {

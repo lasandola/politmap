@@ -350,7 +350,7 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   (Session wie die Laufknöpfe, die neuste des Geschäfts; nur Textarten mit Bearbeitung in de und
   gesetztem Häkchen; `withTranslate`, `setTranslate` in `kiModel.ts`), die Wahl selbst
   (`noTranslate`) nur im Editor. Höchstens 20 Geschäfte mit Übersetzung pro Entwurf
-  (`MAX_TRANSLATE`, gleich im Zugang und in `inhalte.yml`); sonst speichert «Speichern» nicht und
+  (`MAX_TRANSLATE`, `review.max_translate` in `config/texts.yaml`, gleich im Zugang und in `inhalte.yml`); sonst speichert «Speichern» nicht und
   sagt es. Nach dem Speichern sagt das Band im Geschäft «fr und it werden danach neu übersetzt»
   mit den Textarten, und das Geschäft bleibt wie nach einem KI-Lauf bis zum Neuladen der Seite
   gesperrt (die Übersetzung ändert die Datei noch einmal; ein Entwurf auf dem Stand dazwischen
@@ -399,13 +399,9 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   eine aus `NOT_OVERRIDABLE`, und je Sprache einmal; `translate` nur mit `session` 1000 bis 9999
   und `kinds` aus `KINDS`, je einmal, jede mit einer Bearbeitung in de im selben Entwurf und nicht
   abgelehnt oder aufgehoben, höchstens `MAX_TRANSLATE` Geschäfte, `translate_order`) und startet
-  «Inhalte» wie bei den Seitentexten. `HARD_CHECKS` (die übersteuerbaren harten Regeln) und `NOT_OVERRIDABLE` stehen fest
-  im Zugang (wie `KINDS` und `LANGS`), nicht aus `ki-texte.json` gelesen, damit die Prüfung auch ohne
-  oder mit veralteter Dashboard-Datei gleich bleibt; `tests/test_redaktion.py` vergleicht sie mit
-  `review.hard_checks` ohne `review.not_overridable` bzw. mit `review.not_overridable` in
-  `config/texts.yaml` (`MAX_QUOTE_CHARS` und `SOURCE_FIELDS` mit `facts.quote_max_chars` und
-  `source.fields`), `tests/redaktion_test.php` `NOT_OVERRIDABLE` mit `NO_OVERRIDE` in
-  `kiModel.ts` (ebenso die Grenzen und Felder neuer Belege). Ob neue Sätze lückenlos hinten
+  «Inhalte» wie bei den Seitentexten. `HARD_CHECKS` (die übersteuerbaren harten Regeln), `NOT_OVERRIDABLE`,
+  `KINDS`, `LANGS`, `SOURCE_FIELDS` und die Grenzen kommen aus der Vertragsdatei (unten), nicht aus
+  `ki-texte.json`, damit die Prüfung auch ohne oder mit veralteter Dashboard-Datei gleich bleibt. Ob neue Sätze lückenlos hinten
   anhängen, kann der Zugang nicht prüfen (er kennt die Zahl der Sätze nicht); das tun
   `apply-draft.mjs` und die Pipeline. Das Dashboard schickt im `override` nur Regeln mit aktuellem hartem Befund; die Pipeline behält beim Übernehmen ohnehin nur
   Übersteuern einer Regel, die dann einen Befund fail für diese Textart und Sprache hat. Wartet schon eine Übernahme «Inhalte», startet der Zugang nichts (409, ein neuer Start
@@ -517,6 +513,27 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   und den Datenlauf. Nach main kommen KI-Texte nur über «Inhalte» mit denselben Prüfungen. «Inhalte»
   startet `texte.yml` nur mit geprüften Werten aus der Pipeline, höchstens 20 Mal pro Entwurf
   (etwa 0.2 Rappen pro Textart; Kostendeckel wie bei jedem Lauf).
+
+### Vertragsdatei
+
+`deploy/redaktion/ki-vertrag.json` nennt die Grenzen und harten Regeln der KI-Texte für alle, die
+kein YAML lesen: Zugang (`lib.php`), Editor (`kiModel.ts`) und `web/scripts/apply-draft.mjs`.
+Quelle ist nur `config/texts.yaml`; die Datei ist erzeugt und eingecheckt.
+
+- **Ändern:** Wert und Version in `config/texts.yaml` anpassen, `uv run monitor texts vertrag`
+  ausführen, beide Dateien einchecken. `tests/test_texts_vertrag.py` ist rot, solange sie nicht passt.
+- **Inhalt:** `kinds`, `languages`, `hardChecks`, `notOverridable` (`review`), `maxSentenceChars`,
+  `maxNewFacts`, `maxTranslate` (`review.max_*`), `quoteMinChars`, `quoteMaxChars` (`facts`),
+  `sourceFields` (Feld und Bezeichnung, `title` zuerst). Zielwerte und Grenzen pro Textart
+  (`limits`: Zeichen, Anzahl Sätze) stehen nicht darin: Nur die Pipeline prüft sie.
+- **Auf dem Hosting** liegt sie neben `lib.php` (`REDAKTION_FILES` in `deploy/site.py`). Fehlt sie
+  oder ist sie ungültig, antwortet die ganze Redaktion mit 503 und einer Meldung und speichert
+  nichts. Abhilfe: Workflow «Website» neu starten.
+- **Von Hand gleich halten** (derselbe Test vergleicht): `MAX_TRANSLATE` und die Textarten in
+  `inhalte.yml`, die Textarten in `texte.yml`, `deploy/textbefunde.py` und
+  `pipeline/export/texts.py`; die Typen `Kind` und `Lang` in `kiModel.ts` (`ki-model.test.mjs`).
+- Nur im Zugang stehen die Grössen eines Entwurfs (`MAX_BUSINESSES`, `MAX_EDITS`,
+  `MAX_SENTENCE_NO`, `MAX_FACTS`).
 
 ## Seite Status
 

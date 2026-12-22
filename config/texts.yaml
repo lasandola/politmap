@@ -222,7 +222,10 @@
 #        den Angaben zur Abstimmung; feste Begriffe der Übersetzung (translate.terms). Prompts
 #        des Probelaufs 4. Ändert keinen KI-Text zu Geschäften, keine Prüfung dort, keine
 #        Kennzahl.
-version: "0.24.0"
+# 0.24.1 Vertragsdatei für Zugang und Editor (deploy/redaktion/ki-vertrag.json, erzeugt mit
+#        `monitor texts vertrag`, docs/inhalte.md). Neu hier nur review.max_translate, Wert wie
+#        bisher in Zugang, Editor und inhalte.yml. Ändert keinen Text, keine Prüfung, keine Prompts.
+version: "0.24.1"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -566,6 +569,10 @@ review:
   # markiert, Verweise n1 bis n30). Kein Prüfwert der Texte: Länge eines Zitats wie bei jedem
   # Beleg aus facts (quote_min_chars, quote_max_chars).
   max_new_facts: 30
+  # Höchstzahl Geschäfte pro Entwurf, deren fr und it danach neu übersetzt werden (seit 0.19.4,
+  # hier seit 0.24.1). Zugang und Dashboard lesen sie aus der Vertragsdatei, inhalte.yml nennt sie
+  # als MAX_TRANSLATE (Probe tests/test_texts_vertrag.py). Kein Prüfwert der Texte.
+  max_translate: 20
   # Deutsche Bezeichnungen im Dashboard (pipeline/texts/dashboard.py), ohne Einfluss auf Texte.
   kind_labels:
     teaser: Kurztext

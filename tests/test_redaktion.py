@@ -1068,6 +1068,33 @@ def test_login_totp_recovery_and_lock(site):
     assert f.request("/redaktion/api/session")[0] == 401
 
 
+@pytest.mark.parametrize("content", [None, "{}"])
+def test_without_contract_nothing_works(site, content):
+    """Fehlt die Vertragsdatei der KI-Texte oder ist sie ungültig, antwortet jede Adresse mit 503
+    und klarer Meldung: kein Entwurf entsteht, kein Lauf startet."""
+    base, data = site
+    c, _, _ = set_up(base, data)
+    session = json.loads(c.request("/redaktion/api/session")[2])
+    file = data.parent / "httpdocs" / "redaktion" / "ki-vertrag.json"
+    good = file.read_text("utf-8")
+    if content is None:
+        file.unlink()
+    else:
+        file.write_text(content, "utf-8")
+    page = json.loads((ROOT / "web/src/content/seiten/about.json").read_text("utf-8"))
+    body = json.dumps({"files": {"about": page}, "base": {"about": "a" * 64}}).encode()
+    headers = {"Content-Type": "application/json", "X-CSRF-Token": session["csrf"]}
+    status, _, text = c.request("/redaktion/api/publish", body, headers)
+    assert status == 503 and "ki-vertrag.json" in json.loads(text)["error"]
+    status, _, html = c.request("/redaktion/")
+    assert status == 503 and "nichts wurde gespeichert" in html
+    assert str(data.parent) not in text + html
+    assert FakeGitHub.dispatches == [] and not list(data.glob("entwuerfe/*"))
+    # Gegenprobe: Mit der Datei geht derselbe Entwurf durch
+    file.write_text(good, "utf-8")
+    assert c.request("/redaktion/api/publish", body, headers)[0] == 200
+
+
 def test_missing_folder_is_reported(tmp_path):
     env = {
         **os.environ,

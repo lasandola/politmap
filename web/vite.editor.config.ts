@@ -177,7 +177,13 @@ function localApi(): Plugin {
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? '/redaktion/' : '/',
   plugins: [react(), localApi()],
-  server: { port: 5174, strictPort: true, watch: { ignored: [`${seiten}/**`] } },
+  server: {
+    port: 5174,
+    strictPort: true,
+    watch: { ignored: [`${seiten}/**`] },
+    // Vertragsdatei der KI-Texte liegt beim Zugang (kiModel.ts), sonst nichts ausserhalb von web/
+    fs: { allow: ['.', '../deploy/redaktion/ki-vertrag.json'] },
+  },
   build: {
     outDir: 'dist-editor',
     emptyOutDir: true,
