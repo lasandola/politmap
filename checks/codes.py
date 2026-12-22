@@ -84,7 +84,8 @@ CODES: dict[str, Code] = {
     ),
     "rules_version_inner": _error("Regelversion im Export doppelt und verschieden."),
     "rules_version_old": _warning(
-        "Mit --rules-from-export: Export rechnet mit älterem Regelstand als rules.yaml."
+        "Export rechnet mit älterem Regelstand als rules.yaml (mit --rules-from-export, oder "
+        "Bericht einer früheren Legislatur, die ihre Regeln behält)."
     ),
     "source_name": _error("Name der Quelle fehlt."),
     "downloaded_at": _error("Downloadzeitpunkt der Quelle fehlt oder ist ungültig."),
@@ -141,6 +142,23 @@ CODES: dict[str, Code] = {
     "example_vote_ambiguous": _warning(
         "Beispielabstimmung: mehrere Mehrheiten gleich häufig, die Regel legt keine Folge fest."
     ),
+    "axis_undetermined": _error(
+        "Achse nach der Methode nicht bestimmbar: Es dürfte keinen Bericht geben."
+    ),
+    "empty_session": _error(
+        "Session ohne Abstimmungen des Rats steht in der Achsengrundlage (axisSessions)."
+    ),
+    "previous_not_recomputed": _several(
+        "error",
+        "warning",
+        meaning="Berichte einer früheren Legislatur (fürs Band der Vorlegislatur im Ordner) ohne "
+        "Rohdaten oder Legislaturbericht: nur Invarianten. Fehler mit --require-raw.",
+    ),
+    # Leere Ausschnitte
+    "empty_scope": _error(
+        "Ausschnitt ohne gezählte Abstimmung: Feld nicht 0, null oder leer wie in der Tabelle der "
+        "Methode, oder Bericht, den es nicht geben dürfte."
+    ),
     # Invarianten der Bilanz
     "totals_sum": _error("Gezählte und gefilterte ergeben nicht alle Abstimmungen."),
     "totals_votes": _error("Anzahl Abstimmungen stimmt nicht mit der Liste."),
@@ -164,9 +182,19 @@ CODES: dict[str, Code] = {
     "excluded_group_listed": _error("Ausgeschlossene Fraktion trotzdem ausgewertet."),
     "no_group_listed": _error("Fraktionslose als Fraktion ausgewertet."),
     "seats_sum": _error("Mehr Fraktionssitze als Ratssitze."),
-    "center": _error("Nicht genau eine Fraktion ist Zentrum, oder nicht die aus axis."),
+    "center": _error(
+        "axis.centerGroup ist nicht die sitzgewichtete Median-Fraktion oder nicht auf der Seite "
+        "center, oder axis.center nicht ihre Koordinate."
+    ),
     "side": _error("Seite einer Fraktion passt nicht zur Achsenposition."),
-    "axis_order": _error("axisOrder passt nicht zur Achsenposition."),
+    "axis_order": _error(
+        "axisOrder passt nicht zur Achsenposition oder zur Folge der Liste, oder gleich liegende "
+        "Fraktionen stehen nicht in der festen Folge."
+    ),
+    "bootstrap": _error(
+        "centerBootstrap oder orderStability: falsche Schlüssel oder Folge, kein Anteil, Summe "
+        "nicht 1."
+    ),
     "axis_orientation": _error("Fraktion, die die Achse ausrichtet, liegt nicht rechts."),
     "cross_because": _error("Lagerübergreifend ohne Begründung oder umgekehrt."),
     "cross_sides": _error("Begründung für lagerübergreifend nennt nicht links und rechts."),
@@ -234,11 +262,11 @@ CODES: dict[str, Code] = {
     "pattern_per_business": _error("Muster pro Geschäft (perBusinessEqual) weichen ab."),
     "vote_pattern": _error("Muster einer einzelnen Abstimmung weicht ab."),
     "pattern_scale": _error("Band (Massstab) neben einer Kernzahl weicht ab."),
-    "pattern_scale_unverified": _warning(
-        "Band der Vorlegislatur nicht nachgerechnet: deren Sessionsberichte fehlen im Lauf."
+    "pattern_scale_unverified": _error(
+        "Berichte der Vorlegislatur fehlen im Lauf, Band nicht nachrechenbar."
     ),
-    "pattern_scale_previous_missing": _warning(
-        "Band aus der Vorlegislatur wäre möglich, fehlt im Export."
+    "pattern_scale_previous_missing": _error(
+        "Band aus der Vorlegislatur ist nach der Methode nötig, fehlt im Export."
     ),
     "pattern_field_unchecked": _warning(
         "Feld bei Muster und Massstab, das checks/patterns.py nicht nachrechnet."
@@ -291,6 +319,13 @@ CODES: dict[str, Code] = {
         "Berichte erfüllen die Voraussetzungen von combine nicht (doppelt, Dateiname passt nicht "
         "zum Inhalt, Kopfangaben oder Version der Themenfelder verschieden, nicht lesbar)."
     ),
+    "combined_rules": _several(
+        "error",
+        "warning",
+        meaning="Verschiedene Regelversion oder verschiedener Inhalt der Regeln innerhalb einer "
+        "Legislatur, Version doppelt und verschieden, oder Bericht ohne Legislatur. Warnung nur "
+        "ohne Dateien beider Räte (vor combine).",
+    ),
     "combined_missing": _error(
         "Abgeleitete Datei fehlt (Session, Legislatur, Schale, Stories, Stand)."
     ),
@@ -330,8 +365,8 @@ CODES: dict[str, Code] = {
     ),
     "stand_format": _error("stand-<id>.json nicht im kompakten Format des Suchindex."),
     "stand_rules": _error(
-        "Block stand der Regeln: Schlüssel in mehr als einer Klasse oder zugleich unter "
-        "procedural_keys oder entry_keys."
+        "Block stand der Regeln unvollständig, oder Schlüssel in mehr als einer Klasse oder "
+        "zugleich unter procedural_keys oder entry_keys."
     ),
     "stand_contradiction": _info(
         "Geschäfte mit einem Entwurf, der nach den Beschlüssen offen, amtlich aber erledigt ist "
@@ -388,7 +423,7 @@ CODES: dict[str, Code] = {
     ),
     "stories_input": _error(
         "Datei da, obwohl combine abbrechen müsste (Tag einer Abstimmung nicht in sittingDays, "
-        "Geschäft ohne Eintrag mit Nummer, unbekanntes Themenfeld)."
+        "Geschäft ohne Eintrag mit Nummer, unbekanntes Themenfeld, Block stories unvollständig)."
     ),
     # Dringlichkeit in beiden Räten
     "urgency_other_council": _warning(

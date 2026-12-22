@@ -15,6 +15,7 @@ geprüfte erste (docs/texte.md, «Zurückgehalten von checks»).
 """
 
 import json
+import re
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -30,12 +31,12 @@ from .export.patterns import (
     pattern_types,
     per_session,
     ranking_change,
+    scale_pool,
     top_patterns,
 )
 from .export.patterns import values as pattern_values
 from .export.session import (
     build_report,
-    is_head,
     session_scope,
     session_slug,
     write_council_index,
@@ -43,6 +44,7 @@ from .export.session import (
     write_report,
 )
 from .export.texts import BusinessTexts
+from .metrics.axis import AxisUndetermined
 from .metrics.coalitions import SessionAnalysis, analyze
 from .paths import CLEAN, DB, RAW
 from .schedule import load_schedule
@@ -51,6 +53,15 @@ from .transform import parl_ws as transform
 
 ZURICH = ZoneInfo("Europe/Zurich")
 LEGISLATURE_TITLE = {"de": "{n}. Legislatur", "fr": "{n}e législature", "it": "{n}a legislatura"}
+
+
+class BuildError(RuntimeError):
+    """Der Export wäre falsch oder unvollständig: Abbruch, bevor etwas geschrieben ist."""
+
+
+class NothingToCompute(RuntimeError):
+    """Kein Fehler: Die Legislatur hat (noch) nichts, woraus sich eine Bilanz rechnen liesse
+    (docs/methode.md, «Leere Ausschnitte»). Es entsteht kein Export."""
 
 
 def today() -> date:
@@ -88,7 +99,7 @@ def snapshot_for(council: Council, session: dict, refresh: bool = False) -> Path
     try:
         return parl_ws.fetch_session_record(council, session)
     except parl_ws.NoVotesError as err:
-        print(f"{err}, übersprungen")
+        print(err)
         return None
 
 
@@ -223,23 +234,132 @@ def _previous(previous_dir: Path | None, report_id: str) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _nothing(
+    council: Council, legislature: int, reason: str, previous_dir: Path | None, out_dir: Path
+) -> RuntimeError:
+    """«Nichts zu rechnen», ausser die Legislatur ist schon einmal gerechnet: Dann fehlen Daten,
+    und das ist ein Fehler."""
+    name = f"{legislature_slug(council, legislature)}.json"
+    text = f"{council.code}, Legislatur {legislature}: {reason}"
+    if any(d is not None and (d / name).exists() for d in (previous_dir, out_dir)):
+        return BuildError(f"{text}, aber es gibt schon einen Bericht {name}: Daten unvollständig")
+    return NothingToCompute(text)
+
+
+def _published_sessions(
+    council: Council, legislature: int, listed: set[int], dirs: list[Path | None]
+) -> set[str]:
+    """Sessionen der Legislatur, die schon einen Bericht haben (letzter Release, Ausgabeordner).
+
+    Laut Legislaturbericht (sessions) oder als Datei <rat>-<id>.json: Steht die ID in der
+    Sessionsliste der Legislatur (listed), genügt die Datei, sonst entscheidet ihr Feld
+    legislature. So fällt auch eine Session auf, die in der Liste fehlt."""
+    name = re.compile(rf"^{re.escape(council.slug)}-(\d+)\.json$")
+    out: set[str] = set()
+    for folder in dirs:
+        if folder is None:
+            continue
+        out |= _listed_sessions(council, legislature, folder)
+        for path in folder.glob(f"{council.slug}-*.json"):
+            if not (m := name.match(path.name)):
+                continue
+            if int(m[1]) not in listed:
+                try:
+                    if json.loads(path.read_text(encoding="utf-8"))["legislature"] != legislature:
+                        continue
+                except (OSError, ValueError, KeyError, TypeError):
+                    continue  # nicht zuzuordnen; der Legislaturbericht nennt seine Sessionen
+            out.add(path.stem)
+    return out
+
+
+def _require_published(
+    council: Council, legislature: int, published: set[str], present: set[str], reason: str
+) -> None:
+    """Eine Session mit Bericht darf nicht still von der Website verschwinden."""
+    if lost := sorted(published - present):
+        raise BuildError(
+            f"{council.code}, Legislatur {legislature}: {', '.join(lost)} {reason}, aber es gibt "
+            "schon einen Bericht (letzter Release oder Ausgabeordner): Daten unvollständig"
+        )
+
+
+def _check_refresh(
+    council: Council, legislature: int, refresh: frozenset[int], listed: set[int], used: set[int]
+) -> None:
+    """--refresh: IDs ausserhalb der Legislatur sind ein Fehler, sonst bliebe ein Tippfehler
+    unbemerkt. Noch nicht begonnene oder nicht aufgenommene Sessionen nur melden."""
+    if unknown := sorted(refresh - listed):
+        raise BuildError(
+            f"{council.code}: --refresh {' '.join(map(str, unknown))} gehört nicht zu den "
+            f"Sessionen der Legislatur {legislature}"
+        )
+    if unused := sorted(refresh - used):
+        print(
+            f"{council.code}: --refresh {' '.join(map(str, unused))} ohne Wirkung (noch nicht "
+            f"begonnen oder vor Session {council.first_complete_session})"
+        )
+
+
 def _previous_legislature_pool(
-    council: Council, legislature: int, out_dir: Path, patterns: list[frozenset[str]]
+    council: Council,
+    legislature: int,
+    out_dir: Path,
+    patterns: list[frozenset[str]],
+    needed_by: list[str],
 ) -> list[dict]:
     """Sessionsberichte der Vorlegislatur im Ausgabeordner, für den Massstab zu Beginn einer
-    Legislatur (weniger als scale.min_sessions abgeschlossene Sessionen). Fehlen sie, gibt es
-    dann kein Band."""
-    pool = []
+    Legislatur (weniger als scale.min_sessions Sessionen fürs Band).
+
+    needed_by: Sessionen, deren Band die Vorlegislatur braucht. Ist die Vorlegislatur aufgenommen
+    (councils.yaml, first_legislature), müssen ihre Berichte dann vollständig da und lesbar sein,
+    sonst Abbruch statt still ohne Band."""
+    before = legislature - 1
+    session_name = re.compile(rf"^{re.escape(council.slug)}-\d+\.json$")
+    pool, unreadable = [], []
     for path in sorted(out_dir.glob(f"{council.slug}-*.json")):
-        if is_head(path.name):
+        if not session_name.match(path.name):
             continue
         try:
             report = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        if report.get("kind") == "session" and report.get("legislature") == legislature - 1:
-            pool.append(pattern_values(report, patterns))
+            if report.get("kind") == "session" and report.get("legislature") == before:
+                pool.append(pattern_values(report, patterns))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            unreadable.append(path.name)
+    if not needed_by or before < council.first_legislature:
+        return pool
+    problem = None
+    if unreadable:
+        problem = f"nicht lesbar: {', '.join(unreadable)}"
+    elif not pool:
+        problem = f"keine Sessionsberichte der Legislatur {before} in {out_dir}"
+    elif missing := _listed_sessions(council, before, out_dir) - {v["id"] for v in pool}:
+        problem = f"es fehlen: {', '.join(sorted(missing))}"
+    if problem:
+        raise BuildError(
+            f"{council.code}, Legislatur {legislature}: Das Band von {', '.join(needed_by)} "
+            f"braucht die Berichte der Vorlegislatur, {problem}"
+        )
     return pool
+
+
+def _listed_sessions(council: Council, legislature: int, out_dir: Path) -> set[str]:
+    """Sessionen laut Legislaturbericht im Ausgabeordner; ohne lesbaren Bericht leer."""
+    try:
+        path = out_dir / f"{legislature_slug(council, legislature)}.json"
+        return set(json.loads(path.read_text(encoding="utf-8"))["sessions"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return set()
+
+
+def _needs_previous(pool: list[dict], rules: Rules) -> list[str]:
+    """Sessionen mit genug gezählten Abstimmungen für ein Band, aber zu wenig eigenen Sessionen
+    davor (scale.min_sessions)."""
+    return [
+        v["id"]
+        for v in pool
+        if v["counted"] and not v["belowMinimum"] and scale_pool(pool, [], v, rules) is None
+    ]
 
 
 def build_legislature(
@@ -257,7 +377,11 @@ def build_legislature(
     withhold: Textbefunde von checks (export.texts.load_withhold), diese Textarten fehlen.
     reuse: Eingaben eines früheren Laufs (reused_run); dann gelten dessen Sessionsliste und
     Stichtag, nichts wird geladen (kein Aufruf der Schnittstelle), refresh gilt nicht, und jede
-    Session aus reuse muss zur Legislatur gehören."""
+    Session aus reuse muss zur Legislatur gehören.
+    Eine Session mit Bericht im letzten Release oder im Ausgabeordner, die jetzt leer ist oder in
+    der Sessionsliste fehlt, ist ein BuildError, ebenso eine Refresh-ID ausserhalb der Legislatur.
+    NothingToCompute: nichts zu rechnen, BuildError: Bericht wäre falsch; beides, bevor im
+    Ausgabeordner etwas geschrieben ist."""
     if reuse is None:
         sessions_all = parl_ws.list_sessions(legislature)
         as_of = today()
@@ -268,15 +392,28 @@ def build_legislature(
         for s in sessions_all
         if s["legislature"] == legislature
     )
-    sessions = [
+    begun = [
         s
         for s in sessions_all
-        if s["legislature"] == legislature
-        and s["id"] >= council.first_complete_session
-        and date.fromisoformat(str(s["start"])[:10]) <= as_of
+        if s["legislature"] == legislature and date.fromisoformat(str(s["start"])[:10]) <= as_of
     ]
+    sessions = [s for s in begun if s["id"] >= council.first_complete_session]
+    listed = {int(s["id"]) for s in sessions_all if s["legislature"] == legislature}
+    if reuse is None:
+        _check_refresh(council, legislature, refresh, listed, {int(s["id"]) for s in sessions})
+    published = _published_sessions(council, legislature, listed, [previous_dir, out_dir])
+    _require_published(
+        council, legislature, published,
+        {session_slug(council.code, s["id"]) for s in sessions},
+        "fehlt unter den begonnenen Sessionen der Sessionsliste",
+    )  # fmt: skip
+    if not begun:
+        raise _nothing(council, legislature, "noch keine Session begonnen", previous_dir, out_dir)
     if not sessions:
-        raise RuntimeError(f"{council.code}: keine Sessionen mit Daten in Legislatur {legislature}")
+        raise BuildError(
+            f"{council.code}, Legislatur {legislature}: keine Session mit vollständigen "
+            f"Namenslisten (ab {council.first_complete_session})"
+        )
 
     parts: list[tuple[dict, Path, dict[str, pl.DataFrame]]] = []
     # abstimmungen.json (Vorabfrage, votecheck): Kennungen jeder in diesem Lauf neu geladenen
@@ -294,26 +431,45 @@ def build_legislature(
                 print(f"{council.code} {s['name']}: Snapshot {folder.name} aus dem früheren Lauf")
         else:
             folder = snapshot_for(council, s, refresh=s["id"] in refresh)
-        if folder is None:
+        tables = None
+        if folder is not None:
+            if folder.name >= started:
+                vote_ids[int(s["id"])] = parl_ws.snapshot_vote_ids(council, folder)
+            try:
+                tables = transform.load_session(folder, council)
+            except transform.NoVotes:
+                pass
+        else:
             vote_ids[int(s["id"])] = []
+        if tables is None:
+            print(f"{council.code} {s['name']}: keine Abstimmungen, kein Bericht")
             continue
-        if folder.name >= started:
-            vote_ids[int(s["id"])] = parl_ws.snapshot_vote_ids(council, folder)
-        tables = transform.load_session(folder, council)
         transform.write_clean(tables, CLEAN / council.slug / folder.parent.name, DB)
         parts.append((s, folder, tables))
         print(f"{council.code} {s['name']}: {tables['votes'].height} Abstimmungen geprüft")
         _log_present(tables)
 
+    _require_published(
+        council, legislature, published,
+        {session_slug(council.code, s["id"]) for s, _, _ in parts},
+        "ohne Abstimmungen",
+    )  # fmt: skip
     if not parts:
-        raise RuntimeError(f"{council.code}: keine Abstimmungen in Legislatur {legislature}")
+        raise _nothing(council, legislature, "noch keine Abstimmungen", previous_dir, out_dir)
     leg_id = legislature_slug(council, legislature)
     combined = combine([t for _, _, t in parts])
-    # Sitze aus der letzten Session: Über die ganze Legislatur gezählt, kämen Nachfolger
-    # zu den Ausgeschiedenen hinzu.
-    leg = analyze(
-        combined["votes"], combined["ballots"], rules, seat_ballots=parts[-1][2]["ballots"]
+    # Sitze aus der letzten Session mit Einzelstimmen: Über die ganze Legislatur gezählt, kämen
+    # Nachfolger zu den Ausgeschiedenen hinzu.
+    seat_ballots = next(
+        (t["ballots"] for _, _, t in reversed(parts) if not t["ballots"].is_empty()), None
     )
+    if seat_ballots is None:
+        raise BuildError(f"{council.code}, Legislatur {legislature}: keine Einzelstimmen")
+    try:
+        leg = analyze(combined["votes"], combined["ballots"], rules, seat_ballots=seat_ballots)
+    except AxisUndetermined as e:
+        reason = f"Achse nicht bestimmbar ({e})"
+        raise _nothing(council, legislature, reason, previous_dir, out_dir) from None
 
     # Die Achse der laufenden Legislatur beruht auf diesen Sessionen (Supervision L1).
     axis_sessions = [session_slug(council.code, s["id"]) for s, _, _ in parts]
@@ -375,7 +531,9 @@ def build_legislature(
     patterns = top_patterns(leg_report, rules.get("patterns", "count"))
     types = pattern_types(leg_report)
     pool = [pattern_values(r, patterns) for r in session_reports]
-    previous_pool = _previous_legislature_pool(council, legislature, out_dir, patterns)
+    previous_pool = _previous_legislature_pool(
+        council, legislature, out_dir, patterns, _needs_previous(pool, rules)
+    )
     for report in session_reports:
         add_patterns(report, patterns, leg_id, rules, pool, previous_pool, types)
         track(report)

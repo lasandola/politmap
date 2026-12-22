@@ -10,6 +10,8 @@ uv run python -m deploy shells <dist>               Kopien von index.html entfer
 uv run python -m deploy topics <dist>               Berichte der Sachbereiche entfernen (D33)
 uv run python -m deploy redaktion <dist> <editor> <zugang>  Redaktionszugang nach dist/redaktion/
 uv run python -m deploy check-release <Tag> <Ordner> Inhalt passt zum Rat im Tag
+uv run python -m deploy check-rules <Ordner> <Tag> …
+                                                    Beide Räte mit denselben Regeln gerechnet?
 uv run python -m deploy status <Tag> … --out <Datei> --commit … --fingerprint … --trigger …
 uv run python -m deploy abruf <Ordner> … --out <Datei>  data/abruf.json (laufende Sessionen)
 python3 -m deploy prune-releases --releases <Datei> --tags <Datei> --live <status.json>
@@ -54,6 +56,7 @@ from .site import (
     add_redaktion,
     apply_csp,
     check_release,
+    check_rules,
     fingerprint,
     from_main,
     live_releases,
@@ -81,6 +84,9 @@ def main() -> int:
     r = sub.add_parser("check-release", help="Inhalt eines Releases gegen den Rat im Tag prüfen")
     r.add_argument("tag")
     r.add_argument("folder", type=Path)
+    cr = sub.add_parser("check-rules", help="Regeln der Releases beider Räte vergleichen (M9.20)")
+    cr.add_argument("folder", type=Path, help="Ordner mit <Tag>/berichte/ pro Release")
+    cr.add_argument("tags", nargs="+")
     h = sub.add_parser("shells", help="Byte-gleiche Kopien von index.html entfernen")
     h.add_argument("dist", type=Path)
     tp = sub.add_parser("topics", help="Berichte der Sachbereiche entfernen, keine Seite lädt sie")
@@ -218,6 +224,8 @@ def main() -> int:
         for error in errors:
             print(f"::error::{error}", file=sys.stderr)
         return 1 if errors else 0
+    elif args.command == "check-rules":
+        return _check_rules(args)
     elif args.command == "shells":
         removed = prune_shells(args.dist)
         print(f"Adress-Hüllen: {removed} Kopien von index.html entfernt", file=sys.stderr)
@@ -311,6 +319,26 @@ def _append(env: str, text: str) -> None:
     if path:
         with open(path, "a", encoding="utf-8") as f:
             f.write(text if text.endswith("\n") else text + "\n")
+
+
+# Was bei verschiedenen Regeln zu tun ist (docs/betrieb.md, Notfall)
+RULES_ACTION = (
+    "Nichts hochgeladen, online bleibt der letzte gute Stand. Zu tun: den Rat mit den älteren "
+    "Regeln mit denselben Regeln neu rechnen. Ist sein Datenlauf rot, zuerst die Ursache beheben; "
+    "danach Actions → Zeitplan → Run workflow mit publish (rechnet beide Räte) oder den nächsten "
+    "Termin abwarten. Einzelheiten: docs/betrieb.md, Notfall, «Verschiedene Regeln»."
+)
+
+
+def _check_rules(args) -> int:
+    lines, errors = check_rules({tag: args.folder / tag / "berichte" for tag in args.tags})
+    print("\n".join(lines))
+    for error in errors:
+        print(f"::error title=Regelversion::{error}. {RULES_ACTION}")
+    if errors:
+        text = "\n".join(f"- {e}" for e in errors)
+        _append("GITHUB_STEP_SUMMARY", f"## Regelversion\n\n{text}\n\n{RULES_ACTION}")
+    return 1 if errors else 0
 
 
 def _klasse(args) -> int:

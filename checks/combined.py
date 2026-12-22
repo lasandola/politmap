@@ -30,6 +30,7 @@ from .config import Rules, council_slugs, load_rules
 from .export_schema import json_type
 from .files import JsonFiles
 from .findings import Findings, TextTarget
+from .leg_rules import LegislatureRules, is_input, legislature_rules
 from .open_businesses import OpenFile, is_open, load_open, newer_version
 from .stand import StandRules, business_stand, compact, expected_stand_file
 
@@ -610,14 +611,19 @@ def _with_version(src: Rep, bid: int, opens: list[OpenFile]) -> tuple[dict, obje
 
 
 def expected_business(
-    bid: int, stations: list[Rep], councils: list[str], opens: list[OpenFile], rules: StandRules
+    bid: int,
+    stations: list[Rep],
+    councils: list[str],
+    opens: list[OpenFile],
+    rules: StandRules | None,
 ) -> dict:
+    """rules None: Block stand nicht lesbar (stand_rules), der Stand wird nicht verglichen."""
     stations = sorted(stations, key=lambda r: _station_key(r, bid))
     with_entry = [r for r in stations if r.entry(bid) is not None]
     if with_entry:
         src = max(with_entry, key=lambda r: r.youngest_key)
         business, as_of = _with_version(src, bid, opens)
-        stand = business_stand(business, rules)[0]
+        stand = SKIP if rules is None else business_stand(business, rules)[0]
         labels = {f.get("id"): f.get("label") for f in src.fields()}
         source = {"name": (src.doc.get("source") or {}).get("name"), "report": src.id}
         topic_fields = [
@@ -750,7 +756,7 @@ def expected_files(folder: Path, by_path: dict[Path, dict]) -> dict[str, dict]:
     out = {f"session-{sid}.json": doc for sid, doc in sessions.items()}
     for n, group in _leg_inputs(folder, by_path, _Out(Findings(), str(folder))).items():
         out[f"legislature-{n}.json"] = expected_legislature(n, group, sessions)
-    rules = load_rules()
+    rules = folder_rules(folder, by_path).stand()
     entries = expected_businesses(by_business, load_open(folder), rules)
     stands = _stands(entries)
     for sid, group in by_session.items():
@@ -769,14 +775,42 @@ def expected_files(folder: Path, by_path: dict[Path, dict]) -> dict[str, dict]:
     return out
 
 
+def folder_rules(
+    folder: Path, by_path: dict[Path, dict], current: Rules | None = None
+) -> LegislatureRules:
+    """Regeln pro Legislatur aus allen Sessions- und Legislaturberichten des Ordners."""
+    patterns = (report_file_pattern(), legislature_file_pattern())
+    docs = {p.name: doc for p, doc in by_path.items() if is_input(folder, p, doc, patterns)}
+    return legislature_rules(docs, current or load_rules())
+
+
+def _check_rules(rules: LegislatureRules, folder: Path, findings: Findings, built: bool) -> None:
+    """Widersprüche der Regeln. Ohne abgeleitete Dateien (Lauf eines Rats vor combine) eine
+    Warnung: combine bräche ab, falsche Dateien gibt es noch keine."""
+    for p in rules.problems:
+        findings.add("P4", "error" if built else "warning", "combined_rules",
+                     f"{folder.name}/{p.where}", f"{p.message} (combine bricht ab)",
+                     expected=p.expected, actual=p.actual)  # fmt: skip
+
+
 def expected_businesses(
     by_business: dict[int, list[Rep]], opens: list[OpenFile], rules: Rules
 ) -> dict[int, dict]:
-    councils, stand_rules = council_slugs(), StandRules(rules.raw["stand"])
+    councils = council_slugs()
+    parsed = parse_stand(rules)
+    stand_rules = None if isinstance(parsed, str) else parsed
     return {
         b: expected_business(b, reps, councils, opens, stand_rules)
         for b, reps in by_business.items()
     }
+
+
+def parse_stand(rules: Rules) -> StandRules | str:
+    """Block stand, oder was daran für die heutige Methode fehlt (combine bricht dann ab)."""
+    try:
+        return StandRules(rules.raw["stand"])
+    except (KeyError, TypeError, ValueError, AttributeError, re.error) as exc:
+        return f"{type(exc).__name__}: {exc}"
 
 
 def _stands(entries: dict[int, dict]) -> dict[int, dict]:
@@ -881,6 +915,8 @@ def _leg_inputs(folder: Path, by_path: dict[Path, dict], out: _Out) -> dict[int,
 def check_combined(derived: Derived, by_path: dict[Path, dict], findings: Findings) -> list[Rep]:
     """Session-Dateien und Schalen prüfen. Gibt die gelesenen Berichte zurück (für search.py)."""
     folder = derived.folder
+    leg_rules = folder_rules(folder, by_path)
+    _check_rules(leg_rules, folder, findings, not derived.empty)
     if derived.empty:
         pattern = report_file_pattern()
         names = [p.name for p in by_path if p.parent == folder]
@@ -901,13 +937,13 @@ def check_combined(derived: Derived, by_path: dict[Path, dict], findings: Findin
     sessions = {sid: expected_session(sid, g) for sid, g in by_session.items()}
     _check_sessions(derived, by_session, sessions, findings, set(councils))
     _check_legislatures(derived, by_leg, sessions, findings, set(councils))
-    rules = load_rules()
+    rules = leg_rules.stand()
     by_business: dict[int, list[Rep]] = {}
     for r in reps:
         for bid in r.by_business:
             by_business.setdefault(bid, []).append(r)
     entries = expected_businesses(by_business, derived.opens, rules)
-    required = _stand_required(derived, reps, rules.version)
+    required = _stand_required(derived, reps, leg_rules.current.version)
     _check_shards(derived, entries, findings, councils, required)
     _check_stands(derived, by_session, entries, rules, findings, required)
     return reps
@@ -938,9 +974,15 @@ def _check_stands(
 ) -> None:
     """stand-<sessionId>.json gegen die Nachrechnung (nicht gegen die Schalen des Exports)."""
     folder = derived.folder
-    stand_rules = StandRules(rules.raw["stand"])
+    stand_rules = parse_stand(rules)
+    if isinstance(stand_rules, str):
+        findings.error("P4", "stand_rules", f"{rules.source} ({rules.version}): stand",
+                       "Block für die heutige Methode unvollständig, Stand nicht nachgerechnet "
+                       "(combine bricht ab)",
+                       expected="vollständiger Block stand", actual=stand_rules)  # fmt: skip
+        return
     if stand_rules.conflicts:
-        findings.error("P4", "stand_rules", "config/rules.yaml: stand",
+        findings.error("P4", "stand_rules", f"{rules.source} ({rules.version}): stand",
                        "Schlüssel in mehr als einer Klasse oder zugleich Verfahren",
                        expected="höchstens eine Liste", actual=stand_rules.conflicts)  # fmt: skip
     if not required:

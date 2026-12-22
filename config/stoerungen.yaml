@@ -75,8 +75,10 @@
 # force recheck (er liefe ohne force als normaler Lauf und schriebe Texte).
 # 1.5.0 (22.12.2026, M9.14): verdrängte Läufe der Website (workflows.deploy.yml.displaced, Ursachen
 # rollback_verdraengt und termin_verdraengt mit eigenen Bereichen).
+# 1.6.0 (22.12.2026, M9.20): Ursache regelversion (Räte mit verschiedenen Regeln gerechnet), Klasse
+# A ohne Nachversuch: Ein zweiter Versuch mit denselben Releases scheitert gleich.
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "retry_minutes": 30,
   "comment_min_hours": 6,
   "label": {
@@ -144,6 +146,11 @@
       "class": "A",
       "text": "Prüfbericht rot, nichts veröffentlicht",
       "action": "Prüfbericht in der Zusammenfassung lesen (Zeitplan: Artefakt diagnose-<rat>). Online bleibt der letzte gute Stand."
+    },
+    "regelversion": {
+      "class": "A",
+      "text": "Räte mit verschiedenen Regeln gerechnet, nichts hochgeladen",
+      "action": "Den Rat mit den älteren Regeln neu rechnen: Ursache seines roten Datenlaufs beheben, danach «Zeitplan» mit publish starten oder den nächsten Termin abwarten (docs/betrieb.md, Notfall, Verschiedene Regeln). Online bleibt der letzte gute Stand."
     },
     "texte_zurueckgehalten": {
       "class": "A",
@@ -256,6 +263,7 @@
     "Export prüfen": "pruefung",
     "Inhalt gegen Tag prüfen": "pruefung",
     "Daten prüfen": "pruefung",
+    "Regelversion der Releases prüfen": "regelversion",
     "Secrets und Einstellungen vorhanden": "vorabprobe",
     "Vorabprobe": "vorabprobe",
     "Eingaben prüfen": "vorabprobe",

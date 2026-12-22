@@ -53,11 +53,15 @@ def is_cross_camp_broad(winners: set[str], block: set[str], mid: float, coords) 
 
 
 def is_cross_camp(winners: set[str], center: str, coords: dict[str, float]) -> dict[str, bool]:
-    """Einordnung nach der festgelegten Definition und nach den Alternativen."""
+    """Einordnung nach der festgelegten Definition und nach den Alternativen.
+
+    Fraktionen mit derselben Koordinate wie das Zentrum stehen auf keiner Seite, sie gehören
+    zum Zentrum (docs/methode.md, «Leere Ausschnitte»).
+    """
     c = coords[center]
     left = any(coords[g] < c for g in winners)
     right = any(coords[g] > c for g in winners)
-    has_center = center in winners
+    has_center = any(coords[g] == c for g in winners)
     return {
         "main": left and right,
         "center_both_sides": has_center or (left and right),
@@ -99,6 +103,7 @@ def analyze(
     eine stabile Achse.
     seat_ballots: Einzelstimmen, aus denen die Sitze gezählt werden (Standard: ballots).
     Bei einer Legislatur die letzte Session; gezählt wird deren letzte Abstimmung.
+    Ohne base bricht die Auswertung mit AxisUndetermined ab, wenn keine Achse bestimmbar ist.
     """
     log: list[str] = []
     outcomes = vote_outcomes(votes, rules)
@@ -134,8 +139,6 @@ def analyze(
         seats, coords, center = base.seats, base.coords, base.center
         explained, ordered = base.explained, base.groups
         center_bootstrap, order_stability = base.center_bootstrap, base.order_stability
-        # Fraktionen, die es im grossen Ausschnitt nicht gibt, haben keine Achsenposition.
-        positions = positions.filter(pl.col("group_code").is_in(ordered))
         a = np.array(base.agreement)
     else:
         if seat_ballots is not None:
@@ -143,10 +146,11 @@ def analyze(
                 in_group=pl.col("in_group") & ~pl.col("group_code").is_in(list(excluded))
             )
         seats = last_vote_seats(ballots if seat_ballots is None else seat_ballots, votes)
-        groups = sorted(seats)
+        fixed = {g: i for i, g in enumerate(rules.get("display", "group_order"))}
+        groups = sorted(seats, key=lambda g: (fixed.get(g, len(fixed)), g))
         contested_ids = outcomes.filter(pl.col("contested"))["vote_id"]
         if contested_ids.len() == 0:
-            raise ValueError("Keine umstrittenen Abstimmungen, Achse nicht bestimmbar")
+            raise axis.AxisUndetermined("keine umstrittene Abstimmung")
         codes = axis.position_matrix(
             positions.filter(pl.col("vote_id").is_in(contested_ids.to_list())), groups
         )
@@ -161,12 +165,16 @@ def analyze(
             rules.get("axis", "bootstrap_samples"),
             rules.get("axis", "bootstrap_seed"),
         )
-        ordered = sorted(groups, key=coords.get)
+        ordered = axis.axis_order(coords)
         a = axis.agreement_matrix(
             axis.position_matrix(
                 positions.filter(pl.col("vote_id").is_in(contested_ids.to_list())), ordered
             )
         )
+
+    # Fraktionen ohne Achsenposition (nicht im grossen Ausschnitt oder nicht in der Session, aus
+    # der die Sitze stammen) stehen auf keiner Seite.
+    positions = positions.filter(pl.col("group_code").is_in(ordered))
 
     broad_shares = rules.get("camps", "broad_center_shares")
     broad_blocks = {f"{d:.2f}": sorted(broad_center(coords, seats, d)[0]) for d in broad_shares}
@@ -187,8 +195,9 @@ def analyze(
         rows.append(
             {
                 "vote_id": o["vote_id"],
-                "winners": sorted(winners, key=coords.get),
-                "losers": sorted(losers, key=coords.get),
+                # Folge der Achse; gleich liegende wie in ordered (feste Folge), nie die des Sets
+                "winners": [g for g in ordered if g in winners],
+                "losers": [g for g in ordered if g in losers],
                 **{f"cross_{k}": v for k, v in cross.items()},
             }
         )

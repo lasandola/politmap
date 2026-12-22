@@ -39,6 +39,12 @@ def main() -> int:
         help="Bilanz-Dateien oder Ordner mit Bilanzen (JSON)",
     )
     v.add_argument("--raw", type=Path, help="Ordner mit Rohdaten-Snapshots (ohne: nur P4)")
+    v.add_argument(
+        "--require-raw",
+        action="store_true",
+        help="Frühere Legislatur ohne Rohdaten oder Legislaturbericht als Fehler melden statt "
+        "als Warnung (vor dem Upload der Website, nur mit --raw)",
+    )
     v.add_argument("--out", type=Path, help="Ordner für pruefbericht.json und .md")
     v.add_argument("--rules", type=Path, help="Andere rules.yaml (Standard: config/rules.yaml)")
     v.add_argument(
@@ -111,6 +117,8 @@ def main() -> int:
         return texts_main(parser, args)
     if args.latest_session and (args.raw or args.tag):
         parser.error("--latest-session prüft ohne Rohdaten und ohne Release-Tag (--raw, --tag)")
+    if args.require_raw and args.raw is None:
+        parser.error("--require-raw braucht die Rohdaten (--raw)")
     findings, meta = run(
         args.export,
         args.raw,
@@ -122,6 +130,7 @@ def main() -> int:
         args.release_dir,
         args.latest_session,
         args.withhold_texts,
+        args.require_raw,
     )
     counts = {s: sum(f.severity == s for f in findings.items) for s in ("error", "warning")}
     for f in findings.items:

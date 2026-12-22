@@ -62,7 +62,7 @@ export interface Group {
   seats: number
   axisPosition: number // ausgerichtet: positive_group (V) liegt positiv = rechts
   axisOrder: number // 0 = links
-  side: 'left' | 'center' | 'right' // center = Median-Fraktion, bildet allein keine Seite
+  side: 'left' | 'center' | 'right' // center = Median-Fraktion und jede mit derselben Koordinate, keine Seite
 }
 
 // narrow: Fraktionen aus left und right mit knapper Position (fehlt, wenn keine)
@@ -869,7 +869,7 @@ export interface Stories {
   status: Status
   reports: Partial<Record<CouncilKey, string>>
   source: Partial<Record<CouncilKey, { name: string; downloadedAt: string; rulesVersion: string }>>
-  rulesVersion: string // config/rules.yaml beim combine
+  rulesVersion: string // Regeln der Berichte dieser Legislatur (methode.md, Regelversion der Dateien)
   rules: {
     quietBelow: number
     scaleDigits: number

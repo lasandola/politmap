@@ -18,8 +18,11 @@
 # 1.4.0 Hinweis zur Dringlichkeit über beide Räte (urgency_hint, checks/urgency.py, Regeln
 #       0.19.0): Eine als qualifiziert erkannte Abstimmung zur Dringlichkeit nur in einem Rat
 #       ist eine Warnung, sperrt nichts. Toleranzen unverändert.
+# 1.5.0 Bootstrap genau nach docs/methode.md («Bootstrap»: Folge der Abstimmungen und
+#       Zufallszahlen festgelegt): Beide Rechnungen ziehen dieselben Stichproben, die Toleranz
+#       deckt nur noch die Rundung (0.015 statt 0.07).
 
-version: "1.4.0"
+version: "1.5.0"
 
 tolerances:
   # Anteile: Der Export rundet manche Anteile auf 4 Stellen, die Abweichung daraus ist
@@ -27,9 +30,9 @@ tolerances:
   share: 0.0001
   # Achsenpositionen und erklärter Anteil der ersten Dimension (Export auf 4 Stellen).
   axis: 0.001
-  # Bootstrap (Zentrum, Reihenfolge): Beide Rechnungen ziehen unabhängige Zufallsstichproben.
-  # Bei 1000 Stichproben liegt die Differenz zweier Schätzungen meist unter 0,04.
-  bootstrap: 0.07
+  # Bootstrap (Zentrum, Reihenfolge): dieselben Stichproben in beiden Rechnungen, verglichen auf
+  # axis.bootstrap_decimals (2) Stellen. Je nach Rechner kippt höchstens die letzte Stelle.
+  bootstrap: 0.015
   # Abgleich mit dem amtlichen Resultat (Etappe 5): Abstimmungen mit höchstens so vielen
   # Stimmen Differenz zwischen Ja und Nein werden von Hand geprüft.
   close_vote_margin: 5

@@ -200,13 +200,23 @@ jobs:
             tar -xzf "rel/$tag/rohdaten.tar.gz" -C rel/raw
             echo "$tag: $(tar -tzf "rel/$tag/berichte.tar.gz" | wc -l) Berichte"
           done
+      # Beide Räte einer Legislatur nur mit denselben Regeln zusammenfassen (M9.20): Nach einer
+      # Regeländerung kann der Datenlauf eines Rats scheitern, dann ist nur der andere neu. Klasse A
+      # ohne Nachversuch: Erst ein neuer Datenlauf hilft (docs/betrieb.md, Notfall).
+      - name: Regelversion der Releases prüfen
+        env:
+          TAGS: ${{ needs.decide.outputs.tags }}
+        run: |
+          # shellcheck disable=SC2086  # Tags bewusst als einzelne Argumente
+          uv run python -m deploy check-rules rel $TAGS
       # Sessionen beider Räte und Geschäfte über Räte und Sessionen (docs/methode.md)
       - name: Beide Räte zusammenfassen
         run: uv run monitor combine --export web/public/data/sessions
-      # Sperre (E-P12): ohne grünen Prüfbericht kein Upload.
+      # Sperre (E-P12): ohne grünen Prüfbericht kein Upload. --require-raw: Hier liegen die Rohdaten
+      # jeder Legislatur vor, keine darf ungerechnet durchgehen.
       - name: Daten prüfen
         run: >
-          uv run python -m checks verify --export web/public/data/sessions --raw rel/raw
+          uv run python -m checks verify --export web/public/data/sessions --raw rel/raw --require-raw
           --rules-from-export --allow-old-rules --out pruefbericht
       - name: Prüfbericht in die Zusammenfassung
         if: always() && hashFiles('pruefbericht/pruefbericht.md') != ''

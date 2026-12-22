@@ -102,6 +102,17 @@ def check_index(
         if "id" in leg:
             _legislature(c, leg, reports.get(leg["id"]), number)
 
+    listed = {ref.get("id") for leg in index.get("legislatures") or []
+              for ref in leg.get("sessions") or []}  # fmt: skip
+    for rid, rep in sorted(reports.items()):
+        # Auch eine Session mit 0 gezählten steht im Index (methode.md «Leere Ausschnitte»)
+        if (
+            rep.get("kind", "session") == "session"
+            and str(rep.get("council", "")).lower() == council
+            and rid not in listed
+        ):
+            c.error(f"legislatures[{rep.get('legislature')}].sessions[{rid}]",
+                    "Sessionsbericht fehlt im Index", rid, None)  # fmt: skip
     _topics(c, index, reports)
     if c.count > LIMIT:
         findings.error(
@@ -168,6 +179,14 @@ def _topics(c: _Index, index: dict, reports: dict[str, dict]) -> None:
     Legislaturberichts, deren Geschäft den Sachbereich trägt (officialTopics, aus den
     Rohdaten geprüft in topics.py)."""
     listed = {t.get("id"): t.get("counts") or {} for t in index.get("topics") or []}
+    for key, counts in sorted(listed.items(), key=str):
+        # Weder eine 0 noch ein Sachbereich ohne gezählte Abstimmung steht im Index
+        if not counts:
+            c.error(f"topics[{key}]", "Sachbereich ohne gezählte Abstimmung im Index",
+                    "kein Eintrag", counts)  # fmt: skip
+        for rid in sorted(r for r, n in counts.items() if n == 0):
+            c.error(f"topics[{key}].counts[{rid}]", "Ausschnitt ohne gezählte Abstimmung im Index",
+                    "kein Eintrag", 0)  # fmt: skip
     for rid, rep in sorted(reports.items()):
         if rep.get("kind", "session") == "topic" or rep.get("council", "").lower() != (
             index.get("council") or ""

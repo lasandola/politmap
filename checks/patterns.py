@@ -12,9 +12,10 @@ Muster, Band und Einordnung (auf scale.digits Stellen, kaufmännisch aus dem exa
 Grenzen eingeschlossen), Schlagzeile (mit Anzahl der zwei genannten Muster) und Geschäft.
 Anteile auf 4 Stellen mit der Toleranz für Anteile aus config/checks.yaml.
 
-Das Band der Vorlegislatur ist nur nachprüfbar, wenn deren Sessionsberichte mitgeprüft
-werden. Fehlen sie, gibt es eine Warnung statt eines Fehlers (der Bau las sie aus seinem
-Ausgabeordner).
+Braucht eine Session das Band der Vorlegislatur und ist diese aufgenommen (first_legislature in
+config/councils.yaml), müssen deren Sessionsberichte im Lauf sein, sonst ist das ein Fehler. Mehr
+als die Berichte braucht es nicht: Ohne Rohdaten der Vorlegislatur kommen Mehrheiten und Anzahlen
+aus ihren Berichten (facts_from_report).
 """
 
 from __future__ import annotations
@@ -27,7 +28,7 @@ from datetime import date, datetime
 from fractions import Fraction
 from zoneinfo import ZoneInfo
 
-from .config import Rules
+from .config import Rules, first_legislature
 from .findings import Findings
 from .recompute import Basis, Vote, is_cross
 
@@ -130,6 +131,31 @@ def facts_from_votes(
         cross=cross,
         vote_ids={v.id for v in votes},
         legislature=legislature,
+    )
+
+
+def facts_from_report(rep: dict) -> ScopeFacts:
+    """Dasselbe aus einem Sessionsbericht, für die Vorlegislatur ohne Rohdaten. Es gelten die
+    Einordnung und die Mindestzahl des Berichts (seine Legislatur behält ihre Regeln)."""
+    counted = [v for v in rep.get("votes") or [] if v.get("filtered") is False]
+    return ScopeFacts(
+        id=rep["id"],
+        status=rep.get("status"),
+        session_type=session_type_key(rep.get("sessionType")),
+        start=rep.get("start"),
+        end=rep.get("end"),
+        below=len(counted) < int(rep["minVotes"]),
+        counted=[
+            (
+                str(v["id"]),
+                frozenset(g["group"] for g in v["groups"] if g.get("inMajority") is True),
+                v.get("businessId"),
+            )
+            for v in counted
+        ],
+        cross=sum(v.get("coalitionType") == "cross_camp" for v in counted),
+        vote_ids={str(v["id"]) for v in rep.get("votes") or []},
+        legislature=rep.get("legislature"),
     )
 
 
@@ -406,6 +432,8 @@ class PatternChecker:
         self.share_tol = share_tol
         # Sessionen aller geprüften Berichte (für das Band der Vorlegislatur)
         self.known: dict[str, ScopeFacts] = {}
+        # Alle Berichte des Laufs, für die Vorlegislatur ohne Rohdaten
+        self.reports: dict[str, dict] = {}
 
     def remember(self, facts: ScopeFacts) -> None:
         self.known.setdefault(facts.id, facts)
@@ -610,38 +638,66 @@ class PatternChecker:
     ) -> tuple[tuple[list[ScopeFacts], str] | None, bool]:
         """Band der Vorlegislatur aus deren mitgeprüften Sessionsberichten.
 
-        Gibt (Sessionen und Basis oder None, nicht nachprüfbar) zurück. Der Bau liest die
-        Vorlegislatur aus seinem Ausgabeordner; fehlen hier Berichte, die er hatte (oder hat er
-        welche nicht gehabt, die hier sind), ist das keine Falschangabe: Warnung.
+        Gibt (Sessionen und Basis oder None, nicht nachprüfbar) zurück. Nötig sind nur die
+        Sessionsberichte der Vorlegislatur desselben Rats (methode.md «Fehlende Vorlegislatur»):
+        kein einziger da, oder einer fehlt, den ihr Legislaturbericht nennt (falls er da ist),
+        ist ein Fehler. Vor der ersten aufgenommenen Legislatur gibt es kein Band.
         """
         leg = rep.get("legislature")
-        prev = [s for s in self.known.values() if leg is not None and s.legislature == leg - 1]
-        mine = eligible(prev, facts, pr, span=False)
-        chosen = (mine, "previous_legislature") if len(mine) >= pr.min_sessions else None
+        if leg is None or leg - 1 < first_legislature(rep["council"]):
+            return None, False
+        slug = str(rep["id"]).split("-", 1)[0]
+        prev = self._previous_facts(slug, leg - 1)
+        listed = (self.reports.get(f"{slug}-leg{leg - 1}") or {}).get("sessions") or []
         actual = ((rep.get("patterns") or {}).get("coverage") or {}).get("scale")
-        if isinstance(actual, dict) and actual.get("basis") == "previous_legislature":
-            known = {s.id for s in prev}
-            unknown = [sid for sid in actual.get("sessions") or [] if sid not in known]
-            if unknown:
-                self.f.warning(
-                    "P2",
-                    "pattern_scale_unverified",
-                    f"{rep['id']}: Band der Vorlegislatur",
-                    "Sessionsberichte der Vorlegislatur nicht mitgeprüft, Band nicht nachgerechnet",
-                    actual=unknown[:5],
-                )
-                return None, True
-            return chosen, False
-        if actual is None and chosen is not None:
-            self.f.warning(
+        named = actual.get("sessions") or [] if isinstance(actual, dict) else []
+        if isinstance(actual, dict) and actual.get("basis") != "previous_legislature":
+            named = []
+        missing = sorted({*listed, *named} - set(prev))
+        if not prev or missing:
+            self.f.error(
+                "P2",
+                "pattern_scale_unverified",
+                f"{rep['id']}: Band der Vorlegislatur",
+                f"Sessionsberichte der Legislatur {leg - 1} fehlen, Band nicht nachrechenbar",
+                expected=missing or f"{slug}-<sessionId>.json der Legislatur {leg - 1}",
+                actual=sorted(prev) or "keiner im Lauf",
+            )
+            return None, True
+        mine = eligible(list(prev.values()), facts, pr, span=False)
+        if len(mine) < pr.min_sessions:
+            return None, False  # Berichte da, aber zu wenige taugen: kein Band, kein Fehler
+        if actual is None:
+            self.f.error(
                 "P2",
                 "pattern_scale_previous_missing",
                 f"{rep['id']}: Band der Vorlegislatur",
-                "Band aus der Vorlegislatur wäre möglich, fehlt im Export",
+                "Band aus der Vorlegislatur fehlt im Export",
                 expected=[s.id for s in mine],
+                actual=None,
             )
-            return None, True
-        return chosen, False
+        return (mine, "previous_legislature"), False
+
+    def _previous_facts(self, slug: str, leg: int) -> dict[str, ScopeFacts]:
+        """Sessionen eines Rats und einer Legislatur: aus den Rohdaten nachgerechnet, sonst aus
+        dem Sessionsbericht."""
+        out = {
+            rid: facts_from_report(r)
+            for rid, r in self.reports.items()
+            if r.get("kind", "session") == "session"
+            and r.get("legislature") == leg
+            and rid.split("-", 1)[0] == slug
+            and rid not in self.known
+        }
+        out |= {
+            s.id: s
+            for s in self.known.values()
+            if s.legislature == leg
+            and s.id.split("-", 1)[0] == slug
+            # Massgeblich ist der Bericht im Ordner, nicht nur sein Snapshot
+            and (not self.reports or s.id in self.reports)
+        }
+        return out
 
     def _compare_band(self, c: _Cmp, path: str, exp: dict | None, act: object) -> None:
         if exp is None or act is None:
@@ -756,6 +812,27 @@ class PatternChecker:
                     item.get("share"),
                     self.share_tol,
                 )
+
+
+def check_headline_export(rep: dict, pr: PatternRules, findings: Findings) -> None:
+    """P4 ohne Rohdaten: headline gegen die Anzahlen der Muster im Export. Ein Muster mit Anzahl
+    0 steht nie in der Schlagzeile, ohne eines über 0 ist sie null (methode.md, Muster)."""
+    items = (rep.get("patterns") or {}).get("items")
+    counted = (rep.get("totals") or {}).get("counted")
+    if "headline" not in rep or not isinstance(items, list) or not isinstance(counted, int):
+        return
+    counts = [i.get("count") if isinstance(i, dict) else None for i in items]
+    if not all(isinstance(n, int) and not isinstance(n, bool) for n in counts):
+        return  # meldet das Schema
+    exp = expected_headline(counts, counted, bool(rep.get("belowMinimum")), pr)
+    act = rep["headline"]
+    if isinstance(act, dict) and exp is not None:
+        # coverage hat eine eigene Prüfung, unbekannte Felder meldet das Schema
+        act = {k: act.get(k) for k in exp}
+    if exp != act:
+        findings.error("P4", "headline", f"{rep.get('id', '?')}: headline",
+                       "Schlagzeile passt nicht zu den Anzahlen der Muster",
+                       expected=exp, actual=act)  # fmt: skip
 
 
 def check_headline_coverage(rep: dict, strict: bool, findings: Findings, share_tol: float) -> None:

@@ -268,6 +268,7 @@ def _synthetic(sid: str, leg: int, start: str, end: str, status: str, rng: rando
     report = {
         "id": sid,
         "kind": "session",
+        "council": "NR",
         "legislature": leg,
         "status": status,
         "sessionType": "1861001",
@@ -303,8 +304,11 @@ def test_agrees_with_pipeline(seed):
     """Zwei unabhängige Rechnungen, dieselben Felder: Band, Einordnung, Vorlegislatur."""
     rng = random.Random(seed)
     rules = load_rules()
-    previous = _legislature(51, rng.choice([0, 2, 4]), 2023, rng, False)
-    current = _legislature(52, rng.choice([2, 3, 5, 7]), 2024, rng, rng.random() < 0.5)
+    # Ohne Berichte davor nur die erste aufgenommene Legislatur (52), sonst wäre es ein Fehler
+    before = rng.choice([0, 2, 4])
+    leg = 53 if before else 52
+    previous = _legislature(leg - 1, before, 2023, rng, False)
+    current = _legislature(leg, rng.choice([2, 3, 5, 7]), 2024, rng, rng.random() < 0.5)
     counts: dict[frozenset, int] = {}
     for _, f in current:
         for m, c in f.counts().items():
@@ -326,33 +330,112 @@ def test_agrees_with_pipeline(seed):
     assert checker.f.ok, [x for x in checker.f.errors()][:3]
 
 
-def test_previous_legislature_not_checked_is_warning():
-    rng = random.Random(7)
+def _needs_previous(leg: int = 53):
+    """Zweite Session einer Legislatur: zu wenige eigene Sessionen, Band aus der Vorlegislatur.
+    Gibt (Export mit Band, Export ohne Band, Aufruf der Prüfung, Vorlegislatur) zurück."""
+    rng = random.Random(2)
     rules = load_rules()
-    previous = _legislature(51, 4, 2023, rng, False)
-    current = _legislature(52, 2, 2024, rng, False)
+    previous = _legislature(leg - 1, 6, 2023, rng, False)
+    current = _legislature(leg, 2, 2024, rng, False)
     patterns = [frozenset(SETS[0]), frozenset(SETS[1])]
+    types = {p: "cross_camp" if _cross(p) else "one_camp" for p in patterns}
     pool = [values(r, patterns) for r, _ in current]
-    prev_pool = [values(r, patterns) for r, _ in previous]
     report, facts = current[1]
-    exported = add_patterns(copy.deepcopy(report), patterns, "nr-leg52", rules, pool, prev_pool)
-    if exported["crossCampScale"] is None:
-        pytest.skip("Session unter der Mindestzahl")
+    assert not facts.below and sum(not f.below for _, f in previous) >= PR.min_sessions
+    basis = PatternBasis(f"nr-leg{leg}", patterns, types, list(ORDER), [f for _, f in current])
+
+    def export(before: list) -> dict:
+        prev_pool = [values(r, patterns) for r, _ in before]
+        args = (copy.deepcopy(report), patterns, basis.id, rules, pool, prev_pool, types)
+        return json.loads(json.dumps(add_patterns(*args)))
+
+    def check(exported: dict, known: list, reports: dict | None = None) -> Findings:
+        checker = PatternChecker(Findings(), 0.0001)
+        for _, f in known:
+            checker.remember(f)
+        checker.reports = reports or {}
+        checker.check(exported, facts, basis, PR, with_scale=True)
+        return checker.f
+
+    return export(previous), export([]), check, previous
+
+
+def test_previous_legislature_band_passes():
+    exported, _, check, previous = _needs_previous()
     assert exported["crossCampScale"]["basis"] == "previous_legislature"
-    basis = PatternBasis("nr-leg52", patterns, {}, list(ORDER), [f for _, f in current])
-    # Vorlegislatur nicht mitgeprüft: Warnung, kein Fehler
-    checker = PatternChecker(Findings(), 0.0001)
-    checker.check(json.loads(json.dumps(exported)), facts, basis, PR, with_scale=True)
-    errors = [x for x in checker.f.errors() if x.code != "patterns"]  # Art fehlt hier
-    assert not errors
-    assert "pattern_scale_unverified" in checker.f.codes("warning")
-    # Mitgeprüft, aber im Export fehlt das Band: Warnung (dem Bau fehlte der Ordner)
-    exported_without = add_patterns(copy.deepcopy(report), patterns, "nr-leg52", rules, pool, [])
-    checker = PatternChecker(Findings(), 0.0001)
-    for _, f in previous:
-        checker.remember(f)
-    checker.check(json.loads(json.dumps(exported_without)), facts, basis, PR, with_scale=True)
-    assert "pattern_scale_previous_missing" in checker.f.codes("warning")
+    assert check(exported, previous).items == []
+
+
+@pytest.mark.parametrize("with_band", [True, False])
+def test_previous_legislature_reports_missing_is_error(with_band):
+    """Berichte der Vorlegislatur fehlen: Fehler, ob der Export ein Band zeigt oder keines."""
+    exported, without, check, _ = _needs_previous()
+    f = check(exported if with_band else without, [])
+    assert f.codes("error") == {"pattern_scale_unverified"} and not f.codes("warning")
+
+
+def test_previous_legislature_band_missing_is_error():
+    _, without, check, previous = _needs_previous()
+    f = check(without, previous)
+    assert {"pattern_scale_previous_missing", "pattern_scale"} == f.codes("error")
+
+
+def test_previous_legislature_wrong_band_is_error():
+    exported, _, check, previous = _needs_previous()
+    exported["crossCampScale"]["min"] = round(exported["crossCampScale"]["min"] - 0.01, 2)
+    assert check(exported, previous).codes("error") == {"pattern_scale"}
+
+
+def test_first_legislature_needs_no_previous():
+    """Vor first_legislature gibt es keine Vorlegislatur: kein Band ist richtig, eines falsch."""
+    exported, without, check, previous = _needs_previous(leg=52)
+    assert check(without, []).items == []
+    assert check(without, previous).items == []
+    assert check(exported, previous).codes("error") == {"pattern_scale"}
+
+
+def test_previous_legislature_too_few_usable_is_no_error():
+    """Berichte da, aber zu wenige taugen fürs Band: kein Band, kein Fehler."""
+    _, without, check, previous = _needs_previous()
+    few = [(r, f) for r, f in previous if not f.below][: PR.min_sessions - 1]
+    assert few and check(without, few).items == []
+
+
+def _as_report(report: dict, facts) -> dict:
+    """Sessionsbericht der Vorlegislatur mit Mehrheiten pro Abstimmung, wie im Ordner."""
+    votes = [
+        {
+            "id": vid,
+            "filtered": False,
+            "businessId": b,
+            "coalitionType": "cross_camp" if _cross(m) else "one_camp",
+            "groups": [{"group": g, "inMajority": g in m} for g in ORDER],
+        }
+        for vid, m, b in facts.counted
+    ]
+    return {**report, "votes": votes, "minVotes": 30}
+
+
+def test_previous_legislature_from_reports_only():
+    """Lauf eines Rats: Die Sessionsberichte genügen, ohne Rohdaten und Legislaturbericht. Der
+    andere Rat zählt nicht, und fehlt einer, den der Legislaturbericht nennt, ist es ein Fehler."""
+    exported, without, check, previous = _needs_previous()
+    reports = {f.id: _as_report(r, f) for r, f in previous}
+    assert check(exported, [], reports).items == []
+    other = {f"sr-{k[3:]}": {**r, "id": f"sr-{k[3:]}", "council": "SR"} for k, r in reports.items()}
+    assert check(exported, [], reports | other).items == []
+    assert check(without, [], other).codes("error") == {"pattern_scale_unverified"}
+    leg = {"id": "nr-leg52", "kind": "legislature", "legislature": 52, "sessions": list(reports)}
+    assert check(exported, [], reports | {"nr-leg52": leg}).items == []
+    gone = next(iter(reports))
+    fewer = {k: r for k, r in reports.items() if k != gone}
+    f = check(without, [], fewer | {"nr-leg52": leg})
+    hit = next(x for x in f.items if x.code == "pattern_scale_unverified")
+    assert hit.severity == "error" and hit.expected == [gone]
+    # Auch mit Rohdaten zählt nur, was als Bericht im Ordner liegt
+    assert "pattern_scale_unverified" in check(without, previous, fewer | {"nr-leg52": leg}).codes(
+        "error"
+    )
 
 
 # --- Echte Pipeline-Ausgabe: Legislatur mit vier Sessionen -----------------------------------

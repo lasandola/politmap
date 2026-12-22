@@ -14,6 +14,7 @@ from .combined import (
     LEGISLATURE_BOTH,
     SHARD_DIR,
     check_combined,
+    folder_rules,
     is_combined,
     is_search,
     is_stand,
@@ -37,6 +38,7 @@ from .config import (
     urgency_patterns,
 )
 from .drafts import check_drafts
+from .empty import check_empty
 from .export_schema import SchemaBlocks, check_export_schema
 from .files import JsonFiles, Unreadable
 from .findings import Findings
@@ -55,6 +57,7 @@ from .patterns import (
     PatternBasis,
     PatternChecker,
     check_headline_coverage,
+    check_headline_export,
     facts_from_votes,
     pattern_basis,
     pattern_rules,
@@ -69,7 +72,7 @@ from .raw import (
     load_snapshot,
     report_unreadable_snapshot,
 )
-from .recompute import Basis, build_basis, expected_report
+from .recompute import Basis, build_basis, expected_report, last_with_ballots
 from .reference import check_cases
 from .release import check_council_ids, check_release_tag
 from .search import check_search
@@ -229,15 +232,27 @@ def _combined_documents(derived: list, by_path: dict[Path, dict], current: str) 
     out = []
     for d in derived:
         strict = _current_folder(d.folder, by_path, current)
+        rules = folder_rules(d.folder, by_path)
         for name, doc in d.documents():
-            # Stories und Stand tragen den Regelstand von combine selbst (rulesVersion)
-            own = isinstance(doc, dict) and doc.get("kind") in ("stories", "stand")
-            out.append((name, doc, doc.get("rulesVersion") == current if own else strict))
+            kind = doc.get("kind") if isinstance(doc, dict) else None
+            if kind in ("stories", "stand"):
+                # rulesVersion ist die des verwendeten Blocks (methode.md «Regelversion der
+                # Dateien»), oft älter als rules.yaml: Das Format ist trotzdem das heutige
+                own = rules.stand() if kind == "stand" else rules.stories(doc.get("legislature"))
+                out.append((name, doc, doc.get("rulesVersion") in (current, own.version)))
+            else:
+                out.append((name, doc, strict))
     return out
 
 
 def _session_id(report_id: str) -> int:
     return int(report_id.split("-", 1)[1])
+
+
+def _leg(rep: object) -> int:
+    """Legislatur eines Berichts, 0 ohne Angabe."""
+    leg = rep.get("legislature") if isinstance(rep, dict) else None
+    return leg if isinstance(leg, int) and not isinstance(leg, bool) else 0
 
 
 def _source(rep: object) -> dict:
@@ -288,6 +303,7 @@ class Verifier:
         findings: Findings,
         allow_old_rules: bool = False,
         current_version: str | None = None,
+        require_raw: bool = False,
     ):
         self.raw_root = raw_root
         # Regelstand von rules.yaml: Exporte mit diesem Stand müssen jedes Feld haben.
@@ -296,6 +312,8 @@ class Verifier:
         self.tol = tol
         self.f = findings
         self.allow_old_rules = allow_old_rules
+        # Vor dem Upload: frühere Legislatur ohne Rohdaten ist ein Fehler statt einer Warnung
+        self.require_raw = require_raw
         # (Rat, Session, Name): Beide Räte können denselben Zeitstempel haben
         self.snapshots: dict[tuple[str, int, str], Snapshot] = {}
         # Snapshots mit unlesbarer Datei: gemeldet und nie zum Rechnen verwendet
@@ -308,9 +326,69 @@ class Verifier:
         # Muster erst nach allen Berichten prüfen: das Band der Vorlegislatur braucht deren
         # Sessionen, die in anderen Berichten stecken.
         self.pattern_jobs: list[tuple] = []
+        self.newest = 0  # neuste Legislatur unter den Berichten des Laufs
+        # (Rat, Legislatur) früherer Legislaturen: liegen gar keine Rohdaten vor?
+        self.without_raw: dict[tuple[str, int], bool] = {}
+        self.warned: set[tuple] = set()
 
     def rules_for(self, rep: dict) -> Rules:
-        return self.fixed_rules or rules_from_export(rep)
+        if self.fixed_rules is None:
+            return rules_from_export(rep)
+        if 0 < _leg(rep) < self.newest and _source(rep).get("rules"):
+            # Eine frühere Legislatur wird nach einer Regeländerung nicht neu gerechnet und
+            # behält ihre Regeln (methode.md «Regelversion der Dateien»)
+            return rules_from_export(rep)
+        return self.fixed_rules
+
+    def _only_report(self, rep: dict, reports: dict[str, dict]) -> str | None:
+        """Grund, warum ein Bericht einer früheren Legislatur nur ohne Rohdaten prüfbar ist.
+
+        Fürs Band der Vorlegislatur verlangt die Methode im Ausgabeordner nur deren
+        Sessionsberichte, weder Rohdaten noch Legislaturbericht. Fehlen dagegen nur einzelne
+        Snapshots, ist das ein Fehler wie sonst, ebenso alles in der neusten Legislatur."""
+        leg, council = _leg(rep), rep["council"]
+        same = [r for r in reports.values() if r.get("council") == council]
+        if leg == 0 or leg >= max(_leg(r) for r in same):
+            return None
+        key = (council, leg)
+        if key not in self.without_raw:
+            snaps: dict[int, str] = {}
+            for r in same:
+                if _leg(r) == leg:
+                    snaps |= self._snapshot_map(r, reports)
+            self.without_raw[key] = not any(self._has_raw(council, *x) for x in snaps.items())
+            if self.without_raw[key]:
+                self._warn_only_report(key, "keine Rohdaten dieser Legislatur unter --raw")
+        if self.without_raw[key]:
+            return "raw"
+        basis_id = rep.get("axisBasis", rep["id"])
+        if basis_id != rep["id"] and basis_id not in reports:
+            known = self._snapshot_map(rep, reports)
+            if any(_session_id(s) not in known for s in rep.get("axisSessions") or []):
+                if (*key, basis_id) not in self.warned:
+                    self.warned.add((*key, basis_id))
+                    self._warn_only_report(key, f"{basis_id} nicht im Lauf")
+                return "basis"
+        return None
+
+    def _has_raw(self, council: str, session_id: int, name: str) -> bool:
+        try:
+            return find_snapshot(self.raw_root, name, session_id, council) is not None
+        except Unreadable:
+            return True  # vorhanden: die Nachrechnung meldet die unlesbare Datei
+
+    def _warn_only_report(self, key: tuple[str, int], reason: str) -> None:
+        severity = "error" if self.require_raw else "warning"
+        self.f.add(
+            "P2",
+            severity,
+            "previous_not_recomputed",
+            f"{key[0]} Legislatur {key[1]}",
+            "Berichte der früheren Legislatur nicht aus Rohdaten nachgerechnet, nur Invarianten; "
+            "ihr Band stützt sich auf die Berichte",
+            expected="Rohdaten und Legislaturbericht der Legislatur",
+            actual=reason,
+        )
 
     def snapshot(self, council: str, session_id: int, name: str) -> Snapshot | None:
         key = (council, session_id, name)
@@ -357,6 +435,8 @@ class Verifier:
 
     def verify(self, reports: dict[str, dict]) -> None:
         check = "P4" if self.raw_root is None else "P2"
+        self.patterns.reports = reports
+        self.newest = max((_leg(r) for r in reports.values()), default=0)
         for rid in sorted(reports):
             # Eine Datei mit unerwarteter Struktur bricht nur ihre eigene Prüfung ab
             rep = reports[rid]
@@ -373,10 +453,24 @@ class Verifier:
         seats = council_seats(council)
         names: set[str] = set()
         topics_current = check_topic_fields_export(rep, self.topic_cfg, self.f)
-        if self.raw_root is not None:
+        if self.fixed_rules is not None and rules is not self.fixed_rules:
+            version = _source(rep).get("rulesVersion")
+            if version != self.fixed_rules.version:
+                self.f.warning(
+                    "P4",
+                    "rules_version_old",
+                    f"{rep['id']}: source.rulesVersion",
+                    "Bericht einer früheren Legislatur mit ihren eigenen Regeln geprüft",
+                    expected=self.fixed_rules.version,
+                    actual=version,
+                )
+        if self.raw_root is not None and self._only_report(rep, reports) is None:
             names = self._recompute(rep, reports, rules, topics_current)
         check_report(rep, rules, self.tol, seats, self.f, self.allow_old_rules, names or None)
-        if pattern_rules(rules) is not None:  # Muster ab Regeln 0.11.0
+        # 0 gezählte Abstimmungen: jedes Feld nach der Tabelle «Leere Ausschnitte»
+        check_empty(rep, self.f)
+        if (pr := pattern_rules(rules)) is not None:  # Muster ab Regeln 0.11.0
+            check_headline_export(rep, pr, self.f)
             strict = (rep.get("source") or {}).get("rulesVersion") == self.current_version
             check_headline_coverage(rep, strict, self.f, self.tol.share)
         # Seite der Mehrheit (ab Regeln 0.13.0) aus Abstimmungen und Fraktionen des Exports
@@ -419,12 +513,31 @@ class Verifier:
                     )
                 return set()
             loaded[sid] = snap
+            if not snap.votes and (basis_id, sid) not in self.warned:
+                self.warned.add((basis_id, sid))
+                self.f.error(
+                    "P2",
+                    "empty_session",
+                    f"{basis_id}: axisSessions",
+                    f"Session {sid} ohne Abstimmungen des Rats: kein Bericht, kein Eintrag",
+                    expected="nicht genannt",
+                    actual=f"{slug}-{sid}",
+                )
         check_one_session_per_vote(list(loaded.values()), council, self.f)
         cache_key = f"{basis_id}|{rules.version}"
         if cache_key not in self.bases:
             all_raw = [v for s in loaded.values() for v in s.votes]
-            last = max(loaded.values(), key=lambda s: s.session["start"])
-            basis, votes = build_basis(basis_id, council, all_raw, rules, last.votes)
+            last = last_with_ballots([(s.session["start"], s.votes) for s in loaded.values()])
+            basis, votes = build_basis(basis_id, council, all_raw, rules, last)
+            if basis.undetermined:
+                self.f.error(
+                    "P2",
+                    "axis_undetermined",
+                    basis_id,
+                    "Achse nach der Methode nicht bestimmbar, es dürfte keinen Bericht geben",
+                    expected=f"kein Bericht ({basis.undetermined})",
+                    actual=rep["id"],
+                )
             if basis.center_ambiguous:
                 self.f.warning(
                     "P2",
@@ -475,7 +588,14 @@ class Verifier:
             ev["sessionId"] = f"{slug}-{by_id[ev['voteId']].raw.session_id}"
         strict = (rep.get("source") or {}).get("rulesVersion") == self.current_version
         compare_report(
-            expected, rep, basis.__dict__, self.tol, self.f, min_businesses(rules), strict
+            expected,
+            rep,
+            basis.__dict__,
+            self.tol,
+            self.f,
+            min_businesses(rules),
+            strict,
+            rules.bootstrap_decimals,
         )
         check_majority_side_recomputed(rep, expected, basis.__dict__, rules, self.f, self.tol.share)
         if kind == "session":
@@ -522,6 +642,8 @@ class Verifier:
         if cache_key not in self.pattern_bases:
             sessions = []
             for sid, snap in sorted(loaded.items()):
+                if not snap.votes:
+                    continue  # kein Bericht, kein Eintrag in perSession (empty_session)
                 s = snap.session
                 sessions.append(
                     facts_from_votes(
@@ -546,7 +668,9 @@ class Verifier:
             return
         kind = rep.get("kind", "session")
         if kind == "session":
-            facts = next(s for s in pb.sessions if s.id == rep["id"])
+            facts = next((s for s in pb.sessions if s.id == rep["id"]), None)
+            if facts is None:
+                return  # Session ohne Abstimmungen (empty_session)
         else:
             facts = facts_from_votes(
                 rep["id"], scope, basis, rules, start=rep.get("start"), legislature=leg
@@ -619,11 +743,16 @@ def run(
     release_dir: Path | None = None,
     latest_session: bool = False,
     withhold_texts: Path | None = None,
+    require_raw: bool = False,
 ) -> tuple[Findings, dict]:
     """withhold_texts: Liste, mit der der Export --withhold-texts lief (zweiter Lauf, docs/
     texte.md, Zurückgehalten von checks): Keine genannte Textart darf Sätze haben, und jeder
     Vermerk withheldByChecks/textsWithheldByChecks ist durch die Liste gedeckt. Die
-    Textbefunde des Laufs stehen in meta["text_findings"] (für --text-findings)."""
+    Textbefunde des Laufs stehen in meta["text_findings"] (für --text-findings).
+    require_raw: Eine frühere Legislatur ohne Rohdaten oder Legislaturbericht ist ein Fehler
+    (previous_not_recomputed), im Lauf eines Rats nur eine Warnung."""
+    if require_raw and raw_root is None:
+        raise ValueError("--require-raw nur mit Rohdaten (--raw)")
     findings = Findings()
     tol = load_tolerances()
     rules = None if rules_from_exports else (load_rules(rules_path) if rules_path else load_rules())
@@ -744,7 +873,8 @@ def run(
         search = findings.guard("P4", str(d.folder), "Prüfung des Suchindex", check_search, d,
                                 reps, findings)  # fmt: skip
         stories = findings.guard("P4", str(d.folder), "Prüfung der Session-Stories",
-                                 check_stories, d, reps, findings)  # fmt: skip
+                                 check_stories, d, reps, findings,
+                                 folder_rules(d.folder, by_path))  # fmt: skip
         if not d.empty:
             combined_checked.append(
                 {
@@ -762,7 +892,7 @@ def run(
     if not latest_session:
         findings.guard("P4", "Dringlichkeit in beiden Räten", "Prüfung der Dringlichkeit",
                        check_urgency, reports, rules, urgency_patterns(), findings)  # fmt: skip
-    verifier = Verifier(raw_root, rules, tol, findings, allow_old_rules, current)
+    verifier = Verifier(raw_root, rules, tol, findings, allow_old_rules, current, require_raw)
     verifier.verify(reports)
     # Liste des zweiten Laufs zuerst lesen: Für ein Geschäft mit Kurzbeschrieben in der Liste
     # sind Befunde seiner Datei nur Warnungen (Feld zurückgehalten, checks.yaml 1.3.0)

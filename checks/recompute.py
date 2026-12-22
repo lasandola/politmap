@@ -166,19 +166,38 @@ def classify(raw: RawVote, rules: Rules, council: str, groups: list[str]) -> Vot
     return vote
 
 
-def classical_mds(agree: np.ndarray) -> tuple[np.ndarray, float]:
-    """Erste Dimension der klassischen MDS auf der Distanz 1 − Übereinstimmung."""
-    n = agree.shape[0]
-    if n == 0:
-        return np.zeros(0), 0.0  # keine Fraktion: keine Achse (Session ohne Einzelstimmen)
-    d2 = (1.0 - np.nan_to_num(agree, nan=0.0)) ** 2
-    j = np.eye(n) - np.ones((n, n)) / n
-    b = -0.5 * j @ d2 @ j
-    w, v = np.linalg.eigh(b)
-    x = v[:, -1] * np.sqrt(max(w[-1], 0.0))
-    positive = w[w > 0]
-    explained = float(w[-1] / positive.sum()) if positive.size else 0.0
-    return x, explained
+# Rechengenauigkeit der Koordinaten und Abstand der zwei grössten Eigenwerte, beide fest in
+# methode.md «Achse nachrechnen» (keine Schwellen)
+COORD_DIGITS = 9
+EIGEN_GAP = 1e-9
+
+
+def fixed_order(groups, display: list[str] | tuple[str, ...]) -> list[str]:
+    """Feste Folge: display.group_order, Codes ausserhalb davon dahinter, nach Code."""
+    pos = {g: i for i, g in enumerate(display)}
+    return sorted(groups, key=lambda g: (pos.get(g, len(pos)), g))
+
+
+def classical_mds(agree: np.ndarray) -> tuple[np.ndarray, float] | str:
+    """Schritte 3 und 4 von «Achse nachrechnen»: Koordinaten (auf 9 Stellen, −0 als 0) und
+    erklärter Anteil, oder der Grund, warum die Achse nicht bestimmbar ist."""
+    m = agree.shape[0]
+    if m < 2:
+        return "weniger als zwei ausgewertete Fraktionen"
+    off = ~np.eye(m, dtype=bool)
+    if np.isnan(agree[off]).any():
+        return "zwei Fraktionen ohne gemeinsame umstrittene Abstimmung mit Position"
+    if (agree[off] == 1.0).all():
+        return "alle Distanzen 0"
+    d2 = (1.0 - agree) ** 2
+    np.fill_diagonal(d2, 0.0)
+    j = np.eye(m) - np.ones((m, m)) / m
+    w, v = np.linalg.eigh(-0.5 * j @ d2 @ j)
+    if w[-1] - w[-2] <= EIGEN_GAP * w[-1]:
+        return "die zwei grössten Eigenwerte sind gleich"
+    # «+ 0.0» macht aus −0 eine 0
+    x = np.array([round(float(c), COORD_DIGITS) + 0.0 for c in v[:, -1] * np.sqrt(w[-1])])
+    return x, float(w[-1] / w[w > 0].sum())
 
 
 @dataclass
@@ -199,6 +218,9 @@ class Basis:
     order_stability: dict[str, float]
     broad_blocks: dict[str, list[str]]
     broad_mid: float
+    # Grund, warum die Achse nicht bestimmbar ist (methode.md «Nicht bestimmbar»): Dann gibt es
+    # keinen Bericht, und die Koordinaten oben sind alle 0
+    undetermined: str | None = None
 
 
 def _positions_matrix(votes: list[Vote], groups: list[str]) -> np.ndarray:
@@ -217,12 +239,19 @@ def _agreement_from(pos: np.ndarray, weights: np.ndarray | None = None) -> np.nd
 
 
 def _oriented(x: np.ndarray, groups: list[str], positive: str) -> np.ndarray:
-    if positive in groups and x[groups.index(positive)] < 0:
-        return -x
-    return x
+    """Schritt 5. groups: feste Folge. Liegt axis.positive_group nicht bei 0, wird sie positiv;
+    sonst wird die erste Fraktion mit einer Koordinate ungleich 0 negativ."""
+    at = x[groups.index(positive)] if positive in groups else 0.0
+    if at == 0:
+        first = next((c for c in x if c != 0), 0.0)
+        flip = first > 0
+    else:
+        flip = at < 0
+    return -x + 0.0 if flip else x
 
 
 def _median_group(order: list[str], seats: dict[str, int]) -> tuple[str | None, bool]:
+    """Schritt 7, dazu ob die Summe genau die Hälfte trifft."""
     if not order:
         return None, False  # keine Fraktion, kein Zentrum
     total = sum(seats[g] for g in order)
@@ -232,6 +261,54 @@ def _median_group(order: list[str], seats: dict[str, int]) -> tuple[str | None, 
         if acc * 2 >= total:
             return g, acc * 2 == total
     return order[-1], False
+
+
+def _axis(
+    pos: np.ndarray, groups: list[str], positive: str, weights: np.ndarray | None = None
+) -> tuple[dict[str, float], float] | str:
+    """Schritte 2 bis 5 für eine Grundlage oder eine Stichprobe (weights = Ziehungen)."""
+    if not len(pos):
+        return "keine umstrittene Abstimmung"
+    got = classical_mds(_agreement_from(pos, weights))
+    if isinstance(got, str):
+        return got
+    x = _oriented(got[0], groups, positive)
+    return dict(zip(groups, (float(c) for c in x), strict=True)), got[1]
+
+
+def _bootstrap(
+    votes: list[Vote], groups: list[str], pairs: list[tuple[str, str]], seats: dict, rules: Rules
+) -> tuple[dict[str, float], dict[str, float]]:
+    """centerBootstrap und orderStability nach methode.md «Bootstrap», ungerundet.
+
+    votes: umstrittene Abstimmungen, groups: feste Folge, pairs: Nachbarn der Reihenfolge."""
+    took_part = [
+        v
+        for v in sorted(votes, key=lambda v: int(v.id))
+        if any(g.yes + g.no + g.abstain for g in v.groups.values())
+    ]
+    n, pos = len(took_part), _positions_matrix(took_part, groups)
+    center: Counter = Counter()
+    before: Counter = Counter()
+    usable = 0
+    rng = np.random.default_rng(rules.bootstrap_seed)
+    for _ in range(rules.bootstrap_samples if n else 0):
+        # Auch eine Stichprobe, die danach wegfällt, verbraucht ihre Zufallszahlen
+        drawn = np.bincount(rng.integers(0, n, size=n), minlength=n).astype(float)
+        got = _axis(pos, groups, rules.positive_group, drawn)
+        if isinstance(got, str):
+            continue
+        usable += 1
+        cs = got[0]
+        center[_median_group(sorted(groups, key=cs.__getitem__), seats)[0]] += 1
+        for a, b in pairs:
+            before[a, b] += cs[a] < cs[b]
+    if not usable:
+        return {}, {}
+    return (
+        {g: center[g] / usable for g in sorted(center)},
+        {f"{a}<{b}": before[a, b] / usable for a, b in pairs},
+    )
 
 
 def vote_order(r: RawVote) -> tuple[str, int]:
@@ -276,21 +353,23 @@ def build_basis(
     die Abstimmungen ihrer letzten Session (Mindestgrösse der Fraktionen und Sitze)."""
     members = group_members(seats_from)
     min_members = rules.min_members(council)
-    eligible = sorted(g for g, n in members.items() if n >= min_members)
+    # Schritt 1: feste Folge, sie entscheidet bei gleich liegenden Fraktionen
+    eligible = fixed_order((g for g, n in members.items() if n >= min_members), rules.group_order)
     excluded = {g: n for g, n in members.items() if n < min_members}
 
     votes = [classify(r, rules, council, eligible) for r in raws]
     counted = [v for v in votes if v.filter_reason(rules.min_minority_share) is None]
-    pos = _positions_matrix(counted, eligible)
-    x, explained = classical_mds(_agreement_from(pos))
-    x = _oriented(x, eligible, rules.positive_group)
-    coords = dict(zip(eligible, (float(c) for c in x), strict=True))
-    order = sorted(eligible, key=lambda g: coords[g])
+    got = _axis(_positions_matrix(counted, eligible), eligible, rules.positive_group)
+    undetermined = got if isinstance(got, str) else None
+    coords, explained = (dict.fromkeys(eligible, 0.0), 0.0) if undetermined else got
+    order = sorted(eligible, key=coords.__getitem__)  # stabil: gleich liegende in fester Folge
 
     seats = seats_at_last_vote(seats_from, order)
     center, ambiguous = _median_group(order, seats)
     side = {
-        g: "center" if g == center else ("left" if coords[g] < coords[center] else "right")
+        g: "center"
+        if coords[g] == coords[center]
+        else ("left" if coords[g] < coords[center] else "right")
         for g in order
     }
 
@@ -298,26 +377,14 @@ def build_basis(
     mid = sum(coords[g] * seats[g] for g in order) / total
     span = max(coords.values()) - min(coords.values()) if coords else 0.0
     blocks = {
-        f"{s:.2f}": [g for g in order if abs(coords[g] - mid) <= s * span]
+        f"{s:.2f}": sorted(g for g in order if abs(coords[g] - mid) <= s * span)
         for s in rules.broad_center_shares
     }
 
-    center_bs: Counter = Counter()
     pairs = list(zip(order, order[1:], strict=False))
-    stable: Counter = Counter()
-    samples = rules.bootstrap_samples
-    if samples and len(counted):
-        rng = np.random.default_rng(rules.bootstrap_seed)
-        for _ in range(samples):
-            idx = rng.integers(0, len(counted), len(counted))
-            w = np.bincount(idx, minlength=len(counted)).astype(float)
-            xs, _ = classical_mds(_agreement_from(pos, w))
-            xs = _oriented(xs, eligible, rules.positive_group)
-            cs = dict(zip(eligible, xs, strict=True))
-            o = sorted(eligible, key=lambda g: cs[g])
-            center_bs[_median_group(o, seats)[0]] += 1
-            for a, b in pairs:
-                stable[f"{a}<{b}"] += cs[a] < cs[b]
+    center_bs, stability = (
+        ({}, {}) if undetermined else _bootstrap(counted, eligible, pairs, seats, rules)
+    )
     basis = Basis(
         id=basis_id,
         council=council,
@@ -329,12 +396,11 @@ def build_basis(
         center=center,
         center_ambiguous=ambiguous,
         side=side,
-        center_bootstrap={g: n / samples for g, n in center_bs.items()} if samples else {},
-        order_stability={k: stable[k] / samples for k in (f"{a}<{b}" for a, b in pairs)}
-        if samples
-        else {},
+        center_bootstrap=center_bs,
+        order_stability=stability,
         broad_blocks=blocks,
         broad_mid=mid,
+        undetermined=undetermined,
     )
     return basis, votes
 
@@ -347,7 +413,8 @@ def is_cross(winners: list[str], basis: Basis, definition: str = "main") -> bool
     side = basis.side
     left = any(side[g] == "left" for g in winners)
     right = any(side[g] == "right" for g in winners)
-    has_center = basis.center in winners
+    # z der Methode: jede Fraktion mit side center, nicht nur centerGroup
+    has_center = any(side[g] == "center" for g in winners)
     if definition == "main":
         return left and right
     if definition == "center_both_sides":
@@ -375,6 +442,14 @@ def _share(count: int, of: int, minimum: int, below: bool) -> float | None:
     if below or of < minimum or of == 0:
         return None
     return count / of
+
+
+def last_with_ballots(sessions: list[tuple[str, list[RawVote]]]) -> list[RawVote]:
+    """Abstimmungen der letzten Session (nach Beginn) mit Einzelstimmen: daraus kommen Sitze und
+    Mindestgrösse der Fraktionen. Spätere ohne Abstimmungen oder ohne Einzelstimmen zählen
+    nicht (methode.md «Ausschnitte»)."""
+    usable = [(start, votes) for start, votes in sessions if any(v.members for v in votes)]
+    return max(usable, key=lambda s: s[0])[1] if usable else []
 
 
 def expected_report(
@@ -412,7 +487,7 @@ def expected_report(
         ],
     }
     alt = {}
-    for d in _definitions(basis):
+    for d in _definitions(basis) if counted else []:  # ohne gezählte: leeres Objekt
         c = sum(is_cross(winners[v.id], basis, d) for v in counted)
         alt[d] = {"count": c, "share": share(c, len(counted))}
     report["alternativeDefinitions"] = alt
@@ -431,23 +506,30 @@ def expected_report(
     for v in counted:
         if v.raw.business_id is not None:
             per_business.setdefault(v.raw.business_id, []).append(cross[v.id])
-    report["perBusinessEqual"] = {
-        "businesses": len(per_business),
-        "share": None
-        if below or not per_business
-        else sum(sum(x) / len(x) for x in per_business.values()) / len(per_business),
-    }
+    report["perBusinessEqual"] = (
+        None
+        if not counted
+        else {
+            "businesses": len(per_business),
+            "votesWithoutBusiness": sum(v.raw.business_id is None for v in counted),
+            "share": None
+            if below or not per_business
+            else sum(sum(x) / len(x) for x in per_business.values()) / len(per_business),
+        }
+    )
 
     sens = {}
     for t in rules.sensitivity_shares:
         kept = [v for v in scope_votes if v.filter_reason(t) is None]
         entry: dict = {"votes": len(kept)}
+        sens[f"{t:.2f}"] = entry
+        if not kept:
+            continue  # nur {votes: 0}, in jedem Ausschnitt (methode.md «Leere Ausschnitte»)
         c = sum(is_cross(winners[v.id], basis) for v in kept)
         entry["main"] = {"count": c, "share": _share(c, len(kept), minimum, below)}
         for d in _definitions(basis):
             c = sum(is_cross(winners[v.id], basis, d) for v in kept)
             entry[d] = {"count": c, "share": _share(c, len(kept), minimum, below)}
-        sens[f"{t:.2f}"] = entry
     report["sensitivity"] = sens
 
     side_sens = {}

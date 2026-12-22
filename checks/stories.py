@@ -2,7 +2,8 @@
 
 Grundlage ist allein docs/methode.md, Abschnitt «Beide Räte zusammen», Unterabschnitte
 «Entwürfe und Ratsbeschlüsse im Sessionsbericht» und «Session-Stories» (Regeln ab 0.15.0),
-dazu config/rules.yaml (`stories`, `scale.digits`). Die Prüfung rechnet jede Datei aus den
+dazu die Blöcke `stories` und `scale` der Regeln, mit denen die Berichte dieser Legislatur
+gerechnet sind («Regelversion der Dateien», leg_rules.py). Die Prüfung rechnet jede Datei aus den
 Sessionsberichten `<rat>-<sessionId>.json` desselben Ordners ein zweites Mal aus: Kopf, Räte,
 Stapel und jede Karte mit Kandidaten, Klassen, Punkten, Auswahl, Reihenfolge und Zahlen.
 Verglichen wird Wert für Wert (Typen streng), dazu die Reihenfolge der Schlüssel und das
@@ -18,10 +19,11 @@ from datetime import date, timedelta
 from fractions import Fraction
 from pathlib import Path
 
-from .combined import Derived, Rep, _inputs, _Out, _short, diff
+from .combined import Derived, Rep, _inputs, _Out, _short, diff, folder_rules
 from .config import Rules, council_slugs, load_rules
 from .export_schema import ExportSchema, json_type, normalize_key
 from .findings import Findings
+from .leg_rules import LegislatureRules, legislature_rules
 
 RESULT_KEYS = ("yes", "no", "abstain", "absent", "president", "outcome", "qualifiedMajority")
 COUNT_KEYS = ("yes", "no", "abstain", "absent")
@@ -36,6 +38,12 @@ FORBIDDEN = ("meaningyes", "meaningno")
 LAST_BRACKET = re.compile(r"\(([^()]*)\)\s*$")
 SPACES = re.compile(r"\s+")
 MEANING_LANGS = ("de", "fr")
+YES_LISTS = (
+    "yes_means_adopt",
+    "yes_means_reject",
+    "yes_means_adopt_text",
+    "yes_means_reject_text",
+)
 
 
 def round_half_up(num: int, den: int, digits: int) -> float:
@@ -114,7 +122,11 @@ def _fold(text: object) -> str:
 def story_rules(rules: Rules) -> StoryRules:
     s = rules.raw.get("stories")
     if not isinstance(s, dict):
-        raise StoriesInputError("config/rules.yaml ohne Abschnitt stories")
+        raise StoriesInputError(f"{rules.source}: Block stories ohne Felder")
+    lists = ("decision_classes", "motion_types", *YES_LISTS)
+    if absent := [k for k in lists if k not in s]:
+        # Unvollständiger Block (z. B. vor 0.15.0): nie einzelne Werte ergänzen
+        raise StoriesInputError(f"{rules.source}: Block stories unvollständig, ohne {absent}")
     classes: dict[str, str] = {}
     for cls, keys in (s.get("decision_classes") or {}).items():
         for k in keys or []:
@@ -817,14 +829,16 @@ def _day_cards(cs, days, start, end, d, sr: StoryRules) -> tuple[list[dict], lis
 
 def expected_stories_files(folder: Path, by_path: dict[Path, dict], rules: Rules | None = None):
     """Alle stories-<id>.json eines Ordners (Name -> Inhalt), für Tests."""
-    rules = rules or load_rules()
+    leg_rules = folder_rules(folder, by_path, rules)
     reps = _inputs(folder, by_path, _Out(Findings(), str(folder)))
     by_session: dict[int, list[Rep]] = {}
     for r in reps:
         by_session.setdefault(r.session, []).append(r)
     councils = council_slugs()
     return {
-        f"stories-{sid}.json": expected_stories(sid, group, rules, councils)
+        f"stories-{sid}.json": expected_stories(
+            sid, group, leg_rules.stories(group[0].doc.get("legislature")), councils
+        )
         for sid, group in sorted(by_session.items())
         if has_stories(group)
     }
@@ -948,12 +962,18 @@ def _compare(exp: dict, act: dict, out: _Out, councils: set) -> None:
 
 
 def check_stories(
-    derived: Derived, reps: list[Rep], findings: Findings, rules: Rules | None = None
+    derived: Derived,
+    reps: list[Rep],
+    findings: Findings,
+    leg_rules: LegislatureRules | None = None,
 ) -> list[str]:
-    """Session-Stories eines Ordners prüfen. Gibt die geprüften Dateien zurück."""
+    """Session-Stories eines Ordners prüfen. Gibt die geprüften Dateien zurück.
+
+    leg_rules: Regeln pro Legislatur des Ordners (combined.folder_rules, mit den
+    Legislaturberichten); ohne Angabe nur aus den Sessionsberichten."""
     if derived.empty:
         return []
-    rules = rules or load_rules()
+    leg_rules = leg_rules or legislature_rules({r.path.name: r.doc for r in reps}, load_rules())
     councils = council_slugs()
     schema = ExportSchema()
     by_session: dict[int, list[Rep]] = {}
@@ -984,15 +1004,16 @@ def check_stories(
             out.close()
             continue
         try:
+            rules = leg_rules.stories(expected[sid][0].doc.get("legislature"))
             exp = expected_stories(sid, expected[sid], rules, councils)
         except StoriesInputError as exc:
             out.error("stories_input", "", "combine bricht ab, es dürfte keine Datei geben",
                       expected="keine Datei", actual=str(exc))  # fmt: skip
             out.close()
             continue
-        except (KeyError, TypeError, ValueError) as exc:
-            out.error("stories_input", "", "Berichte nicht lesbar für die Stories",
-                      expected="lesbare Berichte",
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:
+            out.error("stories_input", "", "Regeln oder Berichte nicht lesbar für die Stories",
+                      expected="vollständige Regeln, lesbare Berichte",
                       actual=f"{type(exc).__name__}: {exc}")  # fmt: skip
             out.close()
             continue

@@ -4,6 +4,10 @@
 # first_complete_session: erste Session, ab der die Namenslisten aller Abstimmungen
 # vollständig vorliegen (geprüft 6.12.2026, Stichproben pro Monat). Ältere Sessionen
 # lädt die Pipeline nicht, statt unvollständig auszuwerten.
+#
+# first_legislature: erste aufgenommene Legislatur (docs/methode.md, «Daten»). Ihre ersten Sessionen
+# haben kein Band aus der Vorlegislatur. In jeder späteren ist es ein Fehler, wenn das Band die
+# Vorlegislatur braucht und deren Berichte fehlen («Massstab»).
 
 # key: Stammdaten-Schlüssel des Rats (Kategorie 131). Die Abkürzung ist sprachabhängig
 # (fr: CN, CE), der Schlüssel nicht.
@@ -13,8 +17,10 @@ NR:
   api: nc               # /votes-nc, /sessions/{id}/votes-nc
   seats: 200
   first_complete_session: 5001   # Wintersession 2015, früher nicht geprüft
+  first_legislature: 52
 SR:
   key: "1311001"
   api: cs               # /votes-cs, ohne Sessionsbezug: Zuordnung über das Datum
   seats: 46
   first_complete_session: 5113   # Frühjahrssession 2022, davor meist ohne Namenslisten
+  first_legislature: 52

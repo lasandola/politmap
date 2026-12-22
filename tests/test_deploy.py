@@ -3,6 +3,7 @@
 import base64
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -20,6 +21,7 @@ from deploy.site import (
     add_redaktion,
     apply_csp,
     check_release,
+    check_rules,
     fingerprint,
     from_main,
     inline_script_hashes,
@@ -235,6 +237,13 @@ def test_deploy_drops_topics_after_checks_and_before_prerender():
     assert [n for n in names if n in order] == order
 
 
+def test_deploy_check_requires_raw_data_of_every_legislature():
+    steps = _workflow("deploy.yml")["jobs"]["build"]["steps"]
+    command = next(s["run"] for s in steps if s.get("name") == "Daten prüfen").split()
+    assert command[command.index("--raw") + 1] == "rel/raw"
+    assert "--require-raw" in command
+
+
 def _release(folder, files):
     folder.mkdir(parents=True, exist_ok=True)
     for name, council in files.items():
@@ -262,6 +271,99 @@ def test_check_release_rejects_wrong_council_field(tmp_path):
     folder = _release(tmp_path, {"index-nr.json": None, "nr-5216.json": "SR"})
     errors = check_release("daten-nr-leg52-20261207T091528Z", folder)
     assert errors == ["daten-nr-leg52-20261207T091528Z: nr-5216.json nennt Rat SR, erwartet NR"]
+
+
+NR, SR = "daten-nr-leg52-20261222T064214Z", "daten-sr-leg52-20261222T064125Z"
+NR53 = "daten-nr-leg53-20271206T064214Z"
+
+
+def _ruled(root, tag, version="0.17.0", **rules):
+    """Ausgepackter Release mit Regeln: Session, Kopfdatei, Legislatur, dazu Dateien ohne Regeln."""
+    council, leg = tag.split("-")[1:3]
+    folder = root / tag / "berichte"
+    folder.mkdir(parents=True)
+    source = {"rulesVersion": version, "rules": {"version": version, "a": 1, **rules}}
+    for name in (f"{council}-5216", f"{council}-5216.head", f"{council}-{leg}"):
+        (folder / f"{name}.json").write_text(json.dumps({"source": source}), "utf-8")
+    for name in (f"index-{council}", f"{council}-{leg}-open", f"{council}-{leg}-t1231000"):
+        (folder / f"{name}.json").write_text("{}", "utf-8")
+    return folder
+
+
+def _rules(root, *tags):
+    return check_rules({t: root / t / "berichte" for t in tags})
+
+
+def test_check_rules_accepts_equal_rules(tmp_path):
+    _ruled(tmp_path, NR, b=2, c=3)
+    _ruled(tmp_path, SR, c=3, b=2)  # Reihenfolge der Schlüssel zählt nicht
+    assert _rules(tmp_path, NR, SR) == ([f"{NR}: Regeln 0.17.0", f"{SR}: Regeln 0.17.0"], [])
+    assert _rules(tmp_path, NR)[1] == []  # nur ein Rat (Beginn einer Legislatur)
+
+
+def test_check_rules_names_tag_and_version_of_both(tmp_path):
+    _ruled(tmp_path, NR, "0.18.0")
+    _ruled(tmp_path, SR)
+    (error,) = _rules(tmp_path, NR, SR)[1]
+    assert f"{NR} mit Regeln 0.18.0" in error and f"{SR} mit Regeln 0.17.0" in error
+
+
+def test_check_rules_same_version_other_content(tmp_path):
+    _ruled(tmp_path, NR, b=2)
+    _ruled(tmp_path, SR, b=3)
+    (error,) = _rules(tmp_path, NR, SR)[1]
+    assert "gleiche Version, anderer Inhalt" in error
+
+
+def test_check_rules_only_within_a_legislature(tmp_path):
+    """Die abgeschlossene Legislatur wird nicht mehr gerechnet und darf nie dauerhaft sperren."""
+    _ruled(tmp_path, NR)
+    _ruled(tmp_path, SR)
+    _ruled(tmp_path, NR53, "0.18.0")
+    assert _rules(tmp_path, NR, NR53, SR)[1] == []
+
+
+def test_check_rules_rejects_mixed_or_missing_rules(tmp_path):
+    folder = _ruled(tmp_path, NR)
+    other = {"source": {"rulesVersion": "0.16.0", "rules": {"a": 1}}}
+    (folder / "nr-5215.json").write_text(json.dumps(other), "utf-8")
+    assert "verschiedenen Regeln" in _rules(tmp_path, NR)[1][0]
+    (folder / "nr-5215.json").write_text('{"source": {"rulesVersion": "0.17.0"}}', "utf-8")
+    assert "nr-5215.json ohne source.rulesVersion und rules" in _rules(tmp_path, NR)[1][0]
+    assert _rules(tmp_path, SR)[1] == [f"{SR}: keine Berichte"]
+    assert _rules(tmp_path, "daten-nr-5216-20261222T064214Z")[1]
+
+
+def test_check_rules_command_runs_with_plain_python(tmp_path):
+    _ruled(tmp_path, NR, "0.18.0")
+    _ruled(tmp_path, SR)
+    summary = tmp_path / "summary.md"
+    args = [sys.executable, "-m", "deploy", "check-rules", str(tmp_path)]
+    env = {**os.environ, "GITHUB_STEP_SUMMARY": str(summary)}
+    bad = subprocess.run([*args, NR, SR], cwd=ROOT, env=env, capture_output=True, text=True)
+    assert bad.returncode == 1 and bad.stdout.count("::error") == 1
+    for part in (NR, SR, "0.18.0", "0.17.0", "Zeitplan", "letzte gute Stand"):
+        assert part in bad.stdout and part in summary.read_text("utf-8")
+    good = subprocess.run([*args, SR], cwd=ROOT, env=env, capture_output=True, text=True)
+    assert good.returncode == 0 and "::error" not in good.stdout
+
+
+def test_deploy_checks_rules_before_combine_as_class_a_without_retry():
+    from deploy.stoerung import load_config, observe
+
+    steps = _workflow("deploy.yml")["jobs"]["build"]["steps"]
+    names = [s.get("name") for s in steps]
+    name = "Regelversion der Releases prüfen"
+    assert names.index("Releases laden") < names.index(name)
+    assert names.index(name) + 1 == names.index("Beide Räte zusammenfassen")
+    assert "deploy check-rules rel $TAGS" in steps[names.index(name)]["run"]
+    job = {"name": "build", "status": "completed", "conclusion": "failure",
+           "steps": [{"name": name, "conclusion": "failure"}]}  # fmt: skip
+    cfg = load_config()
+    (obs,) = observe(cfg, "deploy.yml", [job], [])
+    assert (obs.scope, obs.state, obs.reason) == ("website-bau", "fail", "regelversion")
+    assert cfg["reasons"]["regelversion"]["class"] == "A"
+    assert "retry" not in cfg["scopes"]["website-bau"]
 
 
 def test_matomo_paths_in_csp_match_deploy_build():
@@ -1300,6 +1402,77 @@ def test_pipeline_withholds_texts_only_after_exit_3():
     assert {"refresh", "gate", "only_if_changed"} <= set(dispatch)
     assert dispatch["gate"]["default"] is True
     assert '[[ "$REFRESH" =~ ^[0-9\\ ]*$ ]]' in steps["Pipeline ausführen"]["run"]
+
+
+def _run_pipeline_step(tmp_path, code, command="build", release=False):
+    """Schritt «Pipeline ausführen» mit einem uv, das last_run.json schreibt und mit code endet."""
+    steps = _workflow("pipeline.yml")["jobs"]["run"]["steps"]
+    script = next(s["run"] for s in steps if s.get("name") == "Pipeline ausführen")
+    (tmp_path / "bin").mkdir()
+    uv = tmp_path / "bin" / "uv"
+    seen = "[ ! -e data/last_run.json ] || echo ALT\n"
+    uv.write_text(f"#!/bin/bash\n{seen}echo neu > data/last_run.json\nexit {code}\n", "utf-8")
+    uv.chmod(0o755)
+    (tmp_path / "data" / "previous" / "nr").mkdir(parents=True)
+    last = tmp_path / "data" / "last_run.json"
+    last.write_text("alt", "utf-8")
+    if release:
+        (tmp_path / "data/previous/nr/RELEASE").write_text("daten-nr-leg53-x\n", "utf-8")
+    env = {"PATH": f"{uv.parent}:{os.environ['PATH']}", "COMMAND": command, "COUNCIL": "nr",
+           "SESSION": "x", "LEGISLATURE": "53", "REFRESH": "5301", "ALLOW_EMPTY": "",
+           "GITHUB_STEP_SUMMARY": str(tmp_path / "summary.md")}  # fmt: skip
+    run = subprocess.run(
+        ["bash", "-e", "-c", script], cwd=tmp_path, env=env, capture_output=True, text=True
+    )
+    assert "ALT" not in run.stdout  # nie die Datei eines früheren Schritts
+    return run, last.exists()
+
+
+def test_pipeline_nothing_to_compute_is_green_without_last_run(tmp_path):
+    run, last = _run_pipeline_step(tmp_path, 4)
+    assert run.returncode == 0 and not last
+    assert "::notice title=Nichts zu rechnen::NR, Legislatur 53" in run.stdout
+    assert "Nichts zu rechnen" in (tmp_path / "summary.md").read_text("utf-8")
+
+
+def test_pipeline_nothing_to_compute_with_a_release_is_red(tmp_path):
+    run, last = _run_pipeline_step(tmp_path, 4, release=True)
+    assert run.returncode == 1 and not last and "daten-nr-leg53-x" in run.stdout
+
+
+@pytest.mark.parametrize(
+    ("code", "command"), [(0, "build"), (1, "build"), (2, "build"), (3, "build"), (4, "run")]
+)
+def test_pipeline_other_exit_codes_unchanged(tmp_path, code, command):
+    run, last = _run_pipeline_step(tmp_path, code, command)
+    assert run.returncode == code and last and "Nichts zu rechnen" not in run.stdout
+
+
+def test_pipeline_steps_after_the_run_need_last_run_or_a_failure():
+    """Ohne data/last_run.json (Exit 4) läuft danach kein Schritt: Jede Bedingung verlangt die
+    Datei, etwas, das nur mit ihr entsteht, oder einen Fehler."""
+    jobs = _workflow("pipeline.yml")["jobs"]
+    steps = jobs["run"]["steps"]
+    start = [s.get("name") for s in steps].index("Pipeline ausführen")
+    needs = ("hashFiles('data/last_run.json') != ''", "steps.meta.outputs.tag != ''",
+             "steps.checks.outcome == 'success'", "hashFiles('stoerung-befunde/*.json') != ''",
+             "hashFiles('pruefbericht-textbefunde/**') != ''", "failure()",
+             "steps.diagnose.outcome != 'skipped'")  # fmt: skip
+    for step in steps[start + 1 :]:
+        assert any(n in str(step.get("if")) for n in needs), step
+    assert "needs.run.outputs.tag != ''" in jobs["release"]["if"]
+
+
+def test_nothing_to_compute_counts_as_green_data_job():
+    """Zeitplan mit nur solchen Datenläufen: Website erneuert checkedAt, Störung schliesst sich."""
+    from deploy.entscheid import data_jobs
+    from deploy.stoerung import load_config, observe
+
+    jobs = [{"name": f"nr Legislatur 53 / {n}", "status": "completed", "conclusion": c}
+            for n, c in (("run", "success"), ("release", "skipped"))]  # fmt: skip
+    assert data_jobs(jobs) == 1
+    (obs,) = observe(load_config(), "zeitplan.yml", jobs, [])
+    assert (obs.scope, obs.state) == ("zeitplan-nr", "ok")
 
 
 def test_ueberwachung_has_no_issue_rights_and_passes_attempt():

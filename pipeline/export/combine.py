@@ -19,6 +19,8 @@ Gleiche Eingabe gibt Byte für Byte dieselbe Ausgabe.
 import json
 import re
 import shutil
+from collections.abc import Iterable
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
@@ -58,6 +60,69 @@ class CombineError(ValueError):
     """Widersprüchliche oder doppelte Berichte: combine schreibt dann nichts."""
 
 
+@dataclass(frozen=True)
+class ReportRules:
+    """Regeln, mit denen die Berichte gerechnet sind (source.rules, source.rulesVersion)."""
+
+    version: str | None
+    raw: dict
+    current: Rules  # config/rules.yaml, nur für Blöcke, die es in raw noch nicht gibt
+
+    def of(self, main: str, *others: str) -> Rules:
+        """Die Blöcke `main` und `others`, je aus den Berichten oder, wenn dort der ganze Block
+        fehlt, aus der aktuellen rules.yaml. version = Version, aus der `main` stammt."""
+        raw = {b: (self.raw if b in self.raw else self.current.raw)[b] for b in (main, *others)}
+        version = self.version if main in self.raw else self.current.version
+        return Rules(version=str(version), raw=raw)
+
+
+def report_rules(reports: Iterable[dict], scope: str = "Berichte") -> ReportRules:
+    """Gemeinsame Regeln dieser Berichte; bricht ab, wenn Version oder Inhalt abweichen."""
+    found: dict[str | None, dict[str, list[str]]] = {}
+    raw: dict = {}
+    for r in reports:
+        source = r["source"]
+        version, own = source.get("rulesVersion"), source.get("rules") or {}
+        if own and str(own.get("version")) != str(version):
+            raise CombineError(
+                f"{r['id']}: source.rulesVersion {version}, aber source.rules {own.get('version')}"
+            )
+        content = json.dumps(own, sort_keys=True, ensure_ascii=False)
+        found.setdefault(version, {}).setdefault(content, []).append(r["id"])
+        raw = own
+    if len(found) > 1:
+        listed = "; ".join(
+            f"{v}: {', '.join(i for ids in found[v].values() for i in ids)}"
+            for v in sorted(found, key=lambda v: _natural(v))
+        )
+        raise CombineError(f"{scope} mit verschiedenen Regelversionen: {listed}")
+    for version, contents in found.items():
+        if len(contents) > 1:
+            listed = " gegen ".join(", ".join(ids) for ids in contents.values())
+            raise CombineError(f"{scope}: Regeln {version} mit verschiedenem Inhalt: {listed}")
+    return ReportRules(next(iter(found), None), raw, load_rules())
+
+
+def rules_by_legislature(reports: Iterable[dict]) -> dict[int, ReportRules]:
+    """Regeln pro Legislatur, aufsteigend. Innerhalb einer Legislatur müssen sie über beide Räte
+    gleich sein; eine abgeschlossene wird nicht mehr neu gerechnet und behält ihre Regeln."""
+    found: dict[int, list[dict]] = {}
+    for r in reports:
+        found.setdefault(_legislature(r), []).append(r)
+    return {leg: report_rules(found[leg], f"Legislatur {leg}") for leg in sorted(found)}
+
+
+def load_block(load, rules: Rules, name: str):
+    """Block einlesen; fehlt darin etwas, das dieser Code braucht, ist das ein klarer Abbruch."""
+    try:
+        return load(rules)
+    except (KeyError, TypeError, ValueError, AttributeError, re.error) as e:
+        raise CombineError(
+            f"Regeln {rules.version}, Block {name}: nicht verwendbar ({type(e).__name__}: {e}), "
+            "Berichte mit den aktuellen Regeln neu rechnen"
+        ) from None
+
+
 def _council_order() -> list[str]:
     """Räte in der Reihenfolge von config/councils.yaml (NR vor SR), klein geschrieben."""
     return [c.slug for c in councils().values()]
@@ -89,6 +154,13 @@ def _vote_key(v: dict) -> tuple:
     """Abstimmungen nach Beginn, bei gleichem Beginn nach ID als Zahl."""
     vid = str(v["id"])
     return (v["start"], int(vid) if vid.isdigit() else 0, vid)
+
+
+def _legislature(report: dict) -> int:
+    try:
+        return int(report["legislature"])
+    except (KeyError, TypeError, ValueError):
+        raise CombineError(f"{report['id']}: ohne Legislatur") from None
 
 
 def _session_id(report: dict) -> int:
@@ -588,8 +660,8 @@ def _newest_state(chosen: dict, bid: int, open_files: list[dict]) -> tuple[dict,
 def combine_business(
     bid: int,
     stations_in: list[tuple[str, dict, list[dict]]],
-    open_files: list[dict] | None = None,
-    stand_rules: StandRules | None = None,
+    open_files: list[dict],
+    stand_rules: StandRules,
 ) -> tuple[dict, int]:
     """Ein Geschäft über Räte und Sessionen. stations_in: (Rat, Bericht, Abstimmungen),
     open_files: neuere Fassungen offener Geschäfte. Zweiter Wert: Entwürfe mit Widerspruch
@@ -608,8 +680,8 @@ def combine_business(
         )
         business = _business_entry(chosen, bid, min(votes, key=_vote_key))
     labels = {f["id"]: f.get("label") for f in (chosen.get("topicFields") or {}).get("fields", [])}
-    business, as_of = _newest_state(chosen, bid, open_files or [])
-    stand, conflicts = business_stand(business, stand_rules or StandRules.load(load_rules()))
+    business, as_of = _newest_state(chosen, bid, open_files)
+    stand, conflicts = business_stand(business, stand_rules)
 
     stations = []
     for c, r, votes in stations_in:
@@ -657,7 +729,7 @@ def combine_business(
 
 def combine_stand(sid: int, bids: list[int], entries: dict[int, dict], rules: Rules) -> dict:
     """Stand heute aller Geschäfte mit Abstimmung in der Session (beide Räte), Kopie aus den
-    Schalen, damit die Abstimmungsliste nicht alle Schalen laden muss."""
+    Schalen, damit die Abstimmungsliste nicht alle Schalen laden muss. rules: Block `stand`."""
     return {
         "id": f"{STAND_PREFIX}{sid}",
         "kind": "stand",
@@ -747,17 +819,21 @@ def combine(folder: Path) -> dict[str, dict]:
     by_session: dict[int, dict[str, dict]] = {}
     for r in reports:
         by_session.setdefault(_session_id(r), {})[_council(r)] = r
+    legislature_reports = load_legislature_reports(folder)
+    sources = rules_by_legislature([*reports, *legislature_reports])
     from .stories import STORIES_PREFIX, combine_stories
 
     out: dict[str, dict] = {}
     for sid in sorted(by_session):
         out[f"{SESSION_PREFIX}{sid}.json"] = combine_session(sid, by_session[sid])
     for sid in sorted(by_session):
-        if (stories := combine_stories(sid, by_session[sid])) is not None:
+        # combine_session hat geprüft, dass alle Berichte der Session dieselbe Legislatur nennen
+        source = sources[_legislature(next(iter(by_session[sid].values())))]
+        if (stories := combine_stories(sid, by_session[sid], source)) is not None:
             out[f"{STORIES_PREFIX}{sid}.json"] = stories
 
     by_legislature: dict[int, dict[str, dict]] = {}
-    for r in load_legislature_reports(folder):
+    for r in legislature_reports:
         by_legislature.setdefault(int(r["legislature"]), {})[_council(r)] = r
     for leg in sorted(by_legislature):
         sessions = [
@@ -773,8 +849,11 @@ def combine(folder: Path) -> dict[str, dict]:
             per_business.setdefault(bid, []).append((_council(r), r, votes))
     shards: list[dict[str, dict]] = [{} for _ in range(SHARDS)]
     open_files = load_open_businesses(folder)
-    rules = load_rules()
-    stand_rules = StandRules.load(rules)
+    # Ein Geschäft kann mehrere Legislaturen berühren, sein Stand ist aber einer: überall die
+    # Regeln der neusten Legislatur, sonst widersprächen sich Schalen und stand-<sessionId>.json.
+    newest = sources[max(sources)] if sources else report_rules([])
+    rules = newest.of("stand")
+    stand_rules = load_block(StandRules.load, rules, "stand")
     entries: dict[int, dict] = {}
     conflicts: list[str] = []
     for bid in sorted(per_business):

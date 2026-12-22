@@ -33,6 +33,9 @@ uv run python -m checks verify --export web/public/data/sessions --latest-sessio
 - `--export`: Bilanz-Dateien oder Ordner. Index-Dateien werden übersprungen.
 - `--raw`: Ordner mit Rohdaten-Snapshots, als Pipeline-Ablage (`<rat>/session_<id>/<snapshot>`)
   oder als entpacktes Release-Archiv.
+- `--require-raw`: Fehlen die Rohdaten oder der Legislaturbericht einer früheren Legislatur, ist das
+  ein Fehler statt einer Warnung (`previous_not_recomputed`). Setzt `deploy.yml` vor dem Upload; im
+  Datenlauf eines Rats nicht setzen. Nur mit `--raw`.
 - `--rules-from-export`: mit den Regeln rechnen, die im Export stehen. Für ältere Releases.
 - `--allow-old-rules`: einen anderen Regelstand als `config/rules.yaml` nur als Warnung melden.
 - `--out`: schreibt `pruefbericht.json` (maschinenlesbar) und `pruefbericht.md`.
@@ -183,7 +186,7 @@ nach allen Berichten. Was geprüft wird, steht im Kopf von `vorlagen.py`. Dazu g
 |---|---|---|
 | P1 | Export und Rohdaten an der Quelle: Abstimmungen, Einzelstimmen und amtliche Zählung, jede Abstimmung in genau einer Session, Prüfsummen aller Rohdateien im Bericht; zuständige Kommission, amtliche Sachbereiche, Entwürfe und Ratsbeschlüsse, neuere Fassungen offener Geschäfte, Zitate der KI-Texte | `raw.py`, `businesses.py`, `texts.py`, `topics.py`, `drafts.py`, `open_businesses.py` |
 | P2 | Zweite Nachrechnung aus den Rohdaten, für Session, Legislatur und Sachbereich: Fraktionspositionen, Einordnung und Typ jeder Abstimmung, Achse und Zentrum (mit Bootstrap), alle Kennzahlen, Sensitivität, Beispielabstimmung, Kombinationen, Themenfelder, Muster und Massstab, Schlagzeile, Verlauf, Seite der Mehrheit, Status der Session, letzte Abstimmung | `recompute.py`, `compare.py`, `verify.py`, `topics.py`, `patterns.py`, `majority_side.py`, `last_vote.py` |
-| P4 | Invarianten ohne Rohdaten: innere Summen, Anteile nur ab Mindestzahl, Sitze, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern, Legislatur gleich Summe der Sessionen, Kennzeichnung und Freigabe der KI-Texte, Zeitplan `updates.checks`, Release-Tag, Schema; Index, Kopfdateien und alle Dateien beider Räte aus den Berichten nachgerechnet | `invariants.py`, `majority_side.py`, `last_vote.py`, `texts.py`, `vorlagen.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `urgency.py`, `stand.py`, `stories.py`, `open_businesses.py`, `search.py`, `export_schema.py`, `schema/export.json`, `withhold.py` |
+| P4 | Invarianten ohne Rohdaten: innere Summen, Anteile nur ab Mindestzahl, Sitze, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern, Legislatur gleich Summe der Sessionen, Kennzeichnung und Freigabe der KI-Texte, Zeitplan `updates.checks`, Release-Tag, Schema; Index, Kopfdateien und alle Dateien beider Räte aus den Berichten nachgerechnet | `invariants.py`, `majority_side.py`, `last_vote.py`, `texts.py`, `vorlagen.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `urgency.py`, `stand.py`, `stories.py`, `leg_rules.py`, `empty.py`, `open_businesses.py`, `search.py`, `export_schema.py`, `schema/export.json`, `withhold.py` |
 | REF | Referenzfälle: echte Grenzfälle der Regeln, von Hand gegen das amtliche Protokoll zu bestätigen | `reference.py`, `reference/cases.yaml` |
 
 Fehlt einem Export mit dem aktuellen Regelstand ein Feld, ist das ein Fehler (`missing_field`):
@@ -272,10 +275,20 @@ und Einordnung vergleicht die Prüfung genau (auf `scale.digits` Stellen, kaufm�
 Bruch), Anteile auf 4 Stellen mit der Toleranz für Anteile. Themen und Einzelläufe haben kein Band.
 `headline.coverage` wird zweimal geprüft: mit Rohdaten aus der eigenen Zählung, immer auch gegen die
 Anzahlen der Muster im Export. Die Kopien in Kopfdatei, Index und `session-<id>.json` vergleichen
-`head_mismatch`, `index_mismatch` und `session_both_mismatch` mit dem Bericht. Das Band der
-Vorlegislatur ist nur nachprüfbar, wenn deren Sessionsberichte mitgeprüft werden; sonst gibt es eine
-Warnung (`pattern_scale_unverified`, `pattern_scale_previous_missing`), weil die Pipeline sie aus
-ihrem Ausgabeordner liest.
+`head_mismatch`, `index_mismatch` und `session_both_mismatch` mit dem Bericht. `headline` selbst
+prüft P4 auch ohne Rohdaten gegen die Anzahlen der Muster.
+
+Band der Vorlegislatur: Braucht eine Session es (zu wenige eigene Sessionen, Mindestzahl erreicht) und
+ist die Vorlegislatur aufgenommen (`first_legislature` in `config/councils.yaml`), müssen deren
+Sessionsberichte desselben Rats im Lauf sein. Fehlen sie, oder einer, den ihr Legislaturbericht nennt,
+ist das ein Fehler (`pattern_scale_unverified`), ebenso ein fehlendes Band im Export
+(`pattern_scale_previous_missing`). Mehr als die Sessionsberichte braucht es nicht: Liegen von der
+früheren Legislatur gar keine Rohdaten vor (Lauf eines Rats), oder fehlt ihr Legislaturbericht, prüft
+der Lauf ihre Berichte nur mit den Invarianten und rechnet das Band aus ihnen (Warnung
+`previous_not_recomputed`, mit `--require-raw` ein Fehler). Fehlt nur ein Teil der Snapshots, bleibt das ein Fehler. Berichte einer
+früheren Legislatur werden immer mit ihren eigenen Regeln geprüft (Warnung `rules_version_old`), auch
+ohne `--rules-from-export`. Fürs Band zählt eine frühere Session nach Mindestzahl und Filter ihres
+eigenen Berichts.
 
 Seite der Mehrheit (`majority_side.py`, `docs/methode.md`, «Seite der Mehrheit»): ohne Rohdaten aus
 Abstimmungen und Fraktionen des Exports (P4), mit Rohdaten zusätzlich aus der eigenen Nachrechnung
@@ -389,17 +402,28 @@ und Spalte, Lesefehler), nie der Inhalt.
 YAML der KI-Texte (`content/`) liest `files.parse_yaml` mit `yaml.CSafeLoader`, ohne libyaml mit
 `yaml.SafeLoader`.
 
-## Achsengrundlage, Sitze und kleine Sessionen
+## Achse, Sitze und leere Ausschnitte
+
+Achse, Reihenfolge, Zentrum, Seiten und Bootstrap rechnet `recompute.py` Schritt für Schritt nach
+`docs/methode.md`, «Achse nachrechnen» und «Bootstrap»: Koordinaten auf 9 Stellen, gleich liegende
+Fraktionen in der festen Folge, jede an der Stelle des Zentrums mit `side` `center`, dieselben
+Stichproben wie im Export. Schlüssel und Folge von `centerBootstrap` und `orderStability` werden genau
+verglichen. Ist die Achse nicht bestimmbar, dürfte es keinen Bericht geben (`axis_undetermined`).
+Ohne Rohdaten prüft P4, was aus dem Export folgt; `axisPosition` ist dort auf 4 Stellen gerundet, zwei
+gleiche Werte sagen darum nichts über die Seite.
 
 Mindestgrösse der Fraktionen (`group_position.min_members`) und Sitze kommen aus der letzten
-Session der Achsengrundlage (bei eigener Achse der Session selbst), nicht aus der ganzen
-Legislatur (`recompute.group_members`, `seats_at_last_vote`). Fraktionen ohne Einzelstimme in
-dieser Session stehen nicht in `excludedGroups`. Letzte Abstimmung: grösstes `start`, dann
-grösste `id` als Zahl (`recompute.vote_order`, dieselbe Ordnung für die Abstimmungen eines
-Ausschnitts). Sessionen ohne oder mit wenigen gezählten Abstimmungen prüft die Nachrechnung
-ohne Abbruch: alle Anzahlen, unter `filter.min_counted_votes` kein Anteil und kein Band; ohne
-Einzelstimmen in der letzten Session bleibt keine Fraktion (`tests/test_checks_small.py`, die
-Tests mit abgeleiteten echten Berichten laufen nur mit lokalen Exporten und Rohdaten).
+Session der Achsengrundlage mit Einzelstimmen (`recompute.last_with_ballots`, `group_members`,
+`seats_at_last_vote`), nicht aus der ganzen Legislatur. Fraktionen ohne Einzelstimme in dieser Session
+stehen nicht in `excludedGroups`. Letzte Abstimmung: grösstes `start`, dann grösste `id` als Zahl
+(`recompute.vote_order`, dieselbe Ordnung für die Abstimmungen eines Ausschnitts).
+
+Bei 0 gezählten Abstimmungen prüft `empty.py` ohne Rohdaten jede Zeile der Tabelle «Leere
+Ausschnitte» (`empty_scope`), P2 vergleicht dieselben Felder mit der Nachrechnung. Ein Bericht ohne
+Abstimmungen, eine Legislatur oder eigene Achse mit 0 gezählten und eine Session ohne Abstimmungen in
+`axisSessions` (`empty_session`) sind Fehler. Unter `filter.min_counted_votes` gibt es keinen Anteil
+und kein Band (`tests/test_checks_small.py`; die Tests mit abgeleiteten echten Berichten laufen nur
+mit lokalen Exporten und Rohdaten).
 
 ## Unabhängigkeit
 
@@ -413,7 +437,7 @@ sie auch hier nachziehen; die Tests in `tests/test_checks_pipeline.py` zeigen je
 
 In `config/checks.yaml`, mit eigener Version. Sie ändern keine Kennzahl, nur wie streng
 verglichen wird: Anteile 0,0001 (der Export rundet auf 4 Stellen), Achse 0,001, Bootstrap
-0,07 (zwei unabhängige Zufallsstichproben).
+0,015 (dieselben Stichproben, verglichen auf zwei Stellen: höchstens die letzte kippt).
 
 ## Referenzfälle
 
@@ -463,7 +487,16 @@ Unterabschnitten:
 | `search-<lang>.json` | «Suchindex» | `search.py` |
 | `stories-<id>.json` | «Session-Stories» | `stories.py` |
 | `stand-<id>.json`, `stand` und `standAsOf` der Schalen | «Stand heute je Vorlage und Vorstoss» | `stand.py`, `combined.py` |
+| Regeln von Stories und Stand | «Regelversion der Dateien» | `leg_rules.py` |
 | `<rat>-leg<n>-open.json` | dort «Jüngste Fassung eines Geschäfts» | `open_businesses.py` |
+
+Regeln: Stories werden mit den Regeln der Berichte ihrer Legislatur gerechnet, der Stand mit denen der
+neusten Legislatur im Ordner, nicht mit `config/rules.yaml`; nur ein ganz fehlender Block kommt von
+dort (so der Stand bei Berichten vor 0.18.0). `rulesVersion` muss die Version des verwendeten Blocks
+sein. Verschiedene Version oder verschiedener Inhalt innerhalb einer Legislatur, eine doppelte Version
+oder ein Bericht ohne Legislatur ist `combined_rules`: Fehler, vor combine nur eine Warnung. Gerechnet
+wird dann mit dem ersten Bericht nach Dateiname weiter. Ein unvollständiger Block ist
+`stories_input` bzw. `stand_rules`. Auch `displayOrder` gilt nach den Regeln des Berichts.
 
 Fehlen die Dateien ganz, ist das kein Fehler: Der Pipeline-Lauf eines Rats prüft ohne `combine`
 (Hinweis `combined_absent`, wenn Berichte beider Räte da sind). Sind welche da, müssen sie

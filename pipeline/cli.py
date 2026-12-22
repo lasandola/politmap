@@ -1,6 +1,8 @@
 import argparse
 import json
+import sys
 from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
 
 import polars as pl
@@ -10,11 +12,32 @@ from .councils import Council, council, councils
 from .export.patterns import add_patterns, top_patterns
 from .export.session import build_report, write_council_index, write_report
 from .export.texts import BusinessTexts, WithholdError, load_withhold
+from .metrics.axis import AxisUndetermined
 from .metrics.coalitions import analyze
 from .paths import CLEAN, DATA, DB, RAW, WEB_DATA
 from .sources import parl_ws
 from .texts import cli as texts_cli
 from .transform import parl_ws as transform_parl_ws
+
+# Exit-Code «nichts zu rechnen»: kein Fehler, aber auch kein Export (docs/methode.md, «Leere
+# Ausschnitte»). 1 = Fehler, 2 = Aufruf ungültig (argparse) bzw. Fehler in recheck, 3 = in checks
+# «nur Textbefunde», in deploy «Stopp».
+EXIT_NOTHING = 4
+
+
+@contextmanager
+def _nothing_exits(allow_empty: bool = False):
+    """Leere Session oder Legislatur: Meldung und EXIT_NOTHING (mit --allow-empty 0). Nur diese
+    drei Arten; Netz- und Datenfehler gehen durch und enden mit 1."""
+    from .build import NothingToCompute
+
+    nothing = (parl_ws.NoVotesError, transform_parl_ws.NoVotes, AxisUndetermined, NothingToCompute)
+    try:
+        yield
+    except nothing as e:
+        reason = f"Achse nicht bestimmbar ({e})" if isinstance(e, AxisUndetermined) else str(e)
+        print(f"Nichts zu rechnen: {reason}, kein Export")
+        raise SystemExit(0 if allow_empty else EXIT_NOTHING) from None
 
 
 def _fetch(c: Council, session: str) -> tuple[Path, dict[str, pl.DataFrame]]:
@@ -164,7 +187,6 @@ def _due(args) -> None:
     Davor steht `planned=<UTC>` (leer bei Start von Hand): der Termin des Laufs, damit der
     Workflow einen zweiten Lauf für denselben Termin überspringen kann (BM2).
     """
-    import sys
     from datetime import UTC, datetime
 
     from .schedule import after_check, build_jobs, load_schedule, plan, planned_time
@@ -205,7 +227,6 @@ def _check(args) -> None:
     Stdout: Begründungszeilen, als letzte Zeile `new=true|false`. Fehler der Schnittstelle oder
     eine ungültige Vergleichsdatei: Meldung auf stderr, Exit 1. Speichert keine Rohdaten.
     """
-    import sys
     from datetime import UTC, datetime
 
     import httpx
@@ -238,8 +259,6 @@ def _recheck(args) -> int:
     angehängt), und gibt den Exit-Code zurück: 0 ohne Unterschied, 1 mit, 2 bei Fehler.
     Neue Rohdaten nur unter --out/parl_ws; nie in data/raw oder in den Vergleichsstand.
     """
-    import sys
-
     import httpx
 
     from . import recheck
@@ -366,7 +385,9 @@ def main() -> None:
         help="Session-IDs neu laden, auch wenn ein Snapshot nach Sessionsende vorliegt",
     )
     run.add_argument(
-        "--allow-empty", action="store_true", help="Ohne Abstimmungen ohne Fehler enden"
+        "--allow-empty",
+        action="store_true",
+        help=f"Ohne Abstimmungen oder ohne Achse mit Exit 0 enden statt mit {EXIT_NOTHING}",
     )
     for p in (run, an, build):
         p.add_argument(
@@ -484,19 +505,13 @@ def main() -> None:
     if args.command == "fetch-spec":
         parl_ws.fetch_spec()
     elif args.command == "fetch":
-        _fetch(council(args.council), args.session)
+        with _nothing_exits():
+            _fetch(council(args.council), args.session)
     elif args.command == "run":
         withhold = _withhold(args.withhold_texts)
-        try:
+        with _nothing_exits(args.allow_empty):
             folder, tables = _fetch(council(args.council), args.session)
-        except (transform_parl_ws.NoVotes, parl_ws.NoVotesError) as e:
-            if not args.allow_empty:
-                raise
-            # Session ohne Abstimmungen in diesem Rat, nichts zu exportieren. Ohne Abstimmungen
-            # bricht schon der Abruf ab (NoVotesError), nicht erst die Umwandlung.
-            print(f"{e}: kein Export")
-            return
-        _analyze(tables, folder, withhold)
+            _analyze(tables, folder, withhold)
         c = council(args.council)
         sid = int(folder.parent.name.removeprefix("session_"))
         _write_vote_ids(c.slug, folder.name, {sid: parl_ws.snapshot_vote_ids(c, folder)})
@@ -523,9 +538,10 @@ def main() -> None:
         c = council(args.council)
         withhold = _withhold(args.withhold_texts)
         folder = parl_ws.latest_snapshot(c, args.session_id)
-        _analyze(transform_parl_ws.load_session(folder, c), folder, withhold)
+        with _nothing_exits():
+            _analyze(transform_parl_ws.load_session(folder, c), folder, withhold)
     elif args.command == "build":
-        from .build import build_legislature, reused_run
+        from .build import BuildError, build_legislature, reused_run
 
         c = council(args.council)
         withhold = _withhold(args.withhold_texts)
@@ -540,16 +556,20 @@ def main() -> None:
         # Export des letzten veröffentlichten Stands (im Workflow aus dem letzten Release der
         # Legislatur, Supervision L4), um geänderte Einordnungen auszuweisen.
         previous = DATA / "previous" / c.slug
-        meta = build_legislature(
-            c,
-            args.legislature,
-            load_rules(),
-            WEB_DATA,
-            previous if previous.is_dir() else None,
-            refresh=frozenset(args.refresh),
-            withhold=withhold,
-            reuse=reuse,
-        )
+        try:
+            with _nothing_exits():
+                meta = build_legislature(
+                    c,
+                    args.legislature,
+                    load_rules(),
+                    WEB_DATA,
+                    previous if previous.is_dir() else None,
+                    refresh=frozenset(args.refresh),
+                    withhold=withhold,
+                    reuse=reuse,
+                )
+        except BuildError as e:
+            raise SystemExit(f"build: {e}") from None
         release = previous / "RELEASE"
         meta["comparedWith"] = (
             release.read_text(encoding="utf-8").strip() if release.exists() else None

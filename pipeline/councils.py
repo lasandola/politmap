@@ -15,6 +15,7 @@ class Council:
     api: str  # nc oder cs, Teil der Endpunkte von ws.parl.ch
     seats: int
     first_complete_session: int
+    first_legislature: int  # erste aufgenommene Legislatur (davor nichts publiziert)
 
     @property
     def slug(self) -> str:

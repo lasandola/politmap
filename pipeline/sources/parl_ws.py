@@ -131,6 +131,9 @@ def _store_votes_cs(
     for page, payload, url in paged(c, *CS_INDEX):
         store_raw(SOURCE, f"{folder}/index_p{page:03d}", payload, url, root)
         index += payload["content"]
+    if not index:
+        # Störung, nicht «keine Abstimmungen»: Das Verzeichnis führt alle Jahre
+        raise RuntimeError(f"{CS_INDEX[0]}: Verzeichnis der Abstimmungen leer")
     vote_ids = session_vote_ids(index, session)
     if not vote_ids:
         return []
