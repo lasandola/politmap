@@ -32,6 +32,7 @@ from .config import (
     rules_from_export,
     text_finding_codes,
     topic_fields,
+    urgency_patterns,
 )
 from .drafts import check_drafts
 from .export_schema import SchemaBlocks, check_export_schema
@@ -64,6 +65,7 @@ from .search import check_search
 from .stories import check_stories
 from .texts import check_quotes, check_texts
 from .topics import check_topic_fields_export, check_topic_fields_raw
+from .urgency import check_urgency
 from .vorlagen import TARGET_KIND as VORLAGEN
 from .vorlagen import check_vorlagen
 from .withhold import (
@@ -623,6 +625,11 @@ def run(
                     "stories": stories,
                 }
             )
+    # Dringlichkeit nur in einem Rat erkannt (Warnung, config/checks.yaml urgency_hint): über
+    # alle Sessionsberichte des Laufs, nicht im schnellen Modus (dort fehlen die Sessionen)
+    if not latest_session:
+        findings.guard("P4", "Dringlichkeit in beiden Räten", "Prüfung der Dringlichkeit",
+                       check_urgency, reports, rules, urgency_patterns(), findings)  # fmt: skip
     verifier = Verifier(raw_root, rules, tol, findings, allow_old_rules, current)
     verifier.verify(reports)
     # Liste des zweiten Laufs zuerst lesen: Für ein Geschäft mit Kurzbeschrieben in der Liste

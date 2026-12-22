@@ -115,7 +115,7 @@ const pages: PageMessages = {
       more: {
         share: 'Conta la quota della parte minoritaria sui sì più i no. Le astensioni non contano (`filter.min_minority_share`).',
         example: (a, aCounts, b, bCounts) =>
-          `Esempio: con 170 sì e 15 no la parte minoritaria ha il ${a}, la votazione ${aCounts ? 'conta' : 'è esclusa'}. Con 150 sì e 30 no ha il ${b}, la votazione ${bCounts ? 'conta' : 'è esclusa'}.`,
+          `Esempio: con 180 sì e 6 no la parte minoritaria ha il ${a}, la votazione ${aCounts ? 'conta' : 'è esclusa'}. Con 170 sì e 15 no ha il ${b}, la votazione ${bCounts ? 'conta' : 'è esclusa'}.`,
         minimum: (v) =>
           `Il minimo di ${v.minVotes} vale per ogni estratto separatamente: sessione, legislatura, tema, ogni tipo di votazione e ogni variante della forbice (\`filter.min_counted_votes\`). Sotto questa soglia il sito mostra solo numeri, non quote.`,
       },

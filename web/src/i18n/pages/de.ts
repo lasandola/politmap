@@ -120,7 +120,7 @@ const pages = {
       more: {
         share: 'Massgeblich ist der Anteil der kleineren Seite an Ja plus Nein. Enthaltungen zählen nicht mit (`filter.min_minority_share`).',
         example: (a: string, aCounts: boolean, b: string, bCounts: boolean) =>
-          `Beispiel: Bei 170 Ja und 15 Nein hat die kleinere Seite ${a}, die Abstimmung ${aCounts ? 'zählt' : 'fällt weg'}. Bei 150 Ja und 30 Nein sind es ${b}, sie ${bCounts ? 'zählt' : 'fällt weg'}.`,
+          `Beispiel: Bei 180 Ja und 6 Nein hat die kleinere Seite ${a}, die Abstimmung ${aCounts ? 'zählt' : 'fällt weg'}. Bei 170 Ja und 15 Nein sind es ${b}, sie ${bCounts ? 'zählt' : 'fällt weg'}.`,
         minimum: (v: Vals) =>
           `Die Mindestzahl von ${v.minVotes} gilt für jeden Ausschnitt einzeln: Session, Legislatur, Thema, jeden Abstimmungstyp und jede Variante der Spannweite (\`filter.min_counted_votes\`). Darunter zeigt die Website nur Anzahlen, keine Anteile.`,
       },

@@ -21,7 +21,12 @@
 # (vote_types_by_business_type), Eintreten und Rückweisung auch in den Formen des Ständerats
 # («Abstimmung über das Eintreten») und «Entrer en matière» (vote_types.entry). Ändert nur die
 # Aufschlüsselung byVoteType, keine Schwelle, nicht die Kernzahl und nicht die Muster.
-version: "0.17.0"
+# 0.18.0: Entscheide 22.12.2026. Filter fast einstimmiger Abstimmungen bei 5 % statt 10 %
+# (filter.min_minority_share), ändert Kernzahl, Muster und Band. Qualifiziertes Mehr eng
+# ergänzt: «Abstimmung über die Dringlichkeit» am Anfang des Gegenstands (Ständerat) und
+# «frein au(x) dépen…» mit den Tippfehlern der Rohdaten (outcome.qualified_patterns); in der
+# Legislatur 52 fünf Abstimmungen mehr erkannt, kein Ergebnis geändert.
+version: "0.18.0"
 
 outcome:
   # Das Ergebnis wird aus den Stimmen bestimmt, weil die Schnittstelle kein Feld dafür hat.
@@ -34,11 +39,17 @@ outcome:
   # schreibung egal). Treffer werden im Log und im Export ausgewiesen.
   # Muster in de, fr und it: Der deutsche Gegenstand kommt auch auf Französisch oder
   # Italienisch vor (z. B. «Vote sur l'ensemble» im Feld der deutschen Antwort).
+  # Ab 0.18.0 (Entscheid 22.12.2026, «eng ergänzen»): «Abstimmung über die Dringlichkeit» nur am
+  # Anfang des Gegenstands (Ständerat, z. B. «Abstimmung über die Dringlichkeit (Art. 4)»), nicht
+  # «Dringliche …» in Titeln von Entwürfen oder Verweise auf einen späteren Dringlichkeitsbeschluss.
+  # «f(r?ei|rai)n aux? d[ée]pen» fasst auch die Tippfehler der Rohdaten («frein au dépenses»,
+  # «frein aux dépenes», «frain aux dépenses», «fein aux dépenses»).
   qualified_patterns:
     - "ausgabenbremse"
     - "dringlichkeitsklausel"
     - "dringlicherkl[äa]rung"
-    - "frein aux d[ée]penses"
+    - "^\\s*abstimmung über die dringlichkeit"
+    - "f(r?ei|rai)n aux? d[ée]pen"
     - "clause d['’]urgence"
     - "freno alle spese"
     - "clausola d['’]urgenza"
@@ -48,7 +59,9 @@ outcome:
 filter:
   # Fast einstimmige Abstimmungen fallen weg: Anteil der kleineren Seite an Ja + Nein.
   # Enthaltungen zählen nicht zum Nenner.
-  min_minority_share: 0.10        # offen
+  # Entscheid 22.12.2026: 5 %, damit Abstimmungen, in denen eine ganze kleine Fraktion
+  # allein dagegen stand, nicht wegfallen.
+  min_minority_share: 0.05
   # Zusätzlich gerechnete Werte für den Methodenteil (Spannweite der Kernzahl).
   sensitivity_shares: [0.05, 0.10, 0.20]
   # Entscheid 6.12.2026: Unter dieser Zahl gezählter Abstimmungen erscheint keine
