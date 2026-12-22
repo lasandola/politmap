@@ -8,12 +8,12 @@ Pipeline ablegt und das Release-Archiv `rohdaten.tar.gz` enthält. Jede Datei ha
 from __future__ import annotations
 
 import hashlib
-import json
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
+from .files import Unreadable, read_bytes, read_json, report_unreadable
 from .findings import Findings
 
 # Stimm-Tokens der Schnittstelle: Ja, Nein, Enthaltung, nicht teilgenommen, entschuldigt,
@@ -21,6 +21,7 @@ from .findings import Findings
 TOKENS = {"+", "-", "=", "0", "E", "P", "X"}
 # So führt die Schnittstelle Ratsmitglieder ohne Fraktion.
 NO_GROUP = "FRAKTIONSLOS"
+UNREADABLE_LIMIT = 20  # einzeln genannte Dateien pro Snapshot, die Anzahl steht immer da
 
 
 @dataclass
@@ -82,15 +83,11 @@ class Snapshot:
         return int(self.session["id"])
 
 
-def _read(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
 def _pages(folder: Path, pattern: str, times: dict[Path, str] | None = None) -> list[dict]:
     """Inhalt aller Seiten; times sammelt den Abrufzeitpunkt jeder gelesenen Datei."""
     items: list[dict] = []
     for f in sorted(folder.glob(pattern)):
-        env = _read(f)
+        env = read_json(f)
         if times is not None:
             times[f] = env["downloaded_at"]
         items.extend(env["payload"]["content"])
@@ -99,15 +96,16 @@ def _pages(folder: Path, pattern: str, times: dict[Path, str] | None = None) -> 
 
 def _checksums(folder: Path) -> dict[str, str]:
     return {
-        str(f.relative_to(folder)): hashlib.sha256(f.read_bytes()).hexdigest()
+        str(f.relative_to(folder)): hashlib.sha256(read_bytes(f)).hexdigest()
         for f in sorted(folder.rglob("*.json"))
     }
 
 
 def load_snapshot(folder: Path, council: str, seats: int, findings: Findings) -> Snapshot:
-    """Snapshot lesen und dabei P1 prüfen. Fehler landen in findings, nicht als Ausnahme."""
+    """Snapshot lesen und dabei P1 prüfen. Fehler landen in findings, nicht als Ausnahme; nur
+    eine unlesbare Datei wirft Unreadable: Mit einem Teil der Rohdaten wird nie gerechnet."""
     where = f"{council} {folder.name}"
-    env = _read(folder / "session.json")
+    env = read_json(folder / "session.json")
     session = env["payload"]
     start, end = date.fromisoformat(session["start"][:10]), date.fromisoformat(session["end"][:10])
     downloaded = [env["downloaded_at"]]
@@ -208,9 +206,10 @@ def load_snapshot(folder: Path, council: str, seats: int, findings: Findings) ->
     # Sachbereiche aller Sprachfassungen vereinigt (wie officialTopics im Export)
     topic_sets: dict[int, set[str]] = {}
     organs: dict[int, list[Organ]] = {}
-    for f in sorted((folder / "businesses").glob("*_*.json")):
+    business_files = sorted((folder / "businesses").glob("*_*.json"))
+    for f in business_files:
         lang = f.stem.rsplit("_", 1)[1]
-        b = _read(f)["payload"]
+        b = read_json(f)["payload"]
         topic_sets.setdefault(int(b["id"]), set()).update(
             str(t["topic"]["key"])
             for t in ((b.get("indexing") or {}).get("topics") or [])
@@ -221,7 +220,12 @@ def load_snapshot(folder: Path, council: str, seats: int, findings: Findings) ->
 
     for f in sorted((folder / "votings").glob("*.json")):
         if f not in fetched:
-            fetched[f] = _read(f)["downloaded_at"]
+            fetched[f] = read_json(f)["downloaded_at"]
+    # Dateien, die keine Rechnung braucht (z. B. votes_fr_p*.json), müssen auch lesbar sein
+    done = {folder / "session.json", *fetched, *business_files}
+    for f in sorted(folder.rglob("*.json")):
+        if f not in done:
+            read_json(f)
 
     return Snapshot(
         path=folder,
@@ -235,6 +239,26 @@ def load_snapshot(folder: Path, council: str, seats: int, findings: Findings) ->
         files=_checksums(folder),
         fetched_at=max(fetched.values(), default=None),
     )
+
+
+def report_unreadable_snapshot(e: Unreadable, folder: Path, where: str, findings: Findings) -> None:
+    """Harter Befund snapshot_unreadable und file_unreadable für jede unlesbare Datei darin."""
+    found = {e.path: e}
+    for f in sorted(folder.rglob("*.json")):
+        try:
+            read_json(f)
+        except Unreadable as other:
+            found.setdefault(f, other)
+    findings.error(
+        "P1",
+        "snapshot_unreadable",
+        where,
+        "Rohdaten-Snapshot nicht prüfbar, übersprungen: ohne alle Dateien wird nicht nachgerechnet",
+        expected="alle Dateien lesbar",
+        actual=f"{len(found)} nicht lesbar",
+    )
+    for x in list(found.values())[:UNREADABLE_LIMIT]:
+        report_unreadable(x, "P1", findings)
 
 
 def full_names(member: dict) -> tuple[str, ...]:
@@ -273,6 +297,7 @@ def _organs(b: dict, lang: str) -> list[Organ]:
 
 def find_snapshot(root: Path, snapshot: str, session_id: int | None = None) -> Path | None:
     """Snapshot-Ordner unter root suchen (Pipeline-Ablage oder entpacktes Release-Archiv)."""
+    # Ist session.json eines Kandidaten unlesbar, wirft read_json Unreadable: nicht raten.
     # Zuerst die bekannten Ablagen, erst dann den ganzen Baum (Legislatur: viele Dateien).
     direct = [root / snapshot]
     if session_id is not None:
@@ -284,7 +309,9 @@ def find_snapshot(root: Path, snapshot: str, session_id: int | None = None) -> P
         candidates = [p for p in found if p.is_dir() and (p / "session.json").exists()]
     if session_id is not None:
         candidates = [
-            p for p in candidates if int(_read(p / "session.json")["payload"]["id"]) == session_id
+            p
+            for p in candidates
+            if int(read_json(p / "session.json")["payload"]["id"]) == session_id
         ]
     return sorted(candidates)[0] if candidates else None
 
@@ -319,7 +346,7 @@ def member_names(folder: Path) -> set[str]:
     aus den Einzelstimmen der Abstimmungen unter votes_de, hier aus allen). Nur im Speicher."""
     names: set[str] = set()
     for f in sorted((folder / "votings").glob("*_p*.json")):
-        for b in (_read(f).get("payload") or {}).get("content") or []:
+        for b in (read_json(f).get("payload") or {}).get("content") or []:
             if isinstance(b, dict) and isinstance(b.get("assemblyMember"), dict):
                 names.update(full_names(b["assemblyMember"]))
     return names

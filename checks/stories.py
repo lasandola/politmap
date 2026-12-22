@@ -962,6 +962,8 @@ def check_stories(
     expected = {sid: g for sid, g in by_session.items() if has_stories(g)}
     folder = derived.folder
     for sid in sorted(set(expected) - set(derived.stories)):
+        if derived.unreadable_file(f"stories-{sid}.json"):
+            continue
         findings.error("P4", "combined_missing", f"{folder}/stories-{sid}.json",
                        "Session mit Berichten (mit sittingDays und councilSeats) ohne Stories",
                        expected=sorted(r.id for r in expected[sid]), actual="fehlt")  # fmt: skip

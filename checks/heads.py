@@ -7,9 +7,9 @@ Schlüssel für Schlüssel mit dem Bericht verglichen.
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
+from .files import JsonFiles
 from .findings import Findings
 
 HEAD_SUFFIX = ".head.json"
@@ -22,13 +22,18 @@ def is_head(path: Path) -> bool:
     return path.name.endswith(HEAD_SUFFIX)
 
 
-def load_heads(paths: list[Path]) -> dict[str, tuple[Path, object]]:
+def load_heads(
+    paths: list[Path], loader: JsonFiles | None = None
+) -> dict[str, tuple[Path, object]]:
     """Kopfdateien aus den Exportordnern (oder als Datei angegeben), nach Berichts-ID."""
     files: list[Path] = []
     for p in paths:
         files += sorted(p.glob(f"*{HEAD_SUFFIX}")) if p.is_dir() else ([p] if is_head(p) else [])
+    loader = loader or JsonFiles()
     return {
-        f.name[: -len(HEAD_SUFFIX)]: (f, json.loads(f.read_text(encoding="utf-8"))) for f in files
+        f.name[: -len(HEAD_SUFFIX)]: (f, got[0])
+        for f in files
+        if (got := loader.read(f)) is not None
     }
 
 
@@ -44,7 +49,8 @@ def check_heads(
     skipped: set[str] | frozenset[str] = frozenset(),
 ) -> None:
     """skipped: Berichte, deren Prüfungen wegen eines Schemabefunds nicht laufen; ihre
-    Kopfdateien werden nicht verglichen (das meldet der Hinweis checks_skipped des Berichts)."""
+    Kopfdateien werden nicht verglichen (das meldet der Hinweis checks_skipped des Berichts).
+    Ebenso Berichte, bei denen Bericht oder Kopfdatei nicht lesbar ist (file_unreadable)."""
     heads = load_heads(paths) if heads is None else heads
     if not heads:
         return  # Export ohne Kopfdateien (älterer Stand): die Website lädt den ganzen Bericht
@@ -82,7 +88,7 @@ def check_heads(
                 f"{len(diff) - LIMIT} weitere Schlüssel weichen ab",
             )
     for rid, rep in sorted(reports.items()):
-        if rep.get("kind") in HEAD_KINDS and rid not in heads:
+        if rep.get("kind") in HEAD_KINDS and rid not in heads and rid not in skipped:
             findings.error(
                 "P4",
                 "head_missing",

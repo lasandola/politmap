@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import os
 import re
 import subprocess
@@ -39,6 +38,7 @@ from .config import (
 )
 from .drafts import check_drafts
 from .export_schema import SchemaBlocks, check_export_schema
+from .files import JsonFiles, Unreadable
 from .findings import Findings
 from .heads import HEAD_SUFFIX, check_heads, is_head, load_heads
 from .index import NAME as INDEX_NAME
@@ -61,7 +61,14 @@ from .patterns import (
     session_status,
     session_type_key,
 )
-from .raw import NO_GROUP, Snapshot, check_one_session_per_vote, find_snapshot, load_snapshot
+from .raw import (
+    NO_GROUP,
+    Snapshot,
+    check_one_session_per_vote,
+    find_snapshot,
+    load_snapshot,
+    report_unreadable_snapshot,
+)
 from .recompute import Basis, build_basis, expected_report
 from .reference import check_cases
 from .release import check_council_ids, check_release_tag
@@ -80,16 +87,25 @@ from .withhold import (
 )
 
 
-def load_exports(paths: list[Path], by_path: dict[Path, dict] | None = None) -> dict[str, dict]:
+def _report_name() -> re.Pattern:
+    """Name eines Berichts: <rat>-….json (auch Sachbereiche)."""
+    return re.compile(rf"^({'|'.join(re.escape(c) for c in council_slugs())})-.+\.json$")
+
+
+def load_exports(
+    paths: list[Path], by_path: dict[Path, dict] | None = None, loader: JsonFiles | None = None
+) -> dict[str, dict]:
     """Berichte nach ID. by_path erhält zusätzlich jeden Bericht nach Datei (für combined).
 
     Eine Datei mit dem Namen eines Berichts (<rat>-….json), die keiner ist (kein Objekt, ohne
     votes oder totals), wird unter ihrem Dateinamen ohne .json aufgenommen: Das Schema meldet
-    sie, statt dass sie still wegfällt. Ebenso ein Bericht ohne Text als id."""
+    sie, statt dass sie still wegfällt. Ebenso ein Bericht ohne Text als id. Eine unlesbare
+    Datei meldet der Lader (file_unreadable), sie fehlt in den Berichten."""
+    loader = loader or JsonFiles()
     files: list[Path] = []
     for p in paths:
         files += sorted(p.glob("*.json")) if p.is_dir() else [p]
-    report_name = re.compile(rf"^({'|'.join(re.escape(c) for c in council_slugs())})-.+\.json$")
+    report_name = _report_name()
     reports = {}
     for f in files:
         if (
@@ -101,7 +117,9 @@ def load_exports(paths: list[Path], by_path: dict[Path, dict] | None = None) -> 
             or is_open(f)
         ):
             continue  # Kopfdateien und abgeleitete Dateien beider Räte prüfen eigene Module
-        data = json.loads(f.read_text(encoding="utf-8"))
+        if (got := loader.read(f)) is None:
+            continue
+        data = got[0]
         is_report = isinstance(data, dict) and "votes" in data and "totals" in data
         if not is_report and not report_name.match(f.name):
             continue  # Index und andere Dateien
@@ -260,6 +278,8 @@ class Verifier:
         self.f = findings
         self.allow_old_rules = allow_old_rules
         self.snapshots: dict[tuple[int, str], Snapshot] = {}
+        # Snapshots mit unlesbarer Datei: gemeldet und nie zum Rechnen verwendet
+        self.unreadable: set[tuple[int, str]] = set()
         self.bases: dict[str, tuple[Basis, dict]] = {}
         self.summaries: list[dict] = []
         self.topic_cfg = topic_fields()
@@ -274,8 +294,16 @@ class Verifier:
 
     def snapshot(self, council: str, session_id: int, name: str) -> Snapshot | None:
         key = (session_id, name)
+        if key in self.unreadable:
+            return None
         if key not in self.snapshots:
-            folder = find_snapshot(self.raw_root, name, session_id) if self.raw_root else None
+            where = f"{council} Session {session_id} ({name})"
+            try:
+                folder = find_snapshot(self.raw_root, name, session_id) if self.raw_root else None
+            except Unreadable as e:
+                self.unreadable.add(key)
+                report_unreadable_snapshot(e, e.path.parent, where, self.f)
+                return None
             if folder is None:
                 self.f.error(
                     "P1",
@@ -285,7 +313,13 @@ class Verifier:
                     expected=name,
                 )
                 return None
-            self.snapshots[key] = load_snapshot(folder, council, council_seats(council), self.f)
+            try:
+                snap = load_snapshot(folder, council, council_seats(council), self.f)
+            except Unreadable as e:
+                self.unreadable.add(key)
+                report_unreadable_snapshot(e, folder, where, self.f)
+                return None
+            self.snapshots[key] = snap
         return self.snapshots[key]
 
     def _snapshot_map(self, rep: dict, reports: dict[str, dict]) -> dict[int, str]:
@@ -349,6 +383,16 @@ class Verifier:
                 return set()
             snap = self.snapshot(council, sid, snaps[sid])
             if snap is None:
+                if (sid, snaps[sid]) in self.unreadable:
+                    self.f.info(
+                        "P2",
+                        "checks_skipped",
+                        rep["id"],
+                        f"Nachrechnung aus den Rohdaten übersprungen: Snapshot der Session {sid} "
+                        "nicht lesbar",
+                        expected="alle Snapshots der Achsengrundlage lesbar",
+                        actual=snaps[sid],
+                    )
                 return set()
             loaded[sid] = snap
         check_one_session_per_vote(list(loaded.values()), council, self.f)
@@ -564,10 +608,12 @@ def run(
             raise ValueError("Schneller Modus nur ohne Rohdaten und ohne Release-Tag")
         exports = latest_session_files(list(exports), findings)
     by_path: dict[Path, dict] = {}
-    reports = load_exports(exports, by_path)
+    # Eine unlesbare Datei wird zum harten Befund file_unreadable und fällt aus allen Prüfungen
+    loader = JsonFiles(findings)
+    reports = load_exports(exports, by_path, loader)
     # Abgeleitete Dateien beider Räte (session-<id>.json, businesses/) nur aus Ordnern; im
     # schnellen Modus sind die Exporte einzelne Dateien und sie fallen weg
-    derived = load_derived(list(exports))
+    derived = load_derived(list(exports), loader)
     for p in exports:
         if not p.is_dir() and (
             is_combined(p) or is_search(p) or is_stories(p) or is_stand(p) or is_open(p)
@@ -577,8 +623,8 @@ def run(
     if not reports:
         findings.error("P4", "no_reports", ", ".join(map(str, exports)), "Keine Bilanz gefunden")
     index_paths = list(exports) + ([release_dir] if release_dir is not None else [])
-    indexes = load_indexes(index_paths)
-    heads = load_heads(list(exports))
+    indexes = load_indexes(index_paths, loader)
+    heads = load_heads(list(exports), loader)
     current = (load_rules(rules_path) if rules_path else load_rules()).version
     # Schema zuerst: erlaubte Schlüssel, Pflichtfelder und Typen jeder geprüften Datei. Wo ein
     # Schemabefund die Rechenprüfungen sperrt (blocks), fällt die Datei aus allen weiteren
@@ -598,12 +644,22 @@ def run(
     skipped_ids = set(blocks.reports)
     all_reports = reports
     reports = {rid: r for rid, r in all_reports.items() if rid not in skipped_ids}
+    report_name = _report_name()
+    unreadable_reports = {
+        p
+        for p in loader.unreadable
+        if report_name.match(p.name) and not is_head(p) and not is_open(p)
+    }
+    # Kennung nach Dateiname, für Berichte und Kopfdateien (kein Vergleich, kein head_orphan)
+    unreadable_ids = {p.name.removesuffix(HEAD_SUFFIX).removesuffix(".json")
+                      for p in loader.unreadable if report_name.match(p.name)}  # fmt: skip
     skipped_paths = [p for p, doc in by_path.items() if id(doc) in broken]
+    skipped_paths += unreadable_reports
     by_path = {p: doc for p, doc in by_path.items() if id(doc) not in broken}
     findings.guard("P4", "Berichte", "Rat zur Kennung", check_council_ids, reports, findings)
     # Kopfdateien (Bericht ohne votes und businesses) müssen dem Bericht genau entsprechen
     findings.guard("P4", "Kopfdateien", "Prüfung der Kopfdateien", check_heads, list(exports),
-                   reports, findings, heads, skipped_ids)  # fmt: skip
+                   reports, findings, heads, skipped_ids | unreadable_ids)  # fmt: skip
     # Index pro Rat gegen die Berichte (Auswahl und Startseite lesen daraus)
     for name, index in sorted(indexes.items()):
         if name not in blocks.indexes:
@@ -611,7 +667,7 @@ def run(
                            rules, findings)  # fmt: skip
     if tag:
         findings.guard("P4", tag, "Prüfung des Release-Tags", check_release_tag, tag,
-                       all_reports, release_dir, findings)  # fmt: skip
+                       all_reports, release_dir, findings, loader)  # fmt: skip
     combined_checked = []
     open_files: dict[str, str] = {}  # Prüfsummen der Rohdaten offener Geschäfte
     for d in derived:
@@ -622,7 +678,7 @@ def run(
                 "checks_skipped",
                 str(d.folder),
                 "Dateien beider Räte, Suchindex und Session-Stories nicht nachgerechnet: "
-                "Berichte des Ordners übersprungen (Schemabefund)",
+                "Berichte des Ordners übersprungen (Schemabefund oder nicht lesbar)",
                 expected="alle Berichte prüfbar",
                 actual=missing[:5],
             )
@@ -635,6 +691,7 @@ def run(
                 if p.parent == d.folder
                 and legislature_file_pattern().match(p.name)
                 and _source(doc).get("rulesVersion") == current
+                and not d.unreadable_file(f"{p.stem}-open.json")
             ]
             open_files |= (
                 findings.guard("P1", str(d.folder), "Prüfung offener Geschäfte", check_open,
@@ -642,6 +699,19 @@ def run(
                                raw_root, findings)
                 or {}
             )  # fmt: skip
+        opens = sorted(p.name for p in d.unreadable if is_open(p))
+        if opens and not d.empty:
+            # status, drafts und stand kommen aus der neueren Fassung: ohne sie falsche Befunde
+            findings.info(
+                "P4",
+                "checks_skipped",
+                str(d.folder),
+                "Dateien beider Räte, Suchindex und Session-Stories nicht nachgerechnet: Datei "
+                "der offenen Geschäfte nicht lesbar",
+                expected="alle Dateien offener Geschäfte lesbar",
+                actual=opens,
+            )
+            continue
         reps = findings.guard("P4", str(d.folder), "Prüfung der Dateien beider Räte",
                               check_combined, d, by_path, findings)  # fmt: skip
         if reps is None:

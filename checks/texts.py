@@ -41,6 +41,7 @@ from typing import NamedTuple
 import yaml
 
 from .config import CONFIG
+from .files import parse_yaml, read_bytes, read_json
 from .findings import Findings, TextTarget
 
 LANGS = ("de", "fr", "it")
@@ -239,8 +240,8 @@ def _stored(business_id: int, folder: Path | None = None) -> StoredFile | None:
     path = (CONTENT if folder is None else folder) / f"{business_id}.yaml"
     if not path.is_file():
         return None
-    data = path.read_bytes()
-    return StoredFile(file_hash(data), yaml.safe_load(data.decode("utf-8")) or {})
+    data = read_bytes(path)
+    return StoredFile(file_hash(data), parse_yaml(data.decode("utf-8")) or {})
 
 
 # Vergleich mit der Datei nach texts.fileHash (docs/texte.md, Freigabe pro Textart, Nachrechnung)
@@ -1368,7 +1369,8 @@ def _check_texts_withheld_by_checks(b: dict, where: str, findings: Findings) -> 
 
 def payload_reader(snapshot_dirs: list[Path]):
     """(Geschäft, Sprache) -> amtliche Antworten (payload von businesses/<id>_<lang>.json) aus
-    den Snapshots, in deren Reihenfolge; leer, wenn keiner das Geschäft in der Sprache führt."""
+    den Snapshots, in deren Reihenfolge; leer, wenn keiner das Geschäft in der Sprache führt.
+    Unreadable, wenn eine der Dateien nicht lesbar ist."""
     cache: dict[tuple[int, str], list[dict]] = {}
 
     def payloads(bid: int, lang: str) -> list[dict]:
@@ -1377,7 +1379,7 @@ def payload_reader(snapshot_dirs: list[Path]):
             for folder in snapshot_dirs:
                 f = folder / "businesses" / f"{bid}_{lang}.json"
                 if f.exists():
-                    found.append(json.loads(f.read_text(encoding="utf-8"))["payload"])
+                    found.append(read_json(f)["payload"])
             cache[(bid, lang)] = found
         return cache[(bid, lang)]
 

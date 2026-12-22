@@ -27,6 +27,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from .files import Unreadable, read_json
 from .findings import Finding, Findings, TextTarget
 from .texts import FINDING_CODE, KINDS, LANGS, business_id
 from .vorlagen import TARGET_KIND as VORLAGEN
@@ -131,9 +132,9 @@ def read_withhold_list(path: Path) -> tuple[list[dict], list[str]]:
     (FINDING_CODE) und freiwillig lang (de, fr, it oder null; bei vorlagen nur null).
     Ergebnis: gültige Einträge (vorlagen ohne lang) und Befunde zur Form."""
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, ValueError) as e:
-        return [], [f"nicht lesbar ({type(e).__name__})"]
+        data = read_json(path)
+    except Unreadable as e:
+        return [], [f"nicht lesbar: {e.reason}"]
     if not isinstance(data, list):
         return [], [f"keine Liste, sondern {type(data).__name__}"]
     items, problems = [], []
