@@ -442,6 +442,25 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   Verlauf schreiben nur `navigate`, `pushEntry` und `replaceEntry`; wer die Adresse auf demselben Eintrag
   ändert, gibt `history.state` weiter.
 
+- Fehler: Lädt eine Datei nicht, steht `ErrorState` (`layout/States.tsx`) am Ort des Inhalts. Scheitert das Zeichnen
+  oder fehlt ein nachgeladener Teil auch nach dem Neuladen (`lib/reload.ts`: höchstens einmal pro Minute
+  und 3-mal bis zum nächsten ruhigen Start), zeigt die Fehlergrenze
+  (`layout/ErrorBoundary.tsx`) den Fehlerzustand der ganzen Seite: Titel (einziges `h1`), ein Satz, «Seite neu laden»,
+  «Zur Startseite» (nicht auf der Startseite); Kopf, Tab-Leiste und Fuss bleiben, eine andere Seite geht wieder. Fokus auf
+  den Titel nur, wenn er sonst verloren wäre, sonst Ansage über die Live-Region. In der Einbettung dieselben Sätze ohne
+  Titel und Fokus, mit Link auf die volle Seite.
+- Scheitert die App beim ersten Laden, bleibt der vorgerenderte Inhalt stehen, darüber im Fluss eine Hinweiszeile
+  (`.static-note`, `lib/startup.ts`) mit «Seite neu laden», nicht klebend, nicht schliessbar. `#root` bekommt dann kein
+  `data-ready`. Der Fehlerzustand trägt `data-app-failed`; das Vorrendern speichert eine solche Seite nie.
+  Dasselbe gilt, wenn der Hauptinhalt beim ersten Laden ein Datenfehler wäre; ein Fehler in einem Teil der Seite
+  ersetzt den vorgerenderten Inhalt wie sonst. Lädt nach der Höchstzeit (`MAX_MS`) noch ein Nebenteil, übernimmt die
+  App; ist der Hauptinhalt selbst noch ein Platzhalter, bleibt der vorgerenderte Inhalt, bis die App bereit oder
+  gescheitert ist. In Einbettungen und ohne vorgerenderten Inhalt zeigt die App ihren Zustand direkt. Die gemerkte
+  Scrollhöhe wird im stehen gebliebenen Inhalt einmal gesetzt, danach stellt der Browser sie wieder her.
+- Fehlen nur Bundeshaus-Zeichnung und Betrachter der Stories, bleibt die Seite ganz: keine Zeichnung, und die Kachel
+  führt zur Seite des Stapels (`viz/stories/lazy.tsx`).
+- Bekannte Grenze: Lädt das Hauptskript selbst nicht, bleibt der vorgerenderte Inhalt stehen, aber ohne Hinweiszeile.
+
 ## Bewegung
 
 Entscheid A104. Werte in `web/src/styles.css` (`:root`), Abfragen in `web/src/lib/motion.ts`.

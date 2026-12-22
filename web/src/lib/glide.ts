@@ -211,10 +211,22 @@ function setSaid(text: string) {
   for (const f of listeners) f()
 }
 
+let last = '' // zuletzt angesagt, vielleicht noch nicht gesetzt
+let sayTimer: ReturnType<typeof setTimeout> | undefined
 export function announce(text: string) {
   // Erst leeren, dann setzen: Auch derselbe Satz wird nochmals vorgelesen
+  clearTimeout(sayTimer)
+  last = text
   setSaid('')
-  setTimeout(() => setSaid(text), 60)
+  sayTimer = setTimeout(() => setSaid(text), 60)
+}
+
+// Ansage zurücknehmen, wenn sie nicht mehr stimmt; eine neuere bleibt
+export function retract(text: string) {
+  if (last !== text) return
+  clearTimeout(sayTimer)
+  last = ''
+  setSaid('')
 }
 
 export function useAnnounced(): string {

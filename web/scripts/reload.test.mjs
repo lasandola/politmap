@@ -41,9 +41,35 @@ test('nach 60 s wieder erlaubt', () => {
   assert.equal(env.reloads, 2)
 })
 
+test('höchstens 3-mal, auch wenn jeder Fehler erst nach der Sperre kommt; ein ruhiger Start zählt neu', async () => {
+  const { env, page } = setup()
+  for (let i = 0; i < 3; i++) {
+    assert.equal(page().reloadForNewVersion(), true)
+    env.t += 61_000
+  }
+  await assert.rejects(page().orReload(Promise.reject(new Error('404'))), /404/)
+  assert.equal(env.reloads, 3)
+  page().startedWell()
+  assert.equal(page().reloadForNewVersion(), true)
+  assert.equal(env.reloads, 4)
+  // Der ruhige Start hebt die Sperre von 60 s nicht auf
+  page().startedWell()
+  assert.equal(page().reloadForNewVersion(), false)
+})
+
+test('unterdrückter Vorladefehler (import endet leer) bleibt offen, solange neu geladen wird', async () => {
+  const { page } = setup()
+  const r = page()
+  assert.equal(await r.orReload(Promise.resolve(undefined)), undefined)
+  r.reloadForNewVersion()
+  assert.equal(await pending(r.orReload(Promise.resolve(undefined))), 'offen')
+  assert.equal(await pending(r.orReload(Promise.resolve({ a: 1 }))), 'erfüllt')
+})
+
 test('ohne sessionStorage kein Neuladen', async () => {
   const { env, page } = setup({ noStorage: true })
   const r = page()
+  assert.doesNotThrow(() => r.startedWell())
   assert.equal(r.reloadForNewVersion(), false)
   await assert.rejects(r.orReload(Promise.reject(new Error('404'))), /404/)
   assert.equal(env.reloads, 0)

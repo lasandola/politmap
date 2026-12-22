@@ -6,6 +6,19 @@
 export const LANGS = ['de', 'fr', 'it']
 const LOCALE = { de: 'de_CH', fr: 'fr_CH', it: 'it_CH' }
 
+// Woran prerender.mjs eine unfertige Seite erkennt: Lade-Platzhalter, Fehler beim Laden (.state) und
+// Fehlerzustand der ganzen Seite (FAILED_ATTR in src/lib/startup.ts)
+export const NOT_READY = '[aria-busy="true"], .state, [data-app-failed]'
+
+// Was gegen das Speichern einer gezeichneten Seite spricht (r: Angaben aus dem Browser, prerender.mjs)
+export function contentProblems({ kind, provisional }, r) {
+  const out = []
+  if (['home', 'session', 'sessionBoth', 'legislatureBoth'].includes(kind) && !/\d/.test(r.kpis)) out.push('Kennzahlen ohne Ziffer')
+  if (!r.inner || r.busy) out.push(`kein fertiger Inhalt${r.stateText ? ` («${r.stateText}»)` : ''}`)
+  if (provisional && !(r.badge && r.asOf)) out.push('Datenstand (Kapsel «Daten vorläufig · Stand …») nicht gefunden')
+  return out
+}
+
 // Text für HTML-Inhalt und Attribute in doppelten Anführungszeichen
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 

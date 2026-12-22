@@ -40,6 +40,8 @@ const ownLinks = () =>
       p.on('pageerror', (e) => errs.push(`${p.url()}: ${e.message}`));
       const visit = async (url) => {
         await p.goto(url, { waitUntil: 'networkidle' });
+        // Ohne data-ready steht nur der vorgerenderte Inhalt: Die App ist gescheitert (web/src/main.tsx)
+        await p.waitForSelector('#root[data-ready]', { state: 'attached', timeout: 20_000 }).catch(() => errs.push(`${p.url()}: App nicht gestartet`));
         await p.waitForTimeout(400);
         return p.evaluate(snapshot);
       };

@@ -30,6 +30,7 @@ let stopGuard: (() => void) | null = null
 // Dieser Eintrag hat eine gemerkte Höhe, die gilt: bis zum nächsten neuen Eintrag oder bis jemand selbst
 // scrollt oder tippt. Seiten, die später erscheinen, springen dann nicht zum Anker (keptScroll)
 let kept = false
+let fixed = false // die App ist gescheitert, der vorgerenderte Inhalt bleibt (settleStatic)
 let focusPending = false // Link des Absprungs nach dem Setzen noch fokussieren
 let jump: { f: string; keyboard: boolean; at: number } | null = null // zuletzt angeklickter Link
 
@@ -176,6 +177,22 @@ function restore(y: number) {
   frame = requestAnimationFrame(tick)
 }
 
+// Die App startet nicht, der vorgerenderte Inhalt bleibt stehen (main.tsx): data-ready kommt nie. Gemerkte
+// Höhe einmal setzen, falls noch niemand selbst gescrollt hat, danach stellt der Browser wieder her.
+// Gemerkt wird die Höhe weiter, für das nächste Laden.
+export function settleStatic() {
+  fixed = true
+  const y = restoring ? store.scroll(currentKey()) : undefined
+  stopRestore()
+  focusPending = false
+  if (y != null) apply(y)
+  try {
+    history.scrollRestoration = 'auto'
+  } catch {
+    // ältere Browser kennen nur das eigene Wiederherstellen
+  }
+}
+
 // Hat dieser Eintrag eine gemerkte Höhe (Zurück, Vorwärts, Neuladen), die noch gilt? Dann springen Seiten
 // beim Anlegen nicht zum Anker der Adresse, auch wenn sie erst nach dem Setzen erscheinen: die gemerkte
 // Stelle gewinnt, bis zum nächsten neuen Eintrag oder bis jemand selbst scrollt
@@ -211,6 +228,15 @@ export function initKeep(opts: { busy: () => boolean }) {
   )
   window.addEventListener('popstate', () => {
     const fromPath = lastPath
+    if (fixed) {
+      // Zurück auf eine andere Seite (Eintrag aus der Zeit vor dem Neuladen): Ohne App zeigt sie nur ein
+      // neues Laden. Vorher nichts mehr sichern, die Höhe gehört noch zur alten Seite.
+      if (location.pathname !== fromPath) {
+        active = false
+        location.reload()
+      } else adopt()
+      return
+    }
     stopRestore()
     kept = false
     focusPending = false

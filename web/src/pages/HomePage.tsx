@@ -284,7 +284,7 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
             {/* Klasse kpis: die Überwachung prüft, ob die Startseite Zahlen zeigt. Ohne role und Namen. */}
             <div className="kpis home-kpis">
               {state ? (
-                <p className="state">{state}</p>
+                <p className={failed ? 'state state-error' : 'state'}>{state}</p>
               ) : hero ? (
                 <>
                   <p className="home-scope">{`${m.council[hero.council]} · ${hero.scopeLine}`}</p>
