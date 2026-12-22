@@ -71,6 +71,10 @@ jobs:
   site:
     if: vars.SITE_URL != ''
     runs-on: ubuntu-latest
+    # Wartet bei gesperrtem Hosting absichtlich lang (gemessen 27 Minuten). Schlimmster Fall aller
+    # Schritte zusammen rund 71: Erreichbar 21, Zertifikat 5, Browser 20 (Limit dort), Frische 8
+    # und einige für die API, Einordnen und Metanet 11, Einrichten 2.
+    timeout-minutes: 90
     permissions:
       contents: read  # Releases lesen
       actions: read   # Läufe und Jobs des Zeitplans lesen (Frische pro Rat)
@@ -185,6 +189,7 @@ jobs:
         id: browser
         if: steps.metanet.outputs.retry != 'true'
         continue-on-error: true
+        timeout-minutes: 20  # sonst gut 1 Minute, mit allen Fristen im Skript rund 10
         run: |
           set -o pipefail  # sonst verschluckt tee einen roten render-check
           # Fehlerausgabe auch in die Datei für die Einordnung (nächster Schritt)

@@ -67,6 +67,7 @@ concurrency:
 jobs:
   plan:
     runs-on: ubuntu-latest
+    timeout-minutes: 15  # sonst unter 1 Minute
     permissions:
       contents: read
       actions: read  # frühere Läufe desselben Termins lesen (BM2)

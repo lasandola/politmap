@@ -329,12 +329,33 @@ def job_scope(cfg: dict, workflow: str, name: str) -> str | None:
     return None
 
 
+def stopped_step(job: dict) -> str:
+    """Bezeichnung des Schritts, in dem ein Job abgebrochen wurde; leer, wenn keiner lief."""
+    for step in job.get("steps") or []:
+        if step.get("conclusion") in ("cancelled", "timed_out"):
+            return f"Schritt «{str(step.get('name') or '')[:80]}»"
+    return ""
+
+
+def timed_out(job: dict) -> bool:
+    """Hat das Zeitlimit (timeout-minutes) diesen Job abgebrochen?
+
+    GitHub meldet das als cancelled, nicht als failure (gemessen am 22.12.2026, Job «upload»). Der
+    Job «Störungen» läuft nur, wenn nicht der ganze Lauf abgebrochen wurde (!cancelled()), und
+    einzelne Jobs lassen sich nicht abbrechen: Ein mitten in einem Schritt abgebrochener Job ist
+    hier darum ein Zeitlimit. Das Limit eines Schritts dagegen macht den Job rot (failure).
+    """
+    end = job.get("conclusion")
+    return end == "timed_out" or (end == "cancelled" and bool(stopped_step(job)))
+
+
 def observe(cfg: dict, workflow: str, jobs: list[dict], befunde: list[dict]) -> list[Observation]:
     """Zustand pro Bereich aus den Jobs (nur abgeschlossene) und den Befunden des Laufs.
 
     Ein Befund fail oder ein roter Job ergibt fail (Ursache aus dem Befund, sonst aus dem roten
     Schritt, sonst fehler), sonst ein Befund retry den Nachversuch, sonst ein grüner Job oder ein
-    Befund ok ergibt ok. Übersprungen oder abgebrochen (Klasse C): skip, keine Meldung.
+    Befund ok ergibt ok. Übersprungen (Klasse C): skip, keine Meldung.
+    Zeitlimit eines Jobs (timed_out): fail mit Ursache zeitlimit, nach einem roten Job.
     Statusseite von Metanet: ein Befund pause (verschoben) geht vor ok, ein Befund hint (Klasse C)
     vor ok; beide nach fail und retry.
     """
@@ -378,6 +399,8 @@ def observe(cfg: dict, workflow: str, jobs: list[dict], befunde: list[dict]) -> 
                 if label:
                     break
             out.append(Observation(scope, "fail", reason, label))
+        elif late := [j for j in jobs_ if timed_out(j)]:
+            out.append(Observation(scope, "fail", "zeitlimit", stopped_step(late[0])))
         elif retries:
             b = retries[0]
             extra: dict[str, str] = {}

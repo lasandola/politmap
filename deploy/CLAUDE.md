@@ -54,6 +54,10 @@ Zuständig: Agent `betrieb`. Runbook: `docs/betrieb.md`.
 - Einen laufenden Upload nie abbrechen. Vor dem Upload darf ein Push-Lauf abgebrochen werden.
 - Upload per FTPS lädt jede Datei einzeln (etwa 1 s): Dateizahl klein halten, byte-gleiche Kopien
   von `index.html` entfernt `deploy shells`. Neue vorgerenderte Seiten vorher hier abstimmen.
+- Berichte der Sachbereiche (`<rat>-leg<n>-t….json`) entfernt `deploy topics` nach dem Prüfbericht aus
+  `web/dist` (D33). Lädt eine Seite sie künftig, zuerst diesen Schritt in deploy.yml entfernen.
+- Jeder Job hat `timeout-minutes`. GitHub meldet das Limit eines Jobs als cancelled (nicht rot), das
+  eines Schritts als Fehler: Was hängen kann, bekommt ein kürzeres Limit am Schritt.
 - `assets/` löscht nie `mirror`, sondern `prune_assets` in `upload.sh` nach `ASSET_KEEP_DAYS`
   (offene Tabs laden alte Lazy Chunks nach). `deploy/` nur mit Standardbibliothek: der Job
   «upload» hat nur `deploy/` und `python3` ohne uv.

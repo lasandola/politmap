@@ -315,6 +315,49 @@ def prune_shells(dist: Path) -> int:
     return removed
 
 
+# Bericht eines Sachbereichs in einer Legislatur, z. B. nr-leg52-t1231004.json, und seine Kopfdatei.
+TOPIC_REPORT = re.compile(r"^((?:nr|sr)-leg\d+-t\d+)(?:\.head)?\.json$")
+# Verweis auf einen solchen Bericht, irgendwo in einer anderen Datei.
+_TOPIC_ID = re.compile(rb"\b(?:nr|sr)-leg\d+-t\d+")
+
+
+def prune_topics(dist: Path) -> tuple[int, int]:
+    """Entfernt die Berichte der Sachbereiche aus dist/data/sessions (Entscheid D33).
+
+    Keine Seite lädt sie, sie machen aber den grössten Teil der Daten aus. Sie bleiben im Release
+    und laufen vorher durch `checks verify`. Prüft zuerst alles und löscht erst dann: Jede Datei
+    muss sich selbst als Sachbereich ausweisen (kind, id), der Index ihres Rats muss da sein, und
+    keine verbleibende JSON-Datei unter data/ darf einen entfernten Bericht nennen (eine Seite
+    könnte ihn dann laden). Sonst ValueError, und nichts ist gelöscht. Gibt Zahl und Bytes zurück.
+    """
+    folder = dist / "data" / "sessions"
+    if not folder.is_dir():
+        raise ValueError(f"{folder} fehlt")
+    topics: dict[Path, str] = {}
+    for path in sorted(folder.iterdir()):
+        m = TOPIC_REPORT.match(path.name)
+        if m:
+            topics[path] = m[1]
+    for path, report_id in topics.items():
+        report = json.loads(path.read_text("utf-8"))
+        if report.get("kind") != "topic" or report.get("id") != report_id:
+            raise ValueError(f"{path.name}: kein Bericht des Sachbereichs {report_id}")
+    for council in sorted({report_id[:2] for report_id in topics.values()}):
+        if not (folder / f"index-{council}.json").is_file():
+            raise ValueError(f"index-{council}.json fehlt")
+    removed = {report_id.encode() for report_id in topics.values()}
+    for path in sorted((dist / "data").rglob("*.json")):
+        if path in topics:
+            continue
+        found = sorted(removed.intersection(_TOPIC_ID.findall(path.read_bytes())))
+        if found:
+            raise ValueError(f"{path.name} verweist auf {found[0].decode()}")
+    size = sum(path.stat().st_size for path in topics)
+    for path in topics:
+        path.unlink()
+    return len(topics), size
+
+
 def add_redaktion(dist: Path, editor: Path, access: Path) -> list[str]:
     """Legt den Redaktionszugang nach dist/redaktion/ (Texte-Editor, docs/inhalte.md).
 

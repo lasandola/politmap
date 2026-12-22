@@ -9,7 +9,8 @@
 # Klassen: A Datenfehler und alles Unbekannte (sofort rot, Issue beim ersten Fehler). B Betrieb
 # (Hosting, Anbieter, GitHub): der erste Fehlversuch endet grün mit Hinweis und plant nach
 # retry_minutes einen zweiten Versuch (Workflow «Nachversuch»); erst der zweite ist rot und
-# öffnet das Issue. C harmlos (abgebrochen, abgelöst, übersprungen): nie rot, keine Meldung.
+# öffnet das Issue. C harmlos (Lauf abgebrochen oder abgelöst, übersprungen): nie rot, keine
+# Meldung. Ein Job am Zeitlimit (timeout-minutes) ist A, Ursache zeitlimit (deploy/stoerung.py).
 #
 # - reasons: Ursachen mit Klasse, Text (Was) und nächster Aktion. Nur feste Texte: keine
 #   Adressen, Hostnamen, Konten oder Namen (öffentliches Repo, Issues sind öffentlich).
@@ -66,7 +67,7 @@
 # (texte.yml, TEXTE_REGELN) ist main_bewegt (B) mit eigener Bezeichnung; kein Nachversuch nach
 # force recheck (er liefe ohne force als normaler Lauf und schriebe Texte).
 {
-  "version": "1.3.2",
+  "version": "1.4.0",
   "retry_minutes": 30,
   "comment_min_hours": 6,
   "label": {
@@ -169,6 +170,11 @@
       "class": "C",
       "text": "Betroffene feste Termine",
       "action": "Meist nichts: Upload und Überwachung warten bis nach der Wartung, bei langen Wartungen bis zum nächsten festen Termin. Soll der Stand früher online sein, den Termin nach der Wartung von Hand nachholen (Actions → Website). Die Meldung schliesst sich nach der Wartung."
+    },
+    "zeitlimit": {
+      "class": "A",
+      "text": "Job am Zeitlimit abgebrochen",
+      "action": "Lauf öffnen und den abgebrochenen Schritt ansehen. Danach den Lauf neu starten; geschieht es wieder, die Ursache suchen oder timeout-minutes erhöhen (docs/betrieb.md, Zeitlimits)."
     },
     "fehler": {
       "class": "A",
