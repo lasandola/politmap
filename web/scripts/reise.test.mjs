@@ -2,7 +2,7 @@
 // Geschäftsseite. Zahlen und Schlüssel erfunden, Klassen wie im Export unter source.rules. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { decisionClasses, draftsOf, inCouncils, journeyOfDraft, reiseOf, stepsOf } from '../src/lib/reise.ts'
+import { decisionClasses, draftsOf, inCouncils, journeyOfDraft, reiseOf, stepOfVote, stepsOf } from '../src/lib/reise.ts'
 
 const rules = { stories: { decision_classes: { adopted: ['a1'], agreed: ['g1'], difference: ['d1'], rejected: ['r1'] } } }
 const name = (de) => ({ de, fr: de, it: de })
@@ -267,4 +267,14 @@ test('Vorstoss: Abstimmungen ohne Vorlage gehören zum einen Weg, sonst eine los
   assert.deepEqual(stepsOf(loose.journey, true), [])
   // Kein Schritt ohne Worte: ein Tag nur mit Abstimmungen, danach beschliesst der andere Rat
   assert.deepEqual(steps([['2026-06-02', 'SR', 'a1']], [['2026-03-09', 'nr', 'detail']], { running: false }).map((x) => x.councils.join()), ['sr'])
+})
+
+test('Schritt einer Abstimmung: über ihre ID, sonst Rat und Tag, sonst keiner', () => {
+  const step = (council, day, votes, final = false) => ({ councils: [council], from: day, to: day, decisions: [], final, outcomes: {}, cls: null, open: null, votes })
+  const steps = [step('nr', '2026-01-01', ['nr-1']), step('sr', '2026-01-02', ['sr-1']), step('nr', '2026-01-03', [], true)]
+  const v = (id, day, voteType = 'overall') => ({ id, start: `${day}T10:00:00`, voteType })
+  assert.equal(stepOfVote(steps, 'sr', v('1', '2026-01-02')), 1)
+  assert.equal(stepOfVote(steps, 'nr', v('9', '2026-01-03', 'final')), 2)
+  assert.equal(stepOfVote(steps, 'nr', v('9', '2026-01-03')), -1)
+  assert.equal(stepOfVote(steps, 'nr', v('9', '2026-01-02')), -1)
 })

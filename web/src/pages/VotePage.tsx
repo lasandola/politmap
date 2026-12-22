@@ -1,7 +1,7 @@
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { useMemo } from 'react'
-import type { Lang, SessionReport } from '../data/types'
+import type { BusinessAcross, Lang, SessionReport } from '../data/types'
 import { type Messages, dec2, formatDayLong, listJoin, pct, pick, useI18n, voteSubline } from '../i18n'
 import { StandCapsule } from '../layout/StandCapsule'
 import { AiMarkIcon, AiMarkName, Arrow, TopicChips } from '../layout/RdParts'
@@ -30,6 +30,7 @@ import { VoteUsual } from '../viz/VoteUsual'
 import { MajorityFigure, Nugget, ReiseFigure } from '../viz/Nugget'
 import { vorlagenOf } from '../lib/compat'
 import { placeOfVote } from '../lib/vorlagen'
+import { StandSection } from '../viz/StandNow'
 import { VorlagePlace } from '../viz/Vorlagen'
 
 // Schwelle aus den mitgelieferten Regeln lesen, nie fest im Code
@@ -45,6 +46,7 @@ interface Props {
   council: CouncilSlug
   scope: string
   voteId: string
+  across: BusinessAcross | null // Geschäft aus seiner Schale, nur bei Gesamt- und Schlussabstimmungen und Vorstössen
   title: string // Titel der Seite aus App.tsx (wie document.title)
 }
 
@@ -64,7 +66,7 @@ function voteHeadline(vote: SessionReport['votes'][number], report: SessionRepor
 // Ergebnissatz und Sitzbild, darunter «Wer mit wem?» (Begründung, Vergleich mit den Mustern), die
 // Tabelle mit Häppchen «Mehrheit», «Das Geschäft» (Themen, KI-Satz, Häppchen «Reise») mit dem Link
 // zur Geschäftsseite und Weiter. Nie zwei Häppchen direkt untereinander.
-export function VotePage({ report, council, scope, voteId, title: pageTitle }: Props) {
+export function VotePage({ report, council, scope, voteId, across, title: pageTitle }: Props) {
   const { lang, m } = useI18n()
   const index = useCouncilIndex(council)
   const groups = useMemo(() => orderedGroups(report), [report])
@@ -235,6 +237,9 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
           </div>
         </section>
       )}
+
+      {/* Stand heute: was aus der Vorlage oder dem Vorstoss geworden ist */}
+      {across && <StandSection item={across} council={council} vote={vote} rules={report.source.rules} />}
 
       {/* Wer mit wem: Begründung der Einordnung, Vergleich mit den Mustern */}
       {usualSection}

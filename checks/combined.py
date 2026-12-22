@@ -1,6 +1,9 @@
 """Abgeleitete Dateien beider Räte (P4): session-<id>.json, legislature-<n>.json und
 businesses/<k>.json.
 
+Ab Regeln 0.18.0 zudem `stand` und `standAsOf` der Schalen und stand-<sessionId>.json (Regel in
+stand.py), status und drafts aus der jüngsten Fassung (open_businesses.py).
+
 Den Suchindex search-<lang>.json lädt dieses Modul mit, geprüft wird er in search.py.
 
 Grundlage ist allein docs/methode.md, Abschnitt «Beide Räte zusammen» (mit «Legislatur beider
@@ -23,9 +26,11 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
 
-from .config import council_slugs
+from .config import Rules, council_slugs, load_rules
 from .export_schema import json_type
 from .findings import Findings, TextTarget
+from .open_businesses import OpenFile, load_open, newer_version
+from .stand import StandRules, business_stand, compact, expected_stand_file
 
 SESSION_BOTH = re.compile(r"^session-(?P<session>\d+)\.json$")
 LEGISLATURE_BOTH = re.compile(r"^legislature-(?P<leg>\d+)\.json$")
@@ -34,6 +39,9 @@ SHARD_FILE = re.compile(r"^(?P<k>\d+)\.json$")
 SEARCH_FILE = re.compile(r"^search-(?P<lang>[a-z]{2})\.json$")
 # Session-Stories (methode.md «Session-Stories»), geprüft in stories.py
 STORIES_FILE = re.compile(r"^stories-(?P<session>\d+)\.json$")
+# Stand heute je Geschäft (methode.md «Stand heute je Vorlage und Vorstoss»)
+STAND_FILE = re.compile(r"^stand-(?P<session>\d+)\.json$")
+STAND_KEYS = ("stand", "standAsOf")
 SHARD_DIR = "businesses"
 SHARDS = 64  # Anzahl Schalen, fest in docs/methode.md (Dateiformat, keine Schwelle)
 # Nur diese Abstimmungen tragen in den Stationen groups (methode.md, Stationen). «proposal» gibt
@@ -53,6 +61,10 @@ def is_search(path: Path) -> bool:
 
 def is_stories(path: Path) -> bool:
     return bool(STORIES_FILE.match(path.name))
+
+
+def is_stand(path: Path) -> bool:
+    return bool(STAND_FILE.match(path.name))
 
 
 def report_file_pattern() -> re.Pattern:
@@ -82,6 +94,10 @@ class Derived:
     search: dict[str, tuple[Path, object, str]] = field(default_factory=dict)
     # Session-Stories: Session-ID -> (Datei, Inhalt, Text); der Text für die Prüfung des Formats
     stories: dict[int, tuple[Path, object, str]] = field(default_factory=dict)
+    # Stand heute: Session-ID -> (Datei, Inhalt, Text)
+    stands: dict[int, tuple[Path, object, str]] = field(default_factory=dict)
+    # Neuere Fassungen <rat>-leg<n>-open.json: Eingabe von combine, keine abgeleitete Datei
+    opens: list[OpenFile] = field(default_factory=list)
 
     @property
     def empty(self) -> bool:
@@ -92,6 +108,7 @@ class Derived:
             or self.others
             or self.search
             or self.stories
+            or self.stands
         )
 
     def documents(self) -> list[tuple[str, object]]:
@@ -100,6 +117,8 @@ class Derived:
         out += [(f"{SHARD_DIR}/{p.name}", doc) for p, doc in self._shard_docs()]
         out += [(p.name, doc) for _, (p, doc, _) in sorted(self.search.items())]
         out += [(p.name, doc) for _, (p, doc, _) in sorted(self.stories.items())]
+        out += [(p.name, doc) for _, (p, doc, _) in sorted(self.stands.items())]
+        out += [(o.path.name, o.doc) for o in self.opens]
         return out
 
     def _shard_docs(self) -> list[tuple[Path, object]]:
@@ -140,6 +159,12 @@ def load_derived(paths: list[Path]) -> list[Derived]:
             if m:
                 text = f.read_text(encoding="utf-8")
                 d.stories[int(m["session"])] = (f, json.loads(text), text)
+        for f in sorted(p.glob("stand-*.json")):
+            m = STAND_FILE.match(f.name)
+            if m:
+                text = f.read_text(encoding="utf-8")
+                d.stands[int(m["session"])] = (f, json.loads(text), text)
+        d.opens = load_open(p)
         sub = p / SHARD_DIR
         if sub.is_dir():
             for f in sorted(sub.iterdir()):
@@ -567,12 +592,29 @@ def _groups(r: Rep) -> list[dict]:
     return [{"code": g.get("code"), "abbr": g.get("abbr")} for _, g in ranked]
 
 
-def expected_business(bid: int, stations: list[Rep], councils: list[str]) -> dict:
+def _with_version(src: Rep, bid: int, opens: list[OpenFile]) -> tuple[dict, object]:
+    """Eintrag des jüngsten Berichts, status und drafts aus der jüngsten Fassung (ab Regeln
+    0.18.0), und standAsOf = Abruf der Fassung, die gilt."""
+    entry = src.entry(bid)
+    version = newer_version(bid, src.downloaded, opens)
+    if version is None:
+        return entry, (src.doc.get("source") or {}).get("downloadedAt")
+    business = {k: v for k, v in entry.items() if k != "status"}
+    business["drafts"] = version.get("drafts")
+    if "status" in version:
+        business["status"] = version["status"]
+    return business, version["downloadedAt"]
+
+
+def expected_business(
+    bid: int, stations: list[Rep], councils: list[str], opens: list[OpenFile], rules: StandRules
+) -> dict:
     stations = sorted(stations, key=lambda r: _station_key(r, bid))
     with_entry = [r for r in stations if r.entry(bid) is not None]
     if with_entry:
         src = max(with_entry, key=lambda r: r.youngest_key)
-        business = src.entry(bid)
+        business, as_of = _with_version(src, bid, opens)
+        stand = business_stand(business, rules)[0]
         labels = {f.get("id"): f.get("label") for f in src.fields()}
         source = {"name": (src.doc.get("source") or {}).get("name"), "report": src.id}
         topic_fields = [
@@ -590,6 +632,7 @@ def expected_business(bid: int, stations: list[Rep], councils: list[str]) -> dic
         }
         source = SKIP
         topic_fields = []
+        stand = as_of = SKIP
     groups, totals = {}, {}
     for c in councils:
         mine = [r for r in stations if r.council == c]
@@ -602,6 +645,8 @@ def expected_business(bid: int, stations: list[Rep], councils: list[str]) -> dic
         "businessId": bid,
         "source": source,
         "business": business,
+        "stand": stand,
+        "standAsOf": as_of,
         "topicFields": topic_fields,
         "groups": groups,
         "totals": totals,
@@ -702,7 +747,13 @@ def expected_files(folder: Path, by_path: dict[Path, dict]) -> dict[str, dict]:
     out = {f"session-{sid}.json": doc for sid, doc in sessions.items()}
     for n, group in _leg_inputs(folder, by_path, _Out(Findings(), str(folder))).items():
         out[f"legislature-{n}.json"] = expected_legislature(n, group, sessions)
-    councils = council_slugs()
+    rules = load_rules()
+    entries = expected_businesses(by_business, load_open(folder), rules)
+    stands = _stands(entries)
+    for sid, group in by_session.items():
+        out[f"stand-{sid}.json"] = expected_stand_file(
+            sid, sorted({b for r in group for b in r.by_business}), stands, rules.version
+        )
     for k in range(SHARDS):
         bids = sorted(b for b in by_business if b % SHARDS == k)
         out[f"{SHARD_DIR}/{k}.json"] = {
@@ -710,9 +761,23 @@ def expected_files(folder: Path, by_path: dict[Path, dict]) -> dict[str, dict]:
             "kind": "businessShard",
             "shard": k,
             "shards": SHARDS,
-            "businesses": {str(b): expected_business(b, by_business[b], councils) for b in bids},
+            "businesses": {str(b): entries[b] for b in bids},
         }
     return out
+
+
+def expected_businesses(
+    by_business: dict[int, list[Rep]], opens: list[OpenFile], rules: Rules
+) -> dict[int, dict]:
+    councils, stand_rules = council_slugs(), StandRules(rules.raw["stand"])
+    return {
+        b: expected_business(b, reps, councils, opens, stand_rules)
+        for b, reps in by_business.items()
+    }
+
+
+def _stands(entries: dict[int, dict]) -> dict[int, dict]:
+    return {b: {k: e[k] for k in STAND_KEYS} for b, e in entries.items()}
 
 
 def _inputs(folder: Path, by_path: dict[Path, dict], out: _Out) -> list[Rep]:
@@ -756,6 +821,11 @@ def _inputs(folder: Path, by_path: dict[Path, dict], out: _Out) -> list[Rep]:
                               "Berichte einer Session weichen voneinander ab (combine bricht ab)",
                               expected=_short(e), actual=_short(a))  # fmt: skip
     return reps
+
+
+def session_reports(folder: Path, by_path: dict[Path, dict]) -> list[Rep]:
+    """Sessionsberichte eines Ordners ohne Befunde (die meldet check_combined)."""
+    return _inputs(folder, by_path, _Out(Findings(), str(folder)))
 
 
 def _leg_inputs(folder: Path, by_path: dict[Path, dict], out: _Out) -> dict[int, list[Rep]]:
@@ -828,8 +898,148 @@ def check_combined(derived: Derived, by_path: dict[Path, dict], findings: Findin
     sessions = {sid: expected_session(sid, g) for sid, g in by_session.items()}
     _check_sessions(derived, by_session, sessions, findings, set(councils))
     _check_legislatures(derived, by_leg, sessions, findings, set(councils))
-    _check_shards(derived, reps, findings, councils)
+    rules = load_rules()
+    by_business: dict[int, list[Rep]] = {}
+    for r in reps:
+        for bid in r.by_business:
+            by_business.setdefault(bid, []).append(r)
+    entries = expected_businesses(by_business, derived.opens, rules)
+    required = _stand_required(derived, reps, rules.version)
+    _check_shards(derived, entries, findings, councils, required)
+    _check_stands(derived, by_session, entries, rules, findings, required)
     return reps
+
+
+def _stand_required(derived: Derived, reps: list[Rep], current: str) -> bool:
+    """Der Stand muss überall stehen, sobald ein Bericht den aktuellen Regelstand hat oder eine
+    Datei des Ordners ihn schon führt. Sonst (combine vor Regeln 0.18.0) nur ein Hinweis."""
+    if derived.stands or any(
+        (r.doc.get("source") or {}).get("rulesVersion") == current for r in reps
+    ):
+        return True
+    return any(
+        isinstance(e, dict) and any(k in e for k in STAND_KEYS)
+        for _, doc in derived.shards.values()
+        if isinstance(doc, dict) and isinstance(doc.get("businesses"), dict)
+        for e in doc["businesses"].values()
+    )
+
+
+def _check_stands(
+    derived: Derived,
+    by_session: dict[int, list[Rep]],
+    entries: dict[int, dict],
+    rules: Rules,
+    findings: Findings,
+    required: bool,
+) -> None:
+    """stand-<sessionId>.json gegen die Nachrechnung (nicht gegen die Schalen des Exports)."""
+    folder = derived.folder
+    stand_rules = StandRules(rules.raw["stand"])
+    if stand_rules.conflicts:
+        findings.error("P4", "stand_rules", "config/rules.yaml: stand",
+                       "Schlüssel in mehr als einer Klasse oder zugleich Verfahren",
+                       expected="höchstens eine Liste", actual=stand_rules.conflicts)  # fmt: skip
+    if not required:
+        findings.info("P4", "missing_field", f"{folder}: stand",
+                      "Stand heute fehlt (Dateien vor Regeln 0.18.0)",
+                      expected="stand, standAsOf und stand-<id>.json", actual="fehlt")  # fmt: skip
+        return
+    unclear = [
+        str(e["business"].get("number") or b)
+        for b, e in sorted(entries.items())
+        if e["stand"] is not SKIP and business_stand(e["business"], stand_rules)[1]
+    ]
+    if unclear:
+        findings.info("P4", "stand_contradiction", str(folder),
+                      f"{len(unclear)} Geschäfte ohne Eintrag für einen Entwurf: nach den "
+                      "Beschlüssen offen, amtlich erledigt", actual=unclear)  # fmt: skip
+    for sid in sorted(set(by_session) - set(derived.stands)):
+        findings.error("P4", "combined_missing", f"{folder}/stand-{sid}.json",
+                       "Session mit Bericht ohne Datei zum Stand",
+                       expected=sorted(r.id for r in by_session[sid]), actual="fehlt")  # fmt: skip
+    for sid in sorted(set(derived.stands) - set(by_session)):
+        path = derived.stands[sid][0]
+        findings.error("P4", "combined_orphan", str(path),
+                       "Datei zum Stand ohne Sessionsbericht im Ordner",
+                       expected="kein Bericht", actual=path.name)  # fmt: skip
+    stands = _stands(entries)
+    for sid in sorted(set(by_session) & set(derived.stands)):
+        path, doc, text = derived.stands[sid]
+        out = _Out(findings, path.name)
+        bids = sorted({b for r in by_session[sid] for b in r.by_business})
+        exp = expected_stand_file(sid, bids, stands, rules.version)
+        items: list = []
+        if not isinstance(doc, dict) or not isinstance(doc.get("businesses"), dict):
+            out.error("stand_mismatch", "businesses", "Kein Objekt", "object", json_type(doc))
+            continue
+        diff({k: v for k, v in exp.items() if k != "businesses"},
+             {k: v for k, v in doc.items() if k != "businesses"}, "", items, set())  # fmt: skip
+        want, got = exp["businesses"], doc["businesses"]
+        for key in [k for k in want if k not in got]:
+            items.append((f"businesses.{key}", "Geschäft der Session fehlt", "vorhanden", "fehlt"))
+        for key in [k for k in got if k not in want]:
+            items.append((f"businesses.{key}", "Geschäft ohne Abstimmung in der Session",
+                          "kein Eintrag", key))  # fmt: skip
+        out.diffs("stand_mismatch", items)
+        orders: list = []
+        _key_order(exp, doc, "(Datei)", orders)
+        common = [k for k in got if k in want]
+        if common != [k for k in want if k in got]:
+            orders.append(("businesses", "Schlüssel nicht nach businessId aufsteigend",
+                           _short([k for k in want if k in got]), _short(common)))  # fmt: skip
+        out.diffs("stand_order", orders)
+        for key in common:
+            where = _stand_where(key, entries[int(key)])
+            _compare_stand(want[key], got[key], where, out)
+            if isinstance(got[key], dict):
+                extra = [k for k in got[key] if k not in STAND_KEYS]
+                if extra:
+                    out.error("stand_mismatch", where, "Feld nicht in der Methode",
+                              list(STAND_KEYS), extra)  # fmt: skip
+        if text != compact(doc):
+            out.error("stand_format", "", "Format weicht ab",
+                      "ohne Einrückung wie der Suchindex, Umlaute unverändert, ohne "
+                      "Zeilenumbruch am Ende", "anderes Format")  # fmt: skip
+        out.close()
+
+
+def _stand_where(key: str, entry: dict) -> str:
+    return f"businesses.{key} ({entry['business'].get('number')})"
+
+
+def _compare_stand(exp: dict, act: object, where: str, out: _Out) -> None:
+    """stand und standAsOf eines Geschäfts (Schale oder stand-<id>.json)."""
+    if not isinstance(act, dict):
+        out.error("stand_mismatch", where, "Kein Objekt", "object", json_type(act))
+        return
+    for key in STAND_KEYS:
+        if exp[key] is SKIP:
+            continue
+        if key not in act:
+            out.error("missing_field", f"{where}.{key}",
+                      "Feld fehlt im Export mit aktuellem Regelstand",
+                      expected=_short(exp[key]), actual="fehlt")  # fmt: skip
+            continue
+        items: list = []
+        e, a = exp[key], act[key]
+        if isinstance(a, list) and isinstance(e, list) and len(a) != len(e):
+            items.append((f"{where}.{key}", "Anzahl Entwürfe mit Stand", _short(e), _short(a)))
+        else:
+            diff(e, a, f"{where}.{key}", items, set())
+        out.diffs("stand_mismatch", items)
+        if not items and isinstance(e, list):
+            orders: list = []
+            for i, (x, y) in enumerate(zip(e, a, strict=True)):
+                _key_order(x, y, f"{where}.{key}[{i}]", orders)
+            out.diffs("stand_order", orders)
+    keys = [k for k in act if k in ("business", *STAND_KEYS)]
+    order = [k for k in ("business", *STAND_KEYS) if k in act]
+    if "business" in act:  # Schale: stand und standAsOf direkt nach business
+        at = list(act).index("business")
+        keys = list(act)[at : at + len(order)]
+    if keys != order:
+        out.error("stand_order", where, "Reihenfolge der Schlüssel", order, keys)
 
 
 def _check_legislatures(
@@ -963,7 +1173,10 @@ def _compare_session(exp: dict, act: dict, out: _Out, councils: set) -> None:
     out.diffs("session_both_mismatch", items)
 
 
-def _check_shards(derived: Derived, reps: list[Rep], findings: Findings, councils: list) -> None:
+def _check_shards(
+    derived: Derived, expected: dict[int, dict], findings: Findings, councils: list, stand: bool
+) -> None:
+    """expected: Geschäft -> nachgerechneter Eintrag; stand: Stand heute muss dastehen."""
     folder = derived.folder
     where = f"{folder}/{SHARD_DIR}"
     for path in derived.others:
@@ -987,10 +1200,6 @@ def _check_shards(derived: Derived, reps: list[Rep], findings: Findings, council
                            "Schale ausserhalb 0 bis shards-1 (älteres Format?)",
                            expected=f"0 bis {shards - 1}", actual=k)  # fmt: skip
 
-    by_business: dict[int, list[Rep]] = {}
-    for r in reps:
-        for bid in r.by_business:
-            by_business.setdefault(bid, []).append(r)
     seen: dict[int, str] = {}
     for k, name in sorted(present.items()):
         if k >= shards:
@@ -1029,20 +1238,22 @@ def _check_shards(derived: Derived, reps: list[Rep], findings: Findings, council
                           actual=name)  # fmt: skip
                 continue
             seen[bid] = name
-            if bid not in by_business:
+            if bid not in expected:
                 out.error("business_shard_assignment", f"businesses.{key}",
                           "Geschäft ohne Abstimmung in einem Sessionsbericht des Ordners",
                           expected="kein Eintrag", actual=key)  # fmt: skip
                 continue
-            exp = expected_business(bid, by_business[bid], councils)
+            exp = expected[bid]
             _compare_business(exp, entry, f"businesses.{key}", out, set(councils))
+            if stand:
+                _compare_stand(exp, entry, _stand_where(key, exp), out)
         if keys != sorted(keys):
             i = next(i for i, (a, b) in enumerate(zip(keys, sorted(keys), strict=True)) if a != b)
             out.error("business_shard_assignment", "businesses",
                       "Schlüssel nicht nach businessId aufsteigend",
                       expected=sorted(keys)[i], actual=keys[i])  # fmt: skip
         out.close()
-    missing = sorted(set(by_business) - set(seen))
+    missing = sorted(set(expected) - set(seen))
     if missing:
         findings.error("P4", "business_shard_assignment", where,
                        f"{len(missing)} Geschäfte mit Abstimmung fehlen in allen Schalen",
@@ -1055,8 +1266,8 @@ def _compare_business(exp: dict, act: object, path: str, out: _Out, councils: se
         return
     items: list = []
     diff(
-        {k: v for k, v in exp.items() if k != "stations"},
-        {k: v for k, v in act.items() if k != "stations"},
+        {k: v for k, v in exp.items() if k not in ("stations", *STAND_KEYS)},
+        {k: v for k, v in act.items() if k not in ("stations", *STAND_KEYS)},
         path,
         items,
         councils,

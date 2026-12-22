@@ -251,7 +251,20 @@ export interface ReiseStep {
   cls: DecisionClass | null // Zeichen; null: noch kein Beschluss
   // Noch offen (gestrichelt): Rat ohne Beschluss, wieder am Zug nach einer Differenz, Schlussabstimmung steht aus
   open: 'undecided' | 'again' | 'final' | null
+  votes: string[] // Abstimmungen des Schritts als «<Rat>-<ID>» (stepVoteKey), IDs gelten nur je Rat
   rounds?: number // zusammengefasste Differenzen: so oft waren die Räte nacheinander uneins
+}
+
+export const stepVoteKey = (council: CouncilKey, voteId: string) => `${council}-${voteId}`
+
+// Stelle des Schritts, zu dem eine Abstimmung gehört. Fehlt ihr die Angabe der Vorlage, der Schritt ihres Rats an
+// diesem Tag, wenn es genau einen gibt; sonst -1
+export function stepOfVote(steps: ReiseStep[], council: CouncilKey, vote: { id: string; start: string; voteType: string }): number {
+  const own = steps.findIndex((s) => s.votes.includes(stepVoteKey(council, vote.id)))
+  if (own >= 0) return own
+  const day = vote.start.slice(0, 10)
+  const at = steps.flatMap((s, i) => (s.councils.includes(council) && s.from && s.to && s.from <= day && day <= s.to && s.final === (vote.voteType === 'final') ? [i] : []))
+  return at.length === 1 ? at[0] : -1
 }
 
 // Amtlicher Wortlaut der Beschlüsse, die beide Räte am selben Tag zum selben Gegenstand fassen, auch wenn sie
@@ -280,7 +293,7 @@ function joinDifferences(steps: ReiseStep[]): ReiseStep[] {
     while (end < steps.length && isDifference(steps[end])) end++
     const run = steps.slice(i, end)
     if (run.length >= DIFFERENCE_RUN)
-      out.push({ ...run[0], councils: ['nr', 'sr'], to: run.at(-1)!.to, decisions: run.flatMap((s) => s.decisions), rounds: run.length })
+      out.push({ ...run[0], councils: ['nr', 'sr'], to: run.at(-1)!.to, decisions: run.flatMap((s) => s.decisions), votes: run.flatMap((s) => s.votes), rounds: run.length })
     else out.push(...(run.length ? run : [steps[i]]))
     i = Math.max(end, i + 1)
   }
@@ -314,7 +327,7 @@ function allSteps({ rounds, votes }: DraftJourney, row: ReiseRow, running: boole
     // in den Daten, aus dem amtlichen Beschluss, wenn er die Annahme nennt
     const results = councils.map((c) => outcomes[c] ?? (final && decisions.find((d) => d.council === c)?.name.de?.trim() === FINAL_ADOPTED ? 'accepted' : undefined))
     const cls = results.includes('rejected') ? 'rejected' : results.every((r) => r === 'accepted') ? 'adopted' : (mainOf(decisions)?.cls ?? null)
-    return { councils, from: rounds[at[0]].date, to: rounds[end].date, decisions, final, outcomes, cls, open: null }
+    return { councils, from: rounds[at[0]].date, to: rounds[end].date, decisions, final, outcomes, cls, open: null, votes: at.flatMap((i) => votes[i].map((v) => stepVoteKey(rounds[i].council, v.id))) }
   }
   let run: number[] = []
   const flush = () => {
@@ -341,7 +354,7 @@ function allSteps({ rounds, votes }: DraftJourney, row: ReiseRow, running: boole
     const end = steps.at(-1)
     // Der nächste Rat berät schon, hat aber noch nicht beschlossen: sein Schritt ist der offene
     if (open !== 'final' && end && end.councils.length === 1 && end.councils[0] === councils[0] && !end.decisions.length) end.open = 'undecided'
-    else steps.push({ councils, from: null, to: null, decisions: [], final: open === 'final', outcomes: {}, cls: null, open })
+    else steps.push({ councils, from: null, to: null, decisions: [], final: open === 'final', outcomes: {}, cls: null, open, votes: [] })
   }
   if (!tail) {
     if (steps.length && !row.nodes.length) steps.at(-1)!.open = 'undecided'

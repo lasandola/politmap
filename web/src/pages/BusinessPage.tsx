@@ -22,7 +22,9 @@ import { committeeNames, localizedUrl } from '../lib/votes'
 import { AiSummary } from '../viz/AiText'
 import { DifferenzenFigure, Nugget, VorstossFigure } from '../viz/Nugget'
 import { KommissionNugget } from '../viz/NuggetPlaces'
-import { vorlagenOf } from '../lib/compat'
+import { standEntries, vorlagenOf } from '../lib/compat'
+import { standHeadline, standOnCards } from '../lib/stand'
+import { StandHero } from '../viz/StandNow'
 import { VorlagenFoot, VorlagenVotes } from '../viz/Vorlagen'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
@@ -75,6 +77,9 @@ export function BusinessPage({ item, standHeads }: { item: BusinessAcross; stand
   })
   // Kurzbeschriebe zu Vorlagen (businesses[<id>].vorlagen), geprüft in lib/compat.ts
   const vorlagen = useMemo(() => vorlagenOf(b.vorlagen), [b.vorlagen])
+  // Stand heute je Vorlage (lib/stand.ts); ohne Einträge bleibt der amtliche Status
+  const stand = useMemo(() => standEntries(item.stand), [item.stand])
+  const headline = useMemo(() => standHeadline(stand, b.drafts), [stand, b.drafts])
   const totalVotes = item.stations.reduce((n, s) => n + s.votes.length, 0)
   usePageHead({
     lang,
@@ -119,7 +124,9 @@ export function BusinessPage({ item, standHeads }: { item: BusinessAcross; stand
         }
         title={title}
         aside={
-          status ? (
+          headline ? (
+            <StandHero item={item} headline={headline} rules={rules.find((r) => r)} busy={nrHead?.state === 'loading' || srHead?.state === 'loading'} />
+          ) : status ? (
             // Status mit Zeichen (Tafel DSGeschaeft): erledigt mit Haken, sonst unterwegs (halber Kreis, gestrichelt)
             <div className={`card rd-hero-card rd-biz-status${done ? ' is-done' : ''}`}>
               <span className="rd-biz-status-ico" aria-hidden="true">
@@ -158,7 +165,7 @@ export function BusinessPage({ item, standHeads }: { item: BusinessAcross; stand
 
       {item.stations.length > 0 && (
         <PageSection id="reise" title={m.businessPage.journeyTitle} sub={reiseLead(item, vorlagen, lang, m)} tone="grey">
-          <VorlagenVotes item={item} vorlagen={vorlagen} classes={classes} patterns={patterns} />
+          <VorlagenVotes item={item} vorlagen={vorlagen} classes={classes} patterns={patterns} stand={standOnCards(b.drafts) ? stand : []} rules={rules.find((r) => r)} />
           {hasDifference(b.drafts, classes) && <Nugget id="differenzen" figure={() => <DifferenzenFigure />} />}
           {vorlagen && <VorlagenFoot vorlagen={vorlagen} item={item} />}
         </PageSection>

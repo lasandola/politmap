@@ -125,6 +125,8 @@ def combined_line(c: dict) -> str:
         f"Dateien beider Räte in {c['folder']}: {c['sessions']} Sessionen, "
         f"{c['shards']} Schalen, {search}"
         + (f", {len(c['stories'])} Session-Stories" if c.get("stories") else "")
+        + (f", {c['stands']} Dateien zum Stand" if c.get("stands") else "")
+        + (f", {c['open']} Dateien offener Geschäfte" if c.get("open") else "")
     )
 
 

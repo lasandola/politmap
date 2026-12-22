@@ -42,7 +42,8 @@ function resultText(s: ReiseStep, lang: Lang, m: ReturnType<typeof useI18n>['m']
   return s.decisions.map((d, i) => `${m.council[COUNCIL[d.council]]}${m.punct.colon}${words[i]}`).join('. ')
 }
 
-export function DraftSteps({ steps }: { steps: ReiseStep[] }) {
+// current: Stelle des Schritts mit «Diese Abstimmung» (stepOfVote), -1 ohne
+export function DraftSteps({ steps, current = -1 }: { steps: ReiseStep[]; current?: number }) {
   const { lang, m } = useI18n()
   if (!steps.length) return null
   return (
@@ -50,12 +51,14 @@ export function DraftSteps({ steps }: { steps: ReiseStep[] }) {
       <ol className="vl-steps" aria-label={m.rd.biz.steps}>
         {steps.map((s, i) => {
           const result = resultText(s, lang, m)
+          const here = i === current
           return (
-            <li key={i} className={`vl-step${s.open ? ' is-open' : ''}`}>
+            <li key={i} aria-current={here ? 'step' : undefined} className={`vl-step${s.open ? ' is-open' : ''}`}>
               <Sign cls={s.open ? 'next' : (s.cls ?? 'other')} />
               <strong className="vl-step-c">{s.councils.length > 1 ? m.rd.biz.bothCouncils : m.council[COUNCIL[s.councils[0]]]}</strong>
               {s.from && s.to && <span className="vl-step-d">{formatDayRangeShort(s.from, s.to, m)}</span>}
               {result && <span className="vl-step-r">{result}</span>}
+              {here && <span className="vl-step-here">{m.standNow.thisVote}</span>}
             </li>
           )
         })}
