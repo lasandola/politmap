@@ -1501,7 +1501,7 @@ const de = {
       cls: { agreed: 'Räte einig', difference: 'Räte uneins' },
       stepFinalOpen: 'Schlussabstimmung noch offen',
       stepAgain: 'Ist wieder am Zug',
-      stepDifferences: (n: number) => `Räte uneins, ${n} Runden`,
+      stepDifferences: (n: number) => `Räte uneins, ${n} Beratungen`,
       noDecision: 'Noch kein amtlicher Beschluss',
       crumb: 'Geschäfte',
       type: 'Typ',
@@ -1512,8 +1512,6 @@ const de = {
       draft: (n: string) => `Vorlage ${n}`,
       loose: 'Abstimmungen ohne Angabe der Vorlage',
       allVotesRow: 'Abstimmungen',
-      allVotes: 'Alle Abstimmungen',
-      stationTitle: (council: string, session: string) => `${council} · ${session}`,
       voteLink: (what: string) => `Zur Abstimmung: ${what}`,
       toVotes: (n: number, number: string) => (n === 1 ? `Die Abstimmung zu ${number}` : `Alle ${n} Abstimmungen zu ${number}`),
       moreTopic: (topic: string) => `Weitere Geschäfte zu ${topic}`,
@@ -1654,10 +1652,7 @@ const de = {
     status: 'Status laut Parlamentsdiensten',
     votes: (n: number) => (n === 1 ? `${n} Abstimmung` : `${n} Abstimmungen`),
     journeyTitle: 'Weg und Abstimmungen',
-    journeySub: 'Wo und wann über dieses Geschäft abgestimmt wurde. Die lila Linie ist der bisherige Weg. Jeder Punkt ist eine Abstimmung und führt zu ihr.',
-    journeyLabel: 'Stationen des Geschäfts in zeitlicher Folge',
     keyCounted: 'Abstimmung, gezählt',
-    keyFiltered: 'Abstimmung, nicht gezählt (fast einstimmig oder Stimmengleichheit)',
     dot: (date: string, subject: string, outcome: string, result: string, filtered: boolean) =>
       `${date}: ${subject}, ${outcome}, ${result}${filtered ? ', nicht gezählt' : ''}`,
     finalsLabel: 'Schlussabstimmungen',
@@ -1932,7 +1927,6 @@ const de = {
   },
   // Kurzbeschriebe zu Vorlagen (docs/texte.md, Tafeln DSVorlagenGeschaeft, DSVorlagenAbstimmung)
   vorlagen: {
-    title: 'Abstimmungen nach Vorlage',
     lead: (votes: number, drafts: number, sessions: string) => {
       const n = votes === 1 ? '1 Abstimmung' : `${votes} Abstimmungen`
       return drafts > 1

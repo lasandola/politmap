@@ -1394,9 +1394,9 @@ const fr: Messages = {
       steps: 'Parcours dans les conseils',
       bothCouncils: 'Les deux conseils',
       cls: { agreed: 'Conseils d’accord', difference: 'Divergence' },
-      stepFinalOpen: 'Vote final encore ouvert',
+      stepFinalOpen: 'Vote final pas encore effectué',
       stepAgain: 'À nouveau appelé à décider',
-      stepDifferences: (n) => `Divergence, ${n} tours`,
+      stepDifferences: (n) => `Divergence, ${n} délibérations`,
       noDecision: 'Pas encore de décision officielle',
       crumb: 'Objets',
       type: 'Type',
@@ -1407,8 +1407,6 @@ const fr: Messages = {
       draft: (n) => `Projet ${n}`,
       loose: 'Votes sans indication du projet',
       allVotesRow: 'Votes',
-      allVotes: 'Tous les votes',
-      stationTitle: (council, session) => `${council} · ${session}`,
       voteLink: (what) => `Vers le vote\u202f: ${what}`,
       toVotes: (n, number) => (n === 1 ? `Le vote sur ${number}` : `Les ${n} votes sur ${number}`),
       moreTopic: (topic) => `Autres objets\u202f: ${topic}`,
@@ -1546,10 +1544,7 @@ const fr: Messages = {
     status: 'Statut selon les Services du Parlement',
     votes: (n) => (n === 1 ? `${n} vote` : `${n} votes`),
     journeyTitle: 'Parcours et votes',
-    journeySub: 'Où et quand cet objet a été voté. La ligne violette montre le parcours jusqu’ici. Chaque point est un vote et mène à celui-ci.',
-    journeyLabel: 'Étapes de l’objet dans l’ordre chronologique',
     keyCounted: 'Vote, compté',
-    keyFiltered: 'Vote, non compté (presque unanime ou à égalité)',
     dot: (date, subject, outcome, result, filtered) => `${date}\u202f: ${subject}, ${outcome}, ${result}${filtered ? ', non compté' : ''}`,
     finalsLabel: 'Votes finaux',
     author: 'Auteur',
@@ -1790,7 +1785,6 @@ const fr: Messages = {
     switched: (council, period, sentence) => `Affiché\u202f: ${council}, ${period}. ${sentence}`,
   },
   vorlagen: {
-    title: 'Votes par projet',
     lead: (votes, drafts, sessions) => {
       const n = votes === 1 ? '1 vote' : `${votes} votes`
       return drafts > 1 ? `${n} sur ${drafts} projets (${sessions}). Chaque projet avec son parcours et ses votes décisifs.` : `${n} (${sessions}).`
@@ -1826,7 +1820,7 @@ const fr: Messages = {
     bulletin: 'Bulletin officiel',
     bulletinN: (n) => `Bulletin officiel, partie ${n}`,
     draftLink: 'Projet dans la Feuille fédérale',
-    debates: 'Relire les débats',
+    debates: 'Lire les débats',
     debatesNote: 'Texte intégral au Bulletin officiel, par jour.',
     debatesParts: 'Plusieurs parties le même jour sont numérotées.',
     debate: (council, date, part) => `Débat au ${council}, ${date}${part == null ? '' : `, partie ${part}`}`,

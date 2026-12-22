@@ -7,11 +7,11 @@ import { Link } from '../layout/Link'
 import { keptScroll, useKept } from '../lib/keep'
 import { prefersReducedMotion } from '../lib/motion'
 import { isBusinessKey } from '../lib/keyVote'
-import { type DecisionClass, type DraftJourney, inCouncils, journeyOfDraft, reiseOf, stepsOf } from '../lib/reise'
+import { type DecisionClass, type DraftJourney, draftsOf, inCouncils, stepsOf } from '../lib/reise'
 import { businessPath, sectionPath } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
 import { localizedUrl } from '../lib/votes'
-import { type Debate, type PlacedVote, type VlChapter, type VlDraft, type VlEntry, chaptersOf, debateId, debateRows, debatesOf, draftAnchor, isReviewed, parseVoteAnchor, voteAnchor, navUseful, sentenceIn, shortTitles, vorlagenView } from '../lib/vorlagen'
+import { type Debate, type PlacedVote, type VlChapter, type VlDraft, type VlEntry, chaptersOf, debateId, debateRows, debatesOf, draftAnchor, isReviewed, parseVoteAnchor, voteAnchor, navUseful, sentenceIn, shortTitles } from '../lib/vorlagen'
 import { chapterName } from '../lib/vorlagenText'
 import { DraftSteps } from './Reise'
 import { StationRow } from './StationRow'
@@ -263,6 +263,10 @@ function targetOf(views: DraftView[], id: string): { draft: string; entry: strin
   return null
 }
 
+// Anker des ganzen Abschnitts: #reise (Teilen-Knopf), #all-votes (Knopf unten auf der Seite) und #vorlagen (eigener
+// Abschnitt bis Dezember 2026, geteilte Links)
+const SECTION_IDS = ['reise', 'all-votes', 'vorlagen']
+
 const hashId = () => {
   try {
     return typeof location === 'undefined' ? '' : decodeURIComponent(location.hash.slice(1))
@@ -297,31 +301,6 @@ function scrollToTarget(id: string, smooth: boolean): HTMLElement | null {
   const near = Math.abs(el.getBoundingClientRect().top) < window.innerHeight * SMOOTH_SCREENS
   el.scrollIntoView({ block: 'start', behavior: smooth && near && !prefersReducedMotion() ? 'smooth' : 'instant' })
   return el
-}
-
-// Geschäfte ohne Kurzbeschriebe: dieselbe Gliederung ohne Sätze, Kennzeichnung und Quellen
-const NO_VORLAGEN: BusinessVorlagen = {
-  ai: false,
-  drafts: [],
-  review: { status: '', date: null, languages: [] },
-  generated: { date: null, model: null, label: null, family: null, checker: null, configVersion: null, promptVersion: null },
-  source: { downloadedAt: null, business: { url: null, downloadedAt: null }, bulletin: [], fedlex: [] },
-}
-
-// Vorlagen des Abschnitts mit ihrer Reise: alle mit einer Abstimmung oder einem Beschluss, nach Nummer; das Paket
-// (Nummer 0) und Abstimmungen ohne Vorlage zuletzt
-export function draftsOf(item: BusinessAcross, vorlagen: BusinessVorlagen | null, classes: Map<string, DecisionClass> | null): { d: VlDraft; journey: DraftJourney }[] {
-  const reise = reiseOf(item, classes)
-  const list = vorlagenView(item.stations, vorlagen ?? NO_VORLAGEN, item.business.drafts)
-  // Vorstoss: keine Vorlage mit Nummer, die Beschlüsse zum Geschäft und seine Abstimmungen sind ein Weg
-  const only = reise.rows.length === 1 && !reise.rows[0].number ? reise.rows[0] : null
-  if (only && list.length === 1 && list[0].number == null) return [{ d: list[0], journey: journeyOfDraft(only, list[0].votes) }]
-  const known = new Set(list.map((d) => d.number))
-  for (const r of reise.rows) if (!known.has(r.number)) list.push({ number: r.number, title: r.title, draft: null, groups: [], votes: [] })
-  return list
-    .sort((a, b) => (a.number || Infinity) - (b.number || Infinity) || 0)
-    .map((d) => ({ d, journey: journeyOfDraft(reise.rows.find((r) => r.number != null && r.number === d.number) ?? null, d.votes) }))
-    .filter((x) => x.journey.rounds.length > 0)
 }
 
 // Abschnitt der Geschäftsseite: jede Vorlage eine Karte mit Satz, Reise und entscheidenden Abstimmungen, alle
@@ -387,7 +366,7 @@ export function VorlagenVotes({ item, vorlagen, classes, patterns }: { item: Bus
   useEffect(() => {
     const id = hashTarget(views)
     const list = listRef.current
-    if (!list || (id !== 'all-votes' && !targetOf(views, id)) || keptScroll()) return
+    if (!list || (!SECTION_IDS.includes(id) && !targetOf(views, id)) || keptScroll()) return
     let ro: ResizeObserver | null = null
     let timer = 0
     const start = () => {
@@ -427,7 +406,7 @@ export function VorlagenVotes({ item, vorlagen, classes, patterns }: { item: Bus
 
   return (
     <div className="vl" id="all-votes">
-      <div className={nav ? 'vl-cols' : undefined}>
+      <div className={nav ? 'vl-cols' : undefined} id="vorlagen">
         {nav && <VorlagenNav drafts={nav} rootRef={listRef} pin={pin} onGo={go} />}
         <div className="vl-list" ref={listRef}>
           {views.map((v) => (

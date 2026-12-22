@@ -34,9 +34,11 @@ function resultText(s: ReiseStep, lang: Lang, m: ReturnType<typeof useI18n>['m']
   const ob = b && s.outcomes[b]
   if (oa && ob && oa !== ob) return `${t.finalStep}${m.punct.colon}${listJoin([m.sessionPage.outcomeIn[oa][COUNCIL[a]], m.sessionPage.outcomeIn[ob][COUNCIL[b]]], m)}`
   if (!s.decisions.length) return s.final ? t.finalStep : ''
-  const word = (d: ReiseStep['decisions'][number]) => (d.cls === 'agreed' || d.cls === 'difference' ? t.cls[d.cls] : draftText(d.name, lang))
-  const words = s.decisions.map(word)
-  if (words.length < 2 || words.every((w) => w === words[0])) return words[0]
+  const [first] = s.decisions
+  if (s.decisions.length < 2) return first.cls === 'agreed' || first.cls === 'difference' ? t.cls[first.cls] : draftText(first.name, lang)
+  // Beide Räte: amtliche Beschlüsse, einmal, wenn sie gleich lauten
+  const words = s.decisions.map((d) => draftText(d.name, lang))
+  if (words[0] === words[1]) return words[0]
   return s.decisions.map((d, i) => `${m.council[COUNCIL[d.council]]}${m.punct.colon}${words[i]}`).join('. ')
 }
 

@@ -13,7 +13,7 @@ import { COUNCILS } from '../lib/combined'
 import { abbrOf } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
 import { patternsOf } from '../lib/patterns'
-import { decisionClasses } from '../lib/reise'
+import { decisionClasses, draftsOf } from '../lib/reise'
 import { sessionBusinessesPath, sessionPagePath, storiesPath, useSearchParam } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
 import { useReportHead } from '../lib/useReport'
@@ -21,7 +21,7 @@ import { committeeNames, localizedUrl } from '../lib/votes'
 import { AiSummary } from '../viz/AiText'
 import { Nugget, ReiseFigure } from '../viz/Nugget'
 import { vorlagenOf } from '../lib/compat'
-import { draftsOf, VorlagenFoot, VorlagenVotes } from '../viz/Vorlagen'
+import { VorlagenFoot, VorlagenVotes } from '../viz/Vorlagen'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 

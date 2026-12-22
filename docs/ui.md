@@ -171,10 +171,20 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Schritten, entscheidenden Abstimmungen und dem Knopf «Alle n Abstimmungen zeigen». Keine Grafik mit einzelnen
   Abstimmungen: Der Weg erklärt den Ablauf, die Zeilen führen zu den Abstimmungen, keine steht zweimal da.
   - Schritte: Zeichen, Rat, Zeitraum und amtlicher Beschluss in Worten, das Zeichen sagt nie allein etwas aus. Mehrere Tage
-    desselben Rats sind ein Schritt; Schlussabstimmungen und Beschlüsse zur Einigungskonferenz beider Räte am selben Tag
-    sind einer («Beide Räte»). Ab drei Differenzen hintereinander ein Schritt «Räte uneins, n Runden», n aus den Daten;
-    eine oder zwei bleiben einzeln. Offene Schritte gestrichelt, nur solange die Räte beraten. Waagrecht mit Linie, in
+    desselben Rats in derselben Session sind ein Schritt, eine andere Session ist ein neuer. Im Schritt steht der Beschluss mit
+    Klasse (`decision_classes`); Verfahren wie Fristverlängerung oder Dringlichkeitsklausel verdrängt ihn nie. Am selben Tag
+    gilt die Folge der Beschlüsse im Export, nicht Nationalrat vor Ständerat. Schlussabstimmungen, Beschlüsse zur
+    Einigungskonferenz und gleich lautende Beschlüsse ohne Klasse beider Räte am selben Tag sind einer («Beide Räte»).
+    Ab drei Differenzen hintereinander ein Schritt «Räte uneins, n Beratungen», n aus den Daten; eine oder zwei bleiben
+    einzeln. Offene Schritte gestrichelt, nur solange die Räte beraten. Waagrecht mit Linie, in
     schmalen Karten senkrecht (Container Query).
+  - «Räte uneins» erst, wenn der andere Rat schon beschlossen hat; davor steht der amtliche Name («Abweichung») mit dem
+    Kreis, und der andere Rat ist offen («Noch kein amtlicher Beschluss»). «Räte einig» nur, wenn der andere Rat zuvor
+    etwas beschlossen hat; sonst der amtliche Name (Zustimmung zu einer Rückweisung). Fehlt die Schlussabstimmung eines Rats
+    in den Daten, kommt das Zeichen aus dem amtlichen Beschluss «Annahme in der Schlussabstimmung».
+  - Abstimmungen ohne Angabe der Vorlage: bei Vorstössen (nur eine Vorlagenzeile ohne Nummer oder mit Nummer 0) im
+    selben Weg, sonst eine eigene Karte ohne Weg. Kein Schritt steht ohne Worte da.
+  - Anker: `#reise`, `#all-votes` und der ältere `#vorlagen` führen zum Abschnitt.
   - Entscheidende Abstimmungen: immer sichtbar, mit der Gegenseite («Dagegen: …») und ohne «Mehrheit: …», weil beides
     dasselbe sagt; «nicht gezählt» bleibt. Sind alle Abstimmungen aufgeklappt, weichen sie der ganzen Liste, dort
     steht «Mehrheit: ‹Name›» (Namensregel oben).

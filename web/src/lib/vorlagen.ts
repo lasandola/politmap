@@ -74,7 +74,7 @@ export function articleOrder(articles: VorlageArticle[]): { article: VorlageArti
 // den Entwürfen des Geschäfts, sonst aus der Abstimmung.
 export function vorlagenView(
   stations: Pick<BusinessStation, 'council' | 'sessionId' | 'votes'>[],
-  vorlagen: BusinessVorlagen,
+  vorlagen: Pick<BusinessVorlagen, 'drafts'>,
   drafts?: { number: number | null; title: DraftText | null }[],
 ): VlDraft[] {
   const all: PlacedVote[] = stations.flatMap((s) => s.votes.map((vote) => ({ vote, council: s.council, sessionId: s.sessionId })))
