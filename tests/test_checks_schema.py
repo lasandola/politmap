@@ -260,6 +260,24 @@ def test_review_kinds_written_and_translator():
     assert _hits(doc) == {"schema_type": {f"{path}.translator"}}
 
 
+def test_debate_council_and_date_optional():
+    """source.bulletin[] der Kurzbeschriebe (Schema 1.16.0): council und date erlaubt, nicht
+    Pflicht (ältere Exporte). Mutationsprobe: null und ein weiterer Schlüssel."""
+    doc = example("session")
+    vorlagen = _example(("ref", "BusinessVorlagen"))
+    doc["businesses"]["k1"]["vorlagen"] = vorlagen
+    assert _hits(doc) == {}
+    debate = vorlagen["source"]["bulletin"][0]
+    debate.update(council="nr", date="2026-12-10")
+    assert _hits(doc) == {}
+    path = "businesses{}.vorlagen.source.bulletin[]"
+    debate.update(date=None, subjectId=1)
+    assert _hits(doc) == {
+        "schema_type": {f"{path}.date"},
+        "schema_unknown_key": {f"{path}.subjectId"},
+    }
+
+
 def _check(reports=None, heads=None, indexes=None) -> Findings:
     f = Findings()
     check_export_schema(reports or {}, heads or {}, indexes or {}, CURRENT, f)

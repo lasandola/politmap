@@ -13,6 +13,9 @@ der Seite. Geprüft wird:
   gespeicherten Stufe.
 - Abstimmungen: jede Referenz eines Artikels zeigt auf eine Abstimmung des Geschäfts im Bericht
   dieser Session und dieses Rats (Export) und, mit Rohdaten, im Snapshot (Nummer und Geschäft).
+- Debatten (source.bulletin): council und date nur zusammen und nur gültig (Regel 7); dazu eine
+  Plausibilität als Warnung: der Tag liegt in einer Session, in der dieser Rat zum Geschäft
+  abgestimmt hat (start bis end des Berichts).
 - Datei: Form und Status nach «Ablage».
 - Sätze: Marke «[Name]», gleiche Zahlen in de und der Übersetzung, Typografie in fr.
 - Zurückgehalten von checks (Entscheid E1, config/checks.yaml 1.3.0): Jeder Fehler hier, der
@@ -49,6 +52,9 @@ FILE_KEYS = ("id", "number", "title", "review", "drafts", "sources", "generated"
 FILE_REVIEW_STATUSES = ("unreviewed", "reviewed", "rejected", "source_changed")
 VOTE_KEYS = ("council", "session", "voteNumber", "voteId")
 LEVELS = ("ok", "warn", "fail")
+# docs/texte.md, Export Regel 7: Rat und Tag einer Debatte
+DEBATE_COUNCILS = ("nr", "sr")
+DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 AI_CHECKS = ("ai_contradiction", "ai_new_fact")
 SENTENCE_STATUSES = ("ok", "warn")
 # Textart des Ziels eines Befunds zu den Kurzbeschrieben (Eintrag der Liste --withhold-texts)
@@ -118,6 +124,25 @@ def appears(sentence: object, cfg: dict) -> bool:
 def _text(value: object) -> object:
     """Datum aus YAML (date, datetime oder Text) als Text, wie es im Export steht."""
     return value.isoformat() if isinstance(value, dt.date) else value
+
+
+def valid_day(value: object) -> bool:
+    """Gültiges Datum genau in der Form JJJJ-MM-TT."""
+    if not isinstance(value, str) or not DAY.fullmatch(value):
+        return False
+    try:
+        dt.date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
+def debate_fields(entry: dict) -> dict:
+    """Regel 7: council und date einer Debatte nur zusammen und nur gültig, sonst keines."""
+    council, date = entry.get("council"), _text(entry.get("date"))
+    if council in DEBATE_COUNCILS and valid_day(date):
+        return {"council": council, "date": date}
+    return {}
 
 
 # Export aus der Datei ----------------------------------------------------------------------
@@ -202,7 +227,11 @@ def expected_vorlagen(doc: dict, hash_: str, cfg: dict) -> dict | None:
             "downloadedAt": _text(business.get("downloadedAt")),
         },
         "bulletin": [
-            {"url": b.get("url"), "downloadedAt": _text(b.get("downloadedAt"))}
+            {
+                "url": b.get("url"),
+                "downloadedAt": _text(b.get("downloadedAt")),
+                **debate_fields(b),
+            }
             for b in sources.get("bulletin") or []
         ],
         "fedlex": [f for f in fedlex if f is not None],
@@ -364,6 +393,7 @@ def check_vorlagen(
     seen: set[tuple[int, str]] = set()
     index = _export_votes(reports)
     raw = _raw_votes(reports, snapshots or {})
+    spans = _session_spans(reports)
     withheld = set(listed or ()) | _withheld_ids(reports)
     for rid in sorted(reports):
         rep = reports[rid]
@@ -414,6 +444,7 @@ def check_vorlagen(
             seen.add(seen_key)
             _check_export(value, stored, where, findings, cfg, tgt)
             _check_votes(value, bid, where, findings, index, raw, tgt)
+            _check_debate_days(value, bid, where, findings, index, spans)
 
 
 def _business_id(key: object, b: dict) -> int | None:
@@ -553,6 +584,12 @@ def _check_export(
     _check_export_alone(value, where, findings, cfg, tgt)
 
 
+def _debates(value: dict) -> list:
+    source = value.get("source")
+    out = source.get("bulletin") if isinstance(source, dict) else None
+    return out if isinstance(out, list) else []
+
+
 def _sentences(value: dict):
     """(Ort, Satz) jedes Satzes im Export."""
     for i, d in enumerate(value.get("drafts") or []):
@@ -592,6 +629,14 @@ def _check_export_alone(
         out.error("vorlagen_source", "source.downloadedAt",
                   "Nicht das späteste Downloaddatum von Business, Bulletin und Fedlex",
                   latest, source.get("downloadedAt"))  # fmt: skip
+    for i, b in enumerate(_debates(value)):
+        if not isinstance(b, dict) or not {"council", "date"} & set(b):
+            continue
+        if b.get("council") not in DEBATE_COUNCILS or not valid_day(b.get("date")):
+            out.error("vorlagen_source", f"source.bulletin[{i}]",
+                      "Rat und Tag der Debatte nur zusammen und nur gültig, sonst fehlen beide",
+                      f"council aus {list(DEBATE_COUNCILS)} und date JJJJ-MM-TT, oder keines",
+                      {k: b[k] for k in ("council", "date") if k in b})  # fmt: skip
     mask = _mask(cfg)
     for path, s in _sentences(value):
         if not isinstance(s, dict):
@@ -742,6 +787,58 @@ def _check_votes(
             expected="Bericht oder Snapshot der Session",
             actual=unchecked,
         )
+
+
+def _session_spans(reports: dict[str, dict]) -> dict[tuple[str, int], tuple[str, str]]:
+    """(Rat klein, Session) -> erster und letzter Tag der Session (start, end des Berichts)."""
+    out = {}
+    for rid, rep in reports.items():
+        council, _, sid = str(rid).partition("-")
+        if rep.get("kind", "session") != "session" or not sid.isdigit():
+            continue
+        first, last = str(rep.get("start") or "")[:10], str(rep.get("end") or "")[:10]
+        if valid_day(first) and valid_day(last):
+            out[(council.lower(), int(sid))] = (first, last)
+    return out
+
+
+def _check_debate_days(
+    value: dict,
+    bid: int,
+    where: str,
+    findings: Findings,
+    index: dict[tuple[str, int], dict[str, object]],
+    spans: dict[tuple[str, int], tuple[str, str]],
+) -> None:
+    """Plausibilität, nur Warnung: Der Tag einer Debatte liegt in einer Session, in der dieser
+    Rat zum Geschäft abgestimmt hat (Referenzen der Artikel und Abstimmungen der Berichte).
+    Ist der Zeitraum einer dieser Sessionen im Lauf unbekannt (kein Bericht), ist ein Tag
+    ausserhalb der bekannten nicht entscheidbar und wird nicht gemeldet."""
+    sessions = {key for key, votes in index.items() if bid in votes.values()}
+    for d in value.get("drafts") or []:
+        for a in (d or {}).get("articles") or []:
+            for ref in (a or {}).get("votes") or []:
+                if isinstance(ref, dict) and isinstance(ref.get("session"), int):
+                    sessions.add((str(ref.get("council")), ref["session"]))
+    for i, b in enumerate(_debates(value)):
+        fields = debate_fields(b) if isinstance(b, dict) else {}
+        if not fields:
+            continue
+        council, day = fields["council"], fields["date"]
+        own = sorted(key for key in sessions if key[0] == council)
+        if not own or any(key not in spans for key in own):
+            continue
+        if not any(spans[key][0] <= day <= spans[key][1] for key in own):
+            findings.warning(
+                "P4",
+                "vorlagen_debate_day",
+                f"{where}: source.bulletin[{i}].date",
+                "Tag der Debatte in keiner Session, in der dieser Rat zum Geschäft abstimmte",
+                expected=", ".join(
+                    f"{c}-{s} ({spans[(c, s)][0]} bis {spans[(c, s)][1]})" for c, s in own
+                ),
+                actual=f"{council} {day}",
+            )
 
 
 def _check_raw_vote(
