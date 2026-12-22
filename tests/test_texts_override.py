@@ -28,6 +28,7 @@ from tests.test_texts_hand import LANGS, SETTINGS, _approve, _checked, _hard, _s
 from tests.test_texts_run import api, raw  # noqa: F401
 from tests.texts_fixtures import write_snapshot
 
+pytestmark = pytest.mark.usefixtures("fixed_today")
 BID = 20260001
 
 

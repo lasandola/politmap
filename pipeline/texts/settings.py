@@ -8,9 +8,8 @@ from functools import cached_property
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from ..paths import CONFIG
+from .store import load_yaml
 
 PROMPTS = CONFIG / "prompts"
 PROMPT_FILES = ("facts", "write", "check", "check_translation", "correct", "translate", "confirm")
@@ -570,7 +569,7 @@ class TextSettings:
 def load_text_settings(
     path: Path = CONFIG / "texts.yaml", prompts_dir: Path = PROMPTS
 ) -> TextSettings:
-    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    raw = load_yaml(path.read_text(encoding="utf-8"))
     _check_limits(raw.get("limits") or {})
     prompts = {n: (prompts_dir / f"{n}.md").read_text(encoding="utf-8") for n in PROMPT_FILES}
     return TextSettings(raw=raw, prompts=prompts)

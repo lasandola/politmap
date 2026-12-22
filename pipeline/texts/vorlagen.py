@@ -70,6 +70,7 @@ from .source import (
     normalize,
     snapshot_session,
 )
+from .store import load_yaml
 
 PROMPT_NAMES = ("vorlage", "artikel", "check_vorlage", "check_vorlage_translation")
 SECTION = "vorlagen_probe"
@@ -2916,7 +2917,7 @@ def content_path(business_id: int, folder: Path = CONTENT) -> Path:
 
 
 def read_content(path: Path) -> dict:
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+    return load_yaml(path.read_text(encoding="utf-8"))
 
 
 def write_content(

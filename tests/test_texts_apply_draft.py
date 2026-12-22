@@ -4,7 +4,6 @@ Satztext und ohne Namen."""
 
 import copy
 import json
-from datetime import date
 
 import pytest
 
@@ -14,9 +13,10 @@ from pipeline.texts.__main__ import main
 from pipeline.texts.checks import kind_hash, kind_hashes, lang_hash, release_state, texts_hash
 from tests.test_texts_rewrite import NO_REWRITE, SETTINGS, _server, _summary_finding
 from tests.test_texts_run import api, raw  # noqa: F401
+from tests.texts_fixtures import TODAY
 
 BID = 20260001
-TODAY = date.today().isoformat()
+pytestmark = pytest.mark.usefixtures("fixed_today")
 NEW = "Der Bundesrat will das Testgesetz in einem Punkt ändern."
 
 

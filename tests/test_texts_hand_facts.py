@@ -7,7 +7,6 @@ Aufrufe nach aussen."""
 import copy
 import json
 import re
-from datetime import date
 
 import httpx
 import pytest
@@ -38,10 +37,10 @@ from tests.test_texts_dashboard import NOW, export  # noqa: F401
 from tests.test_texts_generate import translation_answer
 from tests.test_texts_rewrite import CHECKER, SETTINGS, WRITER
 from tests.test_texts_run import _systems, api, raw  # noqa: F401
-from tests.texts_fixtures import write_snapshot
+from tests.texts_fixtures import TODAY, write_snapshot
 
 BID = 20249472
-TODAY = date.today().isoformat()
+pytestmark = pytest.mark.usefixtures("fixed_today")
 KINDS = list(TEXT_KINDS)
 # Erfundener amtlicher Text eines Vorstosses (wie 24.472: eingereichter Text und Begründung)
 SUBMITTED = {

@@ -11,7 +11,6 @@ Export muss bestehen, ein manipulierter auffallen.
 
 import copy
 import hashlib
-from datetime import date
 
 import pytest
 
@@ -24,12 +23,13 @@ from pipeline.texts.checks import hand_languages, kind_hash, lang_hash
 from tests.test_checks_schema import _hits, example
 from tests.test_texts_rewrite import NO_REWRITE, SETTINGS, _server, _summary_finding
 from tests.test_texts_run import api, raw  # noqa: F401
+from tests.texts_fixtures import TODAY
 
 APPROVED, EDITED = 20260001, 20260002
 IDS = (APPROVED, EDITED)
 LANGS = SETTINGS.languages
 KINDS = ("teaser", "summary", "summaryEasy")
-TODAY = date.today().isoformat()
+pytestmark = pytest.mark.usefixtures("fixed_today")
 # Bearbeitung mit Zeichen, bei denen sich zwei Hash-Rechnungen am ehesten trennen: schmale und
 # feste Leerzeichen, Guillemets, typografischer Apostroph, Umlaut (ensure_ascii, UTF-8)
 EDIT_DE = "Der Bundesrat will das Testgesetz für die Gemeinden ändern."

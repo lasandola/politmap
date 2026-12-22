@@ -45,7 +45,6 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
-from ..paths import ROOT
 from ..texts import store
 from ..texts import vorlagen as vorl
 from ..texts.checks import last_translation, release_state, written_languages
@@ -264,9 +263,6 @@ def export_record(
     return out, ""
 
 
-VORLAGEN = ROOT / "content" / "vorlagen"
-
-
 def export_sentence(sentence: dict | None, cfg: dict) -> dict | None:
     """Exportform eines Satzes der Kurzbeschriebe: Texte de, fr, it, Belege (Zitat und
     Fundstelle) und Status ok oder warn; None, wenn er nicht erscheint (sentence_release)."""
@@ -401,9 +397,11 @@ def export_vorlagen(
 
 
 def load_vorlagen(
-    folder: Path = VORLAGEN, settings: TextSettings | None = None
+    folder: Path | None = None, settings: TextSettings | None = None
 ) -> tuple[dict[int, dict], dict[int, str]]:
-    """Alle exportierbaren Kurzbeschriebe: Geschäft -> Export, ausgelassene Geschäft -> Grund."""
+    """Alle exportierbaren Kurzbeschriebe: Geschäft -> Export, ausgelassene Geschäft -> Grund.
+    folder: ohne Angabe content/vorlagen."""
+    folder = folder or vorl.CONTENT
     settings = settings or load_text_settings()
     cfg = vorl.probe_config(settings)
     labels = {k: m["label"] for k, m in settings.raw["models"].items() if m.get("label")}
@@ -442,12 +440,15 @@ class BusinessTexts:
     def load(
         cls,
         snapshots: list[Path],
-        content: Path = store.CONTENT,
+        content: Path | None = None,
         withhold: dict[int, dict[str, list[str]]] | None = None,
-        vorlagen: Path = VORLAGEN,
+        vorlagen: Path | None = None,
     ) -> "BusinessTexts":
-        """withhold: Textbefunde von checks (load_withhold); ohne wie bisher. vorlagen: Ordner
-        der Kurzbeschriebe zu Vorlagen."""
+        """withhold: Textbefunde von checks (load_withhold); ohne wie bisher. content und
+        vorlagen: Ordner der KI-Texte und der Kurzbeschriebe zu Vorlagen; ohne Angabe
+        content/businesses und content/vorlagen, erst beim Aufruf bestimmt (Tests stellen
+        store.CONTENT und vorlagen.CONTENT um, tests/conftest.py)."""
+        content = content or store.CONTENT
         withhold = withhold or {}
         held_drafts = {b: w[VORLAGEN_KIND] for b, w in withhold.items() if VORLAGEN_KIND in w}
         withhold = {

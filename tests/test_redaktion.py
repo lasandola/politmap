@@ -217,6 +217,31 @@ def free_port() -> int:
         return s.getsockname()[1]
 
 
+def start_php(web: Path, env: dict) -> tuple[subprocess.Popen, int]:
+    """PHP-Server auf einem freien Port. Zwischen free_port und dem Start kann ein anderer
+    Prozess (pytest -n) den Port nehmen: Dann beendet sich PHP, und es geht mit einem neuen
+    Port weiter. Bereit ist er erst, wenn PHP selbst den Start meldet, sonst antwortete
+    vielleicht der Server eines anderen Tests."""
+    log = web.parent / "php.log"
+    for _ in range(5):
+        port = free_port()
+        with log.open("wb") as out:
+            server = subprocess.Popen(
+                [PHP, "-S", f"127.0.0.1:{port}", "-t", str(web), web / "redaktion" / "index.php"],
+                env=env,
+                stdout=out,
+                stderr=out,
+            )
+        end = time.monotonic() + 30
+        while server.poll() is None and time.monotonic() < end:
+            if b") started" in log.read_bytes():
+                return server, port
+            time.sleep(0.05)
+        server.kill()
+        server.wait()
+    pytest.fail(f"PHP-Server startet nicht: {log.read_text('utf-8', 'replace')[-500:]}")
+
+
 @pytest.fixture
 def site(tmp_path):
     github = ThreadingHTTPServer(("127.0.0.1", 0), FakeGitHub)
@@ -232,26 +257,14 @@ def site(tmp_path):
     (web / "redaktion" / "editor.html").write_text("<!doctype html><title>Editor</title>", "utf-8")
     data = tmp_path / "redaktion-daten"
     data.mkdir()
-    port = free_port()
     env = {
         **os.environ,
         "REDAKTION_TEST": "1",
         "REDAKTION_DATEN": str(data),
         "REDAKTION_GITHUB_API": f"http://127.0.0.1:{github.server_port}",
     }
-    server = subprocess.Popen(
-        [PHP, "-S", f"127.0.0.1:{port}", "-t", str(web), str(web / "redaktion" / "index.php")],
-        env=env,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
+    server, port = start_php(web, env)
     base = f"http://127.0.0.1:{port}"
-    for _ in range(50):
-        try:
-            socket.create_connection(("127.0.0.1", port), timeout=0.2).close()
-            break
-        except OSError:
-            time.sleep(0.1)
     yield base, data
     server.terminate()
     server.wait()

@@ -3,7 +3,6 @@ eine Textart mit Eingriff; erzwungene Läufe --rewrite und --regenerate. Nur Att
 Aufrufe nach aussen."""
 
 import copy
-from datetime import date
 
 import pytest
 
@@ -23,7 +22,9 @@ from tests.test_texts_rewrite import (
     _summary_finding,
 )
 from tests.test_texts_run import _systems, api, raw  # noqa: F401
+from tests.texts_fixtures import TODAY
 
+pytestmark = pytest.mark.usefixtures("fixed_today")
 BID = 20260001
 
 
@@ -190,7 +191,7 @@ def test_regenerate_starts_over_and_keeps_history(api, raw, tmp_path):  # noqa: 
     assert after["review"]["status"] == "unreviewed" and "kinds" not in after["review"]
     assert after["review"]["history"] == [
         *record["review"]["history"],
-        {"date": date.today().isoformat(), "action": "regenerated"},
+        {"date": TODAY, "action": "regenerated"},
     ]
 
 
