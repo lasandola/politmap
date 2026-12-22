@@ -35,6 +35,14 @@ name: Inhalte
 #   Lauf des Zeitplans und wird von keinem verdrängt. Was nicht gestartet ist, nennt die
 #   Zusammenfassung, und der Lauf endet rot (die Texte sind auf main); nachholen mit dem Knopf
 #   «fr und it neu übersetzen» im Dashboard.
+# - Regeländerung seit dem Auslösen: «pruefen» rechnet mit dem Commit beim Auslösen. Hat main
+#   seither Regeln oder Code der Prüfung geändert, bricht «uebernehmen» in jedem Versuch ab, auch im
+#   ersten («bitte noch einmal veröffentlichen»; das kostet nichts, anders als in texte.yml). Bei
+#   KI-Texten zählen TEXTE_REGELN und CHECKS_REGELN, bei Seitentexten SEITEN_REGELN (env unten),
+#   je nur, wenn der Entwurf solche Texte ändert. Ebenso Abbruch, wenn main eine Datei des Entwurfs geändert hat.
+# - CI: Pushes mit GITHUB_TOKEN lösen keine Workflows aus. Nach dem Commit startet «uebernehmen»
+#   darum ci.yml auf main, bei Seitentexten auch ci-web.yml (deploy/ci-start.sh). Scheitert der
+#   Start, bleibt der Lauf grün, mit Hinweis.
 # - Textänderungen gehen ohne Pull Request und ohne Review online (Entscheid 7.12.2026).
 # - Vertragstest (tests/test_inhalte_vertrag.py, CI): erzeugt Entwürfe mit dem Code des Editors,
 #   legt sie im Redaktionszugang (PHP) ab und führt die run-Skripte von «pruefen» aus dieser Datei
@@ -70,6 +78,19 @@ env:
   # Höchstens so viele Übersetzungen pro Entwurf (wie MAX_TRANSLATE in deploy/redaktion/lib.php
   # und web/src/editor/kiModel.ts)
   MAX_TRANSLATE: 20
+  # Wovon die Prüfung der KI-Texte abhängt: gleiche Liste wie TEXTE_REGELN in texte.yml (dort
+  # begründet und mit den Importen verglichen; tests/test_inhalte_workflow.py vergleicht beide).
+  TEXTE_REGELN: >-
+    pipeline/texts pipeline/paths.py config/texts.yaml config/prompts config/glossary.yaml
+    config/topics.yaml tests/test_texts_content.py pyproject.toml uv.lock
+  # Dazu der Schritt «KI-Texte mit checks prüfen». In texte.yml bewusst nicht: Dort wären die
+  # Texte bezahlt, und checks prüft sie vor jeder Veröffentlichung ohnehin noch einmal.
+  CHECKS_REGELN: >-
+    checks config/checks.yaml
+  # Wovon die Prüfung der Seitentexte abhängt (npm run check-content): Skript, Regeln, Schema.
+  # Nicht der übrige Code der Website: Eine Änderung dort soll keine Veröffentlichung aufhalten.
+  SEITEN_REGELN: >-
+    web/scripts/check-content.mjs web/src/content/rules.ts web/src/content/schema.json
 
 jobs:
   pruefen:
@@ -274,10 +295,12 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write  # Commit nach main
-      actions: write   # deploy.yml und texte.yml starten (Pushes mit GITHUB_TOKEN lösen keine Workflows aus)
+      actions: write   # deploy.yml, texte.yml und die CI starten (Pushes mit GITHUB_TOKEN lösen keine Workflows aus)
     steps:
+      # Neuster Stand von main, nicht der Commit beim Auslösen; der Schritt unten vergleicht beide.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: refs/heads/main
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -288,6 +311,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ENTWURF: ${{ inputs.entwurf }}
+          CODE: ${{ github.sha }}  # Stand, mit dem «pruefen» gerechnet hat (Checkout ohne ref)
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           patch="$RUNNER_TEMP/inhalte/inhalte.patch"
@@ -302,8 +326,35 @@ jobs:
           bad=$(git apply --numstat "$patch" | awk '{print $3}' | grep -v -E "$allowed" || true)
           [ -z "$bad" ] || { echo "::error::Patch betrifft andere Dateien: $bad"; exit 1; }
           [ -z "$(git apply --summary "$patch")" ] || { echo "::error::Patch legt Dateien an, löscht oder benennt sie um"; exit 1; }
-          git apply --check "$patch" || { echo "::error::main hat sich inzwischen geändert; bitte noch einmal veröffentlichen"; exit 1; }
-          git apply "$patch"
+          files=$(git apply --numstat "$patch" | awk '{print $3}')
+          [[ "$CODE" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Stand der Prüfung fehlt"; exit 1; }
+          # Regeln, nach denen «pruefen» diesen Entwurf geprüft hat: nur für die Texte darin
+          read -r -a text_rules <<<"$TEXTE_REGELN $CHECKS_REGELN"
+          read -r -a page_rules <<<"$SEITEN_REGELN"
+          [ ${#text_rules[@]} -gt 0 ] && [ ${#page_rules[@]} -gt 0 ] || { echo "::error::TEXTE_REGELN oder SEITEN_REGELN leer"; exit 1; }
+          rule_paths=()
+          if grep -q '^content/businesses/' <<<"$files"; then rule_paths+=("${text_rules[@]}"); fi
+          if grep -q '^web/src/content/seiten/' <<<"$files"; then rule_paths+=("${page_rules[@]}"); fi
+          [ ${#rule_paths[@]} -gt 0 ] || { echo "::error::Patch ohne Dateien"; exit 1; }
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git_auth() { git -c "http.extraheader=AUTHORIZATION: basic $auth" "$@"; }
+          # Patch auf den ausgecheckten Stand von main anwenden, in jedem Versuch gleich geprüft:
+          # Regeln und Dateien des Entwurfs wie beim Prüfen (CODE). Sonst kämen nach alten Regeln
+          # geprüfte Texte nach main. Abbruch, der Entwurf kommt ganz oder gar nicht.
+          apply_patch() {
+            if [ "$(git rev-parse HEAD)" != "$CODE" ]; then
+              git cat-file -e "$CODE^{commit}" 2>/dev/null || git_auth fetch -q --depth=1 origin "$CODE" \
+                || { echo "::error::Stand der Prüfung (${CODE:0:12}) nicht lesbar; bitte noch einmal veröffentlichen"; exit 1; }
+              git diff --quiet "$CODE" HEAD -- "${rule_paths[@]}" \
+                || { echo "::error::Die Prüfregeln auf main haben sich seit dem Start geändert, nichts übernommen; bitte noch einmal veröffentlichen"; exit 1; }
+              for f in $files; do
+                [ "$(git rev-parse -q --verify "$CODE:$f")" = "$(git rev-parse -q --verify "HEAD:$f")" ] \
+                  || { echo "::error::main hat eine Datei dieses Entwurfs inzwischen geändert; bitte Editor neu laden und die Änderung noch einmal machen"; exit 1; }
+              done
+            fi
+            git apply "$patch" || { echo "::error::main hat sich inzwischen geändert; bitte noch einmal veröffentlichen"; exit 1; }
+          }
+          apply_patch
           # Titel: Seiten mit Namen, KI-Texte mit Geschäftsnummer (aus der Datei, nie Satztext)
           pages=$(git diff --name-only -- web/src/content/seiten | xargs -r -n1 basename | sed 's/\.json$//' | paste -sd, - | sed 's/,/, /g')
           biz=$(git diff --name-only -- content/businesses)
@@ -329,14 +380,9 @@ jobs:
             cat "$RUNNER_TEMP/inhalte/aenderungen.md"
           } > "$RUNNER_TEMP/message.txt"
           git commit -q -a -F "$RUNNER_TEMP/message.txt"
-          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
-          git_auth() { git -c "http.extraheader=AUTHORIZATION: basic $auth" "$@"; }
           # main hat sich seit dem Start bewegt (z. B. eine Übersetzung auf Klick oder ein Lauf des
-          # Zeitplans hat andere Geschäfte geändert): Hat main keine Datei dieses Entwurfs
-          # geändert, den Patch auf dem neusten Stand neu anwenden, bis zu fünf Versuche mit
-          # zufälliger Pause. Sonst Abbruch, der Entwurf kommt ganz oder gar nicht.
-          start=$(git rev-parse HEAD^)
-          files=$(git apply --numstat "$patch" | awk '{print $3}')
+          # Zeitplans hat andere Geschäfte geändert): den Patch auf dem neusten Stand neu prüfen und
+          # anwenden, bis zu fünf Versuche mit zufälliger Pause.
           pushed=false
           for attempt in 1 2 3 4 5; do
             if git_auth push -q origin HEAD:main; then pushed=true; break; fi
@@ -344,15 +390,12 @@ jobs:
             echo "::warning::main hat sich bewegt, Versuch $((attempt + 1)) auf dem neusten Stand"
             sleep $((RANDOM % 16 + 5))
             git_auth fetch -q --depth=1 origin main
-            for f in $files; do
-              [ "$(git rev-parse -q --verify "$start:$f")" = "$(git rev-parse -q --verify "FETCH_HEAD:$f")" ] \
-                || { echo "::error::main hat eine Datei dieses Entwurfs inzwischen geändert; bitte noch einmal veröffentlichen"; exit 1; }
-            done
             git reset -q --hard FETCH_HEAD
-            git apply "$patch"
+            apply_patch
             git commit -q -a -F "$RUNNER_TEMP/message.txt"
           done
           [ "$pushed" = true ] || { echo "::error::Push nach main fünfmal abgelehnt; bitte noch einmal veröffentlichen"; exit 1; }
+          if [ -n "$pages" ]; then echo "pages=true" >> "$GITHUB_OUTPUT"; fi
           {
             echo "## Übernommen nach main: $(git rev-parse --short HEAD)"
             cat "$RUNNER_TEMP/inhalte/aenderungen.md"
@@ -369,6 +412,19 @@ jobs:
           fi
           gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
           echo "Website-Lauf gestartet." | tee -a "$GITHUB_STEP_SUMMARY"
+      # Der Commit oben löst keine CI aus (GITHUB_TOKEN). Ein Fehler hier färbt den Lauf nicht rot.
+      - name: CI auf main starten
+        continue-on-error: true
+        timeout-minutes: 3
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES: ${{ steps.commit.outputs.pages }}
+        run: |
+          workflows=(ci.yml)
+          # CI Web nur bei Seitentexten: KI-Texte liest der Build der Website nicht (ci-web.yml)
+          [ "$PAGES" != true ] || workflows+=(ci-web.yml)
+          bash deploy/ci-start.sh "${workflows[@]}" || echo "::warning title=CI nicht gestartet::CI auf main bitte unter Actions von Hand starten."
       # fr und it nach einer Bearbeitung in de neu übersetzen: ein Lauf «KI-Texte» pro Session
       # und Textarten mit allen Nummern dazu, erst nach dem Commit (texte.yml beginnt auf main und
       # muss die neue deutsche Fassung sehen), auch wenn der Upload oben nicht startet

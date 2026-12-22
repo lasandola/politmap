@@ -24,6 +24,10 @@ on:
       - "!content/vorlagen/**"
       - "!**/CLAUDE.md"
       - ".github/workflows/ci-web.yml"
+  # Nach Commits aus Actions (GITHUB_TOKEN löst keinen Push-Lauf aus): inhalte.yml
+  # startet sie bei Seitentexten (deploy/ci-start.sh). Gleiche Gruppe wie die Pushes
+  # (concurrency unten): Ein Lauf auf main läuft fertig, und nur der neuste wartet.
+  workflow_dispatch:
 
 permissions:
   contents: read

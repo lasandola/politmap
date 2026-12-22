@@ -48,6 +48,8 @@ Zuständig: Agent `betrieb`. Runbook: `docs/betrieb.md`.
   «paket» packt dafür auch Läufe nur mit status.json und Rollbacks; `UPLOAD_WEG=paket` ersetzt FTP.
 - Die Domain steckt nur in der Variable `SITE_URL`; der Code kennt keine Domain. Ausnahme: der
   Auslöser auf dem Hosting sieht keine Variablen und liest `ABRUF_URL` (öffentliche Adresse).
+- CI nach Commits aus Actions: `texte.yml` und `inhalte.yml` starten sie nach dem Push nach main
+  selbst (`deploy/ci-start.sh`, nie rot), weil `GITHUB_TOKEN` keine Workflows auslöst.
 
 ## Stolpersteine
 

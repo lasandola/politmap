@@ -5,7 +5,9 @@ Prüft ohne GitHub die Prüfung der Liste aus `pipeline.texts apply-draft --tran
 nachgebauten `gh`: jeder Wert geprüft, nur Geschäfte des Commits, ein Lauf pro Session und
 Textarten. Dazu aus texte.yml die eigene Warteschlange jeder Übersetzung (concurrency) und der
 Schritt «Nach main übernehmen» gegen ein lokales main: nur Dateien, die main seit dem Start nicht
-geändert hat, Änderungsliste nur der übernommenen, mehrere Versuche beim Push.
+geändert hat, Änderungsliste nur der übernommenen, mehrere Versuche beim Push. Ebenso der Schritt
+«Nur Inhaltsdateien übernehmen» aus inhalte.yml: Abbruch, wenn main die Prüfregeln seit dem
+Auslösen geändert hat. Zuletzt der Start der CI nach einem Commit aus Actions (deploy/ci-start.sh).
 """
 
 from __future__ import annotations
@@ -451,9 +453,25 @@ def draft_patch(origin: Origin, files: dict[str, str]):
     folder = origin.temp / "inhalte"
     folder.mkdir(exist_ok=True)
     (folder / "inhalte.patch").write_text(origin._git(start, "diff"), "utf-8")
-    ids = sorted(Path(n).stem for n in files)
+    ids = sorted(Path(n).stem for n in files if n.startswith("content/businesses/"))
+    # Commit beim Auslösen (github.sha): mit diesem Stand hat «pruefen» gerechnet
+    origin.code = origin._git(start, "rev-parse", "HEAD").strip()
     (folder / "ids.txt").write_text("".join(f"{i}\n" for i in ids), "utf-8")
     (folder / "aenderungen.md").write_text("- Änderung\n", "utf-8")
+
+
+def take_draft(origin: Origin, before=None):
+    """Schritt «Nur Inhaltsdateien übernehmen» aus inhalte.yml."""
+    env = WORKFLOW["env"]
+    return origin.run(
+        draft_script(),
+        before=before,
+        ENTWURF="e1",
+        CODE=origin.code,
+        TEXTE_REGELN=env["TEXTE_REGELN"],
+        SEITEN_REGELN=env["SEITEN_REGELN"],
+        CHECKS_REGELN=env["CHECKS_REGELN"],
+    )
 
 
 @needs_git
@@ -462,7 +480,7 @@ def test_draft_is_reapplied_when_main_moves_elsewhere(tmp_path):
     origin.commit({A: "number: '24.1'\na: 1\n", B: "b: 1\n"})
     draft_patch(origin, {A: "number: '24.1'\na: 2\n"})
     # Inzwischen bringt eine Übersetzung 2.yaml nach main
-    result = origin.run(draft_script(), before=lambda: origin.commit({B: "b: 2\n"}), ENTWURF="e1")
+    result = take_draft(origin, before=lambda: origin.commit({B: "b: 2\n"}))
     assert result.returncode == 0, result.stdout + result.stderr
     assert "Versuch 2" in result.stdout + result.stderr
     assert origin.main_file(A) == "number: '24.1'\na: 2\n"
@@ -475,11 +493,274 @@ def test_draft_stops_when_main_changed_its_file(tmp_path):
     origin.commit({A: "number: '24.1'\na: 1\n", B: "b: 1\n"})
     draft_patch(origin, {A: "number: '24.1'\na: 2\n"})
     # Inzwischen ändert main dieselbe Datei weiter unten (der Patch passte noch)
-    result = origin.run(
-        draft_script(),
-        before=lambda: origin.commit({A: "number: '24.1'\na: 1\nz: 1\n"}),
-        ENTWURF="e1",
-    )
+    result = take_draft(origin, before=lambda: origin.commit({A: "number: '24.1'\na: 1\nz: 1\n"}))
     assert result.returncode != 0
-    assert "bitte noch einmal veröffentlichen" in result.stdout
+    assert "bitte Editor neu laden" in result.stdout
     assert origin.main_file(A) == "number: '24.1'\na: 1\nz: 1\n"
+
+
+PAGE = "web/src/content/seiten/about.json"
+KI_RULE, PAGE_RULE = "config/texts.yaml", "web/src/content/rules.ts"
+OLD_KI, NEW_KI = "number: '24.1'\na: 1\n", "number: '24.1'\na: 2\n"
+
+
+def test_rule_paths_of_drafts():
+    env = WORKFLOW["env"]
+    # Eine Liste für KI-Texte: ändert sie sich in texte.yml, hier nachführen
+    assert env["TEXTE_REGELN"].split() == TEXTE["env"]["TEXTE_REGELN"].split()
+    # Der Schritt «KI-Texte mit checks prüfen» rechnet mit diesem Code und dieser Datei
+    assert env["CHECKS_REGELN"].split() == ["checks", "config/checks.yaml"]
+    pages = env["SEITEN_REGELN"].split()
+    for p in pages:
+        assert (ROOT / p).is_file(), p
+    # Genau das Prüfskript, was es importiert und was es ausser den Seiten liest
+    script = (ROOT / "web" / "scripts" / "check-content.mjs").read_text("utf-8")
+    imports = re.findall(r"from '\.\./(src/[^']+)'", script)
+    assert imports == ["src/content/rules.ts"]
+    assert re.findall(r"join\(dir, '([^']+)'", script) == ["schema.json", "seiten", "seiten"]
+    assert set(pages) == {
+        "web/scripts/check-content.mjs",
+        "web/src/content/schema.json",
+        *(f"web/{i}" for i in imports),
+    }
+    rules = (ROOT / "web" / "src" / "content" / "rules.ts").read_text("utf-8")
+    assert not re.search(r"^\s*(import\b|export .* from )", rules, re.M), "SEITEN_REGELN nachführen"
+
+
+def test_draft_compares_with_the_commit_pruefen_used():
+    def checkout(job: str) -> dict:
+        steps = WORKFLOW["jobs"][job]["steps"]
+        return next(s for s in steps if s.get("uses", "").startswith("actions/checkout@"))["with"]
+
+    # «pruefen» rechnet mit dem Commit beim Auslösen, «uebernehmen» beginnt auf dem neusten main
+    assert "ref" not in checkout("pruefen")
+    assert checkout("uebernehmen")["ref"] == "refs/heads/main"
+    take = step("uebernehmen", "Nur Inhaltsdateien übernehmen")
+    assert take["env"]["CODE"] == "${{ github.sha }}"
+    assert "${{" not in take["run"]
+
+
+@needs_git
+@pytest.mark.parametrize("second_attempt", [False, True])
+@pytest.mark.parametrize(
+    ("file", "old", "new", "rule"),
+    [
+        (A, OLD_KI, NEW_KI, KI_RULE),
+        (A, OLD_KI, NEW_KI, "pipeline/texts/checks.py"),
+        (A, OLD_KI, NEW_KI, "checks/text_files.py"),
+        (PAGE, "{}\n", '{"a": 1}\n', PAGE_RULE),
+        (PAGE, "{}\n", '{"a": 1}\n', "web/src/content/schema.json"),
+    ],
+)
+def test_draft_stops_when_rules_changed(tmp_path, file, old, new, rule, second_attempt):
+    origin = Origin(tmp_path)
+    origin.commit({file: old, KI_RULE: "v1\n", PAGE_RULE: "v1\n"})
+    draft_patch(origin, {file: new})
+
+    def change():
+        origin.commit({rule: "v2\n"})
+
+    if not second_attempt:
+        change()
+    result = take_draft(origin, before=change if second_attempt else None)
+    assert result.returncode != 0
+    assert ("Versuch 2" in result.stdout) is second_attempt
+    assert "Die Prüfregeln auf main haben sich seit dem Start geändert" in result.stdout
+    assert "bitte noch einmal veröffentlichen" in result.stdout
+    assert origin.main_file(file) == old
+
+
+@needs_git
+@pytest.mark.parametrize("second_attempt", [False, True])
+@pytest.mark.parametrize(
+    ("file", "old", "new", "others"),
+    [
+        # Regeln der jeweils anderen Texte und übriger Code halten den Entwurf nicht auf
+        (A, OLD_KI, NEW_KI, [PAGE_RULE, "config/rules.yaml", "pipeline/metrics/x.py"]),
+        (PAGE, "{}\n", '{"a": 1}\n', [KI_RULE, "web/src/App.tsx", "web/src/content/seiten/x.json"]),
+    ],
+)
+def test_draft_passes_when_other_files_changed(tmp_path, file, old, new, others, second_attempt):
+    origin = Origin(tmp_path)
+    origin.commit({file: old, KI_RULE: "v1\n", PAGE_RULE: "v1\n"})
+    draft_patch(origin, {file: new})
+
+    def change():
+        origin.commit(dict.fromkeys(others, "v2\n"))
+
+    if not second_attempt:
+        change()
+    result = take_draft(origin, before=change if second_attempt else None)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert ("Versuch 2" in result.stdout) is second_attempt
+    assert origin.main_file(file) == new
+    assert origin.main_file(others[0]) == "v2\n"
+    # CI Web startet nur bei Seitentexten
+    assert ("pages=true" in origin.output) is (file == PAGE)
+
+
+@needs_git
+def test_draft_with_both_kinds_needs_both_rules(tmp_path):
+    origin = Origin(tmp_path)
+    origin.commit({A: OLD_KI, PAGE: "{}\n", KI_RULE: "v1\n", PAGE_RULE: "v1\n"})
+    draft_patch(origin, {A: NEW_KI, PAGE: '{"a": 1}\n'})
+    origin.commit({PAGE_RULE: "v2\n"})
+    assert take_draft(origin).returncode != 0
+    assert origin.main_file(A) == OLD_KI and origin.main_file(PAGE) == "{}\n"
+
+
+@needs_git
+def test_draft_stops_when_its_file_changed_before_the_first_push(tmp_path):
+    origin = Origin(tmp_path)
+    origin.commit({A: OLD_KI})
+    draft_patch(origin, {A: NEW_KI})
+    origin.commit({A: OLD_KI + "x: 0\ny: 0\nz: 1\n"})
+    result = take_draft(origin)
+    assert result.returncode != 0
+    assert "bitte Editor neu laden" in result.stdout
+    assert origin.main_file(A) == OLD_KI + "x: 0\ny: 0\nz: 1\n"
+
+
+# --- CI nach einem Commit aus Actions (deploy/ci-start.sh) -------------------------------------
+
+# Nachgebautes gh: `gh api …/runs?head_sha=…` filtert state.json mit dem echten jq-Programm,
+# `gh workflow run` hält den Start fest und legt wie GitHub einen wartenden Lauf an.
+FAKE_CI_GH = r"""#!/usr/bin/env python3
+import json, os, re, subprocess, sys
+state_file = os.environ["FAKE_STATE"]
+state = json.load(open(state_file))
+args = sys.argv[1:]
+if args[0] == "api":
+    if state.get("fail_api"):
+        sys.exit(1)
+    pattern = r"/workflows/([^/]+)/runs\?head_sha=([0-9a-f]{40})&"
+    workflow, sha = re.search(pattern, args[1]).groups()
+    runs = [r for r in state["runs"] if r["workflow"] == workflow and r["head_sha"] == sha]
+    data = json.dumps({"workflow_runs": runs})
+    program = args[args.index("--jq") + 1]
+    sys.exit(subprocess.run(["jq", "-r", program], input=data, text=True).returncode)
+assert args[:2] == ["workflow", "run"] and args[3:] == ["--repo", "owner/repo", "--ref", "main"]
+if args[2] in state.get("fail_dispatch", []):
+    sys.exit(1)
+state["started"].append(args[2])
+state["runs"].append({"workflow": args[2], "head_sha": state["main"], "event": "workflow_dispatch",
+                      "status": "queued", "conclusion": None})
+json.dump(state, open(state_file, "w"))
+"""
+
+
+class CiStart:
+    """Schritt «CI auf main starten» eines der beiden Workflows gegen ein lokales main."""
+
+    def __init__(self, tmp_path: Path):
+        self.origin = Origin(tmp_path)
+        script = (ROOT / "deploy" / "ci-start.sh").read_text("utf-8")
+        self.origin.commit({"deploy/ci-start.sh": script})
+        bin_dir = tmp_path / "bin"
+        bin_dir.mkdir()
+        (bin_dir / "gh").write_text(FAKE_CI_GH, "utf-8")
+        (bin_dir / "gh").chmod(0o755)
+        self.path = f"{bin_dir}{os.pathsep}{os.environ['PATH']}"
+        self.file = tmp_path / "state.json"
+        self.runs: list[dict] = []
+
+    @property
+    def main(self) -> str:
+        return self.origin._git(self.origin.bare, "rev-parse", "main").strip()
+
+    def run(self, workflow: dict = WORKFLOW, pages: str = "", **state):
+        steps = workflow["jobs"]["uebernehmen"]["steps"]
+        ci = next(s for s in steps if s.get("name") == "CI auf main starten")
+        data = {"main": self.main, "runs": self.runs, "started": [], **state}
+        self.file.write_text(json.dumps(data), "utf-8")
+        result = self.origin.run(
+            ci["run"],
+            PATH=self.path,
+            FAKE_STATE=str(self.file),
+            GITHUB_REPOSITORY="owner/repo",
+            PAGES=pages,
+        )
+        data = json.loads(self.file.read_text("utf-8"))
+        self.runs = data["runs"]
+        # Nie rot, auch bei einem Fehler
+        assert result.returncode == 0, result.stdout + result.stderr
+        return data["started"], result.stdout
+
+
+@needs_git
+def test_ci_starts_after_commit(tmp_path):
+    ci = CiStart(tmp_path)
+    assert ci.run(TEXTE)[0] == ["ci.yml"]
+    assert "ci.yml auf main gestartet" in ci.origin.summary
+    ci.runs = []
+    assert ci.run()[0] == ["ci.yml"]
+    ci.runs = []
+    assert ci.run(pages="true")[0] == ["ci.yml", "ci-web.yml"]
+
+
+@needs_git
+def test_ci_start_failure_is_only_a_warning(tmp_path):
+    ci = CiStart(tmp_path)
+    started, out = ci.run(pages="true", fail_dispatch=["ci.yml"])
+    # Der zweite Workflow startet trotzdem
+    assert started == ["ci-web.yml"]
+    assert "::warning title=CI nicht gestartet::ci.yml" in out
+    assert "::error" not in out
+    assert "ci.yml auf main nicht gestartet" in ci.origin.summary
+
+
+@needs_git
+def test_ci_starts_once_per_state_of_main(tmp_path):
+    ci = CiStart(tmp_path)
+    assert ci.run(TEXTE)[0] == ["ci.yml"]
+    # Zweiter Lauf zum selben Stand: nichts Neues zu prüfen
+    started, out = ci.run(TEXTE)
+    assert started == [] and "nicht noch einmal gestartet" in out
+    # main bewegt sich: der jüngste Stand wird geprüft
+    ci.origin.commit({A: "a: 2\n"})
+    assert ci.run(TEXTE)[0] == ["ci.yml"]
+    assert ci.runs[-1]["head_sha"] == ci.main
+
+
+@needs_git
+@pytest.mark.parametrize(
+    ("event", "status", "conclusion", "starts"),
+    [
+        ("push", "in_progress", None, False),
+        ("push", "completed", "success", False),
+        ("push", "completed", "failure", False),
+        ("push", "completed", "cancelled", True),
+        ("pull_request", "completed", "success", True),
+    ],
+)
+def test_ci_start_counts_only_real_runs_on_main(tmp_path, event, status, conclusion, starts):
+    ci = CiStart(tmp_path)
+    run = {"event": event, "status": status, "conclusion": conclusion}
+    ci.runs = [{"workflow": "ci.yml", "head_sha": ci.main, **run}]
+    assert bool(ci.run(TEXTE)[0]) is starts
+
+
+@needs_git
+def test_ci_starts_when_runs_are_unreadable(tmp_path):
+    assert CiStart(tmp_path).run(TEXTE, fail_api=True)[0] == ["ci.yml"]
+
+
+def test_ci_can_be_started_and_keeps_the_newest_state():
+    for name in ("ci", "ci-web"):
+        text = (ROOT / ".github" / "workflows" / f"{name}.yml").read_text("utf-8")
+        wf = yaml.safe_load(text)
+        assert "workflow_dispatch" in wf[True], name  # YAML 1.1 liest «on» als True
+        # Eine Gruppe für Pushes und Starts auf main: einer läuft fertig, der neuste wartet
+        group = wf["concurrency"]
+        assert group["group"] == f"{name}-${{{{ github.event.pull_request.number || github.ref }}}}"
+        assert group["cancel-in-progress"] == "${{ github.event_name == 'pull_request' }}"
+        assert wf["permissions"] == {"contents": "read"}
+    # Kein Workflow reagiert auf den Abschluss der CI
+    for path in (ROOT / ".github" / "workflows").glob("*.yml"):
+        on = yaml.safe_load(path.read_text("utf-8"))[True]
+        after = (on.get("workflow_run") or {}) if isinstance(on, dict) else {}
+        assert not {"CI", "CI Web"} & set(after.get("workflows", [])), path.name
+    # Nur nach einem erfolgreichen Push, auch wenn ein Schritt danach scheitert
+    ci = step("uebernehmen", "CI auf main starten")
+    assert ci["if"] == "${{ !cancelled() && steps.commit.outcome == 'success' }}"
+    assert ci["env"]["PAGES"] == "${{ steps.commit.outputs.pages }}"

@@ -87,6 +87,10 @@ name: KI-Texte
 #   Nachrechnen zuoberst (Review R3: die Texte sind bezahlt, und vor dem Merge prüft ein Mensch).
 #   Grund: Ein Lauf vor einer Regeländerung brachte Befunde nach den alten Regeln nach main, und
 #   tests/test_texts_content.py blieb dort rot.
+# - CI: Pushes mit GITHUB_TOKEN lösen keine Workflows aus. Nach einem Push nach main startet
+#   «uebernehmen» darum ci.yml auf main (deploy/ci-start.sh). Viele kurze Übersetzungen
+#   nacheinander: höchstens ein Lauf der CI läuft und einer wartet, der jüngste Stand gewinnt.
+#   Scheitert der Start, bleibt die Übernahme grün, mit Hinweis.
 
 on:
   workflow_dispatch:
@@ -156,7 +160,8 @@ env:
   # (dazu pipeline/__init__.py, nur ein Docstring) und liest unter config/ nur texts.yaml,
   # prompts/, glossary.yaml und topics.yaml; dazu die Abhängigkeiten. Andere Änderungen
   # (Kennzahlen, Zeitplan) brechen keinen Lauf ab. Neue Importe oder Dateien hier nachführen;
-  # ein Test in tests/test_texte_workflow.py prüft das.
+  # ein Test in tests/test_texte_workflow.py prüft das. inhalte.yml hat dieselbe Liste
+  # (tests/test_inhalte_workflow.py vergleicht beide).
   TEXTE_REGELN: >-
     pipeline/texts pipeline/paths.py config/texts.yaml config/prompts config/glossary.yaml
     config/topics.yaml tests/test_texts_content.py pyproject.toml uv.lock
@@ -918,7 +923,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write  # Commit nach main
-      actions: write   # deploy.yml starten (Dashboard KI-Texte), Pushes mit GITHUB_TOKEN lösen nichts aus
+      actions: write   # deploy.yml (Dashboard KI-Texte) und ci.yml starten, Pushes mit GITHUB_TOKEN lösen nichts aus
     outputs:
       retry: ${{ steps.k_push.outputs.retry }}
     steps:
@@ -1116,6 +1121,15 @@ jobs:
           else
             echo "::warning::Website-Lauf nicht gestartet; das Dashboard zeigt die Texte nach dem nächsten Upload."
           fi
+      # Der Commit löst keine CI aus (GITHUB_TOKEN). Ein Fehler hier färbt den Lauf nicht rot.
+      - name: CI auf main starten
+        continue-on-error: true
+        timeout-minutes: 3
+        if: ${{ !cancelled() && steps.take.outputs.pushed == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash deploy/ci-start.sh ci.yml || echo "::warning title=CI nicht gestartet::CI auf main bitte unter Actions von Hand starten."
 
   # publish pr: Branch texte/… und Pull Request, Merge nur mit Freigabe.
   pull-request:

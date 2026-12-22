@@ -327,7 +327,7 @@ Seit `config/texts.yaml` 0.20.2 (Entscheid der Redaktion vom 17.12.2026: Texte d
 - `checks.status`: `ok`, `warn` oder `fail` aus den regelbasierten Prüfungen und der KI-Prüfung. Ist die KI-Prüfung älter als die Texte, ist der Status `fail`; fehlt sie, vorerst `warn` (siehe oben).
 - Neue Prompt-Version (seit 0.18.0, `regenerate.on_prompt_change: false`): Ein Text, der nur eine ältere `promptVersion` trägt, wird im Lauf nicht neu geschrieben. Neu entstehen Texte für Geschäfte ohne Text, bei geänderter Quelle, nach einem Fehler (`error`, seit 0.20.3 ausser zu wenig amtlichem Text bei gleicher Quelle) und mit `--force` (Messlauf am Prüfsatz). Grund: Ein neuer Auftrag wird zuerst am Prüfsatz gemessen; den Bestand schreibt erst ein eigener Entscheid neu (Audit vom 16.12.2026, Bestand rund 595 Geschäfte, rund 10 CHF). Mit `true` gilt wie bis 0.17.1: Eine ältere Prompt-Version schreibt den Text beim nächsten Lauf seiner Session neu.
 - Geprüfte Texte und Texte mit Eingriff von Hand (`review.kinds` nicht leer) werden nie automatisch überschrieben, auch nicht mit neuer Prompt-Version oder `--force`. Ändert sich die Quelle, wechselt der Status auf `source_changed`, und der Text bleibt, bis ihn jemand neu prüft oder auf Klick von Grund auf neu schreiben lässt (`--regenerate`, unten).
-- CI prüft bei jedem Pull Request, dass die gespeicherten Befunde zu den Texten passen (`tests/test_texts_content.py`).
+- CI prüft bei jedem Pull Request und nach jedem Commit von «KI-Texte» und «Inhalte» nach `main`, dass die gespeicherten Befunde zu den Texten passen (`tests/test_texts_content.py`).
 
 ### Für den Export
 
@@ -504,7 +504,7 @@ Knöpfe im Dashboard; jeder Klick ist das Wort der Redaktion für genau diesen L
 
 ### Entwurf übernehmen (apply-draft)
 
-`python -m pipeline.texts apply-draft <entwurf.json> --summary <md> [--raw <Rohdaten>]` übernimmt einen Entwurf aus dem Dashboard (`POST /redaktion/api/publish`, Job «pruefen» in `inhalte.yml`):
+`python -m pipeline.texts apply-draft <entwurf.json> --summary <md> [--raw <Rohdaten>]` übernimmt einen Entwurf aus dem Dashboard (`POST /redaktion/api/publish`, Job «pruefen» in `inhalte.yml`). Ändert `main` danach und vor dem Commit Regeln oder Code der Befunde (`TEXTE_REGELN`), übernimmt der Job «uebernehmen» nichts und meldet «bitte noch einmal veröffentlichen» ([betrieb.md](betrieb.md), «Regeländerung bei «Inhalte»»):
 
 ```json
 {"businesses": {"20254111": {

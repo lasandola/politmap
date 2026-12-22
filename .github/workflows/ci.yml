@@ -13,6 +13,7 @@ name: CI
 # keine CI (M5, 17.12.2026): Mit GITHUB_TOKEN geöffnet, legt GitHub dafür Läufe ohne Jobs an,
 # die beim Schliessen rot werden. texte.yml prüft die Texte vor dem Push wie die CI
 # (tests/test_texts_content.py); nach dem Merge prüft der Push auf main sie noch einmal.
+# Commits aus texte.yml und inhalte.yml direkt nach main starten die CI per workflow_dispatch.
 on:
   pull_request:
     paths:
@@ -49,6 +50,10 @@ on:
       - "web/scripts/apply-draft.mjs"
       - "web/scripts/check-content.mjs"
       - "web/package.json"
+  # Nach Commits aus Actions (GITHUB_TOKEN löst keinen Push-Lauf aus): texte.yml und
+  # inhalte.yml starten die CI auf main (deploy/ci-start.sh). Gleiche Gruppe wie die Pushes
+  # (concurrency unten): Ein Lauf auf main läuft fertig, und nur der neuste wartet.
+  workflow_dispatch:
 
 permissions:
   contents: read
