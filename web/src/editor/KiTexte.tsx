@@ -1,7 +1,7 @@
-import { type ReactNode, type RefObject, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { type ReactNode, type RefObject, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { type RunsResponse, type Session, type SourceResult, forgetKiDetails, loadKiDetails, loadKiTexte, loadRuns, loadSource, publishBusinesses, startRun } from './api'
 import { businessesDraft } from './draft'
-import { type LeftWhy, type SentDraft, type SentState, MAX_SENT, SENT_PREFIX, mergeRuns, recall, sentState, sentStore, surplus } from './sentStore'
+import { type LeftWhy, type SentDraft, SENT_PREFIX, mergeRuns, recall, sentStore } from './sentStore'
 import {
   type ApproveOption,
   type BizDraft,
@@ -130,6 +130,8 @@ import {
 } from './kiModel'
 import type { View } from './view'
 import { RedNav } from './RedNav'
+import { type StepState, Check, Cross, Kept, KeptNotes, Steps } from './Kept'
+import { type KeptItem, MIN, askedRuns, clock, focusLater, leftText, plural, stamp, useSent, when } from './sentView'
 
 // Ansicht «KI-Texte» im Editor (/redaktion/de/ki-texte/, docs/inhalte.md). Bedienung nach dem
 // Entwurf vom 16.12.2026: eine Scrollfläche für die Arbeit, links die Liste als schmale Leiste,
@@ -139,20 +141,7 @@ import { RedNav } from './RedNav'
 // dem Speichern den Fortschritt. Laufknöpfe zeigen vor dem Start, was passiert und was es kostet.
 
 const PAGE = 60
-const DAY = /^(\d{4})-(\d{2})-(\d{2})$/
-const stamp = new Intl.DateTimeFormat('de-CH', { timeZone: 'Europe/Zurich', day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })
-const clock = new Intl.DateTimeFormat('de-CH', { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit' })
-const MIN = 60_000
 
-function when(x: string | null | undefined): string {
-  if (!x) return ''
-  const d = DAY.exec(x)
-  if (d) return `${Number(d[3])}.${Number(d[2])}.${d[1]}`
-  const t = new Date(x)
-  return Number.isNaN(t.getTime()) ? x : stamp.format(t)
-}
-
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 const langList = (ls: readonly string[]) => ls.join(', ')
 // Sprache eines Belegzitats (amtlicher Text in de, fr oder it), für lang (WCAG 3.1.2)
 const quoteLang = (f: { lang?: string | null } | undefined) => (f?.lang && (LANGS as readonly string[]).includes(f.lang) ? f.lang : undefined)
@@ -175,19 +164,6 @@ function useMedia(query: string): boolean {
 function hashId(): number | null {
   const m = /^#g(\d+)$/.exec(location.hash)
   return m ? Number(m[1]) : null
-}
-
-// Fokus nach dem nächsten Zeichnen (der Knopf kann neu entstehen oder wegfallen)
-function focusLater(...ids: string[]) {
-  requestAnimationFrame(() => {
-    for (const id of ids) {
-      const el = document.getElementById(id)
-      if (el) {
-        el.focus()
-        return
-      }
-    }
-  })
 }
 
 // Daten einmal pro Seitenaufruf laden, auch über einen Wechsel zu den Seitentexten hinweg; ebenso
@@ -248,8 +224,8 @@ interface RunLock {
 
 type IconName = 'check' | 'cross' | 'bang' | 'dash' | 'ring' | 'undo' | 'pen' | 'left' | 'right' | 'draft' | 'plus' | 'mark'
 const ICON: Record<IconName, ReactNode> = {
-  check: <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />,
-  cross: <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />,
+  check: <Check />,
+  cross: <Cross />,
   bang: (
     <>
       <path d="M12 5v9" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
@@ -353,7 +329,6 @@ export function KiTexte(props: KiTexteProps) {
   const toastRef = useRef<HTMLDivElement>(null)
   const afterOpen = useRef<'scroll' | 'focus' | null>(null)
   // Gesendete Entwürfe, aufbewahrt bis zum grünen Lauf (sentStore.ts); keptOpen: Texte gezeigt
-  const kept = useSyncExternalStore(sentStore.subscribe, sentStore.list)
   const [keptOpen, setKeptOpen] = useState<string | null>(null)
   const [recalling, setRecalling] = useState(false)
   // Geschäfte, die «Speichern» gerade übermittelt: bis zur Antwort nicht zu ändern
@@ -389,8 +364,7 @@ export function KiTexte(props: KiTexteProps) {
 
   const fetchRuns = useCallback(() => {
     // Auch die Läufe der gesendeten Entwürfe, die nicht mehr unter den letzten sind
-    const ids = sentStore.list().flatMap((e) => (e.run === null ? [] : [e.run]))
-    loadRuns(ids.slice(0, 20))
+    loadRuns(askedRuns(sentStore))
       .catch((e: unknown): RunsResponse => ({ runs: [], errors: [e instanceof Error ? e.message : String(e)] }))
       .then((res) => setRuns((old) => mergeRuns(old, res)))
       .finally(() => {
@@ -627,31 +601,10 @@ export function KiTexte(props: KiTexteProps) {
       .join('')
 
   // Laufende Übernahme «Inhalte» nach dem Speichern: alle 20 s nachsehen, höchstens 30 Minuten
-  const seen = runs ? [...runs.runs, ...(runs.asked ?? [])] : null
+  const { seen, shown: keptShown, next: keptNext, waiting: keptWaiting, elsewhere: sentElsewhere } = useSent(sentStore, runs, now)
   const adopt = sent && !sent.local ? adoptRun(seen ?? [], sent.at, sent.run) : null
   const sentAge = sent ? now - Date.parse(sent.at) : 0
   const adopting = !!sent && !sent.local && (!adopt || adopt.state === 'wartet' || adopt.state === 'läuft') && sentAge < 30 * MIN
-  // Aufbewahrte Entwürfe: grün fällt weg, rot und unbekannt stehen über der Leiste. Auch nach dem
-  // Neuladen nachsehen, solange ein Lauf offen ist (höchstens eine Stunde nach dem Speichern)
-  const keptStates = kept.map((e): KeptItem => ({ e, state: sentState(e, seen, now, runs?.absent), url: seen?.find((r) => e.run !== null && r.id === e.run)?.url ?? null }))
-  const keptShown = keptStates.filter((k) => k.state === 'abgelehnt' || k.state === 'unbekannt')
-  const keptNext = surplus(keptStates, 1) // fällt beim nächsten Speichern weg
-  // Noch in einem anderen gesendeten Entwurf, der nicht rot ist: bleibt gesperrt
-  const sentElsewhere = (id: string, key: string) => keptStates.some((k) => k.e.key !== key && k.state !== 'abgelehnt' && id in k.e.draft)
-  const keptWaiting = keptStates.some((k) => k.state === 'offen' && now - Date.parse(k.e.at) < 60 * MIN)
-  useEffect(() => {
-    for (const { e, state } of keptStates) {
-      if (state === 'übernommen') sentStore.remove(e.key)
-      else if (state === 'abgelehnt') sentStore.markRed(e.key)
-    }
-  })
-  useEffect(() => {
-    const on = (e: StorageEvent) => {
-      if (e.key === null || e.key.startsWith(SENT_PREFIX)) sentStore.changed()
-    }
-    addEventListener('storage', on)
-    return () => removeEventListener('storage', on)
-  }, [])
   useEffect(() => {
     if (!adopting && !keptWaiting) return
     const id = setInterval(fetchRuns, 20_000)
@@ -708,17 +661,7 @@ export function KiTexte(props: KiTexteProps) {
       setEditing((e) => Object.fromEntries(Object.entries(e).filter(([, x]) => !ids.includes(String(x.id)))))
       // Aufbewahren, bevor der Entwurf hier geleert wird; ein Trockenlauf hat keinen Lauf
       const key = local ? null : `${SENT_PREFIX}${crypto.randomUUID()}`
-      const stored = !key || sentStore.put({ key, at: at.toISOString(), run: res.run, draft })
-      // Ältere Kopien erst löschen, wenn die neue sicher liegt
-      const gone: SentDraft[] = []
-      if (key && stored) {
-        sentStore.resent(ids)
-        for (const e of keptNext) {
-          if (sentStore.list().length <= MAX_SENT) break
-          sentStore.remove(e.key)
-          gone.push(e)
-        }
-      }
+      const { stored, gone } = key ? sentStore.send({ key, at: at.toISOString(), run: res.run, draft }, keptNext) : { stored: true, gone: [] }
       setKeptOpen(null)
       // Nur das Gesendete aus dem Entwurf: Was seit dem Klick dazukam, bleibt, auch für «Rückgängig»
       const rest = <T,>(x: Record<string, T>) => Object.fromEntries(Object.entries(x).filter(([id]) => !ids.includes(id)))
@@ -828,11 +771,7 @@ export function KiTexte(props: KiTexteProps) {
       }
       const r = recall(e, merged, draftRef.current, busy, fresh)
       const name = (id: string) => merged.businesses.find((b) => String(b.id) === id)?.number ?? id
-      const left = (Object.keys(LEFT_TEXT) as LeftWhy[])
-        .map((why) => [r.left.filter((x) => x.why === why).map((x) => name(x.id)), LEFT_TEXT[why]] as const)
-        .filter(([l]) => l.length)
-        .map(([l, text]) => ` Nicht zurückgeholt: ${l.join(', ')} (${text}).`)
-        .join('')
+      const left = leftText(r.left, name)
       if (!r.taken.length) {
         say(left.trim(), false)
         return
@@ -848,7 +787,7 @@ export function KiTexte(props: KiTexteProps) {
       setRecalling(false)
     }
   }
-  const onDeleteKept = (k: KeptItem) => {
+  const onDeleteKept = (k: KeptItem<BizDraft>) => {
     sentStore.remove(k.e.key)
     if (k.state === 'abgelehnt') release(k.e, Object.keys(k.e.draft).filter((id) => !sentElsewhere(id, k.e.key)))
     setSent((s) => (s?.key === k.e.key ? null : s))
@@ -1304,18 +1243,16 @@ export function KiTexte(props: KiTexteProps) {
         }}
         kept={
           <>
-            {sentStore.unsaved() && (
-              <div className="ki-draft-warn">
-                <p>
-                  <strong>Nicht aufbewahrt:</strong> Der Browser konnte den gesendeten Entwurf nicht speichern. Seite offen lassen, bis er übernommen ist.
-                </p>
-              </div>
-            )}
             {keptShown.length > 0 && data && (
               <Kept
                 items={keptShown}
-                draft={draft}
-                byId={byId}
+                size={(e) => {
+                  const n = draftSize(e.draft)
+                  return `${plural(n.changes, 'Änderung', 'Änderungen')} in ${plural(n.businesses, 'Geschäft', 'Geschäften')}`
+                }}
+                back={(e) => Object.keys(e.draft).every((id) => id in draft && sentStore.isTaken(e.key, id))}
+                again="speicherst"
+                texts={(e) => <KeptTexts e={e} byId={byId} />}
                 open={keptOpen}
                 setOpen={(key) => {
                   setKeptOpen(key)
@@ -1327,11 +1264,7 @@ export function KiTexte(props: KiTexteProps) {
                 onDelete={onDeleteKept}
               />
             )}
-            {keptNext.length > 0 && (
-              <p className="ki-small ki-save-why">
-                Höchstens {MAX_SENT} gesendete Entwürfe bleiben im Browser. Beim nächsten Speichern fällt weg: Entwurf vom {keptNext.map((e) => when(e.at)).join(', ')}.
-              </p>
-            )}
+            <KeptNotes store={sentStore} next={keptNext} save="Speichern" />
           </>
         }
         status={status}
@@ -3264,8 +3197,6 @@ function HelpDialog({ open, onClose, shortcuts, setShortcuts }: { open: boolean;
 
 // --- Entwurf und Fortschritt ----------------------------------------------------------------------
 
-type StepState = 'done' | 'run' | 'fail' | 'wait' | 'skip'
-
 function Progress({
   sent,
   adopt,
@@ -3320,36 +3251,9 @@ function Progress({
     ['Neuer Stand', t3, s3],
     ['Auf der Website', t4, s4],
   ]
-  const curStep = steps.findIndex(([, , s]) => s !== 'done' && s !== 'skip')
-  const at = curStep < 0 ? 3 : curStep
-  const WORD: Record<StepState, string> = { done: 'erledigt', run: 'läuft', fail: 'fehlgeschlagen', wait: 'wartet', skip: 'entfällt' }
   return (
     <div className="ki-prog">
-      <ol className="ki-steps" aria-label="Stand der Übermittlung">
-        {steps.map(([title, text, st], i) => (
-          <li key={title} className={`is-${st}${i === at ? ' is-cur' : ''}`}>
-            <span className="ki-step-n" aria-hidden="true">
-              {st === 'done' ? <Icon name="check" /> : st === 'fail' ? <Icon name="cross" /> : i + 1}
-            </span>
-            <span>
-              {i === at && <span className="ki-stepof">Schritt {i + 1} von 4: </span>}
-              <b>{title}</b>
-              <span className="ki-sr"> ({WORD[st]})</span>
-              <small>
-                {text}
-                {i === 1 && st === 'fail' && adopt?.url ? (
-                  <>
-                    {' '}
-                    <a href={adopt.url} rel="noopener noreferrer" target="_blank">
-                      Lauf auf GitHub<span className="ki-sr"> (neues Fenster)</span>
-                    </a>
-                  </>
-                ) : null}
-              </small>
-            </span>
-          </li>
-        ))}
-      </ol>
+      <Steps steps={steps} failUrl={adopt?.url} />
       <div className="ki-prog-act">
         {ready && !sent.loaded && (
           <button type="button" className="ki-btn ki-primary ki-small" disabled={reloading} onClick={onReload}>
@@ -3366,148 +3270,38 @@ function Progress({
   )
 }
 
-// Gesendete Entwürfe, deren Lauf rot endete oder deren Stand unbekannt ist: zurückholen, ansehen
-// (Texte zum Kopieren, auch auf altem Stand) oder löschen
-interface KeptItem {
-  e: SentDraft
-  state: SentState
-  url: string | null
-}
-const LEFT_TEXT: Record<LeftWhy, string> = {
-  geändert: 'Datei inzwischen geändert; Text unter «Ansehen»',
-  'im Entwurf': 'schon im Entwurf',
-  'KI-Lauf': 'KI-Lauf gestartet',
-  gesendet: 'noch in einem anderen gesendeten Entwurf',
-}
-
-function Kept({
-  items,
-  draft,
-  byId,
-  open,
-  setOpen,
-  busy,
-  onRecall,
-  onReload,
-  onDelete,
-}: {
-  items: KeptItem[]
-  draft: Draft
-  byId: (id: string) => Business | null
-  open: string | null
-  setOpen: (key: string | null) => void
-  busy: boolean
-  onRecall: (e: SentDraft) => void
-  onReload: () => void
-  onDelete: (k: KeptItem) => void
-}) {
-  const [ask, setAsk] = useState<string | null>(null)
+// Texte eines gesendeten Entwurfs, zum Kopieren auch auf altem Stand
+function KeptTexts({ e, byId }: { e: SentDraft; byId: (id: string) => Business | null }) {
   return (
-    <div className="ki-draft-warn ki-kept" role="group" aria-label="Gesendete Entwürfe">
-      {items.map((k) => {
-        const { e, state, url } = k
-        const size = draftSize(e.draft)
-        const name = `Entwurf vom ${when(e.at)}`
-        const back = Object.keys(e.draft).every((id) => id in draft && sentStore.isTaken(e.key, id))
-        const sr = <span className="ki-sr"> ({name})</span>
-        const cancel = () => {
-          setAsk(null)
-          focusLater(`ki-kept-ask-${e.key}`)
-        }
+    <ul className="ki-draft-list">
+      {Object.entries(e.draft).map(([id, d]) => {
+        const b = byId(id)
         return (
-          <div key={e.key} className="ki-kept-item">
-            <p>
-              <strong>{state === 'abgelehnt' ? 'Lauf fehlgeschlagen:' : 'Übernahme unbekannt:'}</strong> {name}, {plural(size.changes, 'Änderung', 'Änderungen')} in{' '}
-              {plural(size.businesses, 'Geschäft', 'Geschäften')}.{' '}
-              Bitte{' '}
-              {url ? (
-                <a href={url} rel="noopener noreferrer" target="_blank">
-                  auf GitHub<span className="ki-sr"> (neues Fenster)</span>
-                </a>
-              ) : (
-                'auf GitHub'
-              )}{' '}
-              nachsehen, ob er übernommen ist.
-            </p>
-            {back && <p>Im Entwurf; bleibt hier aufbewahrt, bis du neu speicherst.</p>}
-            {ask === e.key ? (
-              <div
-                className="ki-row"
-                onKeyDown={(ev) => {
-                  if (ev.key !== 'Escape') return
-                  ev.preventDefault()
-                  cancel()
-                }}
-              >
-                <button type="button" className="ki-btn ki-small ki-danger-solid" onClick={() => onDelete(k)}>
-                  Endgültig löschen{sr}
-                </button>
-                <button type="button" id={`ki-kept-keep-${e.key}`} className="ki-btn ki-small" onClick={cancel}>
-                  Abbrechen
-                </button>
-              </div>
-            ) : (
-              <div className="ki-row">
-                {!back && (
-                  <button type="button" className="ki-btn ki-small" aria-disabled={busy || undefined} onClick={() => !busy && onRecall(e)}>
-                    Zurückholen{sr}
-                  </button>
-                )}
-                <button type="button" id={`ki-kept-view-${e.key}`} className="ki-btn ki-small" aria-expanded={open === e.key} onClick={() => setOpen(open === e.key ? null : e.key)}>
-                  {open === e.key ? 'Liste schliessen' : 'Ansehen'}
-                  {sr}
-                </button>
-                <button type="button" className="ki-btn ki-small" aria-disabled={busy || undefined} onClick={() => !busy && onReload()}>
-                  Neuen Stand laden
-                </button>
-                <button
-                  type="button"
-                  id={`ki-kept-ask-${e.key}`}
-                  className="ki-btn ki-small"
-                  onClick={() => {
-                    setAsk(e.key)
-                    focusLater(`ki-kept-keep-${e.key}`)
-                  }}
-                >
-                  Löschen{sr}
-                </button>
-              </div>
-            )}
-            {open === e.key && (
-              <ul className="ki-draft-list">
-                {Object.entries(e.draft).map(([id, d]) => {
-                  const b = byId(id)
-                  return (
-                    <li key={id}>
-                      <b>{b?.number ?? id}</b> <span className="ki-small">{b?.title}</span>
-                      {b?.fileHash !== d.base && <p className="ki-small ki-warn">Datei inzwischen geändert: Text bei Bedarf von hier kopieren.</p>}
-                      <ul>
-                        {d.actions.map((a) => (
-                          <li key={a.kind}>
-                            {KIND_LABEL[a.kind]}: {ACTION_LABEL[a.action]}
-                            {a.action === 'approve' ? ` (${langList(a.languages)})` : ''}
-                          </li>
-                        ))}
-                        {d.edits.map((x) => (
-                          <li key={`${x.kind}-${x.lang}-${x.sentence}`}>
-                            {KIND_LABEL[x.kind]} {x.lang}, Satz {x.sentence}: {'delete' in x ? 'löschen' : <span lang={x.lang}>{x.text}</span>}
-                          </li>
-                        ))}
-                        {(d.facts ?? []).map((x) => (
-                          <li key={x.ref}>
-                            Neuer Beleg {x.ref}: «{x.quote}»
-                          </li>
-                        ))}
-                      </ul>
-                    </li>
-                  )
-                })}
-              </ul>
-            )}
-          </div>
+          <li key={id}>
+            <b>{b?.number ?? id}</b> <span className="ki-small">{b?.title}</span>
+            {b?.fileHash !== d.base && <p className="ki-small ki-warn">Datei inzwischen geändert: Text bei Bedarf von hier kopieren.</p>}
+            <ul>
+              {d.actions.map((a) => (
+                <li key={a.kind}>
+                  {KIND_LABEL[a.kind]}: {ACTION_LABEL[a.action]}
+                  {a.action === 'approve' ? ` (${langList(a.languages)})` : ''}
+                </li>
+              ))}
+              {d.edits.map((x) => (
+                <li key={`${x.kind}-${x.lang}-${x.sentence}`}>
+                  {KIND_LABEL[x.kind]} {x.lang}, Satz {x.sentence}: {'delete' in x ? 'löschen' : <span lang={x.lang}>{x.text}</span>}
+                </li>
+              ))}
+              {(d.facts ?? []).map((x) => (
+                <li key={x.ref}>
+                  Neuer Beleg {x.ref}: «{x.quote}»
+                </li>
+              ))}
+            </ul>
+          </li>
         )
       })}
-    </div>
+    </ul>
   )
 }
 

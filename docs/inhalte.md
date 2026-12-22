@@ -1,6 +1,6 @@
 # Redaktionelle Texte
 
-Stand: 17. Dezember 2026.
+Stand: 22. Dezember 2026.
 
 Die Texte der statischen Seiten liegen nicht mehr im Code, sondern als Inhaltsdateien in
 `web/src/content/seiten/`. So lassen sie sich später im Editor bearbeiten (Entscheid 7.12.2026),
@@ -68,7 +68,8 @@ Der Editor zeigt die echte Website mit denselben Komponenten (Entscheid 7.12.202
   auf dem eigenen Rechner. «Lokal speichern» schreibt die geänderten Dateien nach
   `web/src/content/seiten/`.
 - **Bedienung:** Text auf der Seite anklicken, ändern, mit Enter oder «Übernehmen» bestätigen, Esc
-  bricht ab. In Feldern mit Auszeichnung gibt es Fett, Kursiv und Link. Platzhalter wie `{minVotes}`
+  bricht ab. Wer stattdessen etwas anderes öffnet (Text, Seite, Sprache, Ansicht), behält das Getippte im
+  Entwurf. In Feldern mit Auszeichnung gibt es Fett, Kursiv und Link. Platzhalter wie `{minVotes}`
   erscheinen als graue Marken und lassen sich nur verschieben oder löschen (die Prüfung verlangt sie).
   Beim Darüberfahren zeigen Karten und Aufzählungen Knöpfe: nach vorne, nach hinten, danach einfügen,
   löschen; Anzahl und Reihenfolge gelten für alle drei Sprachen.
@@ -129,8 +130,40 @@ Unter `https://politmap.ch/redaktion/` läuft derselbe Editor mit Anmeldung. Ein
   fremde Pakete, und nur mit Dateien unter `web/src/content/seiten/`. Wer das Hosting übernimmt, kann
   höchstens Text einreichen, der dieselben Prüfungen besteht. Der Entwurf ist mit einer zufälligen
   Nummer (128 Bit) zwei Stunden abrufbar; er enthält nur Text, der danach öffentlich ist.
-- **Nach dem Veröffentlichen** zeigt der Editor bis zum nächsten Upload noch den alten Stand, weil er
-  die Texte aus dem Build liest. Erst nach dem Upload neu laden und weiterarbeiten.
+- **Nach dem Veröffentlichen** zeigt die Seitenleiste drei Schritte: «Übermittelt», «Übernommen» (Lauf
+  «Inhalte», alle 20 s nachgesehen, höchstens eine Stunde) und «Auf der Website» (nie von selbst erledigt).
+  Wer neu lädt, sieht bis zum nächsten Upload noch den alten Stand, weil der Editor die Texte aus dem
+  Build liest. Im selben Tab lässt sich weiterarbeiten: Der gesendete Text gilt als Stand, das nächste
+  Veröffentlichen baut darauf auf. Was während des Sendens geändert wird, bleibt im Entwurf. Solange
+  die Übernahme auf ihren Start wartet, ist «Veröffentlichen» gesperrt. Verlassen oder Neuladen mit
+  Änderungen, die nicht gesendet sind (auch Getipptes im offenen Feld), warnt in jeder Ansicht. Wer dasselbe
+  Feld in der Leiste anklickt, schliesst das offene Feld in der Vorschau; sein Text steht dann in der Leiste,
+  das zuletzt Getippte gilt. «Neuen Stand laden» (Schritte und gesperrte Seite) lädt erst, wenn die Website
+  das zuletzt Übernommene hat, sonst sagt es die Meldung. Bleibt die
+  Antwort beim Senden aus, ist der Lauf vielleicht trotzdem gestartet: Die Meldung verweist auf «Konto», der
+  Entwurf bleibt.
+- **Gesendeter Entwurf der Seitentexte** (`pageTexts.ts`, Probe `web/scripts/page-texts.test.mjs`): gleich wie
+  bei den KI-Texten (Abschnitt «Dashboard KI-Texte», «Gesendeter Entwurf»: Lauf finden, unbekannt, Grenzen,
+  voller Speicher; gemeinsam sind `sentStore.ts`, `sentView.ts`, `Kept.tsx`), mit eigenem Schlüssel
+  `monitor.seiten.gesendet.v1.…` und eigener Grenze von 10 Entwürfen. Unterschiede:
+  - **Rot:** Der gesendete Text gilt nicht mehr als Stand. Die Seite zeigt wieder den Text von vorher, die
+    Leiste bietet «Zurückholen», «Ansehen», «Neuen Stand laden» und «Löschen» an. Ist die Seite seit dem
+    Senden weiter bearbeitet, bleibt alles stehen, das Gesendete und das Neue sind dann zusammen im
+    Entwurf («Im Entwurf; bleibt hier aufbewahrt, bis du neu veröffentlichst»).
+    Getipptes im offenen Feld zählt dabei als Bearbeitung, auch bei «Zurückholen».
+  - **Gesperrt** (`lock`): Ist eine Seite vor dem Neuladen oder in einem anderen Tab gesendet und der Lauf noch
+    offen, steht hier noch der alte Text; ein neuer Entwurf würde abgelehnt. Die Seite ist dann nur zu lesen,
+    höchstens eine Stunde. Rot gibt sie frei, nach Grün geht es mit «Neuen Stand laden» weiter, sobald
+    der Upload fertig ist. Wer vorher von Hand neu lädt, sieht den alten Text ohne Sperre.
+  - **Eintrag weg** (in einem anderen Tab gelöscht, neu gesendet oder grün; `reconcile`): Der Tab fragt weiter
+    nach dem Lauf. Grün gilt als Stand; ist er rot oder unbekannt, zeigt die Seite wieder den Text von vorher.
+  - **Zurückholen** ersetzt ganze Seiten und nur, wenn die Seite keine eigene Änderung hat. Die Kopie nennt
+    die Hashes aller Stände, aus denen der Text entstanden ist (`from`: geladen, dazwischen Gesendetes).
+    Nur wenn einer davon der Stand im Tab ist, kommt der Text in den Entwurf; so geht auch ein zweiter
+    Entwurf zurück, dessen erster schon übernommen oder rot ist. Zuerst liest der Editor die Hashes auf der
+    Website (`meta` «politmap-seiten» in `editor.html`, geschrieben beim Bau, `vite.editor.config.ts`). Ist die
+    Website neuer als der Tab, sagt die Meldung «zuerst «Neuen Stand laden», dann zurückholen».
+    Fremdes wird nie überschrieben: Der Text bleibt dann unter «Ansehen» zum Kopieren (Feld für Feld).
 - **Vertragstest** (Konzept M4, nach den drei Fehlläufen vom 16.12.2026, «unbekannte Angabe
   created»): `tests/test_inhalte_vertrag.py` in der CI (Python, mit Node 22, PHP, jq). Er baut
   Entwürfe für Seitentexte und KI-Texte mit dem Code des Editors (`tests/inhalte_editor.mjs` ruft
