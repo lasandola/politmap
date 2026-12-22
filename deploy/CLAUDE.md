@@ -7,6 +7,9 @@ Zuständig: Agent `betrieb`. Runbook: `docs/betrieb.md`.
 - Datenstand der Website: pro Rat und Legislatur genau der neuste Release `daten-<rat>-leg<n>-*`.
   Vor jedem Upload prüft `checks verify` genau diese Dateien mit den Rohdaten. Ohne grünen
   Prüfbericht kein Upload, online bleibt der letzte gute Stand (DECISIONS P12).
+- Vor `monitor combine` vergleicht `deploy check-rules` die Regeln beider Räte pro Legislatur
+  (M9.20); verschieden = Klasse A ohne Nachversuch. `monitor build` mit Exit 4 (noch keine
+  Abstimmungen in der Legislatur) endet in pipeline.yml grün ohne Release (M9.19).
 - Den richtigen Release sucht nur `deploy releases` (`deploy/releases.py`: website, neuster,
   vorabfrage, dieser-lauf, pakete; Unterschiede dort begründet), nie jq im Workflow. Entscheide mit
   mehr als einer einfachen Bedingung stehen in `deploy/entscheid.py` (M9.12).

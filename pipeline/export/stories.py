@@ -2,11 +2,11 @@
 
 Regeln: docs/methode.md, Abschnitt «Session-Stories». Teil von `monitor combine`: Die Datei
 `stories-<sessionId>.json` liest nur die Sessionsberichte `<rat>-<sessionId>.json` und die
-Regeln aus config/rules.yaml (`stories`, `scale.digits`). Seit Regeln 0.15.0 zeigen die Karten
-amtliche Entscheide pro Entwurf (businesses[<id>].drafts im Bericht), ersatzweise das Ergebnis
-der massgeblichen Abstimmung samt ihrer Ja-Bedeutung. Pro Karte nur Daten und ein Kartentyp;
-die Sätze baut die Website aus festen Vorlagen. Bedeutungstexte (meaningYes) dienen nur der
-Ja-Bedeutung (Feld yesMeans) und erscheinen nie im Export; keine Angaben zu einzelnen
+Regeln der Berichte (`source.rules`: `stories`, `scale.digits`). Seit Regeln 0.15.0 zeigen
+die Karten amtliche Entscheide pro Entwurf (businesses[<id>].drafts im Bericht), ersatzweise das
+Ergebnis der massgeblichen Abstimmung samt ihrer Ja-Bedeutung. Pro Karte nur Daten und ein
+Kartentyp; die Sätze baut die Website aus festen Vorlagen. Bedeutungstexte (meaningYes) dienen nur
+der Ja-Bedeutung (Feld yesMeans) und erscheinen nie im Export; keine Angaben zu einzelnen
 Ratsmitgliedern, keine Stimmen von Sitzen ohne ausgewertete Fraktion. Gleiche Eingabe gibt
 Byte für Byte dieselbe Ausgabe.
 """
@@ -16,15 +16,17 @@ from collections import Counter
 from datetime import date, timedelta
 from fractions import Fraction
 
-from ..config import load_rules
 from .combine import (
     CombineError,
+    ReportRules,
     _business_entry,
     _council_order,
     _field_list,
     _same,
     _source,
     _topic_version,
+    load_block,
+    report_rules,
 )
 from .patterns import _round
 
@@ -169,7 +171,7 @@ def _margin(v: dict) -> Fraction | None:
 
 
 class _Params:
-    """Werte aus config/rules.yaml (`stories`, `scale.digits`), keine Zahl im Code."""
+    """Werte aus den Regeln (`stories`, `scale.digits`), keine Zahl im Code."""
 
     def __init__(self, rules):
         st = rules.get("stories")
@@ -648,14 +650,17 @@ def has_stories(report: dict) -> bool:
     )
 
 
-def combine_stories(sid: int, reports: dict[str, dict], rules=None) -> dict | None:
+def combine_stories(
+    sid: int, reports: dict[str, dict], source: ReportRules | None = None
+) -> dict | None:
     """Stories einer Session. reports: Rat (klein) -> Sessionsbericht (Rat ohne Bericht fehlt).
 
-    None, wenn ein Bericht keine Sitzungstage oder keine Sitzzahl hat."""
+    source: Regeln der Berichte (Standard: aus diesen Berichten). None, wenn ein Bericht keine
+    Sitzungstage oder keine Sitzzahl hat."""
     if not reports or not all(has_stories(r) for r in reports.values()):
         return None
-    rules = rules or load_rules()
-    params = _Params(rules)
+    rules = (source or report_rules(reports.values())).of("stories", "scale")
+    params = load_block(_Params, rules, "stories")
     order = [c for c in _council_order() if c in reports]
     reports = {c: reports[c] for c in order}
     title = _same(reports, "title", sid)

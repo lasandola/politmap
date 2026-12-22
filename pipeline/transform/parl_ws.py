@@ -65,7 +65,10 @@ def _vote_ids(folder: Path, council: Council, session: dict) -> list[int]:
     """
     if council.api == "nc":
         ids = []
-        for f in sorted(folder.glob("votes_de_p*.json")):
+        files = sorted(folder.glob("votes_de_p*.json"))
+        if not files:  # auch ohne Abstimmungen liegt die (leere) erste Seite da
+            raise ValidationError(f"Keine Rohdaten in {folder}")
+        for f in files:
             for v in _read(f)["payload"]["content"]:
                 if (v.get("session") or {}).get("id") != session["id"]:
                     raise ValidationError(f"Abstimmung {v['id']} gehört nicht zur Session")

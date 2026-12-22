@@ -57,8 +57,8 @@ def test_snapshot_without_votes_loads(tmp_path):
 
 
 def test_own_axis_without_votes_does_not_crash(tmp_path):
-    """Eigene Achse ohne Einzelstimmen: keine Fraktion, keine Achse, alle Anzahlen 0.
-    Was der Export dann zeigen soll, sagt die Methode nicht (an den Hauptthread gemeldet)."""
+    """Eigene Achse ohne Einzelstimmen: keine Fraktion, nicht bestimmbar, alle Anzahlen 0.
+    Einen Bericht darf es dann nicht geben (axis_undetermined)."""
     basis, votes = build_basis("nr-9999", "NR", [], RULES, [])
     assert (basis.groups, basis.center, basis.seats, basis.excluded) == ([], None, {}, {})
     rep = expected_report(votes, basis, RULES)
@@ -69,8 +69,8 @@ def test_own_axis_without_votes_does_not_crash(tmp_path):
 
 
 def test_last_session_without_votes_has_no_groups(tmp_path):
-    """Methode wörtlich: Mindestgrösse und Sitze aus der letzten Session der Achsengrundlage.
-    Hat sie keine Einzelstimme, bleibt keine Fraktion (Lücke der Methode, gemeldet)."""
+    """Ohne eine Session mit Einzelstimmen bleibt keine Fraktion. Welche Session zählt, wählt
+    last_with_ballots (tests/test_checks_axis.py)."""
     snap = load_snapshot(write_snapshot(tmp_path, n_votes=40), "NR", 200, Findings())
     basis, votes = build_basis("nr-leg52", "NR", snap.votes, RULES, [])
     assert basis.groups == [] and basis.excluded == {}
@@ -135,13 +135,19 @@ def _problems(findings: Findings, where: str | None = None) -> list:
 
 
 @pytest.mark.parametrize("council", ["nr", "sr"])
-@pytest.mark.parametrize("n", [0, 12])
+@pytest.mark.parametrize("n", [1, 12])
 def test_derived_report_passes(tmp_path, council, n):
     """Ohne Rohdaten (P4 mit Schema, Muster, Seite der Mehrheit): kein Abbruch, kein Fehler."""
     doc = _derived(council, n)
     assert doc["belowMinimum"] and doc["totals"]["votes"] == n
     findings = _run([_write(tmp_path, doc)])
     assert _problems(findings) == []
+
+
+def test_report_without_votes_must_not_exist(tmp_path):
+    """Ohne Abstimmungen gibt es keinen Bericht (methode.md «Leere Ausschnitte»)."""
+    findings = _run([_write(tmp_path, _derived("sr", 0))])
+    assert "empty_scope" in findings.codes("error")
 
 
 def _set(doc: dict, path: str, value: object) -> None:
@@ -203,10 +209,11 @@ def _gap_session(council: str) -> tuple[int, dict, Path, Path] | None:
     return None
 
 
-def test_raw_session_without_votes_passes(tmp_path):
+def test_raw_session_without_votes(tmp_path):
     """Mit Rohdaten (P2): Session der Legislatur ohne Abstimmung dieses Rats (nicht die
-    letzte), Achse der Legislatur. Erwartet: alles 0, keine Anteile, kein Fehler. Ständerat
-    (rund 5 s); Mutationsprobe mit einer gezählten Abstimmung zu viel."""
+    letzte), Achse der Legislatur. Seit 22.12.2026 gibt es dafür keinen Bericht: genau dieser
+    Befund, die Zahlen (alles 0) lösen keinen weiteren aus. Ständerat (rund 5 s); Mutationsprobe
+    mit einer gezählten Abstimmung zu viel."""
     rep = _latest("sr")
     leg_file = EXPORTS / f"{rep['axisBasis']}.json"
     gap = _gap_session("sr") if RAW.is_dir() else None
@@ -247,7 +254,8 @@ def test_raw_session_without_votes_passes(tmp_path):
     exports.mkdir()
     shutil.copy(leg_file, exports / leg_file.name)
     findings = _run([_write(exports, doc), exports / leg_file.name], tmp_path / "raw")
-    assert _problems(findings, rid) == []
+    assert {(p[1], p[2]) for p in _problems(findings, rid)} == {("empty_scope", f"{rid}: votes")}
+    assert "empty_session" in findings.codes("error")
     assert "basis_snapshot_unknown" not in findings.codes("error")
 
     doc["totals"]["counted"] = 1

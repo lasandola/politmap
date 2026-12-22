@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 from .config import Rules, Tolerances
 from .findings import Findings
 from .raw import NO_GROUP
+from .recompute import fixed_order
 
 ZURICH = ZoneInfo("Europe/Zurich")
 # Schlüssel, die auf Einzelpersonen hinweisen (Teilwort, ohne Gross-/Kleinschreibung), z. B.
@@ -269,45 +270,9 @@ def check_report(
             err("no_group_listed", "groups", "Fraktionslose als Fraktion ausgewertet")
     if sum(g.get("seats", 0) for g in groups.values()) > seats_total:
         err("seats_sum", "groups", "Mehr Fraktionssitze als Ratssitze", expected=seats_total)
-    centers = [c for c, g in groups.items() if g.get("side") == "center"]
-    axis = rep.get("axis") or {}
     if groups:
-        if len(centers) != 1 or centers[0] != axis.get("centerGroup"):
-            err(
-                "center",
-                "groups",
-                "Genau eine Fraktion muss Zentrum sein (axis.centerGroup)",
-                expected=axis.get("centerGroup"),
-                actual=centers,
-            )
-        if centers and centers[0] in groups:
-            cpos = groups[centers[0]]["axisPosition"]
-            for c, g in groups.items():
-                want = (
-                    "center"
-                    if c == centers[0]
-                    else ("left" if g["axisPosition"] < cpos else "right")
-                )
-                if g.get("side") != want:
-                    err(
-                        "side",
-                        f"groups.{c}",
-                        "Seite passt nicht zur Achsenposition",
-                        expected=want,
-                        actual=g.get("side"),
-                    )
-        order = sorted(groups, key=lambda c: groups[c]["axisPosition"])
-        if [groups[c]["axisOrder"] for c in order] != list(range(len(order))):
-            err("axis_order", "groups", "axisOrder passt nicht zur Achsenposition")
+        _check_axis(rep, rules, err)
         _check_display_order(rep, groups, rules, rid, findings, err)
-        pg = rules.positive_group
-        if pg in groups and groups[pg]["axisPosition"] <= 0:
-            err(
-                "axis_orientation",
-                f"groups.{pg}",
-                "Fraktion liegt nicht rechts (positiv)",
-                actual=groups[pg]["axisPosition"],
-            )
 
     # Einzelne Abstimmungen
     days = rep.get("sittingDays")
@@ -557,6 +522,103 @@ def _check_update_checks(updates: object, err: Callable[..., None]) -> None:
                 expected="HH:MM", actual=value)  # fmt: skip
 
 
+def _check_axis(rep: dict, rules: Rules, err: Callable[..., None]) -> None:
+    """Reihenfolge, Zentrum, Seiten und Schlüssel des Bootstraps (methode.md «Achse nachrechnen»),
+    so weit sie ohne Rohdaten feststehen.
+
+    axisPosition ist im Export auf 4 Stellen gerundet: Zwei Fraktionen können denselben Wert
+    zeigen und auf verschiedenen Seiten stehen. Gleiche Werte lassen darum jede Seite zu,
+    verschiedene nie dieselbe Koordinate. Die genaue Lage rechnet P2."""
+    listed = rep.get("groups") or []
+    axis = rep.get("axis") or {}
+    center = axis.get("centerGroup")
+    groups = {g["code"]: g for g in listed}
+    pos = {c: g["axisPosition"] for c, g in groups.items()}
+
+    # Reihenfolge: axisOrder 0, 1, … ist die Folge der Liste, die Koordinate fällt nie
+    if [g["axisOrder"] for g in listed] != list(range(len(listed))):
+        err("axis_order", "groups", "axisOrder ist nicht die Folge der Fraktionen",
+            expected=list(range(len(listed))), actual=[g["axisOrder"] for g in listed])  # fmt: skip
+    order = sorted(groups, key=lambda c: groups[c]["axisOrder"])
+    for a, b in zip(order, order[1:], strict=False):
+        if pos[a] > pos[b]:
+            err("axis_order", f"groups.{b}", "axisOrder passt nicht zur Achsenposition",
+                expected=f"mindestens {pos[a]} ({a})", actual=pos[b])  # fmt: skip
+
+    # Zentrum: erste Fraktion, bei der die Sitze die Hälfte erreichen
+    total = sum(groups[c].get("seats", 0) for c in order)
+    acc, median = 0, None
+    for c in order:
+        acc += groups[c].get("seats", 0)
+        if acc * 2 >= total:
+            median = c
+            break
+    if center != median:
+        err("center", "axis.centerGroup", "Nicht die sitzgewichtete Median-Fraktion",
+            expected=median, actual=center)  # fmt: skip
+    centers = [c for c in order if groups[c].get("side") == "center"]
+    if center not in centers:
+        err("center", "groups", "axis.centerGroup muss Zentrum sein",
+            expected=center, actual=centers)  # fmt: skip
+    if center in groups:
+        cpos = pos[center]
+        if axis.get("center") != cpos:
+            err("center", "axis.center", "Nicht die Koordinate von axis.centerGroup",
+                expected=cpos, actual=axis.get("center"))  # fmt: skip
+        far = [c for c in centers if pos[c] != cpos]
+        if far:
+            err("center", "groups", "Zentrum sind nur Fraktionen an der Stelle von centerGroup",
+                expected=[c for c in centers if c not in far], actual=centers)  # fmt: skip
+        for c in order:
+            side = groups[c].get("side")
+            want = "left" if pos[c] < cpos else "right" if pos[c] > cpos else None
+            if (want and side != want) or side not in SIDE_RANK:
+                err("side", f"groups.{c}", "Seite passt nicht zur Achsenposition",
+                    expected=want or sorted(SIDE_RANK), actual=side)  # fmt: skip
+    ranks = [SIDE_RANK.get(groups[c].get("side"), 0) for c in order]
+    if any(a > b for a, b in zip(ranks, ranks[1:], strict=False)):
+        err("side", "groups", "Seiten laufen entlang der Achse nicht links, Zentrum, rechts",
+            expected="links … Zentrum … rechts",
+            actual=[f"{c} {groups[c].get('side')}" for c in order])  # fmt: skip
+    fixed = fixed_order(centers, rules.group_order)
+    if centers != fixed:
+        err("axis_order", "groups", "Gleich liegende Fraktionen nicht in der festen Folge",
+            expected=fixed, actual=centers)  # fmt: skip
+
+    # Ausrichtung. Zeigt die Fraktion gerundet 0, entscheidet die Koordinate selbst (P2)
+    pg = rules.positive_group
+    if pg in groups:
+        if pos[pg] < 0:
+            err("axis_orientation", f"groups.{pg}", "Fraktion liegt nicht rechts (positiv)",
+                expected="mindestens 0", actual=pos[pg])  # fmt: skip
+    elif pos[first := fixed_order(groups, rules.group_order)[0]] > 0:
+        err("axis_orientation", f"groups.{first}",
+            f"Ohne {pg} liegt die erste Fraktion der festen Folge links (negativ)",
+            expected="höchstens 0", actual=pos[first])  # fmt: skip
+
+    # Bootstrap: beide leer (keine Stichprobe bestimmbar) oder alle Nachbarpaare und Anteile
+    stability, center_bs = rep.get("orderStability"), axis.get("centerBootstrap")
+    if not isinstance(stability, dict) or not isinstance(center_bs, dict):
+        return  # älterer Export oder meldet das Schema
+    pairs = [f"{a}<{b}" for a, b in zip(order, order[1:], strict=False)]
+    if list(stability) != (pairs if center_bs else []):
+        err("bootstrap", "orderStability", "Nicht die benachbarten Paare der Reihenfolge",
+            expected=pairs if center_bs else {}, actual=list(stability))  # fmt: skip
+    if list(center_bs) != sorted(center_bs) or set(center_bs) - set(groups):
+        err("bootstrap", "axis.centerBootstrap", "Keine Fraktion oder nicht alphabetisch",
+            expected=sorted(set(center_bs) & set(groups)), actual=list(center_bs))  # fmt: skip
+    for path, values in (("orderStability", stability), ("axis.centerBootstrap", center_bs)):
+        for k, x in values.items():
+            if isinstance(x, bool) or not isinstance(x, int | float) or not 0 <= x <= 1:
+                err("bootstrap", f"{path}.{k}", "Kein Anteil", expected="0 bis 1", actual=x)
+    if center_bs and all(isinstance(x, int | float) for x in center_bs.values()):
+        # Jeder Anteil ist höchstens um eine halbe letzte Stelle gerundet
+        slack = len(center_bs) * 0.5 * 10 ** -(rules.bootstrap_decimals or 4) + 1e-9
+        if abs(sum(center_bs.values()) - 1) > slack:
+            err("bootstrap", "axis.centerBootstrap", "Anteile ergeben nicht 1",
+                expected=1, actual=sum(center_bs.values()))  # fmt: skip
+
+
 SIDE_RANK = {"left": 0, "center": 1, "right": 2}
 
 
@@ -569,6 +631,11 @@ def _check_display_order(
     entlang dieser Folge nicht links, Zentrum, rechts, liest man aus der Grafik eine andere
     Lage als die Rechnung: Warnung, von Hand ansehen. Ohne Feld displayOrder keine Prüfung.
     """
+    source = rep.get("source") or {}
+    if source.get("rulesVersion") != rules.version and isinstance(source.get("rules"), dict):
+        # displayOrder ist die Folge der Regeln, mit denen der Bericht gerechnet ist
+        # (methode.md «Regelversion der Dateien»); den Regelstand selbst meldet rules_version
+        rules = Rules(source["rules"], "source.rules")
     rule = (rules.raw.get("display") or {}).get("group_order")
     display = rep.get("displayOrder")
     if rule is not None:

@@ -133,7 +133,7 @@ jobs:
       publish: ${{ inputs.publish == true }}
       gate: true
       only_if_changed: true
-      allow_empty: true
+      allow_empty: true  # wirkt nur bei command run, bei build ohne Wirkung (pipeline.yml)
     # Nur der API-Schlüssel, keine weiteren Secrets (z. B. Hosting) an den Datenabruf.
     secrets:
       PARL_API_KEY: ${{ secrets.PARL_API_KEY }}

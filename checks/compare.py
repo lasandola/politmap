@@ -146,6 +146,18 @@ def _keyed(c: Comparer, path: str, exp: dict, act: dict, fields: dict[str, float
                 c.value(f"{p}.{name}", exp[k].get(name), act[k].get(name), tol)
 
 
+def _bootstrap(
+    c: Comparer, path: str, exp: dict, act: dict, tol: float, decimals: int | None
+) -> None:
+    """Anteile des Bootstraps (methode.md «Bootstrap»): dieselben Schlüssel in derselben Folge,
+    auch ein seltener Eintrag mit gerundet 0; Werte wie im Export auf decimals Stellen."""
+    c.value(f"{path} (Schlüssel)", list(exp), list(act))
+    for k in exp:
+        if k in act:
+            want = float(exp[k]) if decimals is None else round(float(exp[k]), decimals)
+            c.value(f"{path}.{k}", want, act[k], tol)
+
+
 def compare_report(
     expected: dict,
     actual: dict,
@@ -154,6 +166,7 @@ def compare_report(
     findings: Findings,
     min_businesses: int,
     strict: bool = False,
+    decimals: int | None = None,
 ) -> None:
     """Nachrechnung (expected) mit Export (actual) vergleichen."""
     c = Comparer(findings, tol, actual.get("id", "?"), strict=strict)
@@ -184,6 +197,8 @@ def compare_report(
             act_groups,
             {"seats": 0, "axisPosition": ax, "axisOrder": 0, "side": 0},
         )
+        # Folge der Liste = axisOrder, gleich liegende in der festen Folge (methode.md, Schritt 6)
+        c.value("groups (Folge)", basis_info["groups"], [g["code"] for g in actual["groups"]])
     if c.has("excludedGroups", actual, "excludedGroups"):
         c.value(
             "excludedGroups",
@@ -196,19 +211,11 @@ def compare_report(
         c.value("axis.center", basis_info["coords"][basis_info["center"]], a.get("center"), ax)
         c.value("axis.explainedVariance", basis_info["explained"], a.get("explainedVariance"), ax)
         if c.has("axis.centerBootstrap", a, "centerBootstrap"):
-            keys = set(basis_info["center_bootstrap"]) | set(a["centerBootstrap"])
-            for k in sorted(keys):
-                c.value(
-                    f"axis.centerBootstrap.{k}",
-                    float(basis_info["center_bootstrap"].get(k, 0.0)),
-                    float(a["centerBootstrap"].get(k, 0.0)),
-                    bs,
-                )
+            _bootstrap(c, "axis.centerBootstrap", basis_info["center_bootstrap"],
+                       a["centerBootstrap"], bs, decimals)  # fmt: skip
     if c.has("orderStability", actual, "orderStability"):
-        exp_os, act_os = basis_info["order_stability"], actual["orderStability"]
-        c.value("orderStability (Paare)", sorted(exp_os), sorted(act_os))
-        for k in sorted(set(exp_os) & set(act_os)):
-            c.value(f"orderStability.{k}", float(exp_os[k]), float(act_os[k]), bs)
+        _bootstrap(c, "orderStability", basis_info["order_stability"],
+                   actual["orderStability"], bs, decimals)  # fmt: skip
 
     _keyed(
         c,
@@ -228,8 +235,8 @@ def compare_report(
     if c.has("broadCenterBlocks", actual, "broadCenterBlocks"):
         c.value(
             "broadCenterBlocks",
-            {k: sorted(v) for k, v in expected["broadCenterBlocks"].items()},
-            {k: sorted(v) for k, v in actual["broadCenterBlocks"].items()},
+            expected["broadCenterBlocks"],  # Codes alphabetisch, Folge zählt
+            actual["broadCenterBlocks"],
         )
     if c.has("byVoteType", actual, "byVoteType"):
         _keyed(
@@ -239,12 +246,20 @@ def compare_report(
             actual["byVoteType"],
             {"votes": 0, "cross": 0, "share": s},
         )
-    if c.has("perBusinessEqual", actual, "perBusinessEqual") and actual["perBusinessEqual"]:
+    if c.has("perBusinessEqual", actual, "perBusinessEqual"):
         e, a = expected["perBusinessEqual"], actual["perBusinessEqual"]
-        c.value("perBusinessEqual.businesses", e["businesses"], a["businesses"])
-        # Entscheid (DI-B2): unter min_businesses Geschäften kein Anteil. Das prüft P4.
-        if not (a["share"] is None and e["businesses"] < min_businesses):
-            c.value("perBusinessEqual.share", e["share"], a["share"], s)
+        if e is None or a is None:
+            # null genau bei 0 gezählten («Leere Ausschnitte»)
+            if (e is None) != (a is None):
+                c._report("perBusinessEqual", "Angabe fehlt oder ist zu viel", e, a)
+        else:
+            c.value("perBusinessEqual.businesses", e["businesses"], a["businesses"])
+            if "votesWithoutBusiness" in a:  # ältere Exporte ohne das Feld
+                c.value("perBusinessEqual.votesWithoutBusiness", e["votesWithoutBusiness"],
+                        a["votesWithoutBusiness"])  # fmt: skip
+            # Entscheid (DI-B2): unter min_businesses Geschäften kein Anteil. Das prüft P4.
+            if not (a["share"] is None and e["businesses"] < min_businesses):
+                c.value("perBusinessEqual.share", e["share"], a["share"], s)
     if c.has("sensitivity", actual, "sensitivity"):
         for k in sorted(set(expected["sensitivity"]) | set(actual["sensitivity"])):
             e, a = expected["sensitivity"].get(k), actual["sensitivity"].get(k)

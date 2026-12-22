@@ -436,6 +436,64 @@ def check_release(tag: str, folder: Path) -> list[str]:
     return errors
 
 
+def _rules_of(tag: str, folder: Path) -> tuple[str, str]:
+    """(rulesVersion, Regeln als JSON) der Sessions- und Legislaturberichte eines Releases.
+
+    Alle müssen gleich sein, sonst ValueError. Sachbereiche bleiben aussen vor: `monitor combine`
+    liest sie nicht, sie kommen nicht online (D33) und sind der grösste Teil der Daten.
+    """
+    council = tag.split("-")[1]
+    name = re.compile(rf"{council}-(leg)?\d+(\.head)?\.json")
+    found: dict[tuple[str, str], str] = {}
+    for path in sorted(p for p in folder.glob("*.json") if name.fullmatch(p.name)):
+        try:
+            source = json.loads(path.read_text("utf-8"))["source"]
+            version, rules = source["rulesVersion"], source["rules"]
+        except (OSError, ValueError, KeyError, TypeError):
+            raise ValueError(f"{tag}: {path.name} ohne source.rulesVersion und rules") from None
+        if not version or not rules:
+            raise ValueError(f"{tag}: {path.name} ohne source.rulesVersion und rules")
+        found.setdefault((str(version), json.dumps(rules, sort_keys=True)), path.name)
+    if not found:
+        raise ValueError(f"{tag}: keine Berichte")
+    if len(found) > 1:
+        parts = ", ".join(f"{file} Regeln {version}" for (version, _), file in found.items())
+        raise ValueError(f"{tag}: Berichte mit verschiedenen Regeln ({parts})")
+    return next(iter(found))
+
+
+def check_rules(folders: dict[str, Path]) -> tuple[list[str], list[str]]:
+    """Sind die Releases der beiden Räte mit denselben Regeln gerechnet (M9.20)?
+
+    folders: Tag -> ausgepackte berichte.tar.gz. Verglichen werden Version und Inhalt der Regeln
+    pro Legislatur: Nur Berichte derselben Legislatur fasst `monitor combine` zu gemeinsamen
+    Kennzahlen zusammen. Eine abgeschlossene Legislatur rechnet der Zeitplan nicht mehr neu, sie
+    behält ihre Regeln und darf die laufende nicht sperren. Gibt (Zeilen, Fehler) zurück.
+    """
+    lines, errors = [], []
+    legislatures: dict[int, dict[str, tuple[str, str]]] = {}
+    for tag, folder in folders.items():
+        match = LEG_TAG.match(tag)
+        if not match:
+            errors.append(f"{tag}: kein Legislatur-Release")
+            continue
+        try:
+            version, rules = _rules_of(tag, folder)
+        except ValueError as error:
+            errors.append(str(error))
+            continue
+        lines.append(f"{tag}: Regeln {version}")
+        legislatures.setdefault(int(match[2]), {})[tag] = (version, rules)
+    for leg, found in sorted(legislatures.items()):
+        if len(set(found.values())) < 2:
+            continue
+        stand = ", ".join(f"{tag} mit Regeln {version}" for tag, (version, _) in found.items())
+        same = len({version for version, _ in found.values()}) == 1
+        why = " (gleiche Version, anderer Inhalt)" if same else ""
+        errors.append(f"Legislatur {leg}: Räte mit verschiedenen Regeln gerechnet{why}: {stand}")
+    return lines, errors
+
+
 # Alte Dateien in assets/ bleiben so viele Tage nach dem letzten Upload, zu dem sie gehörten.
 # Offene Tabs laden Teile des Programms erst beim Seitenwechsel nach (Lazy Chunks); wären die
 # alten Dateien sofort weg, bliebe die Seite leer (12.12.2026). Betrieb, keine Rechenregel.

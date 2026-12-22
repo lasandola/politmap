@@ -82,9 +82,13 @@ def green(tmp_path: Path, monkeypatch) -> Path:
             _write(folder / f"{f.stem}.head.json",
                    {k: v for k, v in doc.items() if k not in DROPPED})  # fmt: skip
     rules = load_rules()
+    nr = json.loads((folder / "nr-5216.json").read_text("utf-8"))
     _write(folder / "index-nr.json",
            {"council": "nr", "minVotes": rules.min_counted_votes,
-            "minGroupSize": rules.min_members("NR"), "legislatures": [], "topics": []})  # fmt: skip
+            "minGroupSize": rules.min_members("NR"), "topics": [],
+            "legislatures": [{"number": 52, "sessions": [
+                {"id": "nr-5216", "status": nr["status"],
+                 "counted": sum(not v["filtered"] for v in nr["votes"])}]}]})  # fmt: skip
     return folder
 
 

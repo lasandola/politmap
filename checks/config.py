@@ -84,6 +84,16 @@ class Rules:
         return int(self.raw["axis"].get("bootstrap_seed", 0))
 
     @property
+    def bootstrap_decimals(self) -> int | None:
+        value = self.raw["axis"].get("bootstrap_decimals")
+        return None if value is None else int(value)
+
+    @property
+    def group_order(self) -> list[str]:
+        """Feste Folge der Fraktionen (display.group_order, ab Regeln 0.10.0)."""
+        return [str(g) for g in (self.raw.get("display") or {}).get("group_order") or []]
+
+    @property
     def broad_center_shares(self) -> list[float]:
         return [float(x) for x in self.raw.get("camps", {}).get("broad_center_shares", [])]
 
@@ -139,6 +149,12 @@ def urgency_patterns(path: Path = CONFIG / "checks.yaml") -> list[str]:
 def council_seats(council: str, path: Path = CONFIG / "councils.yaml") -> int:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     return int(data[council]["seats"])
+
+
+def first_legislature(council: str, path: Path = CONFIG / "councils.yaml") -> int:
+    """Erste aufgenommene Legislatur des Rats: Davor gibt es keine Vorlegislatur."""
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    return int(data[council]["first_legislature"])
 
 
 def council_keys(path: Path = CONFIG / "councils.yaml") -> dict[str, str]:

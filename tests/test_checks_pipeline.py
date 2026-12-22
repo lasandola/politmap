@@ -107,6 +107,19 @@ MANIPULATIONS = {
               {("P2", "mismatch"), ("P4", "combination_seats")}),
     "center_side": (lambda r: r["groups"][0].update(side="center"),
                     {("P2", "mismatch"), ("P4", "center")}),
+    # Bootstrap und Folge genau nach der Methode («Achse nachrechnen», 22.12.2026)
+    "order_stability": (lambda r: r["orderStability"].update(
+        {k: abs(v - 0.02) for k, v in r["orderStability"].items()}), {("P2", "mismatch")}),
+    "order_stability_pairs": (lambda r: r.update(
+        orderStability=dict(reversed(r["orderStability"].items()))),
+        {("P2", "mismatch"), ("P4", "bootstrap")}),
+    "center_never_drawn": (lambda r: r["axis"]["centerBootstrap"].update(ZZ=0.0),
+                           {("P2", "mismatch"), ("P4", "bootstrap")}),
+    "groups_order": (lambda r: r["groups"].reverse(), {("P2", "mismatch"), ("P4", "axis_order")}),
+    "broad_blocks_order": (lambda r: r["broadCenterBlocks"]["0.35"].reverse(),
+                           {("P2", "mismatch")}),
+    "without_business": (lambda r: r["perBusinessEqual"].update(votesWithoutBusiness=1),
+                         {("P2", "mismatch")}),
     "axis_flip": (lambda r: [g.update(axisPosition=-g["axisPosition"]) for g in r["groups"]],
                   {("P2", "mismatch"), ("P4", "axis_orientation")}),
     "person_key": (lambda r: r["groups"][0].update(lastName="Muster"), {("P4", "person_key")}),

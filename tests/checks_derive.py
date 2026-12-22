@@ -73,7 +73,6 @@ def derive_session(rep: dict, keep: list[str], rules: Rules) -> dict:
     groups = [g["code"] for g in out["groups"]]
     side = {g["code"]: g["side"] for g in out["groups"]}
     seats = {g["code"]: g["seats"] for g in out["groups"]}
-    center = out["axis"]["centerGroup"]
     coords = {g["code"]: g["axisPosition"] for g in out["groups"]}
 
     def winners(v: dict, min_share: float | None = None) -> list[str]:
@@ -88,7 +87,7 @@ def derive_session(rep: dict, keep: list[str], rules: Rules) -> dict:
     def cross(w: list[str], definition: str = "main") -> bool:
         left = any(side[g] == "left" for g in w)
         right = any(side[g] == "right" for g in w)
-        c = center in w
+        c = any(side[g] == "center" for g in w)
         if definition == "main":
             return left and right
         if definition == "center_both_sides":
@@ -123,7 +122,7 @@ def derive_session(rep: dict, keep: list[str], rules: Rules) -> dict:
     ]
     defs = list(out["alternativeDefinitions"])
     out["alternativeDefinitions"] = {}
-    for d in defs:
+    for d in defs if n else []:
         c = sum(cross(winners(v), d) for v in counted)
         out["alternativeDefinitions"][d] = {"count": c, "share": share(c, n)}
     by_type: dict[str, dict] = {}
@@ -135,23 +134,30 @@ def derive_session(rep: dict, keep: list[str], rules: Rules) -> dict:
         e["share"] = share4(e["cross"], e["votes"]) if e["votes"] >= minimum else None
     out["byVoteType"] = by_type
     with_business = Counter(v["businessId"] for v in counted if v["businessId"] is not None)
-    out["perBusinessEqual"] = {
-        "businesses": len(with_business),
-        "share": None,
-        "votesWithoutBusiness": sum(v["businessId"] is None for v in counted),
-    }
+    without_business = sum(v["businessId"] is None for v in counted)
+    out["perBusinessEqual"] = (
+        None
+        if not n
+        else {
+            "businesses": len(with_business),
+            "share": None,
+            "votesWithoutBusiness": without_business,
+        }
+    )
 
     sens = {}
     for key in out["sensitivity"]:
         t = float(key)
         kept = [v for v in votes if v["result"]["outcome"] != "undetermined" and _minority(v) >= t]
         entry: dict = {"votes": len(kept)}
+        sens[key] = entry
+        if not kept:
+            continue
         c = sum(cross(winners(v)) for v in kept)
         entry["main"] = {"count": c, "share": share(c, len(kept))}
         for d in defs:
             c = sum(cross(winners(v), d) for v in kept)
             entry[d] = {"count": c, "share": share(c, len(kept))}
-        sens[key] = entry
     out["sensitivity"] = sens
     out["sideShareSensitivity"] = {
         key: {
@@ -308,7 +314,7 @@ def derive_session(rep: dict, keep: list[str], rules: Rules) -> dict:
     p["coverage"] = {"count": sum(per), "share": share4(sum(per), n), "scale": None}
     p["perBusinessEqual"] = {
         "businesses": len(with_business),
-        "votesWithoutBusiness": out["perBusinessEqual"]["votesWithoutBusiness"],
+        "votesWithoutBusiness": without_business,
         "patterns": [None] * len(per),
         "coverage": None,
     }

@@ -29,7 +29,8 @@ on:
       gate: {type: boolean, default: false}
       # Zeitplan: Release nur bei neuen Abstimmungen oder neuem Status.
       only_if_changed: {type: boolean, default: false}
-      # Zeitplan: Session ohne Abstimmungen in diesem Rat ist kein Fehler.
+      # Session ohne Abstimmungen in diesem Rat ist kein Fehler. Wirkt nur bei run; build
+      # überspringt sie selbst (Exit 1, wenn sie schon einen Bericht hat).
       allow_empty: {type: boolean, default: false}
     secrets:
       PARL_API_KEY: {required: false}
@@ -125,6 +126,11 @@ jobs:
             -O "data/previous/abstimmungen-$COUNCIL.json" \
             || echo "Release $tag ohne abstimmungen.json"
           echo "Vergleichsbasis: $tag"
+      # Exit 4 von `monitor build` (M9.19): Die Legislatur hat noch keine auswertbaren
+      # Abstimmungen (Beginn einer Legislatur). Kein Fehler: grün mit Hinweis, ohne Prüfbericht,
+      # Release und Upload. Alle Schritte danach hängen an data/last_run.json bzw. am Tag daraus;
+      # darum wird die Datei vor dem Lauf und bei Exit 4 gelöscht. Gibt es für die Legislatur schon
+      # einen Release, sind Abstimmungen verschwunden: dann bleibt es rot.
       - name: Pipeline ausführen
         timeout-minutes: 90
         env:
@@ -137,13 +143,24 @@ jobs:
           ALLOW_EMPTY: ${{ inputs.allow_empty && '--allow-empty' || '' }}
         run: |
           [[ "$REFRESH" =~ ^[0-9\ ]*$ ]] || { echo "::error::refresh: Session-IDs mit Leerzeichen"; exit 1; }
+          rm -f data/last_run.json
+          rc=0
           case "$COMMAND" in
             run) uv run monitor run --council "$COUNCIL" --session "$SESSION" $ALLOW_EMPTY ;;
             fetch) uv run monitor fetch --council "$COUNCIL" --session "$SESSION" ;;
-            build) uv run monitor build --council "$COUNCIL" --legislature "$LEGISLATURE" ${REFRESH:+--refresh $REFRESH} ;;
+            build) uv run monitor build --council "$COUNCIL" --legislature "$LEGISLATURE" ${REFRESH:+--refresh $REFRESH} || rc=$? ;;
             fetch-spec) uv run monitor fetch-spec ;;
             *) echo "Unbekannter Befehl: $COMMAND" && exit 1 ;;
           esac
+          [ "$rc" -eq 4 ] || exit "$rc"
+          rm -f data/last_run.json
+          if [ -f "data/previous/$COUNCIL/RELEASE" ]; then
+            echo "::error title=Nichts zu rechnen::${COUNCIL^^}, Legislatur $LEGISLATURE: keine auswertbaren Abstimmungen, obwohl $(cat "data/previous/$COUNCIL/RELEASE") veröffentlicht ist"
+            exit 1
+          fi
+          text="${COUNCIL^^}, Legislatur $LEGISLATURE: noch keine auswertbaren Abstimmungen, nichts gerechnet und nichts veröffentlicht."
+          echo "::notice title=Nichts zu rechnen::$text"
+          printf '## Nichts zu rechnen\n\n%s\n' "$text" >> "$GITHUB_STEP_SUMMARY"
       # Prüfbericht (Etappe 1, E-P11): Rohdaten prüfen, Export unabhängig nachrechnen, Invarianten.
       # Manuell nur meldend. Im Zeitplan Sperre (7.12.2026, E-P12): Fehler stoppen den
       # Lauf vor Release und Upload, online bleibt der letzte gute Stand.

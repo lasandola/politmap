@@ -167,7 +167,9 @@ def build_report(
     c = analysis.coords[center]
 
     def side(g: str) -> str:
-        return "center" if g == center else ("left" if analysis.coords[g] < c else "right")
+        # Gleiche Koordinate wie das Zentrum: weder links noch rechts davon
+        x = analysis.coords[g]
+        return "center" if x == c else ("left" if x < c else "right")
 
     groups = [
         {
@@ -291,8 +293,8 @@ def build_report(
 
     counted = [x for x in vote_items if not x["filtered"]]
 
-    def tally(items: list[dict]) -> tuple[int, float]:
-        return len(items), round(len(items) / len(counted), 4) if counted else 0.0
+    def tally(items: list[dict]) -> tuple[int, float | None]:
+        return len(items), round(len(items) / len(counted), 4) if counted else None
 
     coalition_types = []
     for ctype in ("cross_camp", "one_camp"):
