@@ -1,19 +1,15 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { type Dispatch, type SetStateAction, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react'
 import App from '../App'
 import { MARKER, markerFields, markerId } from '../content'
-import { type ContentError, type ContentLang, type ContentSchema, LANGS, textErrors, validateAll } from '../content/rules'
-import schemaJson from '../content/schema.json'
-import about from '../content/seiten/about.json'
-import data from '../content/seiten/data.json'
-import home from '../content/seiten/home.json'
-import method from '../content/seiten/method.json'
-import nuggets from '../content/seiten/nuggets.json'
-import strategy from '../content/seiten/strategy.json'
-import workshop from '../content/seiten/workshop.json'
+import { type ContentError, type ContentLang, LANGS, textErrors, validateAll } from '../content/rules'
 import { navigate } from '../lib/route'
 import { type Doc, addItem, fieldOf, fromHtml, getAt, itemOf, moveItem, removeItem, setText, textFields, toHtml } from './model'
-import { type Session, publish } from './api'
-import { changedPages as changedOf, pagesDraft } from './draft'
+import { type RunsResponse, type Session, loadPageHashes, loadRuns, publish } from './api'
+import { type StepState, Kept, KeptNotes, Steps } from './Kept'
+import { type KeptItem, MIN, askedRuns, clock, focusLater, leftText, plural, useSent, when } from './sentView'
+import { type PageSent, type SentPages, sentPages } from './pageTexts'
+import { pageTexts, schema } from './pages'
+import { PAGES_PREFIX, mergeRuns } from './sentStore'
 import type { View } from './view'
 import { PanelNav } from './RedNav'
 
@@ -24,14 +20,23 @@ import { PanelNav } from './RedNav'
 // Die Kataloge lesen im Editor live aus denselben JSON-Objekten (content/index.ts, Modus editor);
 // der Editor ändert diese Objekte und zeichnet neu.
 
-const schema = schemaJson as unknown as ContentSchema
-// Dieselben Objekte, die die Kataloge lesen: Änderungen hier erscheinen sofort auf der Seite
-const docs: Record<string, Doc> = { home, nuggets, workshop, about, strategy, method, data } as unknown as Record<string, Doc>
-const original = JSON.stringify(docs)
-const originalDocs = JSON.parse(original) as Record<string, Doc>
-
+const docs = pageTexts.docs
 const PAGE_IDS = Object.keys(schema.pages)
 const LANG_NAMES: Record<ContentLang, string> = { de: 'Deutsch', fr: 'Français', it: 'Italiano' }
+
+const pageName = (p: string) => schema.pages[p]?.label ?? p
+
+// Zuletzt veröffentlicht, für die Schritte; key: aufbewahrter Entwurf
+export interface SentInfo {
+  key: string
+  at: string
+  pages: string[]
+  run: number | null
+  message: string
+}
+
+export type EditorStatus = { kind: 'ok' | 'error' | 'busy'; text: string } | null
+type Lock = 'offen' | 'neu' | null
 
 type Selected = { page: string; path: string } | null
 
@@ -63,15 +68,46 @@ function scanMarkers(root: HTMLElement) {
   }
 }
 
-export function Editor({ session, onSwitch }: { session: Session | null; onSwitch: (v: View) => void }) {
+// status liegt in EditorRoot: Ein Wechsel der Ansicht während des Sendens verliert weder Sperre noch Meldung
+export function Editor({
+  session,
+  onSwitch,
+  sent,
+  setSent,
+  status,
+  setStatus,
+}: {
+  session: Session | null
+  onSwitch: (v: View) => void
+  sent: SentInfo | null
+  setSent: (s: SentInfo | null) => void
+  status: EditorStatus
+  setStatus: Dispatch<SetStateAction<EditorStatus>>
+}) {
   const [{ page, lang }, setPlace] = useState(initial)
   const [, bump] = useReducer((x: number) => x + 1, 0)
   const [selected, setSelected] = useState<Selected>(null)
   const [editing, setEditing] = useState<{ el: HTMLElement; page: string; path: string } | null>(null)
   const [hover, setHover] = useState<{ el: HTMLElement; page: string; path: string } | null>(null)
-  const [status, setStatus] = useState<{ kind: 'ok' | 'error' | 'busy'; text: string } | null>(null)
   const [touched, setTouched] = useState<Record<string, Set<ContentLang>>>({})
   const preview = useRef<HTMLDivElement>(null)
+  // Gesendete Entwürfe, aufbewahrt bis zum grünen Lauf (pageTexts.ts, sentStore.ts)
+  const [runs, setRuns] = useState<RunsResponse | null>(null)
+  const runsNow = useRef<RunsResponse | null>(null)
+  const alive = useRef(false)
+  const [news, setNews] = useState('') // nur für Screenreader: Lauf grün
+  const [now, setNow] = useState(() => Date.now())
+  const [keptOpen, setKeptOpen] = useState<string | null>(null)
+  const [recalling, setRecalling] = useState(false)
+  const [hidden, setHidden] = useState<string | null>(null)
+  const kept = useSent(sentPages, runs, now)
+  const openSent = kept.items.filter((k) => k.state === 'offen').map((k) => k.e)
+  const lockOf = (p: string): Lock => pageTexts.lock(p, openSent, now)
+  const lockNow = useRef(lockOf)
+  useEffect(() => {
+    lockNow.current = lockOf
+  })
+  useEffect(() => void pageTexts.ready.then(bump), [])
 
   // Seite und Sprache in der Adresse: Die App liest sie von dort
   useEffect(() => {
@@ -117,7 +153,7 @@ export function Editor({ session, onSwitch }: { session: Session | null; onSwitc
         // Text aus einer anderen Datei derselben Seite (z. B. Häppchen auf der Startseite): rechts diese Datei zeigen
         setPlace((p) => (p.page === f.page ? p : { ...p, page: f.page }))
         setSelected(f)
-        setEditing({ el: host, ...f })
+        setEditing(lockNow.current(f.page) ? null : { el: host, ...f })
         return
       }
       if (t.closest('a')) {
@@ -139,13 +175,19 @@ export function Editor({ session, onSwitch }: { session: Session | null; onSwitc
   }, [])
 
   const errors = useMemo(() => validateAll(schema, docs), [touched, page, lang]) // eslint-disable-line react-hooks/exhaustive-deps
-  const changedPages = changedOf(docs, originalDocs, PAGE_IDS)
+  const changedPages = pageTexts.changed()
+
+  // Leiste: Ein offenes Vorschaufeld derselben Stelle und Sprache geht zu, sein Text steht dann in der Leiste
+  const closeInline = useCallback((p: string, path: string, l: ContentLang) => {
+    if (pageTexts.closeField(p, path, l)) setEditing(null)
+  }, [])
 
   const change = useCallback((p: string, path: string, l: ContentLang, text: string) => {
+    closeInline(p, path, l) // der zuletzt getippte Text gewinnt
     setText(docs[p], path, l, text)
     setTouched((t) => ({ ...t, [`${p}:${path}`]: new Set([...(t[`${p}:${path}`] ?? []), l]) }))
     bump()
-  }, [])
+  }, [closeInline])
 
   const structure = useCallback((p: string, fn: (doc: Doc) => string | void) => {
     const next = fn(docs[p])
@@ -160,32 +202,181 @@ export function Editor({ session, onSwitch }: { session: Session | null; onSwitc
     .filter(([k, s]) => !k.endsWith('#structure') && s.has('de') && (!s.has('fr') || !s.has('it')))
     .map(([k]) => k)
 
+  // Seiten, deren Text ausgewechselt ist: Hinweis «Deutsch geändert …» gilt nur für das, was jetzt dasteht
+  const retouch = useCallback((pages: string[], from?: SentPages) => {
+    const fresh = pages.flatMap((p) => (from?.draft[p]?.changes ?? []).flatMap((c) => (c.lang ? [[`${p}:${c.path}`, c.lang] as const] : [])))
+    setTouched((t) => {
+      const next = Object.fromEntries(Object.entries(t).filter(([k]) => !pages.includes(k.slice(0, k.indexOf(':')))))
+      for (const [k, l] of fresh) next[k] = new Set([...(next[k] ?? []), l])
+      return next
+    })
+    // Ein offenes Feld zeigte noch den Text von vorher; Getipptes ist schon übernommen (PageTexts.drop)
+    if (document.activeElement?.closest('.ed-inline')) focusLater('ed-count')
+    setEditing((x) => (x && pages.includes(x.page) ? null : x))
+    setHover(null)
+  }, [])
+
+  // Neue Läufe oder ein geänderter Speicher (auch aus einem anderen Tab): Grün gilt als Stand. Rot zählt
+  // nicht mehr, die Seite zeigt wieder den Text von vorher; neue Bearbeitungen bleiben samt Gesendetem
+  const reconcile = useCallback(() => {
+    if (!alive.current) return
+    const r = runsNow.current
+    const { adopted, dropped } = pageTexts.reconcile(sentPages.list(), r ? [...r.runs, ...(r.asked ?? [])] : null, Date.now(), r?.absent)
+    if (adopted.length) setNews(`Übernommen um ${clock.format(new Date())}: ${adopted.map(pageName).join(', ')}. In einigen Minuten auf der Website.`)
+    if (adopted.length || dropped.length) setStatus((x) => (x?.kind === 'ok' ? null : x)) // «gestartet» gilt nicht mehr
+    for (const d of dropped) {
+      if (d.kept) sentPages.take(d.key, d.inside)
+      if (d.reset.length) retouch(d.reset)
+      const names = [...d.reset, ...d.inside].map(pageName).join(', ')
+      if (d.kept || !names) continue
+      const text = `Gesendeter Entwurf (${names}) gilt hier nicht mehr: in einem anderen Tab gelöscht oder neu gesendet. ${d.inside.length ? 'Deine Änderungen bleiben im Entwurf.' : 'Hier steht wieder der Text von vorher.'} Vor dem Senden die Seite neu laden, sonst fehlt vielleicht der neuste Stand.`
+      setStatus((x) => (x?.kind === 'busy' ? x : { kind: 'error', text }))
+    }
+    bump()
+  }, [retouch, setStatus])
+  useEffect(() => {
+    alive.current = true
+    const off = sentPages.subscribe(reconcile)
+    return () => {
+      alive.current = false
+      off()
+    }
+  }, [reconcile])
+
+  const fetchRuns = useCallback(() => {
+    loadRuns([...new Set([...pageTexts.pending().flatMap((e) => e.run ?? []), ...askedRuns(sentPages)])].slice(0, 20))
+      .catch((e: unknown): RunsResponse => ({ runs: [], errors: [e instanceof Error ? e.message : String(e)] }))
+      .then((res) => {
+        runsNow.current = mergeRuns(runsNow.current, res)
+        setRuns(runsNow.current)
+        setNow(Date.now())
+        reconcile()
+      })
+  }, [reconcile])
+  useEffect(() => {
+    if (sent || sentPages.list().length || pageTexts.pending().length) fetchRuns()
+  }, [sent, fetchRuns])
+  const waiting = kept.waiting || pageTexts.pending().some((e) => now - Date.parse(e.at) < 60 * MIN)
+  useEffect(() => {
+    if (!waiting) return
+    const id = setInterval(fetchRuns, 20_000)
+    return () => clearInterval(id)
+  }, [waiting, fetchRuns])
+
+  // Nach jeder Änderung: Was nicht mehr im Entwurf steht, gilt nicht mehr als zurückgeholt
+  useEffect(() => {
+    pageTexts.settle()
+    sentPages.keepTaken(pageTexts.changed())
+  })
+
+  // Wartet eine Übernahme noch auf den Start, verdrängte ein neuer Start sie (der Zugang antwortet 409)
+  const saveWait = kept.items.some(({ e, state }) => {
+    if (state !== 'offen') return false
+    const age = now - Date.parse(e.at)
+    const mine = kept.seen?.find((r) => e.run !== null && r.id === e.run)
+    return age < 30 * MIN && (mine ? mine.state === 'wartet' : age < 3 * MIN)
+  })
+  const busy = status?.kind === 'busy' || pageTexts.sending
+  // Gesperrte Seiten: die gezeigte und solche mit Änderungen
+  const locked = PAGE_IDS.filter((p) => p === page || changedPages.includes(p)).flatMap((p) => {
+    const why = lockOf(p)
+    return why ? [{ p, why }] : []
+  })
+  const canPublish = changedPages.length > 0 && !errors.length && !busy && !saveWait && !locked.some((x) => changedPages.includes(x.p))
+
   const onPublish = async () => {
-    if (errors.length) return
+    if (!canPublish || pageTexts.sending) return
     setStatus({ kind: 'busy', text: 'Wird veröffentlicht …' })
+    setNews('')
+    pageTexts.sending = true
+    const before = touched
     try {
-      // Geänderte Seiten mit dem Stand, auf dem die Änderung beruht (draft.ts)
-      const body = await pagesDraft(docs, originalDocs, PAGE_IDS)
+      // Geänderte Seiten mit dem Stand, auf dem die Änderung beruht (draft.ts); was ab jetzt
+      // dazukommt, bleibt eine Änderung
+      const { body, draft } = await pageTexts.prepare()
       const res = await publish(session, body)
-      for (const p of Object.keys(body.files)) originalDocs[p] = JSON.parse(JSON.stringify(docs[p]))
-      setTouched({})
-      setStatus({ kind: 'ok', text: res.message })
+      const at = new Date().toISOString()
+      const local = session?.mode !== 'server'
+      const key = `${PAGES_PREFIX}${crypto.randomUUID()}`
+      const entry = { key, at, run: res.run, draft }
+      // Ein Schreiben auf die Platte hat keinen Lauf
+      pageTexts.sent(entry, local)
+      const { stored, gone } = local ? { stored: true, gone: [] } : sentPages.send(entry, kept.next)
+      setTouched((t) => Object.fromEntries(Object.entries(t).filter(([k, v]) => v !== before[k])))
+      setKeptOpen(null)
+      setNow(Date.now())
+      if (local) setStatus({ kind: 'ok', text: res.message })
+      else {
+        setSent({ key, at, pages: Object.keys(draft), run: res.run, message: res.message })
+        const text = `${stored ? '' : 'Der Browser konnte den Entwurf nicht aufbewahren.'}${gone.map((e) => ` Weggefallen: gesendeter Entwurf vom ${when(e.at)}.`).join('')}`.trim()
+        setStatus({ kind: 'ok', text: `Veröffentlichen gestartet. ${text}`.trim() })
+      }
     } catch (e) {
       setStatus({ kind: 'error', text: e instanceof Error ? e.message : String(e) })
+    } finally {
+      pageTexts.sending = false
     }
   }
 
   const onDiscard = () => {
-    for (const p of PAGE_IDS) {
-      const fresh = JSON.parse(JSON.stringify(originalDocs[p])) as Doc
-      for (const k of Object.keys(docs[p])) delete docs[p][k]
-      Object.assign(docs[p], fresh)
-    }
+    if (!changedPages.length || busy || pageTexts.sending) return
+    pageTexts.dropField()
+    pageTexts.discard()
     setTouched({})
     setEditing(null)
     setSelected(null)
     bump()
   }
+
+  // «Zurückholen»: zuerst den Stand auf der Website lesen. Der Eintrag bleibt aufbewahrt, bis neu
+  // veröffentlicht ist
+  const onRecall = async (e: SentPages) => {
+    setRecalling(true)
+    try {
+      const site = await loadPageHashes()
+      const r = await pageTexts.recall(e, site, (p) => kept.elsewhere(p, e.key))
+      const left = leftText(r.left, pageName)
+      sentPages.take(e.key, r.taken)
+      if (r.taken.length) {
+        retouch(r.taken, e)
+        setPlace((x) => (r.taken.includes(x.page) ? x : { ...x, page: r.taken[0] }))
+      }
+      setStatus({ kind: r.left.length ? 'error' : 'ok', text: `${r.taken.length ? `Entwurf zurückgeholt: ${r.taken.map(pageName).join(', ')}.` : ''}${left}`.trim() })
+      bump()
+      if (r.taken.length) focusLater('ed-count')
+    } catch (x) {
+      setStatus({ kind: 'error', text: `Nicht zurückgeholt: ${x instanceof Error ? x.message : String(x)}` })
+    } finally {
+      setRecalling(false)
+    }
+  }
+  const onDeleteKept = (k: KeptItem<PageSent>) => {
+    // Stand unbekannt: Das Gesendete gilt auch in diesem Tab nicht mehr
+    const reset = pageTexts.drop(k.e.key)?.reset ?? []
+    if (reset.length) retouch(reset)
+    sentPages.remove(k.e.key)
+    if (sent?.key === k.e.key) setSent(null)
+    setStatus({ kind: 'ok', text: `Gesendeter Entwurf im Browser gelöscht.${reset.length ? ` Wieder der Text von vorher: ${reset.map(pageName).join(', ')}.` : ''}` })
+    focusLater('ed-count')
+  }
+  // Übernommen (gesperrte Seite oder Schritte nach dem Senden): erst neu laden, wenn die Website den neuen Text hat, sonst
+  // wäre die Sperre weg und der Stand immer noch alt
+  const onLoadNew = async (pages: string[]) => {
+    try {
+      const site = await loadPageHashes()
+      if (pages.some((p) => pageTexts.isOld(p, site[p]))) {
+        setStatus({ kind: 'error', text: 'Noch kein neuer Stand auf der Website. Der Upload dauert nach der Übernahme einige Minuten.' })
+        return
+      }
+    } catch {
+      // nicht lesbar (z. B. abgemeldet): Das Neuladen zeigt es
+    }
+    location.reload()
+  }
+
+  // Schritte: zuletzt Veröffentlichtes, nach dem Neuladen der neuste noch offene Entwurf
+  const openKept = kept.items.find((k) => k.state === 'offen' && k.e.key !== hidden)?.e
+  const info: SentInfo | null = sent && !kept.shown.some((k) => k.e.key === sent.key) ? sent : openKept ? { ...openKept, pages: Object.keys(openKept.draft), message: '' } : null
 
   return (
     <div className="ed-shell">
@@ -196,13 +387,18 @@ export function Editor({ session, onSwitch }: { session: Session | null; onSwitc
             key={`${editing.page}:${editing.path}:${lang}`}
             target={editing}
             lang={lang}
+            onTake={() => {
+              setTouched((t) => ({ ...t, [`${editing.page}:${editing.path}`]: new Set([...(t[`${editing.page}:${editing.path}`] ?? []), lang]) }))
+              bump()
+            }}
             onDone={(text) => {
+              pageTexts.dropField()
               if (text != null) change(editing.page, editing.path, lang, text)
               setEditing(null)
             }}
           />
         )}
-        {hover && !editing && hover.el.isConnected && (
+        {hover && !editing && hover.el.isConnected && !lockOf(hover.page) && (
           <ItemControls key={`${hover.page}:${hover.path}`} target={hover} root={preview.current} onChange={structure} />
         )}
       </div>
@@ -229,7 +425,27 @@ export function Editor({ session, onSwitch }: { session: Session | null; onSwitc
         </div>
         <p className="ed-hint">Text auf der Seite anklicken, um ihn zu ändern. Karten und Aufzählungen zeigen beim Darüberfahren Knöpfe.</p>
 
-        <Fields page={page} lang={lang} selected={selected} onSelect={setSelected} onChange={change} onStructure={structure} errors={errors} />
+        <div role="status" id="ed-lock">
+          {locked.length > 0 && (
+            <div className="ed-lock">
+              {locked.map(({ p, why }) => (
+                <p key={p}>
+                  <strong>{pageName(p)} ist gesperrt:</strong>{' '}
+                  {why === 'offen'
+                    ? 'schon gesendet, aber noch nicht übernommen. Hier steht noch der alte Text. Sobald der Lauf fertig ist (meist 5 bis 10 Minuten), geht es weiter.'
+                    : `Der gesendete Text ist übernommen, hier steht noch der alte.${changedPages.includes(p) ? ' Deine Änderungen an dieser Seite zuerst kopieren, dann' : ' Einige Minuten warten, dann'} «Neuen Stand laden».`}
+                </p>
+              ))}
+              {locked.some((x) => x.why === 'neu') && (
+                <button type="button" onClick={() => void onLoadNew(locked.filter((x) => x.why === 'neu').map((x) => x.p))}>
+                  Neuen Stand laden
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+
+        <Fields locked={!!lockOf(page)} page={page} lang={lang} selected={selected} onSelect={setSelected} onEdit={closeInline} onChange={change} onStructure={structure} errors={errors} />
 
         <footer className="ed-foot">
           {errors.length > 0 && (
@@ -254,15 +470,61 @@ export function Editor({ session, onSwitch }: { session: Session | null; onSwitc
               Deutsch geändert, Französisch oder Italienisch noch nicht nachgeführt: {stale.length} {stale.length === 1 ? 'Feld' : 'Felder'}. Veröffentlichen geht trotzdem.
             </p>
           )}
-          {status && <p className={`ed-status ed-${status.kind}`}>{status.text}</p>}
+          {(info || kept.items.length > 0 || sentPages.unsaved()) && (
+            <div className="ed-sent">
+              {info && (
+                <Progress
+                  info={info}
+                  runs={kept.seen}
+                  failed={!!runs?.errors?.length}
+                  now={now}
+                  onReload={() => void onLoadNew(info.pages)}
+                  onHide={() => {
+                    setHidden(info.key)
+                    setSent(null)
+                    focusLater('ed-count')
+                  }}
+                />
+              )}
+              {kept.shown.length > 0 && (
+                <Kept
+                  items={kept.shown}
+                  size={(e) => {
+                    const all = Object.values(e.draft)
+                    return `${plural(all.reduce((n, d) => n + d.changes.length, 0), 'Änderung', 'Änderungen')} in ${plural(all.length, 'Seite', 'Seiten')}`
+                  }}
+                  back={(e) => Object.keys(e.draft).every((p) => changedPages.includes(p) && sentPages.isTaken(e.key, p))}
+                  again="veröffentlichst"
+                  texts={(e) => <KeptTexts e={e} />}
+                  open={keptOpen}
+                  setOpen={setKeptOpen}
+                  busy={recalling || busy}
+                  onRecall={(e) => void onRecall(e)}
+                  onReload={() => location.reload()}
+                  onDelete={onDeleteKept}
+                />
+              )}
+              <KeptNotes store={sentPages} next={kept.next} save="Veröffentlichen" />
+            </div>
+          )}
+          {/* Nicht übernommener Entwurf: gemeldet, sobald der Lauf rot endet oder nach dem Laden */}
+          <p className="ki-sr" role="status">
+            {kept.shown.length > 0 ? `${plural(kept.shown.length, 'gesendeter Entwurf', 'gesendete Entwürfe')} nicht bestätigt; zurückholen in der Seitenleiste unten.` : ''}
+          </p>
+          <p className="ki-sr" role="status">
+            {news}
+          </p>
+          <div role="status">{status && <p className={`ed-status ed-${status.kind}`}>{status.text}</p>}</div>
+          {saveWait && changedPages.length > 0 && <p className="ed-hint" id="ed-wait">Veröffentlichen geht wieder, sobald die Übernahme «Inhalte» läuft: Ein neuer Start verdrängte die wartende.</p>}
           <div className="ed-row">
-            <span className="ed-count">{changedPages.length ? `Geändert: ${changedPages.map((p) => schema.pages[p].label).join(', ')}` : 'Keine Änderungen'}</span>
+            <span className="ed-count" id="ed-count" tabIndex={-1}>{changedPages.length ? `Geändert: ${changedPages.map((p) => schema.pages[p].label).join(', ')}` : 'Keine Änderungen'}</span>
           </div>
           <div className="ed-row">
-            <button type="button" className="ed-ghost" disabled={!changedPages.length} onClick={onDiscard}>
+            <button type="button" className="ed-ghost" aria-disabled={!changedPages.length || busy || undefined} onClick={onDiscard}>
               Verwerfen
             </button>
-            <button type="button" className="ed-primary" disabled={!changedPages.length || errors.length > 0 || status?.kind === 'busy'} onClick={onPublish}>
+            {/* aria-disabled statt disabled: Der Fokus bleibt nach dem Senden auf dem Knopf */}
+            <button type="button" className="ed-primary" aria-disabled={!canPublish || undefined} aria-describedby="ed-lock ed-wait" onClick={() => void onPublish()}>
               {session?.mode === 'server' ? 'Veröffentlichen' : 'Lokal speichern'}
             </button>
           </div>
@@ -273,11 +535,79 @@ export function Editor({ session, onSwitch }: { session: Session | null; onSwitc
   )
 }
 
+// --- Gesendete Entwürfe -----------------------------------------------------------------------
+
+function Progress({ info, runs, failed, now, onReload, onHide }: { info: SentInfo; runs: RunsResponse['runs'] | null; failed: boolean; now: number; onReload: () => void; onHide: () => void }) {
+  const run = info.run === null ? undefined : runs?.find((r) => r.id === info.run)
+  const age = now - Date.parse(info.at)
+  let state: StepState = 'run'
+  let text = 'läuft … meist 5 bis 10 Min.'
+  if (!run) text = failed ? 'Stand unter «Konto» nicht lesbar' : age < 3 * MIN ? 'wartet auf den Start …' : 'noch nicht unter «Konto»; dort nachsehen'
+  else if (run.state === 'wartet') text = 'wartet auf den Start …'
+  else if (run.state === 'erfolgreich') [state, text] = ['done', 'nach main übernommen']
+  else if (run.state !== 'läuft') [state, text] = ['fail', `${run.state}: bitte nachsehen, ob der Entwurf übernommen ist.`]
+  const done = state === 'done'
+  return (
+    <div className="ki-prog">
+      <Steps
+        failUrl={run?.url}
+        steps={[
+          ['Übermittelt', `${clock.format(new Date(info.at))} · ${info.pages.map(pageName).join(', ')}`, 'done'],
+          ['Übernommen', text, state],
+          ['Auf der Website', done ? 'Upload nach «Inhalte», einige Minuten; dann «Neuen Stand laden»' : 'mit dem Upload danach', done ? 'run' : 'wait'],
+        ]}
+      />
+      <div className="ki-prog-act">
+        {done && (
+          <button type="button" className="ki-btn ki-small" onClick={onReload}>
+            Neuen Stand laden
+          </button>
+        )}
+        <button type="button" className="ki-btn ki-small" onClick={onHide}>
+          Ausblenden<span className="ki-sr"> (Stand der Übermittlung)</span>
+        </button>
+      </div>
+      {info.message && <p className="ki-prog-msg">{info.message}</p>}
+    </div>
+  )
+}
+
+// Texte eines gesendeten Entwurfs, zum Kopieren auch auf altem Stand
+function KeptTexts({ e }: { e: SentPages }) {
+  return (
+    <ul className="ki-draft-list">
+      {Object.entries(e.draft).map(([p, d]) => (
+        <li key={p}>
+          <b>{pageName(p)}</b>
+          <ul>
+            {d.changes.map((c) => (
+              <li key={`${c.path}-${c.lang ?? ''}-${c.text === 'gelöscht'}`}>
+                {c.label}
+                {c.lang ? ` ${c.lang}` : ''}: {c.lang ? <span lang={c.lang}>{c.text}</span> : c.text}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 // --- Bearbeiten an Ort und Stelle ------------------------------------------------------------
 
 const COPY = ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'letterSpacing', 'textTransform', 'textAlign', 'color', 'fontVariationSettings'] as const
 
-function InlineEditor({ target, lang, onDone }: { target: { el: HTMLElement; page: string; path: string }; lang: ContentLang; onDone: (text: string | null) => void }) {
+function InlineEditor({
+  target,
+  lang,
+  onTake,
+  onDone,
+}: {
+  target: { el: HTMLElement; page: string; path: string }
+  lang: ContentLang
+  onTake: () => void // Getipptes steht jetzt im Entwurf, ohne «Übernehmen» (PageTexts.openField)
+  onDone: (text: string | null) => void
+}) {
   const box = useRef<HTMLDivElement>(null)
   const info = fieldOf(schema.pages[target.page], target.path)
   const rich = info?.field.kind === 'rich'
@@ -298,10 +628,25 @@ function InlineEditor({ target, lang, onDone }: { target: { el: HTMLElement; pag
     const sel = getSelection()
     sel?.selectAllChildren(div)
     sel?.collapseToEnd()
+    let start = fromHtml(div, rich)
+    const close = pageTexts.openField({
+      page: target.page,
+      path: target.path,
+      lang,
+      text: () => {
+        const now = fromHtml(div, rich)
+        return now === start ? null : now
+      },
+      onTake: () => {
+        start = fromHtml(div, rich)
+        onTake()
+      },
+    })
     const update = () => setRect(el.getBoundingClientRect())
     window.addEventListener('resize', update)
     window.addEventListener('scroll', update, true)
     return () => {
+      close()
       el.style.visibility = ''
       window.removeEventListener('resize', update)
       window.removeEventListener('scroll', update, true)
@@ -454,14 +799,18 @@ function Fields({
   lang,
   selected,
   onSelect,
+  onEdit,
   onChange,
   onStructure,
   errors,
+  locked,
 }: {
+  locked: boolean
   page: string
   lang: ContentLang
   selected: Selected
   onSelect: (s: Selected) => void
+  onEdit: (page: string, path: string, lang: ContentLang) => void // Cursor im Feld, noch nichts getippt
   onChange: (page: string, path: string, lang: ContentLang, text: string) => void
   onStructure: (page: string, fn: (doc: Doc) => string | void) => void
   errors: ContentError[]
@@ -484,7 +833,7 @@ function Fields({
               <button
                 type="button"
                 className="ed-ghost"
-                disabled={((getAt(docs[page], list) as unknown[]) ?? []).length >= (ps.fields[list].max ?? 20)}
+                disabled={locked || ((getAt(docs[page], list) as unknown[]) ?? []).length >= (ps.fields[list].max ?? 20)}
                 onClick={() => onStructure(page, (d) => addItem(d, list, ps.fields[list]))}
               >
                 + {ps.fields[list].kind === 'cards' ? 'Karte' : 'Eintrag'}
@@ -508,7 +857,9 @@ function Fields({
                   {isSel && <span>{l.toUpperCase()}</span>}
                   <textarea
                     rows={isSel ? 3 : 2}
+                    readOnly={locked}
                     value={value?.[l] ?? ''}
+                    onFocus={() => !locked && onEdit(page, path, l)}
                     onChange={(e) => onChange(page, path, l, e.target.value.replace(/\n/g, ' '))}
                   />
                   {field.max ? <span className={`ed-len${[...(value?.[l] ?? '')].length > field.max ? ' over' : ''}`}>{[...(value?.[l] ?? '')].length}</span> : null}

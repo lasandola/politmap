@@ -10,6 +10,9 @@ export interface Session {
   csrf?: string
 }
 
+// Keine Antwort des Zugangs: Netz weg oder Fehler ohne Meldung. Ob er etwas getan hat, ist offen
+class NoAnswer extends Error {}
+
 const base = `${import.meta.env.BASE_URL}api`
 
 async function call<T>(path: string, session: Session | null, body?: unknown): Promise<T> {
@@ -22,9 +25,11 @@ async function call<T>(path: string, session: Session | null, body?: unknown): P
       ...(body !== undefined && session?.csrf ? { 'X-CSRF-Token': session.csrf } : {}),
     },
     body: body === undefined ? undefined : JSON.stringify(body),
+  }).catch((e: unknown) => {
+    throw new NoAnswer(e instanceof Error ? e.message : String(e))
   })
   const json = (await res.json().catch(() => ({}))) as T & { error?: string }
-  if (!res.ok) throw new Error(json.error ?? `Fehler ${res.status}`)
+  if (!res.ok) throw json.error || res.status < 500 ? new Error(json.error ?? `Fehler ${res.status}`) : new NoAnswer(`Fehler ${res.status}`)
   return json
 }
 
@@ -35,9 +40,27 @@ export async function loadSession(): Promise<Session> {
 }
 
 // Seitentexte: Entwurf aus pagesDraft (draft.ts), unverändert als Rumpf
-export async function publish(session: Session | null, body: PagesDraft): Promise<{ message: string }> {
-  const res = await call<{ message?: string }>('publish', session, body)
-  return { message: res.message ?? 'Gespeichert.' }
+export async function publish(session: Session | null, body: PagesDraft): Promise<{ message: string; run: number | null }> {
+  return send(session, body, 'Gespeichert.')
+}
+
+// run: ID des gestarteten Laufs «Inhalte»; null, wenn GitHub oder der Zugang sie nicht nennt
+async function send(session: Session | null, body: PagesDraft | BusinessesDraft, fallback: string): Promise<{ message: string; run: number | null }> {
+  const res = await call<{ message?: string; run?: unknown }>('publish', session, body).catch((e: unknown) => {
+    if (!(e instanceof NoAnswer) || session?.mode !== 'server') throw e
+    throw new Error(`Keine Antwort vom Zugang (${e.message}). Der Lauf «Inhalte» ist vielleicht trotzdem gestartet: zuerst unter «Konto» nachsehen, erst dann noch einmal senden. Der Entwurf bleibt hier.`)
+  })
+  return { message: res.message ?? fallback, run: typeof res.run === 'number' ? res.run : null }
+}
+
+// Hash jeder Seitendatei im Editor, der jetzt auf der Website liegt (meta «politmap-seiten» in
+// editor.html, vite.editor.config.ts): Ein lange offener Tab sieht so, ob er einen alten Stand hat
+export async function loadPageHashes(): Promise<Record<string, string>> {
+  const res = await fetch(`${import.meta.env.BASE_URL}de/`, { credentials: 'same-origin', cache: 'no-store' })
+  if (!res.ok) throw new Error(`Fehler ${res.status}`)
+  const meta = new DOMParser().parseFromString(await res.text(), 'text/html').querySelector<HTMLMetaElement>('meta[name="politmap-seiten"]')
+  if (!meta) throw new Error('Stand auf der Website nicht lesbar. Bitte Seite neu laden und anmelden.')
+  return Object.fromEntries(meta.content.split(' ').map((x) => x.split(':') as [string, string]))
 }
 
 // Dashboard KI-Texte: Daten (Bauplan Abschnitt 5), nur angemeldet: die Übersicht aller Geschäfte
@@ -95,11 +118,9 @@ export function loadSource(session: number): Promise<SourceResult> {
   return p
 }
 
-// Freigaben, Ablehnungen und Bearbeitungen: Entwurf aus businessesDraft (draft.ts), Basis = fileHash.
-// run: ID des gestarteten Laufs «Inhalte»; null, wenn GitHub oder der Zugang sie nicht nennt
+// Freigaben, Ablehnungen und Bearbeitungen: Entwurf aus businessesDraft (draft.ts), Basis = fileHash
 export async function publishBusinesses(session: Session | null, body: BusinessesDraft): Promise<{ message: string; run: number | null }> {
-  const res = await call<{ message?: string; run?: unknown }>('publish', session, body)
-  return { message: res.message ?? 'Übermittelt.', run: typeof res.run === 'number' ? res.run : null }
+  return send(session, body, 'Übermittelt.')
 }
 
 // Laufknöpfe: KI-Texte schreiben oder neu schreiben, Datenlauf starten

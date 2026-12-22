@@ -1,23 +1,25 @@
-// Gesendete Entwürfe der KI-Texte, im Browser aufbewahrt, bis der Lauf «Inhalte» grün war
+// Gesendete Entwürfe der KI-Texte und der Seitentexte (pageTexts.ts), im Browser aufbewahrt, bis der Lauf «Inhalte» grün war
 // (docs/inhalte.md, «Gesendeter Entwurf»). Endet er rot, holt die Redaktion den Entwurf zurück. Ein
 // Eintrag pro Entwurf unter eigenem Schlüssel in localStorage: So überschreiben sich zwei Tabs nie.
 // Gelöscht wird nur, was sicher übernommen ist (Lauf-ID vom Zugang und grün); im Zweifel bleibt es.
 // Ohne React und ohne DOM, damit scripts/sent-store.test.mjs es prüfen kann.
 import type { RunsResponse } from './api.ts'
-import { type Business, type Draft, type KiData, type RunInfo, KINDS, LANGS, adoptRun, runDone } from './kiModel.ts'
+import { type BizDraft, type Business, type Draft, type KiData, type RunInfo, KINDS, LANGS, adoptRun, runDone } from './kiModel.ts'
 
 export const SENT_PREFIX = 'monitor.ki.gesendet.v1.'
+export const PAGES_PREFIX = 'monitor.seiten.gesendet.v1.'
 export const MAX_SENT = 10
 export const MAX_SENT_DAYS = 30
 // So lange darf ein Lauf fehlen (noch nicht in der Liste), bevor der Stand als unbekannt gilt
 export const SENT_WAIT = 30 * 60_000
 
-export interface SentDraft {
+// D: Entwurf pro Geschäft (KI-Texte) oder pro Seite (Seitentexte, PageSent in pageTexts.ts)
+export interface SentDraft<D = BizDraft> {
   key: string
   at: string // Zeit des Speicherns (ISO)
   run: number | null // Lauf «Inhalte» dieses Entwurfs, wie ihn GitHub beim Start nannte
   red?: boolean // Lauf endete rot (gemerkt, falls er später nicht mehr in der Liste steht)
-  draft: Draft
+  draft: Record<string, D>
 }
 
 // offen: Lauf wartet, läuft oder ist noch nicht zu sehen
@@ -25,7 +27,7 @@ export type SentState = 'offen' | 'übernommen' | 'abgelehnt' | 'unbekannt'
 
 // absent: Lauf-IDs, zu denen GitHub sicher keinen Lauf «Inhalte» hat. Ohne diese Auskunft (Abruf
 // gescheitert) bleibt ein Entwurf mit ID offen, er gilt nie wegen eines Fehlers als unbekannt.
-export function sentState(e: SentDraft, runs: RunInfo[] | null, now: number, absent: readonly number[] = []): SentState {
+export function sentState(e: SentDraft<unknown>, runs: RunInfo[] | null, now: number, absent: readonly number[] = []): SentState {
   const mine = e.run === null ? undefined : runs?.find((r) => r.label === 'Inhalte' && r.id === e.run)
   if (mine) return !runDone(mine) ? 'offen' : mine.state === 'erfolgreich' ? 'übernommen' : 'abgelehnt'
   if (e.red) return 'abgelehnt'
@@ -52,7 +54,7 @@ export function mergeRuns(old: RunsResponse | null, res: RunsResponse): RunsResp
 
 // Was über der Grenze MAX_SENT liegt, wenn noch add dazukommen: älteste zuerst, Entwürfe mit rotem
 // oder unbekanntem Lauf zuletzt (sie sind vielleicht nirgends sonst)
-export function surplus(items: readonly { e: SentDraft; state: SentState }[], add = 0): SentDraft[] {
+export function surplus<D>(items: readonly { e: SentDraft<D>; state: SentState }[], add = 0): SentDraft<D>[] {
   const last = (s: SentState) => (s === 'abgelehnt' || s === 'unbekannt' ? 1 : 0)
   return [...items]
     .sort((a, b) => last(a.state) - last(b.state) || Date.parse(a.e.at) - Date.parse(b.e.at))
@@ -62,7 +64,8 @@ export function surplus(items: readonly { e: SentDraft; state: SentState }[], ad
 
 // Zurückholen: nur Geschäfte, deren Datei noch die ist, auf der der Entwurf beruht (dieselbe Regel
 // wie bei «Neuen Stand laden»), und nie über etwas, das schon im Entwurf steht.
-export type LeftWhy = 'geändert' | 'im Entwurf' | 'KI-Lauf' | 'gesendet'
+// Nur Seitentexte: «neuer Stand» (erst neu laden) und «online» (steht schon so auf der Website)
+export type LeftWhy = 'geändert' | 'im Entwurf' | 'KI-Lauf' | 'gesendet' | 'neuer Stand' | 'online'
 export interface Recall {
   draft: Draft
   taken: string[]
@@ -85,9 +88,9 @@ export function recall(e: SentDraft, data: KiData, draft: Draft, blocked: (b: Bu
   return out
 }
 
-const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x)
+export const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x)
 const has = (list: readonly string[], x: unknown) => typeof x === 'string' && list.includes(x)
-const isStrs = (x: unknown) => Array.isArray(x) && x.every((s) => typeof s === 'string')
+export const isStrs = (x: unknown) => Array.isArray(x) && x.every((s) => typeof s === 'string')
 
 function validDraft(x: unknown): x is Draft {
   if (!isObj(x) || !Object.keys(x).length) return false
@@ -101,10 +104,13 @@ function validDraft(x: unknown): x is Draft {
   })
 }
 
-export function parseSent(key: string, text: string | null): SentDraft | null {
+type Valid<D> = (x: unknown) => x is Record<string, D>
+export function parseSent(key: string, text: string | null): SentDraft | null
+export function parseSent<D>(key: string, text: string | null, valid: Valid<D>): SentDraft<D> | null
+export function parseSent(key: string, text: string | null, valid: Valid<unknown> = validDraft): SentDraft<unknown> | null {
   try {
     const x: unknown = JSON.parse(text ?? '')
-    if (!isObj(x) || typeof x.at !== 'string' || Number.isNaN(Date.parse(x.at)) || !validDraft(x.draft)) return null
+    if (!isObj(x) || typeof x.at !== 'string' || Number.isNaN(Date.parse(x.at)) || !valid(x.draft)) return null
     return { key, at: x.at, run: typeof x.run === 'number' ? x.run : null, ...(x.red === true ? { red: true } : {}), draft: x.draft }
   } catch {
     return null
@@ -113,18 +119,22 @@ export function parseSent(key: string, text: string | null): SentDraft | null {
 
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem' | 'key' | 'length'>
 
-export class SentStore {
+export class SentStore<D> {
+  readonly prefix: string
   private readonly storage: () => Store | null
+  private readonly valid: Valid<D>
   // Was der Browser nicht speichern wollte (voll oder gesperrt): nur bis zum Neuladen da
-  private readonly memory = new Map<string, SentDraft>()
+  private readonly memory = new Map<string, SentDraft<D>>()
   // In diesem Tab zurückgeholte Geschäfte pro Eintrag, solange sie im Entwurf stehen (keepTaken); weg
   // fallen sie erst mit dem neuen Speichern
   private readonly taken = new Map<string, Set<string>>()
   private readonly listeners = new Set<() => void>()
-  private cached: SentDraft[] | null = null
+  private cached: SentDraft<D>[] | null = null
 
-  constructor(storage: () => Store | null) {
+  constructor(storage: () => Store | null, prefix: string, valid: Valid<D>) {
     this.storage = storage
+    this.prefix = prefix
+    this.valid = valid
   }
 
   private open(): Store | null {
@@ -136,7 +146,7 @@ export class SentStore {
   }
 
   // Neuste zuerst; räumt auf, was zu alt oder unlesbar ist (zu viel: surplus)
-  list = (): SentDraft[] => {
+  list = (): SentDraft<D>[] => {
     if (this.cached) return this.cached
     const all = new Map(this.memory)
     const s = this.open()
@@ -145,8 +155,8 @@ export class SentStore {
       try {
         for (let i = 0; i < s.length; i++) {
           const key = s.key(i)
-          if (!key?.startsWith(SENT_PREFIX) || all.has(key)) continue
-          const e = parseSent(key, s.getItem(key))
+          if (!key?.startsWith(this.prefix) || all.has(key)) continue
+          const e = parseSent(key, s.getItem(key), this.valid)
           if (e) all.set(key, e)
           else bad.push(key)
         }
@@ -163,32 +173,59 @@ export class SentStore {
   }
 
   // Aufbewahren; false: nur im Speicher der Seite, ein Neuladen verlöre den Entwurf
-  put(e: SentDraft): boolean {
-    const { key, ...rest } = e
-    let ok = false
+  put(e: SentDraft<D>): boolean {
+    const ok = this.write(e)
+    if (!ok) this.memory.set(e.key, e)
+    this.changed()
+    return ok || this.has(e.key)
+  }
+
+  private write({ key, ...rest }: SentDraft<D>): boolean {
     try {
       const s = this.open()
-      s?.setItem(key, JSON.stringify(rest))
-      ok = !!s
+      if (!s) return false
+      s.setItem(key, JSON.stringify(rest))
+      this.memory.delete(key)
+      return true
     } catch {
-      ok = false
+      return false
     }
-    if (ok) this.memory.delete(key)
-    else this.memory.set(key, e)
-    this.changed()
-    return ok || this.has(key)
+  }
+
+  // Vielleicht ist jetzt Platz für das, was vorher nicht hineinging. Meldet nur einen Erfolg: Die beiden
+  // Ansichten stossen sich gegenseitig an (EditorRoot.tsx)
+  retry = (): void => {
+    if ([...this.memory.values()].filter((e) => this.write(e)).length) this.changed()
+  }
+
+  // Nach dem Senden: aufbewahren und erst dann aus älteren Kopien nehmen, was jetzt hier liegt, und
+  // löschen, was über der Grenze ist (next: aus surplus). gone: deswegen weggefallen
+  send(e: SentDraft<D>, next: readonly SentDraft<D>[]): { stored: boolean; gone: SentDraft<D>[] } {
+    const gone: SentDraft<D>[] = []
+    const stored = this.put(e)
+    if (!stored) return { stored, gone }
+    this.resent(Object.keys(e.draft))
+    for (const old of next) {
+      if (this.list().length <= MAX_SENT) break
+      this.remove(old.key)
+      gone.push(old)
+    }
+    return { stored, gone }
   }
 
   remove(key: string): void {
     this.drop(key)
-    // Vielleicht ist jetzt Platz für das, was vorher nicht hineinging
-    for (const e of [...this.memory.values()]) this.put(e)
+    this.retry()
     this.changed()
   }
 
+  // Nur, was noch da ist: Hat ein anderer Tab den Entwurf gelöscht oder neu gesendet, bleibt er weg
   markRed(key: string): void {
+    if (this.list().find((x) => x.key === key)?.red !== undefined) return
+    this.cached = null
     const e = this.list().find((x) => x.key === key)
     if (e && !e.red) this.put({ ...e, red: true })
+    else this.changed()
   }
 
   take(key: string, ids: readonly string[]): void {
@@ -207,6 +244,7 @@ export class SentStore {
 
   // Neu gespeichert: Zurückgeholtes liegt jetzt im neuen Eintrag. Was nicht mitging, bleibt.
   resent(ids: readonly string[]): void {
+    this.cached = null
     for (const [key, taken] of [...this.taken]) {
       if (![...taken].some((id) => ids.includes(id))) continue
       const e = this.list().find((x) => x.key === key)
@@ -249,4 +287,6 @@ export class SentStore {
   }
 }
 
-export const sentStore = new SentStore(() => (typeof localStorage === 'undefined' ? null : localStorage))
+const local = () => (typeof localStorage === 'undefined' ? null : localStorage)
+export const kiStore = (storage: () => Store | null) => new SentStore(storage, SENT_PREFIX, validDraft)
+export const sentStore = kiStore(local)

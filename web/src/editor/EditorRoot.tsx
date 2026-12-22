@@ -1,9 +1,11 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useState } from 'react'
 import { type Session, loadSession } from './api'
-import { Editor } from './Editor'
+import { Editor, type EditorStatus, type SentInfo } from './Editor'
 import { KiTexte, type Sent, type Translating } from './KiTexte'
 import { Status } from './Status'
 import type { Draft, UndoStep } from './kiModel'
+import { pageTexts } from './pages'
+import { sentPages } from './pageTexts'
 import { sentStore } from './sentStore'
 import { type View, viewOf, viewPath } from './view'
 
@@ -22,6 +24,8 @@ export function EditorRoot() {
   // Rückgängig-Stapel des Entwurfs und der zuletzt gesendete Entwurf (Fortschritt nach dem Speichern)
   const [undo, setUndo] = useState<UndoStep[]>([])
   const [sent, setSent] = useState<Sent | null>(null)
+  const [pagesSent, setPagesSent] = useState<SentInfo | null>(null)
+  const [pagesStatus, setPagesStatus] = useState<EditorStatus>(null)
 
   useEffect(() => {
     loadSession().then(setSession, () => setSession(null))
@@ -33,14 +37,29 @@ export function EditorRoot() {
     return () => removeEventListener('popstate', onPop)
   }, [])
 
-  // Gesendeter Entwurf, den der Browser nicht speichern konnte: in jeder Ansicht vor dem Verlassen warnen
-  const unsaved = useSyncExternalStore(sentStore.subscribe, sentStore.unsaved)
+  // Gesendete Entwürfe beider Ansichten, auch solange eine nicht offen ist: Änderungen aus anderen Tabs,
+  // und wird in einer Platz frei, versucht die andere noch einmal zu speichern
   useEffect(() => {
-    if (!unsaved) return
-    const warn = (e: BeforeUnloadEvent) => e.preventDefault()
+    const on = (e: StorageEvent) => {
+      for (const s of [sentStore, sentPages]) if (e.key === null || e.key.startsWith(s.prefix)) s.changed()
+    }
+    addEventListener('storage', on)
+    const off = [sentStore.subscribe(sentPages.retry), sentPages.subscribe(sentStore.retry)]
+    return () => {
+      removeEventListener('storage', on)
+      for (const f of off) f()
+    }
+  }, [])
+
+  // In jeder Ansicht vor dem Verlassen warnen: gesendeter Entwurf, den der Browser nicht speichern
+  // konnte, oder Seitentexte mit Änderungen, auch im offenen Feld (die KI-Texte warnen für ihren Entwurf selbst)
+  useEffect(() => {
+    const warn = (e: BeforeUnloadEvent) => {
+      if (sentStore.unsaved() || sentPages.unsaved() || pageTexts.unsent()) e.preventDefault()
+    }
     addEventListener('beforeunload', warn)
     return () => removeEventListener('beforeunload', warn)
-  }, [unsaved])
+  }, [])
 
   const onSwitch = (v: View) => {
     history.pushState(null, '', viewPath(v))
@@ -71,6 +90,6 @@ export function EditorRoot() {
       onSwitch={onSwitch}
     />
   ) : (
-    <Editor session={session} onSwitch={onSwitch} />
+    <Editor session={session} onSwitch={onSwitch} sent={pagesSent} setSent={setPagesSent} status={pagesStatus} setStatus={setPagesStatus} />
   )
 }

@@ -1,4 +1,5 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -177,10 +178,23 @@ function localApi(): Plugin {
   }
 }
 
+// Stand der Seitentexte in diesem Build (SHA-256 pro Datei, wie fileHash in draft.ts): «Zurückholen»
+// fragt damit, ob die Website inzwischen einen neueren Stand hat (loadPageHashes in api.ts)
+function pageHashes(): Plugin {
+  return {
+    name: 'editor-page-hashes',
+    transformIndexHtml() {
+      const files = readdirSync(seiten).filter((f) => f.endsWith('.json')).sort()
+      const content = files.map((f) => `${f.slice(0, -5)}:${createHash('sha256').update(readFileSync(join(seiten, f))).digest('hex')}`).join(' ')
+      return [{ tag: 'meta', attrs: { name: 'politmap-seiten', content }, injectTo: 'head' }]
+    },
+  }
+}
+
 // Auf dem Hosting unter /redaktion/ (deploy/redaktion/), lokal an der Wurzel
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? '/redaktion/' : '/',
-  plugins: [react(), localApi()],
+  plugins: [react(), localApi(), pageHashes()],
   server: {
     port: 5174,
     strictPort: true,

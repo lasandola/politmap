@@ -2,7 +2,7 @@
 // Lauf, zurückholen nur auf gleichem Stand, begrenzen und aufräumen. Aufruf: npm test
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { MAX_SENT, SENT_PREFIX, SentStore, mergeRuns, parseSent, recall, sentState, surplus } from '../src/editor/sentStore.ts'
+import { MAX_SENT, SENT_PREFIX, SentStore, kiStore, mergeRuns, parseSent, recall, sentState, surplus } from '../src/editor/sentStore.ts'
 
 const AT = '2026-12-20T10:00:00.000Z'
 const T = Date.parse(AT)
@@ -69,8 +69,8 @@ test('Zurückholen: nur gleicher Stand, nichts überschreiben, kein KI-Lauf', ()
 test('Speicher: übersteht Neuladen und zweiten Tab, je Entwurf ein Schlüssel', () => {
   const s = fakeStorage()
   const at = new Date().toISOString()
-  const a = new SentStore(() => s)
-  const b = new SentStore(() => s)
+  const a = kiStore(() => s)
+  const b = kiStore(() => s)
   assert.deepEqual(b.list(), [])
   assert.equal(a.put(entry({ key: `${SENT_PREFIX}a`, at })), true)
   b.put(entry({ key: `${SENT_PREFIX}b`, at }))
@@ -79,13 +79,13 @@ test('Speicher: übersteht Neuladen und zweiten Tab, je Entwurf ein Schlüssel',
   assert.equal(a.list().length, 2)
   assert.equal(a.list(), a.list())
   a.markRed(`${SENT_PREFIX}a`)
-  assert.equal(new SentStore(() => s).list().find((e) => e.key.endsWith('a')).red, true)
+  assert.equal(kiStore(() => s).list().find((e) => e.key.endsWith('a')).red, true)
   a.remove(`${SENT_PREFIX}a`)
   assert.deepEqual([...s.m.keys()], [`${SENT_PREFIX}b`])
 })
 
 test('Neu gespeichert: nur Zurückgeholtes, das mitging, fällt weg', () => {
-  const st = new SentStore(() => fakeStorageOnce)
+  const st = kiStore(() => fakeStorageOnce)
   const fakeStorageOnce = fakeStorage()
   const key = `${SENT_PREFIX}x`
   st.put(entry({ at: new Date().toISOString() }))
@@ -104,7 +104,7 @@ test('Neu gespeichert: nur Zurückgeholtes, das mitging, fällt weg', () => {
 
 test('Zurückgeholt, dann rückgängig oder verworfen: neuer Entwurf zum selben Geschäft löscht nichts', () => {
   const s = fakeStorage()
-  const st = new SentStore(() => s)
+  const st = kiStore(() => s)
   const key = `${SENT_PREFIX}x`
   st.put(entry({ at: new Date().toISOString() }))
   st.take(key, ['1', '2'])
@@ -122,7 +122,7 @@ test('Zurückgeholt, dann rückgängig oder verworfen: neuer Entwurf zum selben 
 
 test('Speicher voll: alte Fassung im Browser zählt als aufbewahrt, Neues kommt nach, wenn Platz ist', () => {
   const s = fakeStorage()
-  const st = new SentStore(() => s)
+  const st = kiStore(() => s)
   const at = new Date().toISOString()
   const old = `${SENT_PREFIX}alt`
   st.put(entry({ key: old, at }))
@@ -166,7 +166,7 @@ test('Zu Altes und Unlesbares fällt weg; fremde Schlüssel bleiben', () => {
   s.setItem(`${SENT_PREFIX}kaputt`, '{')
   s.setItem(`${SENT_PREFIX}alt`, JSON.stringify(entry({ at: new Date(Date.now() - 31 * 86_400_000).toISOString() })))
   for (let i = 0; i < 3; i++) s.setItem(`${SENT_PREFIX}${i}`, JSON.stringify(entry({ at: new Date(Date.now() - i * MIN).toISOString() })))
-  const list = new SentStore(() => s).list()
+  const list = kiStore(() => s).list()
   assert.equal(list.length, 3)
   assert.equal(list[0].key, `${SENT_PREFIX}0`)
   assert.equal(s.length, 4)
@@ -176,7 +176,7 @@ test('Zu Altes und Unlesbares fällt weg; fremde Schlüssel bleiben', () => {
 test('Ohne Speicher: bis zum Neuladen da, mit Warnung', () => {
   const e = entry({ at: new Date().toISOString() })
   for (const get of [() => fakeStorage(true), () => null, () => { throw new Error('gesperrt') }]) {
-    const st = new SentStore(get)
+    const st = kiStore(get)
     assert.equal(st.put(e), false)
     assert.deepEqual(st.list(), [e])
     assert.ok(st.unsaved())
@@ -190,4 +190,39 @@ test('Unlesbares gilt nicht', () => {
   assert.equal(parseSent('k', '{}'), null)
   assert.equal(parseSent('k', JSON.stringify({ at: AT, draft: { 1: { base: 'a', actions: [{ kind: 'titel', action: 'reject' }], edits: [] } } })), null)
   assert.deepEqual(parseSent('k', JSON.stringify(entry())), { ...entry(), key: 'k' })
+})
+
+test('Zwei Tabs: Erledigtes lebt nicht als rot wieder auf', () => {
+  const s = fakeStorage()
+  const at = new Date().toISOString()
+  const [a, b] = [kiStore(() => s), kiStore(() => s)]
+  const key = `${SENT_PREFIX}a`
+  a.put(entry({ key, at }))
+  assert.equal(a.list().length, 1)
+  b.remove(key)
+  // a hat das Ereignis «storage» nicht gesehen
+  a.markRed(key)
+  assert.equal(s.m.size, 0)
+  assert.deepEqual(a.list(), [])
+  a.put(entry({ key, at }))
+  a.markRed(key)
+  assert.equal(a.list()[0].red, true)
+})
+
+test('Platz frei in der anderen Ansicht: Nachspeichern, ohne Endlosschleife', () => {
+  const s = fakeStorage()
+  const [a, b] = [kiStore(() => s), new SentStore(() => s, 'monitor.probe.', (x) => !!x)]
+  a.subscribe(b.retry)
+  b.subscribe(a.retry)
+  const at = new Date().toISOString()
+  b.put({ ...entry({ at }), key: 'monitor.probe.b' })
+  const set = s.setItem
+  s.setItem = (k, v) => {
+    if (s.m.size) throw new Error('voll')
+    set(k, v)
+  }
+  assert.equal(a.put(entry({ at })), false)
+  b.remove('monitor.probe.b')
+  assert.equal(a.unsaved(), false)
+  assert.deepEqual([...s.m.keys()], [entry().key])
 })

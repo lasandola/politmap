@@ -1,12 +1,12 @@
 /* Editor (nur editor.html): Bedienelemente mit Präfix ed-, damit sie nie mit der Website kollidieren. */
-:root { --ed-w: 380px; --ed-accent: #2f5bd3; }
+:root { --ed-w: min(380px, 100vw); --ed-accent: #2f5bd3; }
 .ed-preview { margin-right: var(--ed-w); position: relative; min-height: 100vh; }
 .ed-preview [data-cms] { cursor: text; transition: outline-color 0.1s; outline: 1px dashed transparent; outline-offset: 3px; }
 .ed-preview [data-cms]:hover { outline-color: var(--ed-accent); }
 
 .ed-panel {
-  position: fixed; top: 0; right: 0; bottom: 0; width: var(--ed-w); z-index: 100;
-  display: flex; flex-direction: column; background: var(--surface); color: var(--ink);
+  position: fixed; top: 0; right: 0; bottom: 0; width: var(--ed-w); max-width: 100%; z-index: 100;
+  display: flex; flex-direction: column; overflow: hidden auto; background: var(--surface); color: var(--ink);
   border-left: 1px solid var(--rule); font: 14px/1.4 var(--sans); box-shadow: -6px 0 24px rgb(0 0 0 / 8%);
 }
 .ed-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
@@ -15,40 +15,58 @@
 .ed-panel .theme-toggle:hover { background: var(--panel); }
 .ed-user { color: var(--sec); font-size: 12px; }
 .ed-row { display: flex; gap: 8px; align-items: center; padding: 8px 16px; flex-wrap: wrap; }
-.ed-row label { display: flex; gap: 6px; align-items: center; }
+.ed-row label { display: flex; gap: 6px; align-items: center; min-width: 0; }
+.ed-row select { min-width: 0; max-width: 100%; }
 .ed-panel select, .ed-panel textarea, .ed-panel input { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 6px; }
 .ed-seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
 .ed-seg button { border: 0; background: transparent; color: inherit; padding: 4px 8px; cursor: pointer; font: inherit; }
 .ed-seg button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
 .ed-panel button, .ed-tools button, .ed-item button, .ed-linkform button { font: 13px var(--sans); cursor: pointer; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); padding: 4px 8px; }
-.ed-panel button:disabled, .ed-item button:disabled { opacity: 0.4; cursor: default; }
+.ed-panel button:disabled, .ed-panel .ed-foot > .ed-row button[aria-disabled='true'], .ed-item button:disabled { opacity: 0.4; cursor: default; }
 button.ed-primary { background: var(--ed-accent); border-color: var(--ed-accent); color: #fff; }
 button.ed-ghost { background: transparent; }
 button.ed-link { border: 0; background: none; padding: 0; text-decoration: underline; color: inherit; }
 .ed-hint { color: var(--sec); font-size: 12px; margin: 4px 16px; }
-.ed-fields { flex: 1; overflow: auto; padding: 4px 8px 16px; border-top: 1px solid var(--rule); }
+/* Reicht die Höhe nicht, behalten die Felder 200 px und die Leiste scrollt als Ganzes */
+.ed-fields { flex: 1 0 200px; overflow: auto; padding: 4px 8px 16px; border-top: 1px solid var(--rule); }
 .ed-field { padding: 8px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; }
 .ed-field:hover { background: var(--panel); }
 .ed-field.is-selected { border-color: var(--ed-accent); background: var(--panel); cursor: default; }
-.ed-field.has-error { border-color: #c4342b; }
+.ed-field.has-error { border-color: var(--note); }
 .ed-field-label { font-size: 12px; color: var(--sec); margin-bottom: 4px; }
-.ed-max { color: var(--muted-line); }
+.ed-max { color: var(--sec); }
 .ed-lang { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; align-items: start; margin-top: 4px; }
 .ed-lang textarea { width: 100%; box-sizing: border-box; resize: vertical; grid-column: 2; }
 .ed-lang span:first-child { font-size: 11px; color: var(--sec); padding-top: 6px; }
 .ed-len { font-size: 11px; color: var(--sec); padding-top: 6px; }
-.ed-len.over, .ed-problem { color: #c4342b; }
+.ed-len.over, .ed-problem { color: var(--note); }
 .ed-problem { font-size: 12px; margin: 4px 0 0; }
 .ed-listhead { display: flex; justify-content: space-between; align-items: center; margin: 12px 8px 2px; font-weight: 600; font-size: 13px; }
 .ed-foot { border-top: 1px solid var(--rule); padding: 8px 0; }
 .ed-foot .ed-row:last-of-type { justify-content: flex-end; }
 .ed-count { color: var(--sec); font-size: 12px; }
-.ed-errors { margin: 0 16px; font-size: 12px; color: #c4342b; max-height: 30vh; overflow: auto; }
+.ed-errors { margin: 0 16px; font-size: 12px; color: var(--note); max-height: 30vh; overflow: auto; }
 .ed-errors ul { padding-left: 16px; margin: 4px 0; }
-.ed-warn { margin: 4px 16px; font-size: 12px; color: #9a6400; }
+.ed-warn { margin: 4px 16px; font-size: 12px; color: var(--note); }
 .ed-status { margin: 4px 16px; font-size: 13px; }
-.ed-ok { color: #2f7d3a; }
-.ed-error { color: #c4342b; }
+.ed-ok { color: var(--done); }
+.ed-error { color: var(--note); }
+.ed-lock { margin: 4px 16px 8px; padding: 8px 12px; border-radius: var(--r-s); border: 1px solid var(--note-line); background: var(--note-bg); font-size: 13px; }
+.ed-lock p { margin: 0 0 6px; }
+.ed-lock p:last-child { margin: 0; }
+
+/* Gesendete Entwürfe (Kept.tsx, Stil in kiTexte.css): eine Spalte, scrollt für sich, damit Felder und
+   Knöpfe sichtbar bleiben */
+.ed-foot { flex: none; }
+.ed-sent { max-height: 38vh; overflow: auto; padding: 0 16px 4px; }
+@media (max-height: 700px) { .ed-sent { max-height: none; overflow: visible; } }
+.ed-sent .ki-steps { flex-direction: column; flex-basis: 100%; }
+.ed-sent .ki-steps li { flex: none; min-height: 40px; }
+.ed-sent .ki-draft-warn { max-height: none; overflow: visible; }
+.ed-sent .ki-draft-list { font-size: 14px; overflow-wrap: anywhere; }
+.ed-sent .ki-save-why { margin: 8px 0 0; }
+.ed-panel .ed-sent .ki-btn { border-radius: var(--r-pill); padding: 4px 12px; border: 0; }
+.ed-panel .ed-sent .ki-danger-solid { background: var(--note); color: var(--note-bg); }
 
 .ed-inline { position: absolute; z-index: 90; }
 .ed-tools, .ed-item { display: flex; gap: 4px; align-items: center; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 4px; box-shadow: var(--shadow); font: 13px var(--sans); width: max-content; }
