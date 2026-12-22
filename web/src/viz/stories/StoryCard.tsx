@@ -6,7 +6,7 @@ import { Link } from '../../layout/Link'
 import { COUNCILS } from '../../lib/combined'
 import { groupColor } from '../../lib/groups'
 import { businessPath, sectionPath, sessionBusinessesPath, sessionPagePath, storiesPath } from '../../lib/route'
-import { ShareButton } from '../../layout/ShareButton'
+import { ShareMenu } from '../../layout/ShareMenu'
 import { sessionTitle } from '../../lib/sessions'
 import {
   type DecisionSay,
@@ -74,6 +74,7 @@ export interface CardControls {
   onClose: () => void
   onPrev: () => void
   onNext: () => void
+  onMenu?: (open: boolean) => void // Teilen-Menü offen: Füllen ruht wie bei held
   footArrows: boolean
 }
 
@@ -128,12 +129,14 @@ function CardTop({ c, at, stories, stack }: { c?: CardControls; at: number | und
       <div className="st-headrow">
         <div className="st-btns">
           {at != null && (
-            <ShareButton
+            <ShareMenu
               anchor={cardAnchor(at)}
               path={storiesPath(lang, stories.sessionId, stack.id)}
               title={m.stories.goTo(at + 1, c.count)}
               iconOnly
               className="st-btn st-share"
+              layer
+              onOpenChange={c.onMenu}
             />
           )}
           {!c.reduced && (

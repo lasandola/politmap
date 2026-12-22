@@ -13,7 +13,7 @@ import { sessionPagePath, storiesPath } from '../lib/route'
 import { zurichDay } from '../lib/schedule'
 import { sessionTitle } from '../lib/sessions'
 import { entryStacks, isRunning, viewCards } from '../lib/stories'
-import { ShareButton } from '../layout/ShareButton'
+import { ShareMenu } from '../layout/ShareMenu'
 import { StoryCardView } from '../viz/stories/StoryCard'
 import { cardAnchor, stackPageTitle } from '../viz/stories/helpers'
 import { LazyViewer } from '../viz/stories/lazy'
@@ -96,9 +96,9 @@ export function StoriesPage({ stories, stackId, noindex = false }: { stories: St
         {cards.map((card, i) => (
           <li key={i} id={cardAnchor(i)} className="st-list-item">
             <StoryCardView card={card} ctx={{ stories, stack, done: !running, today, index: i }} quer={false} heading="h2" />
-            <p className="st-list-share">
-              <ShareButton anchor={cardAnchor(i)} title={m.stories.goTo(i + 1, cards.length)} />
-            </p>
+            <div className="st-list-share">
+              <ShareMenu anchor={cardAnchor(i)} title={m.stories.goTo(i + 1, cards.length)} />
+            </div>
           </li>
         ))}
       </ol>

@@ -73,15 +73,12 @@ const it: Messages = {
   },
   share: {
     label: 'Condividi',
-    copied: 'Link copiato',
     aria: (section) => `Condividi: ${section}`,
   },
   shareMenu: {
     close: 'Chiudi',
     link: 'Copia il link',
     linkCopied: 'Link copiato',
-    linkShare: 'Condividi il link',
-    linkShareSub: 'Con la funzione di condivisione del dispositivo',
     quote: 'Copia la frase',
     quoteSub: 'Con cifre, stato e fonte, per citare',
     embed: 'Incorpora',

@@ -63,15 +63,12 @@ const fr: Messages = {
   },
   share: {
     label: 'Partager',
-    copied: 'Lien copié',
     aria: (section) => `Partager : ${section}`,
   },
   shareMenu: {
     close: 'Fermer',
     link: 'Copier le lien',
     linkCopied: 'Lien copié',
-    linkShare: 'Partager le lien',
-    linkShareSub: 'Avec la fonction de partage de l’appareil',
     quote: 'Copier la phrase',
     quoteSub: 'Avec chiffres, état et source, pour citer',
     embed: 'Intégrer',

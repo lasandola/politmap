@@ -3,7 +3,7 @@ import { formatMonthYear, pct, pick, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { SwitchFade } from '../components/SwitchFade'
-import { ShareButton } from '../layout/ShareButton'
+import { ShareMenu } from '../layout/ShareMenu'
 import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
@@ -193,7 +193,7 @@ export function LegislaturePage({ report, council, scope, sessions, title }: Pro
                     </p>
                   )}
                 </div>
-                <ShareButton anchor="cross" title={m.legislature.crossTitle} />
+                <ShareMenu anchor="cross" title={m.legislature.crossTitle} />
               </div>
               <CrossTrend perSession={perSession} value={crossShare} titleOf={titleOf} axisOf={axisOf} />
               <p className="note">
@@ -209,7 +209,7 @@ export function LegislaturePage({ report, council, scope, sessions, title }: Pro
                   <h2 id="leg-topics-h">{m.legislature.topicsTitle}</h2>
                   <p className="rd-sub">{m.legislature.topicsSub}</p>
                 </div>
-                <ShareButton anchor="topics" title={m.legislature.topicsTitle} />
+                <ShareMenu anchor="topics" title={m.legislature.topicsTitle} />
               </div>
               <TopicCounts report={report} />
             </section>

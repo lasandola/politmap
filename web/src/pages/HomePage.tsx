@@ -4,7 +4,6 @@ import { formatMonthYear, listJoin, pct, pick, useI18n } from '../i18n'
 import { ArrowIcon } from '../icons/nav'
 import { Link } from '../layout/Link'
 import { NumLink, NumLinks } from '../layout/NumLink'
-import { ShareButton } from '../layout/ShareButton'
 import { EmbedFoot, EmbedFrame, EmbedTop } from '../layout/Embed'
 import { type ShareContext, useEmbed } from '../layout/embedSlot'
 import { ShareMenu } from '../layout/ShareMenu'
@@ -470,7 +469,7 @@ function HomeDecided({ session, stories, current }: { session: SessionBoth; stor
           </h2>
           <p className="home-sec-sub">{finals ? m.homeRd.decidedSubFinals : m.homeRd.decidedSubVotes}</p>
         </div>
-        <ShareButton anchor="entschieden" title={h} />
+        <ShareMenu anchor="entschieden" title={h} />
       </div>
       <div className="home-decided-grid">
         {items.slice(0, DECIDED_SHOWN).map((d) => (

@@ -49,10 +49,9 @@ const de = {
     home: 'Übersicht',
     search: 'Suche',
   },
-  // Teilen je Abschnitt: nur der Link, kein Bild
+  // Knopf «Teilen» (layout/ShareMenu.tsx)
   share: {
     label: 'Teilen',
-    copied: 'Link kopiert',
     aria: (section: string) => `Teilen: ${section}`,
   },
   // Teilen-Menü (M2.2, layout/ShareMenu.tsx) und Einbettung (?embed=<Anker>, layout/Embed.tsx). host: Adresse
@@ -61,8 +60,6 @@ const de = {
     close: 'Schliessen',
     link: 'Link kopieren',
     linkCopied: 'Link kopiert',
-    linkShare: 'Link teilen',
-    linkShareSub: 'Über das Teilen des Geräts',
     quote: 'Satz kopieren',
     quoteSub: 'Mit Zahlen, Stand und Quelle, zum Zitieren',
     embed: 'Einbetten',

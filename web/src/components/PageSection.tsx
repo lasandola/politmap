@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { EmbedFoot, EmbedTop } from '../layout/Embed'
 import type { ShareContext } from '../layout/embedSlot'
-import { ShareButton } from '../layout/ShareButton'
 import { ShareMenu } from '../layout/ShareMenu'
 
 interface Props {
@@ -9,7 +8,7 @@ interface Props {
   title: string
   sub?: ReactNode
   share?: boolean
-  // Teilen-Menü mit Satz und Einbetten (M2.2) statt des einfachen Knopfs
+  // Teilen-Menü mit Satz und Einbetten (M2.2); ohne menu nur «Link kopieren»
   menu?: { ctx: ShareContext; sentence: string | null }
   tone?: 'white' | 'grey'
   head?: ReactNode // Zusatz rechts im Kopf, z. B. «So lesen»
@@ -33,7 +32,7 @@ export function PageSection({ id, title, sub, share = true, menu, tone = 'white'
           {(share || head) && (
             <div className="rd-sec-tools">
               {head}
-              {share && (menu ? <ShareMenu anchor={id} title={title} ctx={menu.ctx} sentence={menu.sentence} /> : <ShareButton anchor={id} title={title} />)}
+              {share && <ShareMenu anchor={id} title={title} ctx={menu?.ctx} sentence={menu?.sentence} />}
             </div>
           )}
         </div>

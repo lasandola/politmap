@@ -67,7 +67,7 @@ export function embedSrc(origin: string, pathname: string, anchor: string, theme
   return `${origin}${pathname}?embed=${encodeURIComponent(anchor)}&theme=${theme}`
 }
 
-// Adresse eines Abschnitts zum Teilen und Zitieren (wie layout/ShareButton.tsx: ohne Suchparameter)
+// Adresse eines Abschnitts zum Teilen und Zitieren (layout/ShareMenu.tsx): ohne Suchparameter
 export function sectionUrl(origin: string, pathname: string, anchor: string): string {
   return `${origin}${pathname}#${anchor}`
 }

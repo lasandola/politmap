@@ -4422,6 +4422,7 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .st-share svg { width: 16px; height: 16px; }
 .st-list-item { scroll-margin-top: 96px; }
 .st-list-share { display: flex; justify-content: flex-end; margin-top: 8px; }
+.st-btns > .shm-wrap { display: flex; }
 .st-back { margin: 0 0 12px; }
 .st-back a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; }
 
@@ -6163,18 +6164,24 @@ a.zr-chip:hover { border-color: var(--primary); }
 @media (max-width: 760px) { .sh-card { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 18px; } }
 
 /* Teilen-Menü (M2.2, Entwurf «Teilen und Einbetten», layout/ShareMenu.tsx): ab 641 px Popover rechts unter dem
-   Knopf, am Handy Blatt von unten mit Abdunklung. Farben nur über Tokens, hell und dunkel. */
+   Knopf, waagrecht immer im Fenster (left und max-width setzt ShareMenu.tsx), am Handy Blatt von unten mit
+   Abdunklung. Farben nur über Tokens, hell und dunkel. */
 .shm-wrap { position: relative; flex: none; }
 .shm {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: 400px; max-width: calc(100vw - 2 * var(--gutter));
   background: var(--surface); border-radius: var(--r-l); box-shadow: var(--shadow), inset 0 0 0 1px var(--rule); padding: 8px; text-align: left;
 }
 .shm.up { top: auto; bottom: calc(100% + 8px); }
-.shm-shade { position: fixed; inset: 0; z-index: 90; background: rgb(8 8 8 / 50%); }
+.shm:focus, .shm-sheet:focus { outline: none; }
+/* Als Schicht (Story-Betrachter): fest zum Fenster, Lage setzt ShareMenu.tsx; eigene Schrift und Farbe statt
+   der des Betrachters */
+.shm.layer { position: fixed; right: auto; max-height: calc(100dvh - 32px); overflow-y: auto; color: var(--ink); font-family: var(--font); }
+/* Blatt und Abdunklung über allen Schichten der Seite, auch über dem Story-Betrachter (.sv, z-index 100) */
+.shm-shade { position: fixed; inset: 0; z-index: 110; background: rgb(8 8 8 / 50%); }
 /* Blatt offen: Die Seite dahinter scrollt nicht mit (layout/ShareMenu.tsx setzt und entfernt die Klasse) */
 html.shm-lock { overflow: hidden; }
 .shm-sheet {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 91; max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 111; max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain;
   background: var(--surface); border-radius: var(--r-l) var(--r-l) 0 0; box-shadow: var(--shadow); padding: 8px 12px calc(24px + env(safe-area-inset-bottom)); text-align: left;
 }
 .shm-grip { width: 40px; height: 4px; border-radius: 2px; background: var(--rule); margin: 4px auto 6px; }
