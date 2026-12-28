@@ -208,7 +208,7 @@ Entscheid E3 vom 17.12.2026 (M6, M7): Ein Fehler wird nach Ursache eingeordnet, 
 | --- | --- | --- | --- |
 | A Datenfehler | Prüfbericht, Schema, Rechnung, Räte mit verschiedenen Regeln, Zugang, Zielordner, Inhalt des Rauchtests, Anzeigefehler in der Überwachung (CSP, Programmfehler, auch neben einem Ausfall), Stand eines Rollback-Laufs nicht ladbar, Frische pro Rat, Nachkontrolle mit Unterschied, zurückgehaltener KI-Text, KI-Texte nicht prüfbar (Rohdaten fehlen), und alles, was keine Regel kennt | sofort rot, Issue | – |
 | B Betrieb | Hosting beim Upload, Rauchtest oder in der Überwachung nicht erreichbar; technischer Fehler beim Anbieter der KI-Texte; Konflikt mit `main` beim Übernehmen der KI-Texte (dieselben Dateien, oder Regeln und Code der Befunde seit dem Rechnen geändert); Störung bei GitHub (Artefakt, API); Abruffehler der Nachkontrolle | grün mit Hinweis (`::warning::` und Zusammenfassung), zweiter Versuch nach rund 30 Minuten | rot, Issue |
-| C harmlos | ganzer Lauf abgebrochen oder abgelöst (Warteschlange; Ausnahmen unten, «Verdrängte Läufe»), übersprungen, Läufe ohne Jobs (M5) | nie rot, keine Meldung | – |
+| C harmlos | Schnittstelle der Parlamentsdienste nicht in Betrieb (Hinweis-Issue, unten); ganzer Lauf abgebrochen oder abgelöst (Warteschlange; Ausnahmen unten, «Verdrängte Läufe»), übersprungen, Läufe ohne Jobs (M5) | nie rot, höchstens ein Hinweis-Issue | – |
 
 **Zeitlimits** (`timeout-minutes`, jeder Job hat eines): grosszügig über der gemessenen Dauer, damit nur hängende Läufe enden. Ohne Limit gälten 6 Stunden; am 17.12.2026 hielt ein Bau, der im Vorrendern hing, 46 Minuten lang die Warteschlange der Website auf.
 
@@ -285,6 +285,23 @@ Wunsch vom 17.12.2026, Entscheid E6 der Projektleitung vom 17.12.2026: verschieb
 **Geheimnisse:** `METANET_SERVER` und `METANET_STATUS_URL` kommen nur als `env` in die Schritte, die `deploy/metanet.py` aufrufen («Metanet abfragen», die Schritte «… einordnen» mit `--metanet`), nie in einen Befehl (ein Test prüft das). Das Skript maskiert zu Beginn beide Werte, den Host und den ersten Teil der Namen (`::add-mask::`), gibt nur Zustände aus und ersetzt in Titeln von Meldungen unseren Servernamen durch «unser Server», die Adresse der Statusseite durch «Statusseite» und alle anderen Hostnamen durch «Server»; Adressen und E-Mail-Adressen fallen weg, Titel höchstens `title_max` (120) Zeichen. Das Artefakt `metanet-status` ist öffentlich (öffentliches Repo) und enthält darum keine Namen und keine Kennungen von Komponenten. Restrisiko: Zeitpunkte von Wartungen in Artefakt, Log («Wartung bei Metanet bis …») und Hinweis-Issue lassen sich mit der öffentlichen Statusseite vergleichen; bei einer Meldung, die nur unseren Server betrifft, liesse sich so der Server erraten.
 
 **Grenzen:** Die Statusseite kennt nur, was Metanet meldet. Eine Sperre von Verbindungen aus GitHub (17.12.2026) steht nicht dort: Dann bleibt es bei Klasse B «Hosting nicht erreichbar».
+
+## Schnittstelle der Parlamentsdienste abgeschaltet
+
+Vom 24.12.2026 an antwortete ws.parl.ch über die Feiertage mit 403 und der Hinweisseite «Wir sind im 2027 wieder erreichbar»; jeder Zeitplan endete rot. Seit dem 28.12.2026 fragt der Job «plan» im Zeitplan zuerst ohne API-Schlüssel nach, ob die Schnittstelle läuft (`python3 -m deploy parlament`, `deploy/parlament.py`; Adresse, Muster und Wartezeiten in `config/stoerungen.yaml`, Block `parlament`).
+
+| Antwort | Folge |
+| --- | --- |
+| Hinweisseite (`notice`) | «abgeschaltet»: Lauf grün ohne Abruf |
+| drei Versuche ohne Verbindung oder mit HTTP 5xx | «nicht erreichbar»: Lauf grün ohne Abruf |
+| alles andere, auch eine Ablehnung ohne Hinweisseite | «an»: Abruf wie immer. Ein ungültiger Schlüssel oder eine Sperre bleibt so rot (Klasse A) |
+
+- **Meldung:** ein Issue «Hinweis: Parlamentsdienste …» (Klasse C, ohne weitere Kommentare). Der erste Lauf mit Antwort schliesst es. Online bleibt der letzte Stand.
+- **Nachholen:** Ist an einem festen Termin nichts fällig, prüft der Zeitplan, ob seit dem letzten Wochenlauf (Montag 07:00) oder dem Schlusslauf am Tag nach Sessionsende ein Datenlauf stattfand (`deploy entscheid verpasst`). Wenn nicht, ruft er sofort die zuletzt beendete Session ab. Nach einer Pause sind die Daten so am ersten festen Termin (07:00, 13:30, 20:30) nach der Rückkehr da, nicht erst am nächsten Montag. Auch ein roter Datenlauf zählt als gelaufen, sonst wiederholte sich derselbe Fehler dreimal am Tag; ein Lauf von Hand zählt nicht, er war vielleicht ohne `publish`. Während einer Session ruft ohnehin jeder feste Termin ab.
+- **Überwachung:** Ein Datenstand älter als 8 Tage ist nur bei «abgeschaltet» in Ordnung, nicht bei «nicht erreichbar». Die Frische pro Rat an Sessionstagen bleibt unverändert: Fällt die Schnittstelle während einer Session aus, steht sofort das Hinweis-Issue, und die Überwachung um 07:00 meldet den fehlenden Termin rot.
+- **Jetzt veröffentlichen** (Lauf von Hand) endet während der Pause grün, ohne etwas zu veröffentlichen; nach der Rückkehr neu starten.
+- **Nachkontrolle:** entfällt grün; eine offene Störung bleibt offen. Der nächste Monatslauf vergleicht wieder alle abgeschlossenen Sessionen, früher geht es von Hand.
+- **Neuer Wortlaut der Hinweisseite:** Der Zeitplan wird rot mit 403. Dann `notice` ergänzen und die Version erhöhen.
 
 ## Upload ohne FTP
 

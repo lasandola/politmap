@@ -119,6 +119,33 @@ def plan(
     return [], f"keine Session, {slot} ist kein Wochenlauf"
 
 
+def last_due(
+    sessions: list[dict], now: datetime, times: list[str], weekly: str, weekly_day: int = 1
+) -> datetime:
+    """Letzter Termin (UTC), an dem ausserhalb der Sessionen etwas fällig war: der Wochenlauf,
+    oder später der Schlusslauf am Tag nach Sessionsende (dessen erster Termin)."""
+    slot = weekly_slot(now, weekly, weekly_day)
+    hour, minute = (int(x) for x in min(times).split(":"))
+    for s in sessions:
+        day = date.fromisoformat(str(s["end"])[:10]) + timedelta(days=1)
+        closing = datetime(day.year, day.month, day.day, hour, minute, tzinfo=ZURICH)
+        if slot < closing <= now:
+            slot = closing.astimezone(UTC)
+    return slot
+
+
+def weekly_slot(now: datetime, weekly: str, weekly_day: int = 1) -> datetime:
+    """Letzter Termin des Wochenlaufs bis now (UTC)."""
+    hour, minute = (int(x) for x in weekly.split(":"))
+    local = now.astimezone(ZURICH)
+    day = local.date() - timedelta(days=(local.isoweekday() - weekly_day) % 7)
+    slot = datetime(day.year, day.month, day.day, hour, minute, tzinfo=ZURICH)
+    if slot > now:
+        day -= timedelta(days=7)
+        slot = datetime(day.year, day.month, day.day, hour, minute, tzinfo=ZURICH)
+    return slot.astimezone(UTC)
+
+
 def after_check(sessions: list[dict], now: datetime, day_start: str) -> tuple[list[dict], str]:
     """Lauf, den der Workflow «Prüfen» nach neuen Abstimmungen startet (monitor due --after-check).
 

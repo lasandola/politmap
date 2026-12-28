@@ -186,38 +186,42 @@ def _due(args) -> None:
 
     Davor steht `planned=<UTC>` (leer bei Start von Hand): der Termin des Laufs, damit der
     Workflow einen zweiten Lauf für denselben Termin überspringen kann (BM2).
+
+    Ist an einem festen Termin nichts fällig, stehen davor auch `last_due=<UTC>` (letzter
+    Termin mit Abruf: Wochenlauf oder Schlusslauf) und `catchup=<JSON>` (seine Abrufe): Lief
+    seither kein Datenlauf, weil die Schnittstelle abgeschaltet war, holt der Workflow sie nach.
     """
     from datetime import UTC, datetime
 
-    from .schedule import after_check, build_jobs, load_schedule, plan, planned_time
+    from .schedule import after_check, build_jobs, last_due, load_schedule, plan, planned_time
 
     sched = load_schedule()
     now = datetime.now(UTC)
     min_id = min(c.first_complete_session for c in councils().values())
+    known = list(parl_ws.sessions_from(min_id))
+    weekly, weekly_day = sched["weekly"]["time"], sched["weekly"]["weekday"]
     if args.after_check:
-        sessions, reason = after_check(
-            parl_ws.sessions_from(min_id), now, str(sched["checks"]["from"])
-        )
+        sessions, reason = after_check(known, now, str(sched["checks"]["from"]))
     else:
         sessions, reason = plan(
-            parl_ws.sessions_from(min_id),
-            now,
-            args.cron,
-            sched["session_times"],
-            sched["weekly"]["time"],
-            sched["weekly"]["weekday"],
-            args.slot,
+            known, now, args.cron, sched["session_times"], weekly, weekly_day, args.slot
         )
     # Sessionen verwenden die Achse ihrer Legislatur (Entscheid 6.12.2026): darum
     # rechnet der Zeitplan die ganze Legislatur (build), nicht die Session allein (run).
     # Ein Lauf pro Rat und Legislatur; die fälligen Sessionen werden neu geladen.
-    jobs = build_jobs(
-        sessions, {code.lower(): c.first_complete_session for code, c in councils().items()}
-    )
+    first = {code.lower(): c.first_complete_session for code, c in councils().items()}
+    jobs = build_jobs(sessions, first)
     print(f"{reason}: {[s['name'] for s in sessions] or 'nichts'}", file=sys.stderr)
     # Nach «Prüfen» kein Termin: Der Lauf darf nicht als doppelt übersprungen werden (BM2).
     planned = None if args.after_check else planned_time(args.cron, args.slot, now)
     print(f"planned={planned.strftime('%Y-%m-%dT%H:%M:%SZ') if planned else ''}")
+    if args.slot and not args.after_check and not jobs:
+        # wie von Hand: ausserhalb der Session die zuletzt beendete; während einer Session ist an
+        # einer Uhrzeit aus session_times immer etwas fällig
+        missed, _ = plan(known, now, None, sched["session_times"], weekly, weekly_day)
+        since = last_due(known, now, sched["session_times"], weekly, weekly_day)
+        print(f"last_due={since:%Y-%m-%dT%H:%M:%SZ}")
+        print(f"catchup={json.dumps(build_jobs(missed, first), ensure_ascii=False)}")
     print(json.dumps(jobs, ensure_ascii=False))
 
 

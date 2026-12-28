@@ -27,9 +27,10 @@ Störung oder Wartung verschoben) ändert kein Issue, ausser die Pause dauert sc
 metanet.pause_issue_hours (since): dann ein Issue der Klasse B wie bei einem Fehlversuch, das der
 erste grüne Lauf schliesst. Mit wait_until startet ein Nachversuch, der bis
 dahin wartet (gemeldetes Ende), sonst holt es der nächste feste Termin nach. Ein Befund «hint»
-(Klasse C, Wartung in einem festen Termin) öffnet einmal ein Issue «Hinweis: …» ohne Kommentare;
-ok schliesst es. `klasse` ordnet einen Fehler des Hostings als Ursache metanet (B) ein, wenn die
-Statusseite zur selben Zeit eine Störung oder Wartung meldet.
+(Klasse C: Wartung in einem festen Termin; Schnittstelle der Parlamentsdienste nicht in Betrieb,
+deploy/parlament.py) öffnet einmal ein Issue «Hinweis: …» ohne Kommentare; ok schliesst es.
+`klasse` ordnet einen Fehler des Hostings als Ursache metanet (B) ein, wenn die Statusseite
+zur selben Zeit eine Störung oder Wartung meldet.
 
 Verdrängte Läufe (M9.14, displaced): In einer Warteschlange (concurrency) wartet höchstens ein
 Lauf; ein neuerer ersetzt ihn, und er endet still als cancelled ohne Jobs. Der Job «Störungen» des
@@ -95,6 +96,8 @@ def load_config(path: Path = CONFIG) -> dict:
     for name, reason in cfg["reasons"].items():
         if reason.get("class") not in CLASS_TEXT:
             raise ValueError(f"{path.name}: reasons.{name}.class muss A, B oder C sein")
+        if reason["class"] == "C" and not reason.get("closing"):
+            raise ValueError(f"{path.name}: reasons.{name}.closing fehlt (Klasse C)")
     for area, rules in cfg["areas"].items():
         for rule in rules:
             if rule.get("reason") not in cfg["reasons"]:
@@ -746,9 +749,7 @@ def render_body(cfg: dict, state: dict, obs: Observation, run: Run) -> str:
     lines += [
         "",
         (
-            "Dieser Hinweis kommt einmal und ohne weitere Kommentare (docs/betrieb.md, "
-            "«Statusseite von Metanet»); er schliesst sich, sobald keine angekündigte Wartung "
-            "mehr in einen festen Termin fällt."
+            f"Dieser Hinweis kommt einmal und ohne weitere Kommentare; {reason['closing']}"
             if cls == "C"
             else "Diese Meldung pflegt der Workflow selbst (docs/betrieb.md, «Fehlerklassen und "
             "Störungen»): Weitere Läufe derselben Ursache ergänzen sie, der erste grüne Lauf "

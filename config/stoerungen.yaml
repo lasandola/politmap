@@ -77,8 +77,16 @@
 # rollback_verdraengt und termin_verdraengt mit eigenen Bereichen).
 # 1.6.0 (22.12.2026, M9.20): Ursache regelversion (Räte mit verschiedenen Regeln gerechnet), Klasse
 # A ohne Nachversuch: Ein zweiter Versuch mit denselben Releases scheitert gleich.
+# 1.7.0 (28.12.2026): Schnittstelle der Parlamentsdienste abgeschaltet oder nicht erreichbar
+# (Block parlament, deploy/parlament.py): kein Abruf, Läufe grün, ein Hinweis-Issue (Ursache
+# parlament_pause, Klasse C). closing: letzter Satz im Hinweis-Issue einer Ursache der Klasse C.
+#
+# - parlament: Anfrage ohne API-Schlüssel vor jedem Abruf. notice: reguläre Ausdrücke gegen die
+#   Hinweisseite (nur bei HTTP 4xx oder 5xx). Andere Ablehnungen gelten als «in Betrieb», damit ein
+#   ungültiger Schlüssel oder eine Sperre rot bleibt. tries, wait_seconds: Versuche, wenn keine
+#   Antwort oder HTTP 5xx kommt.
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "retry_minutes": 30,
   "comment_min_hours": 6,
   "label": {
@@ -185,7 +193,14 @@
     "metanet_termin": {
       "class": "C",
       "text": "Betroffene feste Termine",
-      "action": "Meist nichts: Upload und Überwachung warten bis nach der Wartung, bei langen Wartungen bis zum nächsten festen Termin. Soll der Stand früher online sein, den Termin nach der Wartung von Hand nachholen (Actions → Website). Die Meldung schliesst sich nach der Wartung."
+      "action": "Meist nichts: Upload und Überwachung warten bis nach der Wartung, bei langen Wartungen bis zum nächsten festen Termin. Soll der Stand früher online sein, den Termin nach der Wartung von Hand nachholen (Actions → Website). Die Meldung schliesst sich nach der Wartung.",
+      "closing": "er schliesst sich, sobald keine angekündigte Wartung mehr in einen festen Termin fällt (docs/betrieb.md, «Statusseite von Metanet»)."
+    },
+    "parlament_pause": {
+      "class": "C",
+      "text": "Schnittstelle der Parlamentsdienste nicht in Betrieb",
+      "action": "Nichts, solange die Parlamentsdienste ihre Server abgeschaltet haben. Jeder feste Termin fragt wieder an; der erste nach der Rückkehr holt den verpassten Abruf nach. Online bleibt der letzte Stand.",
+      "closing": "er schliesst sich, sobald die Schnittstelle wieder antwortet (docs/betrieb.md, «Schnittstelle der Parlamentsdienste abgeschaltet»)."
     },
     "rollback_verdraengt": {
       "class": "B",
@@ -285,7 +300,15 @@
     "inhalte": {"title": "Inhalte aus der Redaktion"},
     "nachkontrolle-nr": {"title": "Nachkontrolle Nationalrat", "retry": "nachkontrolle.yml"},
     "nachkontrolle-sr": {"title": "Nachkontrolle Ständerat", "retry": "nachkontrolle.yml"},
-    "metanet-termin": {"title": "Wartung bei Metanet"}
+    "metanet-termin": {"title": "Wartung bei Metanet"},
+    "parlament": {"title": "Parlamentsdienste"}
+  },
+  "parlament": {
+    "url": "https://ws.parl.ch/api/v1/sessions?page=0&size=1&lang=de",
+    "notice": ["wieder erreichbar", "de nouveau disponibles", "nuovamente disponibili", "available again"],
+    "timeout_seconds": 20,
+    "tries": 3,
+    "wait_seconds": 20
   },
   "metanet": {
     "mode": "verschieben",

@@ -1562,6 +1562,7 @@ def test_every_job_writing_befunde_uploads_them():
                 or "--befund stoerung-befunde" in runs
                 or "deploy metanet termine" in runs
                 or "--gate " in runs
+                or "deploy parlament --befunde" in runs
             )
             uploads = _befund_uploads(job)
             assert bool(uploads) == writes, (name, job_id)
