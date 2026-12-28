@@ -2,7 +2,7 @@
 
 python3 -m deploy releases website|neuster|vorabfrage|dieser-lauf|pakete …
                                                     Release suchen (deploy/releases.py)
-python3 -m deploy entscheid website|rollback|termin|pruefen|zeitplan-start …
+python3 -m deploy entscheid website|rollback|termin|verpasst|pruefen|zeitplan-start …
                                                     Entscheide der Workflows (deploy/entscheid.py)
 uv run python -m deploy fingerprint <Tag> … --tree <Git-Baum> …
 uv run python -m deploy csp <dist>                  Hashes der Inline-Skripte in dist/.htaccess
@@ -30,14 +30,16 @@ python3 -m deploy metanet abfragen --out <Datei> [--gate <Bereich> --attempt <n>
                                                     Statusseite von Metanet (M17)
 python3 -m deploy metanet termine --metanet <Datei> --abruf <abruf.json>
                                                     Wartung in einem festen Termin (Hinweis)
+python3 -m deploy parlament [--befunde <Ordner>] [--pause <Bereich>]
+                                                    Schnittstelle der Parlamentsdienste an?
 python3 -m deploy paket bauen <dist> --out <Ordner> --tag … --commit … --run … --fingerprint …
 python3 -m deploy paket signieren <Ordner>          (Secret in WEBSITE_SIGN_KEY)
 python3 -m deploy paket aufraeumen --releases <Datei>  Releases website-… zum Löschen
                                                     Upload ohne FTP (deploy/paket.py)
 
 Die Unterbefehle releases, entscheid, assets (Job «upload»), freshness (Überwachung), klasse,
-stoerung, nachversuch, textbefunde, metanet und paket laufen nur mit deploy/ (dazu config/) und
-python3 ohne uv: deploy/ braucht darum nur die Standardbibliothek.
+stoerung, nachversuch, textbefunde, metanet, parlament und paket laufen nur mit deploy/ (dazu
+config/) und python3 ohne uv: deploy/ braucht darum nur die Standardbibliothek.
 """
 
 import argparse
@@ -171,6 +173,9 @@ def main() -> int:
     mt.add_argument("--metanet", type=Path, required=True, help="Datei von «metanet abfragen»")
     mt.add_argument("--abruf", type=Path, required=True, help="data/abruf.json der Website")
     mt.add_argument("--befunde", type=Path, default=Path("stoerung-befunde"))
+    pl = sub.add_parser("parlament", help="Schnittstelle der Parlamentsdienste in Betrieb?")
+    pl.add_argument("--befunde", type=Path, default=None, help="Ordner für die Befunde")
+    pl.add_argument("--pause", default="", help="Bereich, dessen Lauf sonst ausfällt")
     pk = sub.add_parser("paket", help="Website als signiertes Paket (Upload ohne FTP)")
     pksub = pk.add_subparsers(dest="paket_command", required=True)
     pb = pksub.add_parser("bauen", help="website.tar.gz und manifest.json schreiben")
@@ -306,6 +311,8 @@ def main() -> int:
         return _textbefunde(args)
     elif args.command == "metanet":
         return _metanet(args)
+    elif args.command == "parlament":
+        return _parlament(args)
     return 0
 
 
@@ -461,6 +468,24 @@ def _stoerung(args) -> int:
         print(line)
     _append("GITHUB_STEP_SUMMARY", "\n### Störungen\n" + "\n".join(f"- {x}" for x in lines))
     return rc
+
+
+def _parlament(args) -> int:
+    """Stand der Schnittstelle: letzte Zeile und Ausgabe `api`. Nie rot."""
+    from .parlament import MESSAGES, ON, befunde, state
+    from .stoerung import load_config, write_befund
+
+    result = state(load_config())
+    message = MESSAGES[result]
+    print(message if result == ON else f"::notice title=Parlamentsdienste::{message}")
+    if args.befunde:
+        if result != ON:
+            _append("GITHUB_STEP_SUMMARY", message)
+        for befund in befunde(result, args.pause):
+            write_befund(args.befunde, f"{befund['scope']}-{args.pause}", befund)
+    _append("GITHUB_OUTPUT", f"api={result}")
+    print(result)
+    return 0
 
 
 def _nachversuch(args) -> int:

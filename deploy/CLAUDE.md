@@ -40,6 +40,10 @@ Zuständig: Agent `betrieb`. Runbook: `docs/betrieb.md`.
   bei `DEPLOY_PAUSED`. Titel und Regeln zusammen ändern.
 - Nachkontrolle (M10, `nachkontrolle.yml`): monatlich pro Rat neu abrufen und vergleichen;
   Unterschied Klasse A, Abruffehler Klasse B.
+- Schnittstelle der Parlamentsdienste (`deploy/parlament.py`): Zeitplan und Nachkontrolle fragen
+  zuerst ohne Schlüssel nach. Abgeschaltet oder nicht erreichbar: grün ohne Abruf, ein
+  Hinweis-Issue. Den ausgefallenen Wochenlauf holt der erste feste Termin danach nach
+  (`entscheid verpasst`).
 - Statusseite von Metanet (M17, `deploy/metanet.py`): vor Upload und Überwachung höchstens 10 s,
   nie rot; bei gemeldeter Störung oder Wartung verschieben (E6, `metanet.mode` in stoerungen.yaml,
   Notschalter Variable `METANET_MODE`), höchstens `max_pause_hours` ab Beginn, ohne Beginn nur

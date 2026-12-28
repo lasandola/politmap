@@ -46,6 +46,10 @@ on:
         description: "Start (UTC, ISO) des Zeitplan-Laufs, dessen Stand eben hochgeladen wurde; leer = Termin mit Toleranz"
         type: string
         default: ""
+      data_fresh:
+        description: "Der aufrufende Lauf hat eben grün abgerufen, der Upload folgt noch: Alter des Datenstands nicht prüfen"
+        type: boolean
+        default: false
     secrets:
       METANET_STATUS_URL:
         description: "Adresse der Statusseite von Metanet (optional, M17)"
@@ -121,6 +125,8 @@ jobs:
         id: erreichbar
         if: steps.metanet.outputs.retry != 'true'
         continue-on-error: true
+        env:
+          DATA_FRESH: ${{ inputs.data_fresh }}
         run: |
           # Befund auch in die Datei für die Einordnung (nächster Schritt)
           fail() { echo "::error title=Überwachung::$1"; echo "$1" >> "$RUNNER_TEMP/erreichbar.log"; exit 1; }
@@ -135,7 +141,18 @@ jobs:
           checked=$(jq -r '.checkedAt // .deployedAt' <<<"$status")
           age=$(( ( $(date +%s) - $(date -d "$checked" +%s) ) / 86400 ))
           echo "Datenstand zuletzt geprüft: $checked ($age Tage)" | tee -a "$GITHUB_STEP_SUMMARY"
-          if [ "$age" -gt "$MAX_AGE_DAYS" ]; then
+          if [ "$age" -gt "$MAX_AGE_DAYS" ] && [ "$DATA_FRESH" = true ]; then
+            # Rückkehr nach langer Pause: Der Upload folgt erst nach diesem Lauf. Rot hiesse hier
+            # auch, dass «Website» checkedAt nicht erneuert (nur nach grünem Zeitplan).
+            echo "Neue Daten eben abgerufen, der Upload folgt." | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$age" -gt "$MAX_AGE_DAYS" ]; then
+            # Schnittstelle abgeschaltet: alter Datenstand ist erwartet, das Hinweis-Issue steht
+            # (deploy/parlament.py). Bloss nicht erreichbar genügt nicht.
+            if [ "$(python3 -m deploy parlament | tail -n 1)" = abgeschaltet ]; then
+              echo "Parlamentsdienste haben die Schnittstelle abgeschaltet: alter Datenstand erwartet." \
+                | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
             fail "Datenstand seit $age Tagen nicht erneuert"
           fi
       - name: Erreichbar einordnen

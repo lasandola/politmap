@@ -59,10 +59,21 @@ jobs:
         with:
           fetch-depth: 0  # Herkunft der Releases prüfen (Commit in main), wie deploy.yml
           persist-credentials: false
+      # Abgeschaltet: grün ohne Vergleich, eine offene Störung bleibt offen. Der nächste Monatslauf
+      # vergleicht wieder alle abgeschlossenen Sessionen (deploy/parlament.py).
+      - name: Schnittstelle der Parlamentsdienste in Betrieb?
+        id: parlament
+        timeout-minutes: 4
+        env:
+          COUNCIL: ${{ matrix.council }}
+        run: python3 -m deploy parlament --befunde stoerung-befunde --pause "nachkontrolle-$COUNCIL"
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        if: steps.parlament.outputs.api == 'an'
       - run: uv sync --locked
+        if: steps.parlament.outputs.api == 'an'
       - name: Vergleichsstand laden
         id: baseline
+        if: steps.parlament.outputs.api == 'an'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}

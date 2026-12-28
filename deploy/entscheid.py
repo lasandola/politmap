@@ -4,6 +4,8 @@
 - website: Was macht «Website»? skip (nichts), status (nur data/status.json) oder full.
 - rollback: Ist rollback_run ein erfolgreicher Website-Lauf auf main?
 - termin: Hat ein anderer Zeitplan-Lauf diesen Termin schon abgerufen (BM2)?
+- verpasst: Lief seit dem letzten Wochen- oder Schlusslauf ein Datenlauf? Wenn nicht, holt der
+  Zeitplan ihn nach.
 - pruefen, zeitplan-start: Darf «Prüfen» abfragen und danach den Zeitplan starten?
 
 Starten, laden und hochladen bleibt im Workflow; hier fällt nur der Entscheid. Gelesen wird mit
@@ -25,8 +27,9 @@ from .releases import STOP, ApiError, gh_json, published, since
 from .site import fingerprint
 
 ZEITPLAN_RUNS = "actions/workflows/zeitplan.yml/runs"
-# Titel (run-name in zeitplan.yml) eines Zeitplans, den «Prüfen» gestartet hat
+# Titel (run-name in zeitplan.yml) eines Zeitplans, den «Prüfen» bzw. ein Mensch gestartet hat
 FROM_CHECK = "Zeitplan (Prüfen)"
+BY_HAND = "Zeitplan (von Hand)"
 # Teile von main, aus denen die Website entsteht (Kennung des Stands). content/businesses/ für
 # das Dashboard KI-Texte: Ein Commit nur dort ergibt einen Upload, ändert aber nicht die Texte
 # der Website (die kommen aus den Releases).
@@ -151,6 +154,25 @@ def slot_done_by(planned: str, own_run: str, get=gh_json) -> str:
     return ""
 
 
+def data_run_since(start: str, own_run: str, get=gh_json) -> str:
+    """ID des ersten anderen Zeitplan-Laufs seit start (UTC) mit einem Datenlauf, grün oder rot;
+    sonst leer: Der Abruf ist ausgefallen (Schnittstelle abgeschaltet). Ein roter oder am
+    Zeitlimit abgebrochener Datenlauf zählt mit, sonst liefe er bis zum nächsten Montag dreimal am
+    Tag wieder in denselben Fehler. Läufe von Hand zählen nicht: Vielleicht waren sie ohne publish,
+    und die API nennt die Eingaben nicht."""
+    runs = get(f"{ZEITPLAN_RUNS}?created=>={start}&branch=main&per_page=100")
+    for run in sorted(runs.get("workflow_runs") or [], key=lambda r: r["id"]):
+        if str(run["id"]) == own_run or run.get("display_title") == BY_HAND:
+            continue
+        jobs = get(f"actions/runs/{run['id']}/jobs?per_page=100").get("jobs") or []
+        if any(
+            str(j.get("name")).endswith(" / run") and j.get("conclusion") not in (None, "skipped")
+            for j in jobs
+        ):
+            return str(run["id"])
+    return ""
+
+
 def _active(get) -> int:
     runs = get(f"{ZEITPLAN_RUNS}?per_page=20").get("workflow_runs") or []
     return sum(r.get("status") != "completed" for r in runs)
@@ -216,6 +238,9 @@ def add_parser(sub) -> None:
     t = modes.add_parser("termin", help="Lauf, der den Termin schon abgerufen hat (sonst leer)")
     t.add_argument("--planned", required=True)
     t.add_argument("--run", required=True)
+    v = modes.add_parser("verpasst", help="Erster Datenlauf seit einem Termin (sonst leer)")
+    v.add_argument("--since", required=True)
+    v.add_argument("--run", required=True)
     modes.add_parser("pruefen", help="Ausgabe go=true|false: Vorabfrage jetzt?")
     modes.add_parser("zeitplan-start", help=f"Exit {STOP}: «Prüfen» startet keinen Zeitplan")
 
@@ -256,6 +281,9 @@ def main(args, append: Callable[[str, str], None]) -> int:
                 return 1
         elif args.mode == "termin":
             if other := slot_done_by(args.planned, args.run):
+                print(other)
+        elif args.mode == "verpasst":
+            if other := data_run_since(args.since, args.run):
                 print(other)
         elif args.mode == "pruefen":
             say(f"Prüftermin {env('SLOT') or 'von Hand'}")
