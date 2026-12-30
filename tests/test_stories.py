@@ -1,9 +1,12 @@
 """Session-Stories (monitor combine, export/stories.py, methode.md «Session-Stories»).
 
-Seit Regeln 0.15.0: amtliche Entscheide pro Entwurf statt Themenfelder."""
+Seit Regeln 0.15.0: amtliche Entscheide pro Entwurf statt Themenfelder. Seit Regeln 0.20.0:
+Stapel pro Woche und Session mit Hauptentscheiden, Schlussentscheiden und allen übrigen."""
 
+import copy
 import json
 
+from pipeline.config import load_rules
 from pipeline.export.combine import combine, write_combined
 from pipeline.export.stories import combine_stories
 
@@ -484,23 +487,869 @@ def test_group_sums_differ_from_result():
     assert "meaningYes" not in json.dumps(doc) and "Minderheit" not in json.dumps(doc)
 
 
-def test_sofar_session_decisions_with_status():
+def _old_rules(version="0.19.0", max_also=8) -> dict:
+    """Regeln eines Berichts vor 0.20.0: `max_also` statt `max_week_decisions`."""
+    raw = copy.deepcopy(load_rules().raw) | {"version": version}
+    del raw["stories"]["max_week_decisions"]
+    del raw["stories"]["initiative_decree_patterns"]
+    raw["stories"] |= {"max_also": max_also, "max_session_decisions": 8}
+    return raw
+
+
+def _with_rules(report: dict, rules: dict) -> dict:
+    report["source"] |= {"rulesVersion": rules["version"], "rules": rules}
+    return report
+
+
+def _overall(vid, bid, day, *, council="nr", hour="12", yes=None, no=None, vote_type="overall"):
+    """Gesamtabstimmung, umstritten (120:80 im NR, 30:10 im SR)."""
+    y, n = (120, 80) if council == "nr" else (30, 10)
+    return _vote(vid, bid, f"{day}T{hour}:00:00", yes or y, no or n, council=council,
+                 vote_type=vote_type)  # fmt: skip
+
+
+def _ids(doc):
+    return [s["id"] for s in doc["stacks"]]
+
+
+def _card(stack, kind):
+    return next(c for c in stack["cards"] if c["type"] == kind)
+
+
+def test_weeks_split_at_monday_and_stack_order():
+    """Donnerstag und Freitag der ersten Woche, Montag der zweiten: ein Stapel je Woche, nach den
+    Tagen und vor der Session. Derselbe Entwurf in beiden Räten erscheint je Zeitraum einmal."""
+    d1, d2, d3 = "2026-12-03", "2026-12-04", "2026-12-07"
+    drafts = {1: [_draft(1, _dec(d1, "NR", ADOPT), _dec(d3, "SR", AGREE))]}
+    nr = [_overall(1, 1, d1), _overall(2, 2, d2), _overall(3, 3, d3)]
+    sr = [_overall(9, 1, d3, council="sr")]
+    doc = combine_stories(
+        5216,
+        {
+            "nr": _report("nr", nr, [d1, d2, d3], {1: [], 2: [], 3: []}, drafts=drafts),
+            "sr": _report("sr", sr, [d3], {1: []}, drafts=drafts),
+        },
+    )
+    assert _ids(doc) == [d3, d2, d1, "week-2", "week-1", "sofar"]
+    w1, w2, sofar = (_stack(doc, i) for i in ("week-1", "week-2", "sofar"))
+    assert (w1["kind"], w1["date"], w1["week"]) == ("week", d2, 1)
+    assert (w2["kind"], w2["date"], w2["week"]) == ("week", d3, 2)
+    assert (sofar["kind"], sofar["date"]) == ("sofar", d3) and "week" not in sofar
+    assert list(w1) == ["id", "kind", "date", "week", "cards"]
+    assert all(c["scope"] == "week" for s in (w1, w2) for c in s["cards"])
+    assert all(c["scope"] == "sofar" for c in sofar["cards"])
+
+    o1 = w1["cards"][0]
+    assert list(o1) == [
+        "type", "scope", "sittingDay", "week", "weeks", "days", "from", "decided", "councils",
+        "headlines",
+    ]  # fmt: skip
+    assert (o1["sittingDay"], o1["week"], o1["weeks"]) == (2, 1, 3)
+    assert (o1["days"], o1["from"], o1["decided"]) == (2, d1, 2)
+    assert o1["councils"] == {
+        "nr": {"sitting": True, "days": 2, "votes": 2},
+        "sr": {"sitting": False, "days": 0, "votes": 0},
+    }
+    assert _kinds(w1) == ["overview", "decision", "decision"]  # Muster nur in der Session
+    # gleiche Punkte (4.2): späterer Tag zuerst
+    assert [(c["businessId"], c["date"]) for c in w1["cards"][1:]] == [(2, d2), (1, d1)]
+    # Stand am letzten Tag der Woche: der SR hat noch nicht entschieden
+    assert w1["cards"][2]["status"] == {
+        "class": "adopted", "council": "nr", "date": d1, "nextStep": "otherCouncil",
+    }  # fmt: skip
+    assert w1["cards"][1]["status"] is None and w1["cards"][1]["basis"] == "vote"
+
+    o2 = w2["cards"][0]
+    assert (o2["sittingDay"], o2["week"], o2["days"], o2["from"], o2["decided"]) == (3, 2, 1, d3, 2)
+    assert o2["councils"]["sr"] == {"sitting": True, "days": 1, "votes": 1}
+    assert [(h["council"], h["businessId"]) for h in o2["headlines"]] == [("nr", 3), ("sr", 1)]
+
+    o = sofar["cards"][0]
+    assert (o["days"], o["from"], o["decided"]) == (3, d1, 3)
+    assert o["councils"]["nr"] == {"sitting": True, "days": 3, "votes": 3}
+    # Entwurf 1 von Geschäft 1 in beiden Räten mit 4.2 Punkten: der spätere Tag (SR) bleibt
+    assert _kinds(sofar) == ["overview", "decision", "decision", "decision", "pattern"]
+    got = [(c["council"], c["businessId"], c["date"]) for c in sofar["cards"][1:4]]
+    assert got == [("nr", 3, d3), ("sr", 1, d3), ("nr", 2, d2)]
+    assert sofar["cards"][2]["status"] == {
+        "class": "agreed", "council": "sr", "date": d3, "nextStep": "agreed",
+    }  # fmt: skip
+    # Karte des Zeitraums = Tageskarte jenes Tages mit scope, date und status
+    day_card = _card(_stack(doc, d3), "decision")
+    week_card = w2["cards"][1]
+    assert week_card == day_card | {"scope": "week", "date": d3, "status": None}
+    assert list(week_card)[-2:] == ["date", "status"]
+
+
+def test_period_limits_dedupe_and_also_decided():
+    """Sechs Hauptentscheide in einer Woche: fünf als Karte, der sechste und der Vorstoss stehen
+    in «ebenfalls entschieden»; der Vorstoss an zwei Tagen nur mit dem späteren."""
+    d1, d2 = "2026-12-01", "2026-12-02"
+    nr = (
+        _many("09", 1, d1, 3)
+        + [_overall(10, 1, d1), _overall(21, 2, d1, hour="13"), _overall(30, 3, d1, hour="14")]
+        + [_vote(20, 2, f"{d1}T08:00:00", 120, 80)]
+        + _many("09", 4, d2, 4, start_id=40)
+        + [_overall(50, 4, d2), _overall(62, 5, d2, hour="13"), _overall(70, 6, d2, hour="14")]
+        + _many("08", 5, d2, 2, start_id=60)
+        + [
+            _vote(80, 7, f"{d1}T15:00:00", 120, 80, draft=None),
+            _vote(81, 7, f"{d2}T15:00:00", 80, 120, draft=None),
+        ]
+    )
+    drafts = {7: [_draft(0, _dec(d1, "NR", MOTION_ADOPT), _dec(d2, "NR", REJECT))]}
+    report = _report("nr", nr, [d1, d2], {b: [] for b in range(1, 8)}, drafts=drafts,
+                     types={7: "MOTION"})  # fmt: skip
+    doc = combine_stories(5216, {"nr": report})
+    assert doc["rules"]["maxWeekDecisions"] == 5 and doc["rules"]["maxSessionDecisions"] == 5
+    assert "maxAlso" not in doc["rules"]
+    assert list(doc["rules"])[:5] == [
+        "quietBelow", "scaleDigits", "maxDecisions", "maxWeekDecisions", "maxSessionDecisions",
+    ]  # fmt: skip
+    week, sofar = _stack(doc, "week-1"), _stack(doc, "sofar")
+    assert _kinds(week) == ["overview"] + ["decision"] * 5 + ["alsoDecided"]
+    assert _kinds(sofar) == ["overview"] + ["decision"] * 5 + ["alsoDecided", "pattern"]
+    # Punkte: 4 5.0, 1 4.8, 5 4.6, 2 4.4, 6 und 3 je 4.2 (späterer Tag zuerst)
+    assert [c["businessId"] for c in week["cards"][1:6]] == [4, 1, 5, 2, 6]
+    assert [h["businessId"] for h in week["cards"][0]["headlines"]] == [4, 1, 5, 2, 6]
+    assert week["cards"][0]["decided"] == 7
+    also = week["cards"][6]["items"]
+    assert [(i["businessId"], i["date"], i["class"]) for i in also] == [
+        (3, d1, "adopted"),
+        (7, d2, "rejected"),
+    ]
+    assert also[1]["status"] == {
+        "class": "rejected", "council": "nr", "date": d2, "nextStep": None,
+    }  # fmt: skip
+    assert list(also[0])[-3:] == ["vote", "date", "status"] and also[0]["status"] is None
+    assert [c for c in sofar["cards"][1:7]] == [c | {"scope": "sofar"} for c in week["cards"][1:7]]
+    # Tagesstapel: der Vorstoss steht an beiden Tagen
+    for d, cls in ((d1, "adopted"), (d2, "rejected")):
+        items = _card(_stack(doc, d), "alsoDecided")["items"]
+        assert [(i["businessId"], i["class"]) for i in items] == [(7, cls)]
+        assert "date" not in items[0] and "status" not in items[0]
+
+
+def test_period_one_headline_per_business():
+    """Drei Entwürfe desselben Geschäfts sind Hauptentscheid ihres Tages: Im Zeitraum steht das
+    Geschäft einmal, mit dem Entwurf des ersten der Rangfolge; die anderen Entwürfe stehen in
+    «ebenfalls entschieden»."""
+    d1, d2, d3 = "2026-12-01", "2026-12-02", "2026-12-03"
+    drafts = {1: [_draft(1), _draft(2), _draft(3)]}
+    nr = (
+        _many("09", 1, d1, 4)
+        + [_overall(10, 1, d1)]  # Entwurf 1: 3 + 0.2 × 5 + 1 = 5.0
+        + _many("09", 1, d2, 2, start_id=20)
+        + [_vote(30, 1, f"{d2}T12:00:00", 120, 80, vote_type="overall", draft="2")]  # 4.6
+        + [_overall(40, 2, d2, hour="13"), _overall(50, 3, d3)]  # je 4.2
+    )
+    sr = [_vote(60, 1, f"{d3}T12:00:00", 30, 10, council="sr", vote_type="overall", draft="3")]
+    doc = combine_stories(
+        5216,
+        {
+            "nr": _report("nr", nr, [d1, d2, d3], {1: [], 2: [], 3: []}, drafts=drafts),
+            "sr": _report("sr", sr, [d3], {1: []}, drafts=drafts),
+        },
+    )
+    # jeder der drei Entwürfe ist Hauptentscheid seines Tages
+    for d, council, number in ((d1, "nr", 1), (d2, "nr", 2), (d3, "sr", 3)):
+        heads = _stack(doc, d)["cards"][0]["headlines"]
+        assert {"council": council, "businessId": 1, "draft": number, "class": "adopted"} in heads
+    for sid in ("week-1", "sofar"):
+        stack = _stack(doc, sid)
+        cards = [c for c in stack["cards"] if c["type"] == "decision"]
+        # Rangfolge: 1/1 (5.0), 1/2 (4.6), dann 4.2 nach Tag: NR 3, SR 1/3 (3.12.), NR 2 (2.12.)
+        got = [(c["council"], c["businessId"], c["draft"]["number"], c["date"]) for c in cards]
+        assert got == [("nr", 1, 1, d1), ("nr", 3, 1, d3), ("nr", 2, 1, d2)]
+        overview = stack["cards"][0]
+        assert [(h["businessId"], h["draft"]) for h in overview["headlines"]] == [
+            (1, 1), (3, 1), (2, 1),
+        ]  # fmt: skip
+        also = _card(stack, "alsoDecided")["items"]
+        assert [(i["council"], i["businessId"], i["draft"]["number"], i["date"]) for i in also] == [
+            ("nr", 1, 2, d2),
+            ("sr", 1, 3, d3),
+        ]
+        assert overview["decided"] == 5 == len(cards) + len(also)
+
+
+def test_period_limit_counts_businesses():
+    """Die Obergrenze zählt Geschäfte: Zwei weitere Entwürfe des ersten Geschäfts verdrängen
+    keinen der fünf Hauptentscheide der Woche."""
+    days = ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03"]
+    drafts = {1: [_draft(1), _draft(2), _draft(3)]}
+    nr = []
+    for n, day in enumerate(days[:3]):  # Geschäft 1 an drei Tagen, je ein anderer Entwurf: 5.0
+        nr += _many("09", 1, day, 4, start_id=100 * n)
+        nr.append(
+            _vote(
+                100 * n + 50, 1, f"{day}T12:00:00", 120, 80, vote_type="overall", draft=str(n + 1)
+            )
+        )
+    # vier weitere Geschäfte mit je 4.2 Punkten (höchstens drei Hauptentscheide pro Tag)
+    nr += [_overall(900 + b, b, days[3], hour=f"{8 + b}") for b in range(2, 5)]
+    nr.append(_overall(905, 5, days[0], hour="13"))
+    report = _report("nr", nr, days, {b: [] for b in range(1, 6)}, drafts=drafts)
+    week = _stack(combine_stories(5216, {"nr": report}), "week-1")
+    cards = [c for c in week["cards"] if c["type"] == "decision"]
+    # der späteste der drei gleich bewerteten Entwürfe bestimmt die Karte von Geschäft 1
+    assert [(c["businessId"], c["draft"]["number"]) for c in cards] == [
+        (1, 3), (2, 1), (3, 1), (4, 1), (5, 1),
+    ]  # fmt: skip
+    also = _card(week, "alsoDecided")["items"]
+    assert [(i["businessId"], i["draft"]["number"]) for i in also] == [(1, 2), (1, 1)]
+    assert week["cards"][0]["decided"] == 7
+
+
+def test_period_headline_shows_latest_candidate():
+    """Der punktreichste Hauptentscheid wählt Geschäft, Entwurf und Platz; gezeigt wird der
+    Kandidat des spätesten Tages im Zeitraum, auch wenn er an seinem Tag kein Hauptentscheid war
+    und weniger Punkte hat als die nächste Karte."""
+    d1, d2 = "2026-12-03", "2026-12-08"
+    drafts = {
+        1: [
+            _draft(1, _dec(d1, "NR", DIFF), _dec(d2, "SR", AGREE)),
+            _draft(2, _dec(d2, "SR", ADOPT)),
+        ]
+    }
+    nr = _many("09", 1, d1, 4) + [_overall(10, 1, d1), _overall(20, 2, d2)]  # 5.0 und 4.2
+    sr = [
+        # Entwurf 1 ohne Gegenstimmen (3.4), Entwurf 2 umstritten (4.4): Hauptentscheid des
+        # Ständerats am 8.12. ist Entwurf 2, Entwurf 1 steht dort bei den übrigen
+        _vote(30, 1, f"{d2}T10:00:00", 40, 0, council="sr", vote_type="overall"),
+        _vote(31, 1, f"{d2}T11:00:00", 30, 10, council="sr", vote_type="overall", draft="2"),
+    ]
+    doc = combine_stories(
+        5216,
+        {
+            "nr": _report("nr", nr, [d1, d2], {1: ["finance"], 2: []}, drafts=drafts),
+            "sr": _report("sr", sr, [d2], {1: ["health"]}, drafts=drafts),
+        },
+    )
+    day = _stack(doc, d2)
+    assert [(h["council"], h["businessId"], h["draft"]) for h in day["cards"][0]["headlines"]] == [
+        ("sr", 1, 2),
+        ("nr", 2, 1),
+    ]
+    assert [i["draft"]["number"] for i in _card(day, "alsoDecided")["items"]] == [1]
+
+    sofar = _stack(doc, "sofar")
+    cards = [c for c in sofar["cards"] if c["type"] == "decision"]
+    assert [(c["council"], c["businessId"], c["draft"]["number"]) for c in cards] == [
+        ("sr", 1, 1),
+        ("nr", 2, 1),
+    ]
+    first = cards[0]
+    assert (first["date"], first["basis"], first["class"]) == (d2, "official", "agreed")
+    assert (first["nextStep"], first["effort"], first["debateDay"]) == ("agreed", 2, 1)
+    assert first["vote"]["id"] == "30" and first["vote"]["result"]["yes"] == 40
+    assert first["topicFields"] == ["health"]  # Bericht des Rats des gezeigten Kandidaten
+    assert first["status"] == {
+        "class": "agreed", "council": "sr", "date": d2, "nextStep": "agreed",
+    }  # fmt: skip
+    assert sofar["cards"][0]["headlines"] == [
+        {"council": "sr", "businessId": 1, "draft": 1, "class": "agreed"},
+        {"council": "nr", "businessId": 2, "draft": 1, "class": "adopted"},
+    ]
+    also = _card(sofar, "alsoDecided")["items"]
+    assert [(i["council"], i["businessId"], i["draft"]["number"]) for i in also] == [("sr", 1, 2)]
+    assert sofar["cards"][0]["decided"] == 3
+
+    # die erste Woche endet vor dem Ständerat: dort der Nationalrat mit der Differenz
+    w1 = [c for c in _stack(doc, "week-1")["cards"] if c["type"] == "decision"]
+    assert [(c["council"], c["date"], c["class"]) for c in w1] == [("nr", d1, "difference")]
+    assert w1[0]["status"] == {
+        "class": "difference", "council": "nr", "date": d1, "nextStep": "backToOther",
+    }  # fmt: skip
+    # die zweite Woche kennt nur ihre eigenen Hauptentscheide: Entwurf 2 bestimmt die Karte
+    w2 = _stack(doc, "week-2")
+    got = [
+        (c["council"], c["businessId"], c["draft"]["number"])
+        for c in w2["cards"]
+        if c["type"] == "decision"
+    ]
+    assert got == [("sr", 1, 2), ("nr", 2, 1)]
+    assert [i["draft"]["number"] for i in _card(w2, "alsoDecided")["items"]] == [1]
+
+
+def test_period_headline_skips_later_candidate_without_vote():
+    """Gezeigt wird der späteste Kandidat mit massgeblicher Abstimmung: Spätere Kandidaten ohne
+    Abstimmung (Differenzbereinigung ohne Gesamtabstimmung) werden übersprungen, auch mit mehr
+    Punkten am selben Tag. Was zuletzt gilt, steht in status."""
+    d1, d2, d3 = "2026-12-01", "2026-12-08", "2026-12-09"
+    drafts = {
+        1: [
+            _draft(
+                1,
+                _dec(d1, "NR", ADOPT),
+                _dec(d2, "SR", DIFF),
+                _dec(d2, "NR", DIFF),
+                _dec(d3, "NR", DIFF),
+                _dec(d3, "SR", AGREE),  # ohne Abstimmung am Tag: kein Kandidat
+            )
+        ]
+    }
+    nr = (
+        _many("09", 1, d1, 4)
+        + [_overall(10, 1, d1)]  # 3 + 0.2 × 5 + 1 = 5.0
+        + _many("09", 1, d2, 10, start_id=20)  # ohne Gesamtabstimmung: Art other, 2 + 2 = 4.0
+        + _many("09", 1, d3, 10, start_id=40)  # ebenso
+    )
+    # Gesamtabstimmung ohne Gegenstimmen: 3 + 0.2 = 3.2
+    sr = [_vote(30, 1, f"{d2}T10:00:00", 40, 0, council="sr", vote_type="overall")]
+    doc = combine_stories(
+        5216,
+        {
+            "nr": _report("nr", nr, [d1, d2, d3], {1: ["finance"]}, drafts=drafts),
+            "sr": _report("sr", sr, [d2, d3], {1: ["health"]}, drafts=drafts),
+        },
+    )
+    # die Tagesstapel behalten den Entscheid ohne Abstimmung
+    late = _card(_stack(doc, d3), "decision")
+    assert (late["council"], late["class"], late["effort"], late["vote"]) == (
+        "nr", "difference", 10, None,
+    )  # fmt: skip
+    same_day = [c for c in _stack(doc, d2)["cards"] if c["type"] == "decision"]
+    assert [(c["council"], c["vote"] is None) for c in same_day] == [("nr", True), ("sr", False)]
+
+    agreed = {"class": "agreed", "council": "sr", "date": d3, "nextStep": "agreed"}
+    for sid in ("sofar", "week-2"):
+        stack = _stack(doc, sid)
+        cards = [c for c in stack["cards"] if c["type"] == "decision"]
+        assert len(cards) == 1, sid
+        card = cards[0]
+        assert (card["council"], card["date"], card["basis"], card["class"]) == (
+            "sr", d2, "official", "difference",
+        )  # fmt: skip
+        assert (card["nextStep"], card["effort"]) == ("backToOther", 1)
+        assert card["vote"]["id"] == "30" and card["vote"]["voteType"] == "overall"
+        assert card["topicFields"] == ["health"]
+        assert card["status"] == agreed
+        assert stack["cards"][0]["headlines"] == [
+            {"council": "sr", "businessId": 1, "draft": 1, "class": "difference"}
+        ]
+        assert stack["cards"][0]["decided"] == 1
+        assert "alsoDecided" not in _kinds(stack) and "finals" not in _kinds(stack)
+    # erste Woche: nur der Nationalrat mit der Gesamtabstimmung
+    w1 = [c for c in _stack(doc, "week-1")["cards"] if c["type"] == "decision"]
+    assert [(c["council"], c["date"], c["class"], c["vote"]["id"]) for c in w1] == [
+        ("nr", d1, "adopted", "10")
+    ]
+
+
+def test_period_headline_without_any_vote_shows_latest():
+    """Hat kein Kandidat des Zeitraums zum Entwurf eine massgebliche Abstimmung, gilt der des
+    spätesten Tages, bei gleichem Tag der mit mehr Punkten (hier SR vor NR); vote bleibt null."""
+    d1, d2 = "2026-12-01", "2026-12-02"
+    drafts = {1: [_draft(1, _dec(d1, "NR", DIFF), _dec(d2, "NR", DIFF), _dec(d2, "SR", DIFF))]}
+    nr = _many("09", 1, d1, 8) + _many("09", 1, d2, 2, start_id=20)  # 3.6 und 2.4
+    sr = _many("09", 1, d2, 6, council="sr")  # 3.2
+    doc = combine_stories(
+        5216,
+        {
+            "nr": _report("nr", nr, [d1, d2], {1: ["finance"]}, drafts=drafts),
+            "sr": _report("sr", sr, [d2], {1: ["health"]}, drafts=drafts),
+        },
+    )
+    for sid in ("sofar", "week-1"):
+        stack = _stack(doc, sid)
+        cards = [c for c in stack["cards"] if c["type"] == "decision"]
+        # gewählt vom Nationalrat am 1.12. (3.6 Punkte), gezeigt der Ständerat vom 2.12.
+        assert [(c["council"], c["date"], c["class"], c["effort"]) for c in cards] == [
+            ("sr", d2, "difference", 6)
+        ], sid
+        assert cards[0]["vote"] is None and cards[0]["basis"] == "official"
+        assert cards[0]["status"] == {
+            "class": "difference", "council": "sr", "date": d2, "nextStep": "backToOther",
+        }  # fmt: skip
+        assert stack["cards"][0]["headlines"] == [
+            {"council": "sr", "businessId": 1, "draft": 1, "class": "difference"}
+        ]
+        assert stack["cards"][0]["decided"] == 1 and "alsoDecided" not in _kinds(stack)
+
+
+def test_also_decided_of_a_day_has_no_limit():
+    day = "2026-12-14"
+    sr = [
+        _vote(i, i, f"{day}T10:{i:02d}:00", 30, 10, council="sr", draft=None) for i in range(1, 12)
+    ]
+    drafts = {b: [_draft(0, _dec(day, "SR", MOTION_ADOPT))] for b in range(1, 12)}
+    types = {b: "MOTION" for b in range(1, 12)}
+    report = _report("sr", sr, [day], {b: [] for b in range(1, 12)}, drafts=drafts, types=types)
+    doc = combine_stories(5216, {"sr": report})
+    assert len(_card(_stack(doc, day), "alsoDecided")["items"]) == 11
+    old = combine_stories(5216, {"sr": _with_rules(report, _old_rules())})
+    assert len(_card(_stack(old, day), "alsoDecided")["items"]) == 8
+
+
+def test_finals_per_draft_over_both_councils():
+    """Schlussabstimmungen: angenommen nur mit beiden Räten, abgelehnt mit einem Nein, sonst
+    offen. Pro Rat zählt der späteste Tag."""
+    d1, d2 = "2026-12-17", "2026-12-18"
+
+    def final(vid, bid, day, council, yes=None, no=None):
+        return _overall(vid, bid, day, council=council, yes=yes, no=no, vote_type="final")
+
+    nr = [
+        final(1, 1, d2, "nr"),
+        final(2, 2, d2, "nr", 90, 100),  # abgelehnt
+        final(4, 4, d1, "nr", 90, 100),
+        final(5, 4, d2, "nr"),  # derselbe Entwurf am späteren Tag angenommen
+        _vote(6, 1, f"{d2}T08:00:00", 120, 80),  # mehr Abstimmungen: Geschäft 1 zuerst
+    ]
+    sr = [final(11, 1, d2, "sr"), final(12, 2, d2, "sr"), final(13, 3, d2, "sr")]
+    doc = combine_stories(
+        5216,
+        {
+            "nr": _report("nr", nr, [d1, d2], {1: [], 2: [], 4: []}),
+            "sr": _report("sr", sr, [d2], {1: [], 2: [], 3: []}),
+        },
+    )
+    for sid in ("week-3", "sofar"):
+        card = _card(_stack(doc, sid), "finals")
+        assert list(card) == ["type", "scope", "items", "summary"] and card["scope"] != "day"
+        assert card["summary"] == {"adopted": 1, "rejected": 1, "pending": 2}
+        got = {i["businessId"]: (i["result"], list(i["councils"])) for i in card["items"]}
+        assert got == {
+            1: ("adopted", ["nr", "sr"]),
+            2: ("rejected", ["nr", "sr"]),
+            3: ("pending", ["sr"]),
+            4: ("pending", ["nr"]),
+        }
+        # Punkte: 1 mit 5.4, 2 und 4 mit 5.2, 3 mit 5.2; danach Geschäftsnummer
+        assert [i["businessId"] for i in card["items"]] == [1, 2, 3, 4]
+        first, second = card["items"][0], card["items"][1]
+        assert list(first) == [
+            "businessId", "number", "title", "draft", "businessType", "initiativeDecree",
+            "councils", "result",
+        ]  # fmt: skip
+        assert first["initiativeDecree"] is False
+        assert first["councils"]["sr"] == {
+            "date": d2,
+            "basis": "vote",
+            "class": "adopted",
+            "vote": {"yes": 30, "no": 10, "outcome": "accepted", "against": ["V"]},
+        }
+        assert second["councils"]["nr"]["class"] == "rejected"
+        assert second["councils"]["nr"]["vote"]["against"] == ["S"]
+        assert card["items"][3]["councils"]["nr"] == first["councils"]["nr"] | {"date": d2}
+    # Entwürfe der Schlussentscheide stehen nicht noch einmal in «ebenfalls entschieden»
+    week = _stack(doc, "week-3")
+    # (am 18.12. drei Hauptentscheide: NR 1, SR 1, NR 2; am 17.12. NR 4; Geschäft 3 nur in finals)
+    assert _kinds(week) == ["overview"] + ["decision"] * 3 + ["finals"]
+    assert [c["businessId"] for c in week["cards"][1:4]] == [1, 2, 4]
+    # Geschäft 4: Hauptentscheid am 17.12. (abgelehnt), gezeigt wird der Kandidat des 18.12.
+    assert [(c["date"], c["class"]) for c in week["cards"][1:4]] == [
+        (d2, "adopted"), (d2, "rejected"), (d2, "adopted"),
+    ]  # fmt: skip
+    assert week["cards"][3]["vote"]["id"] == "5"
+    assert week["cards"][0]["decided"] == 4
+    # Tagesstapel: dieselbe Karte für den Zeitraum {Tag}, nach den Hauptentscheiden. Die drei
+    # übrigen Kandidaten des 18.12. (NR 4, SR 2, SR 3) stehen in finals, nicht mehr in
+    # «ebenfalls entschieden».
+    last = _stack(doc, d2)
+    assert _kinds(last) == ["overview"] + ["decision"] * 3 + ["finals", "pattern"]
+    assert [(c["council"], c["businessId"]) for c in last["cards"][1:4]] == [
+        ("nr", 1), ("sr", 1), ("nr", 2),
+    ]  # fmt: skip
+    day_finals = _card(last, "finals")
+    assert day_finals == _card(week, "finals") | {"scope": "day"}
+    # am 17.12. zählt nur dieser Tag: Geschäft 4 dort abgelehnt, in der Woche offen
+    first_day = _stack(doc, d1)
+    assert _kinds(first_day) == ["overview", "decision", "finals", "pattern"]
+    only = _card(first_day, "finals")
+    assert (only["scope"], only["summary"]) == ("day", {"adopted": 0, "rejected": 1, "pending": 0})
+    assert [(i["businessId"], list(i["councils"])) for i in only["items"]] == [(4, ["nr"])]
+    assert only["items"][0]["councils"]["nr"]["date"] == d1
+    text = json.dumps(doc, ensure_ascii=False)
+    assert "meaningYes" not in text and "meaningNo" not in text
+
+
+def test_finals_class_always_from_the_final_vote():
+    """Die Klasse je Rat kommt in finals aus der Schlussabstimmung, auch mit amtlichem Beschluss
+    mit Klasse am selben Tag. Lässt sie sich nicht bestimmen, ist sie null und zählt weder als
+    angenommen noch als abgelehnt."""
+    day = "2026-12-18"
+    unclear = {"de": "Unklar", "fr": "Pas clair"}
+
+    def final(vid, bid, council, yes=None, no=None, meaning=None):
+        y, n = (120, 80) if council == "nr" else (30, 10)
+        return _vote(vid, bid, f"{day}T{8 + bid}:00:00", yes or y, no or n, council=council,
+                     vote_type="final", meaning=meaning)  # fmt: skip
+
+    tie = final(5, 5, "nr")
+    tie["result"]["outcome"] = "tie"
+    nr = [
+        final(1, 1, "nr"),  # amtlich «Zustimmung» am selben Tag
+        final(2, 2, "nr", meaning=unclear),  # amtlich, Ja-Bedeutung unklar
+        final(3, 3, "nr", meaning=unclear),
+        final(4, 4, "nr", meaning=unclear),  # ohne amtlichen Beschluss: kein Kandidat
+        tie,  # amtlich, Ergebnis weder angenommen noch abgelehnt
+    ]
+    sr = [
+        final(11, 1, "sr"),
+        final(12, 2, "sr"),
+        final(13, 3, "sr", 10, 30),  # abgelehnt
+        final(14, 4, "sr"),
+        final(15, 5, "sr"),
+    ]
+    agreed = [_draft(1, _dec(day, "NR", AGREE))]
+    doc = combine_stories(
+        5216,
+        {
+            "nr": _report("nr", nr, [day], {b: [] for b in range(1, 6)},
+                          drafts={1: agreed, 2: agreed, 3: agreed, 5: agreed}),
+            "sr": _report("sr", sr, [day], {b: [] for b in range(1, 6)}),
+        },
+    )  # fmt: skip
+    # der Tag zeigt den amtlichen Beschluss wie bisher
+    day_card = next(
+        c for c in _stack(doc, day)["cards"] if c["type"] == "decision" and c["council"] == "nr"
+    )
+    assert (day_card["businessId"], day_card["basis"], day_card["class"]) == (
+        1,
+        "official",
+        "agreed",
+    )
+    for sid in ("week-3", "sofar"):
+        stack = _stack(doc, sid)
+        finals = _card(stack, "finals")
+        items = {i["businessId"]: i for i in finals["items"]}
+        got = {
+            b: (i["result"], {c: (v["basis"], v["class"]) for c, v in i["councils"].items()})
+            for b, i in items.items()
+        }
+        assert got == {
+            1: ("adopted", {"nr": ("vote", "adopted"), "sr": ("vote", "adopted")}),
+            2: ("pending", {"nr": ("vote", None), "sr": ("vote", "adopted")}),
+            3: ("rejected", {"nr": ("vote", None), "sr": ("vote", "rejected")}),
+            4: ("pending", {"sr": ("vote", "adopted")}),
+            5: ("pending", {"nr": ("vote", None), "sr": ("vote", "adopted")}),
+        }
+        assert finals["summary"] == {"adopted": 1, "rejected": 1, "pending": 3}
+        assert list(items[2]["councils"]["nr"]) == ["date", "basis", "class", "vote"]
+        assert items[2]["councils"]["nr"]["vote"] == {
+            "yes": 120, "no": 80, "outcome": "accepted", "against": ["V"],
+        }  # fmt: skip
+        assert items[5]["councils"]["nr"]["vote"]["outcome"] == "tie"
+        # die Karte decision desselben Entwurfs behält Klasse und Grundlage ihres Tages
+        card = next(c for c in stack["cards"] if c["type"] == "decision" and c["businessId"] == 1)
+        assert (card["council"], card["basis"], card["class"]) == ("nr", "official", "agreed")
+
+
+def test_candidate_with_vote_of_another_draft_is_dropped():
+    """Parlamentarische Initiative mit Entwurf 0 (Initiative) und 1 (Erlass): Die
+    Schlussabstimmung zu Entwurf 1 ist nach der Tagesregel auch für Entwurf 0 massgeblich. Ab
+    Regeln 0.20.0 entfällt Entwurf 0 als Kandidat, wenn Entwurf 1 selbst Kandidat ist: Sonst
+    stünde dieselbe Abstimmung zweimal da. Eine Schlussabstimmung ohne zuordenbaren Entwurf zählt
+    für jeden Entwurf."""
+    day = "2026-12-18"
+    pa_iv = "PARLAMENTARISCHEINIT"
+
+    def votes(council):
+        return [
+            _overall(1, 1, day, council=council, vote_type="final"),  # Entwurf "1"
+            _vote(2, 2, f"{day}T13:00:00", 30, 10, council=council, vote_type="final", draft=None),
+        ]
+
+    drafts = {1: [_draft(0), _draft(1)], 2: [_draft(0), _draft(1)]}
+    types = {1: pa_iv, 2: pa_iv}
+
+    def reports():
+        return {
+            c: _report(c, votes(c), [day], {1: [], 2: []}, drafts=drafts, types=types)
+            for c in ("nr", "sr")
+        }
+
+    doc = combine_stories(5216, reports())
+    for sid in (day, "week-3", "sofar"):
+        stack = _stack(doc, sid)
+        assert [k for k in _kinds(stack) if k != "pattern"] == ["overview", "finals"], sid
+        finals = stack["cards"][1]
+        got = [(i["businessId"], i["draft"]["number"], i["result"]) for i in finals["items"]]
+        assert got == [(1, 1, "adopted"), (2, 0, "adopted"), (2, 1, "adopted")]
+        assert finals["summary"] == {"adopted": 3, "rejected": 0, "pending": 0}
+    assert _stack(doc, "week-3")["cards"][0]["decided"] == 3
+    # Format bis Regeln 0.19.0: Entwurf 0 bleibt Kandidat (Datei byte-gleich wie bisher)
+    old = combine_stories(5216, {c: _with_rules(r, _old_rules()) for c, r in reports().items()})
+    also = _card(_stack(old, day), "alsoDecided")["items"]
+    assert [(i["council"], i["businessId"], i["draft"]["number"]) for i in also] == [
+        ("nr", 1, 0), ("nr", 1, 1), ("nr", 2, 0), ("nr", 2, 1),
+        ("sr", 1, 0), ("sr", 1, 1), ("sr", 2, 0), ("sr", 2, 1),
+    ]  # fmt: skip
+    assert "finals" not in _kinds(_stack(old, day))
+
+
+def test_candidate_with_vote_of_another_draft_stays_when_official_or_alone():
+    """Die Regel trifft nur Kandidaten nach Abstimmung, deren anderer Entwurf selbst Kandidat ist.
+    Geschäft 1: Entwurf 0 hat am Tag einen amtlichen Beschluss und bleibt (in «ebenfalls
+    entschieden», nicht in finals: Die Schlussabstimmung gilt Entwurf 1). Geschäft 2: Entwurf 1
+    ist kein Kandidat (Ja-Bedeutung seiner Schlussabstimmung unklar), Entwurf 0 bleibt mit der
+    Gesamtabstimmung zu Entwurf 1."""
+    day = "2026-12-18"
+    pa_iv = "PARLAMENTARISCHEINIT"
+    unclear = {"de": "Annahme der geänderten Vorlage"}
+    nr = [
+        _overall(1, 1, day, vote_type="final"),
+        _vote(2, 2, f"{day}T13:00:00", 120, 80, vote_type="final", meaning=unclear),
+        _vote(3, 2, f"{day}T14:00:00", 120, 80, vote_type="overall"),
+    ]
+    drafts = {
+        1: [_draft(0, _dec(day, "NR", MOTION_ADOPT)), _draft(1)],
+        2: [_draft(0), _draft(1)],
+    }
+    doc = combine_stories(
+        5216,
+        {"nr": _report("nr", nr, [day], {1: [], 2: []}, drafts=drafts, types={1: pa_iv, 2: pa_iv})},
+    )
+    stack = _stack(doc, day)
+    assert _kinds(stack) == ["overview", "finals", "alsoDecided", "pattern"]
+    finals = stack["cards"][1]["items"]
+    assert [(i["businessId"], i["draft"]["number"]) for i in finals] == [(1, 1)]
+    also = stack["cards"][2]["items"]
+    assert [(i["businessId"], i["draft"]["number"], i["basis"], i["class"]) for i in also] == [
+        (1, 0, "official", "adopted"),
+        (2, 0, "vote", "adopted"),
+    ]
+    assert _stack(doc, "sofar")["cards"][0]["decided"] == 3
+
+
+def test_day_stack_finals_between_whole_day_and_also_decided():
+    """Tagesstapel ab Regeln 0.20.0: finals nach decision und wholeDay, vor alsoDecided. Die
+    Entwürfe der Schlussentscheide fehlen in «ebenfalls entschieden», die Hauptentscheide
+    bleiben, und Woche und Session rechnen mit denselben Kandidaten wie bisher."""
+    day = "2026-12-18"
+    accepted = {"de": "Antrag der Kommission (Annahme der Motion)"}
+    nr = _many("09", 9, day, 5)  # regulär, aber kein Kandidat: Karte «ganzer Tag»
+    sr = [_overall(b, b, day, council="sr", hour=f"{9 + b}", vote_type="final") for b in (1, 2, 3)]
+    sr += [
+        _vote(4, 4, f"{day}T14:00:00", 20, 22, council="sr", vote_type="final"),  # abgelehnt
+        _vote(5, 5, f"{day}T15:00:00", 30, 10, council="sr", draft=None, meaning=accepted),
+    ]
+
+    def reports():
+        return {
+            "nr": _report("nr", nr, [day], {9: []}),
+            "sr": _report(
+                "sr",
+                sr,
+                [day],
+                {b: [] for b in range(1, 6)},
+                drafts={5: [_draft(0)]},
+                types={5: "MOTION"},
+            ),
+        }
+
+    doc = combine_stories(5216, reports())
+    stack = _stack(doc, day)
+    assert _kinds(stack) == [
+        "overview", "decision", "decision", "decision", "wholeDay", "finals", "alsoDecided",
+        "pattern",
+    ]  # fmt: skip
+    heads = [c for c in stack["cards"] if c["type"] == "decision"]
+    # Hauptentscheide wie ohne die Karte: nach Punkten, Geschäft 4 ist der vierte Kandidat
+    assert [(c["council"], c["businessId"], c["class"]) for c in heads] == [
+        ("sr", 1, "adopted"), ("sr", 2, "adopted"), ("sr", 3, "adopted"),
+    ]  # fmt: skip
+    finals = _card(stack, "finals")
+    assert list(finals) == ["type", "scope", "items", "summary"] and finals["scope"] == "day"
+    # ohne den Nationalrat ist nichts angenommen: offen, ein Nein genügt für abgelehnt
+    assert finals["summary"] == {"adopted": 0, "rejected": 1, "pending": 3}
+    assert [(i["businessId"], i["result"]) for i in finals["items"]] == [
+        (1, "pending"), (2, "pending"), (3, "pending"), (4, "rejected"),
+    ]  # fmt: skip
+    # übrig bleibt nur der Vorstoss; Geschäft 4 steht in finals
+    also = _card(stack, "alsoDecided")
+    assert [(i["council"], i["businessId"]) for i in also["items"]] == [("sr", 5)]
+    # Woche und Session: unverändert alle fünf Entwürfe, Geschäft 4 dort ebenfalls nur in finals
+    week = _stack(doc, "week-3")
+    assert week["cards"][0]["decided"] == 5
+    assert _card(week, "finals") == finals | {"scope": "week"}
+    assert [i["businessId"] for i in _card(week, "alsoDecided")["items"]] == [5]
+    # Format bis Regeln 0.19.0: keine Karte finals, Geschäft 4 in «ebenfalls entschieden»
+    old = combine_stories(5216, {c: _with_rules(r, _old_rules()) for c, r in reports().items()})
+    old_stack = _stack(old, day)
+    assert _kinds(old_stack) == [
+        "overview", "decision", "decision", "decision", "wholeDay", "alsoDecided", "pattern",
+    ]  # fmt: skip
+    assert [i["businessId"] for i in _card(old_stack, "alsoDecided")["items"]] == [4, 5]
+
+
+def _titled(number, de=None, fr=None, it=None, *decisions):
+    return _draft(number, *decisions) | {"title": {"de": de, "fr": fr, "it": it}}
+
+
+def test_initiative_decree_from_the_draft_title():
+    """Beschluss zu einer Volksinitiative: Muster am Anfang des Titels des Entwurfs (de, fr oder
+    it, Leerraum zu einem Leerzeichen, Gross/klein egal). Gegenentwürfe, Gesetze, der Entwurf 0
+    mit dem Titel des Geschäfts und Vorstösse nie. Feld direkt nach businessType in decision,
+    alsoDecided und finals aller Stapel; im Format bis 0.19.0 gibt es das Feld nicht."""
+    day = "2026-12-18"
+    drafts = {
+        1: [
+            _titled(0, "«Für X (X-Initiative)». Volksinitiative"),
+            _titled(1, "Bundesbeschluss über die Volksinitiative «Für X (X-Initiative)»"),
+            _titled(2, "Bundesbeschluss über den Gegenentwurf zur Volksinitiative «Für X»"),
+        ],
+        # nur französisch, mit geschütztem Leerzeichen, doppeltem Leerzeichen und Grossbuchstaben
+        2: [_titled(1, None, " Arrêté\u00a0fédéral  RELATIF à l\u2019initiative populaire «Y»")],
+        # nur italienisch, mit geradem Apostroph
+        3: [_titled(1, None, None, "Decreto federale sull'iniziativa popolare federale «Z»")],
+        4: [_titled(1, "Kernenergiegesetz (Indirekter Gegenvorschlag zur Volksinitiative «V»)")],
+        5: [_draft(1) | {"title": None}],
+        6: [_titled(1, "Botschaft zur Volksinitiative «W»")],
+        7: [_titled(1, "Bundesbeschluss zur Volksinitiative «U»", None, None,
+                    _dec(day, "NR", MOTION_ADOPT))],
+        8: [_titled(1, "Bundesbeschluss über die Eidgenössische Volksinitiative «T»")],
+    }  # fmt: skip
+    nr = [
+        _overall(10, 1, day, hour="08"),
+        _vote(11, 1, f"{day}T08:30:00", 120, 80, vote_type="overall", draft="2"),
+        _vote(12, 1, f"{day}T08:40:00", 120, 80, vote_type="overall", draft="0"),
+    ]
+    nr += [_overall(20 + b, b, day, hour=f"{7 + b}", vote_type="final") for b in (2, 3)]
+    nr += [_overall(20 + b, b, day, hour=f"{7 + b}") for b in (4, 5, 6, 8)]
+    nr += [_vote(27, 7, f"{day}T16:00:00", 120, 80)]
+
+    def reports():
+        return {
+            "nr": _report(
+                "nr", nr, [day], {b: [] for b in drafts}, drafts=drafts, types={7: "MOTION"}
+            )
+        }
+
+    doc = combine_stories(5216, reports())
+    want = {
+        (1, 0): False, (1, 1): True, (1, 2): False, (2, 1): True, (3, 1): True, (4, 1): False,
+        (5, 1): False, (6, 1): True, (7, 1): False, (8, 1): True,
+    }  # fmt: skip
+    for stack in doc["stacks"]:
+        got = {}
+        for card in stack["cards"]:
+            if card["type"] == "decision":
+                items = [card]
+            elif card["type"] in ("alsoDecided", "finals"):
+                items = card["items"]
+            else:
+                continue
+            for i in items:
+                keys = list(i)
+                assert keys[keys.index("businessType") + 1] == "initiativeDecree", stack["id"]
+                key = (i["businessId"], i["draft"]["number"])
+                assert got.setdefault(key, i["initiativeDecree"]) is i["initiativeDecree"]
+        assert got == want, stack["id"]
+    stack = _stack(doc, day)
+    assert {c["type"] for c in stack["cards"]} >= {"decision", "finals", "alsoDecided"}
+    also = _card(stack, "alsoDecided")["items"][0]
+    assert list(also) == [
+        "council", "businessId", "number", "title", "draft", "businessType", "initiativeDecree",
+        "basis", "class", "yesMeans", "vote",
+    ]  # fmt: skip
+    # die Muster stehen nicht im Kopf, nur die Zahlenwerte der Regeln
+    assert "initiativeDecreePatterns" not in doc["rules"]
+    # Format bis Regeln 0.19.0: kein Feld
+    old = combine_stories(5216, {c: _with_rules(r, _old_rules()) for c, r in reports().items()})
+    assert "initiativeDecree" not in json.dumps(old)
+
+
+def test_status_next_step():
+    """Stand am letzten Tag des Zeitraums mit nächstem Schritt aus Sicht des Rats, der zuletzt
+    entschieden hat."""
+    d1, d2 = "2026-12-01", "2026-12-09"
+    drafts = {
+        1: [_draft(1, _dec(d1, "NR", ADOPT), _dec(d2, "SR", DIFF))],
+        2: [_draft(1, _dec(d1, "NR", ADOPT), _dec(d2, "SR", ADOPT))],
+        3: [_draft(1, _dec(d1, "NR", ADOPT), _dec(d2, None, ADOPT))],
+        4: [_draft(1, _dec(d1, "NR", ADOPT), _dec(d2, "SR", DEBATE))],
+        5: [_draft(1, _dec(d1, "NR", ADOPT), _dec("2026-12-10", "SR", AGREE))],
+    }
+    nr = [_overall(b, b, d1, hour=f"{9 + b}") for b in range(1, 6)]
+    sr = [_vote(20, 9, f"{d2}T09:00:00", 30, 10, council="sr")]
+    doc = combine_stories(
+        5216,
+        {
+            "nr": _report("nr", nr, [d1], {b: [] for b in range(1, 6)}, drafts=drafts),
+            "sr": _report("sr", sr, [d2], {9: []}),
+        },
+    )
+
+    def status(sid):
+        cards = _stack(doc, sid)["cards"]
+        found = {c["businessId"]: c["status"] for c in cards if c["type"] == "decision"}
+        for c in cards:
+            if c["type"] == "alsoDecided":
+                found |= {i["businessId"]: i["status"] for i in c["items"]}
+        return found
+
+    week = {"class": "adopted", "council": "nr", "date": d1, "nextStep": "otherCouncil"}
+    assert status("week-1") == {b: week for b in range(1, 6)}
+    assert status("sofar") == {
+        1: {"class": "difference", "council": "sr", "date": d2, "nextStep": "backToOther"},
+        # beide Räte haben beschlossen: kein nächster Schritt
+        2: {"class": "adopted", "council": "sr", "date": d2, "nextStep": None},
+        # Beschluss ohne Rat: kein nächster Schritt
+        3: {"class": "adopted", "council": None, "date": d2, "nextStep": None},
+        # Beschluss ohne Klasse und Beschluss nach dem letzten Tag zählen nicht
+        4: week,
+        5: week,
+    }
+    # die zweite Woche hat Sitzungstag und Abstimmung, aber keinen Kandidaten
+    empty = _stack(doc, "week-2")
+    assert _kinds(empty) == ["overview"]
+    assert (empty["cards"][0]["decided"], empty["cards"][0]["headlines"]) == (0, [])
+    assert empty["cards"][0]["councils"] == {
+        "nr": {"sitting": False, "days": 0, "votes": 0},
+        "sr": {"sitting": True, "days": 1, "votes": 1},
+    }
+    assert _ids(doc) == [d2, d1, "week-2", "week-1", "sofar"]
+
+
+def test_older_rules_keep_the_old_format():
+    """Berichte mit Regeln vor 0.20.0 (ohne max_week_decisions): keine Wochen, Stapel «bisher»
+    mit sessionDecisions, «ebenfalls entschieden» mit Obergrenze, Stand ohne nächsten Schritt."""
     d1, d2 = "2026-12-01", "2026-12-10"
     nr = _many("08", 1, d1, 3, start_id=10) + [
-        _vote(1, 1, f"{d1}T09:00:00", 120, 80, vote_type="overall")
-    ]
+        _vote(1, 1, f"{d1}T09:00:00", 120, 80, vote_type="overall"),
+        _vote(2, 1, f"{d1}T09:10:00", 190, 5, vote_type="overall", draft="2",
+              groups={"S": (40, 0), "G": (20, 0), "V": (60, 0)}),
+        _vote(3, 1, f"{d1}T09:20:00", 190, 5, vote_type="overall", draft="3",
+              groups={"S": (40, 0), "G": (20, 0), "V": (60, 0)}),
+    ]  # fmt: skip
     sr = [_vote(2, 1, f"{d2}T09:00:00", 30, 10, council="sr", vote_type="overall")]
-    drafts = {1: [_draft(1, _dec(d1, "NR", ADOPT), _dec(d2, "SR", DIFF))]}
-    doc = _two(nr, sr, d2, nr_drafts=drafts, sr_drafts=drafts, days=[d1, d2])
+    drafts = {
+        1: [_draft(1, _dec(d1, "NR", ADOPT), _dec(d2, "SR", DIFF)),
+            _draft(2, _dec(d1, "NR", ADOPT)), _draft(3, _dec(d1, "NR", ADOPT))]
+    }  # fmt: skip
+    rules = _old_rules(max_also=1)
+    reports = {
+        "nr": _with_rules(_report("nr", nr, [d1, d2], {1: ["finance"]}, drafts=drafts), rules),
+        "sr": _with_rules(_report("sr", sr, [d1, d2], {1: ["health"]}, drafts=drafts), rules),
+    }
+    doc = combine_stories(5216, reports)
+    assert doc["rulesVersion"] == "0.19.0"
+    assert (doc["rules"]["maxAlso"], doc["rules"]["maxSessionDecisions"]) == (1, 8)
+    assert "maxWeekDecisions" not in doc["rules"]
+    assert _ids(doc) == [d2, d1, "sofar"]
+    assert all("week" not in s for s in doc["stacks"])
+    # zwei übrige Entwürfe, max_also 1
+    assert len(_card(_stack(doc, d1), "alsoDecided")["items"]) == 1
     s = _stack(doc, "sofar")
     assert _kinds(s) == ["overview", "sessionDecisions", "pattern"]
     items = s["cards"][1]["items"]
-    # derselbe Entwurf zweimal Hauptentscheid: ein Eintrag (NR 4.8 Punkte vor SR 4.2)
+    # derselbe Entwurf zweimal Hauptentscheid: ein Eintrag (NR 5.6 Punkte vor SR 4.2)
     assert len(items) == 1
     assert (items[0]["council"], items[0]["date"], items[0]["class"]) == ("nr", d1, "adopted")
     assert items[0]["status"] == {"class": "difference", "council": "sr", "date": d2}
     assert all(c["scope"] == "sofar" for c in s["cards"])
-    assert "headlines" not in s["cards"][0]
+    assert list(s["cards"][0]) == ["type", "scope", "sittingDay", "week", "weeks", "councils"]
+    assert s["cards"][0]["councils"] == {"nr": {"sitting": True}, "sr": {"sitting": True}}
+    # dieselben Berichte mit den aktuellen Regeln: neues Format
+    for r in reports.values():
+        del r["source"]["rules"]
+    new = combine_stories(5216, reports)
+    assert _ids(new) == [d2, d1, "week-2", "week-1", "sofar"]
+    assert "sessionDecisions" not in _kinds(_stack(new, "sofar"))
+    assert new["rulesVersion"] == load_rules().version
 
 
 def _patterns():
@@ -549,6 +1398,7 @@ def test_written_deterministic_and_old_removed(tmp_path):
     doc = json.loads(first)
     assert doc["kind"] == "stories" and doc["rules"]["quietBelow"] == 5
     assert doc["rules"]["maxDecisions"] == 3 and "minDayCards" not in doc["rules"]
+    assert [s["id"] for s in doc["stacks"]] == [day, "week-2", "sofar"]
     assert doc["councils"]["nr"]["seats"]["other"] == 80
 
 

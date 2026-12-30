@@ -7,7 +7,8 @@
 // Erfasst werden, wie auf «Über uns» beschrieben: Seitenaufrufe mit Adresse (nur der Pfad, ohne
 // Suchparameter wie ?thema=) und Titel, Klicks auf Links zu anderen Websites und auf Downloads.
 // Keine Cookies (disableCookies), Do Not Track und Global Privacy Control werden respektiert,
-// eingebettete Seiten (?theme=, ?embed= oder in einem iframe) zählen nicht. Kein Heartbeat,
+// eingebettete Seiten (?theme=, ?embed= oder in einem iframe) und die Aufnahme-Ansicht der Stories
+// (?aufnahme=) zählen nicht. Kein Heartbeat,
 // keine Benutzer-ID, keine Formulare, keine eigenen Ereignisse.
 
 type Command = unknown[]
@@ -40,7 +41,7 @@ function framed(): boolean {
 // Tracking wünschen, laden Matomo gar nicht erst. Exportiert für die Probe (scripts/embed.test.mjs).
 export function allowed(): boolean {
   const q = new URLSearchParams(location.search)
-  if (q.has('theme') || q.has('embed') || framed()) return false
+  if (q.has('theme') || q.has('embed') || q.has('aufnahme') || framed()) return false
   if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return false
   return true
 }

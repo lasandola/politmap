@@ -21,10 +21,11 @@
     "VorlagenDebate (Schema 1.16.0, docs/texte.md «Kurzbeschriebe zu Vorlagen», Export Punkt 7): council und date einer Debatte nur zusammen und nur gültig, sonst fehlen beide; das prüft checks/vorlagen.py (vorlagen_source).",
     "stand (stand-<id>.json) und openBusinesses (<rat>-leg<n>-open.json), Schema 1.17.0, Regeln 0.18.0: docs/methode.md «Stand heute je Vorlage und Vorstoss»; state decided, agreed, open, mandate, closed, failed, recommendation; next NR, SR, conciliation, finalVote, committee oder null; Zustände und Fassungen prüft checks (eigener Auftrag).",
     "sessionIndex (index.json), Schema 1.18.0: Liste der Sessionen beider Räte ohne kind; leer im Repo (Platzhalter). Dazu genauere Typen: Geschäftstyp in businesses/<k>.json, Zeilen des Suchindex, number, title und result der Stories.",
+    "Stories, Schema 1.19.0 (Regeln 0.20.0, docs/methode.md «Zwei Formate»): Stapel nach kind und Karten nach type, wo nötig nach scope, je mit eigenen Pflichtfeldern (variants: {by: Feld, of: Wert -> Objekt}; ein unbekannter Wert ist schema_variant). Woche und Session ab 0.20.0: overview mit days, from, decided, decision und alsoDecided mit date und status samt nextStep, finals mit councils, result und summary; class je Rat in finals kommt immer aus der Schlussabstimmung und ist null, wenn sie keine Klasse ergibt (Nachschärfung vom 30.12.2026). overview/sofar gilt für beide Formate und führt diese Felder darum als erlaubt; sessionDecisions und rules.maxAlso nur bis 0.19.0, rules.maxWeekDecisions ab 0.20.0. Die Kartentypen bis Regeln 0.14.0 stehen nicht mehr im Schema. Nachschärfung vom 30.12.2026, nur im Format ab 0.20.0: finals auch im Tagesstapel (scope day); initiativeDecree (boolean, Beschluss zu einer Volksinitiative) ist Pflicht, wo es nur dieses Format gibt (decision und Einträge von alsoDecided in Woche und Session, jeder Eintrag von finals), und erlaubt in decision und alsoDecided des Tagesstapels, die es auch im Format bis 0.19.0 gibt; dort verlangt checks/stories.py das Feld nach dem Format der Regeln (stories_mismatch).",
     "tests/test_checks_schema.py vergleicht jede Dateiart auf jeder Ebene mit web/src/data/types.ts; begründete Abweichungen stehen dort.",
     "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
   ],
-  "version": "1.18.0",
+  "version": "1.19.0",
   "files": {
     "session": "SessionReport",
     "legislature": "LegislatureReport",
@@ -950,14 +951,13 @@
         "quietBelow": "number",
         "scaleDigits": "number",
         "maxDecisions": "number",
-        "maxAlso": "number",
         "maxSessionDecisions": "number",
         "kindWeights": "{}number",
         "effortWeight": "number",
         "effortCap": "number",
         "contestedWeight": "number"
       },
-      "optional": {"minDayCards": "number"}
+      "optional": {"maxAlso": "number", "maxWeekDecisions": "number", "minDayCards": "number"}
     },
     "StoriesCouncil": {
       "required": {
@@ -976,33 +976,85 @@
       "required": {"code": "string", "abbr": "#LocalizedText", "seats": "number"}
     },
     "StoriesStack": {
+      "variants": {
+        "by": "kind",
+        "of": {"day": "StoriesDayStack", "week": "StoriesWeekStack", "sofar": "StoriesDayStack"}
+      }
+    },
+    "StoriesDayStack": {
       "required": {"id": "string", "kind": "string", "date": "string", "cards": "[]#StoriesCard"}
     },
+    "StoriesWeekStack": {
+      "extends": "StoriesDayStack",
+      "required": {"week": "number"}
+    },
     "StoriesCard": {
-      "required": {"type": "string", "scope": "string"},
-      "optional": {
+      "variants": {
+        "by": "type",
+        "of": {
+          "overview": "StoriesOverview",
+          "decision": "StoriesDecision",
+          "wholeDay": "StoriesWholeDay",
+          "alsoDecided": "StoriesAlsoDecided",
+          "finals": "StoriesFinals",
+          "sessionDecisions": "StoriesSessionDecisions",
+          "pattern": "StoriesPattern"
+        }
+      }
+    },
+    "StoriesOverview": {
+      "variants": {
+        "by": "scope",
+        "of": {
+          "day": "StoriesDayOverview",
+          "week": "StoriesPeriodOverview",
+          "sofar": "StoriesSofarOverview"
+        }
+      }
+    },
+    "StoriesOverviewBase": {
+      "required": {
+        "type": "string",
+        "scope": "string",
         "sittingDay": "number",
         "week": "number",
-        "weeks": "number",
-        "field": "string",
-        "council": "string",
-        "vote": "#StoriesVote|null",
-        "councils": "{}(#StoriesCardCouncil|[]string|number)",
-        "headlines": "[]#StoriesHeadline",
-        "businessId": "number",
-        "number": "string",
-        "title": "#LocalizedText",
-        "draft": "#StoriesDraft",
-        "businessType": "#BusinessType|null",
-        "basis": "string",
-        "class": "string",
-        "yesMeans": "string|null",
-        "nextStep": "string|null",
-        "effort": "number",
-        "debateDay": "number",
-        "topicFields": "[]string",
-        "items": "[]#StoriesItem"
+        "weeks": "number"
       }
+    },
+    "StoriesDayOverview": {
+      "extends": "StoriesOverviewBase",
+      "required": {"councils": "{}#StoriesSitting", "headlines": "[]#StoriesHeadline"}
+    },
+    "StoriesPeriodOverview": {
+      "extends": "StoriesOverviewBase",
+      "required": {
+        "days": "number",
+        "from": "string",
+        "decided": "number",
+        "councils": "{}#StoriesPeriodSitting",
+        "headlines": "[]#StoriesHeadline"
+      }
+    },
+    "StoriesSofarOverview": {
+      "extends": "StoriesOverviewBase",
+      "required": {"councils": "{}#StoriesSofarSitting"},
+      "optional": {
+        "days": "number",
+        "from": "string",
+        "decided": "number",
+        "headlines": "[]#StoriesHeadline"
+      }
+    },
+    "StoriesSitting": {
+      "required": {"sitting": "boolean"}
+    },
+    "StoriesPeriodSitting": {
+      "extends": "StoriesSitting",
+      "required": {"days": "number", "votes": "number"}
+    },
+    "StoriesSofarSitting": {
+      "extends": "StoriesSitting",
+      "optional": {"days": "number", "votes": "number"}
     },
     "StoriesHeadline": {
       "required": {"council": "string", "businessId": "number", "draft": "number|null", "class": "string"}
@@ -1010,51 +1062,167 @@
     "StoriesDraft": {
       "required": {"number": "number|null", "title": "#DraftText|null"}
     },
-    "StoriesItem": {
+    "StoriesBusiness": {
       "required": {
-        "council": "string",
         "businessId": "number",
         "number": "string",
         "title": "#LocalizedText",
         "draft": "#StoriesDraft",
-        "businessType": "#BusinessType|null",
-        "basis": "string",
-        "class": "string"
-      },
-      "optional": {
-        "vote": "#StoriesItemVote|null",
-        "yesMeans": "string|null",
-        "date": "string",
-        "status": "#StoriesStatus|null"
+        "businessType": "#BusinessType|null"
       }
     },
-    "StoriesItemVote": {
-      "required": {"yes": "number", "no": "number", "outcome": "string", "against": "[]string"}
+    "StoriesDecision": {
+      "variants": {
+        "by": "scope",
+        "of": {
+          "day": "StoriesDayDecision",
+          "week": "StoriesPeriodDecision",
+          "sofar": "StoriesPeriodDecision"
+        }
+      }
     },
-    "StoriesStatus": {
-      "required": {"class": "string", "council": "string|null", "date": "string|null"}
+    "StoriesDayDecision": {
+      "extends": "StoriesBusiness",
+      "required": {
+        "type": "string",
+        "scope": "string",
+        "council": "string",
+        "basis": "string",
+        "class": "string",
+        "yesMeans": "string|null",
+        "nextStep": "string|null",
+        "effort": "number",
+        "debateDay": "number",
+        "topicFields": "[]string",
+        "vote": "#StoriesVote|null"
+      },
+      "optional": {"initiativeDecree": "boolean"}
     },
-    "StoriesCardCouncil": {
-      "optional": {
-        "sitting": "boolean",
-        "votes": "number",
-        "businesses": "number",
-        "perBusiness": "[]#StoriesPerBusiness",
-        "counted": "number",
-        "minVotes": "number",
-        "belowMinimum": "boolean",
-        "top": "#StoriesTop|null",
-        "other": "#StoriesOther",
+    "StoriesPeriodDecision": {
+      "extends": "StoriesDayDecision",
+      "required": {"initiativeDecree": "boolean", "date": "string", "status": "#StoriesStatus|null"}
+    },
+    "StoriesWholeDay": {
+      "variants": {"by": "scope", "of": {"day": "StoriesWholeDayCard"}}
+    },
+    "StoriesWholeDayCard": {
+      "required": {"type": "string", "scope": "string", "councils": "{}#StoriesWholeDayCouncil"}
+    },
+    "StoriesWholeDayCouncil": {
+      "required": {
         "businessId": "number",
         "number": "string",
         "title": "#LocalizedText",
+        "votes": "number",
         "debateDay": "number",
         "debateDays": "number",
         "closest": "#StoriesVote|null"
       }
     },
-    "StoriesPerBusiness": {
-      "required": {"businessId": "number", "votes": "number"}
+    "StoriesAlsoDecided": {
+      "variants": {
+        "by": "scope",
+        "of": {
+          "day": "StoriesDayAlso",
+          "week": "StoriesPeriodAlso",
+          "sofar": "StoriesPeriodAlso"
+        }
+      }
+    },
+    "StoriesDayAlso": {
+      "required": {"type": "string", "scope": "string", "items": "[]#StoriesAlsoItem"}
+    },
+    "StoriesPeriodAlso": {
+      "required": {"type": "string", "scope": "string", "items": "[]#StoriesPeriodAlsoItem"}
+    },
+    "StoriesAlsoItem": {
+      "extends": "StoriesBusiness",
+      "required": {
+        "council": "string",
+        "basis": "string",
+        "class": "string",
+        "yesMeans": "string|null",
+        "vote": "#StoriesItemVote|null"
+      },
+      "optional": {"initiativeDecree": "boolean"}
+    },
+    "StoriesPeriodAlsoItem": {
+      "extends": "StoriesAlsoItem",
+      "required": {"initiativeDecree": "boolean", "date": "string", "status": "#StoriesStatus|null"}
+    },
+    "StoriesItemVote": {
+      "required": {"yes": "number", "no": "number", "outcome": "string", "against": "[]string"}
+    },
+    "StoriesStatus": {
+      "extends": "StoriesSessionStatus",
+      "required": {"nextStep": "string|null"}
+    },
+    "StoriesSessionStatus": {
+      "required": {"class": "string", "council": "string|null", "date": "string|null"}
+    },
+    "StoriesFinals": {
+      "variants": {
+        "by": "scope",
+        "of": {"day": "StoriesFinalsCard", "week": "StoriesFinalsCard", "sofar": "StoriesFinalsCard"}
+      }
+    },
+    "StoriesFinalsCard": {
+      "required": {
+        "type": "string",
+        "scope": "string",
+        "items": "[]#StoriesFinalItem",
+        "summary": "#StoriesFinalsSummary"
+      }
+    },
+    "StoriesFinalItem": {
+      "extends": "StoriesBusiness",
+      "required": {
+        "initiativeDecree": "boolean",
+        "councils": "{}#StoriesFinalCouncil",
+        "result": "string"
+      }
+    },
+    "StoriesFinalCouncil": {
+      "required": {
+        "date": "string",
+        "basis": "string",
+        "class": "string|null",
+        "vote": "#StoriesItemVote"
+      }
+    },
+    "StoriesFinalsSummary": {
+      "required": {"adopted": "number", "rejected": "number", "pending": "number"}
+    },
+    "StoriesSessionDecisions": {
+      "variants": {"by": "scope", "of": {"sofar": "StoriesSessionDecisionsCard"}}
+    },
+    "StoriesSessionDecisionsCard": {
+      "required": {"type": "string", "scope": "string", "items": "[]#StoriesSessionItem"}
+    },
+    "StoriesSessionItem": {
+      "extends": "StoriesBusiness",
+      "required": {
+        "council": "string",
+        "date": "string",
+        "basis": "string",
+        "class": "string",
+        "status": "#StoriesSessionStatus|null"
+      }
+    },
+    "StoriesPattern": {
+      "variants": {"by": "scope", "of": {"sofar": "StoriesPatternCard"}}
+    },
+    "StoriesPatternCard": {
+      "required": {"type": "string", "scope": "string", "councils": "{}#StoriesPatternCouncil"}
+    },
+    "StoriesPatternCouncil": {
+      "required": {
+        "counted": "number",
+        "minVotes": "number",
+        "belowMinimum": "boolean",
+        "top": "#StoriesTop|null",
+        "other": "#StoriesOther"
+      }
     },
     "StoriesVote": {
       "required": {

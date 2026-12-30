@@ -326,6 +326,11 @@ Objekten (u. a. `source`, `groups[]`, `votes[]`, `businesses{}`, `patterns`, `Sc
 (`string`, `number`, `boolean`, `null`, `object`, `array`, Listen `[]X`, Zuordnungen `{}X`,
 Varianten `A|B`). Grundlage sind `web/src/data/types.ts` und echte Exporte; wo der Export mehr
 hat als `types.ts`, gilt der Export (die Fälle stehen in `KNOWN`, siehe unten).
+Ein Objekt kann statt eigener Felder Varianten nach dem Wert eines Felds haben
+(`variants: {by: Feld, of: Wert -> Objekt}`, auch verschachtelt): So hat jeder Stapel der Stories
+(`kind`) und jede Karte (`type`, wo nötig dazu `scope`) ihre eigenen Pflichtfelder. Ein
+unbekannter Wert ist `schema_variant`, das Objekt wird dann nicht weiter geprüft; im Pfad eines
+Befunds steht die Variante (`stacks[week].cards[decision/week].date`).
 Felder, die `types.ts` als optional führt, die der aktuelle Regelstand aber immer schreibt
 (`patterns`, `headline`, `displayOrder`, `updates` u. a.), sind Pflicht.
 
@@ -335,9 +340,19 @@ Feldnamen, Pflicht oder optional, Grundtyp samt `null`. Begründete Abweichungen
 `OPTIONAL_FOR_OLDER_EXPORTS`; der Vergleich ist genau, auch ein überholter Eintrag macht den Test
 rot. Ein neuer Typ, eine neue Dateiart oder ein Objekt, das nirgends verglichen wird, ebenso. Der
 Leser kennt nur die TypeScript-Formen, die `types.ts` braucht, und bricht bei jeder anderen ab.
-Das Schema kennt für die Karten der Stories nur ein gemeinsames Objekt. Welche Felder zu welcher
-Karte gehören, steht darum in `CARD_FIELDS`, verglichen mit `types.ts` und mit den Karten, die
-`stories.py` nachrechnet. Die Spalten einer Zeile im Suchindex (die Website liest nach Position)
+Die Karten der Stories führt das Schema je Typ und Ausschnitt als eigenes Objekt (Schema 1.19.0),
+`types.ts` je Typ. Welche Felder zu welcher Karte gehören, steht zusätzlich in `CARD_FIELDS`,
+verglichen mit `types.ts`, mit dem Schema und mit den Karten beider Formate, die `stories.py`
+nachrechnet. Schema und `types.ts` stimmen bei den Karten bis auf eine Stelle überein (`yesMeans`
+Pflicht, Stand der Liste `sessionDecisions` ohne `nextStep`, Stand der Zeiträume mit `nextStep`
+als Pflicht, in `finals` je Rat `class` auch `null`, `vote` nie `null`). Die Ausnahme ist
+`initiativeDecree` in den Einträgen von `finals`: in `types.ts` optional, im Schema Pflicht, weil es
+die Karte nur im Format ab Regeln 0.20.0 gibt (`CARD_REQUIRED_IN_SCHEMA`); `CARD_KNOWN` ist gleich
+`KNOWN`. In `decision` und in den Einträgen von `alsoDecided` ist `initiativeDecree` in Woche und
+Session Pflicht und im Tagesstapel nur erlaubt: Diese Karten gibt es auch im Format bis 0.19.0,
+und das Schema kennt das Format der Datei nicht. Dort verlangt (ab 0.20.0) oder verbietet (bis
+0.19.0) `stories.py` das Feld nach den Regeln (`stories_mismatch`). Die Kartentypen bis Regeln 0.14.0 stehen
+nicht mehr im Schema. Die Spalten einer Zeile im Suchindex (die Website liest nach Position)
 stehen mit Typ in `SEARCH_COLUMNS`, verglichen mit `types.ts` und `COLUMNS` in `search.py`.
 Nicht verglichen: Werte fester Listen (`'yes' | 'no'`; das Schema führt sie als `string`; nur
 `kind` wird geprüft) und vertauschte Spalten mit gleichem Typ (`number`, `title`, `type`), weil
@@ -525,7 +540,68 @@ Was nicht oder anders verglichen wird:
   Entwurf (`cards[decision/day/nr/20260023/9]`). Fehlt `drafts` in einem Eintrag, gilt die Liste als
   leer. `stories.min_day_cards` wird nicht mehr gelesen; Dateien im Format vor 0.15.0 prüft dieser
   Stand nicht mehr, sie weichen schon im Kopf ab. Das Schema ist streng, wenn `rulesVersion` der
-  Datei der aktuelle Regelstand ist.
+  Datei der aktuelle Regelstand oder der des verwendeten Blocks ist.
+- Stories, zwei Formate (methode.md «Zwei Formate»): Der Block `stories` der Regeln der Legislatur
+  entscheidet, nicht die Version. Mit `max_week_decisions` (ab Regeln 0.20.0) rechnet die Prüfung
+  Tagesstapel ohne Obergrenze, einen Stapel pro Woche (`stacks[week-<n>]`) und den Stapel der
+  Session mit `overview`, `decision`, `finals`, `alsoDecided` und `pattern` nach; ohne den Schlüssel
+  das Format bis 0.19.0 mit `max_also` und `sessionDecisions`. Fehlen beide Schlüssel, ist eine
+  Datei `stories_input`. Steht die Datei im anderen Format als ihre Regeln verlangen, meldet die
+  Prüfung nur `stories_layout` und vergleicht die Stapel nicht einzeln.
+- Stories, Nachschärfung vom 30.12.2026 (nur im Format mit `max_week_decisions`; methode.md
+  «Fremde Abstimmung», Karte 4 des Tagesstapels, «Beschluss zu einer Volksinitiative»):
+  Ein Kandidat nach Abstimmung (`basis` `vote`), dessen massgebliche Abstimmung einem anderen
+  Entwurf desselben Geschäfts gilt, entfällt, wenn dieser Entwurf am selben Tag im selben Rat
+  Kandidat ist; geprüft einmal nach Schritt 8, vor Rangfolge, Hauptentscheiden, `decided` und
+  allen Karten. Steht er im Export doch in einer Liste, ist das `stories_items` (erwartet
+  `keine`, im Export `["nr/20220405/0"]`). Der Tagesstapel hat die Karte `finals` (`scope`
+  `day`, Zeitraum = der Tag) nach `decision` und `wholeDay`; `alsoDecided` des Tages steht ohne
+  die Kandidaten, deren (Geschäft, Stelle i) in `finals` steht. Hauptentscheide und die
+  Kandidaten für Woche und Session bleiben ungefiltert. `initiativeDecree` steht direkt nach
+  `businessType` in jeder Karte `decision` und jedem Eintrag von `alsoDecided` und `finals`:
+  bei einem Vorstoss `false`, sonst der Titel des Entwurfs in de, fr und it in Vergleichsform
+  gegen `stories.initiative_decree_patterns` (Treffer am Anfang, Gross/klein egal, eine Sprache
+  genügt), in `finals` aus dem Bericht des NR, wenn er dort einen Kandidaten hat, sonst des SR.
+  Ein falscher, fehlender oder (Format bis 0.19.0) überzähliger Wert ist `stories_mismatch`.
+  Fehlt dem Block mit `max_week_decisions` die Liste, ist sie keine Liste oder ein Eintrag kein
+  gültiger regulärer Ausdruck (auch kein Text), ist eine Datei `stories_input`: Es gibt keinen
+  Rückfall auf «kein Treffer». Im Format bis 0.19.0 wird die Liste nicht gelesen.
+- Stories, Listen in Karten (`items` von `alsoDecided`, `finals`, `sessionDecisions`, dazu
+  `headlines`): Einträge werden nach Rat, Geschäft und Nummer des Entwurfs einander zugeordnet,
+  nicht nach Stelle (`items[sr/20260023/14].status.nextStep`, in `finals` ohne Rat
+  `items[20260051/1].result`). Fehlt einer, ist einer zu viel oder stimmt die Folge nicht, ist das
+  `stories_items` mit den Einträgen nur einer Seite bzw. der ersten abweichenden Stelle; die
+  übrigen Einträge werden trotzdem Feld für Feld verglichen.
+- Stories, Hauptentscheide von Woche und Session (methode.md «Hauptentscheide von P», Stand der
+  Nachschärfungen vom 30.12.2026), in drei getrennten Schritten nachgerechnet (`period_mains`):
+  Rangfolge aller Tages-Hauptentscheide des Zeitraums; Auswahl je Geschäft (`businessId`) nur der
+  erste Eintrag, die Obergrenze zählt Geschäfte; Anzeige mit dem spätesten Kandidaten des
+  Zeitraums zum gewählten Entwurf, der eine massgebliche Abstimmung hat (ohne solchen der
+  späteste überhaupt), bei gleichem Tag mehr Punkte, dann NR vor SR. Karte und `headlines`
+  tragen die Werte des gezeigten Kandidaten an seinem Tag, `status` den Stand am letzten Tag.
+  Weicht der Export in der Auswahl oder im gezeigten Kandidaten ab, ist das `stories_cards`
+  (Rat, Geschäft und Entwurf stehen im Namen der Karte), bei gleichem Kandidaten mit anderem
+  Wert `stories_mismatch`. `stories_cards` nennt wie `stories_items` nur die Karten einer Seite
+  (erwartet `["decision/sofar/sr/20260042/1"]`, im Export `["decision/sofar/nr/20260042/1"]`)
+  bzw. bei gleicher Auswahl die erste Stelle mit anderer Folge (`cards[3]`).
+- Stories, `finals`: `basis` ist immer `vote`, `class` je Rat die Klasse aus der
+  Schlussabstimmung (Ja-Bedeutung und `outcome`), auch wenn der Kandidat am selben Tag einen
+  amtlichen Beschluss mit Klasse hat; ohne Ja-Bedeutung oder mit anderem `outcome` ist `class`
+  `null` und zählt für `result` nicht. Die Karten `decision` und `alsoDecided` behalten Klasse
+  und `basis` des Kandidaten.
+- Stories, Stellen der Methode, die die echten Daten der Legislatur 52 nicht berühren (nur mit
+  Testdaten geprüft, `tests/test_checks_stories.py` von Hand und `tests/test_checks_end_to_end.py`
+  mit der Pipeline): «(Geschäft, Stelle i)» ist die Stelle in `drafts` des Berichts des
+  jeweiligen Rats, auch wenn die Listen beider Räte verschieden wären; ein Schlussentscheid mit
+  amtlichem Beschluss am Tag der Schlussabstimmung und `class` `null` in `finals` (in der
+  Legislatur 52 hat kein Kandidat der Art `final` `basis` `official`); `result` `adopted`
+  verlangt einen Eintrag mit `adopted` aus jedem Rat aus `config/councils.yaml`. Aus der
+  Nachschärfung vom 30.12.2026: ein Kandidat nach Abstimmung mit fremder Abstimmung, dessen
+  anderer Entwurf am Tag kein Kandidat ist, bleibt (in der Legislatur 52 haben alle, die
+  bleiben, `basis` `official`); ein übriger Kandidat, dessen Entwurf in `finals` des Tages
+  steht, während sein Rat in `councils` des Eintrags fehlt, steht nicht in `alsoDecided`;
+  `initiativeDecree` mit einem Treffer in nur einer Sprache, mit verschiedenen Titeln in den
+  Berichten beider Räte oder mit einem Titel, der kein Objekt ist.
 
 ## Dringlichkeit in beiden Räten
 

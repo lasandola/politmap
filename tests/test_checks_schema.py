@@ -10,7 +10,14 @@ import re
 from pathlib import Path
 
 import pytest
-from test_checks_stories import _folder, _load, _reports
+from test_checks_stories import (
+    _folder,
+    _load,
+    _old_format,
+    _picks_reports,
+    _reports,
+    _weeks_reports,
+)
 from ts_contract import (
     NOT_IN_SCHEMA,
     NOT_IN_TYPES,
@@ -41,7 +48,13 @@ from checks.verify import run
 TYPES_TS = Path("web/src/data/types.ts")
 SCHEMA = ExportSchema()
 CURRENT = load_rules().version
-CODES = {"schema_missing_key", "schema_unknown_key", "schema_type", "schema_person_key"}
+CODES = {
+    "schema_missing_key",
+    "schema_unknown_key",
+    "schema_type",
+    "schema_variant",
+    "schema_person_key",
+}
 
 
 # Datenvertrag aus types.ts: jede Dateiart, jede Ebene (tests/ts_contract.py) ---------------
@@ -80,7 +93,7 @@ OPTIONAL_FOR_OLDER_EXPORTS = {
     "SessionReport": "lastVoteAt",
     "ShardBusiness": "stand standAsOf",
     "ShardBusinessEntry": "topicFields",
-    "StoriesRules": "contestedWeight effortCap effortWeight kindWeights maxAlso maxDecisions "
+    "StoriesRules": "contestedWeight effortCap effortWeight kindWeights maxDecisions "
     "maxSessionDecisions",
     "Vote": "pattern",
 }
@@ -91,11 +104,6 @@ KNOWN = {
 } | {
     # erlaubt, aber im Export nicht geschrieben (Stand Regeln 0.19.0)
     (NOT_IN_TYPES, "IndexLegislature.topBusiness"),
-    # Karten bis Regeln 0.14.0, die Website blendet solche Dateien aus (lib/stories.ts)
-    (NOT_IN_TYPES, "StoriesCard.field"),
-    (NOT_IN_TYPES, "StoriesCardCouncil.businesses"),
-    (NOT_IN_TYPES, "StoriesCardCouncil.perBusiness"),
-    (TYPE, "StoriesCard.councils{} (types.ts object, Schema array|number|object)"),
 }
 
 
@@ -141,8 +149,8 @@ def test_types_ts_kind_matches_file_kind():
         # tief verschachtelt: Feld fehlt, heisst anders, ist neu
         ("    agreementIndex: number | null\n", "", (NOT_IN_TYPES, "VoteGroup.agreementIndex")),
         ("  rejectedBy?:", "  refusedBy?:", (NOT_IN_SCHEMA, "StandEntry.refusedBy")),
-        ("{ sitting: boolean }>>", "{ sitting: boolean; closed: boolean }>>",
-         (NOT_IN_SCHEMA, "StoriesCardCouncil.closed")),
+        ("  seats: { total: number; groups:", "  seats: { total: number; closed: boolean; groups:",
+         (NOT_IN_SCHEMA, "StoriesSeats.closed")),
         ("  minGroupSize: number\n", "  minGroupSize: number\n  extra?: string\n",
          (NOT_IN_SCHEMA, "ScopeIndex.extra")),
         # Pflicht und optional
@@ -176,22 +184,32 @@ def test_types_ts_mutation(old, new, expected):
     assert expected in out - KNOWN
 
 
-# Karten der Stories: Das Schema führt ein gemeinsames Objekt (StoriesCard, StoriesCardCouncil,
-# StoriesItem). Welche Karte welche Felder hat, steht hier; «?» heisst optional. "" ist die Karte
-# selbst, councils und items sind die Objekte darin.
-_ITEM = "council businessId number title draft businessType basis class"
+# Karten der Stories: Das Schema führt jede Karte als eigenes Objekt (Varianten nach type, wo
+# nötig nach scope). Welche Karte in types.ts welche Felder hat, steht hier; «?» heisst optional.
+# "" ist die Karte selbst, councils und items sind die Objekte darin. Verglichen wird die Tabelle
+# mit types.ts, mit dem Schema und mit den Karten, die checks/stories.py nachrechnet.
+_ENTRY = "businessId number title draft businessType"
+_ITEM = f"council {_ENTRY} basis class"
 CARD_FIELDS = {
     "StoryOverview": {
-        "": "type scope sittingDay week weeks councils headlines?",
-        "councils": "sitting",
+        "": "type scope sittingDay week weeks days? from? decided? councils headlines?",
+        "councils": "sitting days? votes?",
     },
     "StoryDecision": {
-        "": f"type scope {_ITEM} nextStep yesMeans? effort debateDay topicFields vote",
+        "": f"type scope {_ITEM} nextStep yesMeans effort debateDay topicFields vote "
+        "initiativeDecree? date? status?",
     },
-    "StoryAlsoDecided": {"": "type scope items", "items": f"{_ITEM} vote yesMeans?"},
+    "StoryAlsoDecided": {
+        "": "type scope items",
+        "items": f"{_ITEM} vote yesMeans initiativeDecree? date? status?",
+    },
     "StoryWholeDay": {
         "": "type scope councils",
         "councils": "businessId number title votes debateDay debateDays closest",
+    },
+    "StoryFinals": {
+        "": "type scope items summary",
+        "items": f"{_ENTRY} councils result initiativeDecree?",
     },
     "StorySessionDecisions": {"": "type scope items", "items": f"{_ITEM} date status"},
     "StoryPattern": {
@@ -199,6 +217,30 @@ CARD_FIELDS = {
         "councils": "counted minVotes belowMinimum top other",
     },
 }
+# Typ in types.ts -> Wert von type, unter dem das Schema die Karte führt
+CARD_TYPES = {
+    "StoryOverview": "overview",
+    "StoryDecision": "decision",
+    "StoryAlsoDecided": "alsoDecided",
+    "StoryWholeDay": "wholeDay",
+    "StoryFinals": "finals",
+    "StorySessionDecisions": "sessionDecisions",
+    "StoryPattern": "pattern",
+}
+# Felder, die types.ts als optional führt, das Schema nach docs/methode.md aber als Pflicht:
+# initiativeDecree in den Einträgen von finals (die Karte gibt es nur im Format ab Regeln
+# 0.20.0, dort immer mit dem Feld). In decision und in den Einträgen von alsoDecided ist das
+# Feld auch im Schema nur über alle Ausschnitte optional: Pflicht in Woche und Session,
+# erlaubt im Tagesstapel, den es auch im Format bis 0.19.0 gibt (dort verlangt oder verbietet
+# es checks/stories.py nach den Regeln). Ein Eintrag, der nicht mehr zutrifft, macht
+# test_story_cards_match_types_ts rot.
+CARD_REQUIRED_IN_SCHEMA: set[tuple[str, str]] = {("StoryFinals.items", "initiativeDecree")}
+# Der Stand hat in types.ts wie im Schema zwei Formen: ohne nextStep in der Liste
+# sessionDecisions (bis 0.19.0), mit nextStep als Pflicht in den Karten der Zeiträume. Keine
+# Ausnahme über KNOWN hinaus. initiativeDecree der Einträge von finals (Pflicht im Schema,
+# optional in types.ts) fällt nur im Vergleich je Karte auf (CARD_REQUIRED_IN_SCHEMA): Über
+# alle Karten vereinigt ist das Feld in items auf beiden Seiten optional.
+CARD_KNOWN = KNOWN
 NESTED = ("councils", "items")
 # Zeile im Suchindex: Spalte -> Typ in der Schreibweise des Schemas, die Website liest nach Position
 SEARCH_COLUMNS = {
@@ -212,10 +254,17 @@ SEARCH_COLUMNS = {
 }
 
 
-def _card_differences(text: str) -> set[tuple[str, str]]:
-    """Abweichungen der Karten von CARD_FIELDS (Karte, Feld) und ihrer Typen vom Schema."""
+def _schema_card(card_type: str, schema: ExportSchema = SCHEMA):
+    """Form einer Karte im Schema, über ihre Ausschnitte vereinigt."""
+    by, of = schema.objects["StoriesCard"].variants
+    assert by == "type"
+    return SchemaShapes(schema).shape(of[card_type])
+
+
+def _card_differences(text: str, schema: ExportSchema = SCHEMA) -> set[tuple[str, str]]:
+    """Abweichungen der Karten in types.ts von CARD_FIELDS (Karte, Feld) und ihrer Typen von
+    der Karte gleichen Typs im Schema."""
     ts, out = TsTypes(text), set()
-    schema = SchemaShapes(SCHEMA).shape("StoriesCard")
     cards = ts.variants("StoryCard")
     for name in cards.keys() | CARD_FIELDS.keys():
         have = variant_fields(cards[name], NESTED) if name in cards else {}
@@ -223,9 +272,31 @@ def _card_differences(text: str) -> set[tuple[str, str]]:
         for part in have.keys() | want.keys():
             fields = set(have.get(part, "").split()) ^ set(want.get(part, "").split())
             out |= {(f"{name}.{part}".rstrip("."), f) for f in fields}
-        if name in cards:
-            types = compare(cards[name], schema, name) - KNOWN
-            out |= {(name, where) for kind, where in types if kind == TYPE}
+        if name in cards and name in CARD_TYPES:
+            assert cards[name].obj is not None
+            assert cards[name].obj.fields["type"][1].literals == {CARD_TYPES[name]}, name
+            types = compare(cards[name], _schema_card(CARD_TYPES[name], schema), name)
+            out |= {(name, where) for kind, where in types - CARD_KNOWN if kind == TYPE}
+            # Feld nur auf einer Seite, auch tiefer als CARD_FIELDS reicht (Einträge von finals)
+            out |= {(name, f"{kind}: {where}") for kind, where in types - CARD_KNOWN
+                    if kind in (NOT_IN_SCHEMA, NOT_IN_TYPES)}  # fmt: skip
+    return out
+
+
+def _schema_card_differences(schema: ExportSchema = SCHEMA) -> set[tuple[str, str]]:
+    """Abweichungen der Karten im Schema von CARD_FIELDS, ohne CARD_REQUIRED_IN_SCHEMA."""
+    out = set()
+    of = schema.objects["StoriesCard"].variants[1]
+    assert set(of) == set(CARD_TYPES.values())
+    for name, card_type in CARD_TYPES.items():
+        have = variant_fields(_schema_card(card_type, schema), NESTED)
+        want = dict(CARD_FIELDS[name])
+        for part in have.keys() | want.keys():
+            where = f"{name}.{part}".rstrip(".")
+            fields = want.get(part, "").split()
+            strict = {f.rstrip("?") if (where, f.rstrip("?")) in CARD_REQUIRED_IN_SCHEMA else f
+                      for f in fields}  # fmt: skip
+            out |= {(where, f) for f in set(have.get(part, "").split()) ^ strict}
     return out
 
 
@@ -244,36 +315,219 @@ def _column_differences(text: str) -> list[str]:
 def test_story_cards_match_types_ts():
     text = TYPES_TS.read_text(encoding="utf-8")
     assert _card_differences(text) == set()
+    assert _schema_card_differences() == set()
+    # jede Ausnahme trifft noch zu: Feld in CARD_FIELDS optional, im Schema Pflicht
+    for where, field in CARD_REQUIRED_IN_SCHEMA:
+        name, _, part = where.partition(".")
+        assert f"{field}?" in CARD_FIELDS[name][part].split(), (where, field)
     # Keine andere Vereinigung von Objekten und kein anderes Tupel bleibt ungenau verglichen
     _, ts, _ = _differences(text, SCHEMA)
     assert ts.object_unions == [ts.decls["StoryCard"]]
     assert ts.tuples == [ts.decls["SearchRow"]]
 
 
+def _recomputed(tmp_path: Path) -> list[dict]:
+    """Stories beider Formate, wie checks/stories.py sie nachrechnet."""
+    sets = {"neu": _reports(), "alt": _old_format(_reports()), "wochen": _weeks_reports(),
+            "auswahl": _picks_reports()}  # fmt: skip
+    return [_load(_folder(tmp_path / name, reports)) for name, reports in sets.items()]
+
+
 def test_story_cards_match_recomputed_cards(tmp_path):
-    """CARD_FIELDS gegen die Karten, die checks/stories.py nachrechnet: jede Karte kommt vor, mit
-    allen Pflichtfeldern und ohne weitere; jedes optionale Feld kommt mindestens einmal vor."""
-    ts = TsTypes(TYPES_TS.read_text(encoding="utf-8"))
-    names = {}
-    for name, shape in ts.variants("StoryCard").items():
-        assert shape.obj is not None
-        (card_type,) = shape.obj.fields["type"][1].literals
-        names[card_type] = name
+    """CARD_FIELDS gegen die Karten, die checks/stories.py nachrechnet (beide Formate): jede
+    Karte kommt vor, mit allen Pflichtfeldern und ohne weitere; jedes optionale Feld kommt
+    mindestens einmal vor."""
+    names = {card_type: name for name, card_type in CARD_TYPES.items()}
     seen: dict[tuple[str, str], list[set]] = {}
-    for stack in _load(_folder(tmp_path, _reports()))["stacks"]:
-        for card in stack["cards"]:
-            name = names[card["type"]]
-            seen.setdefault((name, ""), []).append(set(card))
-            for part in NESTED:
-                values = card.get(part) or []
-                for v in values.values() if isinstance(values, dict) else values:
-                    seen.setdefault((name, part), []).append(set(v))
+    for doc in _recomputed(tmp_path):
+        for stack in doc["stacks"]:
+            for card in stack["cards"]:
+                name = names[card["type"]]
+                seen.setdefault((name, ""), []).append(set(card))
+                for part in NESTED:
+                    values = card.get(part) or []
+                    for v in values.values() if isinstance(values, dict) else values:
+                        seen.setdefault((name, part), []).append(set(v))
     assert set(seen) == {(n, part) for n, parts in CARD_FIELDS.items() for part in parts}
     for (name, part), keys in seen.items():
         fields = CARD_FIELDS[name][part].split()
         required = {f for f in fields if not f.endswith("?")}
         assert set.union(*keys) == {f.rstrip("?") for f in fields}, (name, part)
         assert required <= set.intersection(*keys), (name, part)
+
+
+def _story_hits(doc: dict) -> dict[str, set[str]]:
+    out: dict[str, set[str]] = {}
+    for code, path in SCHEMA.validate(doc, SCHEMA.objects[SCHEMA.files["stories"]]).items:
+        out.setdefault(code, set()).add(path)
+    return out
+
+
+def test_recomputed_stories_pass_the_schema(tmp_path):
+    """Beide Formate bestehen das Schema ohne Befund, auch das Format bis 0.19.0."""
+    for doc in _recomputed(tmp_path):
+        assert _story_hits(doc) == {}, doc["rulesVersion"]
+
+
+def _stack(doc: dict, sid: str) -> dict:
+    return next(s for s in doc["stacks"] if s["id"] == sid)
+
+
+def _card(doc: dict, sid: str, kind: str, n: int = 0) -> dict:
+    return [c for c in _stack(doc, sid)["cards"] if c["type"] == kind][n]
+
+
+NEW, OLD, WEEKS, PICKS = 0, 1, 2, 3
+DAY = "2026-11-30"
+STORY_MUTATIONS = [
+    # Stapel nach kind
+    (NEW, lambda d: _stack(d, "week-1").pop("week"), "schema_missing_key", "stacks[week].week"),
+    (NEW, lambda d: _stack(d, DAY).update(week=1), "schema_unknown_key", "stacks[day].week"),
+    (NEW, lambda d: _stack(d, "sofar").update(week=1), "schema_unknown_key",
+     "stacks[sofar].week"),
+    (NEW, lambda d: _stack(d, DAY).update(kind="month"), "schema_variant", "stacks[].kind"),
+    (NEW, lambda d: _stack(d, DAY).pop("kind"), "schema_missing_key", "stacks[].kind"),
+    # Karten nach type: unbekannter Typ, auch die Typen bis Regeln 0.14.0
+    (NEW, lambda d: _card(d, DAY, "pattern").update(type="topics"), "schema_variant",
+     "stacks[day].cards[].type"),
+    (NEW, lambda d: _card(d, DAY, "pattern").update(type=1), "schema_variant",
+     "stacks[day].cards[].type"),
+    (NEW, lambda d: _card(d, DAY, "pattern").pop("type"), "schema_missing_key",
+     "stacks[day].cards[].type"),
+    # Ausschnitt, den es für die Karte nicht gibt (finals gibt es seit der Nachschärfung vom
+    # 30.12.2026 auch im Tagesstapel)
+    (NEW, lambda d: _card(d, "week-1", "finals").update(scope="month"), "schema_variant",
+     "stacks[week].cards[].scope"),
+    (NEW, lambda d: _card(d, DAY, "finals").update(scope="month"), "schema_variant",
+     "stacks[day].cards[].scope"),
+    (NEW, lambda d: _card(d, DAY, "alsoDecided").update(type="wholeDay", scope="week"),
+     "schema_variant", "stacks[day].cards[].scope"),
+    (NEW, lambda d: _card(d, DAY, "pattern").update(scope="day"), "schema_variant",
+     "stacks[day].cards[].scope"),
+    (OLD, lambda d: _card(d, "sofar", "sessionDecisions").update(scope="week"),
+     "schema_variant", "stacks[sofar].cards[].scope"),
+    # overview: days, from, decided nur in Woche und Session, dort (Woche) Pflicht
+    (NEW, lambda d: _card(d, "week-1", "overview").pop("days"), "schema_missing_key",
+     "stacks[week].cards[overview/week].days"),
+    (NEW, lambda d: _card(d, "week-1", "overview").pop("headlines"), "schema_missing_key",
+     "stacks[week].cards[overview/week].headlines"),
+    (NEW, lambda d: _card(d, "week-1", "overview")["councils"]["nr"].pop("votes"),
+     "schema_missing_key", "stacks[week].cards[overview/week].councils{}.votes"),
+    (NEW, lambda d: _card(d, DAY, "overview").update(decided=1), "schema_unknown_key",
+     "stacks[day].cards[overview/day].decided"),
+    (NEW, lambda d: _card(d, DAY, "overview")["councils"]["nr"].update(days=1),
+     "schema_unknown_key", "stacks[day].cards[overview/day].councils{}.days"),
+    (NEW, lambda d: _card(d, "sofar", "overview").update(decided="5"), "schema_type",
+     "stacks[sofar].cards[overview/sofar].decided"),
+    # decision: date und status nur in Woche und Session, dort Pflicht; status mit nextStep
+    (NEW, lambda d: _card(d, "week-1", "decision").pop("date"), "schema_missing_key",
+     "stacks[week].cards[decision/week].date"),
+    (NEW, lambda d: _card(d, "sofar", "decision").pop("status"), "schema_missing_key",
+     "stacks[sofar].cards[decision/sofar].status"),
+    (NEW, lambda d: _card(d, DAY, "decision").update(date=DAY), "schema_unknown_key",
+     "stacks[day].cards[decision/day].date"),
+    (NEW, lambda d: _card(d, "week-1", "decision", 1)["status"].pop("nextStep"),
+     "schema_missing_key", "stacks[week].cards[decision/week].status.nextStep"),
+    (NEW, lambda d: _card(d, DAY, "decision").pop("yesMeans"), "schema_missing_key",
+     "stacks[day].cards[decision/day].yesMeans"),
+    # alsoDecided: Einträge mit date und status nur in Woche und Session
+    (NEW, lambda d: _card(d, "week-1", "alsoDecided")["items"][0].pop("status"),
+     "schema_missing_key", "stacks[week].cards[alsoDecided/week].items[].status"),
+    (NEW, lambda d: _card(d, DAY, "alsoDecided")["items"][0].update(date=DAY),
+     "schema_unknown_key", "stacks[day].cards[alsoDecided/day].items[].date"),
+    # finals: Einträge mit councils und result statt council, basis, class
+    (WEEKS, lambda d: _card(d, "week-2", "finals")["items"][0].update(council="nr"),
+     "schema_unknown_key", "stacks[week].cards[finals/week].items[].council"),
+    (WEEKS, lambda d: _card(d, "week-2", "finals")["items"][0].update(basis="vote"),
+     "schema_unknown_key", "stacks[week].cards[finals/week].items[].basis"),
+    (WEEKS, lambda d: _card(d, "week-2", "finals")["items"][0].pop("result"),
+     "schema_missing_key", "stacks[week].cards[finals/week].items[].result"),
+    (WEEKS, lambda d: _card(d, "week-2", "finals")["items"][0]["councils"]["nr"].pop("date"),
+     "schema_missing_key", "stacks[week].cards[finals/week].items[].councils{}.date"),
+    (WEEKS, lambda d: _card(d, "week-2", "finals")["items"][0]["councils"]["nr"].update(
+        vote=None), "schema_type", "stacks[week].cards[finals/week].items[].councils{}.vote"),
+    # class je Rat darf in finals null sein (keine Klasse aus der Schlussabstimmung), sonst nie
+    (PICKS, lambda d: _card(d, "week-2", "finals")["items"][1]["councils"]["nr"].update(
+        {"class": 0}), "schema_type",
+     "stacks[week].cards[finals/week].items[].councils{}.class"),
+    (PICKS, lambda d: _card(d, "week-2", "finals")["items"][1]["councils"]["nr"].pop("class"),
+     "schema_missing_key", "stacks[week].cards[finals/week].items[].councils{}.class"),
+    (PICKS, lambda d: _card(d, "week-2", "decision").update({"class": None}), "schema_type",
+     "stacks[week].cards[decision/week].class"),
+    (PICKS, lambda d: _card(d, "week-1", "alsoDecided")["items"][0].update({"class": None}),
+     "schema_type", "stacks[week].cards[alsoDecided/week].items[].class"),
+    (PICKS, lambda d: _card(d, "week-1", "overview")["headlines"][0].update({"class": None}),
+     "schema_type", "stacks[week].cards[overview/week].headlines[].class"),
+    (WEEKS, lambda d: _card(d, "sofar", "finals").pop("summary"), "schema_missing_key",
+     "stacks[sofar].cards[finals/sofar].summary"),
+    # finals im Tagesstapel: dieselben Felder wie in Woche und Session
+    (NEW, lambda d: _card(d, DAY, "finals").pop("summary"), "schema_missing_key",
+     "stacks[day].cards[finals/day].summary"),
+    (NEW, lambda d: _card(d, DAY, "finals")["items"][0].pop("result"), "schema_missing_key",
+     "stacks[day].cards[finals/day].items[].result"),
+    (NEW, lambda d: _card(d, DAY, "finals")["items"][0].update(status=None),
+     "schema_unknown_key", "stacks[day].cards[finals/day].items[].status"),
+    (NEW, lambda d: _card(d, DAY, "finals")["items"][0]["councils"]["nr"].update(nextStep=None),
+     "schema_unknown_key", "stacks[day].cards[finals/day].items[].councils{}.nextStep"),
+    # initiativeDecree: Pflicht, wo es nur das Format ab 0.20.0 gibt (Woche, Session, finals);
+    # im Tagesstapel erlaubt (auch Format bis 0.19.0), immer boolean
+    (NEW, lambda d: _card(d, "week-1", "decision").pop("initiativeDecree"),
+     "schema_missing_key", "stacks[week].cards[decision/week].initiativeDecree"),
+    (NEW, lambda d: _card(d, "sofar", "decision").pop("initiativeDecree"),
+     "schema_missing_key", "stacks[sofar].cards[decision/sofar].initiativeDecree"),
+    (NEW, lambda d: _card(d, "week-1", "alsoDecided")["items"][0].pop("initiativeDecree"),
+     "schema_missing_key", "stacks[week].cards[alsoDecided/week].items[].initiativeDecree"),
+    (NEW, lambda d: _card(d, "sofar", "alsoDecided")["items"][0].pop("initiativeDecree"),
+     "schema_missing_key", "stacks[sofar].cards[alsoDecided/sofar].items[].initiativeDecree"),
+    (NEW, lambda d: _card(d, DAY, "finals")["items"][0].pop("initiativeDecree"),
+     "schema_missing_key", "stacks[day].cards[finals/day].items[].initiativeDecree"),
+    (NEW, lambda d: _card(d, "week-1", "finals")["items"][0].pop("initiativeDecree"),
+     "schema_missing_key", "stacks[week].cards[finals/week].items[].initiativeDecree"),
+    (NEW, lambda d: _card(d, DAY, "decision").update(initiativeDecree=None), "schema_type",
+     "stacks[day].cards[decision/day].initiativeDecree"),
+    (NEW, lambda d: _card(d, DAY, "alsoDecided")["items"][0].update(initiativeDecree="false"),
+     "schema_type", "stacks[day].cards[alsoDecided/day].items[].initiativeDecree"),
+    (NEW, lambda d: _card(d, "week-1", "finals")["items"][0].update(initiativeDecree=0),
+     "schema_type", "stacks[week].cards[finals/week].items[].initiativeDecree"),
+    (NEW, lambda d: _card(d, DAY, "overview").update(initiativeDecree=False),
+     "schema_unknown_key", "stacks[day].cards[overview/day].initiativeDecree"),
+    (NEW, lambda d: _card(d, DAY, "overview")["headlines"][0].update(initiativeDecree=False),
+     "schema_unknown_key", "stacks[day].cards[overview/day].headlines[].initiativeDecree"),
+    (OLD, lambda d: _card(d, "sofar", "sessionDecisions")["items"][0].update(
+        initiativeDecree=False), "schema_unknown_key",
+     "stacks[sofar].cards[sessionDecisions/sofar].items[].initiativeDecree"),
+    (WEEKS, lambda d: _card(d, "sofar", "finals")["summary"].pop("pending"),
+     "schema_missing_key", "stacks[sofar].cards[finals/sofar].summary.pending"),
+    # Format bis 0.19.0: Stand ohne nextStep, Übersicht «bisher» ohne die neuen Felder
+    (OLD, lambda d: _card(d, "sofar", "sessionDecisions")["items"][1]["status"].update(
+        nextStep=None), "schema_unknown_key",
+     "stacks[sofar].cards[sessionDecisions/sofar].items[].status.nextStep"),
+    (OLD, lambda d: _card(d, "sofar", "sessionDecisions")["items"][0].pop("date"),
+     "schema_missing_key", "stacks[sofar].cards[sessionDecisions/sofar].items[].date"),
+    # Kopf
+    (NEW, lambda d: d["rules"].update(maxAlso="8"), "schema_type", "rules.maxAlso"),
+    (NEW, lambda d: d["rules"].pop("maxSessionDecisions"), "schema_missing_key",
+     "rules.maxSessionDecisions"),
+]  # fmt: skip
+
+
+@pytest.mark.parametrize(("which", "mutate", "code", "path"), STORY_MUTATIONS)
+def test_story_schema_mutation(tmp_path, which, mutate, code, path):
+    """Mutationsprobe je Kartentyp: Das Schema kennt die Felder jeder Karte einzeln."""
+    doc = _recomputed(tmp_path)[which]
+    mutate(doc)
+    assert _story_hits(doc) == {code: {path}}
+
+
+def test_schema_variants_are_checked():
+    raw = load_schema()
+    cards = raw["objects"]["StoriesCard"]
+    bad = {**cards, "variants": {**cards["variants"], "of": {"overview": "Fehlt"}}}
+    with pytest.raises(ValueError, match="unbekanntes Objekt Fehlt"):
+        ExportSchema({**raw, "objects": {**raw["objects"], "StoriesCard": bad}})
+    with pytest.raises(ValueError, match="Varianten nur als"):
+        ExportSchema({**raw, "objects": {**raw["objects"],
+                                         "StoriesCard": {**cards, "required": {}}}})  # fmt: skip
 
 
 @pytest.mark.parametrize(
@@ -287,17 +541,58 @@ def test_story_cards_match_recomputed_cards(tmp_path):
         ("    date: string // Tag des Haupt", "    date?: string // Tag des Haupt",
          ("StorySessionDecisions.items", "date?")),
         ("  | StoryWholeDay\n", "", ("StoryWholeDay.councils", "closest")),
+        ("  | StoryFinals\n", "", ("StoryFinals.items", "result")),
+        ("  items: StoryFinalItem[]\n  summary:", "  items: StoryFinalItem[]\n  total: number\n"
+         "  summary:", ("StoryFinals", "total")),
+        ("  result: FinalResult\n  initiativeDecree?",
+         "  result: FinalResult\n  status: StoryStatus | null\n  initiativeDecree?",
+         ("StoryFinals.items", "status")),
+        # initiativeDecree: optional in types.ts (Format bis 0.19.0), an genau drei Stellen
+        ("  initiativeDecree?: boolean\n  // nur Woche und Session (ab Regeln 0.20.0)\n"
+         "  date?: string // Tag", "  date?: string // Tag",
+         ("StoryDecision", "initiativeDecree?")),
+        ("  initiativeDecree?: boolean // wie in StoryDecision; fehlt nur", "  // fehlt nur",
+         ("StoryAlsoDecided.items", "initiativeDecree?")),
+        ("  initiativeDecree?: boolean // wie in StoryDecision\n}", "}",
+         ("StoryFinals.items", "initiativeDecree?")),
+        ("  initiativeDecree?: boolean // wie in StoryDecision\n}",
+         "  initiativeDecree?: string // wie in StoryDecision\n}",
+         ("StoryFinals", "StoriesFinalItem.initiativeDecree (types.ts string, Schema boolean)")),
+        ("  scope: 'sofar'\n  items: (StoryDecisionItem & {",
+         "  scope: 'sofar'\n  items: (StoryDecisionItem & {\n    initiativeDecree?: boolean",
+         ("StorySessionDecisions.items", "initiativeDecree?")),
+        # tiefer als die Tabelle: Rat eines Schlussentscheids
+        ("; class: DecisionClass | null; vote: StoryShortVote }>>",
+         "; class: DecisionClass | null; nextStep: string; vote: StoryShortVote }>>",
+         ("StoryFinals", "fehlt im Schema: StoriesFinalCouncil.nextStep")),
+        # class in finals kann null sein (keine Klasse aus der Schlussabstimmung), vote nie
+        ("; class: DecisionClass | null; vote: StoryShortVote }>>",
+         "; class: DecisionClass; vote: StoryShortVote }>>",
+         ("StoryFinals", "StoriesFinalCouncil.class (types.ts string, Schema null|string)")),
+        ("; class: DecisionClass | null; vote: StoryShortVote }>>",
+         "; class: DecisionClass | null; vote: StoryShortVote | null }>>",
+         ("StoryFinals", "StoriesFinalCouncil.vote (types.ts null|object, Schema object)")),
+        # Stand der Zeiträume: nextStep ist Pflicht, in der Liste bis 0.19.0 gibt es das Feld nicht
+        ("  nextStep: DecisionNextStep\n}", "  nextStep?: DecisionNextStep\n}", None),
+        ("  date: string | null\n}\n\n// Mit nächstem Schritt",
+         "  date: string | null\n  nextStep: DecisionNextStep\n}\n\n// Mit nächstem Schritt",
+         ("StorySessionDecisions", "fehlt im Schema: StoriesSessionStatus.nextStep")),
         # Typ nur in einer Karte enger, die Vereinigung bleibt gleich
         ("  businessType: { code: string; label: LocalizedText } | null\n  basis: DecisionBasis\n"
          "  class: DecisionClass\n  nextStep",
          "  businessType: { code: string; label: LocalizedText }\n  basis: DecisionBasis\n"
          "  class: DecisionClass\n  nextStep",
-         ("StoryDecision", "StoriesCard.businessType (types.ts object, Schema null|object)")),
+         ("StoryDecision", "StoriesBusiness.businessType (types.ts object, Schema null|object)")),
     ],
 )  # fmt: skip
 def test_story_card_mutation(old, new, expected):
     text = TYPES_TS.read_text(encoding="utf-8")
     assert text.count(old) == 1
+    if expected is None:
+        # Pflicht und optional prüft der Vergleich der ganzen Datei, nicht der der Karten
+        out, *_ = _differences(text.replace(old, new), SCHEMA)
+        assert (ONLY_TYPES_OPTIONAL, "StoriesStatus.nextStep") in out - KNOWN
+        return
     assert expected in _card_differences(text.replace(old, new))
 
 
@@ -342,6 +637,27 @@ def test_schema_mutation(obj, part, key, spec, expected):
         raw["objects"][obj][part][key] = spec
     out, *_ = _differences(TYPES_TS.read_text(encoding="utf-8"), ExportSchema(raw))
     assert expected in out - KNOWN
+
+
+@pytest.mark.parametrize(
+    ("obj", "move", "expected"),
+    [
+        # finals: im Schema Pflicht (CARD_REQUIRED_IN_SCHEMA); nur erlaubt fällt auf
+        ("StoriesFinalItem", ("required", "optional"), ("StoryFinals.items", "initiativeDecree?")),
+        # Tagesstapel: nur erlaubt, weil es die Karten auch im Format bis 0.19.0 gibt
+        ("StoriesDayDecision", ("optional", "required"), ("StoryDecision", "initiativeDecree")),
+        ("StoriesAlsoItem", ("optional", "required"),
+         ("StoryAlsoDecided.items", "initiativeDecree")),
+    ],
+)  # fmt: skip
+def test_story_schema_decree_mutation(obj, move, expected):
+    """initiativeDecree steht im Schema je Karte an der Stelle, die CARD_FIELDS nennt."""
+    raw = load_schema()
+    source, target = move
+    spec = raw["objects"][obj][source].pop("initiativeDecree")
+    raw["objects"][obj].setdefault(target, {})["initiativeDecree"] = spec
+    assert expected in _schema_card_differences(ExportSchema(raw))
+    assert _schema_card_differences() == set()
 
 
 @pytest.mark.parametrize(

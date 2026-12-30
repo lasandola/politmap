@@ -104,11 +104,13 @@ def test_key_order_is_no_difference_but_list_order_is():
 
 
 def _old_rules(quiet_below: int = 1) -> dict:
-    """Regeln eines Berichts mit 0.17.0: eigene Werte für die Stories, ohne Block stand."""
+    """Regeln eines Berichts mit 0.17.0: eigene Werte für die Stories, ohne Block stand. Der
+    Block stories hat das Format bis 0.19.0 (max_also, ohne max_week_decisions)."""
     raw = copy.deepcopy(NOW.raw)
     raw.pop("stand")
     raw["version"] = "0.17.0"
-    raw["stories"]["quiet_below"] = quiet_below
+    raw["stories"].pop("max_week_decisions")
+    raw["stories"].update(quiet_below=quiet_below, max_also=8, max_session_decisions=8)
     return raw
 
 
@@ -150,6 +152,28 @@ def test_stories_use_rules_of_the_reports(export):
     assert "stories_mismatch" in _check(export).codes("error")
 
 
+def test_example_d_old_block_keeps_old_format(export):
+    """Code mit 0.20.0, Legislatur 52 mit älteren Regeln: Stories im Format bis 0.19.0, bis
+    beide Räte neu gerechnet sind; danach mit denselben Berichten im neuen Format."""
+    doc = _load_stories(export)
+    assert "max_week_decisions" in NOW.raw["stories"]
+    assert doc["rules"]["maxAlso"] == 8 and "maxWeekDecisions" not in doc["rules"]
+    assert [s["kind"] for s in doc["stacks"]] == ["day"] * 4 + ["sofar"]
+    assert [c["type"] for c in doc["stacks"][-1]["cards"]] == [
+        "overview", "sessionDecisions", "pattern"]  # fmt: skip
+    assert not {c for c in _check(export).codes("error") if c.startswith("stories")}
+    # neu gerechnet: Regeln der Berichte mit max_week_decisions, die alte Datei ist rot
+    for name in ("nr-5216.json", "sr-5216.json"):
+        _edit(export / name, lambda d: d["source"].update(rulesVersion=NOW.version,
+                                                          rules=NOW.raw))  # fmt: skip
+    assert "stories_layout" in _check(export).codes("error")
+    _write_stories(export)
+    doc = _load_stories(export)
+    assert doc["rulesVersion"] == NOW.version and "maxAlso" not in doc["rules"]
+    assert [s["kind"] for s in doc["stacks"]] == ["day"] * 4 + ["week"] * 2 + ["sofar"]
+    assert not {c for c in _check(export).codes("error") if c.startswith("stories")}
+
+
 def test_conflict_within_legislature_is_error_without_traceback(export):
     def newer(doc):
         doc["source"].update(rulesVersion=NOW.version, rules=NOW.raw)
@@ -179,6 +203,7 @@ def test_conflict_without_derived_files_is_warning(export):
     assert "combined_rules" in f.codes("warning") and f.ok
 
 
+# max_also: Ohne max_week_decisions braucht der Block max_also, fehlen beide, bricht combine ab
 @pytest.mark.parametrize("missing", ["decision_classes", "yes_means_adopt_text", "max_also"])
 def test_incomplete_stories_block_is_error(export, missing):
     for name in ("nr-5216.json", "sr-5216.json"):

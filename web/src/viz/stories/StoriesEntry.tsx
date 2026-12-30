@@ -1,101 +1,119 @@
-import { type MouseEvent, useState } from 'react'
-import type { Stories, StoryOverview, StoryStack } from '../../data/types'
-import { formatDay, pick, useI18n } from '../../i18n'
+import { useState } from 'react'
+import type { BusinessAcross, Stories, StoryStack } from '../../data/types'
+import { formatDay, listJoin, useI18n } from '../../i18n'
 import { ArrowIcon } from '../../icons/nav'
-import { zurichDay } from '../../lib/schedule'
+import { clipPlan, planSeconds } from '../../lib/clips'
+import { useKept } from '../../lib/keep'
 import { navigate, storiesPath } from '../../lib/route'
+import { zurichDay } from '../../lib/schedule'
 import { sessionTitle } from '../../lib/sessions'
-import { entryStacks, headlineCards, isRunning, shortName } from '../../lib/stories'
-import { dayShort } from './helpers'
-import { LazyBundeshaus, LazyViewer } from './lazy'
+import { entryPosters, isRunning, stacksOf, viewCards } from '../../lib/stories'
+import { Clip } from './Clip'
+import { StoryBoard } from './StoryBoard'
+import { CheckGlyph, PlayGlyph } from './figures'
+import { dayRange, markSeen, plainClick, stackFrom, stackName, wasSeen } from './helpers'
+import { LazyBundeshaus, LazyFeed } from './lazy'
 
-// Einstieg der Session-Stories: Kopf mit
-// Session und Knopf «Alle Stories zeigen», darunter höchstens TILES Kacheln im Hochformat: «bisher» auf
-// Rot, die Tage auf Cornflower, je mit der Bundeshaus-Zeichnung. Eine Tageskachel nennt Tag, Rat und den
-// Kurznamen des ersten Hauptentscheids. Jede Kachel ist ein echter Link auf die Seite mit allen Karten des
-// Stapels; mit JavaScript öffnet sie den Betrachter. Gesehen merkt sich nur die offene Seite.
+// Einstieg der Session-Stories auf Startseite und Session-Seite (Clip-Feed, 30.12.2026): Kopf wie ein
+// normaler Abschnitt, darunter drei Poster im Hochformat (letzter Tag, Woche, Session; ausserhalb der
+// Session in umgekehrter Folge als Rückblick) und die Tafel «Alle Tage und Wochen». Jedes Poster zeigt das
+// Endbild des Auftakts seiner Folge (dieselbe Bühne wie im Feed, ohne Bewegung) und ist ein echter Link auf
+// die Seite der Folge; mit JavaScript öffnet der Klick den Feed. Fehlt eine Folge, fehlt ihr Poster.
 
-const seen = new Set<string>()
-// Kacheln im Einstieg (eine Reihe am Desktop); die übrigen Tage über «Alle Stories zeigen»
-const TILES = 4
+const NO_SHELLS: ReadonlyMap<number, BusinessAcross | null> = new Map()
 
 export function StoriesEntry({ stories, id }: { stories: Stories; id?: string }) {
   const { lang, m } = useI18n()
   const [open, setOpen] = useState<StoryStack | null>(null)
   const [, setTick] = useState(0)
   const [today] = useState(() => zurichDay(new Date()))
+  // Tafel am Handy: aufgeklappt oder zu (bleibt beim Zurückkehren erhalten)
+  const [board, setBoard] = useKept<boolean>(`st-board-${stories.sessionId}`, false)
   const running = isRunning(stories, today)
   const done = !running
-  const stacks = entryStacks(stories.stacks, running)
-  if (!stacks.length) return null
+  const posters = entryPosters(stories, running)
+  if (!posters.length) return null
   const title = sessionTitle(stories, lang, m)
-  const key = (s: StoryStack) => `${stories.sessionId}/${s.id}`
   const hId = id ?? `st-entry-h-${stories.sessionId}`
-
-  const onTile = (e: MouseEvent<HTMLAnchorElement>, s: StoryStack) => {
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-    e.preventDefault()
-    seen.add(key(s))
+  const boardId = `st-board-${stories.sessionId}`
+  const newestDay = stacksOf(stories, 'day')[0] ?? posters[0]
+  // Untertitel nur aus den Folgen, die es gibt (Dateien vor Regeln 0.20.0 haben keine Wochen)
+  const kinds = (['day', 'week', 'sofar'] as const).filter((k) => posters.some((s) => s.kind === k))
+  const subList = listJoin(kinds.map((k) => m.stories.entry.subPart[k === 'sofar' ? 'session' : k]), m)
+  const openFeed = (s: StoryStack) => {
+    markSeen(stories, s)
     setOpen(s)
-  }
-
-  // Inhalt einer Kachel: «bisher» mit Satz und Stand, ein Tag mit dem ersten Hauptentscheid
-  const tile = (s: StoryStack) => {
-    const overview = s.cards.find((c): c is StoryOverview => c.type === 'overview')
-    if (s.kind === 'sofar') {
-      return {
-        kick: m.stories.sofar(done),
-        title: m.stories.overview(done),
-        sub: overview ? m.stories.overviewLine(true, overview.sittingDay, overview.week, overview.weeks, formatDay(stories.end, m)) : null,
-      }
-    }
-    const head = overview ? headlineCards(overview, s.cards)[0] : undefined
-    const day = dayShort(s.date, m)
-    return {
-      kick: head ? `${day} · ${m.council[head.council === 'nr' ? 'NR' : 'SR']}` : day,
-      title: head ? shortName(pick(head.title, lang), lang).text : m.stories.overview(s.date < today || done),
-      sub: m.stories.tileOpen,
-    }
   }
 
   return (
     <section className="st-entry" aria-labelledby={hId}>
-      <div className="st-entry-head">
-        <div className="st-entry-titles">
-          <p className="st-entry-kick">{title}</p>
-          <h2 id={hId} className="st-entry-h">
-            {m.stories.title}
-          </h2>
-        </div>
-        <a className="btn btn-secondary st-entry-all" href={storiesPath(lang, stories.sessionId, stacks[0].id)}>
-          {m.stories.showAll}
-          <ArrowIcon />
-        </a>
+      <div className="st-entry-top">
+        <p className="st-entry-kick">{running ? title : m.stories.entry.review(title)}</p>
+        <h2 id={hId} className="st-entry-h">
+          {m.stories.title}
+        </h2>
+        <p className="st-entry-sub">{m.stories.entry.sub(subList.charAt(0).toUpperCase() + subList.slice(1))}</p>
       </div>
-      <ul className="st-tiles" aria-label={m.stories.tiles}>
-        {stacks.slice(0, TILES).map((s) => {
-          const t = tile(s)
-          const was = seen.has(key(s))
-          return (
-            <li key={s.id}>
-              <a
-                className={`st-tile${s.kind === 'sofar' ? ' is-sofar' : ''}${was ? ' seen' : ''}`}
-                href={storiesPath(lang, stories.sessionId, s.id)}
-                onClick={(e) => onTile(e, s)}
-              >
-                <LazyBundeshaus className="st-tile-bh" />
-                <span className="st-tile-scrim" aria-hidden="true" />
-                <span className="st-tile-kick">{t.kick}</span>
-                <span className="st-tile-title">{t.title}</span>
-                {t.sub && <span className="st-tile-sub">{t.sub}</span>}
-                {was && <span className="visually-hidden">{`, ${m.stories.seen}`}</span>}
-              </a>
-            </li>
-          )
-        })}
-      </ul>
+      <div className="st-entry-body">
+        <ul className="st-posters">
+          {posters.map((s) => {
+            const cards = viewCards(s)
+            const plan = clipPlan(s)
+            const sec = planSeconds(plan)
+            const name = s.kind === 'day' ? m.stories.entry.lastDay : stackName(s, done, m)
+            const when = s.kind === 'day' ? formatDay(s.date, m) : s.kind === 'week' ? dayRange(stackFrom(stories, s), s.date, m) : null
+            const was = wasSeen(stories, s)
+            return (
+              <li key={s.id}>
+                <a
+                  className="st-poster-link"
+                  href={storiesPath(lang, stories.sessionId, s.id)}
+                  aria-label={`${m.stories.entry.posterName(when ? `${name}, ${when}` : name, cards.length, sec)}${was ? `, ${m.stories.seen}` : ''}`}
+                  onClick={(e) => {
+                    if (!plainClick(e)) return
+                    e.preventDefault()
+                    openFeed(s)
+                  }}
+                >
+                  <span className="st-poster" aria-hidden="true" inert>
+                    <Clip card={cards[0]} ctx={{ stories, stack: s, done, today, index: 0, shells: NO_SHELLS }} timing={plan.clips[0]} mode="poster" heading="h3" titleId={`st-poster-${stories.sessionId}-${s.id}`} />
+                    <PlayGlyph />
+                  </span>
+                  <span className="st-poster-cap" aria-hidden="true">
+                    <strong>
+                      {was && <CheckGlyph />}
+                      {name}
+                    </strong>
+                    {when && <span>{when}</span>}
+                    <small>{m.stories.entry.length(cards.length, sec)}</small>
+                  </span>
+                </a>
+              </li>
+            )
+          })}
+          {/* Nur am Handy (Stil): Kachel in Postergrösse klappt die Tafel auf; ohne JavaScript ein Link zum neusten Tag */}
+          <li className="st-poster-more">
+            <a
+              className="st-poster-all"
+              href={storiesPath(lang, stories.sessionId, newestDay.id)}
+              aria-expanded={board}
+              aria-controls={boardId}
+              onClick={(e) => {
+                if (!plainClick(e)) return
+                e.preventDefault()
+                setBoard((x) => !x)
+              }}
+            >
+              <LazyBundeshaus className="st-poster-all-bh" />
+              <span>{m.stories.entry.all}</span>
+              <ArrowIcon />
+            </a>
+          </li>
+        </ul>
+        <StoryBoard stories={stories} id={boardId} heading="h3" open={board} onOpen={openFeed} />
+      </div>
       {open && (
-        <LazyViewer
+        <LazyFeed
           stories={stories}
           stack={open}
           done={done}
@@ -103,7 +121,7 @@ export function StoriesEntry({ stories, id }: { stories: Stories; id?: string })
             setOpen(null)
             setTick((t) => t + 1)
           }}
-          // Ohne Betrachter wie der Link der Kachel: zur Seite mit allen Karten des Stapels
+          // Ohne Feed wie der Link des Posters: zur Seite der Folge
           onFail={() => {
             setOpen(null)
             navigate(storiesPath(lang, stories.sessionId, open.id))

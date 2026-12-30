@@ -14,7 +14,13 @@ DAY = "2026-12-10"
 
 
 def _rules(version: str, *without: str) -> dict:
+    """Regeln eines Berichts. Vor 0.20.0 hat der Block `stories` `max_also` statt
+    `max_week_decisions` (Format ohne Wochenstapel)."""
     raw = copy.deepcopy(CURRENT.raw) | {"version": version}
+    if tuple(int(x) for x in version.split(".")) < (0, 20, 0):
+        del raw["stories"]["max_week_decisions"]
+        del raw["stories"]["initiative_decree_patterns"]
+        raw["stories"] |= {"max_also": 8, "max_session_decisions": 8}
     return {k: v for k, v in raw.items() if k not in without}
 
 
@@ -42,6 +48,10 @@ def test_rules_of_the_reports_apply(tmp_path):
     stories, stand = files["stories-5216.json"], files["stand-5216.json"]
     assert stories["rulesVersion"] == stand["rulesVersion"] == "0.18.0"
     assert stories["rules"]["maxAlso"] == 1 and stories["rules"]["scaleDigits"] == 3
+    # Format der Regeln der Berichte: ohne Wochenstapel, mit sessionDecisions
+    assert "maxWeekDecisions" not in stories["rules"]
+    assert [s["kind"] for s in stories["stacks"]] == ["day", "sofar"]
+    assert [c["type"] for c in stories["stacks"][-1]["cards"]][1] == "sessionDecisions"
     assert stand["businesses"]["1"]["stand"] == []
     assert files["businesses/1.json"]["businesses"]["1"]["stand"] == []
 
@@ -62,6 +72,7 @@ def test_missing_block_comes_from_current_rules(tmp_path):
 def test_reports_without_rules_use_current(tmp_path):
     files = combine(_folder(tmp_path, {"nr": None}, {"nr": "0.9.0"}))
     assert files["stories-5216.json"]["rulesVersion"] == CURRENT.version
+    assert [s["kind"] for s in files["stories-5216.json"]["stacks"]] == ["day", "week", "sofar"]
     assert files["stand-5216.json"]["rulesVersion"] == CURRENT.version
 
 
@@ -109,6 +120,36 @@ def test_incomplete_block_is_a_clear_stop(tmp_path):
         combine(_folder(tmp_path, {"nr": old}))
 
 
+def test_stories_block_without_either_limit_is_a_clear_stop(tmp_path):
+    """Weder max_week_decisions (ab 0.20.0) noch max_also (bis 0.19.0): kein Format, Abbruch."""
+    old = _rules("0.19.0")
+    del old["stories"]["max_also"]
+    with pytest.raises(CombineError, match="Regeln 0.19.0, Block stories"):
+        combine(_folder(tmp_path, {"nr": old}))
+
+
+def test_stories_week_limit_without_value_is_a_clear_stop(tmp_path):
+    """max_week_decisions vorhanden, aber ohne Wert: Abbruch, kein Rückfall auf das alte Format,
+    auch wenn max_also daneben steht."""
+    new = _rules("0.20.0")
+    new["stories"] |= {"max_week_decisions": None, "max_also": 8}
+    with pytest.raises(CombineError, match="Regeln 0.20.0, Block stories"):
+        combine(_folder(tmp_path, {"nr": new}))
+
+
+def test_stories_new_format_without_decree_patterns_is_a_clear_stop(tmp_path):
+    """Format ab 0.20.0 (max_week_decisions) ohne initiative_decree_patterns oder mit einem
+    Muster, das kein regulärer Ausdruck ist: Abbruch, das Feld initiativeDecree wird nie geraten."""
+    new = _rules("0.20.0")
+    del new["stories"]["initiative_decree_patterns"]
+    with pytest.raises(CombineError, match="Regeln 0.20.0, Block stories"):
+        combine(_folder(tmp_path, {"nr": new}))
+    broken = _rules("0.20.0")
+    broken["stories"]["initiative_decree_patterns"] = ["(bundesbeschluss"]
+    with pytest.raises(CombineError, match="Regeln 0.20.0, Block stories"):
+        combine(_folder(tmp_path, {"nr": broken}))
+
+
 def _legislature_53(tmp_path, rules: dict, council="nr"):
     """Bericht `<rat>-5301` der Legislatur 53 mit einer Abstimmung zum selben Geschäft 1."""
     votes = [_vote(9, 1, "2027-12-10T10:00:00", 30, 10, council=council, vote_type="overall")]
@@ -125,10 +166,10 @@ def _legislature_53(tmp_path, rules: dict, council="nr"):
 
 
 def test_legislatures_keep_their_rules_but_stand_is_one(tmp_path):
-    """Abgeschlossene Legislatur mit alten Regeln: Stories je Legislatur, Stand überall nach der
-    neusten, auch für das Geschäft in der alten Session."""
-    old, new = _rules("0.18.0"), _rules("0.19.0")
-    old["stories"]["max_also"], new["stories"]["max_also"] = 1, 2
+    """Abgeschlossene Legislatur mit alten Regeln: Stories je Legislatur (Werte und Format), Stand
+    überall nach der neusten, auch für das Geschäft in der alten Session."""
+    old, new = _rules("0.18.0"), _rules("0.20.0")
+    old["stories"]["max_also"], new["stories"]["max_week_decisions"] = 1, 2
     # nach den alten Regeln wäre «Annahme» unklar und der Stand leer
     old["stand"]["decision_classes"]["accept"].remove(ADOPT)
     _folder(tmp_path, {"nr": old, "sr": old})
@@ -137,10 +178,15 @@ def test_legislatures_keep_their_rules_but_stand_is_one(tmp_path):
     for sid, rules in ((5216, old), (5301, new)):
         stories = files[f"stories-{sid}.json"]
         assert stories["rulesVersion"] == rules["version"]
-        assert stories["rules"]["maxAlso"] == rules["stories"]["max_also"]
+        assert stories["rules"].get("maxAlso") == rules["stories"].get("max_also")
+        assert stories["rules"].get("maxWeekDecisions") == rules["stories"].get(
+            "max_week_decisions"
+        )
+        weeks = [s["id"] for s in stories["stacks"] if s["kind"] == "week"]
+        assert weeks == ([] if rules is old else ["week-1"])
         assert files[f"session-{sid}.json"]["source"]["nr"]["rulesVersion"] == rules["version"]
         stand = files[f"stand-{sid}.json"]
-        assert stand["rulesVersion"] == "0.19.0"
+        assert stand["rulesVersion"] == "0.20.0"
         shard = files["businesses/1.json"]["businesses"]["1"]
         assert stand["businesses"]["1"] == {k: shard[k] for k in ("stand", "standAsOf")}
         assert shard["stand"]

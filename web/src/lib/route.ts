@@ -14,8 +14,9 @@ import { settleHead } from './useBrandBox.ts'
 //   /{lang}/{sessionId}/                 Session beider Räte, z. B. /de/5216/ (11.12.2026)
 //   /{lang}/{sessionId}/businesses/      Geschäfte der Session beider Räte, Pfadwort
 //                                        wie die übrigen Pfade in allen Sprachen gleich (business, votes)
-//   /{lang}/{sessionId}/stories/{stapel}/ Session-Stories: alle Karten eines Stapels untereinander, ohne
-//                                        JavaScript Ziel der Kacheln; stapel = Tag (2026-12-10) oder sofar (bisher)
+//   /{lang}/{sessionId}/stories/{folge}/ Session-Stories: alle Clips einer Folge untereinander, ohne
+//                                        JavaScript Ziel der Poster; folge = Tag (2026-12-10), Woche (week-2)
+//                                        oder sofar (Session)
 //   /{lang}/leg{n}/                      Legislatur beider Räte, z. B. /de/leg52/ (12.12.2026)
 //   /{lang}/leg{n}/businesses/           Geschäfte der Legislatur beider Räte, nach Session gegliedert
 //   /{lang}/business/{businessId}/       ein Geschäft über Räte und Sessionen, z. B. /de/business/20260041/
@@ -47,6 +48,10 @@ export type Route =
 // Ohne Vite (Node-Tests, scripts/route.test.mjs) gilt die Wurzel
 const base: string = import.meta.env?.BASE_URL ?? '/'
 
+// Kennung einer Folge der Session-Stories in der Adresse (wie stacks[].id im Export); dasselbe Muster in
+// web/seo.ts und scripts/prerender.mjs
+export const STORY_STACK = /^(\d{4}-\d{2}-\d{2}|week-[1-9]\d?|sofar)$/
+
 // Wie LANGS in i18n, hier ohne die Texte zu laden (route.ts läuft auch in den Node-Tests)
 function isLang(x: string | undefined): x is Lang {
   return x === 'de' || x === 'fr' || x === 'it'
@@ -64,7 +69,7 @@ export function parseRoute(pathname: string): Route {
   }
   if (/^\d{4}$/.test(a) && parts.length === 2) return { page: 'session', lang, sessionId: a }
   if (/^\d{4}$/.test(a) && b === 'businesses' && parts.length === 3) return { page: 'businesses', lang, sessionId: a }
-  if (/^\d{4}$/.test(a) && b === 'stories' && parts.length === 4 && /^(\d{4}-\d{2}-\d{2}|sofar)$/.test(c))
+  if (/^\d{4}$/.test(a) && b === 'stories' && parts.length === 4 && STORY_STACK.test(c))
     return { page: 'stories', lang, sessionId: a, stack: c }
   if (/^leg\d{2}$/.test(a) && parts.length === 2) return { page: 'legislatureBoth', lang, legislature: a.slice(3) }
   if (/^leg\d{2}$/.test(a) && b === 'businesses' && parts.length === 3) return { page: 'legBusinesses', lang, legislature: a.slice(3) }
@@ -98,7 +103,7 @@ export function sessionBusinessesPath(lang: Lang, sessionId: string | number): s
   return `${base}${lang}/${sessionId}/businesses/`
 }
 
-// Stapel der Session-Stories (12.12.2026): Seite mit allen Karten, Ziel der Kacheln ohne JavaScript
+// Folge der Session-Stories (Tag, Woche, Session): Seite mit allen Clips, Ziel der Poster ohne JavaScript
 export function storiesPath(lang: Lang, sessionId: string | number, stack: string): string {
   return `${base}${lang}/${sessionId}/stories/${stack}/`
 }

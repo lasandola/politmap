@@ -33,6 +33,12 @@ export function embedFlag(search: string): boolean {
   return !!new URLSearchParams(search).get('embed')?.trim()
 }
 
+// Aufnahme-Ansicht der Session-Stories (?aufnahme=1 auf der Adresse einer Folge, pages/StoriesPage.tsx):
+// nur die Bühnen der Clips, ohne Kopf und Fuss. Wie eine Einbettung nie im Index und nie gezählt.
+export function recordFlag(search: string): boolean {
+  return new URLSearchParams(search).has('aufnahme')
+}
+
 // Hat diese Art Seite den Abschnitt?
 export function embedSupported(page: string, anchor: string): boolean {
   const list: readonly string[] | undefined = (EMBED_SECTIONS as Record<string, readonly string[]>)[page]

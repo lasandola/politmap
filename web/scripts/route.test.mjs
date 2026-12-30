@@ -2,7 +2,7 @@
 // neben den bisherigen Adressen. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { businessPath, carriedSearch, legBusinessesPath, reportVotesPath, sessionBusinessesPath, legislaturePagePath, parseRoute, reportPath, sessionPagePath, storiesPath, withLang } from '../src/lib/route.ts'
+import { businessPath, carriedSearch, legBusinessesPath, reportVotesPath, sessionBusinessesPath, legislaturePagePath, parseRoute, STORY_STACK, reportPath, sessionPagePath, storiesPath, withLang } from '../src/lib/route.ts'
 
 test('Session beider Räte: vier Ziffern direkt nach der Sprache', () => {
   assert.deepEqual(parseRoute('/de/5216/'), { page: 'session', lang: 'de', sessionId: '5216' })
@@ -68,9 +68,14 @@ test('Listenfilter ?q= bleibt nur beim Sprachwechsel auf derselben Seite', () =>
   assert.equal(carriedSearch('/de/nr/5216/votes/', '?muster=1', '/fr/nr/5216/votes/'), 'muster=1')
 })
 
-test('Stapel der Session-Stories: /de/5216/stories/<Tag oder sofar>/', () => {
+test('Folgen der Session-Stories: /de/5216/stories/<Tag, week-n oder sofar>/', () => {
   assert.deepEqual(parseRoute('/de/5216/stories/2026-12-10/'), { page: 'stories', lang: 'de', sessionId: '5216', stack: '2026-12-10' })
   assert.deepEqual(parseRoute(storiesPath('it', 5216, 'sofar')), { page: 'stories', lang: 'it', sessionId: '5216', stack: 'sofar' })
+  // Wochen (ab Regeln 0.20.0)
+  assert.deepEqual(parseRoute('/fr/5216/stories/week-2/'), { page: 'stories', lang: 'fr', sessionId: '5216', stack: 'week-2' })
+  assert.deepEqual(parseRoute(storiesPath('de', 5216, 'week-12')), { page: 'stories', lang: 'de', sessionId: '5216', stack: 'week-12' })
+  for (const bad of ['week-0', 'week-', 'week-2a', 'week-123', 'woche-2']) assert.equal(parseRoute(`/de/5216/stories/${bad}/`).page, 'notFound', bad)
+  assert.equal(STORY_STACK.test('2026-12-10') && STORY_STACK.test('week-3') && STORY_STACK.test('sofar'), true)
   assert.equal(parseRoute('/de/5216/stories/').page, 'notFound')
   assert.equal(parseRoute('/de/5216/stories/morgen/').page, 'notFound')
   assert.equal(parseRoute('/de/5216/stories/2026-12-10/x/').page, 'notFound')

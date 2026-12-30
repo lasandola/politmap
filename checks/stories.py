@@ -8,12 +8,31 @@ Sessionsberichten `<rat>-<sessionId>.json` desselben Ordners ein zweites Mal aus
 Stapel und jede Karte mit Kandidaten, Klassen, Punkten, Auswahl, Reihenfolge und Zahlen.
 Verglichen wird Wert für Wert (Typen streng), dazu die Reihenfolge der Schlüssel und das
 Format. Bedeutungstexte und Schlüssel mit Personenbezug sind an jeder Stelle ein Fehler.
+
+Zwei Formate (methode.md «Zwei Formate»), massgeblich ist der Block `stories` der Regeln, nicht
+die Versionsnummer: mit `max_week_decisions` (ab Regeln 0.20.0) Tagesstapel ohne Obergrenze in
+«Ebenfalls entschieden», ein Stapel pro Woche und der Stapel der Session mit Hauptentscheiden
+(je Geschäft einer, gezeigt mit dem spätesten Kandidaten mit massgeblicher Abstimmung),
+Schlussentscheiden (`finals`, Klasse immer aus der Schlussabstimmung) und allen übrigen
+Entscheiden; ohne den Schlüssel das Format bis 0.19.0 mit `max_also` und der Karte
+`sessionDecisions`. Fehlen beide Schlüssel, bricht combine
+ab (`stories_input`). Steht die Datei im anderen Format als die Regeln verlangen, ist das
+`stories_layout`; die Stapel werden dann nicht einzeln verglichen.
+
+Nur im Format ab 0.20.0 (Nachschärfung vom 30.12.2026): Ein Kandidat nach Abstimmung, dessen
+massgebliche Abstimmung einem anderen Entwurf desselben Geschäfts gilt, entfällt, wenn dieser
+Entwurf am selben Tag im selben Rat selbst Kandidat ist («Fremde Abstimmung»); der Tagesstapel
+hat die Karte `finals` (Zeitraum = der Tag), `alsoDecided` des Tages steht ohne deren Entwürfe;
+jede Karte `decision` und jeder Eintrag von `alsoDecided` und `finals` trägt `initiativeDecree`
+(Titel des Entwurfs gegen `stories.initiative_decree_patterns`, Vorstösse nie). Ohne diese
+Muster im Block bricht combine ab (`stories_input`).
 """
 
 from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date, timedelta
 from fractions import Fraction
@@ -38,6 +57,9 @@ FORBIDDEN = ("meaningyes", "meaningno")
 LAST_BRACKET = re.compile(r"\(([^()]*)\)\s*$")
 SPACES = re.compile(r"\s+")
 MEANING_LANGS = ("de", "fr")
+# Beschluss zu einer Volksinitiative: Titel des Entwurfs in diesen Sprachen
+DECREE_LANGS = ("de", "fr", "it")
+DECREE_PATTERNS = "initiative_decree_patterns"
 YES_LISTS = (
     "yes_means_adopt",
     "yes_means_reject",
@@ -87,7 +109,8 @@ class StoryRules:
     quiet_below: int
     scale_digits: int
     max_decisions: int
-    max_also: int
+    max_also: int | None  # nur Format bis 0.19.0
+    max_week_decisions: int | None  # nur Format ab 0.20.0
     max_session_decisions: int
     kind_weights: dict
     effort_weight: object
@@ -99,13 +122,25 @@ class StoryRules:
     yes_reject: set[str]
     yes_adopt_text: set[str]
     yes_reject_text: set[str]
+    # nur Format ab 0.20.0: Muster für initiativeDecree (re.IGNORECASE), sonst None
+    decree_patterns: list[re.Pattern] | None = None
+
+    @property
+    def weekly(self) -> bool:
+        """Format ab 0.20.0: Der Block stories führt max_week_decisions."""
+        return self.max_week_decisions is not None
 
     def head(self) -> dict:
+        limit = (
+            {"maxWeekDecisions": self.max_week_decisions}
+            if self.weekly
+            else {"maxAlso": self.max_also}
+        )
         return {
             "quietBelow": self.quiet_below,
             "scaleDigits": self.scale_digits,
             "maxDecisions": self.max_decisions,
-            "maxAlso": self.max_also,
+            **limit,
             "maxSessionDecisions": self.max_session_decisions,
             "kindWeights": {k: _plain(v) for k, v in self.kind_weights.items()},
             "effortWeight": _plain(self.effort_weight),
@@ -119,6 +154,33 @@ def _fold(text: object) -> str:
     return SPACES.sub(" ", str(text)).strip().casefold()
 
 
+def _decree_patterns(s: dict, source: object) -> list[re.Pattern]:
+    """`stories.initiative_decree_patterns` (Format ab 0.20.0): Liste regulärer Ausdrücke, auch
+    leer. Fehlt der Schlüssel, ist er keine Liste oder ein Eintrag kein gültiger Ausdruck,
+    bricht combine ab."""
+    if DECREE_PATTERNS not in s:
+        raise StoriesInputError(
+            f"{source}: Block stories mit max_week_decisions, aber ohne {DECREE_PATTERNS}"
+        )
+    raw = s[DECREE_PATTERNS]
+    if not isinstance(raw, list):
+        raise StoriesInputError(f"{source}: stories.{DECREE_PATTERNS} ist keine Liste")
+    out = []
+    for k, text in enumerate(raw):
+        why = None if isinstance(text, str) else "kein Text"
+        if why is None:
+            try:
+                out.append(re.compile(text, re.IGNORECASE))
+            except re.error as exc:
+                why = str(exc)
+        if why is not None:
+            raise StoriesInputError(
+                f"{source}: stories.{DECREE_PATTERNS}[{k}] ist kein gültiger regulärer "
+                f"Ausdruck ({why})"
+            )
+    return out
+
+
 def story_rules(rules: Rules) -> StoryRules:
     s = rules.raw.get("stories")
     if not isinstance(s, dict):
@@ -127,6 +189,13 @@ def story_rules(rules: Rules) -> StoryRules:
     if absent := [k for k in lists if k not in s]:
         # Unvollständiger Block (z. B. vor 0.15.0): nie einzelne Werte ergänzen
         raise StoriesInputError(f"{rules.source}: Block stories unvollständig, ohne {absent}")
+    # Format: Der Schlüssel max_week_decisions entscheidet, nicht die Version. Mit ihm wird
+    # max_also nicht gelesen, ohne ihn ist max_also nötig.
+    weekly = "max_week_decisions" in s
+    if not weekly and "max_also" not in s:
+        raise StoriesInputError(
+            f"{rules.source}: Block stories ohne max_week_decisions und ohne max_also"
+        )
     classes: dict[str, str] = {}
     for cls, keys in (s.get("decision_classes") or {}).items():
         for k in keys or []:
@@ -137,7 +206,8 @@ def story_rules(rules: Rules) -> StoryRules:
         quiet_below=int(s["quiet_below"]),
         scale_digits=int(rules.raw["scale"]["digits"]),
         max_decisions=int(s["max_decisions"]),
-        max_also=int(s["max_also"]),
+        max_also=None if weekly else int(s["max_also"]),
+        max_week_decisions=int(s["max_week_decisions"]) if weekly else None,
         max_session_decisions=int(s["max_session_decisions"]),
         kind_weights=dict(s["kind_weights"]),
         effort_weight=s["effort_weight"],
@@ -149,6 +219,7 @@ def story_rules(rules: Rules) -> StoryRules:
         yes_reject={_fold(x) for x in s.get("yes_means_reject") or []},
         yes_adopt_text={_fold(x) for x in s.get("yes_means_adopt_text") or []},
         yes_reject_text={_fold(x) for x in s.get("yes_means_reject_text") or []},
+        decree_patterns=_decree_patterns(s, rules.source) if weekly else None,
     )
 
 
@@ -301,6 +372,29 @@ def yes_meaning(v: dict | None, sr: StoryRules) -> str | None:
     return next(iter(found)) if len(found) == 1 else None
 
 
+def initiative_decree(draft: dict, motion: bool, sr: StoryRules) -> bool | None:
+    """`initiativeDecree` eines Entwurfs (methode.md «Beschluss zu einer Volksinitiative»):
+    false bei einem Vorstoss; sonst true, wenn ein Muster in mindestens einer der Sprachen de,
+    fr, it am Anfang der Vergleichsform des Titels des Entwurfs passt. Eine Sprache zählt
+    nicht, wenn title kein Objekt ist, sie fehlt oder ihr Wert kein Text ist. None im Format
+    bis 0.19.0 (kein Feld)."""
+    if sr.decree_patterns is None:
+        return None
+    if motion:
+        return False
+    title = draft.get("title")
+    if not isinstance(title, dict):
+        return False
+    for lang in DECREE_LANGS:
+        text = title.get(lang)
+        if not isinstance(text, str):
+            continue
+        folded = _fold(text)
+        if any(p.match(folded) for p in sr.decree_patterns):
+            return True
+    return False
+
+
 @dataclass
 class Candidate:
     c: Council
@@ -317,20 +411,53 @@ class Candidate:
     next_step: str | None
     motion: bool
     points: Fraction
+    kind: str = "other"  # Art nach Schritt 7: final, overall, motion, other
+    decree: bool | None = None  # initiativeDecree, None im Format bis 0.19.0 (kein Feld)
 
     @property
     def number(self) -> object:
         return self.c.entry(self.bid).get("number")
 
+    @property
+    def key(self) -> tuple[int, int]:
+        """(Geschäft, Stelle i des Entwurfs)."""
+        return (self.bid, self.i)
+
     def rank_key(self) -> tuple:
         return (-self.points, self.c.rank, str(self.number), self.i)
+
+    def period_key(self) -> tuple:
+        """Ordnung des Zeitraums: Punkte, späterer Tag, NR vor SR, Nummer (Text), Stelle."""
+        return (-self.points, _neg_day(self.day), self.c.rank, str(self.number), self.i)
+
+    def short_vote(self) -> dict | None:
+        """`{yes, no, outcome, against}` der massgeblichen Abstimmung oder null."""
+        if self.obj is None:
+            return None
+        result = self.obj["result"]
+        return {
+            "yes": result["yes"],
+            "no": result["no"],
+            "outcome": result["outcome"],
+            "against": self.obj["against"],
+        }
+
+    def item(self) -> dict:
+        """Eintrag in «Ebenfalls entschieden»."""
+        return {
+            **self.base(),
+            "basis": self.basis,
+            "class": self.cls,
+            "yesMeans": self.yes_means,
+            "vote": self.short_vote(),
+        }
 
     def draft_out(self) -> dict:
         return {"number": self.draft.get("number"), "title": self.draft.get("title")}
 
     def base(self) -> dict:
         entry = self.c.entry(self.bid)
-        return {
+        out = {
             "council": self.c.council,
             "businessId": self.bid,
             "number": entry.get("number"),
@@ -338,6 +465,24 @@ class Candidate:
             "draft": self.draft_out(),
             "businessType": entry.get("type"),
         }
+        if self.decree is not None:
+            # direkt nach businessType, nur im Format ab 0.20.0
+            out["initiativeDecree"] = self.decree
+        return out
+
+    def foreign_draft(self) -> int | None:
+        """Stelle j ≠ i des Entwurfs, dem die massgebliche Abstimmung gilt («Fremde
+        Abstimmung»); None ohne massgebliche Abstimmung, ohne Entwurf der Abstimmung oder wenn
+        sie dem eigenen Entwurf gilt."""
+        if self.vote is None:
+            return None
+        j = draft_of_vote(self.vote, self.c.drafts(self.bid))
+        return None if j is None or j == self.i else j
+
+
+def _not_after(when: object, d: str) -> bool:
+    """«date ≤ Tag»: Ein Beschluss ohne date (null) gilt als früher als jeder Tag."""
+    return when is None or str(when) <= d
 
 
 def _official_class(draft: dict, council: str, d: str, sr: StoryRules) -> str | None:
@@ -358,7 +503,7 @@ def _next_step(cls: str, draft: dict, council: str, d: str, sr: StoryRules) -> s
         other = any(
             x.get("council") != council
             and str(x.get("key")) in sr.classes
-            and str(x.get("date")) <= d
+            and _not_after(x.get("date"), d)
             for x in draft.get("decisions") or []
         )
         return None if other else "otherCouncil"
@@ -375,6 +520,7 @@ def day_candidates(c: Council, d: str, sr: StoryRules) -> list[Candidate]:
         drafts = c.drafts(bid)
         motion = c.is_motion(bid, sr.motion_types)
         has_overall = any(v.get("voteType") in OVERALL_TYPES for v in votes)
+        found: list[Candidate] = []
         for i, draft in enumerate(drafts):
             own = [v for v in votes if draft_of_vote(v, drafts) == i]
             vote = next((v for v in reversed(own) if v.get("voteType") == "final"), None)
@@ -414,7 +560,7 @@ def day_candidates(c: Council, d: str, sr: StoryRules) -> list[Candidate]:
                 + _exact(sr.effort_weight) * min(len(votes), sr.effort_cap)
                 + (_exact(sr.contested_weight) if contested else 0)
             )
-            out.append(
+            found.append(
                 Candidate(
                     c,
                     d,
@@ -430,8 +576,18 @@ def day_candidates(c: Council, d: str, sr: StoryRules) -> list[Candidate]:
                     next_step,
                     motion,
                     points,
+                    kind,
+                    initiative_decree(draft, motion, sr),
                 )  # fmt: skip
             )
+        if sr.weekly:
+            # Fremde Abstimmung (nur Format ab 0.20.0), einmal an den Kandidaten nach Schritt 8
+            # geprüft, ohne zweite Runde: Ein Kandidat nach Abstimmung entfällt, wenn seine
+            # massgebliche Abstimmung einem anderen Entwurf j des Geschäfts gilt und j am selben
+            # Tag im selben Rat selbst Kandidat ist (gleich mit welcher basis).
+            places = {x.i for x in found}
+            found = [x for x in found if not (x.basis == "vote" and x.foreign_draft() in places)]
+        out.extend(found)
     return out
 
 
@@ -473,10 +629,10 @@ def _overview(cs: list[Council], days: list[str], start: str, end: str, d: str, 
     }
 
 
-def _decision_card(x: Candidate) -> dict:
+def _decision_card(x: Candidate, scope: str = "day") -> dict:
     return {
         "type": "decision",
-        "scope": "day",
+        "scope": scope,
         **x.base(),
         "basis": x.basis,
         "class": x.cls,
@@ -531,31 +687,13 @@ def _whole_day(cs: list[Council], d: str, chosen: list[Candidate], sr: StoryRule
 
 
 def _also(rest: list[Candidate], sr: StoryRules) -> dict | None:
+    """Tagesstapel: alle übrigen Kandidaten, bis 0.19.0 nur die ersten max_also der Rangfolge;
+    geordnet NR vor SR und innerhalb des Rats in Rangfolge."""
     if not rest:
         return None
-    first = rest[: sr.max_also]
+    first = rest if sr.weekly else rest[: sr.max_also]
     picked = sorted(range(len(first)), key=lambda k: (first[k].c.rank, k))
-    items = []
-    for k in picked:
-        x = first[k]
-        obj = x.obj
-        items.append(
-            {
-                **x.base(),
-                "basis": x.basis,
-                "class": x.cls,
-                "yesMeans": x.yes_means,
-                "vote": None
-                if obj is None
-                else {
-                    "yes": obj["result"]["yes"],
-                    "no": obj["result"]["no"],
-                    "outcome": obj["result"]["outcome"],
-                    "against": obj["against"],
-                },
-            }
-        )
-    return {"type": "alsoDecided", "scope": "day", "items": items}
+    return {"type": "alsoDecided", "scope": "day", "items": [first[k].item() for k in picked]}
 
 
 def _pattern_council(c: Council, votes: list[dict], digits: int) -> dict:
@@ -633,38 +771,233 @@ def _pattern(cs: list[Council], d: str, digits: int) -> dict | None:
 
 
 def _status(x: Candidate, last: str, sr: StoryRules) -> dict | None:
+    """Stand des Entwurfs am Tag last: der letzte Beschluss mit Klasse und date ≤ last (beide
+    Räte, Folge von decisions). Ab 0.20.0 mit nextStep (Schritt 5 mit dem Rat dieses
+    Beschlusses und dem Tag last; ohne Rat immer null)."""
     hits = [
         y
         for y in x.draft.get("decisions") or []
-        if str(y.get("key")) in sr.classes and str(y.get("date")) <= last
+        if str(y.get("key")) in sr.classes and _not_after(y.get("date"), last)
     ]
     if not hits:
         return None
     y = hits[-1]
     council = y.get("council")
-    return {
-        "class": sr.classes[str(y.get("key"))],
+    cls = sr.classes[str(y.get("key"))]
+    out = {
+        "class": cls,
         "council": str(council).lower() if council is not None else None,
         "date": y.get("date"),
     }
+    if sr.weekly:
+        out["nextStep"] = None if council is None else _next_step(cls, x.draft, council, last, sr)
+    return out
+
+
+def session_mains(mains: list[Candidate], limit: int) -> list[Candidate]:
+    """Format bis 0.19.0, Karte sessionDecisions: je (Geschäft, Stelle i) der Hauptentscheid mit
+    den meisten Punkten, dann der spätere Tag, dann NR vor SR; in der Ordnung des Zeitraums,
+    höchstens limit."""
+    best: dict[tuple, Candidate] = {}
+    for x in mains:
+        y = best.get(x.key)
+        if y is None or (x.points, x.day, -x.c.rank) > (y.points, y.day, -y.c.rank):
+            best[x.key] = x
+    return sorted(best.values(), key=Candidate.period_key)[:limit]
+
+
+def _latest(pool: list[Candidate]) -> Candidate:
+    """Spätester Tag, bei gleichem Tag mehr Punkte, dann NR vor SR."""
+    return max(pool, key=lambda x: (x.day, x.points, -x.c.rank))
+
+
+def period_mains(
+    mains: list[Candidate], cands: list[Candidate], limit: int
+) -> list[tuple[Candidate, Candidate]]:
+    """Hauptentscheide eines Zeitraums ab 0.20.0 als (gewählter Eintrag, gezeigter Kandidat).
+
+    1. Rangfolge: alle Tages-Hauptentscheide des Zeitraums in der Ordnung des Zeitraums.
+    2. Auswahl: je Geschäft (businessId) nur der erste Eintrag, davon die ersten limit; die
+       Obergrenze zählt Geschäfte. Der Eintrag bestimmt (Geschäft, Stelle i) und den Platz.
+    3. Anzeige: unter allen Kandidaten des Zeitraums mit diesem (Geschäft, Stelle i) zuerst nur
+       jene mit massgeblicher Abstimmung, ohne solche alle; davon der späteste Tag, dann mehr
+       Punkte, dann NR vor SR.
+    4. Folge der Auswahl, nicht nach den Punkten der gezeigten Kandidaten neu geordnet."""
+    picked: list[Candidate] = []
+    businesses: set[int] = set()
+    for x in sorted(mains, key=Candidate.period_key):
+        if len(picked) >= limit:
+            break
+        if x.bid in businesses:
+            continue
+        businesses.add(x.bid)
+        picked.append(x)
+    out = []
+    for x in picked:
+        same = [y for y in cands if y.key == x.key]
+        with_vote = [y for y in same if y.vote is not None]
+        out.append((x, _latest(with_vote or same)))
+    return out
+
+
+def final_class(x: Candidate) -> str | None:
+    """Klasse aus der Schlussabstimmung (Schritt 4 mit der massgeblichen Abstimmung), auch bei
+    basis official; null ohne Ja-Bedeutung oder mit anderem outcome."""
+    outcome = ((x.vote or {}).get("result") or {}).get("outcome")
+    if x.yes_means is None or outcome not in DECIDED:
+        return None
+    return "adopted" if (x.yes_means == "adopt") == (outcome == "accepted") else "rejected"
+
+
+def period_finals(cands: list[Candidate], councils: list[str]) -> list[tuple[tuple, dict]]:
+    """Schlussentscheide eines Zeitraums als ((Geschäft, Stelle i), Eintrag), geordnet.
+
+    Kandidaten mit Art final, ohne jene, deren massgebliche Abstimmung einem anderen Entwurf
+    gilt (Stelle j ≠ i; ohne Entwurf der Abstimmung bleibt der Kandidat). Je Rat zählt der
+    Kandidat des spätesten Tages. basis ist immer vote, class die Klasse aus der
+    Schlussabstimmung (final_class), auch wenn der Kandidat einen amtlichen Beschluss hat."""
+    groups: dict[tuple, dict[str, Candidate]] = {}
+    for x in cands:
+        if x.kind != "final" or x.vote is None or x.foreign_draft() is not None:
+            continue
+        group = groups.setdefault(x.key, {})
+        y = group.get(x.c.council)
+        if y is None or x.day > y.day:
+            group[x.c.council] = x
+    entries = []
+    for key, group in groups.items():
+        members = sorted(group.values(), key=lambda x: x.c.rank)
+        lead = members[0]  # NR, wenn NR einen Kandidaten hat, sonst SR
+        # class je Rat immer aus der Schlussabstimmung, nie aus dem amtlichen Beschluss; null
+        # zählt weder als angenommen noch als abgelehnt
+        classes = {x.c.council: final_class(x) for x in members}
+        if "rejected" in classes.values():
+            result = "rejected"
+        elif all(classes.get(c) == "adopted" for c in councils):
+            result = "adopted"
+        else:
+            result = "pending"
+        base = lead.base()
+        entry = {
+            **{k: v for k, v in base.items() if k != "council"},
+            "councils": {
+                x.c.council: {
+                    "date": x.day,
+                    "basis": "vote",
+                    "class": classes[x.c.council],
+                    "vote": x.short_vote(),
+                }
+                for x in members
+            },
+            "result": result,
+        }
+        order = (-max(x.points for x in members), str(base["number"]), key[1])
+        entries.append((order, key, entry))
+    entries.sort(key=lambda e: e[0])
+    return [(key, entry) for _, key, entry in entries]
+
+
+def period_also(cands: list[Candidate], shown: set[tuple]) -> list[Candidate]:
+    """Übrige Entscheide eines Zeitraums: ohne die Entwürfe in decision und finals, je
+    (Geschäft, Stelle i) der des spätesten Tages, dann mehr Punkte, dann NR vor SR."""
+    best: dict[tuple, Candidate] = {}
+    for x in cands:
+        if x.key in shown:
+            continue
+        y = best.get(x.key)
+        if y is None or (x.day, x.points, -x.c.rank) > (y.day, y.points, -y.c.rank):
+            best[x.key] = x
+    return sorted(best.values(), key=Candidate.period_key)
+
+
+def _finals_card(finals: list[tuple[tuple, dict]], scope: str) -> dict | None:
+    """Karte finals eines Tages, einer Woche oder der Session; None ohne Schlussentscheid."""
+    if not finals:
+        return None
+    summary = {"adopted": 0, "rejected": 0, "pending": 0}
+    for _, entry in finals:
+        summary[entry["result"]] += 1
+    return {
+        "type": "finals",
+        "scope": scope,
+        "items": [entry for _, entry in finals],
+        "summary": summary,
+    }
+
+
+def _period_cards(
+    cs: list[Council],
+    days: list[str],
+    start: str,
+    end: str,
+    period: list[str],
+    scope: str,
+    limit: int,
+    per_day: dict[str, tuple[list[Candidate], list[Candidate]]],
+    sr: StoryRules,
+    councils: list[str],
+) -> list[dict]:
+    """Karten eines Stapels über mehrere Tage (Woche oder Session), Format ab 0.20.0.
+
+    per_day: Tag -> (alle Kandidaten in Rangfolge, Hauptentscheide des Tagesstapels)."""
+    last = period[-1]
+    in_period = set(period)
+    cands = [x for d in period for x in per_day[d][0]]
+    picked = period_mains([x for d in period for x in per_day[d][1]], cands, limit)
+    mains = [shown for _, shown in picked]
+    finals = period_finals(cands, councils)
+    shown = {x.key for x in mains} | {key for key, _ in finals}
+    also = period_also(cands, shown)
+    sitting = {c.council: sum(1 for d in period if d in c.sitting_days) for c in cs}
+    overview = {
+        "type": "overview",
+        "scope": scope,
+        "sittingDay": days.index(last) + 1,
+        "week": _week(last, start),
+        "weeks": _week(end, start),
+        "days": len(period),
+        "from": period[0],
+        "decided": len({x.key for x in cands}),
+        "councils": {
+            c.council: {
+                "sitting": sitting[c.council] > 0,
+                "days": sitting[c.council],
+                "votes": sum(1 for v in c.all if _day(v) in in_period),
+            }
+            for c in cs
+        },
+        "headlines": _headlines(mains),
+    }
+    cards = [overview]
+    for x in mains:
+        cards.append({**_decision_card(x, scope), "date": x.day, "status": _status(x, last, sr)})
+    if finals:
+        cards.append(_finals_card(finals, scope))
+    if also:
+        items = [{**x.item(), "date": x.day, "status": _status(x, last, sr)} for x in also]
+        cards.append({"type": "alsoDecided", "scope": scope, "items": items})
+    return cards
+
+
+def _headlines(chosen: list[Candidate]) -> list[dict]:
+    return [
+        {
+            "council": x.c.council,
+            "businessId": x.bid,
+            "draft": x.draft.get("number"),
+            "class": x.cls,
+        }  # fmt: skip
+        for x in chosen
+    ]
 
 
 def _session_decisions(mains: list[Candidate], last: str, sr: StoryRules) -> dict | None:
+    """Format bis 0.19.0: Hauptentscheide der Session im Stapel «bisher»."""
     pool = [x for x in mains if x.day <= last]
     if not pool:
         return None
-    best: dict[tuple, Candidate] = {}
-    for x in pool:
-        k = (x.bid, x.i)
-        y = best.get(k)
-        # meiste Punkte, dann späterer Tag, dann NR vor SR
-        if y is None or (x.points, x.day, -x.c.rank) > (y.points, y.day, -y.c.rank):
-            best[k] = x
-    order = sorted(
-        best.values(), key=lambda x: (-x.points, _neg_day(x.day), x.c.rank, str(x.number), x.i)
-    )
     items = []
-    for x in order[: sr.max_session_decisions]:
+    for x in session_mains(pool, sr.max_session_decisions):
         base = x.base()
         items.append(
             {
@@ -779,13 +1112,42 @@ def expected_stories(sid: int, reps: list[Rep], rules: Rules, councils: list[str
             },
         }
     stacks = []
-    mains: list[Candidate] = []
+    per_day: dict[str, tuple[list[Candidate], list[Candidate]]] = {}
     for d in reversed(days):
-        cards, chosen = _day_cards(cs, days, start, end, d, sr)
-        mains += chosen
+        cards, chosen, ranked = _day_cards(cs, days, start, end, d, sr, councils)
+        per_day[d] = (ranked, chosen)
         stacks.append({"id": d, "kind": "day", "date": d, "cards": cards})
-    if days:
+    if days and sr.weekly:
+        # Wochenstapel, die neuste Woche zuerst; eine Woche ohne Sitzungstag hat keinen Stapel
+        weeks: dict[int, list[str]] = {}
+        for d in days:
+            weeks.setdefault(_week(d, start), []).append(d)
+        for n in sorted(weeks, reverse=True):
+            cards = _period_cards(cs, days, start, end, weeks[n], "week",
+                                  sr.max_week_decisions, per_day, sr, councils)  # fmt: skip
+            stacks.append(
+                {
+                    "id": f"week-{n}",
+                    "kind": "week",
+                    "date": weeks[n][-1],
+                    "week": n,
+                    "cards": cards,
+                }  # fmt: skip
+            )
+        cards = _period_cards(cs, days, start, end, days, "sofar",
+                              sr.max_session_decisions, per_day, sr, councils)  # fmt: skip
+        pattern = _pattern(cs, days[-1], sr.scale_digits)
+        stacks.append(
+            {
+                "id": "sofar",
+                "kind": "sofar",
+                "date": days[-1],
+                "cards": cards + ([pattern] if pattern else []),
+            }  # fmt: skip
+        )
+    elif days:
         last = days[-1]
+        mains = [x for d in days for x in per_day[d][1]]
         sofar = [
             _overview(cs, days, start, end, last, "sofar"),
             _session_decisions(mains, last, sr),
@@ -803,28 +1165,31 @@ def ranking(cs: list[Council], d: str, sr: StoryRules) -> list[Candidate]:
     return sorted(cands, key=Candidate.rank_key)
 
 
-def _day_cards(cs, days, start, end, d, sr: StoryRules) -> tuple[list[dict], list[Candidate]]:
+def _day_cards(
+    cs, days, start, end, d, sr: StoryRules, councils: list[str]
+) -> tuple[list[dict], list[Candidate], list[Candidate]]:
+    """Karten des Tagesstapels, dazu Hauptentscheide und alle Kandidaten in Rangfolge.
+
+    Format ab 0.20.0: Karte finals mit den Schlussentscheiden des Zeitraums {d} (alle
+    Kandidaten des Tages, Hauptentscheide und übrige) nach decision und wholeDay; alsoDecided
+    ohne die Kandidaten, deren (Geschäft, Stelle i) in finals steht. Hauptentscheide und die
+    zurückgegebenen Kandidaten (für Woche und Session) bleiben ungefiltert."""
     ranked = ranking(cs, d, sr)
     chosen = main_decisions(ranked, sr.max_decisions)
     rest = [x for x in ranked if not any(x is y for y in chosen)]
     overview = _overview(cs, days, start, end, d, "day")
-    overview["headlines"] = [
-        {
-            "council": x.c.council,
-            "businessId": x.bid,
-            "draft": x.draft.get("number"),
-            "class": x.cls,
-        }  # fmt: skip
-        for x in chosen
-    ]
+    overview["headlines"] = _headlines(chosen)
+    finals = period_finals(ranked, councils) if sr.weekly else []
+    in_finals = {key for key, _ in finals}
     cards = [
         overview,
         *(_decision_card(x) for x in chosen),
         _whole_day(cs, d, chosen, sr),
-        _also(rest, sr),
+        _finals_card(finals, "day"),
+        _also([x for x in rest if x.key not in in_finals], sr),
         _pattern(cs, d, sr.scale_digits),
     ]
-    return [x for x in cards if x is not None], chosen
+    return [x for x in cards if x is not None], chosen, ranked
 
 
 def expected_stories_files(folder: Path, by_path: dict[Path, dict], rules: Rules | None = None):
@@ -899,6 +1264,92 @@ def _card_label(key: tuple) -> str:
     return "/".join([f"{t}/{s}", *(str(x) for x in rest if x is not None)])
 
 
+def _card_labels(keys: list[tuple]) -> object:
+    return _short([_card_label(k) for k in keys]) if keys else "keine"
+
+
+# Listen in Karten, deren Einträge nach Rat, Geschäft und Entwurf verglichen werden statt nach
+# Stelle: Ohne Obergrenze verschöbe ein fehlender Eintrag sonst alle folgenden.
+ENTRY_LISTS = ("items", "headlines")
+
+
+def _entry_key(item: object) -> tuple:
+    """Rat, Geschäft, Nummer des Entwurfs eines Eintrags (headlines führt die Nummer direkt)."""
+    if not isinstance(item, dict):
+        return ("?", json_type(item), None)
+    draft = item.get("draft")
+    return (
+        item.get("council"),
+        item.get("businessId"),
+        draft.get("number") if isinstance(draft, dict) else draft,
+    )
+
+
+def _entry_label(key: tuple) -> str:
+    return "/".join(str(x) for x in key if x is not None) or "?"
+
+
+def _labels(keys: list[tuple]) -> object:
+    return _short([_entry_label(k) for k in keys]) if keys else "keine"
+
+
+def _compare_entries(exp: list, act: list, path: str, out: _Out, councils: set) -> None:
+    """Einträge einer Liste: zuerst Auswahl und Reihenfolge, dann jeder Eintrag für sich."""
+    exp_keys = [_entry_key(x) for x in exp]
+    act_keys = [_entry_key(x) for x in act]
+    if exp_keys != act_keys:
+        # mit Vielfachheit: Ein doppelter Eintrag im Export ist einer zu viel
+        missing = list((Counter(exp_keys) - Counter(act_keys)).elements())
+        extra = list((Counter(act_keys) - Counter(exp_keys)).elements())
+        if missing or extra:
+            out.error("stories_items", path,
+                      f"Auswahl der Einträge weicht ab ({len(exp_keys)} erwartet, "
+                      f"{len(act_keys)} im Export); genannt sind die Einträge nur einer Seite",
+                      expected=_labels(missing), actual=_labels(extra))  # fmt: skip
+        else:
+            pairs = zip(exp_keys, act_keys, strict=True)
+            i = next(i for i, (e, a) in enumerate(pairs) if e != a)
+            out.error("stories_items", f"{path}[{i}]",
+                      "Reihenfolge der Einträge weicht ab (erste abweichende Stelle)",
+                      expected=_entry_label(exp_keys[i]),
+                      actual=_entry_label(act_keys[i]))  # fmt: skip
+    found: dict[tuple, object] = {}
+    for k, item in zip(act_keys, act, strict=True):
+        found.setdefault(k, item)
+    items, order = [], []
+    for k, item in zip(exp_keys, exp, strict=True):
+        if k in found:
+            p = f"{path}[{_entry_label(k)}]"
+            diff(item, found[k], p, items, councils)
+            _order(item, found[k], p, order)
+    out.diffs("stories_mismatch", _null(items))
+    out.diffs("stories_order", order)
+
+
+def _without_entries(card: dict, lists: set[str]) -> dict:
+    return {k: v for k, v in card.items() if k not in lists}
+
+
+def _compare_card(exp: dict, act: dict, path: str, out: _Out, councils: set) -> None:
+    """Eine Karte: Felder Wert für Wert, Listen von Einträgen nach Rat, Geschäft und Entwurf."""
+    lists = {
+        k for k in ENTRY_LISTS if isinstance(exp.get(k), list) and isinstance(act.get(k), list)
+    }
+    items, order = [], []
+    diff(_without_entries(exp, lists), _without_entries(act, lists), path, items, councils)
+    # Schlüsselfolge der Karte samt den Listen, deren Inhalt unten für sich verglichen wird
+    _order(
+        {k: (None if k in lists else v) for k, v in exp.items()},
+        {k: (None if k in lists else v) for k, v in act.items()},
+        path,
+        order,
+    )
+    out.diffs("stories_mismatch", _null(items))
+    out.diffs("stories_order", order)
+    for k in sorted(lists, key=list(exp).index):
+        _compare_entries(exp[k], act[k], f"{path}.{k}", out, councils)
+
+
 def _null(items: list) -> list:
     """null als Text, damit jede Meldung «(erwartet X, im Export Y)» nennt."""
     return [(p, m, "null" if e is None else e, "null" if a is None else a) for p, m, e, a in items]
@@ -919,21 +1370,28 @@ def _compare_stack(exp: dict, act: object, path: str, out: _Out, councils: set) 
     exp_keys = [_card_key(c) for c in exp["cards"]]
     act_keys = [_card_key(c) for c in cards]
     if exp_keys != act_keys:
-        out.error("stories_cards", f"{path}.cards",
-                  "Auswahl oder Reihenfolge der Karten weicht ab",
-                  expected=[_card_label(k) for k in exp_keys],
-                  actual=[_card_label(k) for k in act_keys])  # fmt: skip
+        # wie bei den Einträgen: nur die Karten einer Seite bzw. die erste abweichende Stelle,
+        # damit die Meldung im Job-Log den gewählten oder gezeigten Kandidaten nennt
+        missing = list((Counter(exp_keys) - Counter(act_keys)).elements())
+        extra = list((Counter(act_keys) - Counter(exp_keys)).elements())
+        if missing or extra:
+            out.error("stories_cards", f"{path}.cards",
+                      f"Auswahl der Karten weicht ab ({len(exp_keys)} erwartet, "
+                      f"{len(act_keys)} im Export); genannt sind die Karten nur einer Seite",
+                      expected=_card_labels(missing), actual=_card_labels(extra))  # fmt: skip
+        else:
+            pairs = zip(exp_keys, act_keys, strict=True)
+            i = next(i for i, (e, a) in enumerate(pairs) if e != a)
+            out.error("stories_cards", f"{path}.cards[{i}]",
+                      "Reihenfolge der Karten weicht ab (erste abweichende Stelle)",
+                      expected=_card_label(exp_keys[i]),
+                      actual=_card_label(act_keys[i]))  # fmt: skip
     found: dict[tuple, dict] = {}
     for k, c in zip(act_keys, cards, strict=True):
         found.setdefault(k, c)
-    items, order = [], []
     for k, card in zip(exp_keys, exp["cards"], strict=True):
         if k in found:
-            p = f"{path}.cards[{_card_label(k)}]"
-            diff(card, found[k], p, items, councils)
-            _order(card, found[k], p, order)
-    out.diffs("stories_mismatch", _null(items))
-    out.diffs("stories_order", order)
+            _compare_card(card, found[k], f"{path}.cards[{_card_label(k)}]", out, councils)
 
 
 def _compare(exp: dict, act: dict, out: _Out, councils: set) -> None:
@@ -945,6 +1403,18 @@ def _compare(exp: dict, act: dict, out: _Out, councils: set) -> None:
     _order({k: v for k, v in exp.items() if k != "stacks"} | {"stacks": None},
            {k: (None if k == "stacks" else v) for k, v in act.items()}, "", order)  # fmt: skip
     out.diffs("stories_order", order)
+    # Format der Datei: rules.maxWeekDecisions zeigt es (methode.md «Zwei Formate»). Im anderen
+    # Format wichen fast alle Stapel ab; gemeldet wird darum nur das Format.
+    weekly = "maxWeekDecisions" in exp["rules"]
+    rules = act.get("rules")
+    if weekly != (isinstance(rules, dict) and "maxWeekDecisions" in rules):
+        names = {True: "ab 0.20.0 (rules.maxWeekDecisions, Wochenstapel, finals)",
+                 False: "bis 0.19.0 (rules.maxAlso, sessionDecisions)"}  # fmt: skip
+        out.error("stories_layout", "rules",
+                  "Format der Datei passt nicht zum Block stories der Regeln ihrer Legislatur; "
+                  "die Stapel werden nicht einzeln verglichen",
+                  expected=names[weekly], actual=names[not weekly])  # fmt: skip
+        return
     stacks = act.get("stacks")
     if not isinstance(stacks, list):
         out.error("stories_stacks", "stacks", "Keine Liste", "array", json_type(stacks))
@@ -952,8 +1422,12 @@ def _compare(exp: dict, act: dict, out: _Out, councils: set) -> None:
     exp_ids = [s["id"] for s in exp["stacks"]]
     act_ids = [s.get("id") if isinstance(s, dict) else None for s in stacks]
     if exp_ids != act_ids:
-        out.error("stories_stacks", "stacks",
-                  "Stapel (ein Tag pro Sitzungstag, neuster zuerst, dann «bisher») weichen ab",
+        order = (
+            "Tage, neuster zuerst, dann Wochen, neuste zuerst, dann die Session"
+            if weekly
+            else "Tage, neuster zuerst, dann «bisher»"
+        )
+        out.error("stories_stacks", "stacks", f"Stapel ({order}) weichen ab",
                   expected=_short(exp_ids), actual=_short(act_ids))  # fmt: skip
     found = {s.get("id"): s for s in stacks if isinstance(s, dict)}
     for s in exp["stacks"]:

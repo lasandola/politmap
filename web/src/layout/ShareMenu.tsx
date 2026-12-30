@@ -17,13 +17,13 @@ import { type ShareContext, useEmbed } from './embedSlot'
 // Nichts bleibt offen, wenn man zurück auf die Seite kommt (Zustand nur im Speicher der Komponente). Reicht
 // der Platz unter dem Knopf nicht, klappt das Popover nach oben; waagrecht bleibt es immer im Fenster (GAP
 // zum Rand, bei knappem Fenster schmaler). Das Blatt sperrt das Scrollen der Seite. «Kopiert» meldet eine
-// eigene Live-Region im Menü (im Story-Betrachter läge die der Seite ausserhalb des modalen Dialogs).
-// path: Seite der Adresse, wenn nicht die aktuelle (Story-Karte im Betrachter: Seite ihres Stapels).
+// eigene Live-Region im Menü (im Clip-Feed der Stories läge die der Seite ausserhalb des modalen Dialogs).
+// path: Seite der Adresse, wenn nicht die aktuelle (Clip im Feed der Stories: Seite seiner Folge).
 // layer: Popover als eigene Schicht (Portal in den umgebenden modalen Dialog, fest zum Fenster), wo der
-// Knopf in einem Rahmen mit overflow: hidden sitzt (Story-Betrachter). Tasten, Klicks und Zeiger aus dem
-// offenen Menü gehen nicht an umgebende Komponenten (Esc schliesst nur das Menü, Klicks blättern nicht).
-// onOpenChange: meldet Öffnen und Schliessen, auch beim Abbau mit offenem Menü (der Betrachter hält das
-// Weiterblättern an).
+// Knopf in einem Rahmen mit overflow: hidden sitzt (Clip-Feed). Tasten, Klicks und Zeiger aus dem
+// offenen Menü gehen nicht an umgebende Komponenten (Esc schliesst nur das Menü, Klicks spielen nichts ab).
+// onOpenChange: meldet Öffnen und Schliessen, auch beim Abbau mit offenem Menü (der Feed hält den
+// laufenden Clip an).
 
 type View = 'menu' | 'quote' | 'embed'
 type Copied = 'link' | 'quote' | 'code' | null
@@ -132,9 +132,9 @@ export function ShareMenu({ anchor, title, ctx, sentence = null, path, iconOnly 
     }
   }, [view, sheet, up, layer])
 
-  // Öffnen und Schliessen melden (Story-Betrachter: Weiterblättern ruht, solange das Menü offen ist), auch
+  // Öffnen und Schliessen melden (Clip-Feed: der laufende Clip ruht, solange das Menü offen ist), auch
   // beim Abbau mit offenem Menü. Gemeldet wird nur der Wechsel; das Schliessen geht an dieselbe Funktion wie
-  // das Öffnen (Story-Betrachter: nur die aktive Karte bekommt eine).
+  // das Öffnen.
   useEffect(() => {
     onOpen.current = onOpenChange
   })
@@ -263,14 +263,14 @@ export function ShareMenu({ anchor, title, ctx, sentence = null, path, iconOnly 
   }
   // Popover: verlässt der Fokus Knopf und Menü, schliesst es (als Schicht liegt das Menü ausserhalb von wrap).
   // Menü und Blatt sind selbst fokussierbar (tabIndex -1): Ein Klick auf Text darin hält den Fokus im Menü,
-  // statt ihn an einen fokussierbaren Rahmen darum (Story-Betrachter) abzugeben.
+  // statt ihn an einen fokussierbaren Rahmen darum (Clip-Feed) abzugeben.
   const onBlur = (e: FocusEvent<HTMLDivElement>) => {
     if (sheet) return
     const next = e.relatedTarget as Node | null
     if (next && !wrap.current?.contains(next) && !box.current?.contains(next)) close(false)
   }
   // Offen: Esc schliesst nur das Menü; andere Tasten aus Knopf und Menü gehen nicht an die Umgebung
-  // (Story-Betrachter: Pfeile blättern nicht, Leertaste hält nicht an). Tab bleibt frei: die Fokusfalle
+  // (Clip-Feed: Pfeile wechseln den Clip nicht, Leertaste hält nicht an). Tab bleibt frei: die Fokusfalle
   // eines umgebenden Dialogs gilt weiter, das Blatt hat seine eigene (onKeyDown oben).
   const onWrapKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (!open || e.key === 'Tab') return
@@ -378,7 +378,7 @@ export function ShareMenu({ anchor, title, ctx, sentence = null, path, iconOnly 
       </>
     ) : null
 
-  // Live-Region im Menü selbst: auch im modalen Story-Betrachter hörbar, bleibt beim Wechsel der Ansicht
+  // Live-Region im Menü selbst: auch im modalen Clip-Feed hörbar, bleibt beim Wechsel der Ansicht
   const status = (
     <div className="visually-hidden" role="status" aria-live="polite">
       {said}
