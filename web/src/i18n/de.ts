@@ -1947,6 +1947,8 @@ const de = {
         count: (n: number): string => `${n} ${n === 1 ? 'weiterer Entscheid' : 'weitere Entscheide'}`,
         group: { adopted: 'Angenommen', rejected: 'Abgelehnt', open: 'Noch offen' },
         scroll: (n: number): string => `Alle ${n} Entscheide: in der Liste scrollen`,
+        // Aufnahme-Ansicht (Video): scrollen geht dort nicht, der Hinweis nennt die Website
+        site: (n: number): string => `Alle ${n} Entscheide auf politmap.ch`,
         // Handy, lange Liste: Wischen in der Liste scrollt nur sie
         swipe: 'Nächster Clip: über oder unter der Liste wischen',
         listAria: (n: number): string => `Liste: ${n} ${n === 1 ? 'Entscheid' : 'Entscheide'}`,

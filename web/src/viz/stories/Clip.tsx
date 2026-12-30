@@ -881,7 +881,7 @@ function RunList({ label, mode, count, sig, children }: { label: string; mode: C
       </div>
       {fixed && (
         <p className="clip-scrollnote">
-          {m.stories.clip.also.scroll(count)}
+          {mode === 'record' ? m.stories.clip.also.site(count) : m.stories.clip.also.scroll(count)}
           {mode === 'feed' && <span className="clip-swipenote">{m.stories.clip.also.swipe}</span>}
         </p>
       )}

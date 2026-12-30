@@ -1805,6 +1805,7 @@ const it: Messages = {
         count: (n) => `${n} ${n === 1 ? 'altra decisione' : 'altre decisioni'}`,
         group: { adopted: 'Accolti', rejected: 'Respinti', open: 'Ancora in sospeso' },
         scroll: (n) => `Tutte le ${n} decisioni: scorri l’elenco`,
+        site: (n) => `Tutte le ${n} decisioni su politmap.ch`,
         swipe: 'Clip successiva: scorri sopra o sotto l’elenco',
         listAria: (n) => `Elenco: ${n} ${n === 1 ? 'decisione' : 'decisioni'}`,
         complete: (day) => `Sono elencate tutte le decisioni sugli oggetti su cui si è votato ${day ? 'in questo giorno' : 'in questo periodo'}.`,

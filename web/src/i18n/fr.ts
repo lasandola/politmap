@@ -1797,6 +1797,7 @@ const fr: Messages = {
         count: (n) => `${n} ${n === 1 ? 'autre décision' : 'autres décisions'}`,
         group: { adopted: 'Adoptés', rejected: 'Rejetés', open: 'Encore en suspens' },
         scroll: (n) => `Les ${n} décisions\u202f: faites défiler la liste`,
+        site: (n) => `Les ${n} décisions sur politmap.ch`,
         swipe: 'Clip suivant\u202f: balayez au-dessus ou au-dessous de la liste',
         listAria: (n) => `Liste\u202f: ${n} ${n === 1 ? 'décision' : 'décisions'}`,
         complete: (day) => `Sont listées toutes les décisions sur les objets qui ont fait l’objet d’un vote ${day ? 'ce jour-là' : 'durant cette période'}.`,
