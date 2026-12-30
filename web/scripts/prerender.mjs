@@ -85,10 +85,10 @@ if (newest && existsSync(join(dist, 'data', 'sessions', `session-${newest.scope}
   pages.push({ path: `${newest.scope}/`, kind: 'sessionBoth', provisional: newest.provisional })
   // Geschäfte der Session beider Räte, Ziel von «Geschäfte» im Kopf
   pages.push({ path: `${newest.scope}/businesses/`, kind: 'businesses', provisional: newest.provisional })
-  // Stapel der Session-Stories der neusten Session (Ziel der Kacheln ohne JavaScript); ohne Datei keine
+  // Folgen der Session-Stories der neusten Session: Tage, Wochen, Session (Ziel der Poster ohne JavaScript); ohne Datei keine
   const stories = readJson(join(dist, 'data', 'sessions', `stories-${newest.scope}.json`))
   for (const st of stories?.kind === 'stories' ? (stories.stacks ?? []) : []) {
-    if (/^(\d{4}-\d{2}-\d{2}|sofar)$/.test(String(st.id))) pages.push({ path: `${newest.scope}/stories/${st.id}/`, kind: 'stories', provisional: stories.status !== 'final' })
+    if (/^(\d{4}-\d{2}-\d{2}|week-[1-9]\d?|sofar)$/.test(String(st.id))) pages.push({ path: `${newest.scope}/stories/${st.id}/`, kind: 'stories', provisional: stories.status !== 'final' })
   }
 } else if (newest) {
   report(`session-${newest.scope}.json`, 'fehlt (monitor combine)')

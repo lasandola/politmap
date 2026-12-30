@@ -359,6 +359,11 @@ class SchemaShapes:
 
     def shape(self, name: str, head: bool = False) -> Shape:
         o = self.schema.head_object(name) if head else self.schema.objects[name]
+        if o.variants is not None:
+            # Varianten nach einem Feld (Karte nach type, dann scope): wie eine Vereinigung in
+            # types.ts, Pflicht ist, was in jeder Variante Pflicht ist
+            self.visited.add(name)
+            return union(self.shape(n) for n in dict.fromkeys(o.variants[1].values()))
         fields = {k: (k in o.required, self._spec(s)) for k, s in o.keys.items()}
         prefixes = {}
         for rx, spec in o.patterns:

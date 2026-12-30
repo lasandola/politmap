@@ -855,7 +855,11 @@ export type SearchRow = [number, string | null, string | null, string | null, st
 // Session-Stories (stories-<sessionId>.json, monitor combine, docs/methode.md «Session-Stories»,
 // ab Regeln 0.14.0). Pro Karte nur Daten und ein Typ; die Sätze baut die Website aus festen
 // Vorlagen (Vorlagenschlüssel = type + scope). Räte ohne Bericht fehlen überall.
-export type StoryScope = 'day' | 'sofar' // day: nur der Tag; sofar: alle Tage bis zum Stapeltag
+// Zwei Formate (methode.md, «Zwei Formate»): mit rules.maxWeekDecisions (ab Regeln 0.20.0) Stapel für
+// Tag, Woche und Session mit den Karten finals und alsoDecided ohne Obergrenze; ohne das Feld (Regeln
+// 0.15.0 bis 0.19.0) Tagesstapel und «bisher» mit der Karte sessionDecisions.
+// day: nur der Tag; week: die Sitzungstage einer Woche; sofar: alle Tage bis zum Stapeltag
+export type StoryScope = 'day' | 'week' | 'sofar'
 
 export interface Stories {
   id: string // stories-<sessionId>
@@ -876,7 +880,8 @@ export interface Stories {
     minDayCards?: number // nur Exporte bis Regeln 0.14.0
     // ab Regeln 0.15.0
     maxDecisions?: number
-    maxAlso?: number
+    maxAlso?: number // nur Regeln 0.15.0 bis 0.19.0: «Ebenfalls entschieden» ist dort gekürzt
+    maxWeekDecisions?: number // ab Regeln 0.20.0: zeigt das Format mit Wochenstapeln
     maxSessionDecisions?: number
     kindWeights?: Record<string, number>
     effortWeight?: number
@@ -887,7 +892,7 @@ export interface Stories {
   topicFields: { id: string; label: LocalizedText }[] // feste Folge der Themenfelder
   sittingDays: string[] // Vereinigung beider Räte, aufsteigend
   councils: Partial<Record<CouncilKey, StoriesCouncil>>
-  stacks: StoryStack[] // neuster Tag zuerst, zuletzt «bisher»
+  stacks: StoryStack[] // Tage (neuster zuerst), dann Wochen (neuste zuerst), zuletzt die Session
 }
 
 export interface StoriesCouncil {
@@ -901,21 +906,25 @@ export interface StoriesCouncil {
 }
 
 export interface StoryStack {
-  id: string // 'JJJJ-MM-TT' oder 'sofar'
+  id: string // 'JJJJ-MM-TT', 'week-<n>' oder 'sofar'
   kind: StoryScope
-  date: string // Tag des Stapels; bei «bisher» der letzte Sitzungstag
+  date: string // Tag des Stapels; bei Woche und Session der letzte Sitzungstag des Zeitraums
+  week?: number // nur Wochenstapel
   cards: StoryCard[]
 }
 
 // Karten ab Regeln 0.15.0 (Entscheid 14.12.2026, «Entscheide statt Themen»): Tagesstapel overview
-// (mit headlines), decision, wholeDay, alsoDecided, pattern; Stapel «bisher» overview,
-// sessionDecisions, pattern. Exporte bis 0.14.0 (topics, topicBoth, votes, onlyVote, closest,
+// (mit headlines), decision, wholeDay, alsoDecided, pattern, ab Regeln 0.20.0 dazu finals (Tage mit
+// Schlussabstimmungen). Ab Regeln 0.20.0 Wochenstapel und Session overview, decision, finals,
+// alsoDecided, Session zusätzlich pattern. Bis 0.19.0 Stapel «bisher»
+// overview, sessionDecisions, pattern. Exporte bis 0.14.0 (topics, topicBoth, votes, onlyVote, closest,
 // overallVote) zeigt die Website nicht mehr: lib/stories.ts blendet die ganze Datei aus.
 export type StoryCard =
   | StoryOverview
   | StoryDecision
   | StoryAlsoDecided
   | StoryWholeDay
+  | StoryFinals
   | StorySessionDecisions
   | StoryPattern
 
@@ -938,9 +947,31 @@ export interface StoryHeadline {
   class: DecisionClass
 }
 
+// Stand eines Entwurfs am letzten Tag des Zeitraums: letzter amtlicher Beschluss mit Klasse, beide Räte.
+// Kennt die Schlussabstimmung nicht: steht der Entwurf in finals, gilt dessen result.
+// Ohne nächsten Schritt: Liste sessionDecisions (Regeln bis 0.19.0)
+export interface StorySessionStatus {
+  class: DecisionClass
+  council: CouncilKey | null
+  date: string | null
+}
+
+// Mit nächstem Schritt: Karten decision und alsoDecided der Zeiträume (ab Regeln 0.20.0), dort immer
+export interface StoryStatus extends StorySessionStatus {
+  nextStep: DecisionNextStep
+}
+
+// Kurzform einer Abstimmung in Listen
+export interface StoryShortVote {
+  yes: number
+  no: number
+  outcome: 'accepted' | 'rejected' | 'undetermined'
+  against: GroupCode[]
+}
+
 export interface StoryDecision {
   type: 'decision'
-  scope: 'day'
+  scope: StoryScope
   council: CouncilKey
   businessId: number
   number: string
@@ -950,11 +981,17 @@ export interface StoryDecision {
   basis: DecisionBasis
   class: DecisionClass
   nextStep: DecisionNextStep // nur bei basis official
-  yesMeans?: YesMeans | null // fehlt in älteren Exporten
+  yesMeans: YesMeans | null // null: keine Abstimmung oder nicht bestimmbar
   effort: number // Abstimmungen des Rats am Tag zum Geschäft
   debateDay: number // n-ter Tag der Session mit Abstimmungen des Rats zum Geschäft
   topicFields: string[]
   vote: StoryVote | null
+  // ab Regeln 0.20.0, fehlt nur im Format bis 0.19.0: true = der Entwurf ist der Bundesbeschluss des
+  // Parlaments zu einer Volksinitiative (die Abstimmungsempfehlung), nicht die Initiative selbst
+  initiativeDecree?: boolean
+  // nur Woche und Session (ab Regeln 0.20.0)
+  date?: string // Tag des Entscheids
+  status?: StoryStatus | null // Stand am letzten Tag des Zeitraums
 }
 
 export interface StoryDecisionItem {
@@ -968,13 +1005,19 @@ export interface StoryDecisionItem {
   class: DecisionClass
 }
 
+export type StoryAlsoItem = StoryDecisionItem & {
+  vote: StoryShortVote | null
+  yesMeans: YesMeans | null
+  initiativeDecree?: boolean // wie in StoryDecision; fehlt nur im Format bis 0.19.0
+  // nur Woche und Session (ab Regeln 0.20.0)
+  date?: string
+  status?: StoryStatus | null
+}
+
 export interface StoryAlsoDecided {
   type: 'alsoDecided'
-  scope: 'day'
-  items: (StoryDecisionItem & {
-    vote: { yes: number; no: number; outcome: 'accepted' | 'rejected' | 'undetermined'; against: GroupCode[] } | null
-    yesMeans?: YesMeans | null // fehlt in älteren Exporten
-  })[]
+  scope: StoryScope
+  items: StoryAlsoItem[] // ab Regeln 0.20.0 alle übrigen Entscheide, vorher höchstens rules.maxAlso
 }
 
 export interface StoryWholeDay {
@@ -996,13 +1039,38 @@ export interface StoryWholeDay {
   >
 }
 
+// Schlussentscheide eines Tages, einer Woche oder der Session (ab Regeln 0.20.0): je Entwurf die
+// Schlussabstimmung jedes Rats. Im Tagesstapel steht die Karte nach decision und wholeDay, vor alsoDecided.
+// result: rejected, sobald ein Rat ablehnt; adopted, wenn beide Räte annehmen; sonst pending.
+// class je Rat stammt immer aus der Schlussabstimmung (vote, nie null); null: aus ihr nicht bestimmbar.
+export type FinalResult = 'adopted' | 'rejected' | 'pending'
+
+export interface StoryFinalItem {
+  businessId: number
+  number: string
+  title: LocalizedText
+  draft: StoryDraft
+  businessType: { code: string; label: LocalizedText } | null
+  councils: Partial<Record<CouncilKey, { date: string; basis: DecisionBasis; class: DecisionClass | null; vote: StoryShortVote }>>
+  result: FinalResult
+  initiativeDecree?: boolean // wie in StoryDecision
+}
+
+export interface StoryFinals {
+  type: 'finals'
+  scope: StoryScope
+  items: StoryFinalItem[]
+  summary: Record<FinalResult, number>
+}
+
+// Nur Exporte bis Regeln 0.19.0 (Stapel «bisher»)
 export interface StorySessionDecisions {
   type: 'sessionDecisions'
   scope: 'sofar'
   items: (StoryDecisionItem & {
     date: string // Tag des Hauptentscheids
     // letzter amtlicher Beschluss mit Klasse zum Entwurf, beide Räte, bis zum Stapeltag
-    status: { class: DecisionClass; council: CouncilKey | null; date: string | null } | null
+    status: StorySessionStatus | null
   })[]
 }
 
@@ -1012,8 +1080,13 @@ export interface StoryOverview {
   sittingDay: number // Stelle in sittingDays, ab 1
   week: number
   weeks: number
-  councils: Partial<Record<CouncilKey, { sitting: boolean }>>
-  headlines?: StoryHeadline[] // Tagesstapel ab Regeln 0.15.0: Hauptentscheide in Kartenfolge
+  // Woche und Session ab Regeln 0.20.0: Anzahl Tage und erster Tag des Zeitraums, Anzahl Entscheide mit Abstimmung
+  days?: number
+  from?: string
+  decided?: number
+  // days und votes nur Woche und Session ab Regeln 0.20.0
+  councils: Partial<Record<CouncilKey, { sitting: boolean; days?: number; votes?: number }>>
+  headlines?: StoryHeadline[] // ab Regeln 0.15.0: Hauptentscheide in Kartenfolge
 }
 
 export interface StoryVote {

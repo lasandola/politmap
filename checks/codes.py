@@ -100,6 +100,12 @@ CODES: dict[str, Code] = {
     "schema_type": _several(
         "error", "info", meaning="Typ weicht vom Schema ab, z. B. Zahl als Text."
     ),
+    "schema_variant": _several(
+        "error",
+        "info",
+        meaning="Wert des Unterscheidungsfelds steht nicht im Schema (Art eines Stapels, Typ oder "
+        "Ausschnitt einer Karte der Stories); das Objekt wird dann nicht weiter geprüft.",
+    ),
     "schema_person_key": _error(
         "Schlüssel mit Personenbezug (personKeys.patterns), an jeder Stelle des Exports."
     ),
@@ -410,12 +416,24 @@ CODES: dict[str, Code] = {
     # Session-Stories
     "stories_mismatch": _error(
         "Angabe im Kopf, in einem Rat, Stapel oder einer Karte weicht ab, oder Feld nicht in der "
-        "Methode."
+        "Methode (auch initiativeDecree: falscher Wert, fehlt im Format ab 0.20.0 oder steht im "
+        "Format bis 0.19.0)."
     ),
     "stories_cards": _error(
         "Auswahl oder Reihenfolge der Karten eines Stapels weicht ab (auch Hauptentscheide)."
     ),
-    "stories_stacks": _error("Stapel fehlen, sind zu viele oder in anderer Reihenfolge."),
+    "stories_items": _error(
+        "Auswahl oder Reihenfolge der Einträge einer Liste in einer Karte weicht ab (items von "
+        "alsoDecided, finals und sessionDecisions, headlines), verglichen nach Rat, Geschäft und "
+        "Entwurf."
+    ),
+    "stories_layout": _error(
+        "Format der Datei (rules.maxWeekDecisions: mit Wochenstapeln ab Regeln 0.20.0, sonst "
+        "bis 0.19.0) passt nicht zum Block stories der Regeln ihrer Legislatur."
+    ),
+    "stories_stacks": _error(
+        "Stapel fehlen, sind zu viele oder in anderer Reihenfolge (Tage, Wochen, Session)."
+    ),
     "stories_order": _error("Schlüssel in anderer Reihenfolge als in der Methode."),
     "stories_format": _error("Nicht im Format von session-<id>.json geschrieben."),
     "stories_forbidden": _error(
@@ -423,7 +441,9 @@ CODES: dict[str, Code] = {
     ),
     "stories_input": _error(
         "Datei da, obwohl combine abbrechen müsste (Tag einer Abstimmung nicht in sittingDays, "
-        "Geschäft ohne Eintrag mit Nummer, unbekanntes Themenfeld, Block stories unvollständig)."
+        "Geschäft ohne Eintrag mit Nummer, unbekanntes Themenfeld, Block stories unvollständig, "
+        "ohne max_week_decisions und ohne max_also, oder mit max_week_decisions ohne gültige "
+        "Liste initiative_decree_patterns)."
     ),
     # Dringlichkeit in beiden Räten
     "urgency_other_council": _warning(

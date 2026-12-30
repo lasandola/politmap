@@ -1702,74 +1702,39 @@ const de = {
   // Session-Stories (Tafeln StoriesEinstieg, StoriesTag, StoriesQuer, 12.12.2026): feste Vorlagen nach
   // Bedingung (lib/stories.ts), Zahlen nur als Parameter. Wortlaut über cms.
   stories: {
-    title: 'Tag für Tag im Bundeshaus',
-    showAll: 'Alle Stories zeigen',
-    tileOpen: 'Story ansehen',
+    title: 'Im Bundeshaus entschieden',
     seen: 'gesehen',
-    // Grosses Zeichen der Entscheidkarte; bei Initiativen das amtliche «Folge gegeben»
-    signWord: { yes: 'Ja', no: 'Nein', agreed: 'Einigung', difference: 'Differenzen' },
     signWordInit: { yes: 'Folge gegeben', no: 'Keine Folge' },
-    // Zeile über dem Kopf, auf der Startseite direkt unter dem Hinweis «Session läuft» (dort steht die Woche)
-    inCards: 'Die Session in 60 Sekunden',
-    playNow: 'Jetzt ansehen',
-    tiles: 'Stapel der Session',
-    tilesAll: 'Alle Tage zeigen',
-    tileSofar: (done: boolean): string => (done ? 'Session' : 'Bisher'),
-    tileName: (day: string, n: number, seen: boolean): string => `${day}: ${n} Karten${seen ? ', gesehen' : ''}`,
-    tileSofarName: (done: boolean, n: number, seen: boolean): string => `${done ? 'Die ganze Session' : 'Bisher in dieser Session'}: ${n} Karten${seen ? ', gesehen' : ''}`,
-    toOverview: 'Zur Session-Übersicht',
-    both: 'Beide Räte',
-    until: (day: string): string => `bis ${day}`,
     sofar: (done: boolean): string => (done ? 'Die ganze Session' : 'Bisher in dieser Session'),
     kick: {
-      decision: (council: string): string => `${council} · Entscheid`,
       wholeDay: 'Der ganze Tag',
-      also: 'Weitere Entscheide',
       sessionDecisions: (done: boolean): string => (done ? 'Entscheide der Session' : 'Entscheide bisher'),
-      pattern: 'Häufigste Mehrheit',
     },
-    overview: (past: boolean): string => (past ? 'Das Parlament tagte in Bern.' : 'Das Parlament tagt in Bern.'),
     dayKick: (session: string, day: number): string => `${session} · Sitzungstag ${day}`,
     overviewLine: (sofar: boolean, day: number, week: number, weeks: number, end: string): string =>
       `${sofar ? 'Bis Sitzungstag' : 'Sitzungstag'} ${day} · Woche ${week} von ${weeks} · bis ${end}`,
     overviewSentence: (day: string, councils: string[], past: boolean): string =>
       councils.length > 1 ? `Am ${day}, ${past ? 'tagten' : 'tagen'} Nationalrat und Ständerat.` : `Am ${day}, ${past ? 'tagte' : 'tagt'} der ${councils[0]}.`,
-    // Zeilen der Einordnung je Hauptentscheid (headlines): Rat, Entscheid, Kurzname. partial: das Geschäft hat
-    // mehrere Entwürfe, der Entscheid gilt nur für einen (nie so, als gelte er fürs ganze Geschäft); Name am
-    // Ende, damit eine gekürzte Zeile den Entscheid behält
+    // Name der Liste der Hauptentscheide im Auftakt des Tages (Zeilen: clip.headSmall und Kurzname)
     headlines: 'Entscheide des Tages',
-    // star: Entscheid nach Abstimmung, Stern direkt nach dem Wort des Entscheids (bleibt bei gekürzter Zeile sichtbar)
-    // init: parlamentarische oder Standesinitiative, amtlich «Folge gegeben» / «keine Folge gegeben»
-    headline: (council: string, sign: 'yes' | 'no' | 'agreed' | 'difference', name: string, partial: boolean, star = '', init: 'parlInit' | 'cantonInit' | null = null): string => {
-      if (init && (sign === 'yes' || sign === 'no')) return `${council}: ${sign === 'yes' ? 'Folge' : 'keine Folge'} gegeben${star} – ${name}`
-      const w = sign === 'yes' ? `Ja${star} zu` : sign === 'no' ? `Nein${star} zu` : sign === 'agreed' ? `Einigung${star} bei` : `Differenzen${star} bei`
-      return partial ? `${council}: ${w} einer Vorlage – ${name}` : `${council}: ${w} ${name}`
-    },
     headlinePending: 'nach Abstimmung, amtlicher Beschluss folgt',
-    seats: (council: string, n: number): string => `${council} · ${n} Sitze`,
     notSitting: (past: boolean): string => (past ? 'tagte an diesem Tag nicht' : 'tagt heute nicht'),
     other: 'ohne ausgewertete Fraktion',
     president: 'Präsidium',
-    hallAria: (council: string, total: number, parts: string, other: number): string =>
-      `${council}, ${total} Sitze: ${parts}${other ? `, ${other} ohne ausgewertete Fraktion` : ''}`,
-    // Entscheidkarte (lib/stories.ts, decisionSay): amtlich mit Rat, nach Abstimmung vorsichtig, nie «beschlossen»
+    // Satz zum Entscheid für Vorleser (lib/stories.ts, decisionSay): amtlich mit Rat, nach Abstimmung vorsichtig, nie «beschlossen»
     say: {
       // partial: das Geschäft hat mehrere Entwürfe, der Satz gilt nur für diese Vorlage
       // init: parlamentarische oder Standesinitiative («Folge geben» statt «zustimmen»)
-      official: (council: string, cls: 'adopted' | 'agreed' | 'difference' | 'rejected', other: string, partial = false, init: 'parlInit' | 'cantonInit' | null = null): string =>
+      official: (council: string, cls: 'adopted' | 'agreed' | 'difference' | 'rejected', partial = false, init: 'parlInit' | 'cantonInit' | null = null): string =>
         init && (cls === 'adopted' || cls === 'rejected')
           ? `Der ${council} gibt der ${init === 'parlInit' ? 'parlamentarischen Initiative' : 'Standesinitiative'} ${cls === 'adopted' ? 'Folge' : 'keine Folge'}.`
           : cls === 'rejected'
           ? `Der ${council} lehnt ab.`
           : cls === 'difference'
-            ? `${partial ? 'Bei dieser Vorlage bleiben Differenzen' : 'Differenzen bleiben'}: zurück an den ${other}.`
+            ? partial
+              ? 'Bei dieser Vorlage sind sich die Räte noch nicht einig.'
+              : 'Die Räte sind sich noch nicht einig.'
             : `Der ${council} stimmt zu.`,
-      next: (next: 'agreed' | 'otherCouncil', other: string, partial = false): string =>
-        next === 'agreed'
-          ? partial
-            ? 'Beide Räte sind sich bei dieser Vorlage einig.'
-            : 'Beide Räte sind sich einig.'
-          : `Als Nächstes entscheidet der ${other}${partial ? ' über diese Vorlage' : ''}.`,
       // label: amtlicher Typ (businessType.label) bei Vorstössen und Initiativen
       vote: (result: 'adopted' | 'rejected', via: 'overall' | 'final' | 'motion' | 'postulate' | 'parlInit' | 'cantonInit' | 'vote', label: string | null = null): string => {
         const w = result === 'adopted' ? 'angenommen' : 'abgelehnt'
@@ -1782,7 +1747,6 @@ const de = {
       },
       pending: 'Amtlicher Beschluss folgt.',
     },
-    topicMarks: 'Themenfelder',
     toBusiness: 'Zum Geschäft',
     wholeDay: {
       title: (name: string): string => `Der ganze Tag: ${name}`,
@@ -1791,14 +1755,9 @@ const de = {
       debateDay: (n: number): string => `Beratungstag ${n}`,
       closest: (score: string, outcome: string): string => `Knappste Abstimmung: ${score}, ${outcome}`,
       boxAria: (council: string, votes: number, name: string): string => `${council}: ${votes} ${votes === 1 ? 'Abstimmung' : 'Abstimmungen'} zu ${name}`,
-      boxKey: 'eine Abstimmung',
     },
-    // Listen (weitere Entscheide, bisher): Zeichen mit Wort für Vorleser
-    sign: { yes: 'Ja', no: 'Nein', agreed: 'einig', difference: 'Differenzen' },
     also: {
-      title: 'Ausserdem entschieden',
-      pending: 'nach Abstimmung, amtlicher Beschluss folgt',
-      key: 'Ja · Nein · einig · Differenzen',
+      title: 'Ebenfalls entschieden',
     },
     sessionList: {
       title: (done: boolean): string => (done ? 'Die wichtigsten Entscheide der Session' : 'Die wichtigsten Entscheide bisher'),
@@ -1813,33 +1772,15 @@ const de = {
               : 'Räte sind sich einig'
             : sign === 'difference'
               ? partial
-                ? 'Differenzen bei dieser Vorlage'
-                : 'Differenzen bleiben'
+                ? 'Räte bei dieser Vorlage noch nicht einig'
+                : 'Räte noch nicht einig'
               : `${partial ? 'Vorlage ' : ''}${council ? `vom ${council} ` : ''}${sign === 'yes' ? 'angenommen' : 'abgelehnt'}`
         return day ? `Stand ${day}: ${what}` : what
       },
-      pending: 'amtlicher Beschluss folgt',
-      // Stand nach Abstimmung (Stern): Klasse und Tag des Eintrags
-      votePending: 'nach Abstimmung, amtlicher Beschluss folgt',
-      decided: (council: string, day: string): string => `${council}, ${day}`,
     },
-    // yesReject: Ja hiess Ablehnung (yesMeans reject): «dagegen» heisst dann «gegen die Ablehnung»
-    only: (group: string, side: 'against' | 'for', mostly: boolean, yesReject = false): string =>
-      `Nur die Fraktion ${group}${mostly ? ' mehrheitlich' : ''} ${yesReject ? (side === 'against' ? 'gegen die Ablehnung' : 'für die Ablehnung') : side === 'against' ? 'dagegen' : 'dafür'}`,
-    groups: (groups: string, side: 'against' | 'for', mostly: boolean, yesReject = false): string =>
-      `${groups}${mostly ? ' mehrheitlich' : ''} ${yesReject ? (side === 'against' ? 'gegen die Ablehnung' : 'für die Ablehnung') : side === 'against' ? 'dagegen' : 'dafür'}`,
-    all: { accepted: 'Alle Fraktionen dafür', rejected: 'Alle Fraktionen dagegen' },
-    allReject: { accepted: 'Alle Fraktionen für die Ablehnung', rejected: 'Alle Fraktionen gegen die Ablehnung' },
-    outcomeTitle: { accepted: 'Angenommen', rejected: 'Abgelehnt', undetermined: 'Stimmengleichheit' },
-    rejectTitle: { accepted: 'Antrag auf Ablehnung angenommen', rejected: 'Antrag auf Ablehnung abgelehnt', undetermined: 'Stimmengleichheit' },
     outcome: { accepted: 'angenommen', rejected: 'abgelehnt', undetermined: 'Stimmengleichheit' },
     scoreSep: ':',
-    scoreSub: (outcome: string): string => `Ja : Nein · ${outcome}`,
     scoreAria: (yes: number, no: number, outcome: string): string => `${yes} Ja, ${no} Nein, ${outcome}`,
-    // Ja hiess Ablehnung (yesMeans reject): die Abstimmung benennen
-    yesReject: 'Ja = Ablehnung',
-    scoreSubReject: (outcome: 'accepted' | 'rejected' | 'undetermined'): string =>
-      `Ja = Ablehnung · ${outcome === 'undetermined' ? 'Stimmengleichheit' : `Antrag auf Ablehnung ${outcome === 'accepted' ? 'angenommen' : 'abgelehnt'}`}`,
     scoreAriaReject: (yes: number, no: number, outcome: 'accepted' | 'rejected' | 'undetermined'): string =>
       `${yes} Ja für die Ablehnung, ${no} Nein, ${outcome === 'undetermined' ? 'Stimmengleichheit' : `Antrag auf Ablehnung ${outcome === 'accepted' ? 'angenommen' : 'abgelehnt'}`}`,
     // Klasse und Ergebnis passen ohne yesMeans nicht zusammen: nur die Stimmen
@@ -1848,70 +1789,31 @@ const de = {
     scoreWords: { yes: (n: number): string => `${n} Ja`, no: (n: number): string => `${n} Nein` },
     // Fussnote zum Stern (Einordnung, Listen)
     starNote: 'nach Abstimmung, amtlicher Beschluss folgt',
-    // Listen, die nicht ganz Platz haben
-    more: (n: number): string => `+${n} ${n === 1 ? 'weiterer' : 'weitere'}`,
-    moreAria: (n: number): string => `${n === 1 ? 'Entscheid' : 'Entscheide'}, zur Session`,
     yes: 'Ja',
     no: 'Nein',
     abstain: 'Enthaltung',
     absent: 'ohne Stimme',
-    half: 'Hälfte',
-    groupsOnly: (yes: number, no: number): string => `Säulen: nur Stimmen der Fraktionen (${yes} : ${no})`,
-    barsAria: (yes: string, no: string, outcome: string, half: string | null): string =>
-      `Ja: ${yes}. Nein: ${no}. ${outcome}.${half ? ` Hälfte der Stimmenden: ${half}.` : ''}`,
+    // Unter dem Halbrund eines Entscheid-Clips, wenn die Sitze der Fraktionen nicht das ganze Ergebnis ergeben
+    groupsOnly: (yes: number, no: number): string => `Sitze: nur Stimmen der Fraktionen (${yes} : ${no})`,
     hemiAria: (council: string, parts: string, other: number, president: number): string =>
       `${council}: ${parts}${other ? `; ${other} ohne ausgewertete Fraktion` : ''}${president ? '; Präsidium' : ''}`,
     groupVotes: (group: string, yes: number, no: number, abstain: number, absent: number): string =>
       `${group} ${yes} Ja, ${no} Nein${abstain ? `, ${abstain} Enthaltung${abstain === 1 ? '' : 'en'}` : ''}${absent ? `, ${absent} ohne Stimme` : ''}`,
-    toVote: 'Zur Abstimmung',
     toSession: 'Zur Session',
     pattern: {
-      record: (council: string | null, dir: 'above' | 'below', basis: 'legislature' | 'previous_legislature'): string =>
-        `${council ? `${council}: so` : 'In beiden Räten so'} ${dir === 'above' ? 'häufig' : 'selten'} ${basis === 'legislature' ? 'wie nie in dieser Legislatur' : 'wie in keiner Session der Vorlegislatur'}`,
-      within: (council: string | null, done: boolean): string => `${council ? `${council}:` : 'In beiden Räten'}${done ? '' : ' bisher'} wie früher`,
       plain: (done: boolean): string => (done ? 'Häufigste Mehrheit der Session' : 'Häufigste Mehrheit bisher'),
-      sub: 'Häufigste Mehrheit, Anteil der gezählten Abstimmungen',
-      of: (n: number, counted: number): string => `${n} von ${counted}`,
-      word: { above: 'höher als früher', below: 'tiefer als früher', within: 'wie früher' },
-      earlier: (min: string, max: string): string => `früher ${min}–${max}`,
-      majority: 'gemeinsam in der Mehrheit',
-      others: 'übrige',
-      aria: (council: string, value: string, groups: string, word: string | null, earlier: string | null): string =>
-        `${council}: ${groups} gemeinsam in der Mehrheit bei ${value} der gezählten Abstimmungen${word ? `, ${word}` : ''}${earlier ? ` (${earlier})` : ''}`,
     },
-    // Stand der Karte (bis wohin die Daten reichen), nicht die Abrufzeit: «Vorläufig · Stand 15. Dezember»
-    source: (provisional: boolean, stand: string): string => `${provisional ? 'Vorläufig · ' : ''}${stand} · Parlamentsdienste`,
-    back: 'Zurück zur Story',
+    back: 'Zurück zu den Clips',
     councilShort: { NR: 'NR', SR: 'SR' },
     pause: 'Anhalten',
-    play: 'Abspielen',
     close: 'Schliessen',
-    prev: 'Vorherige Karte',
-    next: 'Nächste Karte',
-    progress: 'Karten im Stapel',
-    goTo: (i: number, n: number): string => `Karte ${i} von ${n}`,
-    step: (session: string, day: string, i: number, n: number): string => `${session} · ${day} · Karte ${i} von ${n}`,
+    prev: 'Vorheriger Clip',
+    next: 'Nächster Clip',
     keys: { browse: 'blättern', space: 'Leertaste', pause: 'anhalten', esc: 'Esc', close: 'schliessen' },
-    // Tafeln IG1 bis IG7 (Stories im Format 9:16, 16.12.2026): Titel, Entscheid, Ausserdem, Wer mit wem, Schluss
+    // Bühne der Clips (9:16): Zeile «Vorlage», Häufigste Mehrheit, Fuss mit Quelle, Schluss
     ig: {
-      titleSub: (councils: string[]): string =>
-        councils.length > 1 ? `Was ${councils.join(' und ')} entschieden haben` : `Was der ${councils[0]} entschieden hat`,
-      // Kleine Zeile über dem Kurznamen; partial: mehrere Entwürfe, der Entscheid gilt nur für einen
-      headSmall: (council: string, sign: 'yes' | 'no' | 'agreed' | 'difference', partial: boolean, star = '', init: 'parlInit' | 'cantonInit' | null = null): string => {
-        if (init && (sign === 'yes' || sign === 'no')) return `${council} · ${sign === 'yes' ? 'Folge gegeben' : 'keine Folge gegeben'}${star}`
-        const w = { yes: 'Ja', no: 'Nein', agreed: 'Einigung', difference: 'Differenzen' }[sign]
-        if (!partial) return `${council} · ${w}${star}`
-        return `${council} · ${w}${star} ${sign === 'yes' || sign === 'no' ? 'zu' : 'bei'} einer Vorlage`
-      },
       draft: 'Vorlage',
-      // Zeichen im Kreis (Listen) und ihre Erklärung
-      glyph: { yes: 'Ja', no: 'Nein', agreed: '=', difference: '≠' },
-      legend: { yes: 'angenommen', no: 'abgelehnt', agreed: 'einig', difference: 'Differenzen' },
       matters: {
-        title: 'Wer mit wem – Geschäft für Geschäft',
-        colour: 'Farbig: Fraktion auf der Seite der Mehrheit.',
-        more: (n: number): string => `${n} ${n === 1 ? 'weiterer Entscheid' : 'weitere Entscheide'} auf politmap.ch`,
-        moreAria: 'zur Session',
         top: (council: string): string => `Häufigste Mehrheit im ${council}`,
         // tied: Zusatz bei Gleichstand auf Platz 1 (sessionPage.majTied, wie im Kopf der Session)
         topLine: (groups: string, count: number, counted: number, share: string | null, tied: string | null): string =>
@@ -1920,7 +1822,9 @@ const de = {
           `${dir === 'above' ? 'Häufiger' : 'Seltener'} als in jeder ${basis === 'legislature' ? 'früheren Session dieser Legislatur' : 'Session der Vorlegislatur'} (${min} bis ${max}).`,
         groupsAria: (side: string, others: string): string => `${side ? `Seite der Mehrheit: ${side}` : 'Keine Seite der Mehrheit'}${others ? `; übrige: ${others}` : ''}`,
       },
-      source: (stand: string): string => `Quelle: Parlamentsdienste · ${stand}`,
+      // Fuss der Bühne. Der Tag heisst hier «Daten vom», nicht «Stand»: «Stand ‹Tag›» nennt auf der Bühne den
+      // Zeitraum der Folge. Trennpunkt mit geschütztem Leerzeichen am Wort davor (kein Umbruch vor dem Punkt).
+      source: (day: string): string => `Quelle: Parlamentsdienste\u00a0· Daten vom ${day}`,
       provisional: 'Vorläufig',
       site: 'politmap.ch',
       outro: {
@@ -1935,17 +1839,136 @@ const de = {
         note: 'Eigene Auswertung nach offenen Regeln, keine amtliche Publikation.',
       },
     },
+
+    // Einstieg auf Startseite und Session-Seite: drei Poster (Tag, Woche, Session) und die Tafel aller Folgen
+    weekOf: (n: number, m: number): string => `Woche ${n} von ${m}`,
+    entry: {
+      // list: die vorhandenen Folgen aus subPart, verbunden und mit grossem Anfang («Der Tag und die Session»)
+      sub: (list: string): string => `${list} in kurzen Clips.`,
+      subPart: { day: 'der Tag', week: 'die Woche', session: 'die Session' },
+      review: (session: string): string => `Rückblick · ${session}`,
+      lastDay: 'Letzter Sitzungstag',
+      length: (n: number, sec: number): string => `${n} ${n === 1 ? 'Clip' : 'Clips'} · ${sec} Sek.`,
+      posterName: (name: string, n: number, sec: number): string => `${name}: ${n} ${n === 1 ? 'Clip' : 'Clips'}, rund ${sec} Sekunden`,
+      all: 'Alle Tage und Wochen',
+      weekChip: (n: number): string => `Woche ${n}`,
+    },
+    // Feed (viz/stories/ClipFeed.tsx): Bedienung, Hinweise, Namen für Vorleser
+    feed: {
+      dialog: (name: string): string => `Clips: ${name}`,
+      scope: 'Zeitraum',
+      seg: { day: 'Tag', week: 'Woche', session: 'Session' },
+      unavailable: 'Für diese Session noch nicht verfügbar',
+      choose: 'Tag oder Woche wählen',
+      prevDay: 'Vorheriger Tag',
+      nextDay: 'Nächster Tag',
+      prevWeek: 'Vorherige Woche',
+      nextWeek: 'Nächste Woche',
+      item: (name: string, n: number): string => `${name} · ${n} ${n === 1 ? 'Clip' : 'Clips'}`,
+      count: (i: number, n: number): string => `${i} von ${n}`,
+      goTo: (i: number, n: number, title: string): string => `Clip ${i} von ${n}: ${title}`,
+      allClips: 'Alle Clips',
+      resume: 'Weiter abspielen',
+      replay: 'Nochmals abspielen',
+      hintSwipe: 'Nach oben wischen für den nächsten Clip',
+      about: 'Worum es geht',
+      name: { overview: 'Überblick', outro: 'Mehr auf politmap.ch' },
+    },
+    // Clips (viz/stories/Clip.tsx): Ergebnis nur aus class, Stand und nächster Schritt nur aus den Feldern des
+    // Exports. Keine wertenden Wörter ohne Feld im Export.
+    clip: {
+      result: { adopted: 'Angenommen', rejected: 'Abgelehnt', agreed: 'Räte einig', difference: 'Noch nicht einig' },
+      resultShort: { adopted: 'angenommen', rejected: 'abgelehnt', agreed: 'Räte einig', difference: 'noch nicht einig' },
+      // Kleine Zeile über dem Kurznamen; partial: mehrere Entwürfe, der Entscheid gilt nur für einen
+      // council null: Schlussentscheid, der nicht einem Rat allein gehört
+      headSmall: (council: string | null, word: string, partial: boolean): string => `${council ? `${council} · ` : ''}${word}${partial ? ' · eine Vorlage' : ''}`,
+      nextTitle: 'Wie es weitergeht',
+      statusTitle: (day: string): string => `Stand ${day}`,
+      next: {
+        otherCouncil: (other: string): string => `Geht an den ${other}.`,
+        backToOther: (other: string): string => `Geht zurück an den ${other}.`,
+        agreed: 'Beide Räte sind sich einig.',
+      },
+      nextShort: {
+        otherCouncil: (other: string): string => `geht an den ${other}`,
+        backToOther: (other: string): string => `geht zurück an den ${other}`,
+      },
+      // yes, no: Schlussabstimmung des Rats (nur bei einem Schlussentscheid der Folge)
+      arc: { done: 'hat entschieden', earlier: 'hat schon entschieden', next: 'ist am Zug', voted: 'hat abgestimmt', yes: 'hat angenommen', no: 'hat abgelehnt' },
+      sittingDays: (n: number): string => `${n} ${n === 1 ? 'Sitzungstag' : 'Sitzungstage'}`,
+      // Wort neben der Zahl der Entscheide im Auftakt (nicht jede Zeile dazu trägt eine eigene Abstimmung)
+      decided: (n: number): string => (n === 1 ? 'Entscheid' : 'Entscheide'),
+      councilVotes: (council: string, n: number): string => `${council} · ${n} ${n === 1 ? 'Abstimmung' : 'Abstimmungen'}`,
+      calendarAria: (days: number, weeks: number): string => `Kalender der Session: ${days} ${days === 1 ? 'Sitzungstag' : 'Sitzungstage'} in ${weeks} ${weeks === 1 ? 'Woche' : 'Wochen'}`,
+      // Kalender der Session mit Wochenende (sieben Felder): Kurzform, sonst entry.weekChip
+      weekShort: (n: number): string => `W${n}`,
+      majoritySide: 'Auf der Seite der Mehrheit',
+      // Ja hiess Ablehnung (yesMeans reject): nie «angenommen» neben der Ja-Zahl
+      yesReject: 'Ja hiess hier: ablehnen',
+      yesLabelReject: 'Ja (für die Ablehnung)',
+      noLabelReject: 'Nein (gegen die Ablehnung)',
+      effort: (n: number): string => `${n} ${n === 1 ? 'Abstimmung' : 'Abstimmungen'} an diesem Tag zu diesem Geschäft`,
+      // Zeile über der Abstimmung eines Entscheid-Clips in Woche und Session, sobald das Ergebniswort nicht von
+      // diesem Rat und Tag stammt (Stand am Ende des Zeitraums)
+      voteOf: (council: string, day: string): string => `Abstimmung im ${council} · ${day}`,
+      // tied: Zusatz bei Gleichstand auf Platz 1 (sessionPage.majTied)
+      counted: (count: number, counted: number, share: string | null, tied: string | null): string =>
+        `${count} von ${counted} gezählten Abstimmungen${share ? ` (${share})` : ''}${tied ? `, ${tied}` : ''}`,
+      // Einmal unter «Häufigste Mehrheit»: warum dort weniger Abstimmungen stehen als im Auftakt (methode.md, «Filter»)
+      countedNote: 'Gezählt: ohne fast einstimmige Abstimmungen und ohne Stimmengleichheit.',
+      // Bundesbeschluss des Parlaments zu einer Volksinitiative (initiativeDecree): Beschlossen oder abgelehnt
+      // wird die Abstimmungsempfehlung, nie die Initiative. Welche Empfehlung es ist, steht nicht in den Daten.
+      decree: {
+        result: { adopted: 'Empfehlung beschlossen', rejected: 'Empfehlung abgelehnt' },
+        resultFinal: { adopted: 'Empfehlung endgültig beschlossen', rejected: 'Empfehlung endgültig abgelehnt' },
+        // Zeile beim Namen, statt «Vorlage: …»
+        label: 'Empfehlung des Parlaments zur Volksinitiative',
+        note: 'Das Parlament gibt damit eine Abstimmungsempfehlung ab. Es entscheidet nicht über die Initiative selbst.',
+        // Übrige Ergebniswörter («Räte einig», «noch offen») neben dem Namen der Initiative
+        other: (word: string): string => `Empfehlung: ${word}`,
+      },
+      finals: {
+        title: 'Endgültig beschlossen?',
+        sub: 'Am Schluss stimmen beide Räte noch einmal ab.',
+        // n: Anzahl, für die Mehrzahl in fr und it
+        result: {
+          adopted: (_n: number): string => 'endgültig angenommen',
+          rejected: (_n: number): string => 'endgültig abgelehnt',
+          pending: (_n: number): string => 'noch offen',
+        },
+        councilOpen: (short: string): string => `${short}: noch offen`,
+        // Grosses Ergebniswort eines Entscheid-Clips, dessen Entwurf in den Schlussentscheiden der Folge steht
+        resultBig: { adopted: 'Endgültig angenommen', rejected: 'Endgültig abgelehnt', pending: 'Noch offen' },
+        // Stand eines offenen Schlussentscheids: Rat ohne Schlussabstimmung im Zeitraum
+        openIn: (council: string): string => `Schlussabstimmung im ${council} noch offen.`,
+        tilesAria: (a: number, r: number, p: number): string => `${a} endgültig angenommen, ${r} endgültig abgelehnt, ${p} noch offen`,
+      },
+      also: {
+        count: (n: number): string => `${n} ${n === 1 ? 'weiterer Entscheid' : 'weitere Entscheide'}`,
+        group: { adopted: 'Angenommen', rejected: 'Abgelehnt', open: 'Noch offen' },
+        scroll: (n: number): string => `Alle ${n} Entscheide: in der Liste scrollen`,
+        // Handy, lange Liste: Wischen in der Liste scrollt nur sie
+        swipe: 'Nächster Clip: über oder unter der Liste wischen',
+        listAria: (n: number): string => `Liste: ${n} ${n === 1 ? 'Entscheid' : 'Entscheide'}`,
+        // day: Folge eines Tages, sonst Woche oder Session
+        complete: (day: boolean): string => `Aufgeführt sind alle Entscheide zu Geschäften, über die ${day ? 'an diesem Tag' : 'in diesem Zeitraum'} abgestimmt wurde.`,
+      },
+      context: 'Zur Einordnung',
+      // Rat ohne Sitzungstag im Zeitraum (Auftakt der Woche und der Session)
+      notSitting: 'tagte nicht',
+    },
     page: {
-      title: (day: string): string => `Tag für Tag: ${day}`,
-      lead: (session: string, day: string, n: number): string => `${session}, ${day}: ${n} Karten zu Nationalrat und Ständerat. Die Sätze folgen festen Vorlagen, die Zahlen stammen aus den Daten der Parlamentsdienste.`,
-      leadSofar: (session: string, day: string, n: number): string => `${session}, alle Sitzungstage bis ${day}: ${n} Karten zu Nationalrat und Ständerat. Die Sätze folgen festen Vorlagen, die Zahlen stammen aus den Daten der Parlamentsdienste.`,
+      title: (name: string): string => `Im Bundeshaus entschieden: ${name}`,
+      // Titel im Browser und in Suchmaschinen, kurz: Folge, dann Session (viz/stories/helpers.ts, stackPageTitle)
+      tab: (name: string): string => `Clips: ${name}`,
+      lead: (session: string, day: string, n: number): string => `${session}, ${day}: ${n} Clips zu Nationalrat und Ständerat. Die Sätze folgen festen Vorlagen, die Zahlen stammen aus den Daten der Parlamentsdienste.`,
+      leadSofar: (session: string, day: string, n: number): string => `${session}, alle Sitzungstage bis ${day}: ${n} Clips zu Nationalrat und Ständerat. Die Sätze folgen festen Vorlagen, die Zahlen stammen aus den Daten der Parlamentsdienste.`,
       description: (session: string, day: string, n: number, sofar: boolean): string =>
-        `${session}, ${sofar ? `bis ${day}` : day}: ${n} Karten zu beiden Räten, Zahlen der Parlamentsdienste.`,
-      play: 'Als Karten abspielen',
-      others: 'Weitere Stapel dieser Session',
-      cards: 'Karten',
-      loading: 'Die Karten werden geladen …',
-      missing: 'Diesen Stapel gibt es für diese Session nicht.',
+        `${session}, ${sofar ? `bis ${day}` : day}: ${n} Clips zu beiden Räten, Zahlen der Parlamentsdienste.`,
+      play: 'Als Clips abspielen',
+      cards: 'Clips',
+      loading: 'Die Clips werden geladen …',
+      missing: 'Diese Zusammenfassung gibt es für diese Session nicht.',
     },
   },
   // Strukturierte Daten (JSON-LD) der Session-Seite

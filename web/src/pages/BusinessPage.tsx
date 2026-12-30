@@ -47,9 +47,9 @@ export function BusinessPage({ item, standHeads }: { item: BusinessAcross; stand
   const status = pick(b.status, lang)
   // Amtlicher Status «Erledigt» (deutscher Wortlaut der Parlamentsdienste, in allen Sprachen gleich gemeint)
   const done = b.status?.de?.trim() === 'Erledigt'
-  // Von einer Story-Karte gekommen (?story=5216.2026-12-10.3): Rückweg zu genau dieser Karte
+  // Von einem Clip der Stories gekommen (?story=5216.2026-12-10.3, …week-2.3, …sofar.3): Rückweg zu genau diesem Clip
   const [storyParam] = useSearchParam('story')
-  const sm = /^(\d{4})\.(\d{4}-\d{2}-\d{2}|sofar)\.([1-9]\d?)$/.exec(storyParam)
+  const sm = /^(\d{4})\.(\d{4}-\d{2}-\d{2}|week-[1-9]\d?|sofar)\.([1-9]\d?)$/.exec(storyParam)
   const storyBack = sm ? `${storiesPath(lang, sm[1], sm[2])}#karte-${sm[3]}` : null
   // Brotkrume: Session und Geschäftsliste der jüngsten Session, in der das Geschäft behandelt wurde
   // (Stationen nach Beginn), nicht der neusten Session überhaupt

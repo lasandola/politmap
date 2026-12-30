@@ -28,7 +28,20 @@
 # ergänzt: «Abstimmung über die Dringlichkeit» am Anfang des Gegenstands (Ständerat) und
 # «frein au(x) dépen…» mit den Tippfehlern der Rohdaten (outcome.qualified_patterns); in der
 # Legislatur 52 fünf Abstimmungen mehr erkannt, kein Ergebnis geändert.
-version: "0.19.0"
+# 0.20.0: Auftrag 30.12.2026 (Stories als Folgen für Tag, Woche und Session). Neue Stapel pro
+# Woche (stories.max_week_decisions), Stapel der Session mit Hauptentscheiden, Schlussentscheiden
+# und allen übrigen Entscheiden statt der Liste sessionDecisions (stories.max_session_decisions
+# 5 statt 8), «Ebenfalls entschieden» ohne Obergrenze (stories.max_also entfällt). In Woche und
+# Session steht jedes Geschäft höchstens einmal unter den Hauptentscheiden, gezeigt mit dem
+# spätesten Entscheid des Zeitraums, der eine massgebliche Abstimmung hat (ohne solchen mit dem
+# spätesten überhaupt); die Klasse der Schlussentscheide kommt immer aus der Schlussabstimmung.
+# Nachschärfung 30.12.2026 (Aussagen, die Laien falsch verstehen): Ein Kandidat nach Abstimmung,
+# dessen massgebliche Abstimmung einem anderen Entwurf desselben Geschäfts gilt, entfällt, wenn
+# dieser Entwurf am selben Tag im selben Rat selbst Kandidat ist; Schlussentscheide (finals) auch
+# im Tagesstapel; Beschlüsse zu einer Volksinitiative gekennzeichnet
+# (stories.initiative_decree_patterns, Exportfeld initiativeDecree).
+# Betrifft nur stories-<sessionId>.json, keine Schwelle einer Kennzahl geändert.
+version: "0.20.0"
 
 outcome:
   # Das Ergebnis wird aus den Stimmen bestimmt, weil die Schnittstelle kein Feld dafür hat.
@@ -316,11 +329,28 @@ stories:
   effort_weight: 0.2
   effort_cap: 10
   contested_weight: 1
-  # Höchstens so viele Hauptentscheide pro Tag, weitere Entscheide in «Ebenfalls entschieden»
+  # Höchstens so viele Hauptentscheide pro Tag. Alle weiteren Entscheide stehen in «Ebenfalls
+  # entschieden», ab 0.20.0 ohne Obergrenze (max_also entfällt), damit jede Folge vollständig ist.
   max_decisions: 3
-  max_also: 8
-  # Stapel «bisher»: höchstens so viele Hauptentscheide der Session
-  max_session_decisions: 8
+  # Ab 0.20.0 (Auftrag 30.12.2026): Stapel pro Woche, höchstens so viele Hauptentscheide der
+  # Woche. Steht dieser Schlüssel in den Regeln eines Berichts, hat stories-<sessionId>.json das
+  # Format mit Wochenstapeln, sonst das Format bis 0.19.0 (docs/methode.md, «Session-Stories»).
+  max_week_decisions: 5
+  # Stapel der Session («bisher»): höchstens so viele Hauptentscheide (bis 0.19.0: 8)
+  max_session_decisions: 5
+  # Ab 0.20.0 (Nachschärfung 30.12.2026): Beschluss des Parlaments zu einer Volksinitiative
+  # (Exportfeld initiativeDecree). Das Parlament stimmt über den Bundesbeschluss mit seiner
+  # Abstimmungsempfehlung ab, nicht über die Initiative; der Geschäftstyp zeigt das nicht, der
+  # Titel des Entwurfs schon. Reguläre Ausdrücke, Gross/klein egal, geprüft am Anfang des Titels
+  # des Entwurfs in de, fr und it (Leerzeichenfolgen zu einem, ohne Rand); ein Treffer in einer
+  # Sprache genügt, Vorstösse (motion_types) nie. Formen aus den Titeln der Legislatur 52.
+  # Absichtlich nicht drin: Gegenentwürfe und Gesetze («Bundesbeschluss über den Gegenentwurf zur
+  # Volksinitiative», «… (direkter Gegenentwurf zur Volksinitiative …)», «Kernenergiegesetz
+  # (Indirekter Gegenvorschlag …)») und der Entwurf 0 mit dem Titel des Geschäfts.
+  initiative_decree_patterns:
+    - "(bundesbeschluss|botschaft) (über die|zur) (eidgenössische )?volksinitiative"
+    - "(arrêté fédéral|message) (relatif à|concernant|sur) l['’]initiative populaire"
+    - "(decreto federale|messaggio) (concernente l|sull)['’]iniziativa popolare"
 
 stand:
   # Entscheid 22.12.2026: Was aus jeder Vorlage und jedem Vorstoss wurde (docs/methode.md, «Stand

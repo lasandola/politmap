@@ -438,7 +438,7 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   scrollt. Danach bekommt der Link des Absprungs den Fokus zurück, wenn er sichtbar ist (Fokusring nur nach
   Tastatur). Eine neue Seite über einen Link beginnt oben und nach Standard, ebenso ein neuer Filter
   (`useKeptFilter`). Neue Aufklapp-Zustände («Mehr anzeigen», Aufklapper, Portionen) mit `useKept` statt
-  `useState`; flüchtige Bedienelemente (Menüs, Suche, Popover, angeheftete Tooltips, Betrachter) nicht. Den
+  `useState`; flüchtige Bedienelemente (Menüs, Suche, Popover, angeheftete Tooltips, Clip-Feed) nicht. Den
   Verlauf schreiben nur `navigate`, `pushEntry` und `replaceEntry`; wer die Adresse auf demselben Eintrag
   ändert, gibt `history.state` weiter.
 
@@ -457,8 +457,8 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   App; ist der Hauptinhalt selbst noch ein Platzhalter, bleibt der vorgerenderte Inhalt, bis die App bereit oder
   gescheitert ist. In Einbettungen und ohne vorgerenderten Inhalt zeigt die App ihren Zustand direkt. Die gemerkte
   Scrollhöhe wird im stehen gebliebenen Inhalt einmal gesetzt, danach stellt der Browser sie wieder her.
-- Fehlen nur Bundeshaus-Zeichnung und Betrachter der Stories, bleibt die Seite ganz: keine Zeichnung, und die Kachel
-  führt zur Seite des Stapels (`viz/stories/lazy.tsx`).
+- Fehlen nur Bundeshaus-Zeichnung und Clip-Feed der Stories, bleibt die Seite ganz: keine Zeichnung, und das Poster
+  führt zur Seite der Folge (`viz/stories/lazy.tsx`).
 - Bekannte Grenze: Lädt das Hauptskript selbst nicht, bleibt der vorgerenderte Inhalt stehen, aber ohne Hinweiszeile.
 
 ## Bewegung
@@ -473,8 +473,8 @@ Entscheid A104. Werte in `web/src/styles.css` (`:root`), Abfragen in `web/src/li
   stabile React-Keys. Folge aus den Daten (Zeit, `displayOrder`), nie zufällig.
 - Bewegung trägt nie allein eine Aussage; nach einem Wechsel bleibt der alte Wert als hohle, blasse
   Vorher-Marke. Zahlen im Text springen, sie zählen nie hoch. Keine Federkurven auf Skalen.
-- Lesende bestimmen das Tempo (A46): von selbst laufen nur Hero und Stories. Kurz und unterbrechbar:
-  ein neuer Klick startet vom aktuellen Stand.
+- Lesende bestimmen das Tempo (A46): von selbst laufen nur Hero und Stories (ein Clip spielt einmal und
+  bleibt stehen, nie von selbst zum nächsten). Kurz und unterbrechbar: ein neuer Klick startet vom aktuellen Stand.
 - Nicht: Schleifen, Unschärfe, Parallaxe, hochzählende Zahlen, Bewegung unter dem Zeiger, an das
   Scrollen gekoppelte Datenwerte.
 
@@ -485,7 +485,7 @@ Tokens:
 | `--motion-feedback` | 140ms | Zeigen, Fokus, Antippen, Klappe, Farbe und Rahmen |
 | `--motion-switch` | 240ms | Ansicht umschalten, Hervorheben und Verblassen, Seitenwechsel |
 | `--motion-data` | 600ms | Marken gleiten zu neuen Werten |
-| `--motion-stagger` | 30ms | je Schritt einer Staffel, gesamt höchstens 400ms |
+| `--motion-stagger` | 30ms | je Schritt einer Staffel, gesamt höchstens 400ms (gilt nicht auf der Bühne eines Clips der Stories: dort die Fenster aus `lib/clips.ts`) |
 | `--ease-out` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Erscheinen, Rückmeldung |
 | `--ease-move` | `cubic-bezier(0.5, 0, 0.2, 1)` | Gleiten zwischen zwei Werten |
 
@@ -567,12 +567,12 @@ Entwurf «Teilen und Einbetten» (M2.2, 21.12.2026).
   Fenster schmaler), eine neue Fensterbreite schliesst es; bis 640 px Blatt
   von unten mit Abdunklung (modal, Tab bleibt darin, die Seite dahinter scrollt nicht). Drei Zeilen: «Link kopieren» (Unterzeile die Adresse ohne Schema, danach «Link kopiert»; auch am Handy
   in die Zwischenablage), «Satz kopieren», «Einbetten». Fokus ins Menü und beim Schliessen auf den Knopf; Esc, Klick
-  daneben, Seitenwechsel und Zurück schliessen; «Kopiert» bzw. «Kopieren nicht möglich» über eine eigene Live-Region im Menü (auch im Story-Betrachter hörbar). Ziele mindestens 44 px (Umschalter
+  daneben, Seitenwechsel und Zurück schliessen; «Kopiert» bzw. «Kopieren nicht möglich» über eine eigene Live-Region im Menü (auch im Clip-Feed hörbar). Ziele mindestens 44 px (Umschalter
   40 px, auf Touch 44 px).
-- Im Story-Betrachter nur als Zeichen (`iconOnly`, mit `aria-label` und `title`), Adresse der Karte auf der Seite
-  ihres Stapels. Das Popover liegt als eigene Schicht im Betrachter (fest zum Fenster, die Karte schneidet es nicht
-  ab), das Blatt über dem Betrachter. Solange das Menü offen ist, ruht das Weiterblättern; Esc schliesst zuerst das
-  Menü, Tasten und Klicks im Menü blättern nicht und schliessen den Betrachter nicht.
+- Im Clip-Feed der Stories nur als Zeichen (`iconOnly`, mit `aria-label` und `title`), Adresse des Clips auf der
+  Seite seiner Folge. Das Popover liegt als eigene Schicht im Feed (fest zum Fenster), das Blatt über dem Feed.
+  Solange das Menü offen ist, ruht der laufende Clip; Esc schliesst zuerst das Menü, Tasten und Klicks im Menü
+  wechseln den Clip nicht und schliessen den Feed nicht.
 - Satz kopieren (`lib/shareSentence.ts`): je Abschnitt ein Satz aus denselben Zahlen wie der Abschnitt, Vorlagen
   in den Katalogen, Zahlen nur als Parameter. Anteile nur, wo der Export sie liefert (unter der Mindestzahl nur
   Anzahlen), Fraktionen in der Folge des Exports, amtliche Titel unverändert. Danach «(Rat oder beide Räte,
@@ -603,63 +603,104 @@ Entwurf «Teilen und Einbetten» (M2.2, 21.12.2026).
 
 ## Session-Stories
 
-- Karten pro Sitzungstag (Einstieg auf Startseite und Session-Seite, Betrachter, Seite je Stapel). Eine
-  volle Fläche je Kartentyp, hell und dunkel gleich, ausser «Bisher»: Einordnung Aubergine `#2b1745`
-  (freigegebene Ausnahme zur Lila-Regel A56, nur für die Stories), «Worum es ging» Petrol `#0f3b3a`,
-  «Wie es ausging» Nachtblau `#12203a`, «Bisher» gebrochenes Weiss `#f6f1e6` (dunkel `#1f1e1b`).
-  Dunkel bekommen alle Karten einen Rand von 1 px in `#ffffff1f`; das Band früherer Sessionen ist dunkel
-  `#757062`. Werte als `--st-*` in `styles.css`.
-- Betrachter: Handy Vollbild hoch, Tablet und Desktop hoch 9:16, ab 900 px Fensterbreite (Querformat,
-  mindestens 600 px hoch) quer 16:9 mit Bild links und Aussage rechts; Karten unter 880 px Breite mit
-  kleineren Abständen (Container Query).
-- Karten ab Regeln 0.15.0 (14.12.2026, «Entscheide statt Themen»; Logik `lib/stories.ts`, Probe
-  `scripts/stories.test.mjs`): Einordnung Aubergine mit den Hauptentscheiden als zwei bis drei Zeilen
-  («Nationalrat: Ja zu ‹Kurzname›», ebenso «Nein zu», «Einigung bei», «Differenzen bei»; hat das Geschäft
-  mehrere Entwürfe, nie so, als gelte der Entscheid fürs ganze Geschäft: «Nationalrat: Einigung bei einer
-  Vorlage – ‹Kurzname›», fr «un projet», it «un disegno», Name am Ende; hochkant ganz, lange Kurznamen eine
-  Stufe kleiner mit Silbentrennung; steht eine Zeile nach Abstimmung «Ja*», darunter die Fussnote
-  «* nach Abstimmung, amtlicher Beschluss folgt»); Entscheid
-  Nachtblau; «Der ganze Tag» und «Ausserdem entschieden» Petrol; «bisher» gebrochenes Weiss. Ältere
-  Exporte (ohne `rules.maxDecisions`) blendet die Website ganz aus.
-- Entscheidkarte: Kicker «‹Rat› · Entscheid», Kurzname gross, Entwurfstitel darunter nur, wenn das
-  Geschäft mehrere Entwürfe hat (Anzahl aus der Schale des Geschäfts; ein Entwurf mit Nummer über 1 gilt
-  auch ohne Schale als «mehrere»), immer ganz, ohne Auslassung (er ist das, was entschieden wurde; lange
-  Titel eine Schriftstufe kleiner), dann der Satz nur aus `class`, `basis` und `nextStep`: amtlich «Der
-  Nationalrat stimmt zu.» / «… lehnt ab.» / «Differenzen bleiben: zurück an den Ständerat.», danach «Beide
-  Räte sind sich einig.» oder «Als Nächstes entscheidet der Ständerat.»; nach Abstimmung nur «In der
-  Gesamtabstimmung (Schlussabstimmung) angenommen/abgelehnt», bei einer Motion «Motion angenommen/abgelehnt»,
-  nie «beschlossen», immer mit «Amtlicher Beschluss folgt.». Parlamentarische und Standesinitiativen
-  überall amtlich «Folge gegeben» / «keine Folge gegeben» (fr «donner suite» / «ne pas donner suite», it
-  «dare seguito» / «non dare seguito»): «Der Nationalrat gibt der parlamentarischen Initiative Folge.»,
-  Einordnung «Nationalrat: Folge gegeben – ‹Kurzname›», Stand «vom Nationalrat keine Folge gegeben».
-  Lange Kurznamen (`longName`) eine Schriftstufe kleiner statt mitten im Wort gekürzt. Quer passt die
-  Aussage rechts nie abgeschnitten: der Titel wird stufenweise kleiner (`st-fit-1` bis `-4`), Resultat und
-  Fraktionszeile bleiben ganz; die Legende steht beim Halbrund. Darunter Ja : Nein mit «Nur die Fraktion X
-  dagegen» und das Halbrund der Abstimmung, dann der erste Satz des KI-Teasers (nur exportierte Texte,
-  Kennzeichnung wie `AiText`, fehlt er, kein Satz), voller amtlicher Titel klein, Themenfelder als kleine
-  Marke (höchstens drei, dann «+n»). Link «Zum Geschäft».
+Clip-Feed (30.12.2026; Entscheide A98, A103, A104, A107). Code in `web/src/viz/stories/`, Logik in
+`lib/stories.ts` und `lib/clips.ts`, Proben `scripts/stories.test.mjs` und `stories-i18n.test.mjs`.
+
+- **Folgen**: jeder Stapel der Datei ist eine Folge: Tag, Woche (`week-<n>`, ab Regeln 0.20.0) und Session
+  (`sofar`). Jede Folge hat eine Seite (`/{lang}/{session}/stories/{folge}/`), Anker `#karte-<n>` je Clip
+  (A89). Ältere Dateien (ohne `rules.maxWeekDecisions`) bleiben lesbar: keine Wochen, Session aus dem alten
+  Stapel, der Auftakt in der Rückfallstufe (Titel, Kalender, Bundeshaus), nie leer.
+- **Feed** (`ClipFeed.tsx`): Vollbild-Dialog, die Clips einer Folge untereinander mit `scroll-snap`. Jeder
+  Clip spielt einmal und bleibt auf dem Endbild stehen; nichts läuft von selbst weiter. Umschalter Tag,
+  Woche, Session; fehlt eine Art, ist ihr Feld gesperrt. Alle Bedienung liegt in Leisten ausserhalb der
+  Bühne: Handy (bis 640 px) Leiste oben und unten, Bühne füllt die Fläche; Tablet Bühne 9:16 in der Mitte;
+  Desktop (ab 1000 px) drei Spalten mit Folgenwahl links und Liste der Clips rechts. Tasten: ↑ ↓, Bild auf
+  und ab, Pos1, Ende wechseln den Clip, Leertaste wie Antippen (anhalten, weiter, nochmals), Esc schliesst
+  zuerst ein Blatt, dann den Dialog; «Zurück» im Browser schliesst ihn ebenfalls. Niemand muss wischen:
+  «Vorheriger Clip» und «Nächster Clip» gibt es auf jeder Breite. Eine Ansage je Clipwechsel.
+  Ein Sprung (Pos1, Ende, Klick in «Alle Clips») hat ein Ziel: Clips, über die der Feed dabei nur scrollt,
+  spielen nicht und gelten nicht als gesehen; erst am Ziel oder nach einer eigenen Geste gilt wieder, was
+  sichtbar ist. Unter 360 px trägt die Folgenwahl oben nur Tag, Woche oder «Session» (ohne das Wort davor);
+  die Felder des Umschalters sind 40 px hoch, bei Berührung 44 px.
+  Niedrige Fläche am Handy (Browserleisten, kleines Gerät, Zoom): Unter 9:14 rücken Abstände und Halbrund
+  zusammen; reicht auch das nicht, wächst die Bühne mit ihrem Inhalt über die Fläche hinaus, der Feed
+  scrollt durch sie, die Pfeile und Pfeiltasten blättern zuerst in ihr, und ein runder Pfeil unten in der
+  Mitte (`.cf-more`) zeigt, dass es in diesem Clip weitergeht. Abgeschnitten wird nie. Listen bleiben so
+  hoch wie die Fläche und scrollen in sich.
+- **Bühne** (`Clip.tsx`, `article.clip`): nur Inhalt, in u (1 % der Breite), hell und dunkel gleich.
+  Fraktionsfarben nur auf Weiss, immer mit Kürzel. Ergebnis immer als Zeichen im Kreis (Haken, Kreuz, «=»,
+  «≠», Uhr) plus Wort, nie nur Farbe und nie «Ja» oder «Nein» als Ergebnis. Bedeutungstexte und der KI-Satz
+  (A74) stehen nie auf der Bühne, sondern in der Leiste bzw. unter dem Clip.
+- **Clip-Typen**: Auftakt (Tag Rot mit Datum, zwei Halbrunden und den Hauptentscheiden; Woche Cornflower
+  mit Wochenstreifen; Session Weiss mit Kalender, die Wochen ausgeschrieben, wo die Zeile Platz hat); Entscheid
+  in vier Schritten (Ergebnis, Halbrund mit Ja : Nein, «Auf der Seite der Mehrheit» als Chips in
+  `displayOrder`, «Wie es weitergeht» bzw. «Stand ‹Tag›» mit einem kleinen Halbrund je Rat); «Der ganze Tag»
+  (der Block steht in der Mitte der freien Fläche, ein einzelner Rat grösser); «Endgültig beschlossen?» (drei
+  Kacheln ohne Grün und Orange; in Woche und Session, am Tag nur, wenn er Schlussabstimmungen hat); «Ebenfalls
+  entschieden» (alle übrigen Entscheide, gruppiert nach angenommen, abgelehnt, noch offen); «Häufigste
+  Mehrheit» (nur Session, nur als Einordnung, mit einem Satz, welche Abstimmungen gezählt sind); Schluss mit
+  vier Wegen auf die Website (A107).
+- **Ergebnis eines Entscheids** (Entscheid-Clip, Auftakt, Listenzeile; `decisionShown`, `itemState`): immer
+  der Endzustand der Folge, in dieser Reihenfolge: 1. `finals.result` des Stapels, wenn der Entwurf in
+  «Endgültig beschlossen?» derselben Folge steht («Endgültig angenommen», «Endgültig abgelehnt», «Noch
+  offen»); 2. in Woche und Session `status.class`; 3. sonst `class`. Zeigt die Bühne darunter eine andere
+  Abstimmung als die, aus der das grosse Wort stammt, steht über dem Halbrund «Abstimmung im ‹Rat› · ‹Tag›».
+  Am Tag der Schlussabstimmung tragen die Clips beider Räte dasselbe grosse Wort; welcher Rat gezeigt ist,
+  sagt diese Zeile, und unter «Stand ‹Tag›» steht je Rat «hat angenommen» (Haken) oder «hat abgelehnt»
+  (Kreuz), ohne Satz zu einem nächsten Schritt. Im Auftakt steht ein solcher Entwurf nur einmal. Hiess Ja
+  Ablehnung (`yesMeans` `reject`), steht «Ja hiess hier: ablehnen» bei den Zahlen, nie «angenommen» neben
+  der Ja-Zahl. Stimmen ausserhalb der Fraktionen: «Sitze: nur Stimmen der Fraktionen (‹Ja› : ‹Nein›)» unter
+  dem Halbrund, zusammen mit der Legende eingeblendet. Nach Abstimmung ohne amtlichen Beschluss:
+  gestrichelte Kapsel bzw. Stern mit Fussnote, nie «beschlossen».
+- **Entscheid ohne Abstimmungsobjekt** (`vote` fehlt, etwa Einigung nach mehreren Abstimmungen): kein Halbrund
+  und kein Ja : Nein. Oben Ergebnis, Kurzname und Vorlage; darunter Rat und Tag, ein Kästchen je Abstimmung
+  und die Zeile «‹n› Abstimmungen an diesem Tag zu diesem Geschäft», der Satz zum Stand in der Mitte und beide Räte mit Zustand und Wort untereinander.
+- **Initiativen**: Parlamentarische und Standesinitiativen heissen amtlich «Folge gegeben» / «Keine Folge»,
+  aber nur, wenn die Initiative selbst entschieden wird (Entwurf 0 oder kein Entwurf). Entwürfe ab 1 sind
+  Erlasse und tragen die gewöhnlichen Wörter. Bundesbeschluss zu einer Volksinitiative
+  (`initiativeDecree`): Das Parlament beschliesst eine Abstimmungsempfehlung, nicht die Initiative. Neben
+  ihrem Namen steht darum nie «Angenommen» oder «Endgültig angenommen», sondern «Empfehlung beschlossen»,
+  «Empfehlung abgelehnt» (mit Schlussentscheid «Empfehlung endgültig …»); andere Stände tragen ihr
+  gewöhnliches Wort, in Listen mit «Empfehlung:» davor. Statt «Vorlage: …» steht immer «Empfehlung des
+  Parlaments zur Volksinitiative», im Entscheid-Clip dazu der Satz, dass das Parlament nicht über die
+  Initiative selbst entscheidet. Wie die Empfehlung lautet (Ja oder Nein), sagt die Bühne nicht. Bei den
+  Räten steht «hat entschieden». In Listen bleibt die Zeile in ihrer Gruppe. Fehlt das Feld (Format bis
+  0.19.0), gilt der gewöhnliche Wortlaut.
+- **Bewegungsregel**: Das Endbild ist der Normalzustand im HTML (Vorrendern, ohne JavaScript, Poster, Seite
+  der Folge). Bewegung gibt es nur unter `.is-playing` und nur als CSS-Animation: `opacity` und `transform`
+  für alle Phasen und die Uhr der Bühne, dazu `mask-image` in einem Schritt (der Verlauf am Rand einer
+  laufenden Liste) und in der Leiste `stroke-dashoffset` am Ring des Abspielknopfs. Beginn und Fenster jeder
+  Phase rechnet `clipPlan` als CSS-Variablen aus (keine Zeitgeber für den Ablauf, das Ende meldet die Uhr der
+  Bühne). Zahlen springen, sie zählen nie hoch. Aller Text steht auch während
+  des Laufs im Baum. «Bewegung reduzieren» und automatisierte Browser zeigen sofort das Endbild, ohne
+  Abspielknopf. Ist eine Folge länger als ihre Obergrenze (Tag, Woche, Session), kürzt `clipPlan` zuerst
+  die Standzeit, rafft dann die Beginnzeiten und kürzt zuletzt das Fenster der Listen; es fällt nie ein Clip weg.
+- **Listen**: Im Feed laufen die Zeilen durch, das Endbild ist die ganze Liste von oben und scrollbar
+  (benannte Gruppe mit `tabindex="0"`); auf der Seite der Folge wächst die Bühne mit der Liste. Jede Zeile
+  ist ein Link zum Geschäft, mindestens 44 px hoch, mit der Geschäftsnummer im Namen (WCAG 2.4.4). Der Lauf
+  misst seinen Weg an der Liste selbst (`--run-to`): Während des ganzen Fensters sind Zeilen zu sehen, auch
+  wenn die Liste länger ist als die Zeilen, die der Plan einzeln einblendet. Am Handy ist eine Liste, die
+  nicht in die Fläche passt, ein eigener Kasten mit Rand; darunter bleibt eine Zone von mindestens 16 u mit
+  dem Hinweis «Nächster Clip: über oder unter der Liste wischen» (Kopf und Zone gehören dem Feed, der Kasten
+  der Liste), dazu die Pfeile der Leiste. Unter «Ebenfalls entschieden» steht, was aufgeführt ist: alle
+  Entscheide zu Geschäften, über die an diesem Tag bzw. in diesem Zeitraum abgestimmt wurde.
+- **Fuss der Bühne**: «Quelle: Parlamentsdienste · Daten vom ‹Tag›» (nur in Clips; der Punkt bleibt beim
+  Wort davor, die Zeile bricht nie mit ihm an), mindestens 10.5 px.
+- **Einstieg** (`StoriesEntry.tsx`, Startseite und Session-Seite): drei Poster 9:16 (letzter Tag, Woche,
+  Session; ausserhalb der Session umgekehrt als «Rückblick»), je das Endbild des Auftakts und ein echter
+  Link auf die Seite der Folge; die Unterzeile nennt nur die Arten, die es als Folge gibt; dazu die Tafel «Alle Tage und Wochen» (am Handy aufklappbar).
+- **Seite der Folge** (`StoriesPage.tsx`): alle Clips als Endbilder untereinander, darunter je Clip Teilen
+  und bei Entscheiden der KI-Satz mit Kennzeichnung. Seitentitel höchstens 60 Zeichen: Folge und Session
+  zuerst («Clips: ‹Folge› · ‹Session›», die Session-Folge nur «Clips: ‹Session›»), die Marke am Ende nur,
+  wenn sie Platz hat. `?aufnahme=1` zeigt nur die Bühnen (9:16, angehalten
+  bei 0, `&clip=<n>` für einen Clip; ohne Index und ohne Zählung), für spätere Aufnahmen als Video.
 - Kurzname (nur Anzeige, `shortName`): 1. Klammer am Titelende (danach nur Anführungszeichen), Inhalt
   höchstens 30 Zeichen und der Titel ohne das Wort «Änderung» (fr «modification», it «modifica»):
   «Bilaterale III». 2. Text vor dem ersten «. », 4 bis 40 Zeichen (keine Abkürzung wie «Art.»):
   «Bankengesetz». 3. Nur bei Vorlagen (Geschäft des Bundesrats oder des Parlaments, nie bei Vorstössen) und Titel über 40 Zeichen: Text vor dem ersten « sowie » oder « mit » (fr « ainsi que »,
   « avec »; it « nonché », « con ») ausserhalb von Klammern und «», wenn er mindestens 12 Zeichen hat:
-  «Voranschlag 2027». 4. Sonst der ganze Titel, höchstens zwei Zeilen. Der volle amtliche Titel steht immer
-  klein auf der Karte. Je Sprache auf den Titel dieser Sprache.
-- Listen («Ausserdem entschieden» nach Rat, «bisher» mit Stand; bei mehreren Entwürfen sagt der Stand
-  «bei dieser Vorlage», Anzahl aus den Schalen, solange sie laden aus der Datei): Zeichen nach Klasse, nie nur Farbe (Ja
-  gefüllt mit Haken, Nein Ring mit Kreuz, einig Ring mit «=», Differenzen Ring mit «≠»), Wort
-  für Vorleser, Zeichenerklärung im Fuss. Einträge nach Abstimmung mit Stern und «nach Abstimmung,
-  amtlicher Beschluss folgt» (in der Erklärung nur, solange ein sichtbarer Eintrag einen Stern hat).
-  Geschäftsnummer im Linknamen (klein in der zweiten Zeile), damit gleiche Titel unterscheidbar bleiben
-  (WCAG 2.4.4). Passt das Zeichen ohne bekannte Ja-Bedeutung nicht zum Resultat, statt «20:13» nur
-  «20 Ja / 13 Nein». «Der ganze Tag: ‹Kurzname›» mit Anzahl Abstimmungen als Kästchen,
-  Beratungstag und der knappsten Abstimmung klein, ohne Gegenstand.
-- «Wer mit wem – Geschäft für Geschäft» (Tafel IG6Sache): Zeilen wie in den Listen (Stern nach Abstimmung,
-  «Ja = Ablehnung» oder nur Stimmen mit Wort wie in «Ausserdem entschieden»). Der Kasten darunter nennt
-  die häufigste Mehrheit des ersten Rats mit Muster (Nationalrat vor Ständerat), bei Gleichstand auf
-  Platz 1 mit «…, gleichauf mit einem weiteren Muster» und dann ohne Vergleich. Der Vergleich mit früheren
-  Sessionen steht hier nur als Satz ohne Band (Ausnahme zu A48) und nur, wenn `scale.position` «höher»
-  oder «tiefer» meldet.
+  «Voranschlag 2027». 4. Sonst der ganze Titel, höchstens zwei Zeilen. Der volle amtliche Titel steht mit der
+  Geschäftsnummer als `title` am Kurznamen und auf der Seite des Geschäfts. Je Sprache auf den Titel dieser Sprache.
 
 ## Learning Nuggets (Häppchen)
 

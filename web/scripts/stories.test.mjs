@@ -1,47 +1,46 @@
-// Probe für src/lib/stories.ts: Datei prüfen und ordnen, Kurzname, Wahl der Satzvorlagen, Kacheln und die
-// Logik des Betrachters (Session-Stories, docs/methode.md). Zahlen erfunden, angelehnt an die Wintersession 2026.
+// Probe für src/lib/stories.ts und src/lib/clips.ts: Datei prüfen und ordnen (neues Format ab Regeln 0.20.0
+// und ältere Dateien), Kurzname, Wahl der Satzvorlagen, Folgen und Poster, Schlussentscheide vor dem Stand,
+// Ergebnis eines Entscheid-Clips in Woche und Session (Stand statt Entscheid eines Tages), Zeiten der Clips samt
+// Kürzung und der Zustand des Feeds (Session-Stories, docs/methode.md). Zahlen erfunden, angelehnt an die Wintersession 2026.
 // Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
-  STORY_CARD_MS,
-  bandMax,
-  boxCells,
-  byCouncil,
-  cardBox,
+  alsoGroups,
+  boardWeeks,
   cardComplete,
-  cardCouncils,
-  cardSplit,
-  cardTone,
+  decisionNext,
   decisionSay,
+  decisionShown,
   decisionSign,
-  entryStacks,
-  headlineCards,
-  isRunning,
-  listDraft,
-  multiDraft,
+  decreeWord,
   draftNumbersIn,
+  entryPosters,
+  finalFor,
+  finalsGroups,
+  finalsOf,
   fitCounts,
-  neighborX,
-  patternVerdict,
+  headlineCards,
+  headlinesShown,
+  initKind,
+  initOf,
+  isBill,
+  isRunning,
+  itemState,
+  listDraft,
+  listRows,
+  longName,
+  majoritySide,
+  multiDraft,
   scoreMode,
   sessionStatus,
   shortName,
-  isBill,
-  initKind,
-  longName,
-  showDraft,
-  spreadLabels,
+  stacksOf,
   storiesOf,
-  tapZone,
-  viewerFrame,
-  viewerReducer,
-  voteVerdict,
   viewCards,
-  sessionMatters,
-  majoritySide,
-  dayNum,
+  weeksFormat,
 } from '../src/lib/stories.ts'
+import { CLIP_BUDGET_MS, CLIP_HOLD_MIN_MS, CLIP_K_MIN, clipPlan, clipState, feedReducer, feedStart, overviewKind, planSeconds } from '../src/lib/clips.ts'
 import { firstTeaser } from '../src/lib/aiTexts.ts'
 
 const order = ['G', 'S', 'GL', 'M-E', 'RL', 'V']
@@ -94,10 +93,6 @@ const item = (extra = {}) => ({
   ...extra,
 })
 const RULES = { quietBelow: 5, scaleDigits: 2, maxDecisions: 3, maxAlso: 8, maxSessionDecisions: 8 }
-
-test('Anzeigedauer als Konstante', () => {
-  assert.equal(STORY_CARD_MS, 7000)
-})
 
 test('storiesOf: nur Stories-Dateien ab 0.15.0, Fraktionen in displayOrder, unbekannte Karten fallen weg', () => {
   assert.equal(storiesOf(null), null)
@@ -162,43 +157,6 @@ test('storiesOf: Karten ohne Pflichtfelder fallen weg statt abzustürzen', () =>
   assert.equal(cardComplete({ type: 'pattern', scope: 'sofar', councils: { nr: { counted: 0, top: null } } }), true)
 })
 
-test('Kacheln: während der Session neuster Tag, bisher, ältere Tage; danach bisher zuerst', () => {
-  const stacks = [
-    { id: '2026-12-10', kind: 'day' },
-    { id: '2026-12-08', kind: 'day' },
-    { id: '2026-12-07', kind: 'day' },
-    { id: 'sofar', kind: 'sofar' },
-  ]
-  assert.deepEqual(entryStacks(stacks, true).map((s) => s.id), ['2026-12-10', 'sofar', '2026-12-08', '2026-12-07'])
-  assert.deepEqual(entryStacks(stacks, false).map((s) => s.id), ['sofar', '2026-12-10', '2026-12-08', '2026-12-07'])
-  const s = { status: 'provisional', start: '2026-11-30', end: '2026-12-18' }
-  assert.equal(isRunning(s, '2026-12-12'), true)
-  assert.equal(isRunning(s, '2026-12-19'), false)
-  assert.equal(isRunning({ ...s, status: 'final' }, '2026-12-12'), false)
-})
-
-test('Fläche, Aufbau und Räte einer Karte', () => {
-  assert.equal(cardTone({ type: 'overview', scope: 'day' }), 'overview')
-  assert.equal(cardTone({ type: 'overview', scope: 'sofar' }), 'sofar')
-  assert.equal(cardTone({ type: 'decision', scope: 'day' }), 'result')
-  assert.equal(cardTone({ type: 'wholeDay', scope: 'day' }), 'topic')
-  assert.equal(cardTone({ type: 'alsoDecided', scope: 'day' }), 'topic')
-  assert.equal(cardTone({ type: 'sessionDecisions', scope: 'sofar' }), 'sofar')
-  assert.equal(cardTone({ type: 'pattern', scope: 'sofar' }), 'sofar')
-  assert.equal(cardSplit({ type: 'decision' }), true)
-  assert.equal(cardSplit({ type: 'alsoDecided' }), false)
-  assert.deepEqual(cardCouncils(decision({ council: 'sr' })), ['sr'])
-  assert.deepEqual(cardCouncils({ type: 'alsoDecided', items: [item({ council: 'sr' }), item({ council: 'nr' })] }), ['nr', 'sr'])
-  assert.deepEqual(cardCouncils({ type: 'wholeDay', councils: { nr: {} } }), ['nr'])
-  assert.deepEqual(
-    byCouncil([item({ council: 'sr', number: 'a' }), item({ council: 'nr', number: 'b' }), item({ council: 'sr', number: 'c' })]).map((x) => [x.council, x.items.map((i) => i.number)]),
-    [
-      ['nr', ['b']],
-      ['sr', ['a', 'c']],
-    ],
-  )
-})
-
 test('Kurzname: Klammer am Ende, Text vor dem ersten Punkt, sonst der ganze Titel', () => {
   // 1. Klammer am Titelende, auch vor schliessenden Anführungszeichen
   assert.deepEqual(shortName('Paket «Stabilisierung und Weiterentwicklung der Beziehungen Schweiz–EU (Bilaterale III)»', 'de'), { text: 'Bilaterale III', full: false })
@@ -258,16 +216,7 @@ test('Mehrere Entwürfe: Entscheid gilt nur für eine Vorlage', () => {
   assert.deepEqual(draftNumbersIn(stories, 8), [0])
 })
 
-test('Entwurf unter dem Kurznamen nur bei mehreren Entwürfen', () => {
-  const d = { number: 1, title: T('Bundesgesetz über die Banken') }
-  assert.equal(showDraft(d, 'Bankengesetz. Änderung', 'Bundesgesetz über die Banken', 2), true)
-  assert.equal(showDraft(d, 'Bankengesetz. Änderung', 'Bundesgesetz über die Banken', 1), false)
-  // ohne Schale: unbekannt, nur ein Entwurf mit Nummer über 1 zählt als «mehrere»
-  assert.equal(showDraft(d, 'Bankengesetz. Änderung', 'Bundesgesetz über die Banken', null), false)
-  assert.equal(showDraft({ ...d, number: 9 }, 'Paket', 'Bundesbeschluss', null), true)
-  // gleich wie das Geschäft oder ohne Titel: nie
-  assert.equal(showDraft({ number: 2, title: T('A') }, 'A', 'A', 3), false)
-  assert.equal(showDraft({ number: 2, title: null }, 'A', '', 3), false)
+test('Zeile «Vorlage»: immer, wenn der Entwurf anders heisst als das Geschäft', () => {
   assert.equal(listDraft('Bundesbeschluss Ib', 'Voranschlag 2027'), true)
   assert.equal(listDraft('Finanzsystem und Klima', 'Finanzsystem und Klima'), false)
   assert.equal(listDraft(null, 'X'), false)
@@ -311,94 +260,6 @@ test('Zeilen der Einordnung: Hauptentscheide in Wahlfolge, ohne Karte keine Zeil
   }
   assert.deepEqual(headlineCards(overview, [overview, a, b]), [b, a])
   assert.deepEqual(headlineCards({ type: 'overview', scope: 'day' }, [a]), [])
-})
-
-test('Vorlage Ergebnis: «Nur die SVP dagegen» ohne «mehrheitlich», wenn keine Ja-Stimme', () => {
-  const v = vote([g('S', 7, 0, 'yes'), g('M-E', 12, 1, 'yes'), g('V', 0, 4, 'no')], { yes: 35, no: 5, outcome: 'accepted' }, ['V'])
-  assert.deepEqual(voteVerdict(v), { k: 'only', group: 'V', side: 'against', mostly: false })
-  const w = vote([g('S', 7, 0, 'yes'), g('V', 1, 4, 'no')], { yes: 8, no: 4, outcome: 'accepted' }, ['V'])
-  assert.deepEqual(voteVerdict(w), { k: 'only', group: 'V', side: 'against', mostly: true })
-})
-
-test('Vorlage Ergebnis: mehrere Fraktionen, abgelehnt «dafür», alle, ohne Ergebnis', () => {
-  const two = vote([g('G', 23, 0, 'yes'), g('M-E', 0, 30, 'no'), g('RL', 0, 24, 'no')], { yes: 125, no: 65, outcome: 'accepted' }, ['M-E', 'RL'])
-  assert.deepEqual(voteVerdict(two), { k: 'groups', groups: ['M-E', 'RL'], side: 'against', mostly: false })
-  const rej = vote([g('G', 3, 0, 'yes'), g('V', 0, 6, 'no')], { yes: 3, no: 6, outcome: 'rejected' }, ['G'])
-  assert.deepEqual(voteVerdict(rej), { k: 'only', group: 'G', side: 'for', mostly: false })
-  const all = vote([g('G', 3, 0, 'yes'), g('V', 6, 0, 'yes')], { yes: 9, no: 0, outcome: 'accepted' }, [])
-  assert.deepEqual(voteVerdict(all), { k: 'all', outcome: 'accepted' })
-  const split = vote([g('G', 3, 0, 'yes'), g('V', 3, 3, 'split')], { yes: 6, no: 3, outcome: 'accepted' }, [])
-  assert.deepEqual(voteVerdict(split), { k: 'outcome', outcome: 'accepted' })
-  const tie = vote([g('G', 3, 3, 'split')], { yes: 3, no: 3, outcome: 'undetermined' }, [])
-  assert.deepEqual(voteVerdict(tie), { k: 'outcome', outcome: 'undetermined' })
-})
-
-test('Vorlage häufigste Mehrheit: Rekord nur aus position und basis', () => {
-  const pc = (position, basis = 'legislature', belowMinimum = false) => ({
-    counted: 100,
-    minVotes: 30,
-    belowMinimum,
-    top: { index: 0, majority: [], others: [], count: 40, share: 0.4, tie: false, scale: { value: 0.4, min: 0.1, max: 0.3, median: 0.2, sessions: 5, basis, position } },
-    other: { count: 0, maxCount: 0 },
-  })
-  const card = (nr, sr) => ({ type: 'pattern', scope: 'sofar', councils: { ...(nr ? { nr } : {}), ...(sr ? { sr } : {}) } })
-  assert.deepEqual(patternVerdict(card(pc('above'), pc('within'))), { k: 'record', council: 'nr', dir: 'above', basis: 'legislature' })
-  assert.deepEqual(patternVerdict(card(pc('within'), pc('below', 'previous_legislature'))), { k: 'record', council: 'sr', dir: 'below', basis: 'previous_legislature' })
-  assert.deepEqual(patternVerdict(card(pc('above'), pc('above'))), { k: 'record', council: 'both', dir: 'above', basis: 'legislature' })
-  assert.deepEqual(patternVerdict(card(pc('within'), pc('within'))), { k: 'within', council: 'both' })
-  assert.deepEqual(patternVerdict(card(pc('within'))), { k: 'within', council: 'nr' })
-  assert.deepEqual(patternVerdict(card(pc('above', 'legislature', true))), { k: 'plain' })
-  assert.deepEqual(patternVerdict(card(pc(null))), { k: 'plain' })
-})
-
-test('Band und Beschriftungen', () => {
-  assert.equal(bandMax([0.49, 0.39]), 0.6)
-  assert.equal(bandMax([0.71]), 0.8)
-  assert.deepEqual(spreadLabels([10, 12, 100], 13, 0, 200), [10, 23, 100])
-  assert.deepEqual(spreadLabels([195, 198], 13, 0, 200), [187, 200])
-  assert.deepEqual(boxCells([{ votes: 2 }, { votes: 1 }]), [0, 1, 3])
-})
-
-test('Betrachter: blättern, anhalten, von selbst weiter bis zur letzten Karte', () => {
-  let s = { idx: 0, n: 3, playing: true }
-  s = viewerReducer(s, { t: 'prev' })
-  assert.equal(s.idx, 0)
-  s = viewerReducer(s, { t: 'ended' })
-  assert.equal(s.idx, 1)
-  s = viewerReducer(s, { t: 'toggle' })
-  assert.equal(s.playing, false)
-  // angehalten: kein Weiterblättern von selbst
-  assert.equal(viewerReducer(s, { t: 'ended' }), s)
-  s = viewerReducer(s, { t: 'next' })
-  assert.equal(s.idx, 2)
-  assert.equal(viewerReducer(s, { t: 'next' }), s)
-  s = viewerReducer({ ...s, playing: true }, { t: 'ended' })
-  assert.deepEqual(s, { idx: 2, n: 3, playing: false })
-  assert.equal(viewerReducer(s, { t: 'goto', i: 9 }).idx, 2)
-  assert.equal(viewerReducer(s, { t: 'goto', i: 0 }).idx, 0)
-})
-
-test('Tippen: Drittel', () => {
-  assert.equal(tapZone(10, 390), -1)
-  assert.equal(tapZone(195, 390), 0)
-  assert.equal(tapZone(380, 390), 1)
-  assert.equal(tapZone(5, 0), 0)
-})
-
-test('Rahmen und Kartengrösse nach Fenster', () => {
-  assert.equal(viewerFrame(390, 844), 'full')
-  assert.equal(viewerFrame(844, 390), 'full')
-  assert.equal(viewerFrame(768, 1024), 'portrait')
-  assert.equal(viewerFrame(1024, 768), 'landscape')
-  assert.equal(viewerFrame(1280, 800), 'landscape')
-  assert.equal(viewerFrame(900, 1200), 'portrait')
-  assert.deepEqual(cardBox('landscape', 1280, 800), { cw: 1040, ch: 585 })
-  assert.deepEqual(cardBox('landscape', 1024, 768), { cw: 784, ch: 441 })
-  assert.deepEqual(cardBox('portrait', 768, 1024), { cw: 400, ch: 712 })
-  assert.deepEqual(cardBox('full', 390, 844), { cw: 390, ch: 844 })
-  assert.equal(neighborX(0, 400, 24), 0)
-  assert.equal(neighborX(1, 400, 24), 200 + 24 + 172)
-  assert.equal(neighborX(-2, 400, 24), -(396 + 344 + 24))
 })
 
 test('Entscheidkarte: erster Satz des KI-Teasers nur mit exportierten Texten', () => {
@@ -480,6 +341,98 @@ test('Initiativen: Wortlaut «Folge geben» statt «angenommen» (Review R15)', 
   assert.equal(initKind(undefined), null)
 })
 
+test('«Folge gegeben» nur für die Initiative selbst: Entwurf ab Nummer 1 trägt die gewöhnlichen Wörter (Review R5)', () => {
+  const pi = bt('PARLAMENTARISCHEINIT')
+  // die Initiative selbst: Entwurf 0 oder ohne Nummer
+  assert.equal(initOf({ businessType: pi, draft: { number: 0, title: null } }), 'parlInit')
+  assert.equal(initOf({ businessType: pi, draft: { number: null, title: null } }), 'parlInit')
+  assert.equal(initOf({ businessType: bt('STANDESINITIATIVE'), draft: { number: 0, title: null } }), 'cantonInit')
+  // 22.405 Entwurf 1: Vorlage der Kommission mit Schlussabstimmung, «angenommen» statt «Folge gegeben»
+  assert.equal(initOf({ businessType: pi, draft: { number: 1, title: null } }), null)
+  assert.equal(initOf({ businessType: bt('STANDESINITIATIVE'), draft: { number: 2, title: null } }), null)
+  assert.equal(initOf({ businessType: bt('MOTION'), draft: { number: 0, title: null } }), null)
+  // Satz für Vorleser: Vorlage zur Initiative nach Abstimmung ohne «Folge»
+  const voted = { council: 'nr', basis: 'vote', class: 'adopted', businessType: pi, vote: { voteType: 'other' } }
+  assert.equal(decisionSay({ ...voted, draft: { number: 0, title: null } }).via, 'parlInit')
+  assert.equal(decisionSay({ ...voted, draft: { number: 1, title: null } }).via, 'vote')
+  assert.equal(decisionSay({ ...voted, draft: { number: 1, title: null }, vote: { voteType: 'final' } }).via, 'final')
+})
+
+test('Volksinitiative: Bundesbeschluss dazu heisst «Empfehlung beschlossen», nie «angenommen» (Review R4)', () => {
+  const yes = { initiativeDecree: true }
+  assert.deepEqual(decreeWord(yes, { final: null, cls: 'adopted' }), { k: 'adopted', final: false })
+  assert.deepEqual(decreeWord(yes, { final: null, cls: 'rejected' }), { k: 'rejected', final: false })
+  // Schlussentscheid der Folge vor der Klasse
+  assert.deepEqual(decreeWord(yes, { final: 'adopted', cls: 'rejected' }), { k: 'adopted', final: true })
+  assert.deepEqual(decreeWord(yes, { final: 'rejected', cls: 'adopted' }), { k: 'rejected', final: true })
+  // «Räte einig», «noch nicht einig», «noch offen»: die gewöhnlichen Wörter
+  for (const s of [{ final: null, cls: 'agreed' }, { final: null, cls: 'difference' }, { final: 'pending', cls: 'adopted' }]) assert.equal(decreeWord(yes, s), null)
+  // kein Bundesbeschluss zu einer Volksinitiative, oder das Feld fehlt (Format bis Regeln 0.19.0): wie bisher
+  assert.equal(decreeWord({ initiativeDecree: false }, { final: null, cls: 'adopted' }), null)
+  assert.equal(decreeWord({}, { final: 'adopted', cls: 'adopted' }), null)
+  // das Feld ist keine Pflicht: Karten und Einträge ohne es bleiben gültig, mit ihm auch
+  assert.ok(cardComplete(decision()))
+  assert.ok(cardComplete(decision({ initiativeDecree: true })))
+  // in den Listen bleiben die Einträge in ihrer Gruppe
+  const rows = [{ ...item({ class: 'adopted' }), initiativeDecree: true }, { ...item({ businessId: 2, class: 'rejected' }), initiativeDecree: true }]
+  assert.deepEqual(alsoGroups(rows, new Map()).map((x) => [x.key, x.items.length]), [['adopted', 1], ['rejected', 1]])
+})
+
+test('Tag mit Schlussabstimmungen: finals des Tages gilt vor class, für Clip, Schlagzeilen und Listen (Review R7)', () => {
+  // 18.12.2026, 26.051 Entwurf 1: Nationalrat lehnt in der Schlussabstimmung ab (44:151), Ständerat nimmt an (25:18)
+  const d1 = { number: 1, title: null }
+  const fin = finalItem({
+    businessId: 20260051,
+    number: '26.051',
+    draft: d1,
+    result: 'rejected',
+    councils: { nr: { date: '2026-12-18', basis: 'vote', class: 'rejected', vote: { yes: 44, no: 151, outcome: 'rejected', against: [] } }, sr: { date: '2026-12-18', basis: 'vote', class: 'adopted', vote: { yes: 25, no: 18, outcome: 'accepted', against: [] } } },
+  })
+  const nr = decision({ council: 'nr', businessId: 20260051, number: '26.051', draft: d1, basis: 'vote', class: 'rejected', nextStep: null })
+  const sr = decision({ council: 'sr', businessId: 20260051, number: '26.051', draft: d1, basis: 'vote', class: 'adopted', nextStep: null })
+  const other = decision({ council: 'nr', businessId: 20250065, number: '25.065', draft: d1, basis: 'vote', class: 'adopted', nextStep: null })
+  const also = { type: 'alsoDecided', scope: 'day', items: alsoItems(4) }
+  const card = { type: 'finals', scope: 'day', items: [fin], summary: { adopted: 0, rejected: 1, pending: 0 } }
+  assert.ok(cardComplete(card))
+  const head = (c) => ({ council: c.council, businessId: c.businessId, draft: c.draft.number, class: c.class })
+  const overview = overviewDay({ headlines: [nr, sr, other].map(head) })
+  const stack = { kind: 'day', date: '2026-12-18', cards: [overview, nr, sr, other, card, also] }
+  const finals = finalsOf(stack)
+  // beide Clips desselben Entwurfs tragen das Ergebnis des Schlussentscheids, ohne Stern, je mit ihrem Rat
+  for (const c of [nr, sr]) {
+    const shown = decisionShown(c, finals)
+    assert.deepEqual([shown.source, shown.final, shown.star], ['final', 'rejected', false])
+    // Tag der Abstimmung: der Tag der Folge (date fehlt in Tageskarten)
+    assert.deepEqual(shown.of, { council: c.council, date: null })
+    // Fuss: «Stand ‹Tag›» statt «Wie es weitergeht», je Rat seine Schlussabstimmung
+    assert.deepEqual(decisionNext(c, finalFor(finals, c)), { title: 'status', say: { k: 'final', result: 'rejected', open: [] }, arcs: { nr: 'no', sr: 'yes' } })
+    // Bundesbeschluss zu einer Volksinitiative: «hat entschieden», nie «hat angenommen» ohne das Wort «Empfehlung»
+    assert.deepEqual(decisionNext({ ...c, initiativeDecree: true }, finalFor(finals, c)).arcs, { nr: 'done', sr: 'done' })
+  }
+  // ohne Schlussentscheid bleibt der Tagesclip bei class und «Wie es weitergeht»
+  const plain = decisionShown(other, finals)
+  assert.deepEqual([plain.source, plain.final, plain.cls, plain.star, plain.of], ['class', null, 'adopted', true, null])
+  assert.equal(decisionNext(other, finalFor(finals, other)).title, 'next')
+  // Schlagzeilen: derselbe Schlussentscheid steht einmal, die übrigen bleiben
+  assert.equal(headlineCards(overview, stack.cards).length, 3)
+  assert.deepEqual(headlinesShown(overview, stack.cards, finals).map((h) => [h.card.council, h.card.number, h.shown.final]), [['nr', '26.051', 'rejected'], ['nr', '25.065', null]])
+  assert.equal(headlinesShown(overview, stack.cards, new Map()).length, 3)
+  // Zeile der Liste des Tages: finals schlägt class
+  assert.equal(itemState({ ...item({ businessId: 20260051, draft: d1, class: 'adopted', basis: 'vote' }) }, finals).final, 'rejected')
+  // Clips des Tages: finals nach den Entscheiden, vor «Ebenfalls entschieden»; die Zeit reicht bis 45 s
+  assert.deepEqual(viewCards(stack).map((c) => c.type), ['overview', 'decision', 'decision', 'decision', 'finals', 'alsoDecided', 'outro'])
+  const hall = stack.cards.map((c) => (c.type === 'decision' ? { ...c, vote: hallVote } : c))
+  const plan = clipPlan({ ...stack, cards: hall })
+  assert.deepEqual(plan.clips.map((c) => c.kind), ['overview-day', 'decision', 'decision', 'decision', 'finals', 'list', 'outro'])
+  assert.ok(plan.ms <= CLIP_BUDGET_MS.day, String(plan.ms))
+  assert.ok(plan.clips.every((c) => c.ms > 0))
+  // zwölf Schlussentscheide wie am 18.12.2026: Es fällt kein Clip weg; was nicht passt, kürzt zuerst Standzeit, Raffung und Fenster
+  const twelve = { ...card, items: Array.from({ length: 12 }, (_, i) => finalItem({ businessId: 3000 + i })), summary: { adopted: 12, rejected: 0, pending: 0 } }
+  const full = clipPlan({ ...stack, cards: hall.map((c) => (c.type === 'finals' ? twelve : c)) })
+  assert.equal(full.clips.length, 7)
+  assert.ok(full.ms <= CLIP_BUDGET_MS.day + 40, String(full.ms))
+})
+
 test('Langer Kurzname: Schriftstufe kleiner statt Kürzung (Review R11)', () => {
   assert.equal(longName('Bundesgesetz über die Arbeitsbedingungen in der Pflege'), true)
   assert.equal(longName('Arbeitsbedingungen'), true)
@@ -487,54 +440,369 @@ test('Langer Kurzname: Schriftstufe kleiner statt Kürzung (Review R11)', () => 
   assert.equal(longName('Voranschlag 2027'), false)
 })
 
-test('Tafeln IG6Sache und IG7Schluss: Schluss am Stapel, Entscheide mit Abstimmung bis zum Tag', () => {
-  const v1 = vote([g('S', 40, 0, 'yes'), g('V', 0, 60, 'no')], { yes: 120, no: 70, outcome: 'accepted' }, ['V'])
-  const v2 = vote([g('S', 0, 40, 'no'), g('V', 60, 0, 'yes')], { yes: 60, no: 100, outcome: 'rejected' }, ['V'])
-  const day14 = { id: '2026-12-14', kind: 'day', date: '2026-12-14', cards: [decision({ vote: v1 }), decision({ council: 'sr', number: '25.054', businessId: 2, vote: null })] }
-  const day10 = { id: '2026-12-10', kind: 'day', date: '2026-12-10', cards: [decision({ number: '26.041', businessId: 3, draft: { number: 1, title: null }, vote: v2 })] }
-  const listItem = (extra) => ({ ...item(extra), status: null })
-  const sofar = {
-    id: 'sofar',
-    kind: 'sofar',
-    date: '2026-12-16',
-    cards: [
-      {
-        type: 'sessionDecisions',
-        scope: 'sofar',
-        items: [
-          listItem({ council: 'nr', number: '26.099', businessId: 9, date: '2026-12-16' }),
-          listItem({ council: 'nr', number: '26.023', businessId: 20260023, draft: { number: 9, title: null }, date: '2026-12-14' }),
-          listItem({ council: 'sr', number: '25.054', businessId: 2, date: '2026-12-14' }),
-        ],
-      },
-    ],
-  }
-  const stories = { stacks: [day14, day10, sofar] }
-  const cards = viewCards(day14)
-  assert.equal(cards.length, 3)
-  assert.deepEqual(cards.at(-1), { type: 'outro', scope: 'day' })
-  const m14 = sessionMatters(stories, '2026-12-14')
-  // nur bis zum Stapeltag, Folge des Exports; ohne Abstimmung ohne Fraktionen
-  assert.deepEqual(m14.map((x) => [x.item.number, x.vote ? x.vote.result.yes : null]), [['26.023', 120], ['25.054', null]])
-  // früher Stapel ohne Eintrag der Liste: Entscheidkarten der Tage bis dahin
-  const m10 = sessionMatters(stories, '2026-12-10')
-  assert.deepEqual(m10.map((x) => [x.item.number, x.item.date]), [['26.041', '2026-12-10']])
-  assert.equal(majoritySide(v1), 'yes')
-  assert.equal(majoritySide(v2), 'no')
-  assert.equal(majoritySide(vote([], { yes: 1, no: 1, outcome: 'undetermined' }, [])), null)
-  assert.equal(dayNum('2026-12-07'), '7.12.')
+// --- Clip-Feed (30.12.2026) -----------------------------------------------------------------------
+
+const NEW_RULES = { quietBelow: 5, scaleDigits: 2, maxDecisions: 3, maxWeekDecisions: 5, maxSessionDecisions: 5 }
+const overviewDay = (extra = {}) => ({ type: 'overview', scope: 'day', sittingDay: 8, week: 2, weeks: 3, councils: { nr: { sitting: true }, sr: { sitting: true } }, headlines: [], ...extra })
+const overviewSpan = (scope, extra = {}) => ({
+  type: 'overview',
+  scope,
+  sittingDay: 12,
+  week: 3,
+  weeks: 3,
+  days: 5,
+  from: '2026-12-14',
+  decided: 81,
+  councils: { nr: { sitting: true, days: 5, votes: 220 }, sr: { sitting: true, days: 5, votes: 83 } },
+  headlines: [],
+  ...extra,
+})
+const hallVote = vote([g('S', 40, 0, 'yes'), g('V', 0, 60, 'no')], { yes: 120, no: 70, outcome: 'accepted' }, ['V'])
+const finalItem = (extra = {}) => ({
+  businessId: 20260023,
+  number: '26.023',
+  title: T('Paket'),
+  draft: { number: 9, title: null },
+  businessType: bt('GESCHAEFTDESBUNDESRA'),
+  councils: { nr: { date: '2026-12-18', basis: 'vote', class: 'adopted', vote: { yes: 120, no: 70, outcome: 'accepted', against: ['V'] } }, sr: { date: '2026-12-18', basis: 'vote', class: 'adopted', vote: { yes: 40, no: 3, outcome: 'accepted', against: [] } } },
+  result: 'adopted',
+  ...extra,
+})
+const alsoItems = (n) => Array.from({ length: n }, (_, i) => ({ ...item({ businessId: 1000 + i, number: `26.${100 + i}`, class: 'adopted' }), vote: null }))
+const wholeDay = { type: 'wholeDay', scope: 'day', councils: { nr: { businessId: 5, number: '26.041', title: T('Voranschlag 2027'), votes: 34, debateDay: 2, closest: null } } }
+
+test('Formate: Wochen nur mit rules.maxWeekDecisions, ältere Dateien bleiben lesbar', () => {
+  const stacks = [
+    { id: '2026-12-18', kind: 'day', date: '2026-12-18', cards: [overviewDay()] },
+    { id: 'week-3', kind: 'week', week: 3, date: '2026-12-18', cards: [overviewSpan('week')] },
+    { id: 'week-x', kind: 'week', week: 2, date: '2026-12-10', cards: [overviewSpan('week')] },
+    { id: 'sofar', kind: 'sofar', date: '2026-12-18', cards: [overviewSpan('sofar')] },
+  ]
+  const file = (rules) => ({ kind: 'stories', sessionId: 5216, rulesVersion: '0.20.0', rules, councils: {}, stacks })
+  assert.equal(weeksFormat({ rules: NEW_RULES }), true)
+  assert.equal(weeksFormat({ rules: RULES }), false)
+  // neues Format: Wochenfolge mit passender Kennung, die mit falscher Kennung fällt weg
+  assert.deepEqual(storiesOf(file(NEW_RULES)).stacks.map((s) => s.id), ['2026-12-18', 'week-3', 'sofar'])
+  // altes Format (erkannt an den Regeln, nicht an rulesVersion): keine Wochen
+  assert.deepEqual(storiesOf(file(RULES)).stacks.map((s) => s.id), ['2026-12-18', 'sofar'])
+  assert.equal(cardComplete({ type: 'finals', scope: 'week', items: [finalItem()], summary: { adopted: 1, rejected: 0, pending: 0 } }), true)
+  assert.equal(cardComplete({ type: 'finals', scope: 'week', items: [finalItem()] }), false)
 })
 
-test('«Wer mit wem»: Ja-Bedeutung von der Entscheidkarte, Stern nach Abstimmung (Review R2, R3)', () => {
-  const v = vote([g('S', 40, 0, 'yes'), g('V', 0, 60, 'no')], { yes: 120, no: 70, outcome: 'accepted' }, ['V'])
-  const day = { id: '2026-12-16', kind: 'day', date: '2026-12-16', cards: [decision({ basis: 'vote', class: 'rejected', yesMeans: 'reject', vote: v })] }
-  const older = { id: '2026-12-15', kind: 'day', date: '2026-12-15', cards: [decision({ number: '26.041', businessId: 3, vote: v })] }
-  const [a] = sessionMatters({ stacks: [day] }, '2026-12-16')
-  assert.equal(a.yesMeans, 'reject')
-  assert.equal(a.item.basis, 'vote')
-  // Ja hiess Ablehnung: Zeile wie «Ausserdem entschieden» mit «Ja = Ablehnung»
-  assert.equal(scoreMode(a.item.class, a.yesMeans, a.vote.result.outcome), 'reject')
-  // ältere Exporte ohne yesMeans: null statt undefined
-  const [b] = sessionMatters({ stacks: [older] }, '2026-12-15')
-  assert.equal(b.yesMeans, null)
+test('Poster und Tafel: Tag, Woche, Session; ausserhalb der Session umgekehrt; fehlende Folgen fehlen', () => {
+  const day = (id, week) => ({ id, kind: 'day', date: id, cards: [overviewDay({ week })] })
+  const stories = {
+    stacks: [day('2026-12-08', 2), day('2026-12-07', 2), day('2026-12-01', 1), { id: 'week-2', kind: 'week', week: 2, date: '2026-12-08', cards: [] }, { id: 'week-1', kind: 'week', week: 1, date: '2026-12-03', cards: [] }, { id: 'sofar', kind: 'sofar', date: '2026-12-08', cards: [] }],
+  }
+  assert.deepEqual(entryPosters(stories, true).map((s) => s.id), ['2026-12-08', 'week-2', 'sofar'])
+  assert.deepEqual(entryPosters(stories, false).map((s) => s.id), ['sofar', 'week-2', '2026-12-08'])
+  const old = { stacks: stories.stacks.filter((s) => s.kind !== 'week') }
+  assert.deepEqual(entryPosters(old, true).map((s) => s.id), ['2026-12-08', 'sofar'])
+  assert.deepEqual(stacksOf(old, 'week'), [])
+  // Tafel: je Woche die Wochenfolge und ihre Tage in Zeitfolge; ohne Wochenfolge nur die Tage
+  assert.deepEqual(boardWeeks(stories).map((w) => [w.week, w.stack?.id ?? null, w.days.map((d) => d.id)]), [
+    [1, 'week-1', ['2026-12-01']],
+    [2, 'week-2', ['2026-12-07', '2026-12-08']],
+  ])
+  assert.deepEqual(boardWeeks(old).map((w) => [w.week, w.stack]), [[1, null], [2, null]])
+  const s = { status: 'provisional', start: '2026-11-30', end: '2026-12-18' }
+  assert.equal(isRunning(s, '2026-12-12'), true)
+  assert.equal(isRunning(s, '2026-12-19'), false)
+  assert.equal(isRunning({ ...s, status: 'final' }, '2026-12-12'), false)
+})
+
+test('Clips einer Folge: Schluss immer, Häufigste Mehrheit nur in der Session', () => {
+  const pattern = { type: 'pattern', scope: 'day', councils: {} }
+  const day = { kind: 'day', cards: [overviewDay(), decision({ vote: hallVote }), pattern] }
+  assert.deepEqual(viewCards(day).map((c) => c.type), ['overview', 'decision', 'outro'])
+  assert.deepEqual(viewCards({ kind: 'sofar', cards: [overviewSpan('sofar'), pattern] }).map((c) => c.type), ['overview', 'pattern', 'outro'])
+  assert.deepEqual(viewCards(day).at(-1), { type: 'outro', scope: 'day' })
+  assert.equal(majoritySide(hallVote), 'yes')
+  assert.equal(majoritySide(vote([], { yes: 1, no: 1, outcome: 'undetermined' }, [])), null)
+})
+
+test('Auftakt nie leer: Rückfall, wenn Felder fehlen oder die Datei älter ist', () => {
+  assert.equal(overviewKind(overviewDay()), 'overview-day')
+  assert.equal(overviewKind(overviewSpan('week')), 'overview-week')
+  assert.equal(overviewKind(overviewSpan('sofar')), 'overview-session')
+  // alte Datei: Auftakt der Session ohne days, from, decided, votes
+  const old = { type: 'overview', scope: 'sofar', sittingDay: 8, week: 2, weeks: 3, councils: { nr: { sitting: true }, sr: { sitting: true } } }
+  assert.equal(overviewKind(old), 'overview-fallback')
+  assert.equal(cardComplete(old), true)
+  for (const missing of ['days', 'from', 'decided']) assert.equal(overviewKind(overviewSpan('week', { [missing]: undefined })), 'overview-fallback')
+  assert.equal(overviewKind(overviewSpan('sofar', { councils: { nr: { sitting: true, days: 5 }, sr: { sitting: true, days: 5, votes: 83 } } })), 'overview-fallback')
+  // der Rückfall hat seine eigene Zeit, die Folge bleibt vollständig
+  const plan = clipPlan({ kind: 'sofar', cards: [old] })
+  assert.deepEqual(plan.clips.map((c) => [c.kind, c.ms]), [['overview-fallback', 4500], ['outro', 2000]])
+})
+
+test('Schlussentscheide vor dem Stand: Entscheid-Clip und Zeile zeigen result statt status', () => {
+  const fin = finalItem()
+  const stack = { cards: [{ type: 'finals', scope: 'week', items: [fin], summary: { adopted: 1, rejected: 0, pending: 0 } }] }
+  const finals = finalsOf(stack)
+  const status = { class: 'difference', council: 'sr', date: '2026-12-16', nextStep: 'backToOther' }
+  const card = decision({ scope: 'week', date: '2026-12-15', class: 'adopted', nextStep: 'otherCouncil', status })
+  assert.equal(finalFor(finals, card), fin)
+  // im Stapel mit finals: Ergebnis der Schlussabstimmung, beide Räte entschieden, kein offener Rat
+  assert.deepEqual(decisionNext(card, finalFor(finals, card)), { title: 'status', say: { k: 'final', result: 'adopted', open: [] }, arcs: { nr: 'yes', sr: 'yes' } })
+  // ohne Eintrag in finals: der Stand am Ende des Zeitraums (Rat und Schritt aus status)
+  assert.deepEqual(decisionNext(card, null), { title: 'status', say: { k: 'backToOther', other: 'nr' }, arcs: { sr: 'done', nr: 'next' } })
+  // anderer Entwurf desselben Geschäfts: kein Schlussentscheid
+  assert.equal(finalFor(finals, decision({ draft: { number: 1, title: null } })), null)
+  // am Tag ohne Schlussentscheid im Tagesstapel gilt die Karte selbst (mit finals des Tages: eigener Test)
+  assert.deepEqual(decisionNext(decision({ nextStep: 'otherCouncil', class: 'adopted' }), null), { title: 'next', say: { k: 'otherCouncil', other: 'sr' }, arcs: { nr: 'done', sr: 'next' } })
+  assert.deepEqual(decisionNext(decision({ basis: 'vote', class: 'adopted', nextStep: null })), { title: 'next', say: { k: 'pending' }, arcs: { nr: 'voted', sr: 'none' } })
+  assert.deepEqual(decisionNext(decision({ class: 'adopted', nextStep: null })).arcs, { nr: 'done', sr: 'earlier' })
+  assert.deepEqual(decisionNext(decision({ class: 'rejected', nextStep: null })).arcs, { nr: 'done', sr: 'none' })
+  // Zeile der Liste: finals schlägt status, ohne Stern
+  const row = { ...item({ council: 'nr', businessId: 20260023, draft: { number: 9, title: null }, class: 'adopted', basis: 'vote' }), date: '2026-12-15', status }
+  assert.deepEqual(itemState(row, finals), { final: 'adopted', cls: 'adopted', star: false, council: null, date: null, next: null })
+  assert.equal(itemState(row, new Map()).cls, 'difference')
+  assert.equal(itemState(row, new Map()).next, 'backToOther')
+  // Gruppen: angenommen, abgelehnt, noch offen; ein offener Schlussentscheid steht unter «noch offen»
+  const open = { ...row, businessId: 7, status: null }
+  assert.deepEqual(alsoGroups([row, open], new Map()).map((x) => [x.key, x.items.length]), [['adopted', 1], ['open', 1]])
+  assert.deepEqual(alsoGroups([row], finals).map((x) => x.key), ['adopted'])
+  assert.deepEqual(finalsGroups({ items: [fin, finalItem({ result: 'pending' }), finalItem({ result: 'rejected' })] }).map((x) => x.key), ['adopted', 'rejected', 'open'])
+  assert.equal(listRows(finalsGroups({ items: [fin, finalItem({ result: 'pending' })] })), 4)
+})
+
+// Wintersession 2026, Woche 3 und Session: class der Karte ist der Entscheid des Rats an seinem Tag, gross
+// steht der Stand am Ende des Zeitraums
+const weekCard = (extra = {}) => decision({ scope: 'week', draft: { number: 1, title: T('Bundesbeschluss Ia über den Voranschlag') }, date: '2026-12-14', class: 'difference', nextStep: 'backToOther', status: null, yesMeans: 'adopt', vote: hallVote, ...extra })
+
+test('Ergebnis in Woche und Session: Schlussentscheid vor Stand vor Klasse, am Tag ohne Schlussentscheid die Klasse', () => {
+  const none = new Map()
+  const agreed = { class: 'agreed', council: 'sr', date: '2026-12-15', nextStep: 'agreed' }
+  // (b) 26.041: Nationalrat am 14.12. «noch nicht einig», Ständerat stimmt am 15.12. zu: gross «Räte einig»
+  const moved = decisionShown(weekCard({ status: agreed }), none)
+  assert.deepEqual([moved.source, moved.final, moved.cls, moved.star, moved.council, moved.date, moved.next], ['status', null, 'agreed', false, 'sr', '2026-12-15', 'agreed'])
+  assert.equal(decisionSign(moved.cls), 'agreed')
+  // (a) 26.051: Schlussabstimmung abgelehnt, der Stand kennt sie nicht (agreed vom 8.12.): result gilt, ohne Stern
+  const fin = finalItem({ draft: { number: 1, title: null }, result: 'rejected' })
+  const finals = finalsOf({ cards: [{ type: 'finals', scope: 'week', items: [fin], summary: { adopted: 0, rejected: 1, pending: 0 } }] })
+  const lost = weekCard({ date: '2026-12-18', basis: 'vote', class: 'rejected', nextStep: null, status: { class: 'agreed', council: 'nr', date: '2026-12-08', nextStep: 'agreed' } })
+  const closed = decisionShown(lost, finals)
+  assert.deepEqual([closed.source, closed.final, closed.star, closed.next], ['final', 'rejected', false, null])
+  // (a) vor (b): auch ein amtlicher Kandidat mit jüngerem Stand zeigt das Ergebnis der Schlussabstimmungen
+  assert.deepEqual([decisionShown(weekCard({ status: agreed }), finals).source, decisionShown(weekCard({ status: agreed }), finals).final], ['final', 'rejected'])
+  // ohne Eintrag in finals gälte die Abstimmung des Kandidaten (jünger als der Stand), nie der ältere Stand «einig»
+  assert.deepEqual([decisionShown(lost, none).source, decisionShown(lost, none).cls, decisionShown(lost, none).star], ['class', 'rejected', true])
+  // anderer Entwurf desselben Geschäfts: kein Schlussentscheid
+  assert.equal(decisionShown(weekCard({ draft: { number: 2, title: null }, status: agreed }), finals).source, 'status')
+  // (c) ohne Stand: die Klasse des Kandidaten
+  const plain = decisionShown(weekCard(), none)
+  assert.deepEqual([plain.source, plain.cls, plain.star], ['class', 'difference', false])
+  // (c) Kandidat nach Abstimmung, jünger als der letzte amtliche Beschluss: Klasse der Abstimmung mit Hinweis
+  const voted = decisionShown(weekCard({ basis: 'vote', class: 'adopted', nextStep: null, status: { class: 'difference', council: 'sr', date: '2026-12-08', nextStep: 'backToOther' } }), none)
+  assert.deepEqual([voted.source, voted.cls, voted.star], ['class', 'adopted', true])
+  // Tagesclips bleiben ohne Schlussentscheid im Tagesstapel bei class, auch mit status daneben
+  const day = decisionShown(decision({ draft: { number: 1, title: null }, class: 'difference', status: agreed }), none)
+  assert.deepEqual([day.source, day.final, day.cls, day.of], ['class', null, 'difference', null])
+  assert.equal(decisionShown(decision({ basis: 'vote', class: 'adopted' }), none).star, true)
+})
+
+test('Zeile zur Abstimmung: Rat und Tag des Kandidaten, sobald das Ergebnis nicht von dort stammt', () => {
+  const none = new Map()
+  const of = (extra, finals = none) => decisionShown(weekCard(extra), finals).of
+  // Stand vom anderen Rat, von einem späteren Tag oder mit anderer Klasse: Zeile mit Rat und Tag der Abstimmung
+  assert.deepEqual(of({ status: { class: 'agreed', council: 'sr', date: '2026-12-15', nextStep: 'agreed' } }), { council: 'nr', date: '2026-12-14' })
+  assert.deepEqual(of({ status: { class: 'difference', council: 'nr', date: '2026-12-16', nextStep: 'backToOther' } }), { council: 'nr', date: '2026-12-14' })
+  assert.deepEqual(of({ status: { class: 'agreed', council: 'nr', date: '2026-12-14', nextStep: 'agreed' } }), { council: 'nr', date: '2026-12-14' })
+  // Beschluss ohne Rat: der Stand gilt, die Zeile steht
+  assert.deepEqual(of({ status: { class: 'agreed', council: null, date: '2026-12-15', nextStep: null } }), { council: 'nr', date: '2026-12-14' })
+  // Stand ist der Entscheid des Kandidaten selbst: keine Zeile, der Kopf nennt Rat und Tag
+  assert.equal(of({ status: { class: 'difference', council: 'nr', date: '2026-12-14', nextStep: 'backToOther' } }), null)
+  assert.equal(of({}), null)
+  assert.equal(of({ basis: 'vote', class: 'adopted', status: null }), null)
+  // Schlussentscheid: das Ergebnis stammt aus beiden Räten, die Abstimmung darunter ist die eines Rats
+  const fin = finalItem({ draft: { number: 1, title: null } })
+  const finals = finalsOf({ cards: [{ type: 'finals', scope: 'sofar', items: [fin], summary: { adopted: 1, rejected: 0, pending: 0 } }] })
+  assert.deepEqual(of({ date: '2026-12-18', basis: 'vote', class: 'adopted' }, finals), { council: 'nr', date: '2026-12-18' })
+  // am Tag nur mit einem Schlussentscheid im Tagesstapel
+  assert.equal(decisionShown(decision({ draft: { number: 1, title: null } }), none).of, null)
+})
+
+test('Fuss eines Schlussentscheids: endgültig ohne nächsten Schritt, offen mit dem Rat, der fehlt', () => {
+  const card = weekCard({ date: '2026-12-18', basis: 'vote', class: 'adopted', nextStep: null })
+  const nr = finalItem().councils.nr
+  for (const result of ['adopted', 'rejected']) assert.deepEqual(decisionNext(card, finalItem({ result })).say, { k: 'final', result, open: [] })
+  // abgelehnt: bei den Räten steht, wer in der Schlussabstimmung ablehnte (ein Rat genügt)
+  const no = { ...nr, class: 'rejected' }
+  assert.deepEqual(decisionNext(card, finalItem({ result: 'rejected', councils: { nr: no, sr: finalItem().councils.sr } })).arcs, { nr: 'no', sr: 'yes' })
+  assert.deepEqual(decisionNext(card, finalItem({ result: 'rejected', councils: { nr: no, sr: no } })).arcs, { nr: 'no', sr: 'no' })
+  // offen: nur der Nationalrat hat im Zeitraum eine Schlussabstimmung
+  assert.deepEqual(decisionNext(card, finalItem({ result: 'pending', councils: { nr } })), { title: 'status', say: { k: 'final', result: 'pending', open: ['sr'] }, arcs: { nr: 'yes', sr: 'none' } })
+  // offen, weil die Klasse eines Rats nicht bestimmbar ist: kein Rat fehlt, dieser Rat «hat abgestimmt»
+  const unclear = finalItem({ result: 'pending', councils: { nr, sr: { ...finalItem().councils.sr, class: null } } })
+  assert.deepEqual(decisionNext(card, unclear), { title: 'status', say: { k: 'final', result: 'pending', open: [] }, arcs: { nr: 'yes', sr: 'voted' } })
+  // sonst folgt der Fuss dem Stand (status.nextStep), nicht der Karte
+  const status = { class: 'agreed', council: 'sr', date: '2026-12-15', nextStep: 'agreed' }
+  assert.deepEqual(decisionNext(weekCard({ status })), { title: 'status', say: { k: 'agreed' }, arcs: { nr: 'done', sr: 'done' } })
+})
+
+test('Entscheid ohne Abstimmungsobjekt in Woche und Session: Ergebnis, Zeile und beide Räte mit Stand', () => {
+  // 26.042 in einer früheren Auswahl: Nationalrat am 16.12. ohne massgebliche Abstimmung, Ständerat stimmt am selben Tag zu
+  const card = weekCard({ scope: 'sofar', date: '2026-12-16', vote: null, yesMeans: null, effort: 1, status: { class: 'agreed', council: 'sr', date: '2026-12-16', nextStep: 'agreed' } })
+  assert.equal(cardComplete(card), true)
+  const shown = decisionShown(card, new Map())
+  // Ergebnis und Zeichen aus dem Stand, Rat und Tag der Abstimmungen als Zeile
+  assert.deepEqual([shown.source, shown.cls, decisionSign(shown.cls)], ['status', 'agreed', 'agreed'])
+  assert.deepEqual(shown.of, { council: 'nr', date: '2026-12-16' })
+  // Zeile «Vorlage» steht, sobald der Entwurf anders heisst als das Geschäft
+  assert.equal(listDraft(card.draft.title.de, card.title.de), true)
+  // Fuss: Satz zum Stand und ein Zustand für jeden Rat, keiner ohne Angabe
+  const next = decisionNext(card)
+  assert.deepEqual(next, { title: 'status', say: { k: 'agreed' }, arcs: { nr: 'done', sr: 'done' } })
+  // eigener Ablauf ohne Halbrund: Zeile, Kästchen, Stand und beide Räte haben ihren Beginn
+  const clip = clipPlan({ kind: 'sofar', cards: [card] }).clips[0]
+  assert.equal(clip.kind, 'decision-novote')
+  for (const phase of ['word', 'name', 'sub', 'key', 'hall', 'score', 'next', 'arc-nr', 'arc-sr']) assert.match(clip.vars[`--t-${phase}`], /^\d+(\.\d+)?ms$/, phase)
+  // ohne Stand und ohne Abstimmung bleibt der Entscheid des Tages, mit dem Rat am Zug
+  const alone = weekCard({ vote: null, status: null })
+  assert.deepEqual([decisionShown(alone, new Map()).cls, decisionShown(alone, new Map()).of], ['difference', null])
+  assert.deepEqual(decisionNext(alone).arcs, { nr: 'done', sr: 'next' })
+})
+
+test('Schlussentscheide: Klasse eines Rats kann fehlen, die Abstimmung nie', () => {
+  const sr = finalItem().councils.sr
+  const card = (councils, result = 'pending') => ({ type: 'finals', scope: 'week', items: [finalItem({ councils, result })], summary: { adopted: 0, rejected: 0, pending: 1 } })
+  // class null: aus der Schlussabstimmung nicht bestimmbar, die Karte bleibt
+  assert.equal(cardComplete(card({ nr: { date: '2026-12-18', basis: 'official', class: null, vote: sr.vote }, sr })), true)
+  // ohne Abstimmung ist es kein Schlussentscheid
+  assert.equal(cardComplete(card({ nr: { date: '2026-12-18', basis: 'vote', class: 'adopted', vote: null }, sr })), false)
+  assert.equal(cardComplete(card({ nr: { date: '2026-12-18', basis: 'vote', class: 'unbekannt', vote: sr.vote }, sr })), false)
+  // die Zeile zeigt dann nur die Stimmen, kein Ergebnis
+  assert.equal(scoreMode(null, undefined, 'accepted'), 'bare')
+  assert.equal(scoreMode('adopted', undefined, 'accepted'), 'normal')
+  // offen bleibt offen, in der Gruppe «noch offen»
+  assert.deepEqual(finalsGroups(card({ nr: { ...sr, class: null }, sr })).map((x) => x.key), ['open'])
+})
+
+test('clipPlan: Grunddauern, Phasen als Variablen, Rechenbeispiel der Spec (48 600 auf 45 000)', () => {
+  const dec = decision({ vote: hallVote })
+  const cards = [overviewDay(), dec, dec, dec, wholeDay, { type: 'alsoDecided', scope: 'day', items: alsoItems(20) }]
+  const base = clipPlan({ kind: 'sofar', cards })
+  // 20 Zeilen und ein Zwischentitel: Schritt 8000 / 21, Fenster 8000
+  assert.deepEqual(base.clips.map((c) => [c.kind, c.ms]), [['overview-day', 5000], ['decision', 8000], ['decision', 8000], ['decision', 8000], ['wholeDay', 6000], ['list', 11600], ['outro', 2000]])
+  assert.equal(base.ms, 48600)
+  assert.equal(base.clips[1].vars['--t-hall'], '1500ms')
+  assert.equal(base.clips[1].vars['--w-hall'], '2800ms')
+  assert.equal(base.clips[1].vars['--clip-ms'], '8000ms')
+  assert.equal(base.clips[5].vars['--n-rows'], '21')
+  // Tag: 3600 zu viel, Schritt 1 kürzt die sechs Standzeiten um je 600 auf 400, k bleibt 1
+  const day = clipPlan({ kind: 'day', cards })
+  assert.equal(day.budget, CLIP_BUDGET_MS.day)
+  assert.equal(day.ms, 45000)
+  assert.deepEqual(day.clips.map((c) => c.hold), [400, 400, 400, 400, 400, 400, 0])
+  assert.ok(day.clips.every((c) => c.k === 1))
+  assert.equal(day.clips[1].vars['--t-hall'], '1500ms')
+  assert.equal(day.clips[1].ms, 7400)
+  assert.equal(planSeconds(day), 45)
+  assert.equal(planSeconds({ ms: 1000 }), 5)
+  assert.equal(planSeconds({ ms: 71140 }), 70)
+})
+
+test('clipPlan: Kürzung in Stufen, es fällt nie ein Clip weg', () => {
+  const dec = decision({ vote: hallVote })
+  const also = { type: 'alsoDecided', scope: 'day', items: alsoItems(20) }
+  // Stufe 2: Standzeit am Minimum, dann raffen (Beginnzeiten und Fenster mal k)
+  const four = clipPlan({ kind: 'day', cards: [overviewDay(), dec, dec, dec, dec, also] })
+  assert.ok(four.clips.every((c) => c.kind === 'outro' || c.hold === CLIP_HOLD_MIN_MS))
+  assert.ok(four.clips[0].k < 1 && four.clips[0].k > CLIP_K_MIN)
+  assert.ok(Math.abs(four.ms - 45000) <= 40)
+  assert.equal(four.clips[1].vars['--t-hall'], `${Math.round(1500 * four.clips[0].k * 100) / 100}ms`)
+  // Stufe 3 und 4: k am Minimum, Fenster der Liste gekürzt, die Folge läuft länger als die Obergrenze
+  const many = clipPlan({ kind: 'day', cards: [overviewDay(), dec, dec, dec, dec, dec, dec, dec, dec, also] })
+  assert.equal(many.clips.length, 11)
+  assert.ok(many.clips.every((c) => c.k === CLIP_K_MIN))
+  assert.ok(many.ms > many.budget)
+  const list = many.clips.at(-2)
+  // Fenster der Zeilen an der Untergrenze: 4000 · k, auf 21 Zeilen verteilt
+  assert.equal(list.vars['--w-rows'], `${Math.round(((4000 * CLIP_K_MIN) / 21) * 100) / 100}ms`)
+  // Ergebnis auf 10 ms gerundet
+  assert.ok(many.clips.every((c) => c.ms % 10 === 0))
+  // Woche und Session haben mehr Zeit
+  assert.ok(CLIP_BUDGET_MS.day < CLIP_BUDGET_MS.week && CLIP_BUDGET_MS.week < CLIP_BUDGET_MS.sofar)
+})
+
+test('Feed: ein Clip spielt einmal, nie von selbst weiter; ohne Bewegung spielt nichts', () => {
+  let s = feedStart(0, false)
+  assert.equal(clipState(s, 0), 'playing')
+  assert.equal(clipState(s, 1), null)
+  // Menü oder Blatt offen: der Lauf ruht, ohne den Zustand zu ändern
+  assert.equal(clipState(s, 0, true), 'paused')
+  s = feedReducer(s, { t: 'toggle' })
+  assert.equal(clipState(s, 0), 'paused')
+  s = feedReducer(s, { t: 'toggle' })
+  s = feedReducer(s, { t: 'ended', i: 0 })
+  // Ende: Endbild, der Feed bleibt auf dem Clip stehen
+  assert.equal(s.idx, 0)
+  assert.equal(clipState(s, 0), 'ended')
+  // Antippen auf dem Endbild spielt von vorn (neuer Schlüssel der Bühne)
+  s = feedReducer(s, { t: 'toggle' })
+  assert.equal(clipState(s, 0), 'playing')
+  assert.equal(s.gens[0], 1)
+  // verlassen: endet sofort auf dem Endbild; der neue Clip spielt zum ersten Mal
+  s = feedReducer(s, { t: 'at', i: 1 })
+  assert.equal(clipState(s, 0), 'ended')
+  assert.equal(clipState(s, 1), 'playing')
+  assert.equal(s.moved, true)
+  // zurück zu einem gespielten Clip: Endbild, kein zweiter Lauf von selbst
+  s = feedReducer(s, { t: 'at', i: 0 })
+  assert.equal(clipState(s, 0), 'ended')
+  assert.equal(clipState(s, 1), 'ended')
+  // «ended» eines Clips, der nicht läuft, ändert nichts
+  assert.equal(feedReducer(s, { t: 'ended', i: 1 }), s)
+  // neue Folge: von vorn
+  assert.deepEqual(feedReducer(s, { t: 'open', i: 0, still: false }), feedStart(0, false))
+  // «Bewegung reduzieren»: nie ein Lauf, Antippen ändert nichts, besuchte Clips gelten als gesehen
+  let r = feedStart(0, true)
+  assert.equal(clipState(r, 0), 'ended')
+  assert.equal(feedReducer(r, { t: 'toggle' }), r)
+  r = feedReducer(r, { t: 'at', i: 2 })
+  assert.deepEqual(r.played, [0, 2])
+  assert.equal(r.run, null)
+})
+
+test('Feed: Sprung über mehrere Clips (Pos1, Ende, «Alle Clips») lässt die Clips dazwischen ungespielt (Review R2)', () => {
+  // Clip 0 ist zu Ende, «Ende» springt zu Clip 5; der Feed gleitet über 1 bis 4
+  let s = feedReducer(feedStart(0, false), { t: 'ended', i: 0 })
+  s = feedReducer(s, { t: 'go', i: 5 })
+  assert.equal(s.jump, 5)
+  for (const i of [1, 2, 3, 4]) s = feedReducer(s, { t: 'at', i })
+  assert.equal(s.idx, 0)
+  assert.deepEqual(s.played, [0])
+  assert.equal(s.run, null)
+  // am Ziel: Der Clip wird aktiv und spielt; dazwischen gilt keiner als gespielt
+  s = feedReducer(s, { t: 'at', i: 5 })
+  assert.deepEqual([s.idx, s.jump, clipState(s, 5)], [5, null, 'playing'])
+  assert.deepEqual(s.played, [0])
+  // danach von Hand zu Clip 3: Er spielt zum ersten Mal von selbst
+  s = feedReducer(s, { t: 'at', i: 3 })
+  assert.equal(clipState(s, 3), 'playing')
+  assert.equal(clipState(s, 5), 'ended')
+  // Sprung während eines laufenden Clips: Er läuft weiter, bis das Ziel erreicht ist, und endet dann auf dem Endbild
+  let p = feedReducer(feedStart(1, false), { t: 'go', i: 4 })
+  p = feedReducer(p, { t: 'at', i: 2 })
+  assert.equal(clipState(p, 1), 'playing')
+  p = feedReducer(p, { t: 'at', i: 4 })
+  assert.deepEqual(p.played, [1])
+  assert.equal(clipState(p, 2), null)
+  // eigene Geste unterwegs (Wischen, Rad): kein Sprung mehr, der nächste aktive Clip zählt wieder
+  let f = feedReducer(feedStart(0, false), { t: 'go', i: 5 })
+  f = feedReducer(f, { t: 'free' })
+  assert.equal(f.jump, null)
+  f = feedReducer(f, { t: 'at', i: 2 })
+  assert.deepEqual([f.idx, clipState(f, 2)], [2, 'playing'])
+  // Ziel ist der aktive Clip: nichts unterwegs; ohne Sprung ändert «free» nichts
+  const same = feedStart(2, false)
+  assert.equal(feedReducer(same, { t: 'go', i: 2 }), same)
+  assert.equal(feedReducer(same, { t: 'free' }), same)
+  // neue Folge: kein Sprung unterwegs
+  assert.equal(feedReducer(feedReducer(same, { t: 'go', i: 4 }), { t: 'open', i: 0, still: false }).jump, null)
+  // «Bewegung reduzieren»: Der Sprung kommt ohne Gleiten an, nur das Ziel gilt als gesehen
+  let r = feedReducer(feedStart(0, true), { t: 'go', i: 5 })
+  r = feedReducer(r, { t: 'at', i: 5 })
+  assert.deepEqual(r.played, [0, 5])
 })

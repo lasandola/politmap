@@ -7,6 +7,10 @@ Schlüssel, der nicht im Schema steht, ist neu und muss zuerst begründet ins Sc
 der Exportschlüssel). Schlüssel, die auf Einzelpersonen deuten, sind an jeder Stelle verboten,
 auch in Zuordnungen und in source.rules.
 
+Ein Objekt des Schemas kann Varianten nach dem Wert eines Felds haben (variants: by, of), auch
+verschachtelt: Stapel der Stories nach kind, Karten nach type und scope. Ein unbekannter Wert ist
+schema_variant; das Objekt wird dann nicht weiter geprüft.
+
 Bei Exporten mit dem Regelstand von config/rules.yaml sind Abweichungen Fehler, bei älteren
 Regelständen Hinweise (wie missing_field): Ältere Releases dürfen Felder noch nicht haben.
 Schlüssel mit Personenbezug sind immer Fehler.
@@ -128,6 +132,9 @@ class ObjectSpec:
     optional: dict[str, tuple]
     patterns: list[tuple[re.Pattern, tuple]]
     keys: dict[str, tuple] = field(init=False)  # Pflicht und erlaubt zusammen
+    # Varianten: (Feld, Wert des Felds -> Objekt). Das Objekt hat dann selbst keine Felder; es
+    # gilt das Objekt zum Wert, das wieder Varianten haben kann (Karte nach type, dann scope).
+    variants: tuple[str, dict[str, str]] | None = None
 
     def __post_init__(self) -> None:
         self.keys = {**self.required, **self.optional}
@@ -157,15 +164,24 @@ class ExportSchema:
         self.objects: dict[str, ObjectSpec] = {}
         for name in self.raw["objects"]:
             self.objects[name] = self._resolve(name)
-        for obj in self.objects.values():
+        for name, obj in self.objects.items():
             for spec in [*obj.keys.values(), *(s for _, s in obj.patterns)]:
                 self._check_refs(spec)
+            for target in obj.variants[1].values() if obj.variants else ():
+                if target not in self.objects:
+                    raise ValueError(
+                        f"Variante von {name} verweist auf unbekanntes Objekt {target}"
+                    )
         for name in self.files.values():
             if name not in self.objects:
                 raise ValueError(f"Datei verweist auf unbekanntes Objekt {name}")
 
     def _resolve(self, name: str) -> ObjectSpec:
         d = self.raw["objects"][name]
+        if "variants" in d:
+            if set(d) != {"variants"} or set(d["variants"]) != {"by", "of"}:
+                raise ValueError(f"{name}: Varianten nur als {{variants: {{by, of}}}}")
+            return ObjectSpec({}, {}, [], (str(d["variants"]["by"]), dict(d["variants"]["of"])))
         base = self._resolve(d["extends"]) if "extends" in d else ObjectSpec({}, {}, [])
         required = {**base.required, **{k: parse_spec(v) for k, v in d.get("required", {}).items()}}
         optional = {**base.optional, **{k: parse_spec(v) for k, v in d.get("optional", {}).items()}}
@@ -216,7 +232,34 @@ class ExportSchema:
             return True
         return False
 
+    def _variant(self, value: dict, obj: ObjectSpec, path: str, hits: _Hits):
+        """Objekt zum Wert des Unterscheidungsfelds und der Pfad mit diesem Wert
+        (`cards[]` wird `cards[decision/week]`); None, wenn der Wert fehlt oder unbekannt ist."""
+        tags = []
+        while obj.variants is not None:
+            key, of = obj.variants
+            tag = value.get(key)
+            if key not in value:
+                hits.add("schema_missing_key", self._child(path, key), "vorhanden", "fehlt")
+            elif not isinstance(tag, str) or tag not in of:
+                actual = tag if isinstance(tag, str) else json_type(tag)
+                hits.add("schema_variant", self._child(path, key), "|".join(of), actual)
+            else:
+                tags.append(tag)
+                obj = self.objects[of[tag]]
+                continue
+            self._free(value, path, hits)
+            return None
+        if tags and path.endswith("[]"):
+            path = f"{path[:-2]}[{'/'.join(tags)}]"
+        return obj, path
+
     def _object(self, value: dict, obj: ObjectSpec, path: str, hits: _Hits) -> None:
+        if obj.variants is not None:
+            found = self._variant(value, obj, path, hits)
+            if found is None:
+                return
+            obj, path = found
         for key in obj.required:
             if key not in value:
                 hits.add("schema_missing_key", self._child(path, key), "vorhanden", "fehlt")
@@ -284,6 +327,7 @@ MESSAGES = {
     "schema_missing_key": "Pflichtfeld fehlt",
     "schema_unknown_key": "Feld steht nicht im Schema des Exports",
     "schema_type": "Typ weicht vom Schema ab",
+    "schema_variant": "Wert des Unterscheidungsfelds nicht im Schema (Art des Stapels, Kartentyp)",
     "schema_person_key": "Schlüssel mit Personenbezug im Export",
 }
 

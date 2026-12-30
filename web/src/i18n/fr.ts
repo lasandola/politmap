@@ -1589,31 +1589,14 @@ const fr: Messages = {
     toCouncil: { NR: (s) => `Conseil national · ${s}`, SR: (s) => `Conseil des États · ${s}` },
   },
   stories: {
-    title: 'Jour après jour au Palais fédéral',
-    showAll: 'Voir toutes les stories',
-    tileOpen: 'Voir la story',
-    seen: 'vue',
-    signWord: { yes: 'Oui', no: 'Non', agreed: 'Accord', difference: 'Divergences' },
+    title: 'Décidé au Palais fédéral',
+    seen: 'vu',
     signWordInit: { yes: 'Suite donnée', no: 'Pas de suite' },
-    inCards: 'La session en 60 secondes',
-    playNow: 'Regarder maintenant',
-    tiles: 'Piles de la session',
-    tilesAll: 'Afficher tous les jours',
-    tileSofar: (done) => (done ? 'Session' : 'Jusqu’ici'),
-    tileName: (day, n, seen) => `${day}\u202f: ${n} cartes${seen ? ', vues' : ''}`,
-    tileSofarName: (done, n, seen) => `${done ? 'Toute la session' : 'Jusqu’ici dans cette session'}\u202f: ${n} cartes${seen ? ', vues' : ''}`,
-    toOverview: 'Vers l’aperçu de la session',
-    both: 'Les deux conseils',
-    until: (day) => `jusqu’au ${day}`,
     sofar: (done) => (done ? 'Toute la session' : 'Jusqu’ici dans cette session'),
     kick: {
-      decision: (council) => `${council} · Décision`,
       wholeDay: 'Toute la journée',
-      also: 'Autres décisions',
       sessionDecisions: (done) => (done ? 'Décisions de la session' : 'Décisions jusqu’ici'),
-      pattern: 'Majorité la plus fréquente',
     },
-    overview: (past) => (past ? 'Le Parlement a siégé à Berne.' : 'Le Parlement siège à Berne.'),
     dayKick: (session, day) => `${session} · ${day === 1 ? '1er' : `${day}e`} jour de séance`,
     overviewLine: (sofar, day, week, weeks, end) =>
       `${sofar ? 'Jusqu’au ' : ''}${day === 1 ? '1er' : `${day}e`} jour de séance · semaine ${week} sur ${weeks} · jusqu’au ${end}`,
@@ -1622,32 +1605,19 @@ const fr: Messages = {
         ? `Le ${day}, le Conseil national et le Conseil des États ${past ? 'ont siégé' : 'siègent'}.`
         : `Le ${day}, seul le ${councils[0]} ${past ? 'a siégé' : 'siège'}.`,
     headlines: 'Décisions du jour',
-    headline: (council, sign, name, partial, star = '', init = null) => {
-      if (init && (sign === 'yes' || sign === 'no')) return `${council} : ${sign === 'yes' ? 'suite donnée' : 'pas de suite donnée'}${star} à ${name}`
-      const w = sign === 'yes' ? `oui${star} à` : sign === 'no' ? `non${star} à` : sign === 'agreed' ? `accord${star} sur` : `divergences${star} sur`
-      return partial ? `${council} : ${w} un projet – ${name}` : `${council} : ${w} ${name}`
-    },
     headlinePending: 'selon le vote, la décision officielle suit',
-    seats: (council, n) => `${council} · ${n} sièges`,
     notSitting: (past) => (past ? 'n’a pas siégé ce jour-là' : 'ne siège pas aujourd’hui'),
     other: 'sans groupe évalué',
     president: 'Présidence',
-    hallAria: (council, total, parts, other) => `${council}, ${total} sièges : ${parts}${other ? `, ${other} sans groupe évalué` : ''}`,
     say: {
-      official: (council, cls, other, partial = false, init = null) =>
+      official: (council, cls, partial = false, init = null) =>
         init && (cls === 'adopted' || cls === 'rejected')
           ? `Le ${council} ${cls === 'adopted' ? 'donne' : 'ne donne pas'} suite à l’initiative ${init === 'parlInit' ? 'parlementaire' : 'cantonale'}.`
           : cls === 'rejected'
           ? `Le ${council} rejette le projet.`
           : cls === 'difference'
-            ? `Des divergences subsistent${partial ? ' sur ce projet' : ''} : retour au ${other}.`
+            ? `Les conseils ne sont pas encore d’accord${partial ? ' sur ce projet' : ''}.`
             : `Le ${council} approuve le projet.`,
-      next: (next, other, partial = false) =>
-        next === 'agreed'
-          ? partial
-            ? 'Les deux conseils sont d’accord sur ce projet.'
-            : 'Les deux conseils sont d’accord.'
-          : `Le ${other} se prononcera ensuite${partial ? ' sur ce projet' : ''}.`,
       vote: (result, via, label = null) => {
         const w = result === 'adopted' ? 'Adopté' : 'Rejeté'
         if (via === 'overall') return `${w} au vote sur l’ensemble.`
@@ -1660,7 +1630,6 @@ const fr: Messages = {
       },
       pending: 'La décision officielle suit.',
     },
-    topicMarks: 'Domaines',
     toBusiness: 'Vers l’objet',
     wholeDay: {
       title: (name) => `Toute la journée : ${name}`,
@@ -1669,13 +1638,9 @@ const fr: Messages = {
       debateDay: (n) => `${n === 1 ? '1er' : `${n}e`} jour de délibération`,
       closest: (score, outcome) => `Vote le plus serré : ${score}, ${outcome}`,
       boxAria: (council, votes, name) => `${council} : ${votes} ${votes === 1 ? 'vote' : 'votes'} sur ${name}`,
-      boxKey: 'un vote',
     },
-    sign: { yes: 'Oui', no: 'Non', agreed: 'd’accord', difference: 'divergences' },
     also: {
       title: 'Également décidé',
-      pending: 'selon le vote, la décision officielle suit',
-      key: 'Oui · Non · d’accord · divergences',
     },
     sessionList: {
       title: (done) => (done ? 'Les principales décisions de la session' : 'Les principales décisions jusqu’ici'),
@@ -1689,98 +1654,50 @@ const fr: Messages = {
               : 'les deux conseils sont d’accord'
             : sign === 'difference'
               ? partial
-                ? 'des divergences subsistent sur ce projet'
-                : 'des divergences subsistent'
+                ? 'les conseils ne sont pas encore d’accord sur ce projet'
+                : 'les conseils ne sont pas encore d’accord'
               : `${partial ? 'projet ' : ''}${sign === 'yes' ? 'approuvé' : 'rejeté'}${council ? ` par le ${council}` : ''}`
         return day ? `État au ${day} : ${what}` : what
       },
-      pending: 'la décision officielle suit',
-      votePending: 'selon le vote, la décision officielle suit',
-      decided: (council, day) => `${council}, ${day}`,
     },
-    only: (group, side, mostly, yesReject = false) =>
-      `Seul le groupe ${group} ${mostly ? 'majoritairement ' : ''}${side === 'against' ? 'contre' : 'pour'}${yesReject ? ' le rejet' : ''}`,
-    groups: (groups, side, mostly, yesReject = false) => `${groups} ${mostly ? 'majoritairement ' : ''}${side === 'against' ? 'contre' : 'pour'}${yesReject ? ' le rejet' : ''}`,
-    all: { accepted: 'Tous les groupes pour', rejected: 'Tous les groupes contre' },
-    allReject: { accepted: 'Tous les groupes pour le rejet', rejected: 'Tous les groupes contre le rejet' },
-    outcomeTitle: { accepted: 'Adopté', rejected: 'Rejeté', undetermined: 'Égalité des voix' },
-    rejectTitle: { accepted: 'Proposition de rejet adoptée', rejected: 'Proposition de rejet rejetée', undetermined: 'Égalité des voix' },
     outcome: { accepted: 'adopté', rejected: 'rejeté', undetermined: 'égalité des voix' },
     scoreSep: '\u202f:\u202f',
-    scoreSub: (outcome) => `Oui\u202f: Non · ${outcome}`,
     scoreAria: (yes, no, outcome) => `${yes} oui, ${no} non, ${outcome}`,
-    yesReject: 'Oui = rejet',
-    scoreSubReject: (outcome) => `Oui = rejet · ${outcome === 'undetermined' ? 'égalité des voix' : `proposition de rejet ${outcome === 'accepted' ? 'adoptée' : 'rejetée'}`}`,
     scoreAriaReject: (yes, no, outcome) =>
       `${yes} oui pour le rejet, ${no} non, ${outcome === 'undetermined' ? 'égalité des voix' : `proposition de rejet ${outcome === 'accepted' ? 'adoptée' : 'rejetée'}`}`,
     scoreBare: (yes, no) => `Vote\u202f: ${yes} oui, ${no} non`,
     scoreWords: { yes: (n) => `${n} oui`, no: (n) => `${n} non` },
     starNote: 'selon le vote, la décision officielle suit',
-    more: (n) => `+${n} ${n === 1 ? 'autre' : 'autres'}`,
-    moreAria: (n) => `${n === 1 ? 'décision' : 'décisions'}, vers la session`,
     yes: 'Oui',
     no: 'Non',
     abstain: 'Abstention',
     absent: 'sans vote',
-    half: 'Moitié',
-    groupsOnly: (yes, no) => `Colonnes\u202f: voix des groupes uniquement (${yes}\u202f:\u202f${no})`,
-    barsAria: (yes, no, outcome, half) => `Oui\u202f: ${yes}. Non\u202f: ${no}. ${outcome}.${half ? ` Moitié des votants\u202f: ${half}.` : ''}`,
+    groupsOnly: (yes, no) => `Sièges\u202f: voix des groupes uniquement (${yes}\u202f:\u202f${no})`,
     hemiAria: (council, parts, other, president) =>
       `${council}\u202f: ${parts}${other ? `\u202f; ${other} sans groupe évalué` : ''}${president ? '\u202f; présidence' : ''}`,
     groupVotes: (group, yes, no, abstain, absent) =>
       `${group} ${yes} oui, ${no} non${abstain ? `, ${abstain} abstention${abstain === 1 ? '' : 's'}` : ''}${absent ? `, ${absent} sans vote` : ''}`,
-    toVote: 'Vers le vote',
     toSession: 'Vers la session',
     pattern: {
-      record: (council, dir, basis) =>
-        `${council ? `${council}\u202f: plus` : 'Dans les deux conseils, plus'} ${dir === 'above' ? 'fréquente' : 'rare'} ${basis === 'legislature' ? 'que jamais durant cette législature' : 'que lors de toute session de la législature précédente'}`,
-      within: (council, done) => `${council ? `${council}\u202f:` : 'Dans les deux conseils,'}${done ? '' : ' jusqu’ici'} comme avant`,
       plain: (done) => (done ? 'Majorité la plus fréquente de la session' : 'Majorité la plus fréquente jusqu’ici'),
-      sub: 'Majorité la plus fréquente, part des votes comptés',
-      of: (n, counted) => `${n} sur ${counted}`,
-      word: { above: 'plus élevée qu’avant', below: 'plus basse qu’avant', within: 'comme avant' },
-      earlier: (min, max) => `avant ${min}–${max}`,
-      majority: 'ensemble dans la majorité',
-      others: 'autres',
-      aria: (council, value, groups, word, earlier) =>
-        `${council}\u202f: ${groups} ensemble dans la majorité pour ${value} des votes comptés${word ? `, ${word}` : ''}${earlier ? ` (${earlier})` : ''}`,
     },
-    source: (provisional, stand) => `${provisional ? 'Provisoire · ' : ''}${stand} · Services du Parlement`,
-    back: 'Retour à la story',
+    back: 'Retour aux clips',
     councilShort: { NR: 'CN', SR: 'CE' },
     pause: 'Mettre en pause',
-    play: 'Lire',
     close: 'Fermer',
-    prev: 'Carte précédente',
-    next: 'Carte suivante',
-    progress: 'Cartes de la pile',
-    goTo: (i, n) => `Carte ${i} sur ${n}`,
-    step: (session, day, i, n) => `${session} · ${day} · carte ${i} sur ${n}`,
+    prev: 'Clip précédent',
+    next: 'Clip suivant',
     keys: { browse: 'feuilleter', space: 'Espace', pause: 'pause', esc: 'Échap', close: 'fermer' },
     ig: {
-      titleSub: (councils) =>
-        councils.length > 1 ? `Ce qu’ont décidé le ${councils.join(' et le ')}` : `Ce qu’a décidé le ${councils[0]}`,
-      headSmall: (council, sign, partial, star = '', init = null) => {
-        if (init && (sign === 'yes' || sign === 'no')) return `${council} · ${sign === 'yes' ? 'suite donnée' : 'pas de suite donnée'}${star}`
-        const w = { yes: 'Oui', no: 'Non', agreed: 'Accord', difference: 'Divergences' }[sign]
-        if (!partial) return `${council} · ${w}${star}`
-        return `${council} · ${w}${star} ${sign === 'yes' || sign === 'no' ? 'à' : 'sur'} un projet`
-      },
       draft: 'Projet',
-      glyph: { yes: 'Oui', no: 'Non', agreed: '=', difference: '≠' },
-      legend: { yes: 'adopté', no: 'rejeté', agreed: 'd’accord', difference: 'divergences' },
       matters: {
-        title: 'Qui avec qui – objet par objet',
-        colour: 'En couleur\u202f: groupe du côté de la majorité.',
-        more: (n) => `${n} ${n === 1 ? 'autre décision' : 'autres décisions'} sur politmap.ch`,
-        moreAria: 'vers la session',
         top: (council) => `Majorité la plus fréquente au ${council}`,
         topLine: (groups, count, counted, share, tied) => `${groups}, ${count} des ${counted} votes comptés${share ? ` (${share})` : ''}${tied ? `, ${tied}` : ''}.`,
         compare: (dir, basis, min, max) =>
           `${dir === 'above' ? 'Plus fréquent' : 'Moins fréquent'} que lors de toute ${basis === 'legislature' ? 'session précédente de cette législature' : 'session de la législature précédente'} (${min} à ${max}).`,
         groupsAria: (side, others) => `${side ? `Du côté de la majorité\u202f: ${side}` : 'Aucun côté de la majorité'}${others ? `\u202f; autres\u202f: ${others}` : ''}`,
       },
-      source: (stand) => `Source\u202f: Services du Parlement · ${stand}`,
+      source: (day) => `Source\u202f: Services du Parlement\u00a0· données du ${day}`,
       provisional: 'Provisoire',
       site: 'politmap.ch',
       outro: {
@@ -1795,16 +1712,109 @@ const fr: Messages = {
         note: 'Analyse propre selon des règles ouvertes, pas une publication officielle.',
       },
     },
+
+    weekOf: (n, m) => `Semaine ${n} sur ${m}`,
+    entry: {
+      sub: (list) => `${list} en clips courts.`,
+      subPart: { day: 'la journée', week: 'la semaine', session: 'la session' },
+      review: (session) => `Rétrospective · ${session}`,
+      lastDay: 'Dernier jour de séance',
+      length: (n, sec) => `${n} ${n === 1 ? 'clip' : 'clips'} · ${sec} s`,
+      posterName: (name, n, sec) => `${name}\u202f: ${n} ${n === 1 ? 'clip' : 'clips'}, environ ${sec} secondes`,
+      all: 'Tous les jours et toutes les semaines',
+      weekChip: (n) => `Semaine ${n}`,
+    },
+    feed: {
+      dialog: (name) => `Clips\u202f: ${name}`,
+      scope: 'Période',
+      seg: { day: 'Jour', week: 'Semaine', session: 'Session' },
+      unavailable: 'Pas encore disponible pour cette session',
+      choose: 'Choisir un jour ou une semaine',
+      prevDay: 'Jour précédent',
+      nextDay: 'Jour suivant',
+      prevWeek: 'Semaine précédente',
+      nextWeek: 'Semaine suivante',
+      item: (name, n) => `${name} · ${n} ${n === 1 ? 'clip' : 'clips'}`,
+      count: (i, n) => `${i} sur ${n}`,
+      goTo: (i, n, title) => `Clip ${i} sur ${n}\u202f: ${title}`,
+      allClips: 'Tous les clips',
+      resume: 'Reprendre',
+      replay: 'Revoir',
+      hintSwipe: 'Balayez vers le haut pour le clip suivant',
+      about: 'De quoi il s’agit',
+      name: { overview: 'Aperçu', outro: 'La suite sur politmap.ch' },
+    },
+    clip: {
+      result: { adopted: 'Adopté', rejected: 'Rejeté', agreed: 'Conseils d’accord', difference: 'Pas encore d’accord' },
+      resultShort: { adopted: 'adopté', rejected: 'rejeté', agreed: 'conseils d’accord', difference: 'pas encore d’accord' },
+      headSmall: (council, word, partial) => `${council ? `${council} · ` : ''}${word}${partial ? ' · un projet' : ''}`,
+      nextTitle: 'La suite',
+      statusTitle: (day) => `État au ${day}`,
+      next: {
+        otherCouncil: (other) => `Passe au ${other}.`,
+        backToOther: (other) => `Retourne au ${other}.`,
+        agreed: 'Les deux conseils sont d’accord.',
+      },
+      nextShort: {
+        otherCouncil: (other) => `passe au ${other}`,
+        backToOther: (other) => `retourne au ${other}`,
+      },
+      arc: { done: 'a décidé', earlier: 'a déjà décidé', next: 'doit maintenant décider', voted: 'a voté', yes: 'a adopté', no: 'a rejeté' },
+      sittingDays: (n) => `${n} ${n === 1 ? 'jour de séance' : 'jours de séance'}`,
+      decided: (n) => (n === 1 ? 'décision' : 'décisions'),
+      councilVotes: (council, n) => `${council} · ${n} ${n === 1 ? 'vote' : 'votes'}`,
+      calendarAria: (days, weeks) => `Calendrier de la session\u202f: ${days} ${days === 1 ? 'jour de séance' : 'jours de séance'} en ${weeks} ${weeks === 1 ? 'semaine' : 'semaines'}`,
+      weekShort: (n) => `S${n}`,
+      majoritySide: 'Du côté de la majorité',
+      yesReject: 'Ici, oui signifiait\u202f: rejeter',
+      yesLabelReject: 'Oui (pour le rejet)',
+      noLabelReject: 'Non (contre le rejet)',
+      effort: (n) => `${n} ${n === 1 ? 'vote' : 'votes'} ce jour-là sur cet objet`,
+      voteOf: (council, day) => `Vote au ${council} · ${day}`,
+      counted: (count, counted, share, tied) => `${count} des ${counted} votes comptés${share ? ` (${share})` : ''}${tied ? `, ${tied}` : ''}`,
+      countedNote: 'Comptés\u202f: sans les votes quasi unanimes ni les égalités de voix.',
+      decree: {
+        result: { adopted: 'Recommandation adoptée', rejected: 'Recommandation rejetée' },
+        resultFinal: { adopted: 'Recommandation définitivement adoptée', rejected: 'Recommandation définitivement rejetée' },
+        label: 'Recommandation de vote du Parlement sur l’initiative populaire',
+        note: 'Le Parlement émet ainsi une recommandation de vote. Il ne décide pas de l’initiative elle-même.',
+        other: (word) => `Recommandation\u202f: ${word}`,
+      },
+      finals: {
+        title: 'Définitivement décidé\u202f?',
+        sub: 'À la fin, les deux conseils votent encore une fois.',
+        result: {
+          adopted: (n) => (n === 1 ? 'définitivement adopté' : 'définitivement adoptés'),
+          rejected: (n) => (n === 1 ? 'définitivement rejeté' : 'définitivement rejetés'),
+          pending: () => 'encore en suspens',
+        },
+        councilOpen: (short) => `${short}\u202f: en suspens`,
+        resultBig: { adopted: 'Définitivement adopté', rejected: 'Définitivement rejeté', pending: 'Encore en suspens' },
+        openIn: (council) => `Vote final au ${council} encore en suspens.`,
+        tilesAria: (a, r, p) => `${a} définitivement adoptés, ${r} définitivement rejetés, ${p} encore en suspens`,
+      },
+      also: {
+        count: (n) => `${n} ${n === 1 ? 'autre décision' : 'autres décisions'}`,
+        group: { adopted: 'Adoptés', rejected: 'Rejetés', open: 'Encore en suspens' },
+        scroll: (n) => `Les ${n} décisions\u202f: faites défiler la liste`,
+        swipe: 'Clip suivant\u202f: balayez au-dessus ou au-dessous de la liste',
+        listAria: (n) => `Liste\u202f: ${n} ${n === 1 ? 'décision' : 'décisions'}`,
+        complete: (day) => `Sont listées toutes les décisions sur les objets qui ont fait l’objet d’un vote ${day ? 'ce jour-là' : 'durant cette période'}.`,
+      },
+      context: 'Pour situer',
+      // Rat ohne Sitzungstag im Zeitraum (Auftakt der Woche und der Session)
+      notSitting: 'n’a pas siégé',
+    },
     page: {
-      title: (day) => `Jour après jour\u202f: ${day}`,
-      lead: (session, day, n) => `${session}, ${day}\u202f: ${n} cartes sur le Conseil national et le Conseil des États. Les phrases suivent des modèles fixes, les chiffres proviennent des données des Services du Parlement.`,
-      leadSofar: (session, day, n) => `${session}, tous les jours de séance jusqu’au ${day}\u202f: ${n} cartes sur le Conseil national et le Conseil des États. Les phrases suivent des modèles fixes, les chiffres proviennent des données des Services du Parlement.`,
-      description: (session, day, n, sofar) => `${session}, ${sofar ? `jusqu’au ${day}` : day}\u202f: ${n} cartes sur les deux conseils, chiffres des Services du Parlement.`,
-      play: 'Afficher en cartes',
-      others: 'Autres piles de cette session',
-      cards: 'Cartes',
-      loading: 'Chargement des cartes …',
-      missing: 'Cette pile n’existe pas pour cette session.',
+      title: (name) => `Décidé au Palais fédéral\u202f: ${name}`,
+      tab: (name) => `Clips\u202f: ${name}`,
+      lead: (session, day, n) => `${session}, ${day}\u202f: ${n} clips sur le Conseil national et le Conseil des États. Les phrases suivent des modèles fixes, les chiffres proviennent des données des Services du Parlement.`,
+      leadSofar: (session, day, n) => `${session}, tous les jours de séance jusqu’au ${day}\u202f: ${n} clips sur le Conseil national et le Conseil des États. Les phrases suivent des modèles fixes, les chiffres proviennent des données des Services du Parlement.`,
+      description: (session, day, n, sofar) => `${session}, ${sofar ? `jusqu’au ${day}` : day}\u202f: ${n} clips sur les deux conseils, chiffres des Services du Parlement.`,
+      play: 'Lire en clips',
+      cards: 'Clips',
+      loading: 'Chargement des clips …',
+      missing: 'Ce résumé n’existe pas pour cette session.',
     },
   },
   ld: {

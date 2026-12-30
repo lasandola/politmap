@@ -85,11 +85,11 @@ export function collectRoutes(dist: string): SiteRoutes {
         // Session beider Räte, sobald monitor combine ihre Datei geschrieben hat
         // Dazu die Geschäfte der Session beider Räte (Redesign 15.12.2026)
         if (existsSync(join(dataDir, `session-${scope}.json`))) sessions.add(`${scope}/`).add(`${scope}/businesses/`)
-        // Stapel der Session-Stories (/de/5216/stories/<stapel>/), sobald ihre Datei im Build liegt
+        // Folgen der Session-Stories (/de/5216/stories/<Tag, week-n oder sofar>/), sobald ihre Datei im Build liegt
         const storiesFile = join(dataDir, `stories-${scope}.json`)
         if (scope === newestScope && existsSync(storiesFile)) {
           const stacks = (JSON.parse(readFileSync(storiesFile, 'utf-8')) as { stacks?: { id?: string }[] }).stacks ?? []
-          for (const st of stacks) if (st.id && /^(\d{4}-\d{2}-\d{2}|sofar)$/.test(st.id)) sessions.add(`${scope}/stories/${st.id}/`)
+          for (const st of stacks) if (st.id && /^(\d{4}-\d{2}-\d{2}|week-[1-9]\d?|sofar)$/.test(st.id)) sessions.add(`${scope}/stories/${st.id}/`)
         }
         pages.push(`${c}/${scope}/`, `${c}/${scope}/votes/`, `${c}/${scope}/workshop/`)
         // Abstimmungs-IDs aus der Session-Datei, falls sie im Build liegt

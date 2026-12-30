@@ -11,9 +11,9 @@ export interface ArcPoint {
 // Klassisches Halbrund: Reihen mit gleichem Abstand, Sitze pro Reihe nach Bogenlänge,
 // dann nach Winkel von links nach rechts vergeben
 // fixedRows: feste Zahl Reihen (Darstellung, z. B. Ständerat in drei Reihen), sonst nach Sitzzahl
-export function arcPoints(n: number, R: number, cx: number, cy: number, fixedRows?: number) {
+// inner: relativer Radius der innersten Reihe (grösser, wenn im hohlen Innern eine Zahl steht)
+export function arcPoints(n: number, R: number, cx: number, cy: number, fixedRows?: number, inner = 0.38) {
   const rows = fixedRows ?? Math.max(2, Math.min(10, Math.round(Math.sqrt(n / 3.2))))
-  const inner = 0.38
   const radii = Array.from({ length: rows }, (_, i) => inner + ((1 - inner) * i) / (rows - 1))
   const total = radii.reduce((a, b) => a + b, 0)
   const raw = radii.map((r) => (n * r) / total)

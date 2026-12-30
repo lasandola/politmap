@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import type { Lang } from '../data/types'
-import { embedFlag } from './embed.ts'
+import { embedFlag, recordFlag } from './embed.ts'
 
 // Kopf einer Seite, die nicht vorgerendert wird (Geschäftsseiten: zu viele für den Upload, der jede
 // Datei einzeln lädt; Session-Seiten ausser der neusten). Setzt Beschreibung, Canonical, hreflang,
@@ -41,8 +41,9 @@ function el(tag: 'meta' | 'link' | 'script', attrs: Record<string, string>, text
 }
 
 export function usePageHead(given: PageHead | null) {
-  // Adressen mit ?embed= (Einbettung, lib/embed.ts) nie im Index: noindex, Canonical auf die Seite ohne Parameter
-  const head = given && !given.noindex && typeof location !== 'undefined' && embedFlag(location.search) ? { ...given, noindex: true } : given
+  // Adressen mit ?embed= (Einbettung) oder ?aufnahme= (Aufnahme-Ansicht der Stories, beide lib/embed.ts) nie im
+  // Index: noindex, Canonical auf die Seite ohne Parameter
+  const head = given && !given.noindex && typeof location !== 'undefined' && (embedFlag(location.search) || recordFlag(location.search)) ? { ...given, noindex: true } : given
   const key = head ? JSON.stringify({ ...head, jsonLd: head.jsonLd ? 1 : 0 }) : null
   useEffect(() => {
     if (!head) return

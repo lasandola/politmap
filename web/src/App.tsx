@@ -13,7 +13,7 @@ import { StandCapsule } from './layout/StandCapsule'
 import { StandSlotContext, lastStand } from './layout/standSlot'
 import { useBrandBox } from './lib/useBrandBox'
 import { trackPage } from './lib/analytics'
-import { embedAnchor, embedFlag, embedSupported } from './lib/embed'
+import { embedAnchor, embedFlag, embedSupported, recordFlag } from './lib/embed'
 import { latestDownload } from './lib/combined'
 import { isBusinessKey } from './lib/keyVote'
 import { orReload } from './lib/reload'
@@ -75,6 +75,8 @@ export default function App() {
   // Die Adresse ändert sich in einer Einbettung nicht (alle Links öffnen ein neues Fenster).
   const [embed] = useState(() => embedAnchor(location.search))
   const [embedNoindex] = useState(() => embedFlag(location.search))
+  // Aufnahme-Ansicht der Session-Stories (?aufnahme=1): nur die Bühnen, ohne Kopf und Fuss
+  const [recording] = useState(() => recordFlag(location.search))
 
   const latestNr = index.state === 'ready' ? (index.data.filter((s) => s.id.startsWith('nr-')).at(-1) ?? index.data.at(-1)) : undefined
   const latestSr = index.state === 'ready' ? index.data.filter((s) => s.id.startsWith('sr-')).at(-1) : undefined
@@ -457,12 +459,13 @@ export default function App() {
   else if (route.page === 'workshop') body = <WorkshopPage key={report.data.id} report={report.data} title={pageTitle} sessions={index.state === 'ready' ? index.data : []} />
   else body = <ReportPage key={report.data.id} report={report.data} sessions={index.state === 'ready' ? index.data : []} title={pageTitle} />
 
+  const record = recording && route.page === 'stories'
   return (
     <I18nContext.Provider value={{ lang, m }}>
       <EmbedContext.Provider value={embed}>
       <StandSlotContext.Provider value={standSlot}>
       <PageLinksContext.Provider value={links}>
-        {!embed && <Header path={path} homeHref={`${import.meta.env.BASE_URL}${lang}/`} reportHref={reportHref} votesHref={votesHref} businessesHref={businessesHref} active={active} standSlot={setStandSlot} />}
+        {!embed && !record && <Header path={path} homeHref={`${import.meta.env.BASE_URL}${lang}/`} reportHref={reportHref} votesHref={votesHref} businessesHref={businessesHref} active={active} standSlot={setStandSlot} />}
         {/* Begleitseiten: Datenstand der neusten Sessionen beider Räte */}
         {docSection && !embed && (
           <StandCapsule heads={newestHeads.length || !headsLoading ? newestHeads : lastStand()} />
@@ -474,7 +477,7 @@ export default function App() {
           </ErrorBoundary>
         </div>
         <LiveRegion />
-        {!embed && <Footer source={legScope ? agg?.source : (data?.source ?? bothSource ?? storiesSource ?? legBothSource ?? businessSource ?? (nrHead?.state === 'ready' ? nrHead.data.source : undefined))} />}
+        {!embed && !record && <Footer source={legScope ? agg?.source : (data?.source ?? bothSource ?? storiesSource ?? legBothSource ?? businessSource ?? (nrHead?.state === 'ready' ? nrHead.data.source : undefined))} />}
       </PageLinksContext.Provider>
       </StandSlotContext.Provider>
       </EmbedContext.Provider>

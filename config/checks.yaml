@@ -21,8 +21,17 @@
 # 1.5.0 Bootstrap genau nach docs/methode.md («Bootstrap»: Folge der Abstimmungen und
 #       Zufallszahlen festgelegt): Beide Rechnungen ziehen dieselben Stichproben, die Toleranz
 #       deckt nur noch die Rundung (0.015 statt 0.07).
+# 1.6.0 Session-Stories nach Regeln 0.20.0 (checks/stories.py, docs/methode.md «Zwei Formate»):
+#       Wochenstapel, Stapel der Session mit finals und allen übrigen Entscheiden, Stand mit
+#       nextStep; das Format bis 0.19.0 bleibt gültig, solange die Regeln der Berichte es
+#       verlangen. Neue Kennungen stories_items, stories_layout und schema_variant (Schema
+#       1.19.0: Karten je Typ und Ausschnitt). Ein Beschluss ohne Datum gilt bei «date ≤ Tag»
+#       als früher als jeder Tag (vorher als später). Dazu die Nachschärfung vom 30.12.2026:
+#       Kandidaten mit fremder Abstimmung entfallen, finals auch im Tagesstapel, initiativeDecree
+#       (stories.initiative_decree_patterns; ohne die Liste ist eine Datei stories_input).
+#       Toleranzen unverändert.
 
-version: "1.5.0"
+version: "1.6.0"
 
 tolerances:
   # Anteile: Der Export rundet manche Anteile auf 4 Stellen, die Abweichung daraus ist
